@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-11-28T01:15:00Z",
+  "updated": "2026-11-28T20:45:00Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -1007,18 +1007,18 @@
       "id": "jup-atrsl-shadow-parity",
       "stream": "[JUP-SHADOW-ATRSL] actual vs corrected ATR SL/TP on open jup trades (JUP_YOLO_ATRSL_SHADOW_ENABLED)",
       "kind": "shadow",
-      "disposition": "KEEP stream + ESCALATE write-path sync (deadline re-check 2026-11-17): drift PERSISTS — 59/70 post-11-03 distinct trade_ids show db!=fix; last 5 (16914/16919/16933/16943/16949) all db_sl=0.75 vs fix_sl=1.50/2.50. NOT killed (kill leg needs 5+ new ids all db==fix). Owner main-session/T: document-intent or sync DB write path to ATR-norm. Re-check 12-01.",
+      "disposition": "KEEP stream with CORRECTED detector; ESCALATE CANCELLED (brain_auditor #315, 2026-11-28): the 59/70 'db!=fix' drift is the STOP_TIGHTEN CLAMP, not write-path drift. STOP_TIGHTEN_ENFORCE=True since 2026-11-04 (T-override), cap 0.75% price, sources include jup_yolo_mirrored — stored SL is min(ATR-norm fix_sl, 0.75) by design. Verified #315: 5/5 recent first-lines (17134/17138/17143/17152/17154) fix_sl=1.50 db_sl=0.75 = CLAMP; PG post-ENFORCE jup SL dist 69/73 <=0.75 (avg 0.634, pre-ENFORCE avg 0.764 with 50/118 above 0.75); db_tp==fix_tp on every line (clamp is SL-only). The prior ESCALATE leg ('sync DB write path to ATR-norm' = store 1.50) would RE-LOOSEN jup stops 0.75->1.50 and undo the CEO stop-tighten — CANCELLED. Corrected detector: expected_placement_sl = min(fix_sl, STOP_TIGHTEN_MAX_PRICE_PCT) for in-scope sources while ENFORCE=True; real drift = |db_sl - expected| > 0.05 on FIRST line per id. Re-check 12-01: zero real diff over available window -> KILL stream (write path confirmed correct).",
       "status": "open",
       "started": "2026-11-02",
       "deadline": "2026-12-01T00:00:00Z",
-      "threshold": "First 5 post-fix [JUP-SHADOW-ATRSL] lines: db-stored levels vs norm-computed (the log's db_sl/db_tp vs fix columns — act==fix is TAUTOLOGICAL post-fix by construction, so the regression detector is db-vs-fix, not act-vs-fix). Then KILL stream (question answered) unless db drifts from norm (fix regressed or trailing re-loosened).",
+      "threshold": "CORRECTED (#315): FIRST line per distinct trade_id vs expected_placement_sl = min(fix_sl, STOP_TIGHTEN_MAX_PRICE_PCT=0.75) when signal matches STOP_TIGHTEN_SOURCES and STOP_TIGHTEN_ENFORCE=True (raw db-vs-fix is INVALID while the clamp is live — it flags the clamp as drift). act==fix remains tautological post-11-03. KILL when 14d zero corrected-diff (question answered: write path carries the ATR-norm value through the clamp).",
       "default_action": "KEEP SHADOW (parity monitor) → auto-KILL on 14d zero-diff",
       "join_rate": "[JUP-SHADOW-ATRSL] FIRST line per DISTINCT trade_id (placement, pre-ratchet)",
       "owner": "T fix + CEO shadow-first order honored (11-02 order: shadow → OOS → widen)",
       "evidence": "pre-fix OOS window 2026-11-02..11-03 + replay n=97; constants doc hermes_constants.py ~4305",
-      "notes": "registered retroactively 2026-11-03 — stream shipped 11-02 WITHOUT a registry entry (governance gap). FIXED 11-03: stream strings carry no parseable data path, so zero-event auto-KILL cannot fire for these entries — deadline-driven only.",
-      "adjudicated_by": "brain_auditor #272",
-      "adjudicated_at": "2026-11-17T00:50:04Z"
+      "notes": "registered retroactively 2026-11-03 — stream shipped 11-02 WITHOUT a registry entry (governance gap). FIXED 11-03: stream strings carry no parseable data path, so zero-event auto-KILL cannot fire for these entries — deadline-driven only. | #315 2026-11-28: detector root-caused — db=0.75 vs fix=1.50 is STOP_TIGHTEN clamp (evidence above); escalation cancelled to protect CEO stop-tighten; old 59/70 count is a false-drift census.",
+      "adjudicated_by": "brain_auditor #315",
+      "adjudicated_at": "2026-11-28T20:45:00Z"
     },
     {
       "id": "short-regime-exempt-shadow",
@@ -2591,7 +2591,8 @@
         "risk": "7d window can still flip before 11-30 read; fee-admission 30d $0.0170/trade vs bar $0.0186 (evidence_note_309 mixed)",
         "units": "pnl_usdt"
       },
-      "updated": "2026-11-28T16:45:19Z"
+      "updated": "2026-11-28T16:45:19Z",
+      "notes": "evidence_note_315 (2026-11-28 20:45Z): 30d 20T 75.0% gross +0.66 net-of-fee +0.41 arm 70.0% — all bars PASSING (7d 7T +0.31, 14d 19T +0.79, same-sign). Cell-add remains inert while WINNER_CELL_SIZE_MULT=1.0; mult re-raise CEO-gated. No change to read posture for 11-30."
     },
     {
       "id": "amplify-vbo-short-killreview",
@@ -2629,7 +2630,8 @@
         "default": "HOLD/NO-SHIP at 11-30 unless 7d recovers positive; CEO RSI<35 dampen still unratified (one-variable)",
         "units": "pnl_usdt net-of-fee 0.01247"
       },
-      "updated": "2026-11-28T16:45:19Z"
+      "updated": "2026-11-28T16:45:19Z",
+      "notes": "evidence_note_315 (2026-11-28 20:45Z): 30d 27T 44.4% gross +1.00 net-of-fee +0.66 arm 44.4% — bars unchanged. 7d leg 3T -0.22 FAIL same-sign; 14d 6T +0.36. Weekly trajectory still decaying (#314: 7d -0.26 -> #315 -0.22). Default HOLD/NO-SHIP at 11-30 stands unless 7d recovers above 0 before deadline."
     },
     {
       "id": "entry-hl-entry-invariant",
@@ -3084,6 +3086,6 @@
       "not_a_duplicate_of": "its validated NORMAL cell was dropped this run (dead cell) - this is the EXTREME cell, a different lever"
     }
   ],
-  "updated_at": "2026-11-28T12:45:00+00:00",
-  "updated_by": "brain_auditor #313"
+  "updated_at": "2026-11-28T20:45:00Z",
+  "updated_by": "brain_auditor #315"
 }

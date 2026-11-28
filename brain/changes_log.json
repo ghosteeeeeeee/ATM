@@ -5305,5 +5305,27 @@
     "after": "evidence_note_313 + evidence_note_314",
     "rationale": "Fresh legs before 11-30 reads; atp default HOLD/NO-SHIP, rider cell-add still inert at mult 1.0",
     "impact": "Zero trading behavior; decision inputs current"
+  },
+  {
+    "timestamp": "2026-11-28T20:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Amended jup-atrsl-shadow-parity disposition: detector corrected to model STOP_TIGHTEN clamp (expected=min(fix,0.75)); ESCALATE write-path-sync CANCELLED (would undo CEO stop-tighten 0.75->1.50)",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "db-vs-raw-fix detector, disposition=KEEP+ESCALATE write-path sync, 59/70 read as drift",
+    "after": "clamp-aware expected=min(fix,STOP_TIGHTEN_MAX_PRICE_PCT) detector, escalation cancelled, re-check 12-01 zero corrected-diff -> KILL",
+    "rationale": "5/5 recent first-lines fix=1.50 db=0.75 = clamp working; PG post-ENFORCE 69/73 <=0.75; db_tp==fix_tp (SL-only clamp)",
+    "impact": "Prevents a money-path escalation that would re-loosen jup stops 2x on 12-01"
+  },
+  {
+    "timestamp": "2026-11-28T20:45:00Z",
+    "agent": "brain_auditor",
+    "change": "evidence_note_315 appended to amplify-atp-short-normal-cell (7d -0.22 FAIL, default HOLD/NO-SHIP stands) and amplify-rider-extreme-long-cell (all bars PASSING, inert at mult 1.0)",
+    "type": "data",
+    "file": "data/shadow_disposition.json",
+    "before": "evidence_note_314",
+    "after": "evidence_note_315",
+    "rationale": "Fresh pre-reads for the 11-30 formal cell reads",
+    "impact": "Data only, zero trading behavior"
   }
 ]

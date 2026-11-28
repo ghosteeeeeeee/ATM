@@ -12805,5 +12805,23 @@
         "aw +0.0619 / al -0.1054 -> breakeven 63.0% vs actual 55.4%"
       ]
     ]
+  },
+  {
+    "date": "2026-11-28T20:45:00Z",
+    "idea": "CLAMP-AWARE SHADOW DETECTORS: any stored-vs-computed parity stream must model every live transform between compute and store (clamps, ratchets, floors) or it generates false escalations",
+    "rationale": "jup-atrsl-shadow-parity flagged 59/70 'drift' (db 0.75 vs fix 1.50) for 25 days; #315 root-caused it as the CEO STOP_TIGHTEN clamp (ENFORCE=True, cap 0.75, sources include jup) — the ESCALATE leg would have re-loosened jup stops 2x and undone the tighten. Same class as the units guard (pnl_pct leverage landmine): a comparison that ignores an intervening transform reports the transform as a bug. Prior art pattern: 'Investigate' 2026-10-11 traced a pump-accel clamp vs constants the same way.",
+    "expected_impact": "Prevents wrong escalations on money-path dispositions; add one line to disposition pre-ship checklist: 'list transforms between compute and store before defining the diff detector'",
+    "category": "process/telemetry",
+    "status": "applied",
+    "risk": "low"
+  },
+  {
+    "date": "2026-11-28T20:45:00Z",
+    "idea": "FEE-EMPTY SIGNAL BOOK: 30d signal x direction cells with n>=15 and net-of-fee>0 = ZERO — only regime-scoped cells (atp NORMAL SHORT +0.66, rider EXTREME LONG +0.41, vb- HIGH SHORT +0.23) survive fees; surface 30d net-of-fee per signal in the weekly AMPLIFY packet so cell proposals stop being derived from gross numbers",
+    "rationale": "Measured fresh #315: every unscoped signal x direction book (n>=15) is fee-negative over 30d at fee=0.01247/trade; 14d only jup LONG/SHORT, rider LONG, pc+ LONG clear (thin +0.06..+0.22). Regime scoping is where edge lives — the AMPLIFY packet should show net-of-fee first so gross-positive/failing-fee cells (pump-chain- NORMAL LONG +0.15 gross / -0.24 net) are never proposed again. Telemetry only, no behavior change.",
+    "expected_impact": "Kills a recurring proposal class (gross-positive fee-negative cells); no trading impact",
+    "category": "telemetry",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
