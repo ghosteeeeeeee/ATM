@@ -35899,3 +35899,30 @@ BY: auto_1hr
 - atr-trend+ 14d loses in EXTREME (-0.35) and HIGH (-0.29), only NORMAL +0.18 — regime-block candidate if it keeps losing (n=10/8/2, not yet a kill)
 - ai-trader-auto 14d 4T 0% net -0.94 — CEO-driven lane, flagging only
 BY: auto_1hr
+
+## [2026-11-28 19:53] Hourly Analysis
+
+**Storm:** no storm (window-min -0.38% / at-run -0.28%) — both inside ±1.5 gate
+**Trades:** 1 closed last hour (PUMP SHORT atr-trend- profit-monster-trail +0.03 net, +1.58%) | 24h 13 closed (9W 4L) | 1 open (SOL SHORT jup_yolo_mirrored, SL 71.04 / TP 69.46)
+**PnL NET:** hour +$0.03 | 24h NET +$0.06 (gross +$0.20, fees $0.14, payoff 0.66, WR 69.2%) | 7d NET -$2.50 (108T) | 14d NET -$3.86 (234T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: no 0%-WR signal n>=3 last hour (1 close); continuum-trend+ 1T 0% n<3; atr-trend+ 24h 6T 50% net -0.23 (14d: EXTREME -0.35 / HIGH -0.29 / NORMAL +0.18 — regime-block candidate if it keeps losing, n=10/8/2, not yet a kill)
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 3/13 = 23.1% (<40%); tpsl_utils deployed; profit-monster-trail 8T net +0.25 dominant, atr_sl_hit -0.34, hard_max_loss -0.11, hard_tp +0.26
+- Boost: no signal passes all 3 gates (atr-trend+ 6T 50% fails WR+net; atr-trend- 3T 100% net +0.06 fails n<5; jup_yolo_mirrored 2T / pump-chain+ 1T n<5) — skipped, 0 boosts this hour
+- Arm rate: unarmed 5/13 = 38.5% <70%, WR 20.0% net -0.19 vs armed 8/13 100% net +0.25 — stall stack owns fix, NO new gate (surfaced only)
+- Frequency: 1/hr — under 20
+- Entry quality: 24h winners avg MAE 0.392% < 0.5% (max 0.749), losers 0.893%
+- Negative-hour streak: only +0.03 hours (13:00, 19:00) in 12h — no negative streak; already 0.25x
+
+**Open Questions:**
+- 24h NET +$0.06 (WR 69.2%) but payoff 0.66 <1.0 still caps it
+- 7d -$2.50, 14d -$3.86 — still drifting down
+- unarmed cohort net -0.19 vs armed +0.25 — stall stack fix still pending
+- atr-trend+ 14d loses EXTREME/HIGH, only NORMAL positive — regime-block candidate to watch
+- ai-trader-auto 14d 4T 0% net -0.94 — CEO-driven lane, flagging only
+BY: auto_1hr
