@@ -35978,3 +35978,29 @@ BY: auto_1hr
 - unarmed cohort net -0.19 vs armed +0.25 — stall stack fix still pending
 - atr-trend+ 14d loses EXTREME/HIGH, only NORMAL positive — regime-block candidate to watch
 BY: auto_1hr
+
+## [2026-11-28 22:55] Hourly Analysis
+
+**Storm:** no storm (window-min +0.00% / at-run +0.22%) — both inside ±1.5 gate
+**Trades:** 3 closed last hour (1W 2L: SOL jup_yolo_mirrored profit-monster-trail +0.08 net +0.06; LDO atr-trend- hard_max_loss -0.10; APT atr-trend- hard_max_loss -0.09) | 24h 16 closed (10W 6L) | 1 open (BTC SHORT continuum-osc-, SL 59931 / TP 58358)
+**PnL NET:** hour -$0.15 | 24h NET -$0.08 (gross +$0.09, fees $0.17, payoff 0.69, WR 62.5%) | 7d NET -$2.71 (110T) | 14d NET -$4.19 (236T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: no 0%-WR signal n>=3 in 24h (continuum-trend+ 1T 0% n<3); worst atr-trend+ 6T 50.0% net -0.23, atr-trend- 5T 60.0% net -0.15 → keep both (n too small, no regime-kill trigger)
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 3/16 = 18.75% (<40%); tpsl_utils deployed; hard_max_loss 3T net -0.32, profit-monster-trail 9T net +0.31 dominant
+- Boost: no signal passes all 3 gates (atr-trend+ 6T 50% fails WR+net; atr-trend- 5T 60% fails net -0.15; jup_yolo 3T / pump-chain 1T n<5) — 0 boosts
+- Arm rate: unarmed 7/16 = 43.75% <70%, WR 14.3% net -0.40 vs armed 9/16 100% net +0.31 — stall stack owns fix, NO new gate (surfaced only)
+- Frequency: 3/hr — under 20
+- Negative-hour streak: hour -$0.15 but no 3-consecutive negative hours; already 0.25x size-reduce
+
+**Open Questions:**
+- 24h NET flipped to -$0.08 (gross +$0.09, fees $0.17 eat it); payoff 0.69 <1.0 still caps
+- 7d -$2.71, 14d -$4.19 — drifting down
+- unarmed cohort net -0.40 vs armed +0.31 — stall stack fix still pending
+- both last-hour losses were hard_max_loss SHORTs (LDO/APT) — momentum-side entries at ~4% account loss, watch but n=2
+- atr-trend+ 14d still regime-block candidate (EXTREME/HIGH) — not yet a kill
+BY: auto_1hr
