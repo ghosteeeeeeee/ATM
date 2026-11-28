@@ -36004,3 +36004,28 @@ BY: auto_1hr
 - both last-hour losses were hard_max_loss SHORTs (LDO/APT) — momentum-side entries at ~4% account loss, watch but n=2
 - atr-trend+ 14d still regime-block candidate (EXTREME/HIGH) — not yet a kill
 BY: auto_1hr
+
+## [2026-11-28 23:54] Hourly Analysis
+
+**Storm:** no storm (window-min +0.00% / at-run +0.00%) — both inside ±1.5 gate
+**Trades:** 0 closed last hour | 24h 15 closed (9W 6L) | 2 open (BTC SHORT continuum-osc- SL 59931/TP 58358; GRASS SHORT atr-trend- SL 0.3556/TP 0.3453)
+**PnL NET:** hour $0.00 | 24h NET -$0.12 (gross +$0.04, fees $0.16, payoff 0.71, WR 60.0%) | 7d NET -$2.64 (109T) | 14d NET -$4.06 (235T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 0 closes last hour, no 0%-WR signal n>=3; continuum-trend+ 1T 0% n<3 (14d wins EXTREME/HIGH) → keep; atr-trend+ 5T 40% net -0.27 worst → n too small, regime-block candidate only
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 3/15 = 20% (<40%); tpsl_utils deployed; profit-monster-trail 8T net +0.27 dominant
+- Boost: no signal passes all 3 gates (jup_yolo 3T 100% net +0.13 fails n<5; pump-chain 1T; atr-trend+ 5T 40% fails WR+net) — 0 boosts this hour
+- Arm rate: unarmed 7/15 = 46.7% <70%, WR 14.3% net -0.40 vs armed 8/15 100% net +0.27 — stall stack owns fix, NO new gate
+- Frequency: 0/hr — under 20
+- Negative-hour streak: 22:00 -0.21 single, no 3-consecutive — already 0.25x size-reduce
+
+**Open Questions:**
+- 24h NET -$0.12 (WR 60.0%) but payoff 0.71 <1.0 still caps it
+- 7d -$2.64, 14d -$4.06 — drifting down
+- unarmed cohort net -0.40 vs armed +0.27 — stall stack fix still pending
+- atr-trend+ 14d still regime-block candidate (EXTREME/HIGH) — not yet a kill
+BY: auto_1hr
