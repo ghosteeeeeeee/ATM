@@ -35953,3 +35953,28 @@ BY: auto_1hr
 - atr-trend+ 14d loses EXTREME (-0.35, n=10) and HIGH (-0.29, n=8), only NORMAL +0.18 (n=2) — regime-block candidate if it keeps losing, not yet a kill
 - ai-trader-auto 14d 4T 0% net -0.94 — CEO-driven lane, flagging only
 BY: auto_1hr
+
+## [2026-11-28 21:55] Hourly Analysis
+
+**Storm:** no storm (window-min -0.17% / at-run -0.10%) — both inside ±1.5 gate
+**Trades:** 0 closed last hour | 24h 13 closed (9W 4L) | 1 open (SOL SHORT jup_yolo_mirrored, SL 70.93 / TP 69.46)
+**PnL NET:** hour $0.00 | 24h NET +$0.06 (gross +$0.20, fees $0.14, payoff 0.66, WR 69.2%) | 7d NET -$2.50 (108T) | 14d NET -$4.04 (233T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 0 closes last hour, no 0%-WR signal n>=3; continuum-trend+ 1T 0% n<3 (14d wins EXTREME/HIGH) → keep; atr-trend+ 6T 50% net -0.23 regime-block candidate only
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 3/13 = 23.1% (<40%); tpsl_utils deployed; profit-monster-trail 8T net +0.25 dominant
+- Boost: no signal passes all 3 gates (atr-trend+ 6T 50% fails WR+net; atr-trend- 3T 100% net +0.06 fails n<5; jup_yolo 2T / pump-chain+ 1T n<5) — 0 boosts this hour
+- Arm rate: unarmed 5/13 = 38.5% <70%, WR 20.0% net -0.19 vs armed 8/13 100% net +0.25 — stall stack owns fix, NO new gate
+- Frequency: 0/hr — under 20
+- Negative-hour streak: only +0.03 hours (13:00, 19:00) in 12h — no negative streak; already 0.25x
+
+**Open Questions:**
+- 24h NET +$0.06 (WR 69.2%) but payoff 0.66 <1.0 still caps it
+- 7d -$2.50, 14d -$4.04 — drifting down
+- unarmed cohort net -0.19 vs armed +0.25 — stall stack fix still pending
+- atr-trend+ 14d loses EXTREME/HIGH, only NORMAL positive — regime-block candidate to watch
+BY: auto_1hr
