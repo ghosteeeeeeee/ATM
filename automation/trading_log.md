@@ -36238,3 +36238,29 @@ BY: auto_1hr
 - atr-trend- 6T 50% net -$0.26 24h — regime-block candidate, not a kill
 - new BTC LONG jup_yolo_mirrored just opened (mirrored SHORT-signal family firing LONG on BTC) — n=0 closed, watch
 BY: auto_1hr
+
+## [2026-11-29 08:56] Hourly Analysis
+
+**Storm:** no storm (window-min -1.37% / at-run -1.14%) — both inside ±1.5 gate
+**Trades:** 1 closed last hour (BTC jup_yolo_mirrored LONG atr_sl_hit -0.16 net, -6.53%) | 24h 13 closed (6W 7L) | 0 open
+**PnL NET:** hour -$0.16 | 24h NET -$0.69 (gross -$0.54, fees $0.15, payoff 0.37, WR 46.2%) | 7d NET -$3.02 (109T) | 14d NET -$4.39 (237T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 1 close last hour, no 0%-WR signal n>=3 (jup_yolo_mirrored 1T 0% n<3; atr-trend- 6T 50% net -0.26 not 0%) → keep all
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 3/13 = 23.1% (<40%); tpsl_utils deployed; profit-monster-trail 6T net +0.18 dominant; hard_max_loss 2T net -0.21 worst
+- Boost: no signal passes all 3 gates (atr-trend- 6T 50% fails WR>55 + net -0.26; jup_yolo_mirrored 4T n<5; rest n<5) — 0 boosts
+- Arm rate: unarmed 7/13 = 53.8% <70%, WR 0.0% net -0.87 vs armed 6/13 100% net +0.18 — stall stack owns fix, NO new gate (surfaced only)
+- Frequency: 1/hr — under 20
+- Negative-hour streak: 05 -0.18, 06 -0.20 = 2 consecutive (07 had 0 closes, breaks streak), 08 -0.16 — not 3; already 0.25x size-reduce
+
+**Open Questions:**
+- payoff 0.37 <1.0 caps the KPI; 24h NET -$0.69
+- 7d -$3.02, 14d -$4.39 — drifting down
+- unarmed cohort WR 0% net -0.87 vs armed +0.18 — stall stack fix still pending
+- BTC jup_yolo_mirrored LONG -6.53% account in one hour (mirrored family firing LONG) — n=4 50% net -0.25 24h, watch
+- atr-trend- 6T 50% net -$0.26 24h — regime-block candidate, not a kill
+BY: auto_1hr
