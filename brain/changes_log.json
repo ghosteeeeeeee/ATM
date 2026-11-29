@@ -5327,5 +5327,16 @@
     "after": "evidence_note_315",
     "rationale": "Fresh pre-reads for the 11-30 formal cell reads",
     "impact": "Data only, zero trading behavior"
+  },
+  {
+    "timestamp": "2026-11-29T01:04:36Z",
+    "agent": "brain_auditor",
+    "change": "Audit #316: ATR_TREND_WRONG_SIDE_BLOCK — block atr-trend- SHORT vs low-conf LONG_BIAS coin_regime (mirror shadow)",
+    "type": "config",
+    "file": "hermes_constants.py + decider_run.py",
+    "before": "no coin_regime gate (stamp read-only)",
+    "after": "ATR_TREND_WRONG_SIDE_BLOCK_ENABLED=True, REGIME_CONF_MAX=60; exec gate pre-execute_trade; LONG mirror log-only",
+    "rationale": "watchdog wrong-side LDO/APT; 14d blocked 19T -0.94 vs kept +0.04 fisher p=0.005; 30d p=0.024; within-HIGH holds; conf>=60 carve-out +0.09/75%",
+    "impact": "avoid ~0.90/14d atr-trend- bleed; kills 5/23 small winners (+0.22); inert while hotset empty"
   }
 ]

@@ -6644,6 +6644,47 @@ def run(dry_run=False):
         except ImportError:
             pass
 
+        # ── atr-trend wrong-side regime block (brain_auditor #316, 2026-11-29) ──
+        # Block atr-trend- SHORT against low-conf LONG_BIAS coin regime. Watchdog
+        # pattern: LDO #17156 conf16 / APT #17157 conf45 hard_max_loss shorts while
+        # coin regime printed LONG_BIAS — winning side was LONG. 14d: blocked 19T
+        # 5W -$0.94 vs kept 25T 72%WR +$0.04 (fisher p=0.005); 30d same-sign
+        # (p=0.024). conf>=60 opposite-regime is profitable (+$0.09/75%) and stays
+        # open. LONG mirror (atr-trend+ vs SHORT_BIAS): n=8-9T < 20 bar → LOG-ONLY
+        # shadow, does not block. Fail-open if coin_regime stamp missing.
+        # Revert: ATR_TREND_WRONG_SIDE_BLOCK_ENABLED=False in constants.
+        try:
+            from hermes_constants import (
+                ATR_TREND_WRONG_SIDE_BLOCK_ENABLED,
+                ATR_TREND_WRONG_SIDE_REGIME_CONF_MAX,
+            )
+        except ImportError:
+            ATR_TREND_WRONG_SIDE_BLOCK_ENABLED = False
+        if ATR_TREND_WRONG_SIDE_BLOCK_ENABLED:
+            _atrws_st = f"{sig.get('signal_type') or ''} {source or ''}"
+            _atrws_dir = direction.upper()
+            if ('atr-trend' in _atrws_st or 'atr_trend' in _atrws_st) and _atrws_dir in ('SHORT', 'LONG'):
+                _atrws_cr = (_exec_meta or {}).get('coin_regime')
+                _atrws_crc = (_exec_meta or {}).get('coin_regime_conf')
+                _atrws_wrong = (
+                    (_atrws_dir == 'SHORT' and _atrws_cr == 'LONG_BIAS') or
+                    (_atrws_dir == 'LONG' and _atrws_cr == 'SHORT_BIAS')
+                )
+                try:
+                    _atrws_crc_f = float(_atrws_crc) if _atrws_crc is not None else None
+                except (TypeError, ValueError):
+                    _atrws_crc_f = None
+                if (_atrws_wrong and _atrws_crc_f is not None
+                        and _atrws_crc_f < ATR_TREND_WRONG_SIDE_REGIME_CONF_MAX):
+                    if _atrws_dir == 'SHORT':
+                        log(f'  🚫 [ATR-TREND-WRONG-SIDE] {token} {_atrws_dir} BLOCKED — coin_regime={_atrws_cr} conf={_atrws_crc_f:.0f} < {ATR_TREND_WRONG_SIDE_REGIME_CONF_MAX} (fading own regime; 14d blocked 19T -$0.94)')
+                        if sig_id:
+                            release_signal_claim(sig_id, 'SKIPPED', reason='post-claim block: ATR-TREND-WRONG-SIDE low-conf opposite coin_regime')
+                        skipped += 1
+                        continue
+                    # LONG mirror: n=8-9T < 20 sample bar — log-only shadow
+                    log(f'  👁️ [ATR-TREND-WRONG-SIDE-SHADOW] {token} {_atrws_dir} WOULD-BLOCK — coin_regime={_atrws_cr} conf={_atrws_crc_f:.0f} (mirror n<20, not enforced)')
+
         success, msg = execute_trade(
             token, direction, price, confidence, source,
             signal_type=sig.get('signal_type', ''),

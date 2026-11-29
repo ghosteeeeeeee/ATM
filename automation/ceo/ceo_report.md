@@ -2077,3 +2077,21 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Numbers: 24h 15T -0.10 60.0% | 7d 114T -1.49 55.3%
 ### Findings: disk 88% WARN (repeated 14:55Z, >=85% threshold) — only real alert; 3 decision items due 11-29 (tape-at-remeasure, high-long-displacement joint read, be-arm-peak read — brain_auditor, no action this run). Rotating Q (coin_tracker signals this week): 0 in 7d (0 rows signal ILIKE coin/tracker/wyckoff/accum).
 ### Recommendation: watch disk (cleanup before 90%); delegate coin_tracker signal build at weekly deep run — none actionable now.
+
+## CEO Status — 20261128T193842Z
+### Health: pipeline=active (run started 19:39:01Z, timer fired on schedule) guardian=active open_pos=1
+### Numbers: 24h 13T +0.20 69.2% | 7d 108T -1.23 58.3%
+### Findings: clean — no overdue control-tower items, no new error classes; disk 88% used (3rd consecutive WARN, 15G free). 7d WR 58.3% sits just under the ~59.2% breakeven-with-fees line — the -1.23 is payoff asymmetry, not entry quality (matches #304 RR 1.45x read). Rotating Q (28 % 14 = 1, "What's the PnL?"): 24h green, 7d mildly negative, no single cell driving it.
+### Recommendation: none — monitor disk; log to kanban if it crosses 90%.
+
+## CEO Status — 20261128T233843Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 15T +0.04 60.0% | 7d 109T -1.35 57.8%
+### Findings: disk 88% WARN repeated; repeated mark_signal_executed/rollback/hotset death-band log noise; rotating Q (coin tracker signals this week) = 0 closed in 7d.
+### Recommendation: trim disk below 85% and delegate a coin_tracker phase-transition signal build to signal_analyst; no trade-side action (24h green, open POS aligned).
+
+## CEO Status — 20261129T033843Z
+### Health: pipeline=OK (timer tick 03:39Z exit 0, inactive-between-ticks by design) guardian=active open_pos=2
+### Numbers: 24h 11T -0.27 54.5% | 7d 110T -1.27 59.1%
+### Findings: rotating Q "new signals this week" = 0 (no new live signal files since 11-23, only a weight boost) — below the 1/week bar; alerts: disk 87% repeated, hotset 0 entries (gate fail-open, already noted in CURRENT.md)
+### Recommendation: queue signal_analyst for one new signal build in the weekly deep run; disk cleanup if 87% persists.

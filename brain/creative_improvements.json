@@ -12823,5 +12823,32 @@
     "category": "telemetry",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-11-29T01:04:36Z",
+    "idea": "Gate-shadow armed-profile clone-hunt: walk CONFLUENCE/CTX-blocked brain/gate_shadow.db events with +0.40% arm test + pm_trail exit",
+    "rationale": "pm_trail only positive exit engine (+24k vs hard_max -32k); ARMED live 88.9% vs NEVER 15.2%; 129k blocked events have no arm-profile walk",
+    "expected_impact": "1+ source×direction cells for notional mult or confluence waiver",
+    "category": "amplify/clone-hunt",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-11-29T04:52:00Z",
+    "idea": "Gate-ladder attribution leaderboard — last-killer tag per pre-hotset signal, daily top binding-constraint table",
+    "rationale": "Run #317 cycle: 5 combo_keys -> 3 pre-filter -> 0 hotset, each death attributable only by raw-log reading (RR-HARD R:R 0.48, SHORT-RSI-CEILING RSI 79.9, VOL-FLOOR <0.30%). D6 Friday gate-reduction has blocks:trades baseline but no 'which gate binds' surface.",
+    "expected_impact": "names the binding constraint for gate-reduction rulings; zero trading behavior",
+    "category": "telemetry",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-11-29T04:52:00Z",
+    "idea": "Structural-NEVER census as watchdog steer — surface recovery_replay NEVER% when rolling 3d >30%",
+    "rationale": "48h NEVER 40% (4/10, 100% atr-trend stall class) vs 17.5% baseline; watchdog sees PnL but not recoverability; the never-recover class is the one no entry filter targets.",
+    "expected_impact": "leading indicator for wrong-side/stall regimes before PnL shows it",
+    "category": "telemetry",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

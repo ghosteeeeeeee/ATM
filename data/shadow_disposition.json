@@ -2592,7 +2592,14 @@
         "units": "pnl_usdt"
       },
       "updated": "2026-11-28T16:45:19Z",
-      "notes": "evidence_note_315 (2026-11-28 20:45Z): 30d 20T 75.0% gross +0.66 net-of-fee +0.41 arm 70.0% — all bars PASSING (7d 7T +0.31, 14d 19T +0.79, same-sign). Cell-add remains inert while WINNER_CELL_SIZE_MULT=1.0; mult re-raise CEO-gated. No change to read posture for 11-30."
+      "notes": "evidence_note_315 (2026-11-28 20:45Z): 30d 20T 75.0% gross +0.66 net-of-fee +0.41 arm 70.0% — all bars PASSING (7d 7T +0.31, 14d 19T +0.79, same-sign). Cell-add remains inert while WINNER_CELL_SIZE_MULT=1.0; mult re-raise CEO-gated. No change to read posture for 11-30.",
+      "evidence_notes": [
+        {
+          "at": "2026-11-29T01:04:56Z",
+          "by": "brain_auditor #316",
+          "text": "7d PASSING pace: 7T +0.31 gross +0.22 net WR 100% (30d 20T +0.66 +0.41 WR 75%). Formal read due 11-30; mult still inert at 1.0."
+        }
+      ]
     },
     {
       "id": "amplify-vbo-short-killreview",
@@ -2631,7 +2638,14 @@
         "units": "pnl_usdt net-of-fee 0.01247"
       },
       "updated": "2026-11-28T16:45:19Z",
-      "notes": "evidence_note_315 (2026-11-28 20:45Z): 30d 27T 44.4% gross +1.00 net-of-fee +0.66 arm 44.4% — bars unchanged. 7d leg 3T -0.22 FAIL same-sign; 14d 6T +0.36. Weekly trajectory still decaying (#314: 7d -0.26 -> #315 -0.22). Default HOLD/NO-SHIP at 11-30 stands unless 7d recovers above 0 before deadline."
+      "notes": "evidence_note_315 (2026-11-28 20:45Z): 30d 27T 44.4% gross +1.00 net-of-fee +0.66 arm 44.4% — bars unchanged. 7d leg 3T -0.22 FAIL same-sign; 14d 6T +0.36. Weekly trajectory still decaying (#314: 7d -0.26 -> #315 -0.22). Default HOLD/NO-SHIP at 11-30 stands unless 7d recovers above 0 before deadline.",
+      "evidence_notes": [
+        {
+          "at": "2026-11-29T01:04:56Z",
+          "by": "brain_auditor #316",
+          "text": "7d still FAIL: 3T -0.22 WR 33.3% (30d 27T +1.00 gross +0.66 net, WR 44.4%). Default HOLD/NO-SHIP stands into the 11-30 formal read."
+        }
+      ]
     },
     {
       "id": "entry-hl-entry-invariant",
@@ -3084,8 +3098,23 @@
       "threshold": "n=15 < 20-trade bar TODAY -> INSUFFICIENT, monitor only. Block EXTREME for r2v2-long3 only if 30d n>=20 AND all three windows same-sign negative AND winner-kill of the EXTREME wins <=20% of 30d winners (units guard pnl_usdt). Re-measure at deadline.",
       "default": "NO CHANGE",
       "not_a_duplicate_of": "its validated NORMAL cell was dropped this run (dead cell) - this is the EXTREME cell, a different lever"
+    },
+    {
+      "id": "amplify-gatesearm-profile-clonehunt",
+      "stream": "amplify",
+      "kind": "amplify",
+      "disposition": "open",
+      "status": "open",
+      "deadline": "2026-12-06T00:00:00Z",
+      "created_by": "brain_auditor #316",
+      "created_at": "2026-11-29T01:04:56Z",
+      "type": "clone-hunt",
+      "desc": "Type-c clone-hunt: counterfactual-walk CONFLUENCE + CTX-GATE blocked events in brain/gate_shadow.db (129,491 events) using the +0.40% arm test (30x5m, same rules as contrarian_outcome_join) and pm_trail exit. Rationale: shadow EXIT A/B shows pm_trail +24,439 vs hard_max -32,163 (trail-or-nothing); live ARMED 63T 88.9% +2.85 vs NEVER 46T 15.2% -4.20 (7d) — blocked setups that WOULD arm are the conversion candidates. NOT a duplicate of win-side-capture (exit-param walk on live winners) or jup-short-walk (single-signal live conversion).",
+      "measurement": "For each closed gate_shadow event (gate in CONFLUENCE/CTX-GATE, closed=1): entry=OPEN first closed 5m candle >= blocked_at, walk 30x5m, WIN if +0.40% favorable before -0.40% adverse (arm test); for winners, apply pm_trail exit rules on 1m. Aggregate by gate x direction x source. Units: price-move % only, or pnl_usdt via amount_usdt — NEVER mix with leveraged pnl_pct (units guard #193). Independent unit = token|direction (tok_n), not event row (pseudo-replication warning in gate_shadow.py header).",
+      "threshold": "SHIP candidate only if ALL: (i) n>=20 decided token|direction walks; (ii) arm-rate >=50%; (iii) pm_trail net-of-fee >0 (fee 0.01247/trade); (iv) 7d/14d/30d same-sign; (v) fk <=20% of live winners same window. Else NO-SHIP with numbers.",
+      "evidence_note_316": "Proposal emitted per AMPLIFY run mandate. n>=10 net-of-fee>0 cells this run = only atp NORMAL SHORT +0.66 (OWNED, 7d FAILING) and rider EXTREME LONG +0.41 (OWNED due 11-30) — no NEW cell cleared the bar; vb- HIGH SHORT VALIDATED but NORMAL/EXTREME widen both fail (n=2 -0.23 / n=16 -0.40). Clone-hunt is the only compliant new offense."
     }
   ],
-  "updated_at": "2026-11-28T20:45:00Z",
-  "updated_by": "brain_auditor #315"
+  "updated_at": "2026-11-29T01:04:56Z",
+  "updated_by": "brain_auditor #316"
 }

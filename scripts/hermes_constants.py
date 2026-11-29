@@ -4809,6 +4809,24 @@ ATR_TREND_ACCEL_CONF_FLOOR = 50           # floor
 ATR_TREND_ACCEL_CROSS_LOOKBACK_MIN = 10   # minutes of 1m history scanned for the cross
 ATR_TREND_ACCEL_CONF_BONUS_MULT = 1.5     # ATR% >= thr*1.5 at the cross earns CONF_BONUS
 
+# ── atr-trend wrong-side regime block (brain_auditor #316, 2026-11-29) ────────
+# Block atr-trend- SHORT when the coin's own 15m regime prints LONG_BIAS with
+# conf < ATR_TREND_WRONG_SIDE_REGIME_CONF_MAX — low-conf fade of the coin's own
+# regime = wrong side (watchdog 2026-11-29: LDO #17156 conf16 / APT #17157 conf45
+# both hard_max_loss while coin regime was LONG_BIAS — winning side was LONG).
+# 14d: blocked 19T 5W -$0.94 vs kept 25T 72% WR +$0.04 (fisher p=0.005)
+# 30d: blocked 30T 13W -$0.87 vs kept 36T 72% WR +$0.04 (p=0.024)
+# conf>=60 wrong-side is +$0.09/75% WR — NOT blocked. Within-HIGH split holds
+# (blocked -$0.47 vs kept +$0.18) → not a vol-regime confounder. coin_regime is
+# stamped read-only from hotset.json (decider_run.py exec-meta stamp) — 0 nulls
+# /92 atr-trend rows 30d. Scope: ENFORCE atr-trend- SHORT only (atr-trend+ mirror
+# is 8-9T blocked -$0.19..-$0.28/14-30d = under the 20T bar → log-only shadow in
+# decider_run). Also matches underscore 'atr_trend' form for position_manager
+# parity. Fail-open if stamp missing (hotset empty → all NEUTRAL → inert).
+# Revert: set ATR_TREND_WRONG_SIDE_BLOCK_ENABLED = False.
+ATR_TREND_WRONG_SIDE_BLOCK_ENABLED = True
+ATR_TREND_WRONG_SIDE_REGIME_CONF_MAX = 60
+
 # ── ATR-Trend Exit Trial — ride_it wiring, SHIPPED OFF ─────────────────────────
 # Flag sits with its atr_trend_accel family; the conditional wiring block below
 # runs AFTER PROFIT_MONSTER_BYPASS_SIGNALS (line 2262) and SIGNAL_EXIT_CONFIG

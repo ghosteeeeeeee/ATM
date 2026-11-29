@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-11-28T16:45:19.554252+00:00
-registry: 169 entries (open=41)
+# Shadow disposition report — 2026-11-29T01:04:56.953203+00:00
+registry: 170 entries (open=42)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -121,10 +121,12 @@ registry: 169 entries (open=41)
 - DONE tape-at-long-remeasure-1129: CLOSED AS NOISE (early read #314, due 11-29): ship-review bar n>=150 FAILS — stamped LONG-AT closed trades: 14d n=24, 30d n=128 (both <150). net<0 holds (14d -0.68 / 30d -3.55) and arm% depressed (45.8/41.4) but without n the threshold's 'Else close as noise' branch fires. LONG_NEUTRAL_BLOCK already gates AT/Below in NEUTRAL regimes; this residual non-NEUTRAL cohort is too thin to instrument. Prior art: disposition cited [method] two-prop z / #191 tape stamp — no new session-brain hit needed for a no-ship. Re-open only if stamped n reaches >=150 with net<0 same-sign AND z>=1.96. (2026-11-28T16:45:01Z)
 - OPEN amplify-pcfade-windowfix-repromote-review: deadline=2026-12-02T00:00:00Z | (no parseable source)
 - OPEN long-rsi-floor30-shadow: deadline=2026-11-30T00:00:00Z | (no parseable source)
+  -> DECISION DUE within 24h for long-rsi-floor30-shadow
 - OPEN hl-copy-plus-shadow: deadline=2026-11-30T00:00:00Z | (no parseable source)
+  -> DECISION DUE within 24h for hl-copy-plus-shadow
 - OPEN hotset-pin-approved-shadow: deadline=2026-12-01T00:00:00Z | (no parseable source)
 - OPEN amplify-pumpchain-normal-short-early: deadline=2026-12-02T00:00:00Z | (no parseable source)
-- OPEN kill-line-shadow-enforce: deadline=2026-12-03T00:00:00Z | data/kill_line_shadow.jsonl: 9812 rows, 0.0d | brain/kill_line_registry.json: 636 rows, 9.1d
+- OPEN kill-line-shadow-enforce: deadline=2026-12-03T00:00:00Z | data/kill_line_shadow.jsonl: 10208 rows, 0.0d | brain/kill_line_registry.json: 636 rows, 9.4d
 - DONE amplify-rider-fade-threshold-walk: ? (?)
 - DONE amplify-jup-long-blocked-clonehunt: NO SHIP — walk executed 2026-11-23T04:44Z (brain_auditor #291). Bars: (i) n=41 PASS | (ii) walk net +0.13 < +0.50 FAIL | (iii) fk=100% FAIL (every live-winner token-day also in blocked set — token-day unit wrong for multi-fire/day jup; see side-find) | (iv) only CONTINUUM-BLOCK n>=5 net>0 FAIL (need >=2 gates) | (v) split-half H1 +0.27 / H2 -0.13 FAIL. Provenance suspect CONFIRMED: pre-walk would_win 68.3% vs 5m-walk 53.8% same 41 events (gate_shadow would_win inflated +14.5pp vs candle truth). Result: brain/analysis/jup_long_blocked_walk_result.json. Do NOT re-propose without gate_shadow would_win audit + event-level (not token-day) unit. (?)
 - OPEN stop-family-entry-filter-shadow: deadline=2026-12-01T00:00:00Z | (no parseable source)
@@ -147,8 +149,10 @@ registry: 169 entries (open=41)
 - DONE r2-drawdown-tier-wiring: WIRE-IT (2026-11-23)
 - DONE arm-rate-control-tower: BUILD (2026-11-23)
 - OPEN amplify-rider-extreme-long-cell: deadline=2026-11-30T00:00:00Z | (no parseable source)
+  -> DECISION DUE within 24h for amplify-rider-extreme-long-cell
 - OPEN amplify-vbo-short-killreview: deadline=2026-12-07T00:00:00Z | (no parseable source)
 - OPEN amplify-atp-short-normal-cell: deadline=2026-11-30T00:00:00Z | (no parseable source)
+  -> DECISION DUE within 24h for amplify-atp-short-normal-cell
 - DONE entry-hl-entry-invariant: SHIPPED 2026-11-25 brain_auditor #297 (1 day early): writers identified — position_manager.py 4 UPDATE sites rewrote entry_price alone (main _set_cols path ~3030 + 3 entry=0 backfills); hl-sync-guardian.py 0.1% gate let hl_entry_price move while entry stayed stale; guardian flip INSERT + continuum_trader INSERT wrote entry only. FIX: every writer now pairs entry_price+hl_entry_price in the same statement; guardian always-syncs both from HL fill. py_compile PASS, invariant self-check PASS, guardian restarted 00:54Z. Retro-census: 30d big-div=5 (4 ai-trader BTC + 1 vb-), all-time=872 historical. No single-writer module chosen — paired-statement invariant instead (multiple writers exist by design: PM, guardian, brain INSERT); pairing makes disagreement structurally impossible at each write site. Prior art: [🧠 ai-trader live trades 2026-10-15] fill vs signal 0.5% slippage note. (2026-11-25T00:58:42Z)
 - OPEN amplify-stale-block-bleed5: deadline=2026-12-01T00:00:00Z | (no parseable source)
 - OPEN amplify-mfe-giveback-armed-lossers-scope: deadline=2026-12-08T00:00:00Z | (no parseable source)
@@ -170,3 +174,4 @@ registry: 169 entries (open=41)
 - OPEN zscore-long-gate-deadcode: deadline=2026-12-05T00:00:00Z | (no parseable source)
 - OPEN amplify-prearm-deadline-20m-shadow: deadline=2026-12-12T00:00:00Z | (no parseable source)
 - OPEN monitor-r2v2-extreme-cell: deadline=2026-12-20T00:00:00Z | (no parseable source)
+- OPEN amplify-gatesearm-profile-clonehunt: deadline=2026-12-06T00:00:00Z | (no parseable source)
