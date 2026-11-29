@@ -36107,3 +36107,29 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -0.45 vs armed +0.17 — stall stack fix still pending
 - atr-trend+ 14d still regime-block candidate (EXTREME/HIGH) — not yet a kill
 BY: auto_1hr
+
+## [2026-11-29 03:54] Hourly Analysis
+
+**Storm:** no storm (window-min -0.10% / at-run -0.03%) — both inside ±1.5 gate
+**Trades:** 2 closed last hour (HYPER atr-trend- profit-monster-trail +0.02 gross / +0.01 net +0.53%; SYRUP atr-trend- atr_sl_hit -0.11 gross / -0.12 net -3.04%) | 24h 11 closed (6W 5L) | 2 open (BTC SHORT continuum-osc- SL 59603/TP 58358; SOL SHORT jup_yolo_mirrored SL 70.76/TP 69.26)
+**PnL NET:** hour -$0.11 | 24h NET -$0.39 (gross -$0.27, fees $0.12, payoff 0.40, WR 54.5%) | 7d NET -$2.51 (110T) | 14d NET -$4.18 (236T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 2 closes last hour, no 0%-WR signal n>=3 (continuum-trend+ 1T 0% n<3; atr-trend+ 2T 50% n<3; atr-trend- 6T 50% net -0.26 not 0%) → keep all
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 3/11 = 27.3% (<40%); tpsl_utils deployed; profit-monster-trail 6T net +0.18 dominant; hard_max_loss 2T net -0.21 worst
+- Boost: no signal passes all 3 gates (atr-trend- 6T 50% fails WR>55 + net -0.26; jup_yolo 2T n<5; atr-trend+ 2T n<5) — 0 boosts
+- Arm rate: unarmed 5/11 = 45.5% <70%, WR 0.0% net -0.57 vs armed 6/11 100% net +0.18 — stall stack owns fix, NO new gate (surfaced only)
+- Frequency: 2/hr — under 20
+- Negative-hour streak: 22:00 -0.21, 00:00 +0.03, 02:00 -0.10, 03:00 +0.01 — no 3-consecutive; already 0.25x size-reduce
+- Entry quality: winners MAE 0.353% (max 0.749) — low adverse excursion OK; losers MAE 0.872%
+
+**Open Questions:**
+- payoff 0.40 <1.0 still caps the KPI; 24h NET -$0.39
+- 7d -$2.51, 14d -$4.18 — 14d drifting down
+- unarmed cohort WR 0% net -0.57 vs armed +0.18 — stall stack fix still pending
+- atr-trend+ / atr-trend- both net-negative 24h; atr-trend+ still regime-block candidate (EXTREME/HIGH) 14d — not yet a kill
+BY: auto_1hr
