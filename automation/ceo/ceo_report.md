@@ -2095,3 +2095,9 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Numbers: 24h 11T -0.27 54.5% | 7d 110T -1.27 59.1%
 ### Findings: rotating Q "new signals this week" = 0 (no new live signal files since 11-23, only a weight boost) — below the 1/week bar; alerts: disk 87% repeated, hotset 0 entries (gate fail-open, already noted in CURRENT.md)
 ### Recommendation: queue signal_analyst for one new signal build in the weekly deep run; disk cleanup if 87% persists.
+
+## CEO Status — 20261129T073843Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 12T -0.39 50.0% | 7d 113T -1.61 57.5%
+### Findings: disk 87% WARN 4th consecutive (15G free); rotating Q (29%14=1 "Which signal is worst?") = atr-trend- SHORT 20T -0.56 WR 50.0% (7d worst, n>=3) — but prior audit already scoped it: 30d -0.60 fails no kill (fk14 20.3% > 20% bar, EXTREME cell owned by 12-10 read) → no new kill target. atr-trend+ LONG 18T -0.19 at 61.1% WR = payoff asymmetry, not entry quality. Control tower: 4 items due 11-30, none overdue.
+### Recommendation: none — monitor disk toward 90%.

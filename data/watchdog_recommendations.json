@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T07:10:57.310068+00:00",
+  "timestamp": "2026-11-29T07:40:57.361710+00:00",
   "steers": [],
   "portfolio_health": "good",
   "regime": {
@@ -14,7 +14,7 @@
     "linreg_alignment": 0.5,
     "wyckoff_phase": "UNKNOWN",
     "market_phase": "CALM",
-    "trend_quality": "STRONG_DOWN"
+    "trend_quality": "STRONG_UP"
   },
   "open_count": 0
 }
