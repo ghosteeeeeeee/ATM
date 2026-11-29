@@ -5382,5 +5382,49 @@
     "after": "config_changes_why_not recorded",
     "rationale": "rule 3 requires a why-not when a run proposes nothing",
     "impact": "no cells promoted; jup NORMAL LONG +0.19 fails the #312 re-add bar (+0.50)"
+  },
+  {
+    "timestamp": "2026-11-29T21:10:00Z",
+    "agent": "brain_auditor",
+    "change": "Closed stop-family-entry-filter-shadow as NO-SHIP via offline 5-bar counterfactual (all bars FAIL: n 62-77<100, saved -0.52..+0.37<+1.00, p 0.15-0.73, fk 42-53%, halves opposite) — no collector needed",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "open, COLLECTOR NOT FOUND (#303)",
+    "after": "done, verdict NO-SHIP with evidence_note_320",
+    "rationale": "bar was unmeasurable only because nobody computed it offline; inputs live in _signal_metadata",
+    "impact": "zero trading behavior; removes 12-01 action-owed; provenance for offline-bar-first practice"
+  },
+  {
+    "timestamp": "2026-11-29T21:10:00Z",
+    "agent": "brain_auditor",
+    "change": "hl-copy-plus-shadow log-location fix: evidence is in logs/hl-copy.log (416 lines/33 tokens), NOT logs/pipeline.log (0)",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "registry said pipeline.log",
+    "after": "evidence_note_320 records actual path + cohort (30d 18T -0.33; since-11-16 n=6 net 0.00; no revert cell)",
+    "rationale": "11-30 adjudication would have read 0 lines as dead collector",
+    "impact": "zero trading behavior; corrects an adjudication landmine"
+  },
+  {
+    "timestamp": "2026-11-29T21:10:00Z",
+    "agent": "brain_auditor",
+    "change": "long-rsi-floor30-shadow pre-read note: collector alive (153+191 lines, 12 tokens), RSI source = compute_rsi(5m) at detect = NOT in trade metadata (naive rsi_exec join yields 1 trade; token-day join is correct)",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "no join-field note",
+    "after": "evidence_note_320 with field warning",
+    "rationale": "prevent wrong-field join at 11-30 adjudication",
+    "impact": "zero trading behavior"
+  },
+  {
+    "timestamp": "2026-11-29T21:10:00Z",
+    "agent": "brain_auditor",
+    "change": "Collector integrity sweep of all 11 open shadow entries (grep -F across live logs + 4 archives); linreg-fade noted zero-in-current-rotation",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "unverified",
+    "after": "evidence_note_320 on linreg-fade entry",
+    "rationale": "measurement integrity sweep",
+    "impact": "zero trading behavior"
   }
 ]

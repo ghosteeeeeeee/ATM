@@ -2107,3 +2107,15 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Numbers: 24h 15T -0.55 46.7% | 7d 110T -1.80 58.2%
 ### Findings: 7d worst = ai-trader-auto LONG 2T -0.82 (0% WR, n=2 tiny) and ai-trader-pending SHORT 2T -0.37; larger cells atr-trend- SHORT 17T -0.35 (58.8% WR, payoff issue not entry) and r2v2-long3 LONG 3T -0.31. Disk 88% WARN repeated 4x; alerts otherwise momentum-block noise.
 ### Recommendation: none — ai-trader bleed (manual/auto) remains the standing CEO-owed item; disk cleanup worth scheduling.
+
+## CEO Status — 20261129T153845Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 15T -0.56 46.7% | 7d 109T -1.93 58.7%
+### Findings: 24h/7d PnL negative; losses dominated by never-armed chop class (CURRENT.md: 7d never-armed = 95.6% of gross loss, armed +2.11) — structural, owned by 12-01 stop-family read; disk 88% WARN repeating hourly; no errors beyond disk + benign TOK-OVERRIDE log repeats.
+### Recommendation: Clean disk before it hits 90% (recurring WARN since 10:55 UTC); no trading change — chop-bleed remedy already queued 12-01.
+
+## CEO Status — 20261129T193846Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 16T -0.81 37.5% | 7d 110T -2.18 57.3%
+### Findings: Proactive Q (PnL): both windows negative — 24h WR 37.5% on 16T drives -0.81, 7d still -2.18 despite 57.3% WR (asymmetric losses, never-armed chop class per prior runs); disk 88% WARN recurring; atr-trend- freq-deviation shadow alert (2.05x baseline).
+### Recommendation: Disk cleanup before 90% — no trading change; 12-01 stop-family read already owns the chop bleed.

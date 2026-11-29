@@ -1,17 +1,16 @@
-# Signal Research — 2026-11-29 08:18 UTC
+# Signal Research — 2026-11-29 20:18 UTC
 
 ## Hypotheses Tested
 
 | Pattern | Tokens | Trades | WR | Avg PnL | Verdict |
 |---------|--------|--------|-----|---------|--------|
-| bollinger_squeeze | 20 | 1002 | 70.3% | +0.7405% | ✅ PASS |
-| volume_breakout | 20 | 310 | 0.0% | +0.0000% | ❌ FAIL |
-| consecutive_3_candles | 16 | 65 | 0.0% | +0.0000% | ❌ FAIL |
+| bollinger_squeeze | 20 | 1009 | 69.3% | +0.7251% | ✅ PASS |
+| volume_breakout | 20 | 314 | 0.0% | +0.0000% | ❌ FAIL |
+| consecutive_3_candles | 16 | 66 | 0.0% | +0.0000% | ❌ FAIL |
 
 ## Candidates Generated
 
-- `bollinger_squeeze_long_candidate.py` — bollinger_squeeze LONG (WR=56.5%, 430 trades)
-- `bollinger_squeeze_short_candidate.py` — bollinger_squeeze SHORT (WR=80.6%, 572 trades)
+- `bollinger_squeeze_short_candidate.py` — bollinger_squeeze SHORT (WR=79.9%, 587 trades)
 
 ## Next Steps
 

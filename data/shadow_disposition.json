@@ -465,7 +465,12 @@
       "evidence": "CEO 20261108T230547Z Q3: the waiver is single-type confluence scope and CANNOT rescue linreg-fade- (it died at a DIFFERENT blocker = the floor); 16.6:1 floor-pass-vs-rescue math; BANANA floor logic holds; this is the real storm-short spring for the 489-block class",
       "notes": "log-only shadow; floor stays 45 for everyone else; waiver's RSI>=35 clause being corrected to >=45 to remove the dead-text contradiction | COUNTING RULE (review 2026-11-09): rows with rsi<35 are knife-dead (BANANA, global) — their line says 'can NEVER admit', exclude them from the n>=20 bar; [35,45) = hard-floor-stage admission only (soft-floor/1m knife downstream not evaluated by the shadow). | DEADLINE READ 2026-11-12 #250: EXTEND to 12-01, n=3/20 countable.",
       "revert": "LINREG_FADE_STORM_SHADOW = False (kills lines only; floor unchanged)",
-      "disposition": "EXTEND 2026-11-12 (audit #250 deadline read): DATA-STARVED, not refuted — 7 WOULD-ADMIT lines total (all 2026-11-10 storm window), 3 knife-excluded (rsi<35) => n=3 countable token-events vs n>=20 bar. Shadows only fire during storms (BTC 1h<=-1.5); 1 storm since ship. Default unchanged: stay blocked (floor 45 holds). Re-read 12-01 or after 3 more storms, whichever first."
+      "disposition": "EXTEND 2026-11-12 (audit #250 deadline read): DATA-STARVED, not refuted — 7 WOULD-ADMIT lines total (all 2026-11-10 storm window), 3 knife-excluded (rsi<35) => n=3 countable token-events vs n>=20 bar. Shadows only fire during storms (BTC 1h<=-1.5); 1 storm since ship. Default unchanged: stay blocked (floor 45 holds). Re-read 12-01 or after 3 more storms, whichever first.",
+      "evidence_note_320": {
+        "type": "collector sweep",
+        "note": "[LINREG-FADE-STORM-SHADOW] ZERO in current pipeline.log rotation (since 11-27) but present in all 3 archives (7/25/11 per window) — storm-conditional emitter, consistent with calm tape; re-check at the 12-01 read, do not assume dead."
+      },
+      "updated": "2026-11-29T21:05:00Z"
     },
     {
       "id": "storm-readiness-packet",
@@ -2063,7 +2068,15 @@
       "threshold": "token-day dedup join of WOULD-BLOCK cohort → enforce floor30 iff cohort net-of-fee negative AND WR<45% at n>=20 AND blocks <=5 potential winners/day (revert rule: <25 cohort ≥55% WR or >5 winners/day blocked)",
       "default_action": "keep floor 20",
       "evidence": "CEO 20261116T153048Z: RSI<25 LONG 10T 30% −0.41, 09-29 rationale flipped",
-      "notes": "log-only shadow; LONG_RSI_FLOOR stays 20. ADD-only flag LONG_RSI_FLOOR_SHADOW30=True (ENFORCE=False) — band [20,30) passes the live gate, would be blocked at floor 30."
+      "notes": "log-only shadow; LONG_RSI_FLOOR stays 20. ADD-only flag LONG_RSI_FLOOR_SHADOW30=True (ENFORCE=False) — band [20,30) passes the live gate, would be blocked at floor 30.",
+      "evidence_note_320": {
+        "type": "pre-adjudication read (due 11-30)",
+        "collector_status": "ALIVE — pipeline.log 153 lines (current rotation since 11-27), signal-compactor.log 191, trade-watchdog.log 17, prior archives 136 (11-19 file) and 186+ (11-27 file)",
+        "distinct_tokens": "current rotation 12 tokens (SOL 64, BTC 45, ACE 9, ADA 7, VIRTUAL/ENA 5...); prior archive >=10 (BTC CASHCAT ETH SOL SYRUP ZRO ...)",
+        "join_field_warning": "RSI source = compute_rsi(5m) at detect (signal_compactor.py:4996), NOT persisted per trade. A naive join on _signal_metadata.rsi_exec[20,30) returns only 1 trade/14d = WRONG FIELD. The registered token-day dedup join is the correct one.",
+        "recommendation": "proceed with token-day join at 11-30 adjudication; line counts are hourly-deduped per process (never line-count as n)."
+      },
+      "updated": "2026-11-29T21:05:00Z"
     },
     {
       "id": "hl-copy-plus-shadow",
@@ -2077,7 +2090,15 @@
       "default_action": "keep enabled until counterfactual reads",
       "evidence": "CEO 20261116T153048Z ranked action 2",
       "notes": "log-only shadow; HL_COPY_SIGNAL_PLUS_ENABLED stays True. ADD-only flag HL_COPY_PLUS_SHADOW=True (ENFORCE=False). 14d LONG 11T 18.2% WR -$0.33, HIGH 0% n=4. | #271 context for 11-30 adjudication: freq_deviation_shadow (hourly, consumer chain verified: error_alerts.md -> ceo_dashboard_api.get_error_alerts -> ceo_dashboard.html) shows hl_copy_trader OVER-fire sustained 3.73x baseline (0.167/h vs 0.045/h, n_cur=4 n_base=15) at 20:00Z; error_alerts logged 2.80x on 11-15 18:00 (24h dedup suppresses repeats). 14d all-dir 15T 26.7% -0.30 arm 33.3%; arm-axis vs rest fisher p=0.185 = NOT significant (pre-reg #194 arm-dampen bar fails). 24h 4 closes +0.03 of which 3 are <5s phantoms (COPY-STALE guard fired, log-only). Rate axis is ORTHOGONAL to the PLUS-LONG direction counterfactual — report BOTH at adjudication. | bypass removal APPROVED executed 2026-11-20 per CEO 20261120T002223Z; if still bleeding7d → flip HL_COPY_SIGNAL_PLUS/MINUS_ENABLED=False; feeds ugb-bypass-hole12-15",
-      "updated": "2026-11-20T01:11:53Z"
+      "updated": "2026-11-29T21:05:00Z",
+      "evidence_note_320": {
+        "type": "pre-adjudication catch (due 11-30)",
+        "location_fix": "registry says lines are in logs/pipeline.log — WRONG. Emitter is hl_copy_signal.py:60 print(), captured in logs/hl-copy.log: 416 lines / 33 distinct tokens since 11-16. pipeline.log = 0 hits (an 11-30 grep of pipeline.log alone would read as dead collector).",
+        "cohort_30d": "18T ALL LONG net '-0.33' WR 22.2% (fees ~0.22 -> net ~ -0.55) = n>=10 AND net-negative bar MET on the 30d window",
+        "cohort_since_shadow_1116": "6 LONG trades net 0.00 -> n=6 < n>=10 bar on the post-start window (window governs = ambiguity to state at adjudication)",
+        "revert_check": "regime cells 30d: EXTREME 9T 44.4% +0.07 / HIGH 6T 0% -0.22 / NORMAL 3T 0% -0.18 -> no regime >=55% WR n>=8 revert cell",
+        "recommendation": "adjudicate 11-30 stating which window governs; both readings so far point toward disable (owner CEO)."
+      }
     },
     {
       "id": "hotset-pin-approved-shadow",
@@ -2205,15 +2226,53 @@
       "id": "stop-family-entry-filter-shadow",
       "stream": "stop-family entry filter SHADOW — shadow-block direction=LONG on detect-time rsi_exec 55-70 / gap_pct 0.5-1.0 cells + exec-time RSI drift re-validation (CEO 20261120T002223Z Phase 2 sign-mover); sources: PG trades + signals_hermes_runtime rsi/gap fields",
       "kind": "shadow",
-      "status": "open",
+      "status": "done",
       "started": "2026-11-20",
       "deadline": "2026-12-01T00:00:00Z",
       "owner": "CEO",
       "threshold": "shadow-block entry when direction=LONG AND ((detect-time rsi_exec in [55,70]) OR (gap_pct in [0.5,1.0])) PLUS exec-time re-validation block if |exec_rsi - detect_rsi| > 10. Bar: n_blocked >=100 AND blocked cohort would-be net saved >= +$1.00/14d AND Fisher p<0.05 AND fk <=20% AND both 7d halves same-sign",
       "default_action": "NO-SHIP (bar set deliberately strict: #261 shows rsi/gap/momentum do NOT predict never-armed bleed; jup's rsi>=55 gate already failed Fisher p=0.379)",
       "evidence": "CEO 20261120T002223Z Phase2 sign-mover: cells rsi55-70 n=134 −$2.59, gap0.5-1 n=88 −$2.29, exec-drift median6.1pts 23/86>10",
-      "updated": "2026-11-20T01:11:53Z",
-      "disposition": "COLLECTOR NOT FOUND — flagged 2026-11-26 #303. Grep of scripts/ for the implementation this threshold describes (stop_family_entry / STOP-FAMILY-SHADOW / WOULD-BLOCK-SHADOW / the rsi_exec[55,70] and gap_pct[0.5,1.0] block predicate) returned ZERO hits; no log tag with 'BLOCK-SHADOW' exists in logs/pipeline.log. The threshold's evidence cells (rsi55-70 n=134 -$2.59, gap0.5-1 n=88 -$2.29, exec-drift median 6.1pts) are from agent-4's PG analysis, not from a running shadow. => the bar n_blocked>=100 is currently UNREACHABLE because nothing is counting. DEFAULT (NO-SHIP) unchanged and still correct. ACTION OWED by 12-01: owner CEO confirms whether the shadow was ever shipped; if not, either implement log-only collection (zero behavior) or close the entry as never-started. Do NOT let it reach its deadline silently — a bar that cannot be measured must not read as 'measured and failed'."
+      "updated": "2026-11-29T21:05:00Z",
+      "disposition": "COLLECTOR NOT FOUND — flagged 2026-11-26 #303. Grep of scripts/ for the implementation this threshold describes (stop_family_entry / STOP-FAMILY-SHADOW / WOULD-BLOCK-SHADOW / the rsi_exec[55,70] and gap_pct[0.5,1.0] block predicate) returned ZERO hits; no log tag with 'BLOCK-SHADOW' exists in logs/pipeline.log. The threshold's evidence cells (rsi55-70 n=134 -$2.59, gap0.5-1 n=88 -$2.29, exec-drift median 6.1pts) are from agent-4's PG analysis, not from a running shadow. => the bar n_blocked>=100 is currently UNREACHABLE because nothing is counting. DEFAULT (NO-SHIP) unchanged and still correct. ACTION OWED by 12-01: owner CEO confirms whether the shadow was ever shipped; if not, either implement log-only collection (zero behavior) or close the entry as never-started. Do NOT let it reach its deadline silently — a bar that cannot be measured must not read as 'measured and failed'.",
+      "evidence_note_320": {
+        "type": "offline counterfactual (no collector needed — every bar input is already in _signal_metadata)",
+        "method": "PG trades 14d, direction=LONG (n=129 with meta), predicate over rsi_exec/rsi_detect/gap_at_entry; fisher = blocked-WR vs kept-WR; fk = share of 14d LONG winners blocked; halves = last7d vs prior7d blocked-cohort net sign",
+        "A_rsi_exec_band_OR_gap": {
+          "n_blocked": 62,
+          "bar_n": "FAIL (<100)",
+          "saved": -0.52,
+          "bar_saved": "FAIL (<+$1.00; blocked cohort net POSITIVE)",
+          "fisher_p": 0.726,
+          "bar_p": "FAIL",
+          "fk_pct": 46.5,
+          "bar_fk": "FAIL (>20%)",
+          "halves": "-0.93 / +0.41 opposite",
+          "bar_halves": "FAIL",
+          "blocked_arm_rate_pct": 50.0
+        },
+        "B_rsi_detect_band_OR_gap": {
+          "n_blocked": 61,
+          "saved": 0.37,
+          "fisher_p": 0.22,
+          "fk_pct": 42.3,
+          "halves": "-0.15 / +0.52 opposite",
+          "blocked_arm_rate_pct": 41.0
+        },
+        "C_plus_exec_drift_gt10": {
+          "n_blocked": 77,
+          "saved": 0.33,
+          "fisher_p": 0.149,
+          "fk_pct": 53.5,
+          "halves": "-0.10 / +0.43 opposite",
+          "blocked_arm_rate_pct": 46.8
+        },
+        "verdict": "ALL 5 BARS FAIL on every variant -> NO-SHIP CONFIRMED. n_blocked is realized-trade count (a detector-level count could differ) but the other 4 bars fail independently of n.",
+        "prior_art": "#261 (same entry default_action): rsi/gap/momentum do NOT predict never-armed bleed; jup rsi>=55 gate fisher p=0.379.",
+        "citation": "[calwndar 2026-10-31] 'Shadow is working — it keeps saying the fences are right and the entries are wrong.'"
+      },
+      "verdict": "NO-SHIP (measured offline 2026-11-29 #320, all 5 bars FAIL; collector NOT needed — bar inputs live in trade metadata). Closed 2 days before the 12-01 deadline; CEO may re-open.",
+      "closed_by": "brain_auditor #320"
     },
     {
       "id": "ai-trader-pending-tag-split",
@@ -3142,6 +3201,6 @@
       "default": "KEEP"
     }
   ],
-  "updated_at": "2026-11-29T01:04:56Z",
-  "updated_by": "brain_auditor #316"
+  "updated_at": "2026-11-29T21:05:00Z",
+  "updated_by": "brain_auditor #320"
 }

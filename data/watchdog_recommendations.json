@@ -1,39 +1,29 @@
 {
-  "timestamp": "2026-11-29T19:11:02.942051+00:00",
+  "timestamp": "2026-11-29T20:41:03.431953+00:00",
   "steers": [
     {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: SYRUP + WLD",
-      "detail": "Both opened within 3 minutes. Correlation risk.",
+      "severity": "urgent",
+      "category": "health",
+      "title": "Losing streak: 12/20 recent trades lost",
+      "detail": "Win rate 40% over last 20 trades. Total PnL: -0.95 USDT. 11/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x5, hard_max_loss x3, cut-loser-CL-T1 x1.",
       "auto_executable": false,
       "id": "steer-001"
     }
   ],
-  "portfolio_health": "good",
+  "portfolio_health": "critical",
   "regime": {
-    "btc_15m": "LONG_BIAS",
+    "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "ABOVE",
+    "continuum": "AT",
     "volatility": "LOW",
-    "zscore_tier": "POS",
+    "zscore_tier": "STRONG_NEG",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
+    "acceleration_state": "FLAT",
     "volume_regime": "LOW",
-    "linreg_alignment": 1.0,
-    "wyckoff_phase": "MARKUP",
-    "market_phase": "CALM",
-    "trend_quality": "STRONG_UP"
+    "linreg_alignment": 0.5,
+    "wyckoff_phase": "UNKNOWN",
+    "market_phase": "RECOVERY",
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 2,
-  "deep_analysis": "BTC spent the day recovering from ~58.5k lows to 60.6k (+~3.5%), and continuum has held ABOVE EMA300 for 705 consecutive minutes (LEAN_BULL, MARKUP, STRONG_UP). The 5m aggregate is LONG_BIAS 92/128; the 15m scanner agrees (LONG_BIAS) while the 4h says SHORT_BIAS \u2014 the open book is aligned with the faster, currently-dominant signals (continuum + 15m), not the 4h lag. Flip rates last 24h: aggregate 16, BTC 15m 21 \u2014 both inside the normal p50 band (~19-20), not an anomaly; direction-flavored steers this cycle are condition-based on continuum/15m and must be re-tested next cycle.\n\nBoth open trades are LONG btc-pump-rider+ opened <30 min ago: SYRUP #17168 (entry 0.070273, -0.03% now, meta_rsi 56.3, vol EXTREME, conf 100) and WLD #17169 (entry 0.24553, -0.42% now, meta_rsi 43.3, vol HIGH, conf 54.8). Thesis intact: SYRUP ran +3.6% over the prior 2h before easing back to entry; WLD flat. Neither is up 2% (no BE/trail due), neither is 8h+ stale. Vol EXTREME is not a red flag for this family \u2014 btc-pump-rider in EXTREME is its best cell (14d 17T 14W +$0.62). Automated cluster steer stands: both opened within 3 min, correlated alt-long exposure \u2014 if BTC 1m loses continuum EMA300 (~60030) for 15-30m, treat them as one exit decision, not two.\n\n24h book: 15 closes, 7W (46.7%), -$0.56. Eight losers, both directions bleeding slightly (LONG 3/6, SHORT 4/9). The wrong-side pattern is clear on the SHORT cohort: atr-trend-/jup SHORTS entered as BTC ground higher (meta_rsi 61-78 on SYRUP/LDO/APT/SOL) and got squeezed \u2014 the winning side of those prints was LONG continuation after BTC reclaimed 60k, and we were not on it. The one large BTC LONG loss (-6.5%, jup_yolo, mfe~0) was the opposite failure: a chop entry that never armed, not a direction miss. Chop-bleed KPI (dollar share, unarm loss / all loss): 7d 80.9% ($4.46 of $5.51, null mfe losers 0/45), 14d 84.5% ($7.88 of $9.32) \u2014 near the 84.1/85.6 baseline, so ownership is still entry-quality, not exit giveback; same-day arm 40% (n=15) is a lagging companion per #196, not a tripwire breach.\n\nDead-signal checks: atr-trend- is still ENABLED with live traffic (17T/7d, -$0.35) \u2014 the wrong-side regime block (#316) shipped today, no re-action; ai-trader-auto 0/4 -$0.90 sits under AI_TRADER_ENABLED=False (CEO 2026-10-19) \u2014 disabled by design, stale window, no action. Measured-refuted mid-band steer stays withdrawn.",
-  "regime_context": "Multi-timeframe split, short/medium agree on long:\n- Continuum 1m: ABOVE EMA300 for 705 bars (~11.7h), price 60627 vs EMA300 ~60043, LEAN_BULL, MARKUP, STRONG_UP, zscore POS, velocity SLOW, volume LOW \u2014 grinding up on light volume, acceleration has been NEGATIVE intermittently (caution, not a flip).\n- 5m regime aggregate: LONG_BIAS 92 / NEUTRAL 34 / SHORT_BIAS 2 (128 scanned); BTC own regime LONG_BIAS conf 91.2 +1.32%/16c.\n- 15m scanner: LONG_BIAS (last dump 19:00 UTC). 4h scanner: SHORT_BIAS \u2014 the conflict source; state which source any direction claim comes from.\n- Flip rate 24h: aggregate 16, BTC 15m 21 (baseline p50 ~19-20; \u226526 = p95 unstable, <6 = real trend tape \u2014 neither applies).\n- Auto-trader scorecard still labels CHOP/BRACKET (long 15 / short -55) \u2014 its own by-regime shows CHOP longs -$0.60 lifetime, shorts +$0.63; consistent with 'long the trend, don't fade it' only when continuum confirms, which it currently does for the open book.\n- Portfolio: 2/6 slots, both long, unrealized ~0. In-market exposure 55.7% (24h). Directional risk is alt-long vs a BTC that is above EMA300 but low-volume \u2014 one BTC dump correlates both opens (cluster steer).",
-  "pattern_alerts": "VERIFIED (PostgreSQL, meta_rsi only \u2014 entry_rsi_14 never used):\n\n1) SHORT-INTO-RALLY squeeze (24h, n=4 relevant): atr-trend- SYRUP meta_rsi 77.8 -$0.11, LDO 61.0 -$0.10, APT 62.8 -$0.09, jup SOL 75.0 -$0.16 \u2014 all exit=atr_sl/hard_max as BTC advanced 58.5k\u219260.6k. Winning side: LONG continuation (btc-pump-rider XPL/BABY both trailed positive; aggregate LONG_BIAS 92). Why we weren't on it: fade signals kept firing on overbought RSI while the 15m/continuum tape stayed long \u2014 the wrong-side block (#316, shipped 2026-11-29) targets exactly this cell for low-conf atr-trend- fades; monitor, do not re-propose.\n\n2) Chop-entry never-armed LONG (24h, n=1 large): jup_yolo BTC LONG meta_rsi 50.9, mfe~0, -6.52% (-$0.15), exit=atr_sl_hit. Winning side: the same BTC long taken after the 11:00-14:00 recovery above EMA300 (continuum consecutive_above was building), or simply no trade in the pre-reclaim chop. Entry quality, not direction.\n\n3) Chop-bleed share KPI (dollar measure): 7d 80.9% (unarm $4.46 / all loss $5.51; null mfe losers 0/45), 14d 84.5% ($7.88/$9.32) vs baseline 84.1/85.6 \u2014 stable, entry-quality ownership, NOT \u226592 deteriorating and NOT \u226470 exit-ownership. Same-day arm 40% (15 closes) quoted as lagging companion only (#196).\n\n4) Family table 7d worst: ai-trader-auto 0/4 -$0.90 (AI_TRADER_ENABLED=False \u2014 disabled by design 2026-10-19, stale window, NO action), ai-trader-pending 0/3 -$0.48 (watch live status before any flag), atr-trend- 17T 10W -$0.35 (enabled, live \u2014 wrong-side block shipped today), r2v2-long3 3T 1W -$0.31, btc-pump-rider+ 12T 10W +$0.27 and pump-chain+ 7T 5W +$0.46 are the current winners \u2014 open book is in the winning family.\n\n5) No measured-refuted steer is being re-issued this cycle. Mid-band 45-64 LONG block stays WITHDRAWN (brain_auditor #139).",
-  "agent_timestamp": "2026-11-29T19:17:34.120120+00:00",
-  "agent_pick": {
-    "coin": "JUP",
-    "direction": "LONG",
-    "watchlist_only": true,
-    "note": "AI_TRADER_ENABLED=False \u2014 will NOT execute"
-  }
+  "open_count": 0
 }

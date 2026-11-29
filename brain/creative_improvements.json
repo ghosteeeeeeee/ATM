@@ -12890,5 +12890,32 @@
     "risk": "none",
     "agent": "brain_auditor",
     "run": 319
+  },
+  {
+    "date": "2026-11-29T21:10:00Z",
+    "idea": "Offline-bar-first disposition protocol: every new shadow disposition registers WITH its 5-bar counterfactual computed from stored trade metadata (when the predicate is derivable); the collector is commissioned only for detection-time-only predicates",
+    "rationale": "stop-family bar was unmeasurable for 3 days (#303) yet fully computable offline — this run closed it same-day with 0 code shipped. Two of 11 open entries also had wrong-path log references.",
+    "expected_impact": "kills the 'bar that cannot be measured' class; zero-behavior, minutes per disposition",
+    "category": "measurement integrity",
+    "status": "shipped-as-practice",
+    "risk": "low"
+  },
+  {
+    "date": "2026-11-29T21:10:00Z",
+    "idea": "Registry log_path field for log-based shadows (verified by a sweep: grep -F, both live logs + archives)",
+    "rationale": "hl-copy-plus emits to logs/hl-copy.log; registry says pipeline.log — adjudication would have read 0 lines as 'dead'. Verified 11/11 open shadow entries this run.",
+    "expected_impact": "prevents false collector-death verdicts at adjudication",
+    "category": "measurement integrity",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-11-29T21:10:00Z",
+    "idea": "Do NOT ship a BTC-tape direction gate (pre-registered refutation)",
+    "rationale": "30d cells show tape position does not predict LONG outcomes (BELOW best, AT worst); 4h alignment inverted. Would block winners (+0.58/7d LONG-BELOW).",
+    "expected_impact": "avoided a loser gate; documented so it is not re-proposed",
+    "category": "entry sniper",
+    "status": "refuted-with-data",
+    "risk": "n/a"
   }
 ]
