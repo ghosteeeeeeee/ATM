@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-11-29T20:41:03.431953+00:00",
+  "timestamp": "2026-11-29T21:41:04.094590+00:00",
   "steers": [
     {
       "severity": "urgent",
       "category": "health",
       "title": "Losing streak: 12/20 recent trades lost",
-      "detail": "Win rate 40% over last 20 trades. Total PnL: -0.95 USDT. 11/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x5, hard_max_loss x3, cut-loser-CL-T1 x1.",
+      "detail": "Win rate 40% over last 20 trades. Total PnL: -0.95 USDT. 11/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x5, hard_max_loss x3, hard_sl x1.",
       "auto_executable": false,
       "id": "steer-001"
     }
@@ -14,14 +14,14 @@
   "regime": {
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "AT",
-    "volatility": "LOW",
+    "continuum": "BELOW",
+    "volatility": "NORMAL",
     "zscore_tier": "STRONG_NEG",
-    "velocity_state": "SLOW",
-    "acceleration_state": "FLAT",
-    "volume_regime": "LOW",
-    "linreg_alignment": 0.5,
-    "wyckoff_phase": "UNKNOWN",
+    "velocity_state": "FALLING",
+    "acceleration_state": "NEGATIVE",
+    "volume_regime": "NORMAL",
+    "linreg_alignment": 0.75,
+    "wyckoff_phase": "MARKDOWN",
     "market_phase": "RECOVERY",
     "trend_quality": "STRONG_DOWN"
   },

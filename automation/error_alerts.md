@@ -6425,3 +6425,9 @@
 
 ## Error Alerts — 2026-11-29 20:55 UTC
 - **[WARN]** (health_monitor): `disk`: disk 88% used (>= 85%)
+
+## Error Alerts — 2026-11-29 21:40 UTC
+- **REPEATED** (3x): `Nov N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] CASHCAT TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-11-29 21:55 UTC
+- **[WARN]** (health_monitor): `disk`: disk 88% used (>= 85%)
