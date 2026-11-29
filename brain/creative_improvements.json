@@ -12850,5 +12850,23 @@
     "category": "telemetry",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-11-29T08:44:43Z",
+    "idea": "eval-manualsl-giveback-census: 1m candle-walk UGB-PT counterfactual on ai-trader manual_sl_hit losers with MFE>=0.40",
+    "rationale": "manual_sl is 100% ai-trader which sits in PROFIT_MONSTER_BYPASS — UGB-PT (+85pp/30d backtest on non-bypass) structurally never applies. 14d reached_arm half gave back avg MFE 0.91% to -1.14 net (9T); BTC #17066/#17067 rode +1.42/+1.30% to -0.41 each. The atr_sl leg of this question was measured and closed thin; the manual_sl leg is 3x bigger and unmeasured.",
+    "expected_impact": "if cf bars pass (>= +$0.50/30d, fk<20%, same-sign): CEO consult for a shadow giveback guard on ai-trader exits; if fail: NO-SHIP, closes the question permanently",
+    "category": "exit sniper",
+    "status": "registered",
+    "risk": "low (zero-behavior measurement; live change is CEO-gated)"
+  },
+  {
+    "date": "2026-11-29T08:44:43Z",
+    "idea": "REFUTED-WITH-DATA: block jup_yolo LONG when metadata says SHORT_BIAS",
+    "rationale": "5/5 14d jup LONG losers were HIGH-regime, 4/5 carried meta SHORT_BIAS — looked like a clean wrong-side pattern. Counterfactual: blocking meta_SHORT post-11-03 kills 10 winners netting +0.83 while the meta_SHORT cohort nets +0.01 (16T). Would block winners to save nothing.",
+    "expected_impact": "n/a — NOT proposed",
+    "category": "entry filter",
+    "status": "rejected",
+    "risk": "n/a"
   }
 ]

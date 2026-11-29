@@ -3113,6 +3113,22 @@
       "measurement": "For each closed gate_shadow event (gate in CONFLUENCE/CTX-GATE, closed=1): entry=OPEN first closed 5m candle >= blocked_at, walk 30x5m, WIN if +0.40% favorable before -0.40% adverse (arm test); for winners, apply pm_trail exit rules on 1m. Aggregate by gate x direction x source. Units: price-move % only, or pnl_usdt via amount_usdt — NEVER mix with leveraged pnl_pct (units guard #193). Independent unit = token|direction (tok_n), not event row (pseudo-replication warning in gate_shadow.py header).",
       "threshold": "SHIP candidate only if ALL: (i) n>=20 decided token|direction walks; (ii) arm-rate >=50%; (iii) pm_trail net-of-fee >0 (fee 0.01247/trade); (iv) 7d/14d/30d same-sign; (v) fk <=20% of live winners same window. Else NO-SHIP with numbers.",
       "evidence_note_316": "Proposal emitted per AMPLIFY run mandate. n>=10 net-of-fee>0 cells this run = only atp NORMAL SHORT +0.66 (OWNED, 7d FAILING) and rider EXTREME LONG +0.41 (OWNED due 11-30) — no NEW cell cleared the bar; vb- HIGH SHORT VALIDATED but NORMAL/EXTREME widen both fail (n=2 -0.23 / n=16 -0.40). Clone-hunt is the only compliant new offense."
+    },
+    {
+      "id": "eval-manualsl-giveback-census",
+      "kind": "eval",
+      "status": "open",
+      "deadline": "2026-12-05T00:00:00Z",
+      "created_by": "brain_auditor #318",
+      "desc": "1m candle-walk UGB-PT counterfactual on ai-trader manual_sl_hit losers that reached arm (MFE>=0.40). UGB-PT never applies to ai-trader (in PROFIT_MONSTER_BYPASS_SIGNALS by design) and amplify-ugb-bypass-armgap (done 11-18) measured ONLY the atr_sl_hit leg (30d n=6 net -0.33, thin, closed). The manual_sl leg was never measured and is 3x bigger.",
+      "rationale": "manual_sl_hit is the #3 pure-loss exit engine: 14d 18T 0%WR -2.18 / 30d 29T 0%WR -3.51 (ai-trader-pending 14T -1.28 + ai-trader-auto 4T -0.90). Split 14d: reached_arm 9T avg MFE 0.91 net -1.14 vs never_arm 9T avg MFE 0.07 net -1.04 — the reached_arm half gave back +0.91% avg peak to a loss; giveback guard is structurally applicable. Session prior art: [ai-trader watchdog recs, 2026-10-06, OLD] 'manual trades are penalizing ai-trader'; [ugb_pt exit, 2026-10-31] PM-trail/SL interaction bugs on BTC. Not owned by amplify-mfe-giveback-armed-lossers-scope (explicitly excludes CEO trades) nor ugb-bypass-armgap (atr_sl leg only, closed).",
+      "measurement": "PG: status=closed AND exit_reason='manual_sl_hit' AND mfe_pct>=0.40 AND signal LIKE 'ai-trader%' over 30d; 1m candle walk from mfe_price applying UGB-PT rule (exit at peak - UGB_PT_DISTANCE_PCT); delta = walk pnl_usdt vs realized (amount_usdt-weighted, pnl_usdt units ONLY — units rule). SHIP bars pre-registered: cf_net >= +$0.50/30d AND fk<20% AND 30d same-sign; else NO-SHIP. Zero behavior until CEO consult (ai-trader SL = CEO-set levels per standing directive).",
+      "evidence": "2026-11-29 #318: 14d manual_sl split reached_arm 9T -1.14 / never_arm 9T -1.04; 30d 29T -3.51 0%WR; ai-trader in PROFIT_MONSTER_BYPASS (hermes_constants.py:2356) so PM trail + UGB-PT structurally skip it; 7 ai-trader losers 14d with MFE>=0.5 sum -1.11 incl. BTC #17066/#17067 MFE 1.42/1.30 -> manual_sl -0.41 each (full giveback).",
+      "not_a_duplicate_of": [
+        "amplify-ugb-bypass-armgap",
+        "amplify-mfe-giveback-armed-lossers-scope",
+        "amplify-capture-leaderboard-giveback"
+      ]
     }
   ],
   "updated_at": "2026-11-29T01:04:56Z",

@@ -5338,5 +5338,16 @@
     "after": "ATR_TREND_WRONG_SIDE_BLOCK_ENABLED=True, REGIME_CONF_MAX=60; exec gate pre-execute_trade; LONG mirror log-only",
     "rationale": "watchdog wrong-side LDO/APT; 14d blocked 19T -0.94 vs kept +0.04 fisher p=0.005; 30d p=0.024; within-HIGH holds; conf>=60 carve-out +0.09/75%",
     "impact": "avoid ~0.90/14d atr-trend- bleed; kills 5/23 small winners (+0.22); inert while hotset empty"
+  },
+  {
+    "timestamp": "2026-11-29T08:44:43Z",
+    "agent": "brain_auditor",
+    "change": "Audit #318: registered eval-manualsl-giveback-census (12-05, zero-behavior) + audit_recommendations/creative_improvements written; 0 trading-constant changes",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "no manual_sl giveback eval entry",
+    "after": "eval-manualsl-giveback-census open, bars pre-registered",
+    "rationale": "manual_sl leg of bypass-armgap never measured; 30d 29T -3.51 0%WR, reached_arm half avg MFE 0.91 gave back to loss",
+    "impact": "measurement only; live change CEO-gated"
   }
 ]
