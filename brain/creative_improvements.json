@@ -12868,5 +12868,27 @@
     "category": "entry filter",
     "status": "rejected",
     "risk": "n/a"
+  },
+  {
+    "date": "2026-11-29T12:57:09Z",
+    "idea": "ATR_TREND_WRONG_SIDE realized-counterfactual KPI + day-1 baseline",
+    "rationale": "#316 shipped the wrong-side gate 2026-11-29 01:04Z on a p=0.005 backtest but registered no measurement item. Shipped brain/analysis/atrws_blocked_counterfactual.py (--selfcheck PASS, 4 outcome branches) and disposition atrws-block-counterfactual-read due 12-06. Day-1 replay n=3: WIN MNT (mfe 0.789, never adverse) / LOSS CHIP (mfe 0.234 mae 1.401) / AMBIG FOGO (armed 0.735 then stopped 1.471) = would-win 33.3%, same direction as the 26-43% backtest WR. Pre-registered bar: FLIP-CANDIDATE at n>=10 AND >=50%; default KEEP; never auto-revert.",
+    "expected_impact": "catches a gate edge inversion within ~7 days instead of never",
+    "category": "gate verification",
+    "status": "shipped",
+    "risk": "low",
+    "agent": "brain_auditor",
+    "run": 319
+  },
+  {
+    "date": "2026-11-29T12:57:09Z",
+    "idea": "Arm-tripwire CLEARED — report the shape change, not just the flag",
+    "rationale": "Pre-reg #265: LONG arm<50 AND SHORT arm>55 both met -> CEO flag, no auto-config. Now neither leg is met (7d LONG 58.2% / SHORT 48.4%), so the flag can stand down — but 14d both legs are <50% (48.0/44.3), so the defect generalized from a LONG-specific deficit to a book-wide arm deficit. Reporting both halves stops the CEO chasing a dead flag while naming the real residual.",
+    "expected_impact": "one stale CEO flag closed, one real residual named",
+    "category": "signal quality",
+    "status": "reported",
+    "risk": "none",
+    "agent": "brain_auditor",
+    "run": 319
   }
 ]

@@ -5349,5 +5349,38 @@
     "after": "eval-manualsl-giveback-census open, bars pre-registered",
     "rationale": "manual_sl leg of bypass-armgap never measured; 30d 29T -3.51 0%WR, reached_arm half avg MFE 0.91 gave back to loss",
     "impact": "measurement only; live change CEO-gated"
+  },
+  {
+    "timestamp": "2026-11-29T12:57:09Z",
+    "agent": "brain_auditor",
+    "type": "meta",
+    "change": "Audit #319: shipped brain/analysis/atrws_blocked_counterfactual.py (realized counterfactual for ATR_TREND_WRONG_SIDE_BLOCK, --selfcheck PASS) + registered disposition atrws-block-counterfactual-read due 2026-12-06",
+    "file": "brain/analysis/atrws_blocked_counterfactual.py",
+    "before": "#316 gate had no measurement item (backtest-only)",
+    "after": "report script + pre-registered bar FLIP at n>=10 AND would-win>=50%, default KEEP",
+    "rationale": "Every live gate needs a realized-impact read; the LDO/APT wrong-side class is recurring (3 blocks on day 1)",
+    "impact": "zero trading behavior; gate inversion detectable within ~7 days"
+  },
+  {
+    "timestamp": "2026-11-29T12:57:09Z",
+    "agent": "brain_auditor",
+    "type": "data",
+    "change": "Audit #319: contrarian_outcome_join.py + floor_admit_outcome_join.py re-ran unconditionally (mandate) — contrarian flip 47.6% n=3182 DO-NOT blanket; floor p=0.857 NO EDGE route CLOSED",
+    "file": "data/contrarian_outcome_join.json",
+    "before": "prior-run timestamps",
+    "after": "2026-11-29T12:32Z both",
+    "rationale": "stale joins poison flip numbers (22h stale incident runs #192/#193)",
+    "impact": "0 config change; pc-|BELOW 70.5% n=95 still holds"
+  },
+  {
+    "timestamp": "2026-11-29T12:57:09Z",
+    "agent": "brain_auditor",
+    "type": "meta",
+    "change": "Audit #319: AMPLIFY light screen 0 NEW proposals (7 n>=10 net>0 30d cells all claimed/in-flight/decayed/below-bar; n=5-9 net>=0.50 EMPTY) — why-not logged; FORMAL WEEKLY due 11-30",
+    "file": "brain/audit_recommendations.json",
+    "before": "-",
+    "after": "config_changes_why_not recorded",
+    "rationale": "rule 3 requires a why-not when a run proposes nothing",
+    "impact": "no cells promoted; jup NORMAL LONG +0.19 fails the #312 re-add bar (+0.50)"
   }
 ]

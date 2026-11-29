@@ -3129,6 +3129,17 @@
         "amplify-mfe-giveback-armed-lossers-scope",
         "amplify-capture-leaderboard-giveback"
       ]
+    },
+    {
+      "id": "atrws-block-counterfactual-read",
+      "kind": "eval",
+      "status": "open",
+      "deadline": "2026-12-06T00:00:00Z",
+      "created_by": "brain_auditor #319",
+      "created_at": "2026-11-29T12:50:00Z",
+      "note": "#316 shipped ATR_TREND_WRONG_SIDE_BLOCK 2026-11-29 01:04Z with a backtest (blocked 14d 19T 5W -$0.94 / 30d 30T 13W -$0.87, fisher p=0.005/0.024) but registered NO measurement item. This is it. Run `python3 brain/analysis/atrws_blocked_counterfactual.py` (--selfcheck first). BAR: FLIP-CANDIDATE at n>=10 blocked events AND blocked-cohort would-win >=50%; default KEEP at every n; never auto-revert — a flip goes to the CEO. DAY-1 baseline (2026-11-29 12:50Z): n=3, WIN=1 (MNT mfe 0.789, never adverse) LOSS=1 (CHIP mfe 0.234/mae 1.401) AMBIG=1 (FOGO armed 0.735 then stopped 1.471) = would-win 33.3%, same direction as the backtest. Re-run each audit until n>=10.",
+      "measurement": "brain/analysis/atrws_blocked_counterfactual.py",
+      "default": "KEEP"
     }
   ],
   "updated_at": "2026-11-29T01:04:56Z",
