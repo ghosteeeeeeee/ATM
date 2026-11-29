@@ -36636,3 +36636,30 @@ BY: auto_1hr
 - jup_yolo_mirrored 2T 0% net -$0.34 — watch (n<3, no kill)
 - 3 open trades all slightly red (-0.09% to -0.26%)
 BY: auto_1hr
+
+## [2026-11-29 23:58] Hourly Analysis
+
+**Storm:** no storm (window-min -0.26% / at-run +1.09%) — BTC pumping but under +1.5 gate
+**Trades:** 3 closed last hour (3W 0L: SOL jup_yolo_mirrored +0.12 net, SAGA atr-trend+ +0.04 net, JUP pump-chain+ -0.00 net) | 24h 16 closed (8W 8L) | 1 open (COMP atr-trend+ +1.19%)
+**PnL NET:** hour +$0.16 | 24h NET -$0.69 (gross -$0.50, fees $0.19, payoff 0.40, WR 50.0%) | 7d NET -$3.14 (110T) | 14d NET -$4.32 (224T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 3 closes last hour all wins → no 0%-WR n>=3 candidate (jup_yolo_mirrored 24h 33.3% not 0%; atr-trend- 66.7%) → keep all
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 3/16 = 18.8% (<40%); tpsl_utils deployed; profit-monster-trail 7T net +0.24 dominant; atr_sl_hit 3T net -0.46 worst
+- Boost: no signal passes all 3 gates (atr-trend- 66.7% but net -0.08 fails >$0.05; btc-pump-rider+ 50% fails WR; atr-trend+ n=2<5; rest n<5) — 0 boosts
+- Arm rate: unarmed 7/16 = 43.8% <70%, WR 0.0% net -0.89 vs armed 9/16 88.9% net +0.20 — stall stack owns fix, NO new gate (surfaced only)
+- Frequency: 3/hr — under 20
+- Negative-hour streak: 19:00 (-0.21) then 22:00 (+0.01), 23:00 (+0.19) — not 3 consecutive; already 0.25x size-reduce
+- Entry quality: winners MAE avg 0.382% (max 0.749) OK; losers MAE avg 0.644%
+
+**Open Questions:**
+- payoff 0.40 <1.0 caps the KPI; 24h NET -$0.69 (50% WR — coin-flip WR with payoff<1 still bleeds)
+- 7d -$3.14, 14d -$4.32 — drifting down
+- unarmed cohort WR 0% net -0.89 vs armed +0.20 — stall stack fix still pending
+- 14d: atr-trend- 56.4% WR net -$1.07 (payoff bleed, regime-block candidate); btc-pump-rider+ 66.7% WR net -$0.09; jup_yolo_mirrored 77.8% WR net +0.37 (24h dip is noise)
+- BTC at-run +1.09% — fresh pump forming, below storm gate
+BY: auto_1hr
