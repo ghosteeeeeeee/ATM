@@ -36987,3 +36987,31 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -$0.45 vs armed +$0.37 — stall stack fix still pending
 - 14d watch: atr-trend- 39T 56.4% WR net -$1.07 (regime-block candidate: EXTREME 8T 37.5% net -0.61 worst)
 BY: auto_1hr
+
+## [2026-11-30 12:59] Hourly Analysis
+
+**Storm:** no storm (window-min -1.06% / at-run +0.39%)
+
+**Trades:** 2 closed last hour (0W 2L) | 24h 14 closed (7W 7L) | 1 open (BTC jup_yolo_mirrored LONG +0.77%)
+**PnL NET:** hour -$0.18 (gross -$0.16, fees $0.02) | 24h NET -$0.28 (gross -$0.12, fees $0.16, payoff 0.79, WR 50.0%) | 7d NET -$2.62 (109T) | 14d NET -$4.35 (231T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 2 closes last hour (atr-trend+ 0% n=1, continuation+ 0% n=1) → no 0%-WR n>=3 candidate (24h: btc-pump-rider+ 40% n=5 not 0%)
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/14 = 14.3% (<40%); tpsl_utils deployed; profit-monster-trail 6T net +0.31 dominant; hard_max_loss 3T net -0.30 worst
+- Boost: only n>=5 signal btc-pump-rider+ (5T, 40.0% WR, net -0.28, 5 tokens) fails WR>55% AND net>0.05 → 0 boosts
+- ARM-BOOST-SHADOW (log-only, no action): btc-pump-rider+ arm=61.8% n=34 armed_net=+1.31; bb-squeeze+ arm=80.5% n=41 armed_net=+0.53 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 6/14 = 42.9% <70% but WR 0.0% net -$0.63 vs armed 8/14 87.5% net +$0.35 — surfaced only; stall stack owns fix, NO new gate
+- Frequency: 2/hr — under 20
+- Negative-hour streak: 01 -0.11, 02 +0.02, 03 +0.03, 07 -0.11, 11 +0.03, 12 -0.18 → not 3 consecutive; already 0.25x size-reduce
+- Entry quality: MAE metadata absent this batch (NULL) — not assessed
+
+**Open Questions:**
+- payoff 0.79 <1.0 caps the KPI; 24h NET -$0.28 (WR 50.0%)
+- 7d -$2.62, 14d -$4.35 — drifting down
+- unarmed cohort WR 0% net -$0.63 vs armed +$0.35 — stall stack fix still pending
+- 14d watch: atr-trend- 39T 56.4% WR net -$1.07 (regime-block candidate: EXTREME 8T 37.5% net -0.61 worst)
+BY: auto_1hr
