@@ -36744,3 +36744,30 @@ BY: auto_1hr
 - 14d watch: atr-trend- 39T 56.4% WR net -$1.07 (regime-block candidate); ai-trader-pending 24T 33.3% net -$0.82
 - storm packet counterfactual +$1.23 positive but waiver entry already CLOSED KEEP-SHADOW — no enforce path open
 BY: auto_1hr
+
+## [2026-11-30 03:58] Hourly Analysis
+
+**Storm:** no storm (window-min -0.34% / at-run -0.01%, rolling-60m 5-min window-peak)
+
+**Trades:** 3 closed last hour (2W 1L: SOL btc-pump-rider+ profit-monster-trail +0.03 net, GRASS pump-chain+ trail_arm_timeout +0.04 net, PENGU r2v2-long3 profit-monster-trail -0.02 net) | 24h 17 closed (8W 9L) | 0 open
+**PnL NET:** hour +$0.05 | 24h NET -$0.57 (gross -$0.37, fees $0.20, payoff 0.63, WR 47.1%) | 7d NET -$2.75 (111T) | 14d NET -$4.27 (229T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 3 closes last hour (2 wins) → no 0%-WR n>=3 candidate → keep all
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/17 = 11.8% (<40%); tpsl_utils deployed; profit-monster-trail 7T net +0.31 dominant; atr_sl_hit 2T net -0.34 worst
+- Boost: only n>=5 signal btc-pump-rider+ (6T, 50% WR, net -0.29) fails WR>55% AND net>0.05; jup_yolo_mirrored 3T 33.3% fails; rest n<5 → 0 boosts
+- Arm rate: unarmed 7/17 = 41.2% <70%, WR 0.0% net -$0.88 vs armed 10/17 80.0% net +$0.31 — stall stack owns fix, NO new gate (surfaced only)
+- Frequency: 3/hr — under 20
+- Negative-hour streak: 01:00 -0.11 then 02:00 +0.02, 03:00 +0.03 — not 3 consecutive; already 0.25x size-reduce
+- Entry quality: winners MAE avg 0.388% (max 1.000) OK; losers MAE avg 0.608% (max 1.049)
+
+**Open Questions:**
+- payoff 0.63 <1.0 caps the KPI; 24h NET -$0.57 (WR 47.1%)
+- 7d -$2.75, 14d -$4.27 — drifting down
+- unarmed cohort WR 0% net -$0.88 vs armed +$0.31 — stall stack fix still pending
+- 14d watch: atr-trend- 39T 56.4% WR net -$1.07 (regime-block candidate); ai-trader-pending 24T 33.3% net -$0.82
+BY: auto_1hr
