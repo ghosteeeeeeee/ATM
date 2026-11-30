@@ -2119,3 +2119,15 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Numbers: 24h 16T -0.81 37.5% | 7d 110T -2.18 57.3%
 ### Findings: Proactive Q (PnL): both windows negative — 24h WR 37.5% on 16T drives -0.81, 7d still -2.18 despite 57.3% WR (asymmetric losses, never-armed chop class per prior runs); disk 88% WARN recurring; atr-trend- freq-deviation shadow alert (2.05x baseline).
 ### Recommendation: Disk cleanup before 90% — no trading change; 12-01 stop-family read already owns the chop bleed.
+
+## CEO Status — 20261129T233847Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 16T -0.50 50.0% | 7d 111T -1.90 58.6%
+### Findings: worst 7d cell atr-trend- SHORT 17T -0.35 at 58.8% WR (and atr-trend+ LONG 18T -0.13 at 66.7%) = payoff-side, not direction; known EXTREME cell under 12-10 read, no action. Disk 88% used WARN (3rd alert today). 4 decision items due 11-30 (floor30, hl-copy, rider/atp amplifies).
+### Recommendation: none — disk 88% is the only item needing a human (log/db cleanup before it hits 90).
+
+## CEO Status — 20261130T033847Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 17T -0.37 47.1% | 7d 111T -1.51 59.5%
+### Findings: worst 7d signal = atr-trend- SHORT (17T -0.35, 58.8% WR — loss-size profile, already owned by atrws gate #316 + TAT shadow due 12-01); disk 88% WARN repeating; atr-trend- freq deviation 0.36x baseline.
+### Recommendation: none — no action owed this run; 8 decision items due 12-01 already queued in control tower.
