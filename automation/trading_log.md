@@ -36715,3 +36715,32 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -1.00 vs armed +0.28 — stall stack fix still pending
 - 14d: atr-trend- 39T 56.4% WR net -$1.07 (regime-block candidate); ai-trader-pending 24T 33.3% net -$0.82; btc-pump-rider+ 28T 64.3% net -$0.20 (payoff bleed)
 BY: auto_1hr
+
+## [2026-11-30 02:59] Hourly Analysis
+
+**Storm:** STORM GATE FIRED — window-min -1.82% / at-run +0.85% (rolling-60m, 5-min window-peak rule)
+🌩️ [STORM-READINESS] window-min -1.82% / at-run +0.85% (DUMP recovered within window) | blocked 62 gate / 175 expired 2h (compaction_stale_10min 27, hotset+merge 63, confluence single-type 8, pump-chain-rsi-max-long 9, short-regime-gate 7, vol-gate-override-0.0 7, rr-engine-hard-block 8, long-midband 4, pump-chain-short-high 2, oversold-knife 2, long-rsi-ceiling 1, maxxed-vol 1) | true-starvation 35 RSI>=35 | counterfactual $+1.23 (touch 20/35); gate-blocked-only subset 30 RSI>=35 $+1.02 (touch 16/30) | waiver: SHADOW=True ENFORCE=False — storm-confl-waiver entry CLOSED KEEP-SHADOW (deadline 2026-11-26 passed, bar 2/3, CEO NO-CONVERT stands); packet logged for audit, no bar to accumulate
+
+**Trades:** 0 closed last hour | 24h 16 closed (7W 9L) | 3 open (GRASS pump-chain+ LONG +0.66%, SOL btc-pump-rider+ +0.02%, PENGU r2v2-long3 flat)
+**PnL NET:** hour $0.00 | 24h NET -$0.74 (gross -$0.55, fees $0.19, payoff 0.53, WR 43.8%) | 7d NET -$3.02 (109T) | 14d NET -$4.32 (226T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 0 closes last hour → no 0%-WR n>=3 last-hour candidate → keep all (btc-pump-rider+ 24h 40% n=5 is the only n>=5 signal, not 0%)
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 3/16 = 18.8% (<40%); tpsl_utils deployed; profit-monster-trail 6T net +0.30 dominant; atr_sl_hit 3T net -0.46 worst
+- Boost: only n>=5 signal is btc-pump-rider+ (40% WR, net -0.32) — fails WR>55% AND net>0.05; all others n<5 → 0 boosts
+- Arm rate: unarmed 8/16 = 50.0% of closes <70% threshold, WR 0.0% net -$1.00 vs armed 8/16 87.5% net +0.26 — stall stack owns fix, NO new gate (surfaced only)
+- Frequency: 0/hr — under 20
+- Negative-hour streak: 23:00 +0.16, 00:00 +0.11, 01:00 -0.11 → not 3 consecutive; already 0.25x size-reduce
+- Entry quality: winners MAE avg 0.386% (max 0.749) OK; losers MAE avg 0.608% (max 1.049)
+
+**Open Questions:**
+- payoff 0.53 <1.0 caps the KPI; 24h NET -$0.74 (WR 43.8%)
+- 7d -$3.02, 14d -$4.32 — drifting down
+- unarmed cohort WR 0% net -$1.00 vs armed +0.26 — stall stack fix still pending
+- 14d watch: atr-trend- 39T 56.4% WR net -$1.07 (regime-block candidate); ai-trader-pending 24T 33.3% net -$0.82
+- storm packet counterfactual +$1.23 positive but waiver entry already CLOSED KEEP-SHADOW — no enforce path open
+BY: auto_1hr
