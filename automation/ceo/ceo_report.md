@@ -2131,3 +2131,9 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Numbers: 24h 17T -0.37 47.1% | 7d 111T -1.51 59.5%
 ### Findings: worst 7d signal = atr-trend- SHORT (17T -0.35, 58.8% WR — loss-size profile, already owned by atrws gate #316 + TAT shadow due 12-01); disk 88% WARN repeating; atr-trend- freq deviation 0.36x baseline.
 ### Recommendation: none — no action owed this run; 8 decision items due 12-01 already queued in control tower.
+
+## CEO Status — 20261130T073847Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 15T -0.13 53.3% | 7d 111T -1.50 59.5%
+### Findings: Best signal (rotating Q, day 30 mod 14 = "Which signal is best?") 7d: pump-chain+ 9T +0.52 77.8% (btc-pump-rider+ 16T +0.01 68.8% second); disk 88% WARN repeating; 8 control-tower items due 12-01 (win-capture, hotset, prearm-band, etc.)
+### Recommendation: none — book near-flat, no kill screens; queue the 12-01 due items and watch disk (88%).
