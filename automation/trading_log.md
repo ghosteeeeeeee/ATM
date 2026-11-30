@@ -36689,3 +36689,29 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -0.89 vs armed +0.28 — stall stack fix still pending
 - 14d: atr-trend- 39T 56.4% WR net -$1.07 (regime-block candidate); ai-trader-pending 24T 33.3% net -$0.82; btc-pump-rider+ 27T 66.7% net -$0.09 (payoff bleed)
 BY: auto_1hr
+
+## [2026-11-30 01:55] Hourly Analysis
+
+**Storm:** no storm (window-min -0.54% / at-run -0.11%)
+**Trades:** 1 closed last hour (0W 1L: CFX btc-pump-rider+ LONG hard_max_loss -0.11 net, -4.53%) | 24h 17 closed (8W 9L) | 0 open
+**PnL NET:** hour -$0.11 | 24h NET -$0.72 (gross -$0.52, fees $0.20, payoff 0.50, WR 47.1%) | 7d NET -$3.13 (110T) | 14d NET -$4.32 (226T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 1 close last hour (a loss) → no 0%-WR n>=3 candidate (btc-pump-rider+ 24h 40% not 0%) → keep all
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 3/17 = 17.6% (<40%); tpsl_utils deployed; profit-monster-trail 7T net +0.32 dominant; atr_sl_hit 3T net -0.46 worst
+- Boost: no signal passes all 3 gates (atr-trend+ 100% net +0.17 but n=3<5; btc-pump-rider+ 40% fails WR; rest n<5) — 0 boosts
+- Arm rate: unarmed 8/17 = 47.1% <70%, WR 0.0% net -1.00 vs armed 9/17 88.9% net +0.28 — stall stack owns fix, NO new gate (surfaced only)
+- Frequency: 1/hr — under 20
+- Negative-hour streak: 00:00 (+0.11) then 01:00 (-0.11) — not 3 consecutive; already 0.25x size-reduce
+- Entry quality: winners MAE avg 0.364% (max 0.749) OK; losers MAE avg 0.662%
+
+**Open Questions:**
+- payoff 0.50 <1.0 caps the KPI; 24h NET -$0.72 (WR 47.1%)
+- 7d -$3.13, 14d -$4.32 — drifting down
+- unarmed cohort WR 0% net -1.00 vs armed +0.28 — stall stack fix still pending
+- 14d: atr-trend- 39T 56.4% WR net -$1.07 (regime-block candidate); ai-trader-pending 24T 33.3% net -$0.82; btc-pump-rider+ 28T 64.3% net -$0.20 (payoff bleed)
+BY: auto_1hr
