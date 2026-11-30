@@ -4762,7 +4762,13 @@ LINREG_FADE_LEVERAGE = 1                # keep HML floor at -4% price (V11)
 # bug_hunter re-run 2026-11-02 (after trade 16703 closed 15:11): verdicts
 # REJECT×4 reproduce; cents drift to -$0.30/-$0.42 (pm+mfe, n=84) and
 # -$0.27/-$0.38 (pm-only) as new trades + 5m bars land — verdict is stable.
-JUP_YOLO_ATRSL_SHADOW_ENABLED = True  # (d) ATR-SL corrected-value shadow. Revert: set False.
+# KILLED by brain_auditor #325 (2026-11-30, pre-registered auto-KILL bar met early):
+# 14d corrected detector (first line per trade_id, expected=min(fix_sl,0.75)) =
+# 0/11 real diffs (17134..17183, all db=0.75=clamp as designed; raw db-vs-fix
+# 11/11 flags the STOP_TIGHTEN clamp, not write-path drift — #315). Question
+# answered: write path carries ATR-norm through the clamp. Revert: set True
+# if the exit stack changes materially (STOP_TIGHTEN_* or jup ATR norm).
+JUP_YOLO_ATRSL_SHADOW_ENABLED = False  # (d) ATR-SL corrected-value shadow. Revert: set True.
 
 # ── atr_trend_accel (ATR expansion → established-trend acceleration) ────────
 # signals/atr_trend_accel.py — CEO thesis 2026-11-06. Backtested 30d x 12

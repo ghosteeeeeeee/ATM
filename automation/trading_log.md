@@ -37267,3 +37267,31 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -$0.40 vs armed +$0.49 — stall stack fix still pending
 - 14d watch: atr-trend- EXTREME 8T 37.5% net -0.61 worst regime — regime-block candidate
 BY: auto_1hr
+
+## [2026-11-30 22:54] Hourly Analysis
+
+**Storm:** no storm (window-min +0.15% / at-run +0.65%)
+
+**Trades:** 2 closed last hour (1W 1 flat) | 24h 18 closed (12W 6L) | 1 open (GMX bb-squeeze+ -0.33%)
+**PnL NET:** hour +$0.10 | 24h NET +$0.19 (gross $0.39, fees $0.20, payoff 0.86, WR 66.7%) | 7d NET -$1.81 (111T) | 14d NET -$4.19 (228T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 2 closes last hour — NEAR btc-pump-rider+ LONG profit-monster-trail net +0.11 (pnl_pct 5.24), BANANA pump-chain+ LONG trail_arm_timeout net -0.01 (flat) → no 0%-WR n>=3 candidate (24h all signals n<=4)
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/18 = 11.1% (<40%); tpsl_utils deployed; profit-monster-trail 11T net +0.56 dominant; atr_sl_hit & hard_max_loss 2T net -0.20 each worst
+- Boost: no signal reaches n>=5 (max btc-pump-rider+/jup_yolo_mirrored 4T) → 0 boosts
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; warrior-sr-confirm+ arm=66.7% n=15 armed_net=+0.60; btc-pump-rider+ arm=62.9% n=35 armed_net=+1.43; bb-squeeze+ arm=82.5% n=40 armed_net=+0.53 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 4/18 = 22.2% <70% but WR 0.0% net -$0.40 vs armed 14/18 85.7% net +$0.59 — surfaced only; stall stack owns fix, NO new gate
+- Frequency: 2/hr — under 20
+- Negative-hour streak: 12:00 -0.14 then 20:00 +0.03, 21:00 +0.06, 22:00 +0.11 → no 3 consecutive; already 0.25x size-reduce
+- Entry quality: MAE metadata absent this batch (0/18) — not assessed
+
+**Open Questions:**
+- payoff 0.86 <1.0 caps the KPI; 24h NET +$0.19 (best recent, still tiny)
+- 14d -$4.19 — drifting down
+- unarmed cohort WR 0% net -$0.40 vs armed +$0.59 — stall stack fix still pending
+- 14d watch: atr-trend- EXTREME regime-block candidate still open for brain_auditor
+BY: auto_1hr
