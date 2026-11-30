@@ -140,6 +140,29 @@ Boost by raising the confidence weight in `signal_compactor.py` or adding to
 hot-set priority. Log the change + numbers to `trading_log.md`. One boost max
 per hour (same stability rule as kills).
 
+**ARM-BOOST SHADOW (brain_auditor #323 — LOG-ONLY, do NOT apply any weight
+change from this path):** the 24h WR bar above fails on n<5 most hours and a
+3-trade WR carries no information. Also evaluate (report-only) every signal
+with n>=15 closed over 30d:
+
+```sql
+SELECT signal, COUNT(*) AS n,
+       ROUND(100.0*SUM(CASE WHEN trailing_activated THEN 1 ELSE 0 END)/COUNT(*),1) AS arm_pct,
+       ROUND(SUM(CASE WHEN trailing_activated THEN pnl_usdt ELSE 0 END),2) AS armed_net
+FROM trades
+WHERE status='closed' AND close_time > NOW() - INTERVAL '30 days'
+GROUP BY signal
+HAVING COUNT(*) >= 15
+   AND 100.0*SUM(CASE WHEN trailing_activated THEN 1 ELSE 0 END)/COUNT(*) >= 60
+   AND SUM(CASE WHEN trailing_activated THEN pnl_usdt ELSE 0 END) > 0;
+```
+
+If rows return, append one line per signal to the kanban entry:
+`[ARM-BOOST-SHADOW] would-boost <signal> arm=<pct>% n=<n> armed_net=<net>`
+— **collect only: no boost, no constants edit, no hot-set change.**
+Adjudication (promote/kill) belongs to brain_auditor at n>=30 or 14d, never
+the hourly agent.
+
 ## Step 4: Fix Issues
 
 ### If atr_sl_hit is >40% of all closes:

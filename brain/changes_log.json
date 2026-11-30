@@ -5459,5 +5459,16 @@
     "after": "killed: independent jsonb re-read = 30d stale 61T -$1.37 (entry's -2.18 does not reproduce) / 14d 19T -$0.20 vs naive +$1.00/14d bar / 7d 11T -$0.01 = ZERO. Evidence-source corrected: is_stale is a trades._signal_metadata JSON key, NOT a PG column (token_speeds lives in sqlite data/signals_hermes_runtime.db)",
     "rationale": "Pattern VANISHES at 7d and misses the 14d bar by 5x; in-scope winner-kill 29/68 = 42.6%. Per Step-5c out-of-sample rule: do not ship, do not build the [STALE-BLOCK-SHADOW] collector.",
     "impact": "Prevents a detect-path log change for a dead edge"
+  },
+  {
+    "timestamp": "2026-11-30T12:55:00Z",
+    "agent": "brain_auditor",
+    "change": "ARM-BOOST-SHADOW log-only clause in auto_1hr_prompt.md 3c (brain_auditor #323)",
+    "type": "creative",
+    "file": "automation/auto_1hr_prompt.md",
+    "before": "3c boost = 24h WR>55% n>=5 net>$0.05 only (fails n<5 most hours)",
+    "after": "added report-only 30d arm-rate bar (n>=15, arm>=60%, armed_net>0) logging [ARM-BOOST-SHADOW] lines; explicit no-weight-change / no-constants rule; adjudication owned by brain_auditor at n>=30 or 14d",
+    "rationale": "Implements #322 creative #1 next step (offline read done: only bb-squeeze+ 80.5% arm +0.53 and btc-pump-rider+ 61.8% arm +1.31 clear the bar). 3-trade WR carries no information; arm-rate at n>=15 does. Prior art: none found (session-brain query).",
+    "impact": "ZERO live behavior — hourly agent only logs. Builds counterfactual boost log for later promote/kill adjudication."
   }
 ]

@@ -12958,5 +12958,32 @@
     "status": "suggested",
     "risk": "low",
     "next_step": "Raise health_monitor disk WARN->CRIT at 92%; propose retention for coin_tracker.db (largest Hermes grower), NO blind deletes; check whether /root/.ollama (1.2G) duplicates /usr/share/ollama (11G) before touching."
+  },
+  {
+    "date": "2026-11-30T12:55:00Z",
+    "idea": "ARM-BOOST-SHADOW shipped (auto_1hr 3c): 30d arm-rate n>=15/60%/armed_net>0 log-only boost counterfactual",
+    "rationale": "Implements #322 creative #1. Offline read: 24h WR bar fails n<5 most hours; arm-rate offline read shows bb-squeeze+ 80.5% arm +0.53, rider 61.8% +1.31 clear bars; jup 35.3%/hl_copy 11.8% fail = would-never-boost. Citations: [yolo dash 2026-11-02] armed variant beats no-arm; [mfe exit 2026-10-31] arm at 0.40 constant.",
+    "expected_impact": "Counterfactual log lines within days; promote/kill decision at n>=30 or 14d with data instead of 3-trade WR",
+    "category": "entry sniper",
+    "status": "shipped-shadow",
+    "risk": "low"
+  },
+  {
+    "date": "2026-11-30T12:55:00Z",
+    "idea": "Near-arm bleed census as the TAT/prearm targeting KPI: 30d true-bleed MFE buckets = no-momentum 101T -9.34 / NEAR-ARM 0.10-0.39 128T -11.68 / reached-arm-no-trail-exit 48T +1.31",
+    "rationale": "The largest bleed bucket is NOT trades with zero momentum — it is trades that reached 0.10-0.39% MFE then round-tripped. TAT/prearm-band/structure-stop (12-01) should measure saves against the near-arm bucket specifically (early exit at 0.10-0.25 before giveback), not the whole never-armed cohort. jup_yolo bleed same shape: 42T near-arm -4.37 vs 25T no-momentum -2.43.",
+    "expected_impact": "Sharper bar for 12-01 adjudications; addresses -11.68/30d of the -21.02 MFE<0.40 bleed",
+    "category": "exit sniper",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-11-30T12:55:00Z",
+    "idea": "Arm-definition reconciliation note: three markers exist — trailing_activated (exit-reason ILIKE trail%, PG trigger), mfe_pct>=0.40 (entry momentum), _signal_metadata pm_armed_at (true PM stamp, #162, 118/118 complete)",
+    "rationale": "Crosstab 30d: PM_ARMED+NON_TRAIL_EXIT = 43T 100% WR +3.04 counted NEVER under exit-flag basis; TRAIL_EXIT without stamp (atr/manual/trail_arm_timeout) = 50T 62% +1.52 counted ARMED. Exit-flag basis dilutes both buckets (89.6% vs 97.4% true armed WR). Pick marker per question: exit-family=trailing_activated, entry-chop=MFE, PM-management=pm_armed_at. auto_1hr KPI + control_tower keep trailing_activated (diagnostic use distorts <3 trades/d) — documented, not changed.",
+    "expected_impact": "Prevents a future boost/kill reading trailing_activated as in-trade arm and mis-classifying 43 winners/30d",
+    "category": "infrastructure",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
