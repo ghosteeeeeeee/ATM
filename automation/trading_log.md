@@ -37239,3 +37239,31 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -$0.40 vs armed +$0.42 — stall stack fix still pending
 - 14d watch: atr-trend- EXTREME regime-block candidate still open for brain_auditor
 BY: auto_1hr
+
+## [2026-11-30 21:54] Hourly Analysis
+
+**Storm:** no storm (window-min +0.31% / at-run +0.91%)
+
+**Trades:** 2 closed last hour (2W 0L) | 24h 16 closed (11W 5L) | 2 open (BANANA pump-chain+ 0.00, NEAR btc-pump-rider+ +0.06)
+**PnL NET:** hour +$0.07 | 24h NET +$0.09 (gross $0.27, fees $0.18, payoff 0.79, WR 68.8%) | 7d NET -$1.91 (109T) | 14d NET -$4.29 (226T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 2 closes last hour, both wins (atr-trend- SUPER +0.02 net, jup_yolo_mirrored BTC +0.05 net) → no 0%-WR n>=3 candidate (24h all signals n<5 or >=66.7% WR)
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/16 = 12.5% (<40%); tpsl_utils deployed; profit-monster-trail 10T net +0.45 dominant; hard_max_loss 2T net -0.20 worst
+- Boost: no signal reaches n>=5 (max jup_yolo_mirrored 4T) → 0 boosts
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; warrior-sr-confirm+ arm=66.7% n=15 armed_net=+0.60; btc-pump-rider+ arm=61.8% n=34 armed_net=+1.31; bb-squeeze+ arm=82.5% n=40 armed_net=+0.53 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 4/16 = 25.0% <70% but WR 0.0% net -$0.40 vs armed 12/16 91.7% net +$0.49 — surfaced only; stall stack owns fix, NO new gate
+- Frequency: 2/hr — under 20
+- Negative-hour streak: 20:00 +0.03, 21:00 +0.07 → positive, no streak; already 0.25x size-reduce
+- Entry quality: MAE fields absent from _signal_metadata (16/16 NULL) — not assessed
+
+**Open Questions:**
+- payoff 0.79 <1.0 caps the KPI; 24h NET +$0.09 (WR 68.8% but small avg win vs loss)
+- 14d -$4.29 — drifting down
+- unarmed cohort WR 0% net -$0.40 vs armed +$0.49 — stall stack fix still pending
+- 14d watch: atr-trend- EXTREME 8T 37.5% net -0.61 worst regime — regime-block candidate
+BY: auto_1hr
