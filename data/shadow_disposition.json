@@ -2061,7 +2061,7 @@
       "id": "long-rsi-floor30-shadow",
       "stream": "LONG RSI floor 20->30 counterfactual — [LONG-FLOOR30-SHADOW] lines at the LONG RSI floor gate (scripts/signal_compactor.py, logs/pipeline.log)",
       "kind": "shadow",
-      "status": "open",
+      "status": "done",
       "started": "2026-11-16",
       "deadline": "2026-11-30T00:00:00Z",
       "owner": "CEO",
@@ -2076,13 +2076,14 @@
         "join_field_warning": "RSI source = compute_rsi(5m) at detect (signal_compactor.py:4996), NOT persisted per trade. A naive join on _signal_metadata.rsi_exec[20,30) returns only 1 trade/14d = WRONG FIELD. The registered token-day dedup join is the correct one.",
         "recommendation": "proceed with token-day join at 11-30 adjudication; line counts are hourly-deduped per process (never line-count as n)."
       },
-      "updated": "2026-11-29T21:05:00Z"
+      "updated": "2026-11-30T00:55:00Z",
+      "disposition": "ADJUDICATED 2026-11-30 (audit #321): NO ENFORCE — keep LONG_RSI_FLOOR=20. Registered token-day dedup join (method per evidence_note_320): 1,779 raw [LONG-FLOOR30-SHADOW] lines across pipeline.log current+2 archives + signal-compactor current+2 archives + trade-watchdog (11-16..11-29) -> 89 distinct token-days. Join to PG LONG trades on those token-days: n=53, WR 54.7%, gross -0.26, fees 0.79, NET-OF-FEE -1.05. Bar = enforce iff net-of-fee negative AND WR<45% AND n>=20 AND <=5 winners/day blocked: net NEGATIVE pass, n=53 pass, winners/day 2.07 pass, **WR 54.7% >= 45% FAIL** -> iff not satisfied -> default keep floor 20. Cross-check (different field, labeled): entry_rsi_14 in [20,30) LONG 11-16..29 = 9T 55.6% -0.33 -> also fails WR<45% bar (n=9<20 anyway). 62/89 token-days had 0 joined trades (detections mostly never executed — other filters already catch them). Revert rule not reached (no enforce). Session cit: [risk-budget decision 2026-10-21] LONG_RSI_FLOOR was 30 pre-Sep-29; CEO lowered 30->20 2026-09-29 on 'RSI<25 LONG 5T 80%WR BEST' oversold-bounce evidence. Owner CEO; flag LONG_RSI_FLOOR_SHADOW30 can stay True for continued logging or be turned off — default keep logging."
     },
     {
       "id": "hl-copy-plus-shadow",
       "stream": "HL copy PLUS-LONG counterfactual — [HL-COPY-PLUS-SHADOW] lines at the per-direction kill-switch in scripts/hl_copy_signal.py (logs/pipeline.log)",
       "kind": "shadow",
-      "status": "open",
+      "status": "done",
       "started": "2026-11-16",
       "deadline": "2026-11-30T00:00:00Z",
       "owner": "CEO",
@@ -2090,7 +2091,7 @@
       "default_action": "keep enabled until counterfactual reads",
       "evidence": "CEO 20261116T153048Z ranked action 2",
       "notes": "log-only shadow; HL_COPY_SIGNAL_PLUS_ENABLED stays True. ADD-only flag HL_COPY_PLUS_SHADOW=True (ENFORCE=False). 14d LONG 11T 18.2% WR -$0.33, HIGH 0% n=4. | #271 context for 11-30 adjudication: freq_deviation_shadow (hourly, consumer chain verified: error_alerts.md -> ceo_dashboard_api.get_error_alerts -> ceo_dashboard.html) shows hl_copy_trader OVER-fire sustained 3.73x baseline (0.167/h vs 0.045/h, n_cur=4 n_base=15) at 20:00Z; error_alerts logged 2.80x on 11-15 18:00 (24h dedup suppresses repeats). 14d all-dir 15T 26.7% -0.30 arm 33.3%; arm-axis vs rest fisher p=0.185 = NOT significant (pre-reg #194 arm-dampen bar fails). 24h 4 closes +0.03 of which 3 are <5s phantoms (COPY-STALE guard fired, log-only). Rate axis is ORTHOGONAL to the PLUS-LONG direction counterfactual — report BOTH at adjudication. | bypass removal APPROVED executed 2026-11-20 per CEO 20261120T002223Z; if still bleeding7d → flip HL_COPY_SIGNAL_PLUS/MINUS_ENABLED=False; feeds ugb-bypass-hole12-15",
-      "updated": "2026-11-29T21:05:00Z",
+      "updated": "2026-11-30T00:55:00Z",
       "evidence_note_320": {
         "type": "pre-adjudication catch (due 11-30)",
         "location_fix": "registry says lines are in logs/pipeline.log — WRONG. Emitter is hl_copy_signal.py:60 print(), captured in logs/hl-copy.log: 416 lines / 33 distinct tokens since 11-16. pipeline.log = 0 hits (an 11-30 grep of pipeline.log alone would read as dead collector).",
@@ -2098,7 +2099,8 @@
         "cohort_since_shadow_1116": "6 LONG trades net 0.00 -> n=6 < n>=10 bar on the post-start window (window governs = ambiguity to state at adjudication)",
         "revert_check": "regime cells 30d: EXTREME 9T 44.4% +0.07 / HIGH 6T 0% -0.22 / NORMAL 3T 0% -0.18 -> no regime >=55% WR n>=8 revert cell",
         "recommendation": "adjudicate 11-30 stating which window governs; both readings so far point toward disable (owner CEO)."
-      }
+      },
+      "disposition": "ADJUDICATED 2026-11-30 (audit #321): NO DISABLE — HL_COPY_SIGNAL_PLUS_ENABLED stays True. Governing window = post-shadow-start would-skip cohort (the counterfactual the shadow exists to measure): 6 LONG trades since 11-16, net 0.00 (n=6 < n>=10 bar; net not negative) -> threshold NOT met -> default keep enabled. Stated alternative window per evidence_note_320: 30d 18T LONG -0.33 WR 22.2% (net-of-fee ~-0.55) = bar met on 30d, but that cohort is pre-shadow history that motivated the shadow, not the fresh counterfactual — using it would render the shadow pointless. KEY FACT: 0 LONG trades since the 11-20 bypass removal (last close 11-17 WLD; 7d = 0 trades) -> 'if still bleeding 7d -> flip' trigger NOT met. Revert cell check: no regime >=55% WR n>=8 (since-11-16: EXTREME 4T 50% +0.03 / HIGH 2T 0% -0.30) — no revert protection needed either way. Rate axis (orthogonal, monitor): hl_copy over-fire 3.73x baseline per #271 freq_deviation — rate, not direction. Log path corrected #320: evidence in logs/hl-copy.log (429 lines), NOT pipeline.log. Owner CEO; re-open only if LONG bleeding resumes."
     },
     {
       "id": "hotset-pin-approved-shadow",
@@ -2626,7 +2628,7 @@
       "id": "amplify-rider-extreme-long-cell",
       "kind": "amplify",
       "proposal_type": "(b) winner-cell notional mult — ADD (btc-pump-rider+|EXTREME|LONG) to WINNER_CELLS_VALIDATED after bars; mult revert 1.0→1.25 is CEO-gated (WINNER_CELL_SIZE_MULT comment: REVERT only on fresh winner-cell evidence)",
-      "status": "open",
+      "status": "done",
       "started": "2026-11-23",
       "deadline": "2026-11-30T00:00:00Z",
       "owner": "brain_auditor #291 weekly AMPLIFY",
@@ -2650,7 +2652,7 @@
         "risk": "7d window can still flip before 11-30 read; fee-admission 30d $0.0170/trade vs bar $0.0186 (evidence_note_309 mixed)",
         "units": "pnl_usdt"
       },
-      "updated": "2026-11-28T16:45:19Z",
+      "updated": "2026-11-30T00:55:00Z",
       "notes": "evidence_note_315 (2026-11-28 20:45Z): 30d 20T 75.0% gross +0.66 net-of-fee +0.41 arm 70.0% — all bars PASSING (7d 7T +0.31, 14d 19T +0.79, same-sign). Cell-add remains inert while WINNER_CELL_SIZE_MULT=1.0; mult re-raise CEO-gated. No change to read posture for 11-30.",
       "evidence_notes": [
         {
@@ -2658,7 +2660,8 @@
           "by": "brain_auditor #316",
           "text": "7d PASSING pace: 7T +0.31 gross +0.22 net WR 100% (30d 20T +0.66 +0.41 WR 75%). Formal read due 11-30; mult still inert at 1.0."
         }
-      ]
+      ],
+      "disposition": "SHIPPED 2026-11-30 (audit #321): cell-add EXECUTED — ('btc-pump-rider+','EXTREME','LONG') added to WINNER_CELLS_VALIDATED (hermes_constants.py:1195). All 5 bars PASS at read: (i) 30d n=21 exact / 24 LIKE net +0.54/+1.06 >0; (ii) 7d +0.19 / 14d +0.58 / 30d +0.54 same-sign positive; (iii) 16 tokens (18 LIKE); (iv) no conflicting amplify (rider-fade done 11-22 = different lever); (v) sibling EXTREME SHORT n=0 = direction-pure. Fee admission CLEARED this read: net/trade $0.0292 >= $0.0186 bar (evidence_note_309 was FAIL by 8% on the smaller cohort). Weekly +0.48/+0.39/+0.19 = 3 consecutive positive weeks. Cell-add is ZERO BEHAVIOR while WINNER_CELL_SIZE_MULT=1.0 (decider_run.py:215 early-return, verified live). Mult re-raise 1.0->1.25 remains CEO-gated: expected delta 0.25 x cell net ~ +$0.19/30d = BELOW the +$1.00/30d materiality bar. MECHANISM NOTE for the CEO packet: pre-floor sizing is now uniformly $11.10 (size-reduce 0.25x), so 11.10x1.25=13.88 > HL_MIN 11.0 -> mult WOULD bite now — #234's '69.5% floored so inert' root cause no longer holds; the blocker is materiality, not mechanism. Units pnl_usdt."
     },
     {
       "id": "amplify-vbo-short-killreview",
@@ -2678,7 +2681,7 @@
       "id": "amplify-atp-short-normal-cell",
       "kind": "amplify",
       "proposal_type": "(b) winner-cell notional mult — ai-trader-pending|NORMAL|SHORT is the #1 unowned 30d winner cell (27T +1.00). HOLD: do not add to WINNER_CELLS_VALIDATED until the CEO rules on the RSI<35 half-size dampen (the two touch the same signal and must be decided together, one variable at a time).",
-      "status": "open",
+      "status": "done",
       "started": "2026-11-23",
       "deadline": "2026-11-30T00:00:00Z",
       "owner": "brain_auditor #293 weekly AMPLIFY",
@@ -2696,7 +2699,7 @@
         "default": "HOLD/NO-SHIP at 11-30 unless 7d recovers positive; CEO RSI<35 dampen still unratified (one-variable)",
         "units": "pnl_usdt net-of-fee 0.01247"
       },
-      "updated": "2026-11-28T16:45:19Z",
+      "updated": "2026-11-30T00:55:00Z",
       "notes": "evidence_note_315 (2026-11-28 20:45Z): 30d 27T 44.4% gross +1.00 net-of-fee +0.66 arm 44.4% — bars unchanged. 7d leg 3T -0.22 FAIL same-sign; 14d 6T +0.36. Weekly trajectory still decaying (#314: 7d -0.26 -> #315 -0.22). Default HOLD/NO-SHIP at 11-30 stands unless 7d recovers above 0 before deadline.",
       "evidence_notes": [
         {
@@ -2704,7 +2707,8 @@
           "by": "brain_auditor #316",
           "text": "7d still FAIL: 3T -0.22 WR 33.3% (30d 27T +1.00 gross +0.66 net, WR 44.4%). Default HOLD/NO-SHIP stands into the 11-30 formal read."
         }
-      ]
+      ],
+      "disposition": "NO-SHIP / HOLD 2026-11-30 read (audit #321): NOT added to WINNER_CELLS_VALIDATED. Bar (ii) same-sign FAILS and worsened: 7d 1T -0.20 / 14d 5T -0.36 / 30d 27T +1.00 (14d turned NEGATIVE since #316's +0.36). Weekly decay: +1.36 (w11-09, 22T) -> -0.16 (w11-16, 4T) -> -0.20 (w11-23, 1T) — essentially all 30d gross sits in the w11-09 cohort. Default from evidence_note_313 fires: HOLD/NO-SHIP on same-sign failure. Bar (i) CEO ratify/veto of the RSI<35 half-size dampen ALSO unmet — CEO still owes that decision (knife band 30d RSI<35 = 20T -0.32 vs RSI>=35 = 7T +1.32). Cell-add would amplify the knife band if mult ever re-raised without the dampen. Units pnl_usdt net-of-fee 0.01247."
     },
     {
       "id": "entry-hl-entry-invariant",
@@ -3199,8 +3203,24 @@
       "note": "#316 shipped ATR_TREND_WRONG_SIDE_BLOCK 2026-11-29 01:04Z with a backtest (blocked 14d 19T 5W -$0.94 / 30d 30T 13W -$0.87, fisher p=0.005/0.024) but registered NO measurement item. This is it. Run `python3 brain/analysis/atrws_blocked_counterfactual.py` (--selfcheck first). BAR: FLIP-CANDIDATE at n>=10 blocked events AND blocked-cohort would-win >=50%; default KEEP at every n; never auto-revert — a flip goes to the CEO. DAY-1 baseline (2026-11-29 12:50Z): n=3, WIN=1 (MNT mfe 0.789, never adverse) LOSS=1 (CHIP mfe 0.234/mae 1.401) AMBIG=1 (FOGO armed 0.735 then stopped 1.471) = would-win 33.3%, same direction as the backtest. Re-run each audit until n>=10.",
       "measurement": "brain/analysis/atrws_blocked_counterfactual.py",
       "default": "KEEP"
+    },
+    {
+      "id": "amplify-rider-extreme-clonehunt",
+      "stream": "rider EXTREME LONG winner-cell offense coverage (newly validated member; after #321 closes amplify-rider-extreme-long-cell it would have ZERO open amplify entries)",
+      "kind": "amplify",
+      "proposal_type": "(c) clone-hunt: mine gate_shadow blocked-LONG cohorts scoped to outcome_signal LIKE '%btc-pump-rider%' on PRIMARY fwd_4h basis",
+      "status": "open",
+      "created_at": "2026-11-30T00:55:00Z",
+      "deadline": "2026-12-14T00:00:00Z",
+      "owner": "brain_auditor #321 AMPLIFY (weekly emit)",
+      "evidence": "FIRST READ 2026-11-30 #321 (gate|token|direction|UTC-day dedup, 30d, PRIMARY fwd_4h per #260 basis fix): PUMP-CHAIN-RSI-MAX 12tok +0.762 (halves +1.59/+0.17 same-sign) | VOL-GATE-BYPASS 11tok +0.753 | RR-ENGINE 15tok +0.485 | SPIKE-FILTER 11tok -0.016 | LONG-RSI-CEILING 13tok -0.322 | CONFLUENCE-GATE-BLOCK 21tok -0.692 (blocking rider at confluence = RIGHT). Every cohort tok_n<50 = INSUFFICIENT by the r2v2-clonehunt bar. Raw-event trap documented: CONFLUENCE rider raw 77ev/71 would_win reads ship-grade but token-day dedup collapses to 21tok and avg fwd -0.69 (would_win is short-horizon, dual-basis #284 class — do NOT cite would_win). Prior art: amplify-r2v2-long3-clonehunt (done 11-28, same bars, NO-SHIP on tok_n<50); short-relax-shadow-study (LONG aggregate protective -0.195% t=-11.77); other-gate-short-withhold-review (11-27 OOS kills); session cit [gold star trades 2026-10-08] 'winning DNA artifact of time-anchor bug'. PUMP_CHAIN_LONG_RSI_MAX itself was TIGHTENED 75->70 2026-10-13 on meta_rsi dead-zone evidence — do not re-litigate the general gate, only the rider-scoped cohort.",
+      "threshold": "SHIP only if ALL: (i) rider-scoped blocked-LONG cohort reaches tok_n>=50 on PRIMARY fwd_4h basis (NOT would_win/would_pnl) AND (ii) 7d/14d/30d same-sign; (iii) 1m counterfactual walk with live exit engine net >= +$1.00/30d in pnl_usdt UNITS (never pnl_pct, #193 landmine); (iv) fk<20% of live rider EXTREME LONG winners. Default NO SHIP. CONFLUENCE-GATE-BLOCK stays CEO_PROTECTED regardless.",
+      "default_action": "NO SHIP — collection only; re-measure at deadline 12-14",
+      "measurement": "brain/gate_shadow.db PRIMARY basis fwd_4h + dedup gate|token|direction|UTC-day; PG rider EXTREME LONG cell for fk",
+      "not_a_duplicate_of": "amplify-rider-extreme-long-cell (done #321, cell-add axis) / amplify-r2v2-long3-clonehunt (different signal) / amplify-gatesearm-profile-clonehunt (arm-test, CONFLUENCE+CTX gates, not rider-scoped) / short-relax-shadow-study (done, SHORT-gate per-gate bars)",
+      "notes": "AMPLIFY weekly emit #321. Why-not for OTHER proposals this run: ranked 30d n>=10 net>0 cells = atp NORMAL SHORT (NO-SHIP'd this run, decay), rider EXTREME LONG (shipped), jup HIGH SHORT (owned amplify-jup-short-walk 12-05), jup NORMAL LONG 42T +0.25 (below materiality + never-armed-owned), pc- NORMAL LONG (contrarian-owned), bb-squeeze+ NORMAL (owned module-rsi-reband 12-05), jup EXTREME SHORT 10T +0.01 (noise). Early cells n<10 labeled only: atr-trend+ NORMAL LONG 5T +0.36. Gate-relax territory refuted (short-relax 0/25 + OOS kills). Flip-KPI: rider cell-add = this week's shadow->live-adjacent conversion (validation, inert), reported in kanban."
     }
   ],
-  "updated_at": "2026-11-29T21:05:00Z",
-  "updated_by": "brain_auditor #320"
+  "updated_at": "2026-11-30T00:55:00Z",
+  "updated_by": "brain_auditor #321"
 }

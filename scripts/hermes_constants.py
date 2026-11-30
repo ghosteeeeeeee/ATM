@@ -1192,6 +1192,7 @@ WINNER_CELL_SIZE_MULT_CAP = 1.5
 # Structural guard: a 2-tuple slipping back in raises at import.
 WINNER_CELLS_VALIDATED = {
     ('volume-buildup-', 'HIGH', 'SHORT'),   # bug_hunter 2026-10-29: was 'volume-buildout-' (transcription typo — 0 rows ever; real signal + exact cell stats 14T/71.4%/+$0.21 confirmed on 'volume-buildup-'). STILL VALID 2026-11-28 #312: 30d 7T +0.32 net-of-fee +0.23, 100% WR, arm 7/7.
+    ('btc-pump-rider+', 'EXTREME', 'LONG'),  # ADDED 2026-11-30 brain_auditor #321 (pre-reg amplify-rider-extreme-long-cell, all bars met at 11-30 read): exact-signal 7d 8T 87.5% +0.19 / 14d 17T 82.4% +0.58 / 30d 21T 71.4% +0.54 (+LIKE-basis 24T +1.06), 16 tokens, weekly +0.48/+0.39/+0.19 (3 consecutive positive), net-of-fee/trade $0.0292 >= $0.0186 bar, sibling EXTREME SHORT n=0. Zero behavior while WINNER_CELL_SIZE_MULT=1.0; mult re-raise stays CEO-gated (1.25x expected delta ~+$0.19/30d = below +$1.00 materiality bar).
     # ('bb-squeeze+', 'NORMAL', 'LONG') DROPPED 2026-11-28 brain_auditor #312 — same bar as the
     #   pump-chain+ drop below: 30d 24T gross -0.04 / net-of-fee -0.34 <= 0 (14d 0.00, 7d -0.04;
     #   weekly +0.32/+0.34/+0.16/+0.04/-0.04 = decayed to flat-negative). All-time 69T +1.01 is

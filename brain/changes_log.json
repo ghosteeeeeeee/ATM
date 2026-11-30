@@ -5426,5 +5426,16 @@
     "after": "evidence_note_320 on linreg-fade entry",
     "rationale": "measurement integrity sweep",
     "impact": "zero trading behavior"
+  },
+  {
+    "timestamp": "2026-11-30T01:00:00Z",
+    "agent": "brain_auditor",
+    "change": "WINNER_CELLS_VALIDATED += (btc-pump-rider+, EXTREME, LONG) — pre-reg amplify-rider-extreme-long-cell, all 5 bars met at 11-30 read; ZERO behavior (WINNER_CELL_SIZE_MULT=1.0 early-return)",
+    "type": "config",
+    "file": "hermes_constants.py",
+    "before": "{(volume-buildup-, HIGH, SHORT)}",
+    "after": "{(volume-buildup-, HIGH, SHORT), (btc-pump-rider+, EXTREME, LONG)}",
+    "rationale": "Weekly AMPLIFY type-(b): 7d 8T 87.5% +0.19 / 14d 17T 82.4% +0.58 / 30d 21T 71.4% +0.54, 16 tokens, 3 consecutive positive weeks, fee admission cleared 0.0292>=0.0186, sibling SHORT n=0",
+    "impact": "None while mult=1.0; pre-validates cell for CEO mult re-raise (expected +$0.19/30d = below materiality)"
   }
 ]

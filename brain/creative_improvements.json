@@ -12917,5 +12917,26 @@
     "category": "entry sniper",
     "status": "refuted-with-data",
     "risk": "n/a"
+  },
+  {
+    "date": "2026-11-30T01:00:00Z",
+    "idea": "Winner-cell mult mechanism re-measured: pre-floor sizing is now uniformly $11.10 (size-reduce 0.25x), so WINNER_CELL_SIZE_MULT 1.25 would produce 13.88 > HL_MIN 11.0 = it WOULD bite — #234's '69.5% floored = inert' root cause no longer holds. The 1.25 re-raise is now blocked ONLY by materiality (~+$0.19/30d), not mechanism. When size-reduce lifts, re-check: if base falls back below $8.80, 1.25x returns to inert.",
+    "category": "offense mechanics",
+    "status": "noted",
+    "risk": "low"
+  },
+  {
+    "date": "2026-11-30T01:00:00Z",
+    "idea": "Token-day dedup as the standing join method for log-line shadows: floor30's 1,779 raw lines collapsed to 89 token-days (20x inflation); the r2v2-clonehunt raw-vs-dedup collapse (77ev->21tok) saved us from a false CONFLUENCE ship-grade read. Rule: never line-count, never raw-event-count a re-emitting shadow — dedup gate|token|direction|UTC-day first.",
+    "category": "method",
+    "status": "adopted as practice",
+    "risk": "low"
+  },
+  {
+    "date": "2026-11-30T01:00:00Z",
+    "idea": "hl-copy over-fire (3.73x baseline, #271) is still open and orthogonal to direction: with PLUS staying enabled, the rate axis is the remaining lever — a fill-rate cap or confidence floor on hl_copy_trader would cut noise without touching the direction counterfactual. Monitor; not proposed this run (n on rate side is hourly-based, needs 7d re-measure).",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
