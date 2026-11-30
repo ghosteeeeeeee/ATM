@@ -2730,7 +2730,7 @@
       "id": "amplify-stale-block-bleed5",
       "kind": "amplify",
       "proposal_type": "(a) gate counterfactual — block is_stale=true detect entries on 5 bleeding signals (shadow first)",
-      "status": "open",
+      "status": "killed",
       "started": "2026-11-24",
       "deadline": "2026-12-01T00:00:00Z",
       "owner": "brain_auditor #295 weekly AMPLIFY emit",
@@ -2741,7 +2741,10 @@
       "impact_on_winners": "naive block forfeits 31 stale winners (+$1.21) but saves 39 stale losers (-$3.39) = +$2.18/30d; winner-kill 9.1% < 20% bar; jup/bb-squeeze EXCLUDED (stale-positive)",
       "risk": "low (shadow first; default no change)",
       "not_a_duplicate_of": "R2_*_BLOCK_STALE (r2-only), trend_purity stale block (that signal only); this targets 5 specific bleed signals proven stale-negative",
-      "measurement": "grep [STALE-BLOCK-SHADOW] from logs/pipeline.log, dedup token|hour, join PG by open_time+token within 15m for substitution, pnl_usdt basis"
+      "measurement": "grep [STALE-BLOCK-SHADOW] from logs/pipeline.log, dedup token|hour, join PG by open_time+token within 15m for substitution, pnl_usdt basis",
+      "disposition": "KILLED brain_auditor #322 2026-11-30 — independent re-measure FAILS the entry's own naive 14d bar AND shows decay. Source CORRECTION: is_stale is NOT a PG column — it lives in trades._signal_metadata JSON (key 'is_stale', alongside staleness_minutes/speed_percentile); token_speeds is a sqlite table in data/signals_hermes_runtime.db (not brain PG). Offline jsonb re-read on the 5 named signals: 30d stale 61T net -$1.37 (47.5% WR) vs fresh 77T +0.22 (entry claimed -2.18 — do not cite that number, it does not reproduce) ; 14d stale 19T -$0.20 ; 7d stale 11T -$0.01 = ZERO. Bar is 'naive >= +$1.00/14d saved' -> measured +$0.20 = 5x short, and 7d is a dead edge. Winner-kill on the in-scope denominator = 29/68 = 42.6% (>>20% bar); the entry's 31/339=9.1% used the portfolio denominator, which is the lenient reading. Per Step-5c out-of-sample rule the pattern VANISHES at 7d -> do not ship, do not build the [STALE-BLOCK-SHADOW] collector. REOPEN ONLY IF: 14d stale pooled on those 5 signals <= -$1.00 again with 7d same-sign.",
+      "statused_by": "brain_auditor #322",
+      "statused_at": "2026-11-30T09:05:00Z"
     },
     {
       "id": "amplify-mfe-giveback-armed-lossers-scope",
@@ -2813,14 +2816,17 @@
       "id": "amplify-atrtrend-short-tat-shadow",
       "stream": "ATR-TREND- SHORT trail-arm-timeout SHADOW (collection-only, NO enforce)",
       "kind": "amplify",
-      "status": "open",
+      "status": "killed",
       "started": "2026-11-25",
       "deadline": "2026-12-01T00:00:00Z",
       "created_by": "brain_auditor #301",
       "threshold": "CF bar if ever enforcing: n>=15 fires, net save >= +$1.00/14d, fk <20% of armed winners, both halves same-sign. Default = KEEP SHADOW log-only.",
       "revert": "delete entry; no live flag exists yet (TAT is LONG-only today — SHORT path would need new code + CEO GO)",
       "evidence": "14d atr-trend- never-armed = 22T 9.1% WR -1.85 (100% SHORT, 0 LONG never-armed) vs armed 26T 96.2% +1.10. atr-trend- 14d total 48T 56.3% -0.75 = WR>50 but net negative = loss-size, not direction. Existing TAT all LONG-gated (position_manager.py direction=='LONG' for bb-squeeze/pump-chain/bb-bounce blocks). CF 45m on never-armed cohort: 8 fires, losers_saved≈0.64, winners_killed=2 (+0.03) — n=8 << 20 bar, collection-only. median never-armed hold 28m (min5/max111); 14 exits already die before 45m via hard_max/atr_sl/cut-loser. Prior art TAT mechanism: bb-squeeze verdict PASS 2026-10-12 (+$1.48/30d CF), pump-chain 45m extended same day. auto_1hr boosted atr-trend- source weight 1.25→1.4 at 05:55 v2 (24h 80% WR) — entry-side already being amplified; this is exit-side. Session cit: [Build New Linear Regression Signal 2026-10-29] atr-trend exit trial context; [yolo dash 2026-11-02] armed-config verification.",
-      "notes": "Why now: kill screen empty, chop-bleed origin-share healed, but atr-trend- remains top-volume net-negative signal whose bleed is 100% never-armed SHORTs. SHORT TAT path does not exist — this disposition collects would-fire lines only; enforce requires new position_manager branch + CEO GO. Do NOT confuse with ATR_TREND_EXIT_TRIAL_ENABLED (False, ride_it mapping) which is a different lever."
+      "notes": "Why now: kill screen empty, chop-bleed origin-share healed, but atr-trend- remains top-volume net-negative signal whose bleed is 100% never-armed SHORTs. SHORT TAT path does not exist — this disposition collects would-fire lines only; enforce requires new position_manager branch + CEO GO. Do NOT confuse with ATR_TREND_EXIT_TRIAL_ENABLED (False, ride_it mapping) which is a different lever.",
+      "disposition": "KILLED brain_auditor #322 2026-11-30 — ceiling CANNOT clear the entry's OWN bars. Independent 14d/30d PG re-measure (signal='atr-trend-', never-armed, hold>=45m): 14d 5 fires net -$0.44 (bars: n>=15 fires AND net save >= +$1.00/14d -> 3.0x short on fires, 2.3x short on save) / 30d 10 fires net -$0.64 / 7d 2 fires -$0.22. Mechanism shape confirmed not T-specific: 18/40 atr-trend- never-armed exits already die <45m via hard_max/atr_sl/cut-loser (same finding #301 wrote), so the timeout only ever sees the residual tail. fk surface small but irrelevant (armed >=45m with final MFE<0.40 = 2T +0.04). NO CODE BUILT — the open entry had no collector and this read kills the reason to build one. REOPEN ONLY IF: a new exit family stalls >=45m without hitting hard_max/atr_sl (i.e. the mechanism's reachable population grows) or 90d pooled never-armed >=45m net <= -$2.50 (2.5x current). Prior art stands: bb-squeeze TAT PASS +$1.48/30d, pump-chain TAT OOS wash — mechanism quality is signal-specific, not universal.",
+      "statused_by": "brain_auditor #322",
+      "statused_at": "2026-11-30T09:05:00Z"
     },
     {
       "id": "atr-trend-minus-extreme-cell-read",
@@ -3221,6 +3227,6 @@
       "notes": "AMPLIFY weekly emit #321. Why-not for OTHER proposals this run: ranked 30d n>=10 net>0 cells = atp NORMAL SHORT (NO-SHIP'd this run, decay), rider EXTREME LONG (shipped), jup HIGH SHORT (owned amplify-jup-short-walk 12-05), jup NORMAL LONG 42T +0.25 (below materiality + never-armed-owned), pc- NORMAL LONG (contrarian-owned), bb-squeeze+ NORMAL (owned module-rsi-reband 12-05), jup EXTREME SHORT 10T +0.01 (noise). Early cells n<10 labeled only: atr-trend+ NORMAL LONG 5T +0.36. Gate-relax territory refuted (short-relax 0/25 + OOS kills). Flip-KPI: rider cell-add = this week's shadow->live-adjacent conversion (validation, inert), reported in kanban."
     }
   ],
-  "updated_at": "2026-11-30T00:55:00Z",
-  "updated_by": "brain_auditor #321"
+  "updated_at": "2026-11-30T09:05:00Z",
+  "updated_by": "brain_auditor #322"
 }

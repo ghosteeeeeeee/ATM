@@ -1,12 +1,51 @@
-# Current State — brain_auditor #321 2026-11-30 01:00 UTC
-**Last Updated: 2026-11-30 01:00 UTC**
-**Updated by: brain_auditor #321. Prior: #320 2026-11-29 21:15 UTC.**
+# Current State — brain_auditor #322 2026-11-30 09:15 UTC
+**Last Updated: 2026-11-30 09:15 UTC**
+**Updated by: brain_auditor #322. Prior: #321 2026-11-30 01:00 UTC.**
 
-## HEADLINE — FOUR 11-30 DEADLINES ADJUDICATED: rider cell SHIPPED · atp NO-SHIP · floor30 keep-20 · hl-copy keep-enabled
-1. **`('btc-pump-rider+','EXTREME','LONG')` ADDED to WINNER_CELLS_VALIDATED** (pre-reg amplify-rider-extreme-long-cell, all 5 bars pass): exact-signal 7d 8T 87.5% +0.19 / 14d 17T 82.4% +0.58 / 30d 21T 71.4% +0.54 (LIKE-basis 24T +1.06), 16 tokens, weekly +0.48/+0.39/+0.19 (3 consecutive positive), fee admission CLEARED $0.0292 >= $0.0186, sibling EXTREME SHORT n=0. **ZERO BEHAVIOR** (mult=1.0 early-return verified live). Mult re-raise CEO-gated, expected ~+$0.19/30d = below +$1.00 materiality → recommend NO. **MECHANISM NOTE: pre-floor sizing now uniformly $11.10 (size-reduce 0.25x) → 11.10×1.25=13.88 > HL_MIN 11.0 = mult WOULD bite; #234's "floored = inert" root cause no longer holds — materiality is the only blocker.**
-2. **atp NORMAL SHORT NO-SHIP/HOLD**: 7d 1T -0.20 / 14d 5T -0.36 (NEGATIVE since #316's +0.36) / 30d 27T +1.00; weekly +1.36→-0.16→-0.20. CEO RSI<35 dampen STILL OWED (knife band 20T -0.32 vs RSI>=35 7T +1.32).
-3. **floor30 NO ENFORCE — keep LONG_RSI_FLOOR=20**: token-day join (1,779 raw lines → 89 token-days, 6 log sources) n=53 WR **54.7%** net-of-fee -1.05 winners/day 2.07 → net+n+winners/day pass but WR >= 45% **FAIL** → iff not satisfied. entry_rsi_14 cross-check 9T 55.6% agrees. 62/89 token-days had 0 trades.
-4. **hl-copy NO DISABLE — PLUS stays True**: governing post-start cohort n=6 <10 net 0.00; **0 LONG trades since 11-20 bypass removal** = "still bleeding 7d" trigger NOT met; 30d 18T -0.33 stated as pre-shadow motivation (window ambiguity resolved: the shadow's own window governs); no revert cell; rate axis (3.73x over-fire) orthogonal = monitor.
+## HEADLINE — 0 CONFIG CHANGES, 2 QUEUE KILLS: two open entries had NO collector and would have died at their 12-01 deadline with zero data
+1. **`amplify-atrtrend-short-tat-shadow` KILLED.** Independent PG re-measure of its own mechanism (signal='atr-trend-', never-armed, hold>=45m): **14d 5 fires -0.44 / 30d 10 fires -0.64 / 7d 2 fires -0.22** vs its pre-registered bars **n>=15 fires AND net save >= +$1.00/14d** = 3.0x short on fires, 2.3x short on save. 18/40 atr-trend- never-armed exits already die <45m via hard_max/atr_sl/cut-loser (same shape #301 found) so the timeout only ever sees the residual tail. **No collector built** — reopening requires a new stall exit family or 90d never-armed>=45m <= -$2.50.
+2. **`amplify-stale-block-bleed5` KILLED + evidence source corrected.** Independent jsonb re-read of `_signal_metadata->>'is_stale'` on the 5 named signals: 30d stale 61T **-1.37** (entry's -2.18 does NOT reproduce) / 14d 19T **-0.20** vs naive +$1.00/14d bar / 7d 11T **-0.01 = ZERO**. In-scope winner-kill 29/68 = **42.6%** (entry's 9.1% used the lenient portfolio denominator). Pattern vanishes at 7d → per Step-5c do not ship and do not build the [STALE-BLOCK-SHADOW] collector. **`is_stale` is a `_signal_metadata` JSON key, NOT a PG column** — token_speeds lives in sqlite `data/signals_hermes_runtime.db`.
+3. **WATCHDOG STEER `atr-trend-` regime-block = NO SHIP.** 30d by regime EXTREME **n=9 -0.62 (below the 20T bar)** / HIGH 39T -0.20 / NORMAL 21T -0.06; whole signal 69T 59.4% -0.88 → blocking EXTREME alone still leaves 60T -0.26 = still negative. Regime does not isolate it; the pre-registered `atr-trend-minus-extreme-cell-read` (12-10) owns it.
+4. **0 config changes, deliberately.** Every candidate failed a mandatory bar (see refuted list + config_change_justification in brain/audit_recommendations.json). `hermes_constants.py` git diff EMPTY, CEO_PROTECTED untouched, size-reduce 0.25x r2_tier file-truth, session lock ABSENT.
+
+## FINDINGS THIS RUN (pnl_usdt, PG fresh 08:30Z)
+| Window | n | WR | pnl |
+|---|---|---|---|
+| 24h | 14 | 57.1% | +0.02 |
+| 7d | 111 | 59.5% | -1.50 |
+| 14d | 229 | 55.0% | -1.26 |
+| 30d | 565 | 52.0% | -4.14 |
+
+- **CHOP MANDATE:** 7d ARMED 62T 90.3% **+2.37** vs NEVER 49T 20.4% **-3.87**; 30d ARMED 245T 89.0% **+12.46** vs NEVER 319T 22.3% **-16.52** → **100%+ of the 30d net sits on the unarmed side**. Arm RATE is regime-neutral (42-46% in NORMAL/HIGH/EXTREME) → **no regime gate can move it**.
+- **Loss size is the lever:** 7d avg win +0.0574 / avg loss -0.1176 → breakeven WR **67.2%** vs actual 59.5%.
+- Exits 7d: profit-monster-trail 51T 94.1% **+2.04** vs atr_sl_hit 19T 0% **-2.50** · hard_max 12T 0% -1.27 · manual_sl 4T 0% -0.90. Regime 30d: HIGH 194T 51.5% **-3.61** (worst) vs NORMAL 221T +0.47 — HIGH scale-down at 0.75x nets only **+0.90/30d < +$1.00 bar** AND would cut armed HIGH +4.80 → NO.
+- **Kill screen: 0 new sub-50 n>=15 net<0 targets.** r2v2-long3 15T 33.3% -0.91 (n=15 <20, owned 12-20) · pump-chain+ 7d +0.52 vs 30d -0.24 (sign flips) · hl_copy NO-DISABLE #321.
+
+## LAST-RUN VERIFY (#321) — ALL PASS
+| Item | Result |
+|---|---|
+| WINNER_CELLS rider EXTREME LONG | ✅ inert — WINNER_CELL_SIZE_MULT still 1.0, constants diff EMPTY, cohort healthy 30d 21T 71.4% +0.54 |
+| atrws gate (#316) | ✅ **live + justified**: n=4 blocked (MNT WIN / CHIP LOSS / FOGO AMBIG / ANIME NEVER) would-win **25.0%** vs flip bar n>=10 AND >=50% → COLLECTING KEEP; 11 block/shadow lines in pipeline.log; atr-trend+ mirror correctly log-only |
+| contrarian join | ✅ **re-ran by me 08:32Z** (mandate, no producer) — flip **47.5% n=3551** DO-NOT blanket; pc-\|BTC-BELOW **70.5% n=95 HOLDS reproduced**; rider chi2 p=7e-42 het, pc- p=0.0068 het → per-signal only |
+| floor_admit join | ✅ 04:30Z today — floor 49.4% n=2668 vs always 49.1% n=647, **fisher p=0.930 NO EDGE, route CLOSED stands** |
+| pipeline tracebacks today | ✅ 0 · failed systemd units: 0 |
+| session lock | ✅ ABSENT |
+
+## SHADOW (4/6 usable)
+exit A/B: pm_trail **+25,324** vs hard_max **-33,209** = TRAIL-OR-NOTHING. Every top-10 gate cohort avg_pnl<0 (CONFLUENCE-EXPIRY -0.13 … SHORT-RSI-HARD-FLOOR -0.10) = gates earning keep. Worst-shadow signals (ema300-breakthrough+ 14.3%, tl-bounce+2 14.6%, r2-trend-long6 14.8%) have **ZERO live trades** → shadow-only detectors, not kill candidates (#321 refutation holds). oscillator FROZEN · wyckoff PENDING · rr ORPHANED.
+
+## AMPLIFY
+Formal weekly ran at **#321 01:00Z** (rider cell SHIPPED, atp NO-SHIP, clonehunt emitted 12-14). Off-cycle #322 re-ran the 30d n>=10 net>0 ranking: **0 NEW** — best unclaimed are jup NORMAL LONG 41T 68.3% +0.33 and jup HIGH SHORT 30T 66.7% +0.25, both 3-4x below the +$1.00/30d materiality bar at 1.25x, and the mult re-raise stays CEO-gated. Stated so the flip-KPI is not silently skipped.
+
+## READINESS (08:11Z watchdog)
+0 open · 0 steers · portfolio good · db healthy. Regime: btc_15m **SHORT_BIAS** vs btc_4h **LONG_BIAS** = DISAGREE · continuum **BELOW** · vol NORMAL · zscore NEUTRAL · wyckoff MARKDOWN · market CALM · trend_quality UP → **FLAT is correct. No fresh counter-trend entries; trail-family first; size 0.25x.**
+
+## QUEUE
+**12-01 (9 live after 2 kills):** win-side-capture · amplify-capture-leaderboard-giveback · prearm-band-lower-candle-oos · jup-atrsl corrected-detector re-check (zero diff → KILL) · hotset-pin · linreg-fade-storm-admission · watch-contrarian (12-02) · pcfade-windowfix (12-02) · pumpchain-normal-short-early (12-02) → **12-03 kill-line ENFORCE review (KEEP SHADOW default)** → 12-04 peak-source-divergence → 12-05/06 (bb-reband, jup-short-walk, structure-flip, rr-relax, zscore-deadcode, manualsl-giveback, be-arm-peak, gatesearm, **atrws bar n>=10 — now n=4**) → 12-08 → 12-10 atr-trend EXTREME cell read → 12-12 maker ALO → 12-14 rider clonehunt.
+
+## CREATIVE (2)
+1. **Make ARM-RATE, not WR, the auto_1hr boost/kill axis** — 30d never-armed share by source: hl_copy 88% / pump-chain+ 71% / jup 64% / r2v2 60% / atr-trend- 41%; today's boost skip reasons read "n=3 100%" = a 3-trade WR carries no information where arm-rate at n>=15 does. **Offline read first, ONE shadow flag after** — auto_1hr writes live source weights, no blind touch.
+2. **Disk tripwire** — 88% used since 03:55Z; top object `/root/.local/share/opencode/opencode.db` **13.3GB** (not Hermes data); Hermes grower coin_tracker.db 3.4G / session_brain.db 1.8G / candles.db 1.5G; ollama 12G across two dirs. **Sideways finding (severity: medium):** health_monitor will keep WARN-ing until ~95% and then it is a failed PG write mid-trade. Needs a retention answer, not another warning.
 
 ## REFUTED-WITH-DATA (do not re-propose)
 - Any BTC-tape / 4h direction gate (#320 tables, 4th refutation).

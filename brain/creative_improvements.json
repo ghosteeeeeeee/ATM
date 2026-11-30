@@ -12938,5 +12938,25 @@
     "category": "entry sniper",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-11-30T09:15:00Z",
+    "idea": "Make ARM-RATE, not WR, the axis for auto_1hr source boost/kill decisions",
+    "rationale": "auto_1hr boosts/demotes sources on 24h/7d WR + net. But armed cohorts win 89-93% in EVERY regime while never-armed lose ~80%, so WR mostly reports how much chop a source fired into, not entry quality. 30d never-armed share by source varies wildly: hl_copy 15/17=88%, pump-chain+ 15/21=71%, jup_yolo 101/158=64%, r2v2-long3 9/15=60%, atr-trend- 28/69=41%. Today's own boost skips read 'n=3 100%' - a 3-trade WR carries no information, whereas arm-rate at n>=15 does.",
+    "expected_impact": "Re-weights source weights away from the never-armed bleed class (30d -16.52 pool) at the margin",
+    "category": "amplifier",
+    "status": "suggested",
+    "risk": "low",
+    "next_step": "OFFLINE READ FIRST (no config): rank 7d/30d arm-rate (n>=15) vs WR as predictors of net by source. If arm-rate ranks better, propose ONE shadow flag in auto_1hr. auto_1hr writes live source weights - do not touch blind."
+  },
+  {
+    "date": "2026-11-30T09:15:00Z",
+    "idea": "Disk-capacity tripwire before it becomes a trading incident",
+    "rationale": "disk 88% (WARN since 03:55Z, 14G free). #1 object is /root/.local/share/opencode/opencode.db at 13.3GB - not Hermes data. Hermes-side: coin_tracker.db 3.4G, session_brain.db 1.8G, candles.db 1.5G, mtf_macd_tuner.db 0.7G. Ollama models 12G across two dirs. Full disk mid-trade = failed PG write = open-position divergence.",
+    "expected_impact": "Prevents an availability failure no signal filter protects against",
+    "category": "systems",
+    "status": "suggested",
+    "risk": "low",
+    "next_step": "Raise health_monitor disk WARN->CRIT at 92%; propose retention for coin_tracker.db (largest Hermes grower), NO blind deletes; check whether /root/.ollama (1.2G) duplicates /usr/share/ollama (11G) before touching."
   }
 ]
