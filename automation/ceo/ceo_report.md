@@ -2143,3 +2143,9 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Numbers: 24h 13T +0.07 61.5% | 7d 107T -1.24 60.7%
 ### Findings: clean — disk 89% used (WARN, health_monitor) is the only alert; best signal 7d = pump-chain+ 9T +0.52 77.8% (n<10, monitor only)
 ### Recommendation: disk cleanup before it hits 90%; 6 decision items due 12-01 (all default NO-SHIP if silent)
+
+## CEO Status — 20261130T153848Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 15T -0.07 53.3% | 7d 109T -1.64 59.6%
+### Findings: disk 90% used (health WARN, repeated); worst 7d cell jup_yolo_mirrored LONG 10T -0.37 50% WR (small n, within noise); control_tower has 6 items due ≤24h
+### Recommendation: prune/rotate logs before disk hits 95%; no trade-side action needed this run

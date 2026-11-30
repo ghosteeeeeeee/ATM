@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-11-30T08:59:09.029309+00:00
-registry: 173 entries (open=38)
+# Shadow disposition report — 2026-11-30T16:47:47.344420+00:00
+registry: 174 entries (open=39)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -124,7 +124,7 @@ registry: 173 entries (open=38)
 - DONE hl-copy-plus-shadow: ADJUDICATED 2026-11-30 (audit #321): NO DISABLE — HL_COPY_SIGNAL_PLUS_ENABLED stays True. Governing window = post-shadow-start would-skip cohort (the counterfactual the shadow exists to measure): 6 LONG trades since 11-16, net 0.00 (n=6 < n>=10 bar; net not negative) -> threshold NOT met -> default keep enabled. Stated alternative window per evidence_note_320: 30d 18T LONG -0.33 WR 22.2% (net-of-fee ~-0.55) = bar met on 30d, but that cohort is pre-shadow history that motivated the shadow, not the fresh counterfactual — using it would render the shadow pointless. KEY FACT: 0 LONG trades since the 11-20 bypass removal (last close 11-17 WLD; 7d = 0 trades) -> 'if still bleeding 7d -> flip' trigger NOT met. Revert cell check: no regime >=55% WR n>=8 (since-11-16: EXTREME 4T 50% +0.03 / HIGH 2T 0% -0.30) — no revert protection needed either way. Rate axis (orthogonal, monitor): hl_copy over-fire 3.73x baseline per #271 freq_deviation — rate, not direction. Log path corrected #320: evidence in logs/hl-copy.log (429 lines), NOT pipeline.log. Owner CEO; re-open only if LONG bleeding resumes. (?)
 - OPEN hotset-pin-approved-shadow: deadline=2026-12-01T00:00:00Z | (no parseable source)
 - OPEN amplify-pumpchain-normal-short-early: deadline=2026-12-02T00:00:00Z | (no parseable source)
-- OPEN kill-line-shadow-enforce: deadline=2026-12-03T00:00:00Z | data/kill_line_shadow.jsonl: 11572 rows, 0.0d | brain/kill_line_registry.json: 636 rows, 10.8d
+- OPEN kill-line-shadow-enforce: deadline=2026-12-03T00:00:00Z | data/kill_line_shadow.jsonl: 11924 rows, 0.0d | brain/kill_line_registry.json: 636 rows, 11.1d
 - DONE amplify-rider-fade-threshold-walk: ? (?)
 - DONE amplify-jup-long-blocked-clonehunt: NO SHIP — walk executed 2026-11-23T04:44Z (brain_auditor #291). Bars: (i) n=41 PASS | (ii) walk net +0.13 < +0.50 FAIL | (iii) fk=100% FAIL (every live-winner token-day also in blocked set — token-day unit wrong for multi-fire/day jup; see side-find) | (iv) only CONTINUUM-BLOCK n>=5 net>0 FAIL (need >=2 gates) | (v) split-half H1 +0.27 / H2 -0.13 FAIL. Provenance suspect CONFIRMED: pre-walk would_win 68.3% vs 5m-walk 53.8% same 41 events (gate_shadow would_win inflated +14.5pp vs candle truth). Result: brain/analysis/jup_long_blocked_walk_result.json. Do NOT re-propose without gate_shadow would_win audit + event-level (not token-day) unit. (?)
 - DONE stop-family-entry-filter-shadow: COLLECTOR NOT FOUND — flagged 2026-11-26 #303. Grep of scripts/ for the implementation this threshold describes (stop_family_entry / STOP-FAMILY-SHADOW / WOULD-BLOCK-SHADOW / the rsi_exec[55,70] and gap_pct[0.5,1.0] block predicate) returned ZERO hits; no log tag with 'BLOCK-SHADOW' exists in logs/pipeline.log. The threshold's evidence cells (rsi55-70 n=134 -$2.59, gap0.5-1 n=88 -$2.29, exec-drift median 6.1pts) are from agent-4's PG analysis, not from a running shadow. => the bar n_blocked>=100 is currently UNREACHABLE because nothing is counting. DEFAULT (NO-SHIP) unchanged and still correct. ACTION OWED by 12-01: owner CEO confirms whether the shadow was ever shipped; if not, either implement log-only collection (zero behavior) or close the entry as never-started. Do NOT let it reach its deadline silently — a bar that cannot be measured must not read as 'measured and failed'. (?)
@@ -174,3 +174,4 @@ registry: 173 entries (open=38)
 - OPEN eval-manualsl-giveback-census: deadline=2026-12-05T00:00:00Z | (no parseable source)
 - OPEN atrws-block-counterfactual-read: deadline=2026-12-06T00:00:00Z | (no parseable source)
 - OPEN amplify-rider-extreme-clonehunt: deadline=2026-12-14T00:00:00Z | (no parseable source)
+- OPEN arm-addon-pyramid-shadow: deadline=2026-12-14T00:00:00Z | (no parseable source)

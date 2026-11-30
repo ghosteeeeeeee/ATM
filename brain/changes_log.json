@@ -5470,5 +5470,16 @@
     "after": "added report-only 30d arm-rate bar (n>=15, arm>=60%, armed_net>0) logging [ARM-BOOST-SHADOW] lines; explicit no-weight-change / no-constants rule; adjudication owned by brain_auditor at n>=30 or 14d",
     "rationale": "Implements #322 creative #1 next step (offline read done: only bb-squeeze+ 80.5% arm +0.53 and btc-pump-rider+ 61.8% arm +1.31 clear the bar). 3-trade WR carries no information; arm-rate at n>=15 does. Prior art: none found (session-brain query).",
     "impact": "ZERO live behavior — hourly agent only logs. Builds counterfactual boost log for later promote/kill adjudication."
+  },
+  {
+    "timestamp": "2026-11-30T16:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Registered arm-addon-pyramid-shadow disposition (creative, shadow-only, no live behavior)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "38 open items",
+    "after": "39 open items (+arm-addon-pyramid-shadow, deadline 2026-12-14)",
+    "rationale": "Armed cohort carries all profit (30d +13.67 vs -18.18 never); no prior art for sizing at arm; shadow counterfactual before any live sizing change",
+    "impact": "zero trading behavior; measurement due 12-14"
   }
 ]

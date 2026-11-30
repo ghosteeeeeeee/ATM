@@ -3225,8 +3225,21 @@
       "measurement": "brain/gate_shadow.db PRIMARY basis fwd_4h + dedup gate|token|direction|UTC-day; PG rider EXTREME LONG cell for fk",
       "not_a_duplicate_of": "amplify-rider-extreme-long-cell (done #321, cell-add axis) / amplify-r2v2-long3-clonehunt (different signal) / amplify-gatesearm-profile-clonehunt (arm-test, CONFLUENCE+CTX gates, not rider-scoped) / short-relax-shadow-study (done, SHORT-gate per-gate bars)",
       "notes": "AMPLIFY weekly emit #321. Why-not for OTHER proposals this run: ranked 30d n>=10 net>0 cells = atp NORMAL SHORT (NO-SHIP'd this run, decay), rider EXTREME LONG (shipped), jup HIGH SHORT (owned amplify-jup-short-walk 12-05), jup NORMAL LONG 42T +0.25 (below materiality + never-armed-owned), pc- NORMAL LONG (contrarian-owned), bb-squeeze+ NORMAL (owned module-rsi-reband 12-05), jup EXTREME SHORT 10T +0.01 (noise). Early cells n<10 labeled only: atr-trend+ NORMAL LONG 5T +0.36. Gate-relax territory refuted (short-relax 0/25 + OOS kills). Flip-KPI: rider cell-add = this week's shadow->live-adjacent conversion (validation, inert), reported in kanban."
+    },
+    {
+      "id": "arm-addon-pyramid-shadow",
+      "stream": "ARM-CONDITIONAL TOP-UP CF-walk producer (operationalizes creative 2026-10-22 pre-registered add-at-arm + #313 2026-11-28 ARM-CONDITIONAL TOP-UP which are BLOCKED on an offline 1m-candle CF walk — this entry is that walk's work order, not a new idea)",
+      "kind": "shadow",
+      "proposal_type": "DUPLICATE-ADJACENT: NOT a new idea. Prior art: creative_improvements 2026-10-22 'Pre-committed add-at-arm' (full CF already: exact +0.40% fill 14d +$10.66 / 30d +$21.18, SIGN FLIPS to -$3.22/14d at +0.60% fill = resting-stop-limit mandatory) + #313 2026-11-28 'ARM-CONDITIONAL TOP-UP 0.25x' (pending 1m-candle CF walk, pnl_usdt units). Session-brain-only prior-art check at #324 initially missed both (queries return session chunks, not creative_improvements.json) — process miss logged.",
+      "status": "open",
+      "created_at": "2026-11-30T16:45:00Z",
+      "deadline": "2026-12-14T00:00:00Z",
+      "owner": "brain_auditor #324 (correcting own duplicate; producer owed by #313)",
+      "evidence": "CORRECTED 2026-11-30 #324: this entry EXISTS ONLY to produce the missing artifact both priors require. 10-22 CF used fill-at-arm assumption; fragility documented (fill +0.60% flips sign). #313 lesson from #311: no disposition until CF producer exists — so threshold step (i) authors the producer. Fresh inputs #324: 30d ARMED 232T +13.67 vs NEVER 321T -18.18; 7d armed 94.5% +2.49 vs never 25% -3.31; armed avg +0.0589/trade. Units guard: pnl_usdt only (#193). Size interaction: base is 0.25x r2_tier $11.10 floor — add-on must scale with base and respect HL_MIN.",
+      "threshold": "STEP 0 (producer, due 2026-12-07): author brain/analysis/arm_addon_cf.py — 1m candle walk from each pm_armed_at (or MFE-first-touch +0.40% where stamp missing) to actual exit, add-on = 0.25x base notional, pnl_usdt units, --selfcheck. STEP 1 bars (due 2026-12-14): (i) n>=100 armed trades decided; (ii) counterfactual net add-on pnl >= +$2.00/30d AND same-sign at 7d/14d/30d; (iii) fill-sensitivity limb inherited from 10-22: report at +0.40/+0.50/+0.60 fills — if sign flips before +0.50, NO-SHIP unless resting-stop-limit path is confirmed feasible on HL; (iv) add-side worst-single-trade giveback reported; (v) CEO sign-off before any live sizing change. DEFAULT at deadline without producer = CLOSE. NOTE: 10-22 already computed +$21.18/30d at exact fill — this walk re-derives on CURRENT book with OOS split, not a from-scratch idea.",
+      "measurement": "brain/analysis script computing armed-trade add-on EV; report in audit_recommendations creative_improvements"
     }
   ],
-  "updated_at": "2026-11-30T09:05:00Z",
-  "updated_by": "brain_auditor #322"
+  "updated_at": "2026-11-30T16:58:00Z",
+  "updated_by": "brain_auditor #324"
 }
