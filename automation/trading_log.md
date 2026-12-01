@@ -37725,3 +37725,33 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -$0.37 vs armed +$0.76 — stall stack fix still pending
 - self_learner may rewrite combo_weights.json daily 06:00 — btc-pump-rider+ 1.3 still holding as of 12:58
 BY: auto_1hr
+
+## [2026-12-01 14:58 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.61% / at-run +0.55%)
+
+**Trades:** 3 closed last hour (0W 3L) | 24h 28 closed (18W 10L) | 2 open
+**PnL NET:** hour -$0.36 | 24h NET +$0.03 (gross $0.30, fees $0.27, payoff 0.55, WR 64.3%) | 7d NET -$1.51 (118T) | 14d NET -$4.43 (240T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Last hour: 3 losses — POLYX atr-trend+ hard_sl net -$0.10 (-0.84%), SAGA atr-trend+ hard_sl net -$0.11 (-0.86%), VIRTUAL warrior-sr-confirm+ atr_sl_hit net -$0.15 (-6.19%) — 2nd consecutive negative hour (13 -0.25, 14 -0.36), needs 3+ for size action
+- Kill policy: atr-trend+ 2T 0% last hour (n<3), warrior-sr-confirm+ 1T (n<3); 14d no 0% WR n>=5 → no kill
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/28 = 7.1% (<40%); tpsl_utils deployed; profit-monster-trail 16T net +0.73 dominant; hard_max_loss 2T net -0.22 and hard_sl 2T net -0.21 worst
+- Boost: 0 candidates (atr-trend+ n=8 but net -$0.23 → fails net>0 bar) → no boost
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; btc-pump-rider+ arm=63.2% n=38 armed_net=+1.72; bb-squeeze+ arm=82.1% n=39 armed_net=+0.46 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 6/28 = 21.4% <70% but WR 0.0% net -$0.73 vs armed 22/28 81.8% net +$0.76 — surfaced only; stall stack owns fix, NO new gate
+- Frequency: 3/hr — under 20
+- Negative-hour streak: 09 +0.30, 10 +0.03, 11 +0.12, 12 +0.04, 13 -0.25, 14 -0.36 → 2 consecutive negative, not yet 3; already 0.25x size-reduce
+- Entry quality: 2 hard_sl losers small adverse (-0.86%/-0.84% price), VIRTUAL atr_sl_hit -6.19% account — SL-side exits, no runaway winners cut early
+
+**Open Questions:**
+- payoff 0.55 <1.0 despite WR 64.3% — wins small, losses bigger (VIRTUAL -6.19% account)
+- 7d -$1.51, 14d -$4.43 — still negative
+- unarmed cohort WR 0% net -$0.73 vs armed +$0.76 — stall stack fix still pending
+- 2 consecutive negative hours — 1 more and consider size/regime action per policy
+- self_learner may rewrite combo_weights.json daily 06:00 — btc-pump-rider+ 1.3 holding
+BY: auto_1hr
