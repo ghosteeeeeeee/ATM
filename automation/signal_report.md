@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-01 13:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-01 19:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,088 | **WR:** 51.7% | **PnL:** -121.81%
+- **Total trades (all time):** 4,093 | **WR:** 51.6% | **PnL:** -125.32%
 - **Date range:** 2026-07-29 → 2026-12-01
 
 ---
@@ -11,7 +11,7 @@
 
 | Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
 |--------|-----|------|-------|--------|-------|--------|---------|--------|
-| atr-trend+ | LONG | 5 | 80.0% | +0.36 | 6 | 83.3% | +0.58 | ❓ |
+| btc-pump-rider+ | LONG | — | —% | — | 5 | 60.0% | +2.15 | ❓ |
 
 ---
 
@@ -25,7 +25,7 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| warrior-sr-confirm+ | LONG | 2 | 50.0% | -0.96 | ENABLED | Needs more data |
+| warrior-sr-confirm+ | LONG | 3 | 33.3% | -2.20 | ENABLED | Needs more data |
 
 ---
 
@@ -43,8 +43,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] warrior-sr-confirm+ LONG** — WR=50.0%, PnL=-0.96% over 2 trades. Monitor next cycle.
-2. **[KEEP] 1 winning combos** — atr-trend+. LONG side dominant.
+1. **[WATCH] warrior-sr-confirm+ LONG** — WR=33.3%, PnL=-2.20% over 3 trades. Monitor next cycle.
+2. **[KEEP] 1 winning combos** — btc-pump-rider+. LONG side dominant.
 
 ---
 
@@ -56,6 +56,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-01 | bd46fcc | automation: hourly analysis 2026-12-01 18:56 UTC — no config... |
 | 2026-11-30 | e3640da | auto_1hr: hourly analysis 2026-11-30 — no config change, 24h... |
 | 2026-11-30 | c477a77 | brain_auditor #321: 11-30 adjudications — rider EXTREME LONG... |
 | 2026-11-29 | 27a95c2 | scripts+brain: brain_auditor #317 audit — verify #316 wrong-... |
@@ -65,6 +66,5 @@ None found. Top performers are already enabled.
 | 2026-11-25 | 190d4db | Audit #300: EXTREME revert adjudicated KEEP 0.85 (30d limb f... |
 | 2026-11-25 | b0ca563 | constants: win-capture shadow 0.20 -> 0.30 (A/B the old MFE ... |
 | 2026-11-25 | fc00048 | constants: MFE giveback 30% -> 50% (CEO directive; #17098 9%... |
-| 2026-11-25 | 6418074 | scripts: Audit #299 — REGIME_CONF_HIGH_MULT 0.70->0.50 (pre-... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

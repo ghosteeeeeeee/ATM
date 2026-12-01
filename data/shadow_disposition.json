@@ -3292,6 +3292,20 @@
         "net-of-fee/trade stays < $0.0186"
       ],
       "notes": "AMPLIFY weekly emit #328 — why-not for the OTHER two ranked cells documented in evidence (both owned/forbidden). Flip-KPI note: no shadow->live conversion shipped this run; in-flight conversion candidates remain amplify-grindbreakout-short-knife-exempt (due 12-11) and amplify-prearm-deadline-20m-shadow (due 12-12)."
+    },
+    {
+      "id": "watch-pcplus-extreme-long-readd",
+      "stream": "pump-chain+ EXTREME LONG re-add watch (WINNER_CELLS drop #259 RE-ADD bar)",
+      "kind": "amplify",
+      "proposal_type": "(b) winner-cell re-add candidate — ZERO behavior until RE-ADD bar met AND CEO/validated-list update",
+      "status": "open",
+      "created_at": "2026-12-01T20:47:24Z",
+      "owner": "brain_auditor #329",
+      "deadline": "2026-12-15T00:00:00Z",
+      "default_action": "NO RE-ADD until bar met — current 30d n=23 net -0.01 (bar: 30d >= +0.50 AND n>=40 AND 2 consecutive positive weeks)",
+      "evidence": "PG 2026-12-01T20:30Z: 7d 11T 72.7% +0.56 arm 72.7% / 14d 19T 52.6% +0.51 arm 63.2% / 30d 23T 43.5% -0.01 arm 52.2%. Recovering after #259 drop (was 49T -0.18) but n=23 < 40 and 30d < +0.50. Prior art: RE-ADD bar written at drop #259 in hermes_constants WINNER_CELLS_VALIDATED comments. Session brain: no separate prior art beyond the drop itself.",
+      "threshold": "RE-ADD only if ALL: (i) 30d gross >= +0.50, (ii) n>=40, (iii) 2 consecutive positive ISO weeks, (iv) fk of any size-mult change stays CEO-gated",
+      "measurement": "Re-run exact-cell windows at deadline; if bar unmet, close NO-RE-ADD and do not re-open without a fresh 30d read"
     }
   ],
   "updated_at": "2026-12-01T17:10:00Z",

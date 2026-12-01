@@ -13091,5 +13091,40 @@
     "category": "exit sniper",
     "status": "suggested",
     "risk": "medium"
+  },
+  {
+    "date": "2026-12-01T20:45:00Z",
+    "idea": "REJECTED-WITH-DATA: HIGH-regime LONG block (do not re-propose) + watch-pcplus-extreme-long-readd tracker",
+    "rationale": "HIGH LONG 30d n=107 net -3.66 (wins +2.64 / losses -6.30) looks blockable but fk = 47/107 = 44% of winners >> 20% bar (house Step-5c); REGIME_CONF_HIGH_MULT already at 0.50 and re-raise gate FAILS (7d HIGH WR 62.3% MET but net -0.93 not >0). Separately pc+ EXTREME LONG is recovering (7d +0.56 / 14d +0.51) after #259 drop — pre-registered RE-ADD bar in constants needs 30d >=+0.50 n>=40; tracker registered so neither premature re-add nor missed re-add.",
+    "expected_impact": "Prevents a fk-failing HIGH LONG ship (~+$3.66/30d gross illusion, 44% winners dead); captures pc+ re-add when bar actually met",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low",
+    "citations": [
+      [
+        "risk-budget decision",
+        "2026-10-21",
+        "HIGH/vol regime multiplier architecture prior art"
+      ],
+      [
+        "signal analyst",
+        "2026-10-24",
+        "gates eating signals after EXT/HIGH vol regime shift — blanket HIGH blocks historically over-fire"
+      ],
+      [
+        "yolo dash",
+        "2026-11-02",
+        "trail_arm_timeout / giveback class context for never-armed bleed"
+      ]
+    ]
+  },
+  {
+    "date": "2026-12-01T20:45:00Z",
+    "idea": "vb- HIGH SHORT validated cell is FLOW-DEAD (0 trades 7d/14d, 1 trade 30d) — inventory flag, not a trade change",
+    "rationale": "WINNER_CELLS_VALIDATED member since 10-29 but volume-buildup- HIGH SHORT stopped firing. Either signal dormant or gates starve it. No action until it flows again; clone-hunt on a zero-flow cell wastes a run.",
+    "expected_impact": "Avoids wasted amplify effort on dead cell; re-check when next fill appears",
+    "category": "meta",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

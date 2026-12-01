@@ -1,28 +1,30 @@
-# CURRENT — brain_auditor run #328 (2026-12-01 17:15 UTC)
+# CURRENT — brain_auditor run #329 (2026-12-01 20:45 UTC)
 
 ## READINESS
-- **0 open, 0 steers, portfolio good** (16:11Z watchdog)
-- **Regime**: 15m LONG_BIAS + 4h LONG_BIAS AGREE · continuum AT · vol LOW · velocity SLOW · accel NEGATIVE · market DECLINING · trend STRONG_UP → fresh aligned LONGs permitted (TFs agree), trail-family first, NO counter-trend SHORTs while pair agrees, **size 0.25x** (r2_tier file truth). accel NEGATIVE + market DECLINING = late-cycle undertone → no size add.
-- **24h (net-of-fee)**: 30T 63.3% gross +0.23 / fees 0.29 / **NET -0.06** | 7d NET -1.60 | 14d NET -4.38 | 30d NET -11.48 (fees 177% of gross loss)
+- **0 open, 0 steers, portfolio good** (20:41Z watchdog)
+- **Regime**: 15m SHORT_BIAS vs 4h LONG_BIAS **DISAGREE** · continuum BELOW · vol LOW · zscore STRONG_NEG · velocity SLOW · accel NEGATIVE · trend STRONG_DOWN · wyckoff DISTRIBUTION → **CHOP PIN**: no fresh counter-trend entries, no LONGs until pair agrees, SHORTs only with tape alignment, trail-family first, **size 0.25x** (r2_tier file truth).
+- **24h (gross PG / fee-net auto_1hr)**: 30T 63.3% gross +0.23 / **NET -0.06** | 7d gross -0.30 (net -1.60) | 14d gross -1.20 (net -4.38) | 30d gross -4.15 (net -11.48)
 
-## RUN #328 OUTCOMES
-- 0 config changes (session lock absent; constants diff = FAVORITES +GRASS auto, not mine)
-- **3 due dispositions served EARLY**:
-  - `amplify-linregfade-volgate-admit` (12-03) → **NO SHIP**: dual-population +8h CF — approval cohort n=131 net **-$4.18** (sign-flipped from +$0.56), EXEC cohort starved to n=4
-  - `eval-long-z-midband-1-2` (12-04) → **NO SHIP/CLOSED**: fisher p=0.346/0.445/0.437 = third consecutive collapse (0.033→0.137→0.346)
-  - `peak-source-divergence-neverarmed` (12-04) → **RE-BASELINE**: forward 35/241=14.5% stable; reverse 114/288=39.6% vs orig 30 = unstable; #309 z[1,2) arm-gap p=0.0091 DEAD (DB p=0.587 / candle p=0.400)
-- `amplify-feevictim-maker-rescore` note appended: **jup NORMAL LONG maker-basis +$0.39 clears +$0.25 bar first time**; fill 79.2% vs 80% still blocks (12-15)
-- **AMPLIFY weekly emit**: `amplify-atp-normal-long-cell-watch` (atr-trend+ NORMAL LONG n=11 net +0.10, early watch, NO-SHIP default, deadline 12-15)
-- autopsy 48h: n=15, 1 NEVER immaterial → **wrong-side REFUTED 75th**
-- contrarian join re-ran 16:30Z (mandate); floor fresh 08:33Z
+## RUN #329 OUTCOMES
+- **0 config changes** (session lock absent; hermes_constants EMPTY diff; kill screen EMPTY; HIGH re-raise gate FAILS net -0.93; HIGH LONG block FAILS fk 44%; nothing passed bars)
+- **1 disposition registered**: `watch-pcplus-extreme-long-readd` (deadline 12-15, zero behavior — RE-ADD bar 30d>=+0.50 n>=40 unmet at n=23 -0.01; 7d +0.56 / 14d +0.51 recovering)
+- **REJECTED-WITH-DATA**: HIGH LONG block (fk 47/107=44% >> 20%); do not re-propose
+- **vb- HIGH SHORT flow-dead flag** (0 fills 14d)
+- autopsy 48h: n=13 = 2/10/1 → **wrong-side REFUTED 76th**
+- contrarian join re-ran 20:31Z (mandate): overall flip 47.4% n=3691 = demote holds
+- **AMPLIFY weekly: 0 NEW** — all 7 n>=10 cells claimed/in-flight; #328 already emitted atp-watch today; Flip-KPI 0 (stated)
 
 ## CHOP MANDATE (fresh)
-- 14d armed 137T 87.6% **+6.59** vs unarmed 102T 12.7% **-7.99**; 14d losers 84/99 (85%) never armed
-- exits 14d: pm_trail 102T 96.1% **+5.14** ‖ atr_sl 30T 0% -3.50 ‖ hard_max 24T 0% -2.41 = trail-or-nothing
-- HIGH 30d NET **-7.07** = 62% of book bleed (armed HIGH +3.84 vs unarmed -8.25); REGIME_CONF_HIGH_MULT re-raise: WR 62.3% MET / net -1.51 FAIL → stays 0.50
+- **7d bleed 97.6% (41/41 losers never armed)** — spike, same class, no new gate (#261 predictors refuted)
+- 14d armed 137T 87.6% **+6.59** vs never 100T 13.0% **-7.99**
+- exits 14d: pm_trail 102T 96.1% **+5.14** ‖ atr_sl 28T 0% -3.30 ‖ hard_max 24T 0% -2.41 ‖ manual_sl 14T 0% -1.98
+- **HIGH regime 14d arm 52.1% net -1.96 = WORST**; REGIME_CONF_HIGH_MULT stays 0.50 (re-raise needs net>0)
+
+## LAST-RUN VERIFY #328
+ALL PASS: 3 early dispositions done · atp-watch open · MFE_CUT False · CONTRARIAN False · SIZE_MULT 1.0 · PREARM shadow True / enforce False (intentional CEO 11-22 redesign) 152 lines · recovery+gate_leak+shadow_disp selfchecks PASS · constants EMPTY · size-reduce 0.25x · checkpoint only kill-line 12-03 · 0 Tracebacks · rider boost 1.3 present
 
 ## NEXT DEADLINES
-12-03 kill-line ENFORCE review · 12-05 batch (jup-short-walk runnable / bb-reband / structure-flip / longbypass / rr-engine) · 12-06 atr-trend-accel + be-arm-peak + winner-side · 12-07 vbo + formal weekly AMPLIFY · 12-08 mfe-giveback + hotset CEO · 12-09 pcfade re-read · 12-10 extreme-cell + pc-weight-2 · 12-11 grind-exempt (Flip-KPI) · 12-12 prearm-20m (Flip-KPI)
+**12-03** kill-line ENFORCE review (checkpoint pending — only item due) · **12-05** batch of 7 (jup-short-walk / bb-reband / structure-flip / longbypass / rr-engine / +2) · **12-06** atr-trend-accel + be-arm-peak + winner-side (5) · **12-07** vbo + formal weekly AMPLIFY · **12-08** mfe-giveback + hotset CEO · **12-09** pcfade · **12-10** extreme-cell + pc-weight-2 · **12-11** grind-exempt (Flip-KPI) · **12-12** prearm-20m (Flip-KPI) · **12-14** rider-clonehunt · **12-15** pc+ re-add re-measure + atp watch + maker fill%
 
 ## CEO OWED
 hotset-pin trial-flip (since 11-24) · fee/size decision for fee-negative cells · jup Option-D

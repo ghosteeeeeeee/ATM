@@ -6763,3 +6763,12 @@
 
 ## Error Alerts — 2026-12-01 18:56 UTC
 - **[WARN]** (health_monitor): `disk`: disk 90% used (>= 85%)
+
+## Error Alerts — 2026-12-01 19:00 UTC
+- **[WARN]** (freq_deviation_shadow): `jup_yolo_mirrored`: FREQ DEVIATION UNDER source=jup_yolo_mirrored baseline=0.107/h current=0.042/h ratio=0.39 n_base=36 n_cur=1
+
+## Error Alerts — 2026-12-01 19:41 UTC
+- **REPEATED** (14x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BULL+AT, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-01 19:56 UTC
+- **[WARN]** (health_monitor): `disk`: disk 90% used (>= 85%)

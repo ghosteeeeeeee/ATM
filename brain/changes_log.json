@@ -5547,5 +5547,16 @@
     "after": "+0.39 noted, status stays open",
     "rationale": "cell improved gross +0.14 -> +0.60/30d",
     "impact": "12-15 deadline re-measure now has current numbers"
+  },
+  {
+    "timestamp": "2026-12-01T20:48:38Z",
+    "agent": "brain_auditor",
+    "change": "Registered watch-pcplus-extreme-long-readd disposition (RE-ADD bar tracker, zero behavior)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "entry absent",
+    "after": "open entry, deadline 2026-12-15, default NO RE-ADD until 30d>=+0.50 n>=40",
+    "rationale": "pc+ EXTREME LONG recovering post-#259 drop (7d +0.56/14d +0.51) but bar unmet; tracker prevents premature re-add and missed re-add",
+    "impact": "None on live trading; measurement-only"
   }
 ]
