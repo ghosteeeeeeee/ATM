@@ -37637,3 +37637,32 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -$0.30 vs armed +$0.67 — stall stack fix still pending
 - self_learner rewrites combo_weights.json daily 06:00 — may lower btc-pump-rider+ back; watch tomorrow's run
 BY: auto_1hr
+
+## [2026-12-01 11:55 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.12% / at-run -0.04%)
+
+**Trades:** 4 closed last hour (4W 0L) | 24h 24 closed (17W 7L) | 3 open
+**PnL NET:** hour +$0.12 | 24h NET +$0.46 (gross $0.69, fees $0.23, payoff 0.76, WR 70.8%) | 7d NET -$1.09 (117T) | 14d NET -$3.78 (237T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change (boost applied last hour still holds: btc-pump-rider+ weight 1.3 verified in data/combo_weights.json).
+
+**No Change Needed:**
+- Last hour: all 4 wins — MON r2v2-long3 profit-monster-trail +$0.04 (+4.16); BTC continuum-trend+ +$0.05 (+2.33); SOL jup_yolo_mirrored +$0.07 (+1.69); GOAT atr-trend+ +$0.00 (breakeven, net -$0.003 after fees)
+- Kill policy: no signal 0% WR n>=3 last hour → no kill
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 1/24 = 4.2% (<40%); tpsl_utils deployed; profit-monster-trail 15T net +0.73 dominant; hard_max_loss 2T net -0.21 worst
+- Boost: no signal n>=5 (max atr-trend+/pump-chain+/btc-pump-rider+ 4T) → 0 boosts
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; btc-pump-rider+ arm=63.2% n=38 armed_net=+1.72; bb-squeeze+ arm=82.5% n=40 armed_net=+0.50; atr-trend+ arm=60.6% n=33 armed_net=+0.84 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 3/24 = 12.5% <70% but WR 0.0% net -$0.30 vs armed 21/24 87.1% net +$0.76 — surfaced only; stall stack owns fix, NO new gate
+- Frequency: 4/hr — under 20
+- Negative-hour streak: -2 +0.29, -1 +0.12 → no 3 consecutive negatives; already 0.25x size-reduce
+- Entry quality: 3 winners with modest moves, GOAT breakeven — no SL-chase pattern
+
+**Open Questions:**
+- payoff 0.76 <1.0 despite WR 70.8% — wins small, losses bigger (hard_max_loss avg -$0.095)
+- 7d -$1.09, 14d -$3.78 — still negative though improving
+- unarmed cohort WR 0% net -$0.30 vs armed +$0.76 — stall stack fix still pending
+- self_learner may rewrite combo_weights.json daily 06:00 — btc-pump-rider+ still 1.3 at 11:55, watch tomorrow
+BY: auto_1hr
