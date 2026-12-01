@@ -780,8 +780,8 @@
       "id": "watch-contrarian-live",
       "stream": "CONTRARIAN-LIVE pump-chain- fade real-trade watch — PostgreSQL brain trades (pc- LONG opens since started)",
       "kind": "watch",
-      "disposition": "EXTEND 7d to 2026-11-25 — adjudicated 2026-11-17T16:50:00Z (brain_auditor #273): kill gate NOT triggered (38 REAL pc- LONG fills since 10-27, WR 39.5%, gross $0.000); promote gate still unmet on fees (fees json net -$0.209 over 38T, fee_total $0.395 = structurally fee-negative at $11.10 notional). Z-FLIP check remains near-vacuous (BUG-078). | 11-25 deadline read 2026-11-24T16:55:00Z: NOT the 0-trades case — 38 REAL pc- LONG fills since 10-27 (0 new in last 7d), WR 39.5%, gross pnl_usdt 0.000, fee net -0.209 = still structurally fee-negative at $11 notional. Kill gate not triggered; promote gate unmet on fees. Shadow flip-WR decayed to 55.2% (see pcfade). EXTEND 7d to 12-02 paired with pcfade re-measure. Do NOT leave unwatched: if 0 NEW fills by 12-02, recommend CEO disable CONTRARIAN_LIVE_PREFIXES (dormant flag burning nothing but attention).",
-      "status": "open",
+      "disposition": "CLOSED MOOT 2026-12-01T13:05:00Z (brain_auditor #327): CONTRARIAN_LIVE_ENABLED demoted True->False 2026-11-13 #257; pc- LONG fills since 10-27 = 38T all BEFORE demote (last open 11-13 15:25Z), 0 after, gross 0.00 / fees 0.40 / net -0.40. 0 NEW fills by 12-02 bar is EXPECTED while live is off — watch cannot fire. Offense path owned by amplify-pcfade-windowfix-repromote-review (extended). CONTRARIAN_LIVE_PREFIXES is inert under ENABLED=False; CEO may clear the set for hygiene (no behavior change). Kill gate never triggered; promote gate still fee-negative.",
+      "status": "done",
       "started": "2026-10-27",
       "deadline": "2026-12-02T00:00:00Z",
       "threshold": "bar: >= 1 REAL fade trade (pc- LONG open since started) + Z-FLIP conversion check at the 11-03 dispo",
@@ -851,7 +851,8 @@
         "pc_long_since_1027": "38T WR 39.5% gross 0.00 fees 0.395 NET -0.395, 0 open, 0 new fills in 15d (all closed before 11-16) — expected: CONTRARIAN_LIVE_ENABLED=False since demote 11-13 #257",
         "shadow_join": "re-ran 04:30Z (mandate): overall flip 47.1% n=3651 DO-NOT blanket; pc- 94W/63L = 59.9% n=157 decided; pc-|BTC-BELOW 70.5% n=95 HOLDS; het p=0.0068 (3 tokens n=38)",
         "note": "Adjudication due at 12-02 deadline run: instrument already demoted (flag False); fade inert by design; kill gate not met (demote already the action); re-promote owned by amplify-pcfade bars + CEO"
-      }
+      },
+      "closed_at": "2026-12-01T13:05:00Z"
     },
     {
       "id": "gate-shadow-capture-coverage-fix",
@@ -2052,7 +2053,7 @@
       "proposal_type": "(a) conditional re-promote counterfactual on a validated shadow cell (tape-scoped, not blanket)",
       "status": "open",
       "started": "2026-11-15",
-      "deadline": "2026-12-02T00:00:00Z",
+      "deadline": "2026-12-09T00:00:00Z",
       "owner": "brain_auditor weekly AMPLIFY + CEO/T sign-off (CONTRARIAN_LIVE is a live flag)",
       "created_by": "brain_auditor #266",
       "evidence": "join RE-RAN 16:31Z mandate: overall 46.1% n=1830 | pc- 66.7% n=102 | rider 44.7% do-NOT | het chi2 p=6e-35 per-signal only | halves computed via cjo.classify re-run 16:45Z. Cit: [calwndar 2026-10-31] fade conversion arc end-to-end, CEO labeled approval-alone null.",
@@ -2064,7 +2065,7 @@
       "prior_art": "session-brain query 'have we tried flipping pump-chain contrarian direction before demote re-promote' -> hits are the demote/flip trail [watch-pc-flip-demote-55 2026-11-13, 'DEMOTE EXECUTED ... bar breached on any-read basis'] = this entry supersedes that metric basis, not a re-proposal of shipped work",
       "status_note": "AMPLIFY weekly emit #266 (satisfies >=1 proposal/run mandate)",
       "caveat": "Per-token heterogeneity is UNTESTABLE at corrected n (pc- now only 2 tokens with n>=10, chi2 null) — pre-fix 'p=0.0001 HETEROGENEOUS' came from contaminated rows. Bar (ii) tape-split (BELOW n=62) is therefore the ONLY scoping test available; do not widen to unscoped pc- fade on this evidence.",
-      "disposition": "NO-RE-PROMOTE at 11-18 read, EXTEND to 2026-11-25 2026-11-17T16:50:00Z (brain_auditor #273): bars (i) PASS — corrected pc- flip-WR 66.7% (68W/34L n=102, z=3.37) >=58, time-halves same-sign older 82.4% n=51 / newer 51.0% n=51 (newer half DECAYING toward 50 vs 63.2% at the 11-15 read — see demote-tripwire creative); (ii) PASS — pc-|BTC-BELOW 77.3% n=66 >=65% n>=50 (AT 40.6% n=32 stays unscoped-blocked); (iii) FAIL — live fade cohort 38T gross $0.000 NET -$0.209 (fees $0.395) still structurally fee-negative; (iv) CEO/T sign-off absent. All four required → shadow stays as-is, CONTRARIAN_LIVE unchanged. Re-read 11-25 or on CEO fade-size/min-expected-move>2x-fee decision, whichever first. | 11-25 read 2026-11-24T16:55:00Z: bar (i) FAILS — join re-ran 16:31Z (mandate): pc- flip-WR now 55.2% (71W/58L n=129) vs required >=58% at the read; decayed from 66.7% n=102 (11-17). chi2 HETEROGENEOUS p=0.0054. Live fade still 38 real pc- LONG fills, WR 39.5%, gross 0.000, fee net -0.209 (fee-negative). NO-RE-PROMOTE this cycle; CONTRARIAN_LIVE stays demoted/off. Re-measure at next join with watch-contrarian-live (both extended to 12-02).",
+      "disposition": "NO-RE-PROMOTE at 12-02 read (brain_auditor #327): bar (i) overall pc- flip 59.9% n=157 >=58 PASS-limb (join re-ran 12:33Z mandate; both-halves same-sign NOT yet computed — owed next run); bar (ii) pc-|BTC-BELOW 70.5% n=95 >=65 PASS; bar (iii) live fee NET -0.40 (38T, fees 0.40) FAIL — structurally fee-negative at $11.10 notional, needs CEO fee/size decision to ever pass; bar (iv) CEO/T sign-off absent. ALL four required → default NO-RE-PROMOTE stands. EXTEND 7d to 12-09 for (a) join time-split halves and (b) fee-gate re-measure. Shadow stays as-is. Units guard: flip-WR count vs pnl_usdt.",
       "evidence_20261201_preread": {
         "measured_at": "2026-12-01T04:45:00Z",
         "bar_i": "pc- overall flip 59.9% (94W/63L n=157 decided) >=58 LIMB PASS (was 55.2% FAIL at 11-25 read); halves same-sign NOT recomputable from join file — prior halves older 82.4/newer 51.0 at 11-17",
@@ -2072,7 +2073,8 @@
         "bar_iii": "FAIL — live fade cohort NET -0.395 (38T, fees 0.395) still structurally fee-negative; worse than -0.209 at 11-17 read (fee extraction now fee_total basis)",
         "bar_iv": "CEO/T sign-off absent",
         "projection": "DEFAULT at 12-02 deadline: NO-RE-PROMOTE (iii+iv fail) → EXTEND to 12-09 with this pre-read; CONTRARIAN_LIVE stays demoted"
-      }
+      },
+      "evidence_20261201_read": "join 12:33Z: overall pc- 59.9% n=157 (W94/L63/S10) | BELOW 70.5% n=95 | AT 38.6% n=44 never blanket | ABOVE 55.6% n=18 | live cohort 38T gross 0.00 fees 0.40 net -0.40, last fill 11-13 | CONTRARIAN_LIVE_ENABLED=False"
     },
     {
       "id": "long-rsi-floor30-shadow",
@@ -2139,7 +2141,7 @@
       "stream": "pump-chain- NORMAL SHORT early winner cell — 30d 5T net +0.13 WR 20% (one big trail winner; labeled EARLY n=5<10)",
       "kind": "amplify",
       "proposal_type": "(c) clone-hunt / early-cell monitor: mine blocked pump-chain- SHORT setups in NORMAL vol against the 5T winner profile; no size change until bar met",
-      "status": "open",
+      "status": "done",
       "created": "2026-11-18T01:05:00Z",
       "deadline": "2026-12-02T00:00:00Z",
       "owner": "brain_auditor weekly AMPLIFY run #274",
@@ -2152,7 +2154,10 @@
         "measured_at": "2026-12-01T04:45:00Z",
         "pg_cell": "pump-chain- SHORT NORMAL: 7d n=0 / 14d n=0 / 30d n=0 (cell has NOT fired since entry created 11-18 — was 5T/30d then)",
         "projection": "DEFAULT at 12-02 deadline: NO CHANGE, why-not = n stays <10 (actually n=0 recent windows — cell dormant, not bleeding)"
-      }
+      },
+      "disposition": "NO CHANGE / CLOSED why-not 2026-12-01T13:05:00Z (brain_auditor #327): cell pump-chain- NORMAL SHORT = 0 trades in 7d/14d/30d (was 5T/30d at 11-18 creation — aged out or never refired). Bar (i) n>=10 FAIL (n=0). Cell is dormant, not bleeding. Default NO CHANGE; weekly 30d screen re-emits if it fires again. Not in WINNER_CELLS_VALIDATED.",
+      "closed_at": "2026-12-01T13:05:00Z",
+      "evidence_20261201_final": "PG: 7d n=0 / 14d n=0 / 30d n=0 (signal LIKE pump-chain-% AND direction=SHORT AND volatility_regime=NORMAL)"
     },
     {
       "id": "kill-line-shadow-enforce",

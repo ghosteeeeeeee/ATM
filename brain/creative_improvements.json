@@ -13049,5 +13049,29 @@
     "category": "data quality",
     "status": "prior-art-reinforced",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-01T13:10:00Z",
+    "idea": "REJECTED-WITH-DATA: entry-side |ret5m| and volume-ratio gates (extends structural closure to volume/price-change axes)",
+    "rationale": "14d candle walk n=238: |ret5m|>0.15 blocks 41% armed / 45.5% never; vr>0.8 blocks 58%/69% — fk 3-5x over 20% bar at all thresholds. Confirms creative 2026-11-27.",
+    "status": "rejected_with_data",
+    "category": "entry sniper",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-01T13:10:00Z",
+    "idea": "Chop-bleed owner attribution: print top-2 never-armed bleed signals in watchdog when tripwire breaches",
+    "rationale": "This run atr-trend+ -0.93 + jup -0.83 = 47% of 7d never-armed bleed; naming owners makes the steer actionable without a new gate.",
+    "status": "suggested",
+    "category": "process",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-01T13:10:00Z",
+    "idea": "atr-trend+ never-armed TAT = NO — 7/8 exits die via atr_sl/hard_max before any timeout (same shape as #322 kill on atr-trend-)",
+    "rationale": "atr-trend+ 7d never 8T -0.91: atr_sl 4 + hard_max 3 + prearm 2; near-arm round-trip (atr_sl avg mfe 0.171) is structure-stop/prearm domain due 12-05.",
+    "status": "no-action-prior-art",
+    "category": "exit",
+    "risk": "low"
   }
 ]
