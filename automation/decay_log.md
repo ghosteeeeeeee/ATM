@@ -2533,3 +2533,9 @@
 [2026-11-30 19:43 UTC] No signals with sufficient trades in 24h window
 [2026-12-01 01:43 UTC] === Signal Decay Detector (rapid-response) ===
 [2026-12-01 01:43 UTC] No signals with sufficient trades in 24h window
+[2026-12-01 07:43 UTC] === Signal Decay Detector (rapid-response) ===
+[2026-12-01 07:43 UTC] No signals with sufficient trades in 24h window
+[2026-12-01 13:43 UTC] === Signal Decay Detector (rapid-response) ===
+[2026-12-01 13:43 UTC]   🟢 OK: atr-trend+: 6 trades, 83.3% WR, PnL=0.58
+[2026-12-01 13:43 UTC] Done. Rapid-disabled 0 signals.
+[2026-12-01 13:43 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)

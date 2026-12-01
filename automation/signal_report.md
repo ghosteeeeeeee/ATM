@@ -1,15 +1,17 @@
 # Signal Performance Report
-**Generated:** 2026-12-01 01:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-01 13:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,069 | **WR:** 51.6% | **PnL:** -125.73%
-- **Date range:** 2026-07-29 → 2026-11-30
+- **Total trades (all time):** 4,088 | **WR:** 51.7% | **PnL:** -121.81%
+- **Date range:** 2026-07-29 → 2026-12-01
 
 ---
 
 ## WINNERS (WR > 55%, PnL > 0)
 
-None found.
+| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
+|--------|-----|------|-------|--------|-------|--------|---------|--------|
+| atr-trend+ | LONG | 5 | 80.0% | +0.36 | 6 | 83.3% | +0.58 | ❓ |
 
 ---
 
@@ -21,7 +23,9 @@ None found.
 
 ## MARGINAL (30-50% WR)
 
-None found.
+| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
+|--------|-----|-------|--------|---------|--------|------|
+| warrior-sr-confirm+ | LONG | 2 | 50.0% | -0.96 | ENABLED | Needs more data |
 
 ---
 
@@ -39,6 +43,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
+1. **[WATCH] warrior-sr-confirm+ LONG** — WR=50.0%, PnL=-0.96% over 2 trades. Monitor next cycle.
+2. **[KEEP] 1 winning combos** — atr-trend+. LONG side dominant.
 
 ---
 

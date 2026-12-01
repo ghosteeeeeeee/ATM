@@ -2167,3 +2167,21 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Numbers: 24h 16T +0.21 68.8% | 7d 113T -0.31 62.8%
 ### Findings: clean — both services active, 0 open positions, 24h green; 7d -0.31 is fee-scale noise (auditor: fees ≈ gross). Alerts: disk 90% (recurring WARN), no tracebacks.
 ### Recommendation: none — proactive Q "What's the PnL?" answered: PnL flat-to-slightly-negative over 7d, no action at status budget.
+
+## CEO Status — 20261201T073849Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 16T +0.20 68.8% | 7d 112T -0.58 61.6%
+### Findings: clean — both services active, 24h green, 7d -0.58 fee-scale noise. Alerts: recurring disk 90% WARN (12G free), TOK override/blocked log spam (repeated 12x/6x, filter working as designed).
+### Recommendation: none — rotating Q "Are coin_tracker scores updating?" = YES, data/coin_tracker.db mtime fresh 07:40Z today; disk retention before ~95% at weekly deep run.
+
+## CEO Status — 20261201T113849Z
+### Health: pipeline=active guardian=active open_pos=3
+### Numbers: 24h 24T +0.69 70.8% | 7d 119T +0.09 63.0%
+### Findings: clean — both services active, 3 open positions, 7d gross PnL ~flat positive; warnings: disk 90% used, freq_deviation atr-trend+ 2.15x baseline, 3 dispositions due 12-02 (contrarian watch, pcfade repromote, pumpchain-normal-short)
+### Recommendation: none — proactive Q (coin_tracker scores updating): agg_scores.ts fresh to the minute (113 coins), OK
+
+## CEO Status — 20261201T153850Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 30T +0.23 63.3% | 7d 120T -0.30 63.3%
+### Findings: clean — no overdue decisions (next due 12-03); disk 90% WARN repeats in error_alerts; momentum blocks are normal filter activity, not errors. Proactive Q (PnL): 24h +$0.23, 7d -$0.30 = flat; WR 63.3% both windows.
+### Recommendation: none — none — watch disk usage trend before it hits 95%.
