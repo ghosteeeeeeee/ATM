@@ -5481,5 +5481,16 @@
     "after": "39 open items (+arm-addon-pyramid-shadow, deadline 2026-12-14)",
     "rationale": "Armed cohort carries all profit (30d +13.67 vs -18.18 never); no prior art for sizing at arm; shadow counterfactual before any live sizing change",
     "impact": "zero trading behavior; measurement due 12-14"
+  },
+  {
+    "timestamp": "2026-12-01T00:52:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #325: prearm-band candle-OOS walk authored+run (NO-SHIP, thr 0.10 fails fk 57%); 5 due-12-01 dispositions serviced (1 done NO-SHIP, 4 extended); contrarian+floor joins re-ran",
+    "type": "creative",
+    "file": "brain/analysis/prearm_band_lower_walk_2026-12-01.py",
+    "before": "prearm-band-lower-candle-oos open due 12-01 with no walk script",
+    "after": "walk authored (selfcheck PASS), disposition done NO-SHIP; win-side EXTEND 12-19, linreg-storm EXTEND 12-15, hotset EXTEND 12-08, capture-leaderboard EXTEND 12-19; shadow_disposition.json updated atomically",
+    "rationale": "deadline reads mandatory; band 0.10 independently confirmed rejected (prior art: peak-band lock map)",
+    "impact": "PREARM_LOCK_THR_PCT stays 0.25 (zero behavior); 4 shadow streams keep collecting to new deadlines"
   }
 ]

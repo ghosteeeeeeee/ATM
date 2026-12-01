@@ -1,270 +1,231 @@
 {
-  "timestamp": "2026-11-30T16:44:50Z",
-  "run": 324,
-  "session_brain_stats": {
-    "queries": 10,
-    "with_hits": 7,
-    "zero_hit": 3,
-    "notes": "near-arm/double-fire/ARM-BOOST topics from last 7d not in session brain (live in audit files); pyramid/add-on queries since_days=90 returned only unrelated sizing sessions = no prior art"
+ "timestamp": "2026-12-01T00:50:00Z",
+ "run": 325,
+ "session_brain_stats": {
+  "queries": 6,
+  "hits_total": 30,
+  "cited": 4
+ },
+ "questions_asked": [
+  {
+   "question": "have we tried lowering prearm lock threshold band to 0.10",
+   "results_found": 5,
+   "cited": true
   },
-  "questions_asked": [
-    {
-      "question": "what did we say about ARM-BOOST-SHADOW arm rate boost counterfactual",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "have we tried size boost based on arm rate before",
-      "results_found": 3,
-      "cited": true,
-      "top": [
-        "yolo dash 2026-11-02",
-        "risk-budget decision 2026-10-21"
-      ]
-    },
-    {
-      "question": "atr width block atrws gate what happened",
-      "results_found": 4,
-      "cited": true,
-      "top": [
-        "calwndar 2026-10-31 (weak matches)"
-      ]
-    },
-    {
-      "question": "near-arm bleed prearm band save bar",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "double fire concurrent cap rider atr-trend",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "ai-trader-pending short cell amplify size",
-      "results_found": 4,
-      "cited": true,
-      "top": [
-        "ai-trader live trades 2026-10-15",
-        "calwndar 2026-10-31"
-      ]
-    },
-    {
-      "question": "floor admit verdict fisher edge",
-      "results_found": 4,
-      "cited": true,
-      "top": [
-        "calwndar 2026-10-31",
-        "Spec and backtest ATR-60 2026-11-06"
-      ]
-    },
-    {
-      "question": "pyramid add-on position size increase when trail arms",
-      "results_found": 4,
-      "cited": true,
-      "top": [
-        "ai-trader live trades 2026-10-15 (unrelated)"
-      ]
-    },
-    {
-      "question": "add to winner scale into armed trade partial size",
-      "results_found": 3,
-      "cited": true,
-      "top": [
-        "yolo dash 2026-11-02",
-        "coin favorites 2026-09-06"
-      ]
-    },
-    {
-      "question": "arm add-on pyramid at trail activation",
-      "results_found": 4,
-      "cited": true,
-      "top": [
-        "ai-trader live trades 2026-10-15 (unrelated)"
-      ]
-    },
-    {
-      "question": "grep creative_improvements.json for arm/top-up/pyramid (local file, not session brain)",
-      "results_found": 2,
-      "cited": true,
-      "top": [
-        "2026-10-22 pre-committed add-at-arm",
-        "#313 2026-11-28 ARM-CONDITIONAL TOP-UP"
-      ]
-    }
-  ],
-  "trade_summary_24h": {
-    "n": 15,
-    "wr": 53.3,
-    "gross": -0.07,
-    "net": -0.24,
-    "by_signal": {
-      "btc-pump-rider+ LONG": "5T -0.22 40%",
-      "atr-trend+ LONG": "3T +0.09",
-      "jup_yolo_mirrored LONG": "3T +0.09",
-      "pump-chain+ LONG": "2T +0.06",
-      "continuation+ LONG": "1T -0.08",
-      "r2v2-long3 LONG": "1T -0.01"
-    },
-    "losers": "7/7 LONG, all MFE<0.40 (never-armed chop class), 0 armed losers",
-    "direction_note": "15/15 LONG while btc_15m AND btc_4h both SHORT_BIAS — observation only, BTC-tape gates refuted 4x (#320), not re-proposed"
+  {
+   "question": "what did we say about win capture giveback shadow collector pace",
+   "results_found": 5,
+   "cited": true
   },
-  "windows_fresh_1645Z": {
-    "7d": {
-      "n": 107,
-      "wr": 60.7,
-      "gross": -0.82,
-      "net": -2.01
-    },
-    "30d": {
-      "n": 553,
-      "wr": 52.3,
-      "gross": -4.51,
-      "net": -12.1
-    },
-    "mfe_basis_30d": {
-      "CHOP": "270T 14.4% -20.30",
-      "MOMENTUM": "283T 88.3% +15.79"
-    },
-    "mfe_basis_7d": {
-      "CHOP": "47T 21.3% -3.94",
-      "MOMENTUM": "60T 91.7% +3.12"
-    },
-    "armed_7d": "55T 94.5% +2.49 vs NEVER 52T 25.0% -3.31",
-    "armed_30d": "232T +13.67 vs NEVER 321T -18.18",
-    "rr_7d": "avg win +0.055 avg loss -0.104 breakeven WR 65.4% vs actual 60.7% = loss SIZE still the lever",
-    "exits_7d": "pm_trail 52T +2.12 94.2% vs atr_sl_hit 19T -2.46 0% + hard_max 13T -1.35 0%"
+  {
+   "question": "hotset pin trial flip CEO decision fell-out",
+   "results_found": 5,
+   "cited": true
   },
-  "shadow_analysis": {
-    "contrarian": "RE-RAN 16:30Z (mandate): overall flip 47.8% n=3587 decided = DO-NOT blanket; pc-|BELOW 70.5% n=95 HOLDS; rider chi2 p=7e-43 het / pc- p=0.0068 het = per-signal only",
-    "floor_admit": "RE-RAN 16:30Z: floor 49.5% vs always 49.2%, fisher p=0.931 NO EDGE; bars PASS (n=2700, same-sign) but edge nil = route CLOSED stands; disposition item already done",
-    "oscillator": "FROZEN (archived fossil)",
-    "wyckoff": "PENDING JOIN (345 rows, no outcome)",
-    "rr_shadow": "ORPHANED (no producer)",
-    "hml_threshold": "no threshold beats current (all sweeps est PnL worse/n/a)",
-    "worst_signals": "zero-live-trades shadow cohort = not kill candidates (prior finding holds)",
-    "overall": "4/6 usable; both joins fresh this run; contrarian+floor are the only decision-grade sources"
+  {
+   "question": "linreg fade storm shadow data starvation extend",
+   "results_found": 5,
+   "cited": true
   },
-  "drift_findings": [
-    "AMPLIFY gross-vs-net drift: 3 of 5 top 30d winner cells flip NEGATIVE at net-of-fee (jup NORMAL LONG +0.38->-0.38, jup HIGH SHORT +0.25->-0.31, bb-squeeze NORMAL +0.06->-0.15). Any future cell ranking MUST use net-of-fee (rider #321 already did: net/trade bar).",
-    "ai-trader-pending NORMAL SHORT cell (27T +1.00 gross / +0.56 net) is NOT amplify-ready: weekly split 22T +1.36 / 4T -0.16 / 1T -0.20 = decaying, 1/3 weeks positive, fails 2-consecutive-positive-weeks bar."
-  ],
-  "recurring_problems": [
-    "Chop/never-armed bleed: 30d CHOP -20.30 vs MOMENTUM +15.79; 7d armed +2.49 vs never -3.31 — chronic, owned by 12-01 TAT/prearm-band stack (pre-registered, not re-proposed)",
-    "atr-trend family dominates 14d NEVER-recovery cohort (9/19) — owned by atrws gate (n=4/10 distinct blocks) + atr-trend-minus-extreme-cell-read (12-10)",
-    "Loss SIZE: breakeven WR 65.4% vs actual 60.7% — RR asymmetry unchanged, loss-side lever still unaddressed (pre-registered items only)"
-  ],
-  "missing_implementations": [
-    {
-      "item": "Arm add-on CF-walk PRODUCER (not the idea itself)",
-      "detail": "Arm top-up idea has TWO priors (creative 2026-10-22 with full CF + #313 2026-11-28) both blocked on offline 1m-candle CF walk that was never authored. #324 initially claimed 'no prior art' from session-brain queries alone — WRONG, creative_improvements.json held both. Process miss: prior-art check must grep creative_improvements.json + changes_log.json, not session brain only. Disposition reframed as producer work order (step 0 due 12-07)."
-    }
-  ],
-  "creative_improvements": [
-    {
-      "idea": "Arm add-on pyramid shadow: counterfactual +0.25x base notional at pm_armed_at, ride trail exit",
-      "rationale": "Prior art found after correction: creative 2026-10-22 (CF +$21.18/30d exact fill, sign-flip fragility) + #313 2026-11-28. Value this run = identifying the missing PRODUCER and registering its work order.",
-      "expected_impact": "if bars met: capture ~25% more of armed-cohort profit (+$3.4/30d scale on 30d armed +13.67 at 0.25x)",
-      "category": "sizing",
-      "status": "duplicate-corrected-reframed-as-producer",
-      "risk": "medium (armed-losers giveback, chase at +0.40%, size-mult interaction)",
-      "disposition_id": "arm-addon-pyramid-shadow"
-    },
-    {
-      "idea": "Net-of-fee amplify bar (process rule)",
-      "rationale": "This run: 3/5 top gross winner cells are net-of-fee negative. Gross basis would have shipped a fee-eating boost.",
-      "expected_impact": "prevents false amplify ships",
-      "category": "process",
-      "status": "adopted-this-run",
-      "risk": "none"
-    }
-  ],
-  "config_changes_applied": [],
-  "changes_from_last_run": [
-    {
-      "change": "ARM-BOOST-SHADOW (auto_1hr 3c log-only)",
-      "verified": "WORKING — 3 [ARM-BOOST-SHADOW] would-boost lines in recent_changes.log (13:55/14:54/15:54Z), bb-squeeze+ 80.5% and btc-pump-rider+ 61.8% reported; no weight change (by design)"
-    },
-    {
-      "change": "#322 two queue KILLs dispositioned",
-      "verified": "PASS — due-12-01 open set = exactly 6 entries (linreg-fade-storm, jup-atrsl, win-side-capture, hotset-pin, capture-leaderboard, prearm-band)"
-    },
-    {
-      "change": "atrws gate COLLECTING (bar n>=10)",
-      "verified": "8 log lines = 4 distinct SHORT blocks (MNT/CHIP/FOGO/ANIME, logger double-emits) + 3 SHADOW lines; ANIME blocked 11-30 08:12Z; n=4 < 10, still collecting; gate claims 14d blocked 19T -0.94"
-    },
-    {
-      "change": "contrarian + floor joins mandate",
-      "verified": "RE-RAN both myself 16:30Z"
-    },
-    {
-      "change": "near-arm census folded into 12-01 prearm-band save-bar",
-      "verified": "queued, not yet adjudicable"
-    }
-  ],
-  "amplify_step": {
-    "formal_weekly": "ran #321 today 01:00Z (rider EXTREME LONG cell-add shipped to WINNER_CELLS_VALIDATED)",
-    "offcycle_rank_net_of_fee": [
-      "ai-trader-pending NORMAL SHORT 27T gross +1.00 / NET +0.56 — weekly decay 1/3 positive, FAILS bars",
-      "btc-pump-rider+ EXTREME LONG 21T gross +0.54 / NET +0.21 — already validated #321, mult CEO-gated",
-      "jup NORMAL LONG 42T gross +0.38 / NET -0.38 — FEE-NEGATIVE",
-      "jup HIGH SHORT 30T gross +0.25 / NET -0.31 — FEE-NEGATIVE",
-      "bb-squeeze+ NORMAL LONG 19T gross +0.06 / NET -0.15 — FEE-NEGATIVE, cell dropped #312"
-    ],
-    "new_proposals": 0,
-    "why_not": "No unclaimed cell is net-of-fee positive with stable weekly sign; formal weekly already emitted today (#321). Creative arm-add-on registered as shadow (not a qualifying a/b/c amplify type).",
-    "flip_kpi": "MET this week via #321 rider conversion"
+  {
+   "question": "atr-trend wrong side gate blocked results",
+   "results_found": 5,
+   "cited": true
   },
-  "losing_autopsy_48h": {
-    "method": "recovery_replay adverse-first, selfcheck PASS (exit 0)",
-    "n": 15,
-    "never_adverse": 2,
-    "recovered_after_adverse": 10,
-    "never_traded_back": 3,
-    "never_list": [
-      "SYRUP atr-trend- SHORT -0.11",
-      "LDO atr-trend- SHORT -0.10",
-      "BTC continuum-osc- SHORT -0.05"
-    ],
-    "wrong_side": "REFUTED 71st consecutive run (#61 p=0.116, #84 t=-0.04); 3/15=20% NEVER ~ baseline 17.5%"
+  {
+   "question": "what did we say about arm rate unarmed trades chopping",
+   "results_found": 5,
+   "cited": true
+  }
+ ],
+ "trade_summary_24h": {
+  "n": 15,
+  "wr": 53.3,
+  "gross": 0.03,
+  "fees": 0.16,
+  "net": -0.13,
+  "7d": {
+   "n": 111,
+   "wr": 60.4,
+   "gross": -0.66,
+   "fees": 1.23,
+   "net": -1.89
   },
-  "kill_screen": {
-    "new_targets": 0,
-    "screened": "14d sub-50% n>=15: ai-trader-pending 21T 38.1% -0.10 (NO KILL, 30d sign-flip +0.04, CEO domain); pump-chain+ 16T 43.8% +0.29 (net positive, sign-flip history)"
+  "30d": {
+   "n": 542,
+   "wr": 53.0,
+   "gross": -4.3,
+   "fees": 7.45,
+   "net": -11.75
   },
-  "readiness_1611Z": {
-    "open_trades": 0,
-    "steers": 0,
-    "portfolio_health": "good",
-    "regime": "btc_15m SHORT_BIAS + btc_4h SHORT_BIAS (agreed) / continuum BELOW / vol LOW / velocity SLOW / market DECLINING / trend_quality STRONG_UP (disagrees = chop)",
-    "stance": "FLAT = CORRECT; no counter-trend entries, dump-side preferred while both timeframes agree, trail-family first, size 0.25x (r2_tier file truth)"
+  "armed_7d": {
+   "n": 65,
+   "wr": 90.8,
+   "net_gross": 2.74
   },
-  "next_actions": [
-    "12-01 six items: linreg-fade-storm / jup-atrsl corrected-detector (zero diff -> KILL) / win-side-capture / hotset-pin / capture-leaderboard-giveback / prearm-band-lower-candle-oos (use near-arm census 128T -11.68 as save-bar target)",
-    "12-02 watch-contrarian + pcfade + pumpchain-normal-short",
-    "12-03 kill-line ENFORCE review (checkpoint registered, KEEP SHADOW default)",
-    "12-06: atrws-block-counterfactual-read (n=4/10), be-arm-peak day-14, arm-addon-pyramid-shadow bars",
-    "12-10: atr-trend-minus-extreme-cell-read (n=17T 47.1% -0.68/14d still <20 bar for kill; cell-read bar n>=15)",
-    "CEO owed: mult-150 sign-off (evidence decayed) · unclog-waiver EXPIRY re-measure [35,45) (expired 11-03, still owed)"
+  "unarmed_7d": {
+   "n": 46,
+   "wr": 17.4,
+   "net_gross": -3.4
+  },
+  "chop_mfe_7d": {
+   "never_armed_mfe_lt_040": "48T 18.8% -3.99",
+   "mfe_ge_040": "63T 92.1% +3.33"
+  },
+  "chop_mfe_30d": {
+   "never_armed_mfe_lt_040": "259T 13.9% -20.22",
+   "mfe_ge_040": "283T 88.7% +15.92"
+  },
+  "exits_7d": "pm_trail 54T +2.32 94.4% vs atr_sl 19T -2.46 0% + hard_max 13T -1.35 0% = TRAIL-OR-NOTHING",
+  "regimes_7d": "HIGH 49T 61.2% -0.74 worst | NORMAL 25T 60.0% +0.11 | EXTREME 35T 62.9% +0.15",
+  "kill_screen_14d": "0 new (only direction-split sub-50 n>=15 net<0 empty; signal-level ai-trader-pending 21T 38.1% -0.10 = CEO domain known)"
+ },
+ "shadow_analysis": {
+  "contrarian_join": "RE-RAN 00:31Z (mandate): overall flip 47.7% n=3606 decided = blanket DO-NOT; pump-chain- 94W/63L/10S (het chi2 p=0.0068); rider chi2 p=2e-43 HETEROGENEOUS -> per-signal only. No new promotion.",
+  "floor_admit_join": "RE-RAN 00:31Z: floor_only 49.5% vs always_admit 49.0%, fisher-ish q2 p=0.9666 NO EDGE (n=2725), verdict READY/mature = route CLOSED stands.",
+  "shadow_trader_report": "00:32Z: gates all avg-negative-EV (COMBO-STALE 45%/-0.17, CTX-GATE 49%/-0.12, CONFLUENCE 54%/-0.11) = gates correctly withholding; exit A/B pm_trail +25,880 vs hard_max -33,792 = TRAIL-OR-NOTHING.",
+  "oscillator": "FROZEN + archived — none.",
+  "wyckoff": "PENDING join — none.",
+  "rr_shadow": "ORPHANED — none.",
+  "overall": "3/6 usable (contrarian, floor, shadow_trader) + both joins fresh this run."
+ },
+ "drift_findings": [
+  {
+   "finding": "win-side-capture disposition text still says live MFE_EXIT_GIVEBACK_PCT 0.30->0.20, but live value is 0.50 (CEO directive 2026-11-25); WIN_CAPTURE_SHADOW_GIVEBACK what-if=0.30",
+   "impact": "read protocol must restate baseline as 0.50->0.30; disposition updated with premise-drift note this run",
+   "action": "noted in disposition; no code change"
+  },
+  {
+   "finding": "prearm-band-lower-candle-oos was due 12-01 with NO walk script authored",
+   "impact": "walk would have been skipped",
+   "action": "authored brain/analysis/prearm_band_lower_walk_2026-12-01.py, ran, NO-SHIP adjudicated"
+  }
+ ],
+ "recurring_problems": [
+  "never-armed chop class remains the dominant bleed: 30d mfe<0.40 259T 13.9% -20.22 vs armed-class +15.92 (71st+ consecutive wrong-side refutation holds; arm-side levers are the answer, entry-side filters refuted #261/#320)",
+  "fees eat the book: 30d gross -4.30 / fees 7.45 / net -11.75 — every gross-positive cell must clear net-of-fee (bar adopted #324, applied this run)",
+  "storm-conditional shadows structurally starve on calm tape (linreg-fade-storm n=5/20 after 2 storms)"
+ ],
+ "missing_implementations": [
+  {
+   "item": "arm_addon_cf.py (arm-addon CF-walk producer step-0)",
+   "due": "2026-12-07",
+   "status": "not late — work order from #324, on schedule"
+  },
+  {
+   "item": "HOTSET_PIN_APPROVED trial-flip",
+   "status": "CEO decision owed since 11-24; mechanism live (1008 lines); disposition extended 12-08"
+  }
+ ],
+ "creative_improvements": [
+  {
+   "date": "2026-12-01T00:50:00Z",
+   "idea": "Storm-conditional shadow bars must be STORM-COUNTED, not absolute-n",
+   "rationale": "linreg-fade-storm n=5/20 countable token-days after 2 storms (2.5/storm) -> n=20 needs ~8 storms ≈ months on calm tape; structurally starved, not refuted. Same class as #303 pc-plus 'structurally unsatisfiable'. Reframe: 3 storms with counterfactual net>0 + fk<20%, or close at next deadline if <10.",
+   "expected_impact": "stops infinite EXTEND loops on storm-clock collectors",
+   "category": "process",
+   "status": "suggested",
+   "risk": "low"
+  },
+  {
+   "date": "2026-12-01T00:50:00Z",
+   "idea": "Win-capture read should publish a giveback CURVE (0.50 live / 0.30 what-if / 0.20) at the n=40 bar",
+   "rationale": "CEO moved live giveback 0.30->0.50 on 11-25; single what-if point understates the lever. Same lesson as prearm peak-band map (creative prior: 'walk the curve, not single points'). Cheap: same collector, two extra what-if columns.",
+   "expected_impact": "CEO gets full capture-vs-giveback tradeoff in one read instead of sequential single-point ships",
+   "category": "exit engineering",
+   "status": "suggested",
+   "risk": "low"
+  }
+ ],
+ "config_changes_applied": [],
+ "changes_from_last_run": [
+  {
+   "item": "arm-addon CF-walk producer work order (#324)",
+   "verify": "ON SCHEDULE — arm_addon_cf.py not yet due (step-0 due 12-07)"
+  },
+  {
+   "item": "net-of-fee amplify bar (#324 process rule)",
+   "verify": "APPLIED — all cell ranking this run net-of-fee; reconfirms 3/5 gross-positive cells fee-negative"
+  },
+  {
+   "item": "atrws gate collecting (n=4 at #324)",
+   "verify": "STILL COLLECTING — 6 distinct SHORT blocks (MNT/CHIP/FOGO/ANIME/PROVE/ETC) + 4 SHADOW lines; bar n>=10; ANIME/PROVE/ETC new since #324"
+  },
+  {
+   "item": "ARM-BOOST-SHADOW",
+   "verify": "WORKING — would-boost lines present through 23:54Z (atr-trend- 60.0% n=70 armed_net +1.60, rider 62.9%, bb-squeeze 82.5%)"
+  },
+  {
+   "item": "due-12-01 open set",
+   "verify": "FOUND 5 OPEN, ALL 5 SERVICED: prearm-band NO-SHIP done, win-side EXTEND 12-19, linreg-storm EXTEND 12-15, hotset EXTEND 12-08, capture-leaderboard EXTEND 12-19"
+  },
+  {
+   "item": "constants/CEO_PROTECTED/size-reduce/lock/tracebacks",
+   "verify": "EMPTY diff / 12 refs untouched / 0.25x r2_tier file truth / ABSENT / 0 Tracebacks"
+  }
+ ],
+ "autopsy_48h": {
+  "method": "recovery_replay adverse-first (selfcheck PASS)",
+  "n": 14,
+  "never_adverse": 2,
+  "recovered": 10,
+  "never": 2,
+  "never_list": [
+   "SYRUP atr-trend- SHORT -0.11",
+   "BTC continuum-osc- LONG -0.05"
   ],
-  "sideways": [
-    {
-      "severity": "medium",
-      "find": "disk 90% (13G free, up from 89% #323); top: opencode.db 13G, coin_tracker 3.2G, session_brain 1.7G, candles 1.4G — retention answer needed before ~95% (failed PG write mid-trade)"
-    },
-    {
-      "severity": "low",
-      "find": "atrws logger still emits each block twice (8 lines = 4 distinct) — dedup before counting"
-    },
-    {
-      "severity": "low",
-      "find": "trades.fees is JSON text not numeric — fee queries must parse (NULLIF(fees,'')::json->>'fee_total')"
-    }
+  "verdict": "wrong-side refuted 72nd consecutive run (#61 p=0.116, #84 t=-0.04)"
+ },
+ "dispositions_serviced": [
+  "prearm-band-lower-candle-oos -> done NO-SHIP (fk 57% >> 20%, 14d net -0.72; curve: 0.25 passes fk 17.5%)",
+  "win-side-capture-shadow -> EXTEND 12-19 (n=16/40, pace 1.33/d, capture 0.565/0.70)",
+  "linreg-fade-storm-admission-shadow -> EXTEND 12-15 (n=5/20 countable, 0 storms since 11-21)",
+  "hotset-pin-approved-shadow -> EXTEND 12-08 (CEO trial-flip still owed)",
+  "amplify-capture-leaderboard-giveback -> EXTEND 12-19 (blocked on win-side bar)"
+ ],
+ "amplify": {
+  "type": "light screen (formal weekly ran #321 2026-11-30)",
+  "new_proposals": 0,
+  "why": "net-of-fee 30d n>=10 gross>0 cells: ai-trader-pending NORMAL SHORT +0.56 (CEO domain/adjudicated), btc-pump-rider+ EXTREME LONG +0.32 (VALIDATED winner cell, claimed #321); bb-squeeze NORMAL -0.04, jup EXTREME SHORT -0.13, jup HIGH SHORT -0.31, jup NORMAL LONG -0.33 all fee-negative. Early n5-9 gross>+$0.30 cells: EMPTY.",
+  "flip_kpi": "MET this week via #321 formal weekly (rider EXTREME LONG cell-add); light screen emits 0, stated."
+ },
+ "next_actions": [
+  "12-02: watch-contrarian-live (0 new fills -> recommend disable), amplify-pcfade-windowfix-repromote-review, amplify-pumpchain-normal-short-early",
+  "12-03: kill-line ENFORCE review (checkpoint registered, KEEP SHADOW default)",
+  "12-04: peak-source-divergence-neverarmed, eval-long-z-midband-1-2",
+  "12-05/06: reband, jup-short-walk, structure-flip, rr-relax, zscore-deadcode, manualsl-giveback, be-arm-peak day-14, gatesearm clonehunt, atrws read (n=6/10), arm-addon producer step-0 due 12-07",
+  "12-08: hotset CEO trial-flip close-or-flip",
+  "12-15: linreg-storm re-read (storm-counted reframe decision)",
+  "12-19: win-side n=40 + capture-leaderboard re-read",
+  "CEO owed: HOTSET trial-flip · manual_sl_hit bleed (2T -0.08 7d, reduced) · arm-addon step-0 12-07"
+ ],
+ "readiness": {
+  "open_trades": 0,
+  "steers": 0,
+  "portfolio": "good",
+  "regime": "btc_15m LONG_BIAS vs btc_4h SHORT_BIAS DISAGREE · continuum ABOVE · vol LOW · trend_quality STRONG_DOWN · velocity SLOW · market RECOVERY",
+  "call": "FLAT = CORRECT. No counter-trend entries while TFs disagree; trail-family first; size 0.25x (r2_tier file truth)."
+ },
+ "citations": [
+  [
+   "yolo dash",
+   "2026-11-02",
+   "MFE_EXIT_ARM_PCT 0.0 -> 0.004 — giveback rule engages only after peak +0.40% price (same arm PM-trail uses); armed variant beats no-arm on current book (+34.76 vs +31.26, WR 77%)"
   ],
-  "session_lock": "ABSENT",
-  "constants_diff": "EMPTY",
-  "ceo_protected": "untouched",
-  "size_reduce": "0.25x r2_tier (file truth)",
-  "tracebacks_today": 0,
-  "process_miss": "Prior-art check used session brain only; arm top-up priors lived in creative_improvements.json (2026-10-22, #313). Future prior-art checks MUST grep creative_improvements.json + changes_log.json first. Caught and corrected same run before kanban write."
+  [
+   "Build New Linear Regression Signal",
+   "2026-10-29",
+   "linreg_fade shipped live; OOS round abandoned, not re-tuned (the pattern trap) — storm-admission shadow must not become a re-tune vector"
+  ],
+  [
+   "Spec and backtest ATR-60 momentum signal",
+   "2026-11-06",
+   "multiplicity: chosen cell is max of >=12 rules mined on same window; halves are stability checks, not OOS; winner's curse certain"
+  ],
+  [
+   "yolo dash",
+   "2026-11-02",
+   "arm 1.0 -> LOSSES because too many trades never engage — threshold changes must walk the full curve, not single points"
+  ]
+ ]
 }

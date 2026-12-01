@@ -2155,3 +2155,9 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Numbers: 24h 13T +0.14 61.5% | 7d 107T -0.82 60.7%
 ### Findings: Best signal (7d, n>=3): pump-chain+ LONG 9T +0.52 77.8%, then bb-squeeze+ LONG 5T +0.09 80.0% — both already carry open amplify entries, no action. Alerts: disk 90% WARN repeated (known sideways, retention before ~95%); TOK momentum-override log noise only.
 ### Recommendation: none — system clean, 1 open position, numbers match CURRENT.md (#324).
+
+## CEO Status — 20261130T233849Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 16T +0.15 56.3% | 7d 111T -0.66 60.4% (self-queried PG just now)
+### Findings: clean — 5 decision items due 12-01 (win-capture, hotset-pin, prearm-band, linreg-storm, capture-leaderboard); disk 90% (recurring WARN, 13G free); freq-deviation WARN on pump-chain+ shadow. Rotating Q (new signals this week): 0 built — kanban week is all auditor dispositions/amplify, no signal_analyst builds.
+### Recommendation: queue a signal_analyst build for the NEUTRAL/habitat gaps at the weekly deep run; disk retention before ~95%.
