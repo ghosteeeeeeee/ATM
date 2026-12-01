@@ -37925,3 +37925,32 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -$0.83 vs armed +$0.74 — stall stack fix still pending
 - btc-pump-rider+ already boosted today; brain_auditor to adjudicate
 BY: auto_1hr
+
+## [2026-12-01 21:58 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.58% / at-run -0.31%)
+
+**Trades:** 0 closed last hour | 24h 27 closed (16W 11L) | 0 open
+**PnL NET:** hour $0.00 | 24h NET -$0.16 (gross $0.10, fees $0.26, payoff 0.56, WR 59.3%) | 7d NET -$1.63 (119T) | 14d NET -$4.16 (237T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 0 trades closed last hour — entry quality n/a
+- Kill policy: 0T last hour; 14d no 0% WR n>=5
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/27 = 7.4% (<40%); tpsl_utils deployed; profit-monster-trail 14T net +0.64 dominant; hard_max_loss 3T net -0.32 worst
+- warrior-sr-confirm+ 2T 0% net -0.30, bb-squeeze+ 2T 0% net -0.05 — both n<3, no kill
+- Boost: 0 applied — atr-trend+ 9T 55.6% fails net>0 (-0.22); btc-pump-rider+ 5T 60% net +0.16 meets bars but already boosted combo_weight 1.3 at 10:57 today (one boost/day)
+- ARM-BOOST-SHADOW (log-only, no action): btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; atr-trend- arm=60.0% n=70 armed_net=+1.60; bb-squeeze+ arm=82.1% n=39 armed_net=+0.46 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 7/27 = 25.9% <70% but WR 0.0% net -$0.83 vs armed 20/27 80.0% net +$0.67 — surfaced only; stall stack owns fix, NO new gate
+- Frequency: 0/hr — under 20
+- Neg-hour streak: 13/14/15 broken by 0T hours 16-20; regime 24h EXTREME/HIGH/NORMAL only (no NEUTRAL) + already 0.25x → no size action
+
+**Open Questions:**
+- payoff 0.56 <1.0 despite WR 59.3% — wins small, losses bigger
+- 24h net -$0.16 (fees $0.26 > gross $0.10); 7d -$1.63, 14d -$4.16
+- unarmed cohort WR 0% net -$0.83 vs armed +$0.67 — stall stack fix still pending
+- btc-pump-rider+ meets boost bars but already boosted today; brain_auditor to adjudicate
+BY: auto_1hr
