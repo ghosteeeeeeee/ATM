@@ -37407,3 +37407,31 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -$0.29 vs armed +$0.27 — stall stack fix still pending
 - 14d watch: atr-trend- EXTREME regime-block candidate still open for brain_auditor
 BY: auto_1hr
+
+## [2026-12-01 03:54] Hourly Analysis
+
+**Storm:** no storm (window-min -0.16% / at-run +0.37%)
+
+**Trades:** 5 closed last hour (5W 0L) | 24h 16 closed (11W 5L) | 1 open
+**PnL NET:** hour +$0.12 | 24h NET +$0.05 (gross $0.21, fees $0.16, payoff 0.62, WR 68.8%) | 7d NET -$1.56 (113T) | 14d NET -$3.94 (230T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 5/5 wins last hour → no 0%-WR n>=3 candidate
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/16 = 12.5% (<40%); tpsl_utils deployed; profit-monster-trail 9T net +0.32 dominant; atr_sl_hit 2T net -0.20 worst
+- Boost: no signal n>=5 (max btc-pump-rider+/pump-chain+/jup_yolo_mirrored 3T) → 0 boosts
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; warrior-sr-confirm+ arm=66.7% n=15 armed_net=+0.60; btc-pump-rider+ arm=63.9% n=36 armed_net=+1.45; bb-squeeze+ arm=82.5% n=40 armed_net=+0.51 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 3/16 = 18.8% <70% but WR 0.0% net -$0.29 vs armed 13/16 84.6% net +$0.34 — surfaced only; stall stack owns fix, NO new gate
+- Frequency: 5/hr — under 20
+- Negative-hour streak: 22 +0.11, 23 -0.05, 00/01/02 none, 03 +0.12 → no 3 consecutive negatives; already 0.25x size-reduce
+- Entry quality: MAE metadata absent this batch — not assessed
+
+**Open Questions:**
+- payoff 0.62 <1.0 despite WR 68.8% — wins small, losses bigger
+- 7d -$1.56, 14d -$3.94 — drifting up from trough but still negative
+- unarmed cohort WR 0% net -$0.29 vs armed +$0.34 — stall stack fix still pending
+- 14d watch: atr-trend- EXTREME regime-block candidate still open for brain_auditor
+BY: auto_1hr
