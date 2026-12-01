@@ -37580,3 +37580,32 @@ BY: auto_1hr
 - 7d -$1.63, 14d -$4.16 — still negative
 - unarmed cohort WR 0% net -$0.30 vs armed +$0.34 — stall stack fix still pending
 BY: auto_1hr
+
+## [2026-12-01 09:54 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -1.49% / at-run +0.22%) — window-min within 0.01pp of gate, watched only
+
+**Trades:** 2 closed last hour (2W 0L) | 24h 18 closed (13W 5L) | 5 open
+**PnL NET:** hour +$0.04 | 24h NET +$0.08 (gross $0.26, fees $0.18, payoff 0.57, WR 72.2%) | 7d NET -$1.59 (113T) | 14d NET -$4.15 (231T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Last hour: BTC continuum-trend+ LONG profit-monster-trail +$0.03 (pnl_pct +1.70); BLUR pump-chain+ LONG trail_sl +$0.01 (+0.15)
+- Kill policy: all 24h signals n<=4 → no 0%-WR n>=3 candidate
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 1/18 = 5.6% (<40%); tpsl_utils deployed; profit-monster-trail 10T net +0.35 dominant; hard_max_loss 2T net -0.21 worst
+- Boost: no signal n>=5 (max btc-pump-rider+ / pump-chain+ 4T) → 0 boosts
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; btc-pump-rider+ arm=62.2% n=37 armed_net=+1.45; bb-squeeze+ arm=82.1% n=39 armed_net=+0.50; pump-chain- arm=60.0% n=15 armed_net=+0.32 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 3/18 = 16.7% <70% but WR 0.0% net -$0.30 vs armed 15/18 86.7% net +$0.38 — surfaced only; stall stack owns fix, NO new gate
+- Frequency: 2/hr — under 20
+- Negative-hour streak: 04 -0.12, then 05-08 no closes, 09 +0.04 → no 3 consecutive negatives; already 0.25x size-reduce
+- Entry quality: both winners, small adverse moves — no SL-chase pattern this hour
+
+**Open Questions:**
+- payoff 0.57 <1.0 despite WR 72.2% — wins small, losses bigger (hard_max_loss avg -$0.095)
+- 7d -$1.59, 14d -$4.15 — still negative
+- unarmed cohort WR 0% net -$0.30 vs armed +$0.38 — stall stack fix still pending
+- window-min -1.49% nearly fired storm gate — next run should re-check
+BY: auto_1hr
