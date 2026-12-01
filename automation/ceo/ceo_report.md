@@ -2161,3 +2161,9 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Numbers: 24h 16T +0.15 56.3% | 7d 111T -0.66 60.4% (self-queried PG just now)
 ### Findings: clean — 5 decision items due 12-01 (win-capture, hotset-pin, prearm-band, linreg-storm, capture-leaderboard); disk 90% (recurring WARN, 13G free); freq-deviation WARN on pump-chain+ shadow. Rotating Q (new signals this week): 0 built — kanban week is all auditor dispositions/amplify, no signal_analyst builds.
 ### Recommendation: queue a signal_analyst build for the NEUTRAL/habitat gaps at the weekly deep run; disk retention before ~95%.
+
+## CEO Status — 20261201T033849Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 16T +0.21 68.8% | 7d 113T -0.31 62.8%
+### Findings: clean — both services active, 0 open positions, 24h green; 7d -0.31 is fee-scale noise (auditor: fees ≈ gross). Alerts: disk 90% (recurring WARN), no tracebacks.
+### Recommendation: none — proactive Q "What's the PnL?" answered: PnL flat-to-slightly-negative over 7d, no action at status budget.
