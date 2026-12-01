@@ -37492,3 +37492,37 @@ BY: auto_1hr
 - 7d -$1.82, 14d -$4.06 — still negative
 - unarmed cohort WR 0% net -$0.41 vs armed +$0.34 — stall stack fix still pending
 BY: auto_1hr
+
+## FAVORITES Update — 2026-12-01 06:00 UTC
+- Regime: SHORT_BIAS
+- PROMOTE GRASS (WR=100.0%, AvgPnL=1.39%, Trades=5)
+
+Final set: ['GRASS', 'XPL']
+
+## [2026-12-01 06:55] Hourly Analysis
+
+**Storm:** no storm (window-min -0.48% / at-run +0.08%)
+
+**Trades:** 0 closed last hour | 24h 17 closed (11W 6L) | 0 open
+**PnL NET:** hour $0.00 | 24h NET -$0.07 (gross $0.10, fees $0.17, payoff 0.57, WR 64.7%) | 7d NET -$1.82 (112T) | 14d NET -$4.16 (230T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: 0 trades last hour; all 24h signals n<=4 → no 0%-WR n>=3 candidate
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/17 = 11.8% (<40%); tpsl_utils deployed; profit-monster-trail 9T net +0.32 dominant; hard_max_loss 2T net -0.21 worst
+- Boost: no signal n>=5 (max btc-pump-rider+ 4T) → 0 boosts
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; warrior-sr-confirm+ arm=66.7% n=15 armed_net=+0.60; pump-chain- arm=60.0% n=20 armed_net=+0.31; btc-pump-rider+ arm=62.2% n=37 armed_net=+1.45; bb-squeeze+ arm=82.1% n=39 armed_net=+0.50 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 4/17 = 23.5% <70% but WR 0.0% net -$0.41 vs armed 13/17 84.6% net +$0.34 — surfaced only; stall stack owns fix, NO new gate
+- Frequency: 0/hr — under 20
+- Negative-hour streak: 02 +0.01, 03 +0.11, 04 -0.12 → single negative, no 3 consecutive; already 0.25x size-reduce
+- Entry quality: no trades closed this hour — not assessed
+
+**Open Questions:**
+- payoff 0.57 <1.0 despite WR 64.7% — wins small, losses bigger
+- fees $0.17 > gross $0.10 → 24h NET -$0.07
+- 7d -$1.82, 14d -$4.16 — still negative
+- unarmed cohort WR 0% net -$0.41 vs armed +$0.34 — stall stack fix still pending
+BY: auto_1hr
