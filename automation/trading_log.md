@@ -37666,3 +37666,33 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -$0.30 vs armed +$0.76 — stall stack fix still pending
 - self_learner may rewrite combo_weights.json daily 06:00 — btc-pump-rider+ still 1.3 at 11:55, watch tomorrow
 BY: auto_1hr
+
+## [2026-12-01 12:58 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.12% / at-run +0.17%)
+
+**Trades:** 2 closed last hour (2W 0L) | 24h 24 closed (19W 5L) | 2 open
+**PnL NET:** hour +$0.04 | 24h NET +$0.68 (gross $0.91, fees $0.23, payoff 0.74, WR 79.2%) | 7d NET -$0.85 (117T) | 14d NET -$3.76 (238T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Last hour: both wins — CFX atr-trend+ profit-monster-trail net +$0.04 (+2.26%); SEI atr-trend+ profit-monster-trail net $0.00 (+0.41%)
+- Kill policy: no signal 0% WR n>=3 last hour; 14d no 0% WR n>=5 → no kill
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 0/24 = 0% (<40%); tpsl_utils deployed; profit-monster-trail 17T net +0.77 dominant; trail_arm_timeout 5T net +0.02; hard_max_loss 1T net -0.12 worst
+- Boost SKIPPED despite literal bar: atr-trend+ is the only n>=5 signal (5T, 80% WR, net +$0.08, 5 distinct tokens W/GMX/GOAT/SEI/CFX — not one lucky coin) BUT 7d -$0.22 / 30d -$0.41 are negative → boosting a 30d-negative signal on one day's +$0.08 is noise-chasing (pattern rule: check consistency across windows). Surface for brain_auditor instead of boosting.
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; btc-pump-rider+ arm=63.2% n=38 armed_net=+1.72; bb-squeeze+ arm=82.5% n=40 armed_net=+0.50; atr-trend+ arm=62.9% n=35 armed_net=+0.90 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 1/24 = 4.2% <70% but WR 0.0% net -$0.12 vs armed 23/24 95.8% net +$0.80 — surfaced only; stall stack owns fix, NO new gate
+- Frequency: 2/hr — under 20
+- Negative-hour streak: 09 +0.30, 10 +0.03, 11 +0.12, 12 +0.04 → 4 consecutive POSITIVE hours, no negative streak; already 0.25x size-reduce
+- Entry quality: both winners small adverse, closed via profit-monster-trail — no SL-chase pattern
+
+**Open Questions:**
+- payoff 0.74 <1.0 despite WR 79.2% — wins small, losses bigger (hard_max_loss -$0.12)
+- 7d -$0.85, 14d -$3.76 — still negative but improving
+- atr-trend+ meets 24h boost bar but 7d/30d negative — should the boost criteria gain a multi-window sign check? (brain_auditor call)
+- unarmed cohort WR 0% net -$0.12 — stall stack fix still pending
+- self_learner may rewrite combo_weights.json daily 06:00 — btc-pump-rider+ still 1.3 at 12:58
+BY: auto_1hr
