@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-11-30 19:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-01 01:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,063 | **WR:** 51.5% | **PnL:** -127.57%
+- **Total trades (all time):** 4,069 | **WR:** 51.6% | **PnL:** -125.73%
 - **Date range:** 2026-07-29 → 2026-11-30
 
 ---
@@ -50,6 +50,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-11-30 | e3640da | auto_1hr: hourly analysis 2026-11-30 — no config change, 24h... |
 | 2026-11-30 | c477a77 | brain_auditor #321: 11-30 adjudications — rider EXTREME LONG... |
 | 2026-11-29 | 27a95c2 | scripts+brain: brain_auditor #317 audit — verify #316 wrong-... |
 | 2026-11-28 | 7f66530 | auto_1hr: hourly analysis log 2026-11-28 — no config change |
@@ -59,6 +60,5 @@ None found. Top performers are already enabled.
 | 2026-11-25 | b0ca563 | constants: win-capture shadow 0.20 -> 0.30 (A/B the old MFE ... |
 | 2026-11-25 | fc00048 | constants: MFE giveback 30% -> 50% (CEO directive; #17098 9%... |
 | 2026-11-25 | 6418074 | scripts: Audit #299 — REGIME_CONF_HIGH_MULT 0.70->0.50 (pre-... |
-| 2026-11-24 | 2d4d15b | Logs: hourly analysis 2026-11-24 (no config change, 24h net ... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

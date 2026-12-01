@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-01T00:41:16.723497+00:00",
+  "timestamp": "2026-12-01T01:41:17.220476+00:00",
   "steers": [],
   "portfolio_health": "good",
   "regime": {
@@ -9,11 +9,11 @@
     "volatility": "LOW",
     "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
+    "acceleration_state": "POSITIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.5,
+    "linreg_alignment": 0.0,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "CALM",
+    "market_phase": "DECLINING",
     "trend_quality": "UP"
   },
   "open_count": 0
