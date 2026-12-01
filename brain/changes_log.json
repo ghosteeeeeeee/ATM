@@ -5492,5 +5492,60 @@
     "after": "walk authored (selfcheck PASS), disposition done NO-SHIP; win-side EXTEND 12-19, linreg-storm EXTEND 12-15, hotset EXTEND 12-08, capture-leaderboard EXTEND 12-19; shadow_disposition.json updated atomically",
     "rationale": "deadline reads mandatory; band 0.10 independently confirmed rejected (prior art: peak-band lock map)",
     "impact": "PREARM_LOCK_THR_PCT stays 0.25 (zero behavior); 4 shadow streams keep collecting to new deadlines"
+  },
+  {
+    "timestamp": "2026-12-01T17:15:00Z",
+    "agent": "brain_auditor",
+    "change": "Served amplify-linregfade-volgate-admit NO-SHIP early (dual-population +8h CF: approval -$4.18 sign-flipped, EXEC n=4)",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "open, due 12-03",
+    "after": "done, NO SHIP",
+    "rationale": "Both bars (i)/(ii) fail on fresh walk; upstream short-regime-gate starved EXEC cohort to n=4",
+    "impact": "linreg-fade- stays fully blocked; no config change"
+  },
+  {
+    "timestamp": "2026-12-01T17:15:00Z",
+    "agent": "brain_auditor",
+    "change": "Served eval-long-z-midband-1-2 NO-SHIP/CLOSED early (fisher p=0.346/0.445/0.437 third consecutive non-sig)",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "open, due 12-04",
+    "after": "done, NO CHANGE (band keeps trading)",
+    "rationale": "Significance collapsed monotonically 0.033->0.137->0.346; bars (a)/(c) never met",
+    "impact": "z[1,2) LONG band unblocked from kill scrutiny; reopen only on p<0.05 + own-conclusions"
+  },
+  {
+    "timestamp": "2026-12-01T17:15:00Z",
+    "agent": "brain_auditor",
+    "change": "Served peak-source-divergence-neverarmed RE-BASELINE early: forward 35/241=14.5% stable, reverse 114/288=39.6% unstable, z[1,2) p=0.0091 dead (DB p=0.587 / candle p=0.400)",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "open, due 12-04",
+    "after": "done, RE-BASELINE REQUIRED, no code",
+    "rationale": "Reverse limb moved +280% >> 30% bar; mfe coverage stable so dual-writer disagreement grew",
+    "impact": "chop-bleed KPI must quote 14.5% error bar; #309 z-arm-gap evidence dead"
+  },
+  {
+    "timestamp": "2026-12-01T17:15:00Z",
+    "agent": "brain_auditor",
+    "change": "AMPLIFY weekly emit: amplify-atp-normal-long-cell-watch registered (atr-trend+ NORMAL LONG n=11 net+0.10 early watch, promote bars n>=20/net>0.50/net-per-trade>=$0.0186)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "absent",
+    "after": "open, deadline 12-15, default NO-SHIP",
+    "rationale": "Only new n>=10 net>0 cell not already owned; other 2 ranked cells forbidden/already validated",
+    "impact": "zero behavior (watch only); Flip-KPI in-flight items unchanged"
+  },
+  {
+    "timestamp": "2026-12-01T17:15:00Z",
+    "agent": "brain_auditor",
+    "change": "Appended fresh maker-rescore note to amplify-feevictim-maker-rescore: jup NORMAL LONG maker_net +0.39 clears +0.25 bar first time; fill 79.2% still blocks",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "11-26 rescore +0.09",
+    "after": "+0.39 noted, status stays open",
+    "rationale": "cell improved gross +0.14 -> +0.60/30d",
+    "impact": "12-15 deadline re-measure now has current numbers"
   }
 ]

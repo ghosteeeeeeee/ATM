@@ -13073,5 +13073,23 @@
     "status": "no-action-prior-art",
     "category": "exit",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-01T17:15:00Z",
+    "idea": "Quote a 14.5% false-never error bar on every never-armed / chop-bleed KPI (peak-source: 35/241 DB-never-armed DID reach +0.40% on 1m close; reverse disagreement now 39.6%)",
+    "rationale": "Armed/unarmed splits are quoted to 0.1pp while label is wrong 1-in-7; chop-bleed tripwires can fire on label noise",
+    "expected_impact": "Stops false kill-flushes and over-trusted armed/unarmed deltas",
+    "category": "measurement hygiene",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-01T17:15:00Z",
+    "idea": "Staged HIGH-regime scope for prearm-20m deadline shadow (HIGH holds 30d unarmed bleed -8.25 of -9.73)",
+    "rationale": "prearm-20m already same-sign OOS +4.01/30d full-book; HIGH is the densest unarmed cohort (95/188) — regime-staged A/B before global exit change (CEO-gated)",
+    "expected_impact": "Faster read on largest bleed cell; global ship unchanged pending CEO",
+    "category": "exit sniper",
+    "status": "suggested",
+    "risk": "medium"
   }
 ]

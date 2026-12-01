@@ -1815,7 +1815,7 @@
       "id": "amplify-linregfade-volgate-admit",
       "stream": "linreg-fade- SHORT: add to volatility_gate_v2 REGIME_SIGNALS (NORMAL first) — 100% exec-killed today",
       "kind": "amplify",
-      "status": "open",
+      "status": "done",
       "started": "2026-11-13",
       "deadline": "2026-12-03T00:00:00Z",
       "owner": "brain_auditor weekly AMPLIFY run #253",
@@ -1824,7 +1824,7 @@
       "threshold": "ENFORCE admit 'linreg-fade-','linreg_fade_short' to REGIME_SIGNALS['NORMAL'] ONLY IF at read time: (i) killed-EXEC 30d cohort n>=40 AND (ii) +8h counterfactual net >= +$1.00/30d pnl_usdt-basis (derive price-move x amount_usdt, never pnl_pct) AND (iii) 2/3 positive weeks AND (iv) first 5 live fills armed-rate >=50%. Units guard: price-move% x $11 notional, no leverage mixing. Any read below bar -> stay out.",
       "default_action": "NO SHIP — current read fails (i) n=26<40 and (ii) ~+$0.56<$1.00",
       "notes": "One lever only (fill-funnel disposition). HIGH/EXTREME/FLAT admissions are SEPARATE later questions (EXTREME = storm band, needs its own ATR read). Knife/RSI floors unchanged. Revert: delete the allowlist entries.",
-      "disposition": "NO SHIP stands; EXTENDED 7d for the counterfactual re-measure — read 2026-11-26T08:30Z #303. ATTRIBUTION CORRECTION: fresh 30d signal-fate census (signals_hermes_runtime.signals, signal_type='linreg_fade_short', n=908 since 11-12) shows the top non-stale kill reason is 'blocked@approval: short-regime-gate' n=128 — the SHORT-REGIME-GATE score-kill in signal_compactor:2107 (A4 tombstone), NOT volatility_gate_v2 REGIME_SIGNALS allowlist absence as this entry originally attributed. Both facts are true and STACKED: linreg-fade- is in REGIME_SIGNALS of FLAT/NORMAL/HIGH/EXTREME = NONE (verified via volatility_gate_v2 import) AND it is score-killed by the short-regime gate. Other 30d fates: compaction_stale_10min 619, short-rsi-hard-floor 65, rr-engine-hard-block 41, oversold-knife 31, short-rsi-floor-knife 12. Bar (i) n>=40 is NOW MET (128); bar (ii) still fails on the last measured counterfactual (~+$0.56/30d < +$1.00); bars (iii)/(iv) not re-measured. Session prior art [Build New Linear Regression Signal 2026-10-29]: fade's own shadow NORMAL n=31 total -4.16 WR 35.5% = NEGATIVE, HIGH n=56 -0.25, EXTREME n=139 +30.51 -> a NORMAL-only admission is directionally opposed to that read; EXTREME admission is a SEPARATE later question per the entry's own scope rule. Fresh +8h cf with the corrected kill attribution owed by 12-03. 0 config change."
+      "disposition": "NO SHIP — served EARLY 2026-12-01T17:10Z (brain_auditor #328, deadline 12-03). FRESH CF BOTH POPULATIONS FAIL: (A) approval-kill population (short-regime-gate, signal_type=linreg_fade_short, 30d n=134 raw / 131 token|day dedup, all walkable): +8h SHORT walk net = -$4.18 pnl_usdt @ $11.10 notional (need >= +$1.00) — SIGN FLIPPED from the old +$0.56 EXEC-cohort estimate; WR 45.8%; halves first +$0.43 / second -$4.61 NOT same-sign; weekly -4.61/+0.46/-0.03 = 1/3 positive. (B) EXEC vol-gate population (pipeline.log '[VOL-GATE-v2] linreg-fade-' 30d): only 8 raw lines / 4 token|day dedup << bar n>=40 (upstream short-regime-gate now kills 133/30d before EXEC, so the vol-gate cohort has starved from 63 -> 4). Bar (i) EXEC n>=40 FAIL on EXEC population; approval population passes (i) but fails (ii)+(iii). Bar (iv) first-5-live-fills arm-rate unsatisfiable pre-ship (0 PG fills ever) = post-ship revert limb. Net: admitting linreg-fade- to REGIME_SIGNALS would (a) have almost nothing left to unblock and (b) the walkable killed cohort LOSES at +8h. Both stacked blockers (short-regime-gate score-kill + vol-gate allowlist) stay. Reopen only if EXEC cohort refills to n>=40 AND CF net >= +$1.00."
     },
     {
       "id": "compaction-stale-trend-band-eval",
@@ -2952,7 +2952,8 @@
       "evidence": "PG 2026-11-26 21:00Z, kill screen n>=20 net<0 => 9 cells, of which 4 are FEE-VICTIM (gross>0, net<0): jup_yolo_mirrored|NORMAL|LONG 45T g+0.14 fee0.76 net-0.62 WR64.4 | jup_yolo_mirrored|HIGH|SHORT 30T g+0.24 fee0.55 net-0.31 WR66.7 | bb-squeeze+|NORMAL|LONG 34T g+0.13 fee0.32 net-0.19 WR67.6 | pump-chain-|NORMAL|LONG 31T g+0.15 fee0.33 net-0.18 WR38.7. Rescored at maker 0.03% RT vs measured taker 0.106% RT (factor 0.283): net_maker = +0.09 / +0.06 / +0.04 / -0.08 => ALL FOUR STAY NEGATIVE, best +$0.09. 30d fee_total = $7.78 on gross -$4.25 (fees = 183% of gross loss); book-wide fee coverage 555/639 = 86.9%. The other 5 kill cells are GROSS-NEGATIVE (jup HIGH LONG 50T g-0.55, bb-squeeze HIGH 22T g-0.44, pump-chain+ EXTREME 32T g-0.23, atr-trend- HIGH 32T g-0.11, jup NORMAL SHORT 24T g-0.06) = maker cannot rescue them.",
       "threshold": "SHIP any cell only if ALL: (i) maker/ALO path is LIVE for that cell's direction AND fill>=80%; (ii) cell net30 at maker basis >= +$0.25; (iii) n>=20; (iv) 7d/14d/30d same sign; (v) fk of sibling non-victim cells <20% of their winners. UNITS GUARD (#193 landmine): pnl_usdt vs pnl_usdt; fees from trades.fees JSON 'fee_total'; never raw price-move vs stored pnl_pct (leveraged).",
       "default_action": "NO CHANGE — today's best maker-basis cell is +$0.09 (below the +$0.25 bar), so this entry exists to make the re-run mechanical when amplify-maker-entry-fill-walk (deadline 11-28) lands, not to widen anything now.",
-      "created_by": "brain_auditor #306"
+      "created_by": "brain_auditor #306",
+      "notes": "FRESH RE-SCORE 2026-12-01T17:10Z (brain_auditor #328): jup_yolo_mirrored|NORMAL|LONG improved — 30d 42T WR71.4% gross +0.60 / taker-net -0.15 (fees 0.75) -> MAKER-BASIS NET = +0.60 - 0.75*0.283 = +$0.39 >= +$0.25 bar (ii) for the FIRST time (was +0.09 at the 11-26 creation read when gross was +0.14). Same-sign maker-basis all three windows: 7d 5T +0.28 / 14d 8T +0.75 / 30d +0.39 (bar iv limb). n=42 >= 20 (bar iii). STILL BLOCKED on bar (i): maker/ALO fill last measured 79.2% vs 80% bar (#305 2026-11-26 directional post-only proxy) — 0.8pp short; re-measure fill at 12-15 deadline. Other 3 victim cells unchanged (best prior +0.09). NO widen shipped this run."
     },
     {
       "id": "be-arm-peak-structural-read",
@@ -3038,7 +3039,7 @@
       "id": "eval-long-z-midband-1-2",
       "stream": "LONG z_score in [1.0,2.0) — the un-gated mid-chase band: 30d 80T 42.5%WR net -$2.52 vs non-band LONG 56.1%",
       "kind": "eval",
-      "status": "open",
+      "status": "done",
       "deadline": "2026-12-04T00:00:00Z",
       "created_by": "brain_auditor #308",
       "created_at": "2026-11-27T12:55:00+00:00",
@@ -3086,13 +3087,14 @@
         "units_guard": "pnl_usdt vs pnl_usdt; fees = trades.fees JSON fee_total (CEO Phase-0 net = pnl_usdt - fee_total).",
         "reproduce": "SELECT ... GROUP BY band in/out, cohort armed(COALESCE(mfe_pct,0)>=0.40) vs never; fisher_exact on WR 2x2; windows 7/14/30d."
       },
-      "updated": "2026-11-28T05:10:00Z"
+      "updated": "2026-11-28T05:10:00Z",
+      "disposition": "NO SHIP / CLOSED — served EARLY 2026-12-01T17:10Z (brain_auditor #328, deadline 12-04). THIRD consecutive re-measure, significance fully collapsed: fisher p = 0.3461 (30d, band 69T 46.4% net -2.42 vs rest 274T 53.3% net -5.38) / 0.4453 (14d, band 35T 48.6% vs rest 57.1%) / 0.4371 (7d, band 20T 55.0% vs rest 65.8%) — original p=0.033 -> #312 re-measure 0.137 -> today 0.346. Trajectory is monotonic decay, not noise bounce. Directional same-sign still holds on all 3 windows (band WR 6-9pt below rest) and winners-killed 18.0% clears the <20% bar, but ship bar (a) own-conclusions independent re-derivation NEVER ran and (c) CEO sign-off absent; with p>0.30 on every window the kill cannot clear any reasonable evidence bar either. Default NO CHANGE (band keeps trading) = the safe close. REOPEN: p<0.05 on a fresh 30d re-derivation AND independent own-conclusions pass."
     },
     {
       "id": "peak-source-divergence-neverarmed",
       "stream": "Peak-source disagreement (trades.mfe_pct / trades.highest_price vs candles_1m 1m close) — never-armed label + prearm guard",
       "kind": "eval",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-11-27T20:55:00Z",
       "deadline": "2026-12-04T00:00:00Z",
       "owner": "brain_auditor #310",
@@ -3102,7 +3104,8 @@
       "default_action": "NO CHANGE — measurement only. Do not touch the trail arm path, trades.mfe_pct writer, or PREARM_* constants (ENFORCE is already False by CEO ruling; money-path changes need CEO).",
       "risk": "low (analysis only); the risk being managed is a WRONG conclusion: 15% label noise does NOT by itself refute the never-armed loss cohort (the 44 trades total -1.53, i.e. they are losing too) — it bounds how sharp the label can be.",
       "measurement": "brain/analysis/prearm_day7_read_2026-11-27.py extended, or a copy with --since-days N; PG trades x data/candles.db 1m close.",
-      "not_a_duplicate_of": "prearm-enforce-day7-read (CLOSED this run, MOOT-ENFORCE-OFF) · amplify-prearm-breakeven-lock (done) · eval-long-z-midband-1-2 (different cohort, LONG z-band) · prearm-band-lower-candle-oos (12-01, band parameter not source)"
+      "not_a_duplicate_of": "prearm-enforce-day7-read (CLOSED this run, MOOT-ENFORCE-OFF) · amplify-prearm-breakeven-lock (done) · eval-long-z-midband-1-2 (different cohort, LONG z-band) · prearm-band-lower-candle-oos (12-01, band parameter not source)",
+      "disposition": "RE-BASELINE REQUIRED (partial pass) — served EARLY 2026-12-01T17:10Z (brain_auditor #328, deadline 12-04). (1) FORWARD limb REPRODUCES: fresh 30d n=537 closed, DB-never-armed (mfe_pct<0.40) n=241, of which 35 (14.5%) DID reach +0.40% on 1m CLOSE during hold — vs original 44/293=15.0% = stable (<30% move). ~14.5% false-never rate stands: never-armed cohort label carries ~1 in 7 false negatives. (2) REVERSE limb UNSTABLE: DB-armed n=288, of which 114 (39.6%) did NOT reach +0.40% on 1m close (110 = 38.2% on 1m high) vs original 30 — count moved 30->114 (+280%) >> 30% bar -> per threshold, RE-BASELINE the cohort label; the two sources now disagree ~40% on the armed side (was ~9%). mfe_pct coverage is NOT the cause (weekly non-zero coverage 84-95%, armed rate 50-57% stable all 5 weeks). (3) z[1,2) decomposition p=0.0091 does NOT survive: DB arm label band 33/69=47.8% vs rest 133/254=52.4% fisher p=0.587; CANDLE arm label band 40/69=58.0% vs rest 157/246=63.8% p=0.400 — both far above 0.05. #309's z-midband arm-gap evidence is DEAD under either label. (4) GUARD limb: not drafted — ENFORCE already live (prearm_lock), CEO re-GO not in play this run; guard draft stays owed only if CEO reopens. NO CODE SHIPS. Downstream consequence: chop-bleed KPI and any never-armed attribution must quote the 14.5% false-never rate as error bars."
     },
     {
       "id": "amplify-maker-entry-short-only-pilot",
@@ -3269,8 +3272,28 @@
       "evidence": "CORRECTED 2026-11-30 #324: this entry EXISTS ONLY to produce the missing artifact both priors require. 10-22 CF used fill-at-arm assumption; fragility documented (fill +0.60% flips sign). #313 lesson from #311: no disposition until CF producer exists — so threshold step (i) authors the producer. Fresh inputs #324: 30d ARMED 232T +13.67 vs NEVER 321T -18.18; 7d armed 94.5% +2.49 vs never 25% -3.31; armed avg +0.0589/trade. Units guard: pnl_usdt only (#193). Size interaction: base is 0.25x r2_tier $11.10 floor — add-on must scale with base and respect HL_MIN.",
       "threshold": "STEP 0 (producer, due 2026-12-07): author brain/analysis/arm_addon_cf.py — 1m candle walk from each pm_armed_at (or MFE-first-touch +0.40% where stamp missing) to actual exit, add-on = 0.25x base notional, pnl_usdt units, --selfcheck. STEP 1 bars (due 2026-12-14): (i) n>=100 armed trades decided; (ii) counterfactual net add-on pnl >= +$2.00/30d AND same-sign at 7d/14d/30d; (iii) fill-sensitivity limb inherited from 10-22: report at +0.40/+0.50/+0.60 fills — if sign flips before +0.50, NO-SHIP unless resting-stop-limit path is confirmed feasible on HL; (iv) add-side worst-single-trade giveback reported; (v) CEO sign-off before any live sizing change. DEFAULT at deadline without producer = CLOSE. NOTE: 10-22 already computed +$21.18/30d at exact fill — this walk re-derives on CURRENT book with OOS split, not a from-scratch idea.",
       "measurement": "brain/analysis script computing armed-trade add-on EV; report in audit_recommendations creative_improvements"
+    },
+    {
+      "id": "amplify-atp-normal-long-cell-watch",
+      "stream": "atr-trend+ NORMAL LONG winner-cell early watch",
+      "kind": "amplify",
+      "proposal_type": "(b) winner-cell notional mult candidate — EARLY WATCH only, zero behavior while WINNER_CELL_SIZE_MULT=1.0",
+      "status": "open",
+      "created": "2026-12-01T17:10:00Z",
+      "deadline": "2026-12-15T00:00:00Z",
+      "owner": "brain_auditor #328 weekly AMPLIFY emit",
+      "default_action": "NO-SHIP — n=11 and net/trade below materiality; watch only",
+      "evidence": "PG 30d winner-cell screen 2026-12-01T17:00Z (signal x volatility_regime x direction, n>=10, net-of-fee>0) returned exactly 3 cells: (1) btc-pump-rider+|EXTREME|LONG n=23 net+0.58 — ALREADY in WINNER_CELLS_VALIDATED (#321) with in-flight amplify-rider-extreme-clonehunt; (2) ai-trader-pending|NORMAL|SHORT n=27 net+0.56 — RE-PROPOSE FORBIDDEN: amplify-atp-short-normal-cell NO-SHIP 11-30 (same-sign FAIL: 7d -0.20/14d -0.36) AND amplify-ai-trader-pending-normal-short-btc-cell NO-SHIP 11-21 (weekly replication FAIL) — fresh weekly split still 1/4 positive (-0.32/+1.16/-0.28/0.00) = decayed; (3) atr-trend+|NORMAL|LONG n=11 WR54.5% gross+0.21 fees0.11 net+0.10 — THIS ENTRY. Early-label cell: weekly buckets +0.02/0.00/0.00/+0.08 (two positive, two zero, none negative), 7d n=9 net+0.08 fresh. n>=5 early screen: NO other n in [5,10) cell nets >0.",
+      "threshold": "PROMOTE into WINNER_CELLS_VALIDATED only if ALL at re-read: (i) n>=20; (ii) 30d net-of-fee >= +$0.50; (iii) 2/3 positive weekly buckets; (iv) net-of-fee/trade >= $0.0186 (rider #321 materiality bar; current 0.10/11=$0.009 FAILS today); (v) 7d AND 14d same-sign positive. Else CLOSE. Units: pnl_usdt vs pnl_usdt, fees from trades.fees JSON fee_total (#193).",
+      "measurement": "PG trades WHERE signal='atr-trend+' AND volatility_regime='NORMAL' AND direction='LONG', rolling 30d, net = SUM(pnl_usdt)-SUM(fee_total)",
+      "kill_conditions": [
+        "any negative weekly bucket at re-read",
+        "n never reaches 20 by 12-15",
+        "net-of-fee/trade stays < $0.0186"
+      ],
+      "notes": "AMPLIFY weekly emit #328 — why-not for the OTHER two ranked cells documented in evidence (both owned/forbidden). Flip-KPI note: no shadow->live conversion shipped this run; in-flight conversion candidates remain amplify-grindbreakout-short-knife-exempt (due 12-11) and amplify-prearm-deadline-20m-shadow (due 12-12)."
     }
   ],
-  "updated_at": "2026-12-01T00:45:00Z",
-  "updated_by": "brain_auditor #325"
+  "updated_at": "2026-12-01T17:10:00Z",
+  "updated_by": "brain_auditor #328"
 }
