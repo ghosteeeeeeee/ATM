@@ -1,24 +1,20 @@
 {
-  "timestamp": "2026-12-01T04:41:18.695916+00:00",
+  "timestamp": "2026-12-01T07:11:19.726705+00:00",
   "steers": [],
   "portfolio_health": "good",
   "regime": {
-    "btc_15m": "LONG_BIAS",
+    "btc_15m": "SHORT_BIAS",
     "btc_4h": "NEUTRAL",
     "continuum": "ABOVE",
-    "volatility": "LOW",
+    "volatility": "NORMAL",
     "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
-    "volume_regime": "LOW",
+    "acceleration_state": "POSITIVE",
+    "volume_regime": "NORMAL",
     "linreg_alignment": 0.5,
-    "wyckoff_phase": "UNKNOWN",
-    "market_phase": "CALM",
+    "wyckoff_phase": "ACCUMULATION",
+    "market_phase": "DECLINING",
     "trend_quality": "STRONG_UP"
   },
-  "open_count": 0,
-  "deep_analysis": "```\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\nTRADE WATCHDOG \u2014 GOOD\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nOpen Trades: 1 (1 long, 0 short)\nUnrealized PnL: ~0.00 USDT (AVAX -0.5%)\nRegime: bull (continuum ABOVE 849min, LEAN_BULL, STRONG_UP) | Volatility: LOW\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udfe2 [info] AVAX LONG 0.4h \u2014 regime-aligned (LONG_BIAS + ABOVE EMA300), meta_rsi 52.5 mid-band, SL 6.609 / TP 6.877 sized to vol. Hold; no steer.\n\ud83d\udfe2 [info] Regime flips 24h: aggregate 19 (p50), BTC 25 (p95=26 \u2014 near unstable tail, not past it). Both sources LONG_BIAS at 04:00Z. Condition-based only \u2014 re-read next cycle.\n\ud83d\udfe1 [warning] Chop-bleed 7d = 94.5% dollar share (36 of 41 loser $, 0 NULL mfe) \u2014 entry-quality tripwire (\u226592%) HIT. 14d 84.3%; 7d LONG arm 58.8% (<50 tripwire clear); today arm 100%. Front-loaded \u2014 last 24h recovered (68.8% WR, +$0.21).\n\ud83d\udfe1 [warning] Live negative families (ENABLED, traffic \u2014 not dead): jup_yolo_mirrored 18T -$0.34 (WR 61% = payoff<1), atr-trend- 17T -$0.21, atr-trend+ 21T -$0.07. Route params to brain auditor, not watchdog.\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nAll 4 losers last 24h never armed (mfe<0.40). Direction was right (LONG in LONG_BIAS); entry cell was wrong \u2014 3 of 4 outside meta_rsi 45-61 (28.7 / 39.8 / 42.9), the 4th (GMX 66.7) died trail_arm_timeout in 1h of chop. Winning side this window: mid-band pump longs (GRASS/FOGO/NEAR/BTC @ 47-61) letting trail run. Auto-trader book confirms: longs -$0.60 vs shorts +$0.63 (n=64), currently CHOP/BRACKET.\n\n\u2500\u2500 Recommendations \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n1. Hold AVAX \u2014 aligned and fresh; move stop to breakeven only if it clears +2%.\n2. Route the 7d \u226592% chop-bleed breach + jup_yolo/atr-trend payoff<1 cohorts to the brain auditor (entry-cell gates, not exit tweaks).\n3. PICK (watchlist only \u2014 AI_TRADER_ENABLED=False, will NOT execute): NEAR LONG conf=74, rsi_at_pick=58.9, precheck PASS (RR shadow C-grade advisory). Written to ai_trader_state.json.\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n```\n\nAnalysis merged into `watchdog_recommendations.json`; pick written to `ai_trader_state.json`; memory stored.\n",
-  "agent_timestamp": "2026-12-01T04:16:46.646792+00:00",
-  "regime_context": "Source: continuum 1m + 15m_regime_scanner (both agree LONG_BIAS at 04:00-04:11Z).\nBTC 60498 above EMA300 (59904) for 849 min; linreg LEAN_BULL; trend_quality STRONG_UP; market_phase CALM; volatility/volume LOW; zscore POS.\n15m aggregate: LONG_BIAS 42 / SHORT_BIAS 11 / NEUTRAL 76 of 129 scanned.\nFlip rate 24h: aggregate 19 (p50), BTC 25 (p95=26 \u2014 near unstable tail; standing state is churning ~1h per direction, do not treat as trend confirmation).\nImplication: long-side entries aligned; low vol means SL/TP must respect ATR (AVAX ATR room ok at 1.5% SL / 2.5% TP). Chop risk is in ALTS, not BTC tape.",
-  "pattern_alerts": "VERIFIED (PostgreSQL, run this cycle):\n1) Chop-bleed 7d = 94.5% dollar share (36/41 loser $ from mfe<0.40, 0 NULL mfe) vs 14d 84.3% \u2014 entry-quality tripwire (>=92%) HIT on 7d. Companions: 7d LONG arm 58.8% (85 closes, tripwire <50 clear), today arm 100% (5 closes), 0 NULL mfe rows. WINNING side: armed trail longs at meta_rsi 47-61; we keep entering below 45 / above 66 where trail never arms. Why not on it: signals fire on oversold/extended reads in LOW-vol chop instead of mid-band trend continuation.\n2) 24h losers all never-armed (4/4 mfe<0.40): STABLE long @ meta_rsi 28.7, BTC long @ 39.8, ARB long @ 42.9, GMX long @ 66.7. Wrong-side framing: direction was right (LONG in LONG_BIAS), entry cell was wrong (outside 45-61 band). GMX was the only mid/high-band one and died to trail_arm_timeout (no +0.40% MFE in 1h) \u2014 pure chop.\n3) Live families with n>=5 negative 7d: jup_yolo_mirrored 18T -$0.34 (61.1% WR \u2014 high WR, negative sum = payoff<1 sizing issue), atr-trend- 17T -$0.21, atr-trend+ 21T -$0.07. All ENABLED with live traffic (JUP_YOLO_CLUSTER / ATR_TREND_ACCEL*) \u2014 NOT dead signals, real recent bleed.\n4) Auto-trader directional split (n=64): longs -$0.60 vs shorts +$0.63 \u2014 longs are the losing side of that book even though regime is LONG_BIAS; regime-at-entry CHOP is +$0.78 (n=58)."
+  "open_count": 0
 }
