@@ -37755,3 +37755,32 @@ BY: auto_1hr
 - 2 consecutive negative hours — 1 more and consider size/regime action per policy
 - self_learner may rewrite combo_weights.json daily 06:00 — btc-pump-rider+ 1.3 holding
 BY: auto_1hr
+
+## [2026-12-01 15:55 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.63% / at-run -0.33%)
+
+**Trades:** 2 closed last hour (1W 1L) | 24h 30 closed (19W 11L) | 0 open
+**PnL NET:** hour -$0.09 | 24h NET -$0.06 (gross $0.23, fees $0.29, payoff 0.54, WR 63.3%) | 7d NET -$1.60 (120T) | 14d NET -$4.38 (239T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Last hour: COMP atr-trend+ profit-monster-trail net +$0.01 (+0.88%); RUNE btc-pump-rider+ hard_max_loss net -$0.10 (-4.26%) — 3rd consecutive negative hour (13 -0.25, 14 -0.36, 15 -0.09 in progress) → policy check: market regime aggregate LONG_BIAS (regime_5m 15:45), not NEUTRAL → no further size action; already 0.25x
+- Kill policy: no signal 0% WR n>=3 last hour; 14d no 0% WR n>=5 → no kill
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/30 = 6.7% (<40%); tpsl_utils deployed; profit-monster-trail 17T net +0.74 dominant; hard_max_loss 3T net -0.32 worst
+- Boost: 0 applied — btc-pump-rider+ meets 24h bars (5T 60% net +0.16, 5 tokens) BUT already at combo_weight 1.3 from 10:57 boost today AND 30d net -$0.16 negative → skip per 30d-negative rule (same as atr-trend+ skip at 12:58), surface to brain_auditor
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; bb-squeeze+ arm=82.1% n=39 armed_net=+0.46 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 7/30 = 23.3% <70% but WR 0.0% net -$0.83 vs armed 23/30 82.6% net +$0.77 — surfaced only; stall stack owns fix, NO new gate
+- Frequency: 2/hr — under 20
+- Entry quality: winner COMP trail exit +0.88%; loser RUNE hard_max_loss -4.26% account — SL-side exits, no runaway winners cut early
+
+**Open Questions:**
+- payoff 0.54 <1.0 despite WR 63.3% — wins small, losses bigger (RUNE -4.26% account)
+- 24h net -$0.06 flipped negative (fees $0.29 > gross $0.23); 7d -$1.60, 14d -$4.38
+- 3 consecutive negative hours — regime not NEUTRAL so no size action; if streak continues into LONG_BIAS/NEUTRAL confusion, revisit
+- unarmed cohort WR 0% net -$0.83 vs armed +$0.77 — stall stack fix still pending
+- btc-pump-rider+ 30d net -$0.16 despite 61.5% WR — boost candidate blocked by 30d rule
+BY: auto_1hr
