@@ -6837,3 +6837,53 @@
 
 ## Error Alerts — 2026-12-02 06:56 UTC
 - **[WARN]** (health_monitor): `disk`: disk 91% used (>= 85%)
+
+## Error Alerts — 2026-12-02 07:56 UTC
+- **[WARN]** (health_monitor): `disk`: disk 91% used (>= 85%)
+
+## Error Alerts — 2026-12-02 08:56 UTC
+- **[WARN]** (health_monitor): `disk`: disk 91% used (>= 85%)
+
+## Error Alerts — 2026-12-02 09:00 UTC
+- **[WARN]** (freq_deviation_shadow): `pump-chain+`: FREQ DEVIATION UNDER source=pump-chain+ baseline=0.057/h current=0.000/h ratio=0.00 n_base=19 n_cur=0
+
+## Error Alerts — 2026-12-02 09:41 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+LEAN_BULL+AT, allowing despite TOK filter`
+- **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: TOK TOK — signal TOK rolled back (prevents retry loop)`
+- **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS   🏷️ signal N marked TOK (executed=N, no trade opened) — analytics-safe terminal state`
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-02 09:56 UTC
+- **[WARN]** (health_monitor): `disk`: disk 90% used (>= 85%)
+
+## Error Alerts — 2026-12-02 10:00 UTC
+- **[WARN]** (freq_deviation_shadow): `bb-squeeze+`: FREQ DEVIATION UNDER source=bb-squeeze+ baseline=0.042/h current=0.000/h ratio=0.00 n_base=14 n_cur=0
+
+## Error Alerts — 2026-12-02 10:00 UTC
+- **[WARN]** (freq_deviation_shadow): `btc-pump-rider+`: FREQ DEVIATION UNDER source=btc-pump-rider+ baseline=0.101/h current=0.042/h ratio=0.41 n_base=34 n_cur=1
+
+## Error Alerts — 2026-12-02 10:41 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ← mark_signal_executed returned: N (N=failed/already-claimed, N=success)`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): TOK TOK — TOK knife floor: N.N < N`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: TOK knife floor: N.N < N`
+
+## Error Alerts — 2026-12-02 10:56 UTC
+- **[WARN]** (health_monitor): `disk`: disk 90% used (>= 85%)
+
+## Error Alerts — 2026-12-02 11:41 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): TOK TOK — TOK hard floor: N.N < N`
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: TOK hard floor: N.N < N`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: IO TOK — signal TOK rolled back (prevents retry loop)`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): IO TOK — TOK hard floor: N.N < N`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   [TOK-TOK] TOK: skip TOK — hebbian n=N < N (insufficient data, TOK-open)`
+
+## Error Alerts — 2026-12-02 11:56 UTC
+- **[WARN]** (health_monitor): `disk`: disk 90% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB (disk 90%)
+
+## Error Alerts — 2026-12-02 12:41 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): TOK TOK — TOK mid-band death band: N.N in N-N`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: TOK mid-band death band: N.N in N-N`
+
+## Error Alerts — 2026-12-02 12:56 UTC
+- **[WARN]** (health_monitor): `disk`: disk 90% used (>= 85%)

@@ -2203,3 +2203,15 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Numbers: 24h 19T -0.15 52.6% | 7d 118T -0.25 63.6%
 ### Findings: clean — both services up, book flat (0 open = correct), no overdue decisions (next due 12-03 kill-line-shadow-enforce); disk 91% WARN recurring. Proactive Q (worst signal, 7d n>=5): atr-trend+ LONG 28T -0.27 / atr-trend- SHORT 15T -0.26 — both noise-level, no kill candidate.
 ### Recommendation: reclaim disk before 95% (log rotation) — no trading action.
+
+## CEO Status — 20261202T073852Z
+### Health: pipeline=active (timer; service exit 0 @07:39Z) guardian=active open_pos=0
+### Numbers: 24h 18T -0.04 55.6% | 7d 115T -0.32 62.6%
+### Findings: disk 91% (WARN repeated 4x); control tower red item due ≤24h — kill-line r2v2-long3 ruling owed by 12-03T00:00Z (CEO, default KEEP SHADOW); proactive Q (row 13/14: coin_tracker signals this week?) = 0 in 7d across all tracker/wyckoff/accum signals
+### Recommendation: rule on kill-line r2v2-long3 before 12-03, and delegate a coin_tracker signal build (0 signals/7d); add disk cleanup to weekly run (91% > 85% threshold)
+
+## CEO Status — 20261202T113852Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 9T -0.57 33.3% | 7d 114T -0.35 62.3%
+### Findings: 24h thin (9T, 33% WR) but 7d near-flat; disk 90% used (WARN); freq-deviation UNDER on bb-squeeze+/btc-pump-rider+; 1 decision due ≤24h: kill-line-shadow-enforce (12-03, owner CEO). Worst 7d signal (rotating Q): atr-trend- 12T -0.33 58.3% — payoff-negative but n small, no action.
+### Recommendation: address disk usage (90%) before it trips pipeline writes.

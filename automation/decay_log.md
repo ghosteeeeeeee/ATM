@@ -2548,3 +2548,7 @@
 [2026-12-02 01:43 UTC]   🟢 OK: atr-trend+: 9 trades, 66.7% WR, PnL=-0.85
 [2026-12-02 01:43 UTC] Done. Rapid-disabled 0 signals.
 [2026-12-02 01:43 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)
+[2026-12-02 07:43 UTC] === Signal Decay Detector (rapid-response) ===
+[2026-12-02 07:43 UTC]   🟢 OK: atr-trend+: 8 trades, 62.5% WR, PnL=-1.06
+[2026-12-02 07:43 UTC] Done. Rapid-disabled 0 signals.
+[2026-12-02 07:43 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)

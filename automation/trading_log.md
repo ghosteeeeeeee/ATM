@@ -38332,3 +38332,33 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -$0.71 vs armed +$0.05 — stall stack fix still pending
 - SHORT_BIAS blocking LONG bypass at execution (7 failed) — surfaced only
 BY: auto_1hr
+
+## [2026-12-02 12:55 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.07% / at-run +0.00%)
+
+**Trades:** 0 closed last hour (20th consecutive 0T hour) | 24h 7 closed (1W 6L) | 1 open
+**PnL NET:** hour $0.00 | 24h NET -$0.70 (gross -$0.63, fees $0.07, payoff 0.18, WR 14.3%) | 7d NET -$1.58 (114T) | 14d NET -$4.12 (232T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 0 trades closed last hour — entry quality n/a
+- Kill policy: 0T last hour; 24h 0%-WR signals warrior-sr-confirm+ 2T / btc-pump-rider+ 1T (n<3) — no kill
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/7 = 28.6% (<40%); tpsl_utils deployed; profit-monster-trail 1T net +0.01 only positive; hard_max_loss 2T net -0.20 worst
+- Boost: 0 candidates (atr-trend+ 4T 25.0% net -$0.30 fails bars; others n<5)
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; bb-squeeze+ arm=81.1% n=37 armed_net=+0.59 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 6/7 = 85.7% >70% — chop entries dominating (WR 0.0% net -$0.71 vs armed 1/1 100.0% net +$0.01) — surfaced only, stall stack owns fix, NO new gate
+- Signal flow last hour: 46 EXPIRED / 5 SKIPPED / 3 PENDING / 1 APPROVED / 1 FAILED (compaction_stale 12, stale merge 11, hotset fallout 6, approval-gate ~14) — surfaced only
+- Frequency: 0/hr — under 20
+- Regime: 24h closes HIGH/NORMAL only — not NEUTRAL + already 0.25x → no size action
+
+**Open Questions:**
+- 20 straight 0T hours — approval/hotset/stale death, stall stack owns fix
+- payoff 0.18 <1.0 with WR 14.3% — wins tiny, losses bigger
+- 24h net -$0.70 (worse than -0.66 last run); 7d -$1.58, 14d -$4.12
+- unarmed cohort 85.7% of closes >70% threshold — stall stack fix still pending
+- SHORT_BIAS/approval-gate still blocking at execution — surfaced only
+BY: auto_1hr
