@@ -38560,3 +38560,31 @@ BY: auto_1hr
 - 7d -$1.37 / 14d -$3.84 still negative
 - 14d 0%-WR continuum-osc- (3T) + ai-trader-auto (4T) below kill bar — watch if n grows
 BY: auto_1hr
+
+## [2026-12-02 20:54 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.24% / at-run -0.19%)
+
+**Trades:** 2 closed last hour (2W 0L) | 24h 6 closed (6W 0L)
+**PnL NET:** hour +$0.07 | 24h NET +$0.20 (gross +$0.28, fees $0.08, payoff n/a no losses, WR 100%) | 7d NET -$1.50 (111T) | 14d NET -$3.67 (232T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Last hour: ZEN r2v2-long3 LONG +0.06 net (pnl_pct +3.15), VIRTUAL bb-squeeze+ LONG +0.01 net (+1.08) — both profit-monster-trail, all 24h closes profit-monster-trail
+- Kill policy: 14d 0%-WR ai-trader-auto 4T (loses in EXTREME/HIGH/NORMAL, n<20) + continuum-osc- 3T (NORMAL only, n<5) — both below bar, no kill
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 0/6 (0%) — tpsl fine
+- Boost: 0 candidates (24h all n<=2, n<5)
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=61.1% n=72 armed_net=+1.72; btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; bb-squeeze+ arm=81.6% n=38 armed_net=+0.61 — collect only
+- Arm rate: 6/6 armed (100%, net +$0.20) — no chop signal
+- Signal flow last hour: 67 EXPIRED / 11 SKIPPED / 6 PENDING / 2 EXECUTED / 1 FAILED (hotset 15, stale merge 10, compaction_stale 7, approval-gate ~24) — surfaced only
+- Frequency: 2/hr — under 20
+- Regime: not NEUTRAL + already 0.25x → no size action; avg PnL positive, no 3-hour negative streak
+
+**Open Questions:**
+- only 6 trades in 24h — approval/hotset/stale death continues (67 EXPIRED last hour)
+- 7d -$1.50 / 14d -$3.67 still negative
+- 2 open positions
+BY: auto_1hr
