@@ -38588,3 +38588,31 @@ BY: auto_1hr
 - 7d -$1.50 / 14d -$3.67 still negative
 - 2 open positions
 BY: auto_1hr
+
+## [2026-12-02 21:54 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.89% / at-run -0.89%)
+
+**Trades:** 2 closed last hour (1W 1L) | 24h 8 closed (7W 1L)
+**PnL NET:** hour +$0.07 | 24h NET +$0.12 (gross +$0.22, fees $0.10, payoff 0.38, WR 87.5%) | 7d NET -$1.59 (112T) | 14d NET -$3.75 (234T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Last hour: LINK atr-trend- SHORT +0.06 net (pnl_pct +2.92, trail armed), ICP bb-squeeze+ LONG -0.14 net (pnl_pct -5.98, hard_max_loss, unarmed) — 1 unarmed loss out of 8 closes
+- Kill policy: 14d 0%-WR ai-trader-auto 4T (mixed-regime, n<20) + continuum-osc- 3T (n<5) — both below bar; other 0%-WR signals all n=1, no kill
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 0/8 (0%) — tpsl fine; profit-monster-trail 7T net +$0.26 dominant, hard_max_loss 1T -$0.14 only loss
+- Boost: 0 candidates (24h max n=3 atr-trend-, n<5)
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=61.6% n=73 armed_net=+1.79; btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; bb-squeeze+ arm=79.5% n=39 armed_net=+0.61 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: 7/8 armed (87.5% share, net +$0.26); unarmed 1/8=12.5% WR 0% net -$0.14 — well below 70% share, no chop signal
+- Frequency: 2/hr — under 20
+- Regime: not NEUTRAL + already 0.25x → no size action; 24h net positive, no 3-hour negative streak
+- Open: 0 open positions
+
+**Open Questions:**
+- only 8 trades in 24h — approval/hotset/stale death continues (~67 EXPIRED/hr prior hour)
+- 7d -$1.59 / 14d -$3.75 still negative
+- bb-squeeze+ 24h 50% WR net -$0.13 (n=2) — watch, below kill bar
+BY: auto_1hr
