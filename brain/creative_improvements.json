@@ -13197,5 +13197,32 @@
     "risk": "low",
     "agent": "brain_auditor",
     "run": 331
+  },
+  {
+    "date": "2026-12-02T08:53:55Z",
+    "idea": "Never-armed hold-time KPI: report avg hold minutes for mfe<0.40 losers by exit_reason (atr_sl_hit 92m vs hard_max 30m 7d) as the TAT-validation baseline so the 12-12 prearm T=20m read has a pre-registered comparison",
+    "rationale": "7d atr_sl_hit never-armed losers hold 92m avg with MFE 0.163 = the slowest bleed class; hard_max cuts in 30m. TAT at 20m would exit this class 72m earlier. Baseline must exist BEFORE the 12-12 read or the verdict has no counterfactual.",
+    "expected_impact": "measurement only — enables +$4.01/30d prearm claim to be verified against a frozen baseline",
+    "category": "exit sniper",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-02T08:53:55Z",
+    "idea": "REJECTED-WITH-DATA (log so no run re-derives): block/size-dampen LONG entries when entry_regime_4h=LONG_BIAS",
+    "rationale": "30d 114T -3.21 looks shippable but (1) arm-reach decomposes it (never-armed -3.03 / armed +1.07), (2) fk = 52/164 = 31.7% of all 30d LONG winners > 20% bar, (3) 7d same-cell still mixed (atr-trend+ 12T -0.57 but rider/bb+ positive). Same pattern as HIGH-cell rejection #331.",
+    "expected_impact": "n/a — rejected",
+    "category": "regime gate",
+    "status": "rejected",
+    "risk": "n/a"
+  },
+  {
+    "date": "2026-12-02T08:53:55Z",
+    "idea": "REJECTED-WITH-DATA: block LONG when coin_regime=SHORT_BIAS (counter-trend)",
+    "rationale": "30d 108T +0.36 POSITIVE with 57.4% WR — counter-trend LONGs WIN at cohort level; fk would kill 62/164 = 37.8% of LONG winners. SAGA's individual loss does not license a cohort filter.",
+    "expected_impact": "n/a — rejected",
+    "category": "entry sniper",
+    "status": "rejected",
+    "risk": "n/a"
   }
 ]
