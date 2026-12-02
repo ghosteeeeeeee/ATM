@@ -38272,3 +38272,33 @@ BY: auto_1hr
 - 24h net -$0.25; 7d -$1.58, 14d -$4.22
 - unarmed cohort WR 0% net -$0.71 vs armed +$0.46 — stall stack fix still pending
 BY: auto_1hr
+
+## [2026-12-02 10:55 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.65% / at-run -0.14%)
+
+**Trades:** 0 closed last hour (18th consecutive 0T hour) | 24h 13 closed (6W 7L) | 0 open
+**PnL NET:** hour $0.00 | 24h NET -$0.54 (gross -$0.41, fees $0.13, payoff 0.37, WR 46.2%) | 7d NET -$1.58 (114T) | 14d NET -$4.12 (232T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 0 trades closed last hour — entry quality n/a
+- Kill policy: 0T last hour; 24h no 0%-WR n>=3 (warrior-sr-confirm+ 2T, others n<=1) — no kill
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/13 = 15.4% (<40%); tpsl_utils deployed; profit-monster-trail 7T net +0.17 dominant; hard_max_loss 2T net -0.20 worst
+- Boost: 0 candidates (atr-trend+ 7T 42.9% net -$0.26 fails bars; others n<5)
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; bb-squeeze+ arm=81.1% n=37 armed_net=+0.59 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 6/13 = 46.2% <70% but WR 0.0% net -$0.71 vs armed 7/13 85.7% net +$0.17 — surfaced only; stall stack owns fix, NO new gate
+- Signal flow last hour: 39 EXPIRED / 10 FAILED / 5 PENDING / 5 SKIPPED (SHORT_BIAS LONG bypass 9, stale merge 7, approval-gate blocks ~22, compaction_stale 4, hotset fallout 3) — surfaced only
+- Frequency: 0/hr — under 20
+- Regime: 24h closes EXTREME/HIGH/NORMAL only — not NEUTRAL + already 0.25x → no size action
+
+**Open Questions:**
+- 18 straight 0T hours — approval/hotset/stale death, stall stack owns fix
+- payoff 0.37 <1.0 despite WR 46.2% — wins small, losses bigger
+- 24h net -$0.54 (worse than -0.25 last run); 7d -$1.58, 14d -$4.12
+- unarmed cohort WR 0% net -$0.71 vs armed +$0.17 — stall stack fix still pending
+- SHORT_BIAS now blocking LONG bypass at execution (9 failed) — surfaced only
+BY: auto_1hr
