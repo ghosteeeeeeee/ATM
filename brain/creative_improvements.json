@@ -13153,5 +13153,49 @@
     "category": "visibility",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-02T05:05:00Z",
+    "idea": "Promote ARM-REACH SPLIT (+0.40% MFE reached vs not) to the primary chop KPI alongside bleed-share",
+    "rationale": "bleed-share has no implementing script and two competing parentheticals (count-share vs dollar-ratio) — #331 had to reverse-engineer it. Arm-reach is the primitive: 30d 241T not-reached -19.60 vs 275T reached +15.40 explains 100% of net, and it self-scopes every future proposal (which exits, hold buckets, signals).",
+    "expected_impact": "kills a metric-definition drift class; makes proposals self-scoping",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low",
+    "agent": "brain_auditor",
+    "run": 331
+  },
+  {
+    "date": "2026-12-02T05:05:00Z",
+    "idea": "Dual-source regime line in readiness — print BOTH alt-aggregate bias (signal_analyst macro gate) and BTC 15m/4h bias (watchdog), each named with its source",
+    "rationale": "2026-12-02 04:50Z signal_analyst logs regime=LONG_BIAS LONG=FULL while watchdog 04:11Z reports btc_15m/btc_4h SHORT_BIAS — two different objects, one word, opposite reads.",
+    "expected_impact": "zero-code log line; stops 'LONG=FULL' being read as BTC-aligned",
+    "category": "observability",
+    "status": "suggested",
+    "risk": "low",
+    "agent": "brain_auditor",
+    "run": 331
+  },
+  {
+    "date": "2026-12-02T05:05:00Z",
+    "idea": "Brake-release anticipation — measure DailyFillCap engaged minutes/day over 7d",
+    "rationale": "run #330 called the brake the binding constraint on ALL offense but never measured how many minutes/day it is actually engaged. If >50%, the 15-cap IS the operating rate and the real CEO question is whether 15 is right given 30d fees 7.08 > gross -4.20 — not 'why is flow dead'.",
+    "expected_impact": "one log parse, 0 code; reframes the standing fee/size decision",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low",
+    "agent": "brain_auditor",
+    "run": 331
+  },
+  {
+    "date": "2026-12-02T05:05:00Z",
+    "idea": "REJECTED-WITH-DATA (logged so no run re-derives): 'HIGH regime is the losing cell'",
+    "rationale": "30d HIGH 188T 50.5% -4.41 IS the worst net cell, but it decomposes to armed 95T 95.8% +5.09 / never-armed 93T 4.3% -9.50 — identical structure to NORMAL (+4.87/-4.30) and EXTREME (+2.96/-2.99). Regime does not predict, arming does. The HIGH LONG block (#329 fk 44%) and HIGH mult re-raise (net -4.41) already failed.",
+    "expected_impact": "prevents a 4th re-derivation of the HIGH block",
+    "category": "kill",
+    "status": "rejected",
+    "risk": "low",
+    "agent": "brain_auditor",
+    "run": 331
   }
 ]

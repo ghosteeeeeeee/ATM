@@ -1,5 +1,5 @@
 # Signal Performance Report
-**Generated:** 2026-12-01 19:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-02 01:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
 - **Total trades (all time):** 4,093 | **WR:** 51.6% | **PnL:** -125.32%
@@ -9,9 +9,7 @@
 
 ## WINNERS (WR > 55%, PnL > 0)
 
-| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
-|--------|-----|------|-------|--------|-------|--------|---------|--------|
-| btc-pump-rider+ | LONG | — | —% | — | 5 | 60.0% | +2.15 | ❓ |
+None found.
 
 ---
 
@@ -25,7 +23,7 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| warrior-sr-confirm+ | LONG | 3 | 33.3% | -2.20 | ENABLED | Needs more data |
+| btc-pump-rider+ | LONG | 4 | 50.0% | +1.07 | ❓ | Needs more data |
 
 ---
 
@@ -43,8 +41,7 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] warrior-sr-confirm+ LONG** — WR=33.3%, PnL=-2.20% over 3 trades. Monitor next cycle.
-2. **[KEEP] 1 winning combos** — btc-pump-rider+. LONG side dominant.
+1. **[WATCH] btc-pump-rider+ LONG** — WR=50.0%, PnL=+1.07% over 4 trades. Monitor next cycle.
 
 ---
 

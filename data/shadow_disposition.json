@@ -3306,6 +3306,21 @@
       "evidence": "PG 2026-12-01T20:30Z: 7d 11T 72.7% +0.56 arm 72.7% / 14d 19T 52.6% +0.51 arm 63.2% / 30d 23T 43.5% -0.01 arm 52.2%. Recovering after #259 drop (was 49T -0.18) but n=23 < 40 and 30d < +0.50. Prior art: RE-ADD bar written at drop #259 in hermes_constants WINNER_CELLS_VALIDATED comments. Session brain: no separate prior art beyond the drop itself.",
       "threshold": "RE-ADD only if ALL: (i) 30d gross >= +0.50, (ii) n>=40, (iii) 2 consecutive positive ISO weeks, (iv) fk of any size-mult change stays CEO-gated",
       "measurement": "Re-run exact-cell windows at deadline; if bar unmet, close NO-RE-ADD and do not re-open without a fresh 30d read"
+    },
+    {
+      "id": "amplify-why-not-2026-12-02",
+      "stream": "AMPLIFY run #331 — NO NEW PROPOSAL (stated per rule)",
+      "kind": "amplify",
+      "type": "none",
+      "status": "open",
+      "created_by": "brain_auditor #331",
+      "created_at": "2026-12-02T05:05:00Z",
+      "deadline": "2026-12-07T00:00:00Z",
+      "desc": "No cell cleared the bar this run. Ranked all 30d n>=10 net-of-fee>0 cells (5) — every one is VALIDATED (btc-pump-rider+ EXTREME LONG) or has an open disposition (bb-squeeze reband 12-05, atp-normal-long 12-15, ai-trader-pending done 11-22) or fails the fee bar (jup NORMAL LONG net-of-fee +0.07, 66% one token, $0.002/trade << $0.0186 bar). 14d-only pump-chain+ EXTREME LONG tracked by watch-pcplus-extreme-long-readd. Early n5-9 30d EMPTY. Type-(a) on the 2 VALIDATED cells: rider mult re-raise adjudicated below materiality (+0.19/30d); volume-buildup- HIGH SHORT flow-dead (3 fills/3 weeks), clone-hunt done. Type-(c): every positive-fwd_4h gate is CONFLUENCE/CTX (gatesearm open 12-06), a SHORT gate (short-relax CLOSED by CEO 11-21), or jup-scoped (slope-jup done); every LONG gate has NEGATIVE fwd_4h (LONG-HIGH-70 -0.386 / SPIKE -0.234 / LONG-MIDBAND -0.207) = gates correct.",
+      "threshold": "re-evaluate at the formal weekly AMPLIFY 12-07 with a fresh 30d ranking",
+      "default_action": "NO SHIP — no proposal emitted; weekly 12-07 judge re-runs the ranking",
+      "units_guard": "pnl_usdt vs pnl_usdt; net-of-fee = SUM(pnl)-SUM(fees JSON fee_total); never leveraged pnl_pct (#193)",
+      "flip_kpi": "0 shadow->live conversions this run (stated)"
     }
   ],
   "updated_at": "2026-12-01T17:10:00Z",
