@@ -38390,3 +38390,32 @@ BY: auto_1hr
 - unarmed cohort net -$0.46 vs armed +$0.01 — stall stack fix still pending
 - approval/hotset/stale death continues (1 trade in 21 hours)
 BY: auto_1hr
+
+## [2026-12-02 14:55 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.94% / at-run -0.05%)
+
+**Trades:** 0 closed last hour | 24h 3 closed (2W 1L)
+**PnL NET:** hour $0.00 | 24h NET -$0.09 (gross -$0.05, fees $0.04, payoff 0.22, WR 66.7%) | 7d NET -$1.57 (115T) | 14d NET -$4.13 (232T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 0 trades closed last hour — entry quality n/a
+- Kill policy: 0T last hour; 24h 0%-WR btc-pump-rider+ 1T (n<3) — no kill
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 0/3; hard_max_loss 1T net -$0.10 worst; profit-monster-trail 2T net +$0.01 only positive
+- Boost: 0 candidates (n<5 across all signals 24h)
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; bb-squeeze+ arm=81.1% n=37 armed_net=+0.59 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 1/3 = 33.3% <70% (WR 0.0% net -$0.10 vs armed 2/2 100.0% net +$0.01) — surfaced only, stall stack owns fix, NO new gate
+- Signal flow last hour: 64 EXPIRED / 21 PENDING / 19 SKIPPED / 18 APPROVED / 1 FAILED (approval-gate ~27, stale merge 11, compaction_stale 10, hotset 5) — surfaced only
+- Frequency: 0/hr — under 20
+- Regime: 24h HIGH/NORMAL only — not NEUTRAL + already 0.25x → no size action
+
+**Open Questions:**
+- 24h only 3 trades (was 6 last run) — approval/hotset/stale death continues
+- payoff 0.22 <1.0 with WR 66.7% — 1 hard_max_loss loss drags net negative
+- 24h net -$0.09 (improved from -0.45 last run); 7d -$1.57, 14d -$4.13
+- unarmed cohort net -$0.10 vs armed +$0.01 — stall stack fix still pending
+BY: auto_1hr
