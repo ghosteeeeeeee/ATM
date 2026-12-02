@@ -38644,3 +38644,31 @@ BY: auto_1hr
 - 7d -$1.59 / 14d -$3.75 still negative
 - 0 open positions
 BY: auto_1hr
+
+## [2026-12-02 23:54 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.05% / at-run -0.48%)
+
+**Trades:** 0 closed last hour | 24h 8 closed (7W 1L)
+**PnL NET:** hour $0.00 | 24h NET +$0.12 (gross +$0.22, fees $0.10, payoff 0.38, WR 87.5%) | 7d NET -$1.68 (111T) | 14d NET -$3.75 (234T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 0 trades last hour; 3 open (SOL/CASHCAT/PONS all slightly red, unrealized)
+- 24h: profit-monster-trail 7T net +$0.26 dominant, hard_max_loss 1T -$0.14 only loss (ICP bb-squeeze+, unarmed)
+- Kill policy: 0%-WR n>=3 none in 24h; 14d ai-trader-auto 4T mixed-regime (EXTREME 50% WR wins in regime) n<20 + continuum-osc- 3T n<5 — below bar
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 0/8 (0%) — tpsl fine
+- Boost: 0 candidates (max n=3 atr-trend-, all others n<=2)
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=61.6% n=73 armed_net=+1.79; btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; bb-squeeze+ arm=79.5% n=39 armed_net=+0.61 — collect only
+- Arm rate: 7/8 armed (87.5% share net +$0.26); unarmed 1/8=12.5% WR 0% net -$0.14 — below 70%, no chop
+- Frequency: 0/hr — under 20
+- Regime: not NEUTRAL + already 0.25x → no size action; 24h net positive, no 3-hour negative streak
+- Flow last hour: 70 EXPIRED / 22 SKIPPED / 8 PENDING (stale merge 25, short-rsi-floor-knife 14, compaction_stale 7) — surfaced only
+
+**Open Questions:**
+- only 8 trades in 24h — approval/stale death continues (70 EXPIRED last hour)
+- 7d -$1.68 / 14d -$3.75 still negative
+BY: auto_1hr
