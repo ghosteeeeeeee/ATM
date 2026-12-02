@@ -38531,3 +38531,32 @@ BY: auto_1hr
 - only 4 trades in 24h — approval/hotset/stale death continues (55 EXPIRED last hour)
 - 7d -.37 / 14d -.90 still negative
 BY: auto_1hr
+
+## [2026-12-02 19:54 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min +0.58% / at-run +0.58%)
+
+**Trades:** 0 closed last hour | 24h 4 closed (4W 0L)
+**PnL NET:** hour $0 | 24h NET +$0.13 (gross +$0.19, fees $0.06, payoff n/a no losses, WR 100%) | 7d NET -$1.37 (110T) | 14d NET -$3.84 (231T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 0 trades closed last hour — entry quality n/a
+- Kill policy: 0T last hour; 14d 0%-WR ai-trader-auto 4T (mixed-regime, n<20) + continuum-osc- 3T (n<5) — both below bar, no kill
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 0/4 (0%); all 4 closes profit-monster-trail net +$0.13 — tpsl fine
+- Boost: 0 candidates (24h all n=2, n<5)
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=61.1% n=72 armed_net=+1.72; btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; bb-squeeze+ arm=81.1% n=37 armed_net=+0.59 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: 4/4 armed (100%, net +$0.13) — no chop signal
+- Signal flow last hour: 70 EXPIRED / 8 SKIPPED / 7 PENDING / 2 EXECUTED / 1 FAILED (hotset fallout 24, compaction_stale 11, stale merge 11, approval-gate ~16) — surfaced only
+- Frequency: 0/hr — under 20
+- Regime: 24h NORMAL only — not NEUTRAL + already 0.25x → no size action
+- Open: 2 open positions
+
+**Open Questions:**
+- only 4 trades in 24h — approval/hotset/stale death continues (70 EXPIRED last hour)
+- 7d -$1.37 / 14d -$3.84 still negative
+- 14d 0%-WR continuum-osc- (3T) + ai-trader-auto (4T) below kill bar — watch if n grows
+BY: auto_1hr
