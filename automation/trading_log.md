@@ -38362,3 +38362,31 @@ BY: auto_1hr
 - unarmed cohort 85.7% of closes >70% threshold — stall stack fix still pending
 - SHORT_BIAS/approval-gate still blocking at execution — surfaced only
 BY: auto_1hr
+
+## [2026-12-02 13:54 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.36% / at-run -0.27%)
+
+**Trades:** 1 closed last hour — SOL jup_yolo_mirrored SHORT profit-monster-trail +$0.02 (net +$0.002, +0.61%) — 0T streak ended at 20 | 24h 6 closed (2W 4L)
+**PnL NET:** hour $0.00 | 24h NET -$0.45 (gross -$0.38, fees $0.07, payoff 0.19, WR 33.3%) | 7d NET -$1.57 (115T) | 14d NET -$4.13 (232T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 1 trade closed (win) — entry quality n/a at n=1
+- Kill policy: 0T-kill window gone; 24h 0%-WR signals btc-pump-rider+ 1T / warrior-sr-confirm+ 1T (n<3) — no kill
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 1/6 = 16.7% (<40%); tpsl_utils deployed; profit-monster-trail 2T net +0.01 only positive; hard_sl 2T net -0.21 worst
+- Boost: 0 candidates (atr-trend+ 3T 33.3% net -$0.20 fails bars; others n<5)
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; bb-squeeze+ arm=81.1% n=37 armed_net=+0.59 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 4/6 = 66.7% <70% (WR 0.0% net -$0.46 vs armed 2/2 100.0% net +$0.01) — surfaced only, stall stack owns fix, NO new gate
+- Frequency: 1/hr — under 20
+- Regime: 24h HIGH/NORMAL only — not NEUTRAL + already 0.25x → no size action
+
+**Open Questions:**
+- payoff 0.19 <1.0 with WR 33.3% — wins tiny, losses bigger
+- 24h net -$0.45 (improved from -0.70 last run); 7d -$1.57, 14d -$4.13
+- unarmed cohort net -$0.46 vs armed +$0.01 — stall stack fix still pending
+- approval/hotset/stale death continues (1 trade in 21 hours)
+BY: auto_1hr
