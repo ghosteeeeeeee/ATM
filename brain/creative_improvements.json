@@ -13224,5 +13224,25 @@
     "category": "entry sniper",
     "status": "rejected",
     "risk": "n/a"
+  },
+  {
+    "date": "2026-12-02T16:35:00Z",
+    "run": 333,
+    "idea": "arm-deadline shadow scoped to never-armed atr_sl_hit cohort (feeds exitstack leg2, shadow only)",
+    "rationale": "Never-armed atr_sl_hit holds med 69m (NORMAL cell 235m) vs pm_trail winners med 36m — dead-money tax 2x winner duration; 14d bucket -3.20. Differs from killed MFE_CUT (#259 global T+45/MFE<0.20 candle-OOS neg): scoped collector, no live behavior.",
+    "expected_impact": "Quantifies recoverable $ before 12-05 leg2 ships",
+    "category": "exit sniper",
+    "status": "suggested",
+    "risk": "low (shadow only)"
+  },
+  {
+    "date": "2026-12-02T16:35:00Z",
+    "run": 333,
+    "idea": "REJECTED-WITH-DATA: block LONG in HIGH/EXTREME volatility regime",
+    "rationale": "30d HIEXT LONG gross -3.02 (never -8.51) BUT armed +5.56/105T and fk=102/163=62.6% of LONG winners — 3x over 20% bar. Same death as #332 cohort filters. Do not re-derive.",
+    "expected_impact": "n/a — would kill 62.6% of LONG winners",
+    "category": "entry filter",
+    "status": "rejected",
+    "risk": "n/a"
   }
 ]
