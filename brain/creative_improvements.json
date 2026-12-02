@@ -13126,5 +13126,32 @@
     "category": "meta",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-02T00:54:56Z",
+    "idea": "Kill-limb (b) pre-staging — surface kill-line evidence 24h before deadline with n-so-far",
+    "rationale": "r2v2-long3 limbs (a)+(b) met 1 day early; waiting for checkpoint leaves CEO no ruling window",
+    "expected_impact": "kill reviews get decided instead of default-firing",
+    "category": "process",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-02T00:54:56Z",
+    "idea": "Brake-aware flow inventory tags — flag flow-dead findings with DailyFillCap-active status",
+    "rationale": "#329 vb- flag root-caused to detector death; actually fires but braked (6,821 skip lines since 11-27)",
+    "expected_impact": "correct root-cause on future zero-fill findings",
+    "category": "meta",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-02T00:54:56Z",
+    "idea": "Auto-surface continuous DailyFillCap brake age (>48h) to CEO kanban",
+    "rationale": "offense throttled 5 straight days; fee/size decision is the release lever and still owed",
+    "expected_impact": "faster CEO fee/size ruling",
+    "category": "visibility",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
