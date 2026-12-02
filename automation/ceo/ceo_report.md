@@ -2221,3 +2221,10 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Numbers: 24h 2T 0.09 100% | 7d 114T -0.30 62.3%
 ### Findings: clean — thin 24h (2T) but 7d WR 62.3% near breakeven-flat; disk 90% used (WARN, repeated). Rotating Q (best signal 7d): pump-chain+ LONG 11T +0.56 72.7%, btc-pump-rider+ LONG 18T +0.39 72.2% — both healthy, no action. kill-line-shadow-enforce due 12-03 (owner CEO).
 ### Recommendation: address disk usage (90%) before it trips pipeline writes.
+
+## CEO Status — 20261202T193853Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 4T +0.19 100.0% | 7d 110T -0.17 62.7%
+### Findings: worst 7d signal = atr-trend+ (28T -0.27, 60.7% WR) — mild bleed, n small; disk at 91% (WARN repeated all day); 1 decision due ≤24h: kill-line-shadow-enforce (12-03, CEO-owned, default KEEP-SHADOW if silent)
+### Recommendation: clean disk before it hits 95% (12G free), and adjudicate kill-line-shadow-enforce by 12-03
+

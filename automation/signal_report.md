@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-02 13:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-02 19:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,094 | **WR:** 51.7% | **PnL:** -125.14%
+- **Total trades (all time):** 4,097 | **WR:** 51.7% | **PnL:** -123.72%
 - **Date range:** 2026-07-29 → 2026-12-02
 
 ---
@@ -21,9 +21,7 @@ None found.
 
 ## MARGINAL (30-50% WR)
 
-| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
-|--------|-----|-------|--------|---------|--------|------|
-| atr-trend+ | LONG | 3 | 33.3% | -1.42 | ❓ | Needs more data |
+None found.
 
 ---
 
@@ -41,7 +39,6 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] atr-trend+ LONG** — WR=33.3%, PnL=-1.42% over 3 trades. Monitor next cycle.
 
 ---
 
@@ -60,8 +57,5 @@ None found. Top performers are already enabled.
 | 2026-11-28 | 7f66530 | auto_1hr: hourly analysis log 2026-11-28 — no config change |
 | 2026-11-27 | a3b5049 | Daily trading system update (2026-11-27) |
 | 2026-11-26 | c2fe568 | brain_auditor #304: HIGH-LONG bleed cell pre-registered (11-... |
-| 2026-11-25 | 190d4db | Audit #300: EXTREME revert adjudicated KEEP 0.85 (30d limb f... |
-| 2026-11-25 | b0ca563 | constants: win-capture shadow 0.20 -> 0.30 (A/B the old MFE ... |
-| 2026-11-25 | fc00048 | constants: MFE giveback 30% -> 50% (CEO directive; #17098 9%... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

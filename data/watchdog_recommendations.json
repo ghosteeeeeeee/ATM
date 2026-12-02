@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-02T16:41:38.321281+00:00",
+  "timestamp": "2026-12-02T22:41:40.954824+00:00",
   "steers": [],
   "portfolio_health": "good",
   "regime": {
@@ -11,10 +11,10 @@
     "velocity_state": "SLOW",
     "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.0,
+    "linreg_alignment": 0.5,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "CALM",
-    "trend_quality": "UP"
+    "market_phase": "RECOVERY",
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 1
+  "open_count": 0
 }
