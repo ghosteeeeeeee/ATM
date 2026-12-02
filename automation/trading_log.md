@@ -38243,3 +38243,32 @@ BY: auto_1hr
 - 24h net -$0.21; 7d -$1.56, 14d -$4.22
 - unarmed cohort WR 0% net -$0.71 vs armed +$0.50 — stall stack fix still pending
 BY: auto_1hr
+
+## [2026-12-02 09:55 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.89% / at-run -0.63%)
+
+**Trades:** 0 closed last hour (17th consecutive 0T hour) | 24h 16 closed (8W 8L) | 0 open
+**PnL NET:** hour $0.00 | 24h NET -$0.25 (gross -$0.10, fees $0.15, payoff 0.63, WR 50.0%) | 7d NET -$1.58 (114T) | 14d NET -$4.22 (233T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 0 trades closed last hour — entry quality n/a
+- Kill policy: 0T last hour; 24h 0%-WR signals n=1-2 (<3) — no kill
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/16 = 12.5% (<40%); tpsl_utils deployed; profit-monster-trail 9T net +0.46 dominant; hard_max_loss 2T net -0.20 worst
+- Boost: 0 candidates (atr-trend+ 8T 50.0% net -$0.23 fails bars; others n<5)
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=60.0% n=70 armed_net=+1.60; btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; bb-squeeze+ arm=81.1% n=37 armed_net=+0.59 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 6/16 = 37.5% <70% but WR 0.0% net -$0.71 vs armed 10/16 80.0% net +$0.46 — surfaced only; stall stack owns fix, NO new gate
+- Signal flow last hour: 44 EXPIRED / 17 SKIPPED / 10 PENDING / 8 FAILED (stale merge 14, compaction_stale 7, approval-gate blocks 17) — surfaced only
+- Frequency: 0/hr — under 20
+- Regime: 24h closes EXTREME/HIGH/NORMAL only — not NEUTRAL + already 0.25x → no size action
+
+**Open Questions:**
+- 17 straight 0T hours — approval/hotset/stale death, stall stack owns fix
+- payoff 0.63 <1.0 despite WR 50.0% — wins small, losses bigger
+- 24h net -$0.25; 7d -$1.58, 14d -$4.22
+- unarmed cohort WR 0% net -$0.71 vs armed +$0.46 — stall stack fix still pending
+BY: auto_1hr
