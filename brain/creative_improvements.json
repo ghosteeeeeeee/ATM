@@ -13244,5 +13244,23 @@
     "category": "entry filter",
     "status": "rejected",
     "risk": "n/a"
+  },
+  {
+    "date": "2026-12-02T20:45:00Z",
+    "idea": "Expired-flow counterfactual: join last-24h EXPIRED signals (approval-gate, stale-merge, compaction_stale, hotset) to 1m candles for fwd returns",
+    "rationale": "auto_1hr saw 20 consecutive 0T hours + 40-90 EXPIRED/hr; [copy_trader yolo liquidations, 2026-11-05] 'All signals are EXPIRED — none have been executed'. We never measure whether the fill funnel is discarding positive-EV flow or correctly discarding garbage.",
+    "expected_impact": "answers whether approval-gate/stale-merge is over-blocking; measurement only, zero behavior change",
+    "category": "fill funnel",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-02T20:45:00Z",
+    "idea": "Fee-victim ranking refresh (feeds 12-15 amplify-feevictim-maker-rescore): jup_yolo_mirrored gross +0.99 → net -1.11; btc-pump-rider+ +0.37 → -0.16; pump-chain- +0.06 → -0.02",
+    "rationale": "30d fees 6.83 >> gross -3.36; maker-entry rescore on the top fee-victim is the highest-leverage non-size lever",
+    "expected_impact": "jup fee drag -1.11/30d is 33% of the whole 30d net loss",
+    "category": "fees",
+    "status": "refresh-for-owned-disposition",
+    "risk": "low"
   }
 ]
