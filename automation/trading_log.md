@@ -38011,3 +38011,61 @@ BY: auto_1hr
 - unarmed cohort WR 0% net -$0.83 vs armed +$0.62 — stall stack fix still pending
 - 8 consecutive 0T hours (16-23) — signal flow dry, watch for over-filtering
 BY: auto_1hr
+
+## [2026-12-02 00:54 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.07% / at-run +0.09%)
+
+**Trades:** 0 closed last hour | 24h 24 closed (15W 9L) | 0 open
+**PnL NET:** hour $0.00 | 24h NET -$0.21 (gross $0.02, fees $0.23, payoff 0.48, WR 62.5%) | 7d NET -$1.63 (119T) | 14d NET -$4.16 (237T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 0 trades closed last hour (9th consecutive 0T hour, 16:00-00:54) — entry quality n/a
+- Signal flow NOT dry: 63 signals last hour, 210 EXPIRED / 40 SKIPPED in 3h — blocked at approval (confluence single-type not in standalone bypass, pump-chain-rsi-max-long, rr-engine-hard-block, short-regime-gate, hotset fallout) + stale compaction. No execution path to trades. Surfaced only — no new gate (stall stack owns fix).
+- Kill policy: 0T last hour; 14d no 0%-WR n>=5
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/24 = 8.3% (<40%); tpsl_utils deployed; profit-monster-trail 13T net +0.53 dominant; hard_max_loss 3T net -0.32 worst
+- Boost: 0 candidates (atr-trend+ 9T 55.6% net -$0.22 fails net>0)
+- ARM-BOOST-SHADOW (log-only, no action): btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; atr-trend- arm=60.0% n=70 armed_net=+1.60; bb-squeeze+ arm=82.1% n=39 armed_net=+0.46 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 7/24 = 29.2% <70% but WR 0.0% net -$0.83 vs armed 17/24 88.2% net +$0.62 — surfaced only; stall stack owns fix, NO new gate
+- Frequency: 0/hr — under 20
+- Neg-hour streak (13/14/15) broken by 0T hours 16-23; no NEUTRAL regime (EXTREME/HIGH/NORMAL) + already 0.25x → no size action
+
+**Open Questions:**
+- 9 straight 0T hours — not over-filtering of count (signals fire) but approval/hotset/stale death: 210 EXPIRED in 3h. Worth a stall-stack look at why APPROVED combos fall out of hotset within minutes.
+- payoff 0.48 <1.0 despite WR 62.5% — wins small, losses bigger
+- 24h net -$0.21 (fees $0.23 > gross $0.02); 7d -$1.63, 14d -$4.16
+- unarmed cohort WR 0% net -$0.83 vs armed +$0.62 — stall stack fix still pending
+BY: auto_1hr
+
+## [2026-12-02 01:55 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.22% / at-run -0.16%)
+
+**Trades:** 0 closed last hour (10th consecutive 0T hour) | 24h 24 closed (15W 9L) | 0 open
+**PnL NET:** hour $0.00 | 24h NET -$0.21 (gross $0.02, fees $0.23, payoff 0.48, WR 62.5%) | 7d NET -$1.63 (119T) | 14d NET -$4.21 (236T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 0 trades closed last hour — entry quality n/a
+- Kill policy: 0T last hour; 14d no 0%-WR n>=5; last-hr no 0% n>=3
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/24 = 8.3% (<40%); tpsl_utils deployed; profit-monster-trail 13T net +0.53 dominant; hard_max_loss 3T net -0.32 worst
+- Boost: 0 candidates (atr-trend+ 9T 55.6% net -0.22 fails net>0)
+- ARM-BOOST-SHADOW (log-only, no action): btc-pump-rider+ arm=61.5% n=39 armed_net=+1.72; atr-trend- arm=60.0% n=70 armed_net=+1.60; bb-squeeze+ arm=82.1% n=39 armed_net=+0.46 — collect only, adjudication at n>=30/14d by brain_auditor
+- Arm rate: unarmed 7/24 = 29.2% <70% but WR 0.0% net -$0.83 vs armed 17/24 88.2% net +$0.62 — surfaced only; stall stack owns fix, NO new gate
+- Signal flow: 41 EXPIRED / 11 SKIPPED / 7 PENDING last hour — no execution path to trades; surfaced only
+- Frequency: 0/hr — under 20
+- Neg-hour streak broken by 0T hours; no NEUTRAL regime + already 0.25x → no size action
+
+**Open Questions:**
+- 10 straight 0T hours — approval/hotset/stale death, stall stack owns fix
+- payoff 0.48 <1.0 despite WR 62.5% — wins small, losses bigger
+- 24h net -$0.21 (fees $0.23 > gross $0.02); 7d -$1.63, 14d -$4.21
+- unarmed cohort WR 0% net -$0.83 vs armed +$0.62 — stall stack fix still pending
+BY: auto_1hr
