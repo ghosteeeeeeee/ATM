@@ -38895,3 +38895,38 @@ Final set: ['GRASS']
 - 7d -$1.18 / 14d -$3.01 still negative
 - 1 open
 BY: auto_1hr
+
+## [2026-12-03 07:55 UTC] Hourly Analysis
+
+**Storm:** 🌩️ STORM window-min -1.91% / at-run -1.59% (both limbs fire) — packet emitted to ceo_kanban
+
+**Storm-Readiness packet:**
+- blocked 216 EXPIRED/2h: combo-key-stale 112, confluence single-type 21, compaction_stale 17, short-rsi-floor 14, short-regime-gate 12, vol-gate 8, pump-chain 13, rr-engine 5, hotset 5, oversold-knife 4, other 6
+- true-starvation 33 RSI>=35 (216 raw -> 33 first-fire-per-token -> 33 walked, 0 missing candles)
+- counterfactual $-0.01 (touch 30/33) — NOT positive (0-for-1 bar reset irrelevant: waiver CLOSED 2026-11-26 #301, packet audit-only)
+- split: blocked LONGs $-1.29 (18, gates correctly kept dump losers out) vs blocked SHORTs $+1.28 (15)
+
+**Trades:** 0 closed last hour | 24h 16 closed (13W 3L)
+**PnL NET:** hour $0.00 | 24h NET +$0.55 (gross +$0.74, fees $0.19, payoff 1.30, WR 81.3%) | 7d NET -$1.18 (111T) | 14d NET -$3.01 (234T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 0 trades last hour; 1 open
+- Kill policy: no 0%-WR n>=3 signal in 24h (ai-trader-auto-hedge 1T 0% n<3) — nothing to evaluate
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 0/16 (0%) — tpsl fine
+- Boost: 0 candidates (24h max n=4 jup_yolo_mirrored/atr-trend- < 5 bar)
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=62.5% n=40 armed_net=+1.77; bb-squeeze+ arm=78.9% n=38 armed_net=+0.44 — collect only
+- Arm rate: armed 14/16 (92.9% WR, net +$0.71); unarmed 2/16=12.5% net -$0.16 — below 70%, no chop
+- Frequency: 0/hr — under 20
+- Regime 48h: EXTREME +0.62 / NORMAL +0.32 / HIGH -0.60 — not NEUTRAL + already 0.25x → no size action; hourly nets +0.01/+0.04/-0.02/+0.00, no 3-hour negative streak
+- Signal flow last hour: 89 EXPIRED / 31 SKIPPED / 8 PENDING / 2 APPROVED (stale-merge 47, short-regime-gate 7, compaction_stale 6, vol-gate 6, confluence 6, hotset 5) — surfaced only
+
+**Open Questions:**
+- storm counterfactual $-0.01 essentially flat — blocked SHORTs +$1.28 vs blocked LONGs -$1.29; waiver entry closed, audit-only
+- only 16 trades in 24h — approval/hotset/stale death continues (89 EXPIRED last hour)
+- 7d -$1.18 / 14d -$3.01 still negative
+- 1 open
+BY: auto_1hr
