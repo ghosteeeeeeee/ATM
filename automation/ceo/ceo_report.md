@@ -2228,3 +2228,11 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Findings: worst 7d signal = atr-trend+ (28T -0.27, 60.7% WR) — mild bleed, n small; disk at 91% (WARN repeated all day); 1 decision due ≤24h: kill-line-shadow-enforce (12-03, CEO-owned, default KEEP-SHADOW if silent)
 ### Recommendation: clean disk before it hits 95% (12G free), and adjudicate kill-line-shadow-enforce by 12-03
 
+
+## CEO Status — 20261202T233853Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 8T +0.22 87.5% | 7d 111T -0.47 62.2%
+### Findings: clean — services up, 0 open, 24h green; disk 91% WARN repeated in error_alerts (no impact yet)
+### Recommendation: rotate logs/disk cleanup before it hits 95% — one-line item for the weekly deep run
+
+Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book-level 7d still -0.47 = fee drag (known, maker disposition 11-28 owns it).
