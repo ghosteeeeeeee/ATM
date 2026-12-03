@@ -13362,5 +13362,23 @@
     "category": "exit quality",
     "status": "suggested",
     "risk": "low (analysis only)"
+  },
+  {
+    "date": "2026-12-03T20:53:07Z",
+    "idea": "atr-trend NORMAL-only re-enable path drafted BEFORE 12-06 KILL fires",
+    "rationale": "30d cells: NORMAL LONG 11T +0.21 / NORMAL SHORT 26T +0.21 vs HIGH -0.51 / EXTREME -0.83. Net limb fails all windows so default is KILL, but NORMAL edge is real (H+E admission-block fk 64.7% > 20% so cannot ship block now). Pre-writing ATR_TREND_* NORMAL-gated re-enable spec avoids losing winner cells if CEO wants scoped re-add later.",
+    "expected_impact": "Preserves +0.42/30d NORMAL edge if family killed 12-06; zero behavior now",
+    "category": "exit/admission design",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-03T20:53:07Z",
+    "idea": "trail_arm_timeout giveback census folded into 12-05 manual_sl census (BANANA-class: MFE>=0.40 close never-armed)",
+    "rationale": "BANANA pump-chain+ -0.03 with MFE 0.505 trail_arm_timeout; bb-squeeze+ 14d bleed is 7x trail_arm_timeout -0.27. Quantify $ given back when trail never arms despite MFE.",
+    "expected_impact": "Measures whether arm timeout is too slow OR entries lack follow-through; informs 12-05 batch",
+    "category": "exit quality",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
