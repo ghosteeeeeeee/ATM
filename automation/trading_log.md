@@ -39023,3 +39023,38 @@ BY: auto_1hr
 - 7d -$1.03 / 14d -$3.20 still negative
 - unarmed cohort net -$0.35 on 3 trades — small n, but watch if unarmed share climbs
 BY: auto_1hr
+
+## [2026-12-03 11:56 UTC] Hourly Analysis
+
+**Storm:** 🌪️ STORM (window-min -1.96% / at-run -0.55% — window-min limb fires)
+
+**Trades:** 0 closed last hour | 24h 17 closed (13W 4L) | 1 open (BTC ai-trader-auto SHORT from 05:42, ~0.00 unrealized)
+**PnL NET:** hour $0.00 | 24h NET +$0.36 (gross +$0.56, fees $0.20, payoff 0.81, WR 76.5%) | 7d NET -$1.03 (107T) | 14d NET -$3.20 (235T) | **size-reduce: 0.25x (file truth)**
+
+**Storm packet:** `🌩️ [STORM-READINESS] window-min -1.96% / at-run -0.55% | blocked 149 (stale-merge 57, compaction 30, short-rsi-floor 20, long-rsi-ceiling 10, pump-chain-rsi-max-long 8, vol-gate 7, rr-engine 5, hotset-fallout 4, oversold-knife 2, pump-chain-long-high 2, other 4) | true-starvation 31 RSI>=35 | counterfactual $-2.63 (touch 22/31) | waiver: SHADOW=CLOSED ENFORCE=CLOSED (#301 2026-11-26, audit-only)`
+- Split: blocked LONG $-1.20 (n=19) vs blocked SHORT $-1.42 (n=12) — both sides negative, blocked cohort would have lost; no starvation case this window
+- Waiver closed → no bar-tracking action; packet is audit-only
+
+**Entry quality:** winners avg MAE 0.288% (<0.5% OK) vs losers 0.685%; winners MFE 1.028
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 0 trades last hour; 1 open BTC SHORT flat
+- Kill policy: no 0%-WR n>=3 signal (24h worst: bb-squeeze+ 2T -0.13, pump-chain+ 3T 33% -0.01) — nothing to evaluate
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 0/17 (0%) — tpsl fine; profit-monster-trail 11T net +0.40 dominant
+- Boost: 0 candidates (max n=4 atr-trend-/jup_yolo_mirrored < 5 bar)
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=62.5% n=40 armed_net=+1.77; bb-squeeze+ arm=78.4% n=37 armed_net=+0.53 — collect only
+- Arm rate: armed 14/17 (92.9% WR, net +$0.71); unarmed 3/17=17.6% WR 0% net -$0.35 — share below 70%, no chop (unarmed bleed -0.35, small n, watch)
+- Frequency: 0/hr — under 20
+- Regime 48h: EXTREME +0.12 / NORMAL +0.17 / HIGH -0.60 — not NEUTRAL + already 0.25x → no size action; hourly nets 0.00/-0.19 (2 closes in 6h), no 3-hour negative streak
+- Signal flow last hour: 62 EXPIRED / 33 SKIPPED / 13 PENDING / 2 APPROVED — 0 EXECUTED; BTC-CRASH long-block + hotset EXEC-BLOCK dominant in SKIPPED
+
+**Open Questions:**
+- window-min -1.96% still under dump gate though at-run recovered to -0.55% — dump tailing off; watch open BTC SHORT
+- counterfactual -$2.63 negative both sides — blocked cohort genuinely bad this window (no starvation)
+- 7d -$1.03 / 14d -$3.20 still negative
+- unarmed cohort net -$0.35 on 3 trades — small n, track share
+BY: auto_1hr
