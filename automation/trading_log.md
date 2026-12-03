@@ -39312,3 +39312,38 @@ BY: auto_1hr
 - 7d -$1.23 / 14d -$2.79 still negative
 - storm-confl-waiver disposition drift persists
 BY: auto_1hr
+
+## [2026-12-03 21:57 UTC] Hourly Analysis
+
+**Storm:** 🌩️ BOTH limbs (window-min -2.36% / at-run +2.40%) — packet emitted
+
+**Trades:** 5 closed last hour (4W 1L) | 24h 29 closed (19W 10L) | 1 open (AIXBT btc-pump-rider+ LONG flat)
+**PnL NET:** hour +$0.34 (FOGO pump-chain+ atr_trail +0.19, INJ +0.10, HYPER +0.05, DYDX +0.03, XPL -0.03) | 24h NET +$0.74 (gross +$1.07, fees $0.33, payoff 0.96, WR 65.5%) | 7d NET -$0.86 (120T) | 14d NET -$2.50 (248T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. BOOST `btc-pump-rider+` confidence weight 1.3→1.4 in signal_compactor.py (signal_versions v4) — 24h 5T 100% WR NET +$0.22 across 5 tokens; meets boost bar (WR>55, n>=5, net>$0.05, multi-token). Pipeline restarted after edit (loaded 21:57:39).
+
+**No Change Needed:**
+- Kill policy: no 0%-WR n>=3 signal in 24h
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/29 (6.9%) — well under 40%, tpsl fine; profit-monster-trail 12T net +0.37 dominant
+- Entry quality: winners MAE 0.293% (<0.5% — entries clean)
+- Boost: 2 candidates, 1 taken (btc-pump-rider+ boosted; pump-chain+ 9T 55.6% net +0.20 second candidate, held for stability — one boost/hour rule)
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=65.9% n=44 armed_net=+1.99; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- Arm rate: armed 22/29 (86.4% WR, net +$2.04); unarmed 7/29=24.1% share (below 70%, no chop) WR 0% net -$1.30 — bleed flat, stall stack owns fix
+- Frequency: 5/hr — under 20
+- Regime 48h: NORMAL +1.25 / EXTREME -0.31 / HIGH -0.09 — not NEUTRAL + already 0.25x → no size action; hourly nets -0.04/+0.08/+0.05/+0.29 — no 3h negative streak
+- Signal flow last hour: 152 EXPIRED / 17 SKIPPED / 11 PENDING / 4 APPROVED / 4 EXECUTED / 2 FAILED
+
+**Storm packet (BOTH limbs, window-min -2.36% / at-run +2.40%):**
+- blocked 292 in 2h: stale-merge 94, hotset-fallout 58, vol-gate 28, rr-engine 27, compaction 26, spike-filter 14, long-rsi-ceiling 11, pump-chain-rsi-max 10, maxxed-vol 8, confluence 8, short-rsi-floor 4, other 4
+- true-starvation 55 RSI>=35 (first-fire-per-token, walked 55/55) | counterfactual $+5.55 (touch 52/55) | split LONG $+6.92/40 vs SHORT $-1.37/15
+- waiver: constants SHADOW=True ENFORCE=False; storm-confl-waiver entry ABSENT from shadow_disposition.json (#301 CLOSED 2026-11-26) — audit-only, no streak bookkeeping
+
+**Open Questions:**
+- counterfactual +5.55 positive (3rd positive window today) — flag for brain_auditor (log-only)
+- pump-chain+ post-boost 9T 55.6% net +0.20 — recovering, watch
+- unarmed cohort net -$1.30 on 7 trades — flat, track
+- 7d -$0.86 / 14d -$2.50 still negative
+- storm-confl-waiver disposition drift persists
+BY: auto_1hr
