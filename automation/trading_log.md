@@ -39249,3 +39249,31 @@ BY: auto_1hr
 - 7d -$1.30 / 14d -$2.99 still negative
 - storm-confl-waiver disposition drift persists
 BY: auto_1hr
+
+## [2026-12-03 19:54 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.30% / at-run +0.00%) — packet skipped
+
+**Trades:** 1 closed last hour (1W 0L) | 24h 27 closed (17W 10L) | 0 open
+**PnL NET:** hour +$0.08 (HYPE jup_yolo_mirrored SHORT profit-monster-trail) | 24h NET +$0.39 (gross +$0.70, fees $0.31, payoff 0.88, WR 63.0%) | 7d NET -$1.26 (116T) | 14d NET -$2.78 (244T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: no 0%-WR n>=3 signal in 24h (min-n signal with n>=5 is pump-chain+ 8T 50.0%)
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/27 (7.4%) — well under 40%, tpsl fine; profit-monster-trail 10T net +0.35 dominant
+- Boost: 0 candidates — pump-chain+ 8T 50.0% net +0.01 fails WR bar; volume-buildup- 4T 50% net -0.25
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=62.5% n=40 armed_net=+1.77; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- Arm rate: armed 19/27 (89.5% WR, net +$1.83); unarmed 8/27=29.6% share (below 70%, no chop) WR 0% net -$1.44 — bleed flat, stall stack owns fix
+- Frequency: 1/hr — under 20
+- Regime 48h: NORMAL +1.25 / EXTREME -0.64 / HIGH -0.09 — not NEUTRAL + already 0.25x → no size action; hourly nets +0.23/-0.67/-0.04/0.00/+0.08 — no 3h negative streak
+- Signal flow last hour: 84 EXPIRED / 28 SKIPPED / 18 PENDING / 1 FAILED / 0 APPROVED 0 EXECUTED — stale-merge 36 + hotset-fallout 19 dominate
+
+**Open Questions:**
+- pump-chain+ post-boost 8T WR 50% net +0.01 — boost not holding, watch
+- unarmed cohort net -$1.44 on 8 trades — flat, track
+- 7d -$1.26 / 14d -$2.78 still negative
+- storm-confl-waiver disposition drift persists
+BY: auto_1hr
