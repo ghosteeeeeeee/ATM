@@ -1472,7 +1472,20 @@
       "default_action": "KILL: set ATR_TREND_ACCEL_ENABLED=False (PLUS/MINUS too) — any limb unmet; 24h CEO clock on the kanban packet",
       "join_rate": "PostgreSQL brain trades WHERE signal LIKE 'atr-trend%' (open_time >= started); n and WR limbs both from closed rows",
       "owner": "CEO",
-      "notes": "Backtest 30d x 12 coins: 24h direction-aligned WR 58.8% mean +0.72%, ev-state +0.77 (day-block p=0.007-0.015), verified by audit #2 + own-conclusions; audit #2 sizing rule: >=30 forward days day-blocked CI before ANY size — this reckoning gates KEEP vs KILL, not sizing. OPEN bug BUG-096: 38/176 tokens have 15m data >30min stale -> trend check skips, coverage ~78% (upstream 15m writer). Entry latency up to 10min post-cross (CROSS_LOOKBACK_MIN, 100% event capture). Spec: plans/atr60-momentum-spec-2026-11-06.md | DECISION 2026-11-19 deep run (A1/B1/C1): PnL limb added to threshold; stop-cluster study commissioned (no exit/constant changes now); collection continues as-is to 12-06. Regime evidence for the deadline adjudication: winning cell = atr-trend- NORMAL SHORT 17T 76.5% WR +$0.26; bleed = HIGH SHORT 19T -$0.32 and EXTREME SHORT 4T -$0.48 — if only the PnL limb fails at deadline, consider a regime-scoped keep of the NORMAL SHORT cell instead of a blanket kill (kanban packet 24h CEO clock). Conf>=78 cohort n=11 -$0.59 vs conf<78 n=36 -$0.04 (confidence raise cohort worse, n small, no action). CEO deep 20261119T210516Z: B=stop-cluster study commissioned first (no exit/constant changes until study + T sign-off); C=keep collecting as-is until deadline. Regime cells (closed, PG): atr-trend- NORMAL SHORT 17T 76.5% WR +$0.26 (winning) | HIGH SHORT 19T 57.9% -$0.32 | EXTREME SHORT 4T 0% -$0.48 — deadline adjudication MAY consider a regime-scoped keep instead of blanket kill if only the PnL limb fails; no regime gate built now."
+      "notes": "Backtest 30d x 12 coins: 24h direction-aligned WR 58.8% mean +0.72%, ev-state +0.77 (day-block p=0.007-0.015), verified by audit #2 + own-conclusions; audit #2 sizing rule: >=30 forward days day-blocked CI before ANY size — this reckoning gates KEEP vs KILL, not sizing. OPEN bug BUG-096: 38/176 tokens have 15m data >30min stale -> trend check skips, coverage ~78% (upstream 15m writer). Entry latency up to 10min post-cross (CROSS_LOOKBACK_MIN, 100% event capture). Spec: plans/atr60-momentum-spec-2026-11-06.md | DECISION 2026-11-19 deep run (A1/B1/C1): PnL limb added to threshold; stop-cluster study commissioned (no exit/constant changes now); collection continues as-is to 12-06. Regime evidence for the deadline adjudication: winning cell = atr-trend- NORMAL SHORT 17T 76.5% WR +$0.26; bleed = HIGH SHORT 19T -$0.32 and EXTREME SHORT 4T -$0.48 — if only the PnL limb fails at deadline, consider a regime-scoped keep of the NORMAL SHORT cell instead of a blanket kill (kanban packet 24h CEO clock). Conf>=78 cohort n=11 -$0.59 vs conf<78 n=36 -$0.04 (confidence raise cohort worse, n small, no action). CEO deep 20261119T210516Z: B=stop-cluster study commissioned first (no exit/constant changes until study + T sign-off); C=keep collecting as-is until deadline. Regime cells (closed, PG): atr-trend- NORMAL SHORT 17T 76.5% WR +$0.26 (winning) | HIGH SHORT 19T 57.9% -$0.32 | EXTREME SHORT 4T 0% -$0.48 — deadline adjudication MAY consider a regime-scoped keep instead of blanket kill if only the PnL limb fails; no regime gate built now.",
+      "early_read_20261203": {
+        "at": "2026-12-03T16:45:46Z",
+        "by": "brain_auditor #338",
+        "windows": {
+          "7d": "n=40 WR 62.5% gross -0.32 net -0.73",
+          "14d": "n=69 WR 62.3% gross -0.33 net -1.07",
+          "30d": "n=111 WR 60.4% gross -1.05 net -2.23"
+        },
+        "limbs": "n>=30 PASS all windows | WR>=52% PASS all windows | net>=0 FAIL all windows",
+        "trajectory": "KILL at 12-06 deadline if net limb stays FAIL (default KILL + 24h CEO clock); 3 days of +0.25/day green needed to flip 14d net to >=0 — unlikely at current pace",
+        "note": "never-armed 7d feeder #1: atr-trend+ 10T -1.21 gross / -1.32 net (2x next feeder). WR-positive, expectancy-negative = goal-metric-restructure class (WR diagnostic)."
+      },
+      "updated": "2026-12-03T16:45:46Z"
     },
     {
       "id": "amplify-prearm-breakeven-lock",
@@ -3346,6 +3359,6 @@
       "owner": "brain_auditor"
     }
   ],
-  "updated_at": "2026-12-01T17:10:00Z",
-  "updated_by": "brain_auditor #335"
+  "updated_at": "2026-12-03T16:45:46Z",
+  "updated_by": "brain_auditor #338"
 }

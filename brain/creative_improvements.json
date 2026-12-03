@@ -13335,5 +13335,32 @@
     "category": "entry sniper",
     "status": "carried",
     "risk": "medium"
+  },
+  {
+    "date": "2026-12-03T16:47:00Z",
+    "idea": "Expectancy kill screen: flag n>=15, WR>=50%, net-of-fee<0 signals weekly (complements WR<50 sub-50 screen)",
+    "rationale": "T goal restructure 2026-11-22 made WR diagnostic-only and expectancy the goal; atr-trend% is WR 60-62% yet net -0.73/-1.07/-2.23 across 7/14/30d — invisible to the WR-based kill screen. Never-armed feeder leaderboard (7d: atr-trend+ -1.32, jup -0.89, rider -0.56) is the leading indicator.",
+    "expected_impact": "Surfaces expectancy-bleed signals ~weeks before WR screens would; feeds accel/kill dispositions with prior art cited",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low (report-only, no gating)"
+  },
+  {
+    "date": "2026-12-03T16:47:00Z",
+    "idea": "Never-armed feeder leaderboard with -$1.00/7d trigger for entry review",
+    "rationale": "Chop-bleed dollar-share is aggregate; per-signal feeder ranking names the culprit (atr-trend+ this week). Trigger = entry review before kill screen fires.",
+    "expected_impact": "Earlier root-cause on the single largest feeder instead of aggregate 93% share",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-03T16:47:00Z",
+    "idea": "BANANA-class timeout giveback census (mfe>=0.40 but close-never-armed) folded into 12-05 manual_sl census",
+    "rationale": "5/14 trail_arm_timeout exits 14d had mfe>=0.40 (4 small wins + BANANA -0.03); family total only -0.17/14d = small but same wick-vs-close arm gap class as manual_sl giveback",
+    "expected_impact": "Completes giveback census coverage for 12-05 exitstack read",
+    "category": "exit quality",
+    "status": "suggested",
+    "risk": "low (analysis only)"
   }
 ]
