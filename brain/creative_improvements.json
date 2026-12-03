@@ -13262,5 +13262,23 @@
     "category": "fees",
     "status": "refresh-for-owned-disposition",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-03T00:39:53Z",
+    "idea": "HL_MIN floor vs size-reduce interaction census: 0.25x only moves notional -8% (13.23->12.16) because $11 floor eats it — quantify 'effective multiplier' as a standing KPI so future size levers are judged on effective, not nominal, notional",
+    "rationale": "#234 proved 1.25x never bit winners for the same floor reason; now measured on the reduce side. CEO fee/size lever is ~92% inert.",
+    "expected_impact": "Prevents re-proposing inert size levers; focuses CEO decision on HL_MIN (risk domain) vs fee tier",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-03T00:39:53Z",
+    "idea": "manual_sl giveback census: 8/14 manual_sl trades reached avg +0.97% MFE unarmed then exited -0.14 — if arm-via-close cannot be reached by wick-only moves, prearm T=20m (12-12) is the lever; attach ids to exitstack evidence",
+    "rationale": "manual_sl is the 3rd largest 14d loser family (-1.98); all unarmed; matches giveback-dominant autopsy mode",
+    "expected_impact": "Feeds 12-05/12-12 reads with a concrete cohort; no config change",
+    "category": "exit quality",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

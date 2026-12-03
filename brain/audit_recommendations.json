@@ -1,189 +1,228 @@
 {
-  "timestamp": "2026-12-02T20:45:00Z",
-  "run": 334,
+  "timestamp": "2026-12-03T00:39:53Z",
+  "run": 335,
   "session_brain_stats": {
-    "queries_this_run": 8,
-    "cited": 5,
+    "queries": 9,
+    "cited": 6,
     "native_kwargs": true
   },
   "questions_asked": [
     {
-      "question": "what did we say about chop-bleed never-armed entry quality",
+      "question": "kill line enforce shadow default CEO ruling",
+      "results_found": 5,
+      "cited": true,
+      "citation": [
+        "shadow mode",
+        "2026-10-17",
+        "CEO verdict APPROVE with guardrails — shadow-collect first per automatic-implementation pattern"
+      ]
+    },
+    {
+      "question": "what did we say about fee drag fees exceeding gross loss",
+      "results_found": 5,
+      "cited": true,
+      "citation": [
+        "calwndar",
+        "2026-10-31",
+        "headline net negative is GROSS of fees — recorded fees on 437/771 = $6.05"
+      ]
+    },
+    {
+      "question": "r2v2-long3 losing after kill line cross",
+      "results_found": 5,
+      "cited": true,
+      "citation": [
+        "Spec and backtest ATR-60 momentum signal",
+        "2026-11-06",
+        "no direct r2v2 kill-line hit — cross data from kill_line_shadow.jsonl + PG instead"
+      ]
+    },
+    {
+      "question": "manual_sl premature exit giveback",
       "results_found": 5,
       "cited": true,
       "citation": [
         "risk-budget decision",
         "2026-10-21",
-        "chop kills them before they can run. The only thing saving LONG is PM Trail (90.5% WR, +$1.66)"
+        "hard_sl misdiagnosis: trail SL exits mislabeled — exit-family labels unreliable historically"
       ]
     },
     {
-      "question": "have we tried early exit timeout for never-armed chop trades",
-      "results_found": 2,
+      "question": "have we tried reducing notional size to fix fee negative",
+      "results_found": 5,
+      "cited": false,
+      "note": "no direct prior art on size-reduce x HL_MIN interaction — new measurement this run"
+    },
+    {
+      "question": "DailyFillCap brake fee net negative opens cap",
+      "results_found": 5,
       "cited": true,
       "citation": [
-        "risk-budget decision",
-        "2026-10-21",
-        "the stops have to be fluid enough to allow the chop and survive"
+        "youtube watch",
+        "2026-11-08",
+        "DailyFillCap identity checkpoint overdue pattern"
       ]
     },
     {
-      "question": "kill line shadow enforce decision pre-register r2v2",
+      "question": "exitstack leg2 dead money hold time",
+      "results_found": 0,
+      "cited": false
+    },
+    {
+      "question": "prearm deadline 20 minute shadow enforce",
+      "results_found": 5,
+      "cited": true,
+      "citation": [
+        "youtube watch",
+        "2026-11-08",
+        "kill-line authorized-this-week queue pattern"
+      ]
+    },
+    {
+      "question": "have we tried jup NORMAL SHORT winner cell amplify",
       "results_found": 4,
       "cited": false,
-      "note": "weak hits; evidence taken fresh from kill_line_shadow.py run instead"
-    },
-    {
-      "question": "why is sl_distance always 0.015 stop loss clamp",
-      "results_found": 5,
-      "cited": true,
-      "citation": [
-        "risk-budget decision",
-        "2026-10-21",
-        "SL distances are way below the ATR_SL_MIN of 1.5%"
-      ]
-    },
-    {
-      "question": "bb-squeeze+ long losses reband",
-      "results_found": 5,
-      "cited": false,
-      "note": "owned by 12-05 reband disposition; no new info"
-    },
-    {
-      "question": "DailyFillCap approval gate expired signals blocking",
-      "results_found": 4,
-      "cited": true,
-      "citation": [
-        "copy_trader yolo liquidations",
-        "2026-11-05",
-        "All signals are EXPIRED — none have been executed"
-      ]
-    },
-    {
-      "question": "what did we say about fees eating gross profit",
-      "results_found": 4,
-      "cited": true,
-      "citation": [
-        "copy_trader yolo liquidations",
-        "2026-11-05",
-        "Not a bug — it's exit asymmetry math"
-      ]
-    },
-    {
-      "question": "block LONG in HIGH EXTREME volatility regime",
-      "results_found": 3,
-      "cited": true,
-      "citation": [
-        "prior art #333 rejected fk 62.6%",
-        "2026-12-02",
-        "HIEXT-LONG block rejected — do not re-derive"
-      ]
+      "note": "no prior art for jup NORMAL SHORT cell — but net-of-fee -0.03 fails bar, not proposed"
     }
   ],
   "trade_summary_24h": {
-    "n": 4,
-    "wr": 100.0,
-    "gross": 0.19,
-    "fees": 0.06,
-    "net": 0.13,
-    "by_signal": {
-      "atr-trend- SHORT 2T +0.12": 100,
-      "jup_yolo_mirrored SHORT 2T +0.07": 100
-    },
-    "windows_net": {
-      "24h": 0.13,
-      "7d": -1.57,
-      "14d": -3.83,
-      "30d": -10.19,
-      "note": "30d gross -3.36 fees 6.83 — fees are 2x the gross loss"
+    "n": 9,
+    "wr": 88.9,
+    "gross": 0.44,
+    "fees": 0.107,
+    "net": 0.333,
+    "losers": [
+      "ICP bb-squeeze+ LONG -0.13 hard_max_loss mfe 0.25 never-armed RSI 57.9 HIGH regime 12min hold — chop entry, owned by 12-05 reband"
+    ],
+    "windows": {
+      "7d": {
+        "n": 112,
+        "wr": 62.5,
+        "gross": -0.25,
+        "fees": 1.223,
+        "net": -1.473
+      },
+      "14d": {
+        "n": 235,
+        "wr": 57.4,
+        "gross": -0.59,
+        "fees": 2.953,
+        "net": -3.543
+      },
+      "30d": {
+        "n": 498,
+        "wr": 54.2,
+        "gross": -2.45,
+        "fees": 6.808,
+        "net": -9.258
+      }
     },
     "arm_reach_7d": {
-      "reached": "63T +3.44 96.8% WR",
-      "never": "46T -3.82 15.2% WR"
+      "reached": "61T 96.7% +3.09",
+      "never": "51T 21.6% -3.34"
     },
-    "chop_bleed_7d": {
-      "losers": 38,
-      "never_armed": 37,
-      "share_pct": 96.9,
-      "tripwire": 92,
-      "status": "BREACHED — owner unchanged (12-05 exitstack leg2 + prearm), route closed per #261/#96/#190/#192"
+    "chop_bleed_dollar": {
+      "7d": "99.8%",
+      "14d": "99.7%",
+      "30d": "99.6%",
+      "status": "BREACHED >=92 — disposition UNCHANGED, owners 12-05 exitstack leg2 + 12-12 prearm, route CLOSED"
     },
-    "open": 3,
-    "kill_screen_14d": [
-      {
-        "cell": "ai-trader-pending SHORT",
-        "n": 11,
-        "wr": 36.4,
-        "net": -0.25,
-        "owner": "CEO domain"
-      },
-      {
-        "cell": "bb-squeeze+ LONG",
-        "n": 14,
-        "wr": 42.9,
-        "net": -0.13,
-        "owner": "12-05 reband"
-      }
-    ]
+    "exit_families_14d": "pm_trail 106T 96.2% +5.32 ‖ atr_sl 28T 0% -3.30 ‖ hard_max 22T 0% -2.27 ‖ manual_sl 14T 0% -1.98"
+  },
+  "kill_line_disposition": {
+    "checkpoint": "kill-line-enforce-review-20261203 -> DONE (default fired)",
+    "limb_a": "CROSS 197.8% fresh 00:00:01Z (dd 0.91 vs line 0.46, n_window=17, provisional)",
+    "limb_b": "n=8/10 since 11-19T14:55Z net -0.44 WR 37.5% (negative-so-far, 2 short of strict n=10); last-10-any -0.50 WR 40%",
+    "limb_c": "CEO approval ABSENT at deadline",
+    "ruling": "DEFAULT FIRED — KEEP SHADOW log-only, no disable, no trading-path change",
+    "follow_up": "kill-line-shadow-enforce-n10 registered due 2026-12-07 for strict n=10 re-read"
   },
   "shadow_analysis": {
-    "contrarian": "join re-ran 20:31Z (mandate): overall flip 47.6% n=3734 decided = flipping loses; rider 1677W/1890L; pump-chain- HETEROGENEOUS p=0.0068 → per-token only. Retention guard holding.",
-    "oscillator": "FROZEN/ARCHIVED — not analyzed",
-    "wyckoff": "RETIRED — not analyzed",
-    "floor_admit": "route CLOSED NO-SHIP (#264) — not re-run",
-    "rr_shadow": "ORPHANED — not cited",
-    "shadow_trader": "20:31Z 174,863 signals: pm_trail +27,076 vs hard_max -35,469 (0% WR) = trail-or-nothing; every top gate avg-negative (COMBO-STALE -0.17, BTC-CRASH -0.17, CONFLUENCE -0.11) = gates earning keep; HML worst ema300-breakthrough+ LONG 12.5% WR n=32",
-    "kill_line_shadow": "re-ran 20:35Z: ONLY cross in 45 registered sources = r2v2-long3 consumed 197.8% (dd 0.91 vs line 0.46), n_window=16, status=CROSS, log-only",
-    "overall": "contrarian + shadow_trader + kill_line all answerable and fresh; oscillator/wyckoff/rr dead as documented"
+    "contrarian": "join RE-RAN 00:30Z (mandate) — overall flip 47.6% n=3754 = demote holds; pump-chain- HETEROGENEOUS p=0.013 per-token; blanket flip loses",
+    "oscillator": "FROZEN/archived — none",
+    "wyckoff": "RETIRED — none",
+    "floor_admit": "FINAL NO-SHIP (fisher 0.8977, #332) — closed",
+    "rr_shadow": "ORPHANED — none",
+    "kill_line": "r2v2-long3 ONLY cross of 45 sources, 197.8%",
+    "shadow_trader": "pm_trail +27,162 vs hard_max -35,625 = trail-or-nothing; every top gate avg-negative (46-54% would_win, -0.10..-0.17) = gates earning keep",
+    "overall": "3/5 answerable (contrarian/kill_line/shadow_trader); floor final-closed; oscillator/wyckoff/rr dead"
   },
   "drift_findings": [
-    "KILL-LINE r2v2-long3 DUE 2026-12-03T00:00Z (TONIGHT) — checkpoint kill-line-enforce-review-20261203 pending. Limb (a) CROSS 197.8% MET. Limb (b): since-cross closes 7T net -0.51 28.6% WR (2W/5L) = negative so far; STRICT pre-reg reads 'next-10-trade negative PnL' → 3 closes short of n=10 (~5d at current traffic → ~12-07). Limb (c) CEO approval OWED. Default KEEP SHADOW. Captain rec: explicit ruling tonight — ratify ENFORCE now (loose reading), OR extend with hard date 12-07 to complete n=10. Do not let default fire silently.",
-    "Open exposure note: ZEN #17217 r2v2-long3 LONG open since 19:23Z — ENFORCE (if ratified) gates NEW fires only; open trade keeps its bracket (SL 3.7756 / TP 3.8531).",
-    "Chop-bleed 7d 96.9% ($-4.00 of $-4.13, 37/38 never-armed) >=92 tripwire CONFIRMED by my own SQL — disposition unchanged: entry-quality detect-time route CLOSED (3 axes), owner = exitstack leg2 (12-05) + prearm (12-12). No new gate proposed.",
-    "sl_distance quantized to 3 buckets, not continuous ATR: 30d 448T@0.015 / 26T@0.03 / 24T@0.01 — #333's 'token-ATR-scaled' is effectively a 1.5% constant for 90% of trades. Observation only (units lesson #119); no SL change proposed.",
-    "No code/config drift: hermes_constants.py EMPTY git diff, PREARM shadow-only enforce False, MFE_CUT False, CONTRARIAN_LIVE False, WINNER_CELL_SIZE_MULT 1.0, size-reduce 0.25x file truth"
+    {
+      "severity": "MED",
+      "finding": "size-reduce 0.25x delivers only -8% notional (pre 13.23 -> post 12.16 avg amount_usdt), not -75% — HL_MIN_NOTIONAL_USDT=11.0 floor (applied after dynamic sizing, brain.py:726, auto_trader.py:1303) eats the reduction. Same root cause as #234 winner-cell 1.25 inertness. Fee lever CEO owes is ~92% blocked by the floor.",
+      "action": "reported to CEO fee/size decision — floor change is risk-limit domain"
+    },
+    {
+      "severity": "LOW",
+      "finding": "manual_sl_hit 14d 14T 0% -1.98: 8/14 reached avg MFE +0.97% yet pm_armed_at NEVER set (armed=0 all 14), avg hold 144m, all exit -0.14 avg — either arm condition unreachable via close-based rule or metadata gap on manual-exit path",
+      "action": "attach to exitstack 12-05 + prearm 12-12 evidence; observation only"
+    }
   ],
   "recurring_problems": [
-    "never-armed chop entries own the bleed (7d 96.9%, 3rd+ consecutive run measuring this) — remedy stack in flight, do not re-open detect-time entry filters",
-    "fees >> gross at 30d (6.83 vs -3.36) — CEO fee/size lever owed; fee-victim cell fresh: jup_yolo_mirrored 30d gross +0.99 fees 2.10 NET -1.11 (owned by amplify-feevictim-maker-rescore due 12-15)",
-    "win_capture producer missing — 4th flag, overdue 11-25"
+    "chop-bleed dollar share >=92% chronic (7d 99.8 / 14d 99.7 / 30d 99.6) — entry-quality route CLOSED per protocol, owners exitstack 12-05 + prearm 12-12",
+    "fee drag: 30d fees 6.81 vs gross -2.45 (2.8x); fee/trade 0.0109-0.0137 at ~$12 notional — CEO fee/size decision still owed",
+    "win_capture producer MISSING 5th flag (overdue 11-25)"
   ],
   "missing_implementations": [
-    "win_capture producer (overdue 11-25, CEO owed)",
-    "slippage-column BUILD #1 (CEO owed, chronic)",
-    "expired-flow counterfactual join (NEW this run — see creative)"
+    "kill-line n=10 strict read (in flight, due 12-07)",
+    "exitstack leg2 formal read 12-05 (dual-KPI leg2 still FAIL: trailing avg loss ~-0.10 vs bar -0.070)",
+    "prearm-deadline-20m 12-12 (highest-value pending offense)"
   ],
   "creative_improvements": [
     {
-      "date": "2026-12-02T20:45:00Z",
-      "idea": "Expired-flow counterfactual: join last-24h EXPIRED signals (approval-gate, stale-merge, compaction_stale, hotset) to 1m candles for fwd returns",
-      "rationale": "auto_1hr saw 20 consecutive 0T hours + 40-90 EXPIRED/hr; [copy_trader yolo liquidations, 2026-11-05] 'All signals are EXPIRED — none have been executed'. We never measure whether the fill funnel is discarding positive-EV flow or correctly discarding garbage.",
-      "expected_impact": "answers whether approval-gate/stale-merge is over-blocking; measurement only, zero behavior change",
-      "category": "fill funnel",
+      "date": "2026-12-03T00:39:53Z",
+      "idea": "HL_MIN floor vs size-reduce interaction census: 0.25x only moves notional -8% (13.23->12.16) because $11 floor eats it — quantify 'effective multiplier' as a standing KPI so future size levers are judged on effective, not nominal, notional",
+      "rationale": "#234 proved 1.25x never bit winners for the same floor reason; now measured on the reduce side. CEO fee/size lever is ~92% inert.",
+      "expected_impact": "Prevents re-proposing inert size levers; focuses CEO decision on HL_MIN (risk domain) vs fee tier",
+      "category": "measurement",
       "status": "suggested",
       "risk": "low"
     },
     {
-      "date": "2026-12-02T20:45:00Z",
-      "idea": "Fee-victim ranking refresh (feeds 12-15 amplify-feevictim-maker-rescore): jup_yolo_mirrored gross +0.99 → net -1.11; btc-pump-rider+ +0.37 → -0.16; pump-chain- +0.06 → -0.02",
-      "rationale": "30d fees 6.83 >> gross -3.36; maker-entry rescore on the top fee-victim is the highest-leverage non-size lever",
-      "expected_impact": "jup fee drag -1.11/30d is 33% of the whole 30d net loss",
-      "category": "fees",
-      "status": "refresh-for-owned-disposition",
+      "date": "2026-12-03T00:39:53Z",
+      "idea": "manual_sl giveback census: 8/14 manual_sl trades reached avg +0.97% MFE unarmed then exited -0.14 — if arm-via-close cannot be reached by wick-only moves, prearm T=20m (12-12) is the lever; attach ids to exitstack evidence",
+      "rationale": "manual_sl is the 3rd largest 14d loser family (-1.98); all unarmed; matches giveback-dominant autopsy mode",
+      "expected_impact": "Feeds 12-05/12-12 reads with a concrete cohort; no config change",
+      "category": "exit quality",
+      "status": "suggested",
       "risk": "low"
     }
   ],
   "config_changes_applied": [],
   "changes_from_last_run": [
-    "#333 0 config changes — verify PASS: constants EMPTY diff, PREARM shadow True/enforce False, MFE_CUT False, CONTRARIAN_LIVE False, WINNER_CELL_SIZE_MULT 1.0, size-reduce 0.25x, recovery selfcheck rc=0 this run, kill-line checkpoint still pending (correct)",
-    "#333 dead-money quantification carried forward to 12-05 leg2 queue (no new measurement needed this run)",
-    "#331 amplify-why-not-2026-12-02 stands — formal weekly 12-07; no new cell cleared bar this run either (kill screen: both cells owned)"
+    {
+      "check": "#334 kill-line CEO package",
+      "result": "default fired with data — dispositioned, n10 follow-up registered"
+    },
+    {
+      "check": "#334 creative expired-flow EV join",
+      "result": "not yet built (suggestion stands, owner next runs)"
+    },
+    {
+      "check": "#334 fee-victim jup -1.11",
+      "result": "confirmed fresh: jup cells net-of-fee mixed — NORMAL LONG +0.49 / NORMAL SHORT -0.03 / HIGH SHORT -0.42; feeds 12-15 feevictim"
+    },
+    {
+      "check": "last-run verify #334 (10 items)",
+      "result": "ALL PASS: constants EMPTY · PREARM shadow True/enforce False · MFE_CUT False · CONTRARIAN_LIVE False · SIZE_MULT 1.0 · size-reduce 0.25x file truth · recovery selfcheck rc=0 · kill-line checkpoint now dispositioned · session_brain native kwargs live · win_capture STILL MISSING (5th flag)"
+    },
+    {
+      "check": "flags/lock",
+      "result": "session lock ABSENT · CEO_PROTECTED untouched · 0 Tracebacks in pipeline.log today"
+    }
   ],
+  "amplify_light": {
+    "new_proposals": 0,
+    "why_not": "10 30d n>=10 gross>0 cells; net-of-fee>0: jup NORMAL LONG +0.49 (claimed #331), ai-trader-pending NORMAL SHORT +0.56 (done), rider EXTREME LONG +0.58 (VALIDATED), pump-chain EXTREME LONG +0.09 (watch-pcplus 12-15, 7d +0.62 accelerating), bb-squeeze NORMAL LONG +0.08 (reband 12-05), atr-trend+ NORMAL LONG +0.10 (below +0.25 materiality bar). Fee-negative excluded: jup NORMAL SHORT -0.03, atr-trend- -0.08, jup HIGH -0.42, jup EXTREME -0.13. Formal weekly AMPLIFY due 12-07.",
+    "flip_kpi": "0 conversions this run (stated); grind-exempt 12-11 nearest"
+  },
   "next_actions": [
-    "CEO TONIGHT: kill-line r2v2-long3 ruling by 2026-12-03T00:00Z — CROSS 197.8% + since-cross 7T -0.51; ratify ENFORCE or extend to n=10 with hard date 12-07; checkpoint kill-line-enforce-review-20261203 pending",
-    "12-03 kill-line review (checkpoint due) · 12-04 CONTINUUM-BULL gate review · 12-05 batch of 7 incl. exitstack leg2 (dead-money med 69m vs 36m already attached) · 12-07 formal weekly AMPLIFY",
-    "12-12 prearm-deadline-200 read (+4.01/30d pending offense) · feevictim 12-15 (use refreshed jup -1.11 numbers)",
-    "CEO owed (carried): fee/size decision (30d net -10.19) · hotset-pin trial-flip · slippage BUILD #1 · win_capture producer (4th flag)",
-    "Monitor: 3 open — VIRTUAL bb-squeeze+ (20:28Z, kill-screen cell owned 12-05), ZEN r2v2-long3 (kill-line source!), LINK atr-trend- SHORT counter-regime-ish (watchdog exit trigger re-armed)"
+    "12-04 CONTINUUM-BULL",
+    "12-05 batch of 7 (exitstack leg2 headline — attach manual_sl census)",
+    "12-06 atr-trend-accel + be-arm-peak + winner-side + gatesearm + atrws",
+    "12-07 kill-line n=10 strict re-read + vbo + FORMAL WEEKLY AMPLIFY",
+    "12-12 prearm-deadline-20m (highest value)",
+    "CEO owed: kill-line follow-up ruling 12-07 · fee/size (note: 0.25x ~92% eaten by HL_MIN) · hotset-pin · jup Option-D · slippage BUILD #1 · win_capture producer"
   ]
 }

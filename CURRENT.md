@@ -1,38 +1,35 @@
-# CURRENT — brain_auditor run #334 (2026-12-02 20:45 UTC)
+# CURRENT — brain_auditor run #335 (2026-12-03 00:40 UTC)
 
 ## READINESS
-- **3 open**: VIRTUAL LONG bb-squeeze+ #17219 (20:28Z, SL 0.35696/TP 0.36965, conf 46.5) — kill-screen cell owned by 12-05 reband · ZEN LONG r2v2-long3 #17217 (19:23Z, SL 3.7756/TP 3.8531) — **kill-line source, review due TONIGHT** · LINK SHORT atr-trend- #17218 (19:37Z, SL 9.0969/TP 8.8712) — watchdog exit trigger re-armed at 5m close ≥9.01 for 15-30m
-- **Regime**: btc_15m LONG_BIAS vs btc_4h SHORT_BIAS disagree · continuum ABOVE · vol LOW · volume LOW · market CALM/UP drift = chop undertone → trail-family first, size 0.25x (r2_tier file truth), no fresh counter-trend entries
-- **1 steer** (cluster ZEN+LINK downgraded — opposite directions, net exposure ~0), portfolio good, db healthy
-- **Windows (gross / fees / net)**: 24h 4T 100% +0.19 / 0.06 / **+0.13** | 7d 109T 62.4% -0.38 / 1.19 / **-1.57** | 14d 230T -0.93 / 2.90 / **-3.83** | 30d 498T -3.36 / 6.83 / **-10.19** — fees are 2x the gross loss
+- **2 open**: PONS LONG r2-trend-long3/r2v2-long3 #17223 (+0.38% 0.4h, SL 0.1218/TP 0.1251, rsi 61.3) · SOL LONG jup_yolo_mirrored #17221 (-0.19% 0.5h, SL 70.07/TP 71.70, rsi 44.6) — **watchdog: counter-trend long under EMA300, exit steer if 5m close <70.40 or price <70.55 while 15m SHORT_BIAS (condition-keyed, trade-level)**
+- **1 steer**: cluster SOL+PONS (both longs within 10m — correlation risk)
+- **Regime**: btc_15m SHORT_BIAS = btc_4h SHORT_BIAS AGREE · continuum BELOW · vol LOW · CALM · trend_quality STRONG_UP (disagrees) → **no NEW LONGs while pair+continuum short; trail-family first; size 0.25x (effective ~$12 — HL_MIN floor)**
+- **Windows (gross/fees/net)**: 24h 9T 88.9% +0.44/0.107/**+0.33** | 7d 112T 62.5% -0.25/1.22/**-1.47** | 14d 235T -0.59/2.95/**-3.54** | 30d 498T -2.45/6.81/**-9.26** (fees 2.8x gross)
 
-## RUN #334 HEADLINE — KILL-LINE CEO PACKAGE DUE TONIGHT (12-03T00:00Z)
+## RUN #335 HEADLINE — KILL-LINE DEFAULT FIRED: KEEP SHADOW LOG-ONLY
 
-- **r2v2-long3 kill-line, refreshed 20:35Z**: consumed **197.8%** (dd 0.91 vs line 0.46), n_window=16, ONLY cross of 45 registered sources, log-only
-- **Limb (a) CROSS MET · Limb (b) negative MET-so-far** — since-cross closes **7T net -0.51, 28.6% WR** (2W/5L); STRICT pre-reg "next-10-trade negative PnL" = **3 closes short of n=10** (~0.6 closes/day → ~12-07) · **Limb (c) CEO approval OWED**
-- **Captain rec**: explicit ruling tonight — **ratify ENFORCE** (loose reading, net already negative) **OR extend with hard date 12-07** to complete n=10. Default = KEEP SHADOW. Do not let it fire silently.
-- Checkpoint `kill-line-enforce-review-20261203` pending (registered)
-- Open ZEN #17217 unaffected if ratified — enforce gates NEW fires only
+- Deadline 12-03T00:00Z passed with NO CEO ruling → pre-registered default fires
+- Limb (a) CROSS **197.8%** (00:00:01Z, only cross of 45) · Limb (b) n=**8/10** net **-0.44** WR 37.5% (short of strict n=10) · Limb (c) CEO **ABSENT** → ENFORCE blocked
+- Checkpoint `kill-line-enforce-review-20261203` → **done**; follow-up `kill-line-shadow-enforce-n10` due **12-07**
+- ZEN #17217 closed +0.07 trail 20:44Z
 
-## RUN #334 OUTCOMES
+## RUN #335 OUTCOMES
 - **0 config changes** (lock absent; EMPTY constants diff; CEO_PROTECTED untouched; nothing passed bars)
-- **JOIN MANDATE**: contrarian 20:31Z flip **47.6%** n=3734 (flipping loses; pump-chain- p=0.0068 per-token) · kill_line_shadow 20:35Z CROSS above · shadow_trader 20:31Z pm_trail **+27,076** vs hard_max **-35,469** = trail-or-nothing; all top gates avg-negative = earning keep
-- **CHOP MANDATE (own SQL)**: 7d chop-bleed **96.9%** (37/38 never-armed, $-4.00/$-4.13) >=92 BREACHED — owner unchanged (12-05 leg2 + 12-12 prearm), route CLOSED | arm-reach 7d reached 63T **+3.44** 96.8% vs never 46T **-3.82**
-- **Kill screen 14d**: ai-trader-pending SHORT 11T 36.4% -0.25 (CEO) + bb-squeeze+ LONG 14T 42.9% -0.13 (12-05) — both owned, 0 new
-- **Autopsy 48h (selfcheck PASS)**: n=8 = 1 never-adverse / 6 recovered / 1 NEVER (RUNE #17212) → wrong-side refuted (~164th)
-- **sl_distance side-find**: 30d 448T@0.015 / 26T@0.03 / 24T@0.01 = 90% fixed 1.5% — not continuous ATR (observation only)
-- **Fee-victim fresh (feeds 12-15)**: jup_yolo_mirrored 30d gross +0.99 fees 2.10 **net -1.11**; rider +0.37→-0.16
-- **CREATIVE x2**: expired-flow counterfactual join (EXPIRED 40-90/hr, EV never measured) + fee-victim refresh
-- **AMPLIFY 0 NEW** — amplify-why-not-2026-12-02 stands; formal weekly 12-07
+- **JOIN MANDATE**: contrarian 00:30Z flip **47.6%** n=3754 demote holds · shadow_trader pm_trail **+27,162** vs hard_max **-35,625** trail-or-nothing; all top gates avg-negative = earning keep
+- **CHOP MANDATE**: bleed $ share 7d **99.8%** / 14d 99.7% / 30d 99.6% — ALL >=92 BREACHED, disposition UNCHANGED (owners 12-05 + 12-12, route CLOSED) | arm-reach 7d +3.09/-3.34
+- **Autopsy 48h** (selfcheck rc=0): n=8 = 1/6/1 NEVER (RUNE #17212) → wrong-side refuted (~165th)
+- **SIDE-FIND (MED)**: size-reduce 0.25x ~**92% inert** — notional 13.23→12.16 (-8%) because **HL_MIN=11.0 floor** eats it (same as #234). CEO fee/size lever = floor vs fee-tier choice
+- **SIDE-FIND (LOW)**: manual_sl_hit 14d 14T -1.98 — 8/14 reached avg MFE +0.97% yet NEVER armed, hold 144m, exit -0.14 = wick-reach without close-arm; attached to 12-05/12-12
+- **Kill screen 14d**: 0 new sub-50 n>=10
+- **AMPLIFY light**: 0 NEW — all net-of-fee>0 cells claimed/tracked; formal weekly 12-07; Flip-KPI 0
+- **CREATIVE x2**: effective-multiplier KPI · manual_sl giveback census
+- **SESSION BRAIN 9 queries, 6 cited**
 
-## LAST-RUN VERIFY #333 — ALL PASS
-constants EMPTY ✓ · PREARM shadow True/enforce False ✓ · MFE_CUT False ✓ · CONTRARIAN_LIVE False ✓ · WINNER_CELL_SIZE_MULT 1.0 ✓ · size-reduce 0.25x ✓ · recovery selfcheck rc=0 ✓ · kill-line checkpoint pending ✓ · session_brain 8 queries native kwargs ✓ · **win_capture MISSING (4th flag, OVERDUE 11-25)**
+## LAST-RUN VERIFY #334 — ALL PASS (10/10)
+constants EMPTY ✓ · PREARM shadow/enforce ✓ · MFE_CUT False ✓ · CONTRARIAN False ✓ · SIZE_MULT 1.0 ✓ · size-reduce 0.25x ✓ · recovery rc=0 ✓ · kill-line checkpoint dispositioned ✓ · session_brain live ✓ · **win_capture MISSING (5th flag, overdue 11-25)**
 
 ## NEXT DEADLINES
-**12-03T00:00 kill-line ENFORCE review (TONIGHT — package above)** · 12-04 CONTINUUM-BULL · 12-05 batch of 7 (exitstack leg2: dead-money med 69m vs winner 36m attached) · 12-06 atr-trend-accel(CEO)+be-arm-peak+winner-side+gatesearm+atrws · 12-07 vbo + **formal weekly AMPLIFY** · 12-08 mfe-giveback+hotset · 12-09 pcfade+double-fire · 12-10 atr-trend-minus-extreme+pc-weight-2+jup-trail-atr · 12-11 grind-exempt (Flip-KPI) · 12-12 **prearm-deadline-20m (+4.01/30d)** + maker-entry · 12-14 rider-clonehunt+arm-addon-pyramid · 12-15 pc+ re-add + atp-watch + **feevictim (use jup -1.11)** + linreg-fade · 12-19 win-side-capture shadow · 12-20 monitor-r2v2-extreme
+**12-04** CONTINUUM-BULL · **12-05** batch of 7 (exitstack leg2 headline + manual_sl census) · **12-06** five evals · **12-07** kill-line n=10 + vbo + FORMAL WEEKLY AMPLIFY · 12-08 mfe-giveback · 12-12 **prearm-deadline-20m** + maker-entry · 12-15 pc+ re-add + atp + feevictim
 
 ## CEO OWED
-**kill-line r2v2-long3 ruling (TONIGHT)** · fee/size decision (30d net -10.19, fees 6.83 >> gross -3.36) · hotset-pin trial-flip · jup Option-D · slippage-column BUILD #1 · win_capture producer (4th flag)
-
-## MONITOR (no action)
-bb-squeeze+ LONG re-add — 12-05 reband owns · pump-chain+ EXTREME LONG — watch 12-15 · sl_distance quantization (observation) · 0 new kills
+**kill-line n=10 ruling 12-07** · fee/size decision (**new evidence: 0.25x ~92% eaten by HL_MIN — real choice is floor vs fee-tier**) · hotset-pin trial-flip · jup Option-D · slippage BUILD #1 · win_capture producer (5th)
