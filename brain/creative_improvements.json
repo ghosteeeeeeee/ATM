@@ -13280,5 +13280,33 @@
     "category": "exit quality",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-03T04:45:00Z",
+    "idea": "Durable WOULD-BLOCK event store for shadow-first gate removals (gate_removal_shadow.jsonl)",
+    "rationale": "12-04 CONTINUUM review hit a hard gap: pipeline.log rotates (~6d, starts 11-27) so 11-20..11-26 admitted-cohort outcomes are unrecoverable; gate_shadow CONTINUUM rows stop at removal date 11-20 (gate no longer blocks). Without a durable append at the SHADOW-REMOVAL log() sites, every future gate-removal review loses its first week.",
+    "expected_impact": "Full-window admitted-cohort joins for all future shadow-first removals; prevents n-starved ratify/revert decisions",
+    "category": "ops telemetry",
+    "status": "suggested",
+    "risk": "low",
+    "implementation": "append {ts, gate, token, direction} jsonl beside the two log() calls in signal_compactor.py (~10 lines, zero trading behavior)"
+  },
+  {
+    "date": "2026-12-03T04:45:00Z",
+    "idea": "Effective-size KPI extension: report floor-adjusted notional on every size-lever proposal (HL_MIN=11.0)",
+    "rationale": "#335 showed 0.25x size-reduce is ~92% inert (13.23→12.16) because HL_MIN eats it — same class as #234 winner-cell 1.25 inertness. Proposal templates still quote nominal multipliers.",
+    "expected_impact": "Stops re-proposing inert size levers; forces floor-vs-fee-tier framing to CEO",
+    "category": "measurement",
+    "status": "carried-forward",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-03T04:45:00Z",
+    "idea": "trail_arm_timeout rate as real-time signal-health metric (bb-squeeze 14d: 7/16 exits = trail_arm_timeout)",
+    "rationale": "bb-squeeze+ LONG 14d losses are dominated by trail_arm_timeout (7T -0.27) not hard stops — the stall-cutter works but entries still fail to reach +0.40%. Feeding timeout-rate into confidence would downweight stalling sources before the timeout fires.",
+    "expected_impact": "Monitor first: if timeout-rate >40% over 7d on a source, drop confidence 10pts (single-variable, shadow-first)",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "medium"
   }
 ]
