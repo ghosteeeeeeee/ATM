@@ -2236,3 +2236,9 @@ result-1: `git checkout -- scripts/signal_compactor.py` (restores both deny bran
 ### Recommendation: rotate logs/disk cleanup before it hits 95% — one-line item for the weekly deep run
 
 Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book-level 7d still -0.47 = fee drag (known, maker disposition 11-28 owns it).
+
+## CEO Status — 20261203T033855Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 14T +0.73 85.7% | 7d 111T -0.10 62.2%
+### Findings: disk 91% (repeated WARN, >=85%); recurring hotset hard-floor/ceiling refusals + TOK-override log noise in error_alerts; 7d PnL flat (-0.10) — consistent with standing fee-drag, not a new signal defect (rotating Q "What's the PnL?": 24h green, 7d breakeven)
+### Recommendation: prune disk before it hits 95% (logs/data growth); no trading changes — 0 open, services healthy
