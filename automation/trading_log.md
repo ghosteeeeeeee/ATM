@@ -39090,3 +39090,31 @@ BY: auto_1hr
 - 7d -$0.47 / 14d -$2.57 still negative but improving
 - unarmed cohort net -$0.72 on 5 trades — watch share and bleed
 BY: auto_1hr
+
+## [2026-12-03 14:56 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.58% / at-run -0.28%)
+
+**Trades:** 3 closed last hour (3W 0L) | 24h 23 closed (17W 6L) | 2 open (BTC ai-trader-auto SHORT + hedge LONG pair, opened 14:50, flat)
+**PnL NET:** hour +$0.23 (BABY pump-chain+ trail_sl +0.20, BANANA pump-chain+ atr_trail_hit +0.03, FOGO pump-chain+ atr_trail_hit +0.00) | 24h NET +$1.15 (gross +$1.42, fees $0.27, payoff 1.09, WR 73.9%) | 7d NET -$0.24 (114T) | 14d NET -$2.34 (240T) | **size-reduce: 0.25x (file truth)**
+
+**Entry quality:** winners MAE 0.284% (<0.5% OK) vs losers 0.729%
+
+**Changes:**
+1. `signal_compactor.py` pump-chain+ weight 1.4 → 1.5 — boost bar met: 24h 6T WR 66.7% NET +$0.22 across 3 tokens (BABY +0.20, CASHCAT +0.21, BANANA +0.03; FOGO -0.22 sole loser). signal_versions.json pump-chain+ v2 logged.
+
+**No Change Needed:**
+- Kill policy: no 0%-WR n>=3 signal in 24h (worst: volume-buildup- 2T 50% -0.12, bb-squeeze+ 2T 50% -0.13, ai-trader-auto-hedge 1T 0% n<3) — nothing to evaluate
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 1/23 (4.3%) — well under 40%, tpsl fine; profit-monster-trail 11T net +0.39 dominant
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=62.5% n=40 armed_net=+1.77; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- Arm rate: armed 18/23 (94.4% WR, net +$1.87); unarmed 5/23=21.7% share (below 70%, no chop) WR 0% net -$0.72 — bleed flat vs last hour, all 5 unarmed losers small (-0.02 to -0.25), track
+- Frequency: 3/hr — under 20
+- Regime 48h: NORMAL +1.26 / EXTREME -0.02 / HIGH -0.19 — not NEUTRAL + already 0.25x → no size action; hourly nets -0.19/0.00/+0.56/+0.23, no 3-hour negative streak
+- Signal flow last hour: 126 EXPIRED / 33 SKIPPED / 3 PENDING / 2 APPROVED / 2 EXECUTED — stale-merge 61 + hotset-fallout 16 dominate EXPIRED
+
+**Open Questions:**
+- pump-chain+ FOGO sub-cohort 3T 33% net -0.22 — token-specific, not signal-wide; watch if FOGO keeps bleeding after boost
+- 7d -$0.24 / 14d -$2.34 still negative but improving
+- unarmed cohort net -$0.72 on 5 trades — share stable, bleed flat
+BY: auto_1hr

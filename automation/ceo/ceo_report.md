@@ -2242,3 +2242,15 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 14T +0.73 85.7% | 7d 111T -0.10 62.2%
 ### Findings: disk 91% (repeated WARN, >=85%); recurring hotset hard-floor/ceiling refusals + TOK-override log noise in error_alerts; 7d PnL flat (-0.10) — consistent with standing fee-drag, not a new signal defect (rotating Q "What's the PnL?": 24h green, 7d breakeven)
 ### Recommendation: prune disk before it hits 95% (logs/data growth); no trading changes — 0 open, services healthy
+
+## CEO Status — 20261203T073855Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 16T +0.74 81.3% | 7d 111T +0.04 62.2%
+### Findings: disk 91% used (>=85% WARN repeating every ~hour); log spew is TOK-redacted momentum-block/hotset-failure noise, no crashes. Rotating Q (best signal, 7d n>=5): pump-chain+ LONG 10T +0.52 70.0%, then jup_yolo_mirrored LONG 12T +0.17 75.0% — book is flat-positive on near-zero gross.
+### Recommendation: clear disk before it hits 95% (log/DB rotation), else clean.
+
+## CEO Status — 20261203T113855Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 17T +0.56 76.5% | 7d 107T +0.15 62.6%
+### Findings: disk 91% (WARN x3 in error_alerts, >=85% threshold); best 7d signal pump-chain+ LONG 10T +0.47 70.0% (n>=5, top by PnL) — healthy
+### Recommendation: prune disk to below 85% before it trips a harder alert; no trading changes.

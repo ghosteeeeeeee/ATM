@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-03T00:38:43.176705+00:00
-registry: 178 entries (open=35)
+# Shadow disposition report — 2026-12-03T08:46:35.440357+00:00
+registry: 179 entries (open=35)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -181,3 +181,4 @@ registry: 178 entries (open=35)
 - OPEN watch-pcplus-extreme-long-readd: deadline=2026-12-15T00:00:00Z | (no parseable source)
 - OPEN amplify-why-not-2026-12-02: deadline=2026-12-07T00:00:00Z | (no parseable source)
 - OPEN kill-line-shadow-enforce-n10: deadline=2026-12-07T00:00:00Z | (no parseable source)
+- DONE round-anchor-7d-review-1128: ? (?)

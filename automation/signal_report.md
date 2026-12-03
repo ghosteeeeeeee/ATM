@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-03 01:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-03 13:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,104 | **WR:** 51.8% | **PnL:** -119.93%
+- **Total trades (all time):** 4,112 | **WR:** 51.8% | **PnL:** -122.71%
 - **Date range:** 2026-07-29 → 2026-12-03
 
 ---
@@ -24,6 +24,9 @@ None found.
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
 | bb-squeeze+ | LONG | 2 | 50.0% | -1.04 | ENABLED | Needs more data |
+| jup_yolo_mirrored | SHORT | 2 | 50.0% | -1.00 | ❓ | Needs more data |
+| volume-buildup- | SHORT | 2 | 50.0% | -0.72 | ENABLED | Needs more data |
+| pump-chain+ | LONG | 3 | 33.3% | +0.16 | ❓ | Needs more data |
 
 ---
 
@@ -42,6 +45,9 @@ None found. Top performers are already enabled.
 ## RECOMMENDATIONS
 
 1. **[WATCH] bb-squeeze+ LONG** — WR=50.0%, PnL=-1.04% over 2 trades. Monitor next cycle.
+2. **[WATCH] jup_yolo_mirrored SHORT** — WR=50.0%, PnL=-1.00% over 2 trades. Monitor next cycle.
+3. **[WATCH] volume-buildup- SHORT** — WR=50.0%, PnL=-0.72% over 2 trades. Monitor next cycle.
+4. **[WATCH] pump-chain+ LONG** — WR=33.3%, PnL=+0.16% over 3 trades. Monitor next cycle.
 
 ---
 
@@ -59,6 +65,5 @@ None found. Top performers are already enabled.
 | 2026-11-29 | 27a95c2 | scripts+brain: brain_auditor #317 audit — verify #316 wrong-... |
 | 2026-11-28 | 7f66530 | auto_1hr: hourly analysis log 2026-11-28 — no config change |
 | 2026-11-27 | a3b5049 | Daily trading system update (2026-11-27) |
-| 2026-11-26 | c2fe568 | brain_auditor #304: HIGH-LONG bleed cell pre-registered (11-... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*
