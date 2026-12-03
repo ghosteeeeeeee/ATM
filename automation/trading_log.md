@@ -38853,3 +38853,45 @@ BY: auto_1hr
 - 7d -$1.35 / 14d -$3.01 still negative
 - 1 open
 BY: auto_1hr
+
+## FAVORITES Update — 2026-12-03 06:00 UTC
+- Regime: SHORT_BIAS
+- DEMOTE XPL (WR=50.0%, PnL=$-0.14, 1 consecutive bad days, regime=SHORT_BIAS)
+
+Final set: ['GRASS']
+
+## [2026-12-03 06:55 UTC] Hourly Analysis
+
+**Storm:** 🌩️ STORM window-min -3.69% / at-run -0.42% (dump gate fired on window-min limb only) — packet emitted to ceo_kanban
+
+**Storm-Readiness packet:**
+- blocked 226 EXPIRED/2h: combo-key-stale 107, short-rsi-floor-knife 33, compaction_stale 21, confluence single-type 20, pump-chain-long-high 8, rr-engine 8, pump-chain-rsi-max-long 7, short-regime-gate 6, pump-chain-short-high 5, vol-gate 5, hotset 2, other 4
+- true-starvation 39 RSI>=35 (101 raw of 226 -> 39 first-fire-per-token -> 39 walked, 0 missing candles)
+- counterfactual $+0.76 (touch 30/39) — POSITIVE; waiver SHADOW=True ENFORCE=False, entry CLOSED 2026-11-26 (#301 KEEP-SHADOW, reopen = fresh CEO label) → packet logged for audit only, no action
+- split: blocked LONGs $-2.27 (21, gates correctly kept dump losers out) vs blocked SHORTs $+3.03 (18, touch 12/18 — starvation, waiver SHORT scope)
+
+**Trades:** 1 closed last hour (1 win, 0 losses) | 24h 16 closed (13W 3L)
+**PnL NET:** hour +$0.00 | 24h NET +$0.55 (gross +$0.74, fees $0.19, payoff 1.30, WR 81.3%) | 7d NET -$1.18 (111T) | 14d NET -$3.01 (234T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 1 trade last hour: SOL jup_yolo_mirrored LONG profit-monster-trail net +$0.00 (+0.40%), trail armed; 1 open
+- 24h by close reason: profit-monster-trail 11T net +$0.40 dominant; atr_trail_hit 2T +0.18; trail_sl 1T +0.13; losses hard_max_loss 1T -0.14 + manual_sl_hit 1T -0.02
+- Kill policy: no 0%-WR n>=3 signal (ai-trader-auto-hedge 1T 0% n<3) — nothing to evaluate
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 0/16 (0%) — tpsl fine
+- Boost: 0 candidates (24h max n=4 jup_yolo_mirrored/atr-trend- < 5 bar)
+- ARM-BOOST-SHADOW (log-only, no action): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=62.5% n=40 armed_net=+1.77; bb-squeeze+ arm=79.5% n=39 armed_net=+0.61 — collect only
+- Arm rate: armed 14/16 (92.9% WR, net +$0.71); unarmed 2/16=12.5% net -$0.16 — below 70%, no chop
+- Frequency: 1/hr — under 20
+- Regime 48h: EXTREME +0.62 / NORMAL +0.32 / HIGH -0.60 — not NEUTRAL + already 0.25x → no size action; hourly nets +0.34/+0.05/+0.01/+0.04/-0.02/+0.00, no 3-hour negative streak
+- Signal flow last hour: 107 EXPIRED / 35 SKIPPED / 12 PENDING / 10 APPROVED (stale-merge 54, short-rsi-floor 13, compaction_stale 9, confluence 4) — surfaced only
+
+**Open Questions:**
+- storm packet cf +$0.76 positive but waiver entry closed — storm-confl-waiver reopened only by fresh CEO label
+- only 16 trades in 24h — approval/hotset/stale death continues (107 EXPIRED last hour)
+- 7d -$1.18 / 14d -$3.01 still negative
+- 1 open
+BY: auto_1hr
