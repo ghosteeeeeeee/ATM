@@ -39118,3 +39118,34 @@ BY: auto_1hr
 - 7d -$0.24 / 14d -$2.34 still negative but improving
 - unarmed cohort net -$0.72 on 5 trades — share stable, bleed flat
 BY: auto_1hr
+
+## [2026-12-03 15:57 UTC] Hourly Analysis
+
+**Storm:** 🌩️ [STORM-READINESS] window-min -0.69% / at-run +3.53% (|at-run| pump limb) | blocked 225 (stale-merge 97, hotset-fallout 37, compaction 24, rr-engine 17, pump-chain-rsi-max 16, spike-filter 9, long-rsi-ceiling 8, vol-gate 7, confluence 6) | true-starvation 34 RSI>=35 | counterfactual $+6.72 (touch 9/34; LONG +7.87/29 vs SHORT -1.15/5) | waiver: SHADOW=True ENFORCE=False (storm-confl-waiver entry still ABSENT from shadow_disposition.json — drift)
+
+**Trades:** 5 closed last hour (2W 3L) | 24h 27 closed (18W 9L) | 1 open (BANANA pump-chain+ LONG, opened 15:29)
+**PnL NET:** hour -$0.67 (BTC ai-trader-auto SHORT manual_sl_hit -0.41, FOGO pump-chain+ atr_sl_hit -0.17, SEI volume-buildup- hard_max_loss -0.14, LDO volume-buildup- profit-monster-trail +0.01, BTC hedge manual_trail_hit +0.04) | 24h NET +$0.42 (gross +$0.73, fees $0.31, payoff 0.77, WR 66.7%) | 7d NET -$0.91 (119T) | 14d NET -$3.01 (245T) | **size-reduce: 0.25x (file truth)**
+
+**Entry quality:** winners MAE 0.288% (<0.5% OK) vs losers 1.032%
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: no 0%-WR n>=3 signal in 24h (worst: volume-buildup- 4T 50% -0.25, jup_yolo_mirrored 4T 75% -0.16 — the latter is 75% WR with token-specific drag, not a kill) — nothing to evaluate
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/27 (7.4%) — well under 40%, tpsl fine; profit-monster-trail 11T net +0.34 dominant
+- Boost: 0 candidates — pump-chain+ 7T 57.1% net exactly $0.05 fails strict `> $0.05` bar (and FOGO sub-cohort 4T -0.39 after yesterday's 1.4→1.5 boost); one boost max/hour already used last hour anyway
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=62.5% n=40 armed_net=+1.77; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- Arm rate: armed 19/27 (94.7% WR, net +$1.86); unarmed 8/27=29.6% share (below 70%, no chop) WR 0% net -$1.44 — bleed deepening (-0.72 → -1.44), driven by BTC manual_sl_hit -0.41 + SEI/FOGO losses; track, stall stack owns fix
+- Frequency: 5/hr — under 20
+- Regime 48h: NORMAL +1.25 / EXTREME -0.69 / HIGH -0.09 — not NEUTRAL + already 0.25x → no size action; hourly nets 0.00/+0.56/+0.23/-0.67, only 1 negative hour, no 3-hour streak
+- Signal flow last hour: (runtime DB) EXPIRED dominated by stale-merge 97 + hotset-fallout 37 + compaction 24 over 2h
+
+**Open Questions:**
+- counterfactual POSITIVE +$6.72 (pump cohort LONG +7.87) — blocked LONGs would have caught this pump; waiver ENFORCE=False so audit-only, flag for brain_auditor (2nd consecutive positive window)
+- FOGO pump-chain+ 4T net -0.39 after the boost — token-specific, watch next hour; if it keeps bleeding may need token-level block not signal-level
+- unarmed cohort net -$1.44 on 8 trades (share 29.6%) — deepen, watch
+- 7d -$0.91 / 14d -$3.01 still negative
+- storm-confl-waiver entry missing from shadow_disposition.json while constants SHADOW=True — disposition file drift, reconcile
+BY: auto_1hr
