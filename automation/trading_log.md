@@ -39376,3 +39376,39 @@ BY: auto_1hr
 - pump-chain+ single-trade bar flip — re-evaluate next hour before any boost
 - 7d -$0.85 / 14d -$2.49 still negative
 BY: auto_1hr
+
+## [2026-12-03 23:56 UTC] Hourly Analysis
+
+**Storm:** 🌩️ STORM (window-min -2.42% / at-run -0.84%, dump limb)
+
+**Trades:** 0 closed last hour | 24h 30 closed (20W 10L) | 0 open
+**PnL NET:** hour $0.00 | 24h NET +$0.75 (gross +$1.09, fees $0.34, payoff 0.92, WR 66.7%) | 7d NET -$0.42 (118T) | 14d NET -$2.49 (249T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+- None. Two signals meet boost bar but both held:
+  - btc-pump-rider+ 6T 100% NET +$0.23 — boosted 1h ago (v4, 21:57), needs observation window
+  - pump-chain+ 9T 55.6% NET +$0.20 — already boosted 14:56, single-trade bar flip, noise
+
+**No Change Needed:**
+- Kill policy: no 0%-WR n>=3 signal in last hour
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/30 (6.7%) — under 40%, tpsl fine; profit-monster-trail 13T net +0.38 dominant
+- Entry quality: winners MAE 0.310% (<0.5% — clean)
+- Frequency: 0/hr — under 20
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=66.7% n=45 armed_net=+2.01; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- Arm rate: armed 23/30 (87.0% WR, net +$2.05); unarmed 7/30=23.3% share (below 70%) WR 0% net -$1.30 — bleed flat, stall stack owns fix
+- Regime 48h: NORMAL +1.25 / EXTREME -0.30 / HIGH -0.09 — not NEUTRAL + already 0.25x → no size action; hourly nets +0.08/+0.05/+0.29/+0.01 — no 3h negative streak
+- Signal flow last hour: 68 EXPIRED / 15 PENDING / 13 SKIPPED / 1 APPROVED (stale-merge 28, rr-engine 8, vol-gate 8)
+
+**Storm packet:**
+- blocked 215 in 2h: stale-merge 85, hotset-fallout 41, compaction 29, pump-chain-rsi-max 14, vol-gate 12, rr-engine 10, oversold-knife 6, confluence 11, spike-filter 3, long-rsi-ceiling 2, short-rsi-floor 2, rsi-min 1
+- true-starvation 38 RSI>=35 (first-fire-per-token, walked 38/38) | counterfactual $+0.90 (touch 36/38) | split LONG $-1.18/25 vs SHORT $+2.08/13
+- waiver: constants SHADOW=True ENFORCE=False; storm-confl-waiver entry ABSENT from shadow_disposition.json — audit-only, no streak bookkeeping
+
+**Open Questions:**
+- counterfactual +0.90 positive (4th positive window today) — flag for brain_auditor (log-only)
+- SHORT side of starvation cohort positive (+2.08) while LONG negative (-1.18) — direction split worth watching
+- pump-chain+ post-boost 9T 55.6% +0.20 — single-trade flip, re-evaluate
+- 7d -$0.42 / 14d -$2.49 still negative
+- storm-confl-waiver disposition drift persists
+BY: auto_1hr
