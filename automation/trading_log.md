@@ -39058,3 +39058,35 @@ BY: auto_1hr
 - 7d -$1.03 / 14d -$3.20 still negative
 - unarmed cohort net -$0.35 on 3 trades — small n, track share
 BY: auto_1hr
+
+## [2026-12-03 13:56 UTC] Hourly Analysis
+
+**Storm:** 🌪️ STORM (window-min -2.91% / at-run +3.14% — BOTH limbs fire: dump in window, fresh pump at run)
+
+**Trades:** 3 closed last hour (1W 2L) | 24h 20 closed (14W 6L) | 1 open (BABY pump-chain+ LONG from 13:52, flat)
+**PnL NET:** hour +$0.56 (BTC SHORT manual_trail_hit +0.93 net, AVNT volume-buildup- hard_max_loss -0.12, SOL jup_yolo_mirrored atr_sl_hit -0.25) | 24h NET +$0.92 (gross +$1.15, fees $0.23, payoff 1.15, WR 70.0%) | 7d NET -$0.47 (111T) | 14d NET -$2.57 (237T) | **size-reduce: 0.25x (file truth)**
+
+**Storm packet:** `🌩️ [STORM-READINESS] window-min -2.91% / at-run +3.14% | blocked 211 (stale-merge 106, compaction 29, hotset 20, pump-chain-rsi-max-long 14, vol-gate 10, short-rsi-floor 9, long-rsi-ceiling 8, rr-engine 6, maxxed-vol 4, confluence 3, oversold-knife 1) | true-starvation 30 RSI>=35 | counterfactual $+2.89 (touch 19/30) POSITIVE — split LONG +3.80/20 vs SHORT -0.91/10 | waiver: SHADOW=True ENFORCE=False (hermes_constants L1231-1232; storm-confl-waiver entry ABSENT from shadow_disposition.json)`
+
+**Entry quality:** winners MAE 0.278% (<0.5% OK) vs losers 0.729%; winners MFE 1.768
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: no 0%-WR n>=3 signal in 24h (worst n: jup_yolo_mirrored 4T 75% net -0.16; ai-trader-auto-hedge 1T 0% n<3) — nothing to evaluate
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 1/20 (5%) — well under 40%, tpsl fine; profit-monster-trail 11T net +0.39 dominant
+- Boost: 0 candidates (max n=4 atr-trend-/jup_yolo_mirrored < 5 bar)
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=62.5% n=40 armed_net=+1.77; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- Arm rate: armed 15/20 (93.3% WR, net +$1.63); unarmed 5/20=25% share (below 70%, no chop) but WR 0% net -$0.72 — bleed deepening (-0.35 → -0.72), small n, track
+- Frequency: 3/hr — under 20
+- Regime 48h: NORMAL +1.16 / EXTREME -0.25 / HIGH -0.45 — not NEUTRAL + already 0.25x → no size action; hourly nets -0.19/0.00/+0.56, no 3-hour negative streak
+- Signal flow last hour: 145 events — 100+ EXPIRED dominated by combo_key stale-merge 50 + hotset fallout 16 + compaction 10; 5 APPROVED / 1 EXECUTED
+
+**Open Questions:**
+- counterfactual POSITIVE +2.89 (first positive window in days) — blocked LONG cohort would have made money on this pump; waiver ENFORCE=False so audit-only, but flag for brain_auditor
+- storm-confl-waiver entry missing from shadow_disposition.json while constants still SHADOW=True — disposition file drift, worth reconciling
+- 7d -$0.47 / 14d -$2.57 still negative but improving
+- unarmed cohort net -$0.72 on 5 trades — watch share and bleed
+BY: auto_1hr
