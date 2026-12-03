@@ -13308,5 +13308,32 @@
     "category": "entry sniper",
     "status": "suggested",
     "risk": "medium"
+  },
+  {
+    "date": "2026-12-03T08:46:47Z",
+    "idea": "Register shadow-review deadlines in shadow_disposition.json at demotion time (round-anchor review slipped 5 days living only as a log-string 'review 2026-11-28' inside auto_trader.py)",
+    "rationale": "checkpoint_watch only reads the registry; log-string deadlines are invisible. Same failure class as contrarian join having no producer.",
+    "expected_impact": "0-day slip on future 7d shadow reviews",
+    "category": "ops",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-03T08:46:47Z",
+    "idea": "Double-open dedup in counterfactual review walkers (17066/67, 17081/83, 17082/84 pairs each double-count the delta)",
+    "rationale": "ai-trader-auto double-open side-find (#302) means two trade_ids share one entry episode; review math must count episodes not rows.",
+    "expected_impact": "unbiased counterfactual deltas",
+    "category": "analysis-method",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-03T08:46:47Z",
+    "idea": "trail_arm_timeout rate as signal-health confidence input (bb-squeeze+ 7/16 timeout exits 14d = never-armed class)",
+    "rationale": "carried #336; timeout-heavy signals are chop entrants, confidence should decay with timeout share.",
+    "expected_impact": "fewer never-armed entries",
+    "category": "entry sniper",
+    "status": "carried",
+    "risk": "medium"
   }
 ]

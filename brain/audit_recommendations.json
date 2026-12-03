@@ -1,277 +1,168 @@
 {
-  "timestamp": "2026-12-03T04:45:00Z",
-  "run": 336,
+  "timestamp": "2026-12-03T08:46:35Z",
+  "run": 337,
   "session_brain_stats": {
-    "queries": 10,
-    "cited": 4,
-    "note": "native kwargs; hits returned but quality mediocre (scores ~0.9-1.1); best usable citations below"
+    "queries": 8,
+    "hits_total": 23,
+    "zero_hit": 2,
+    "quality": "mediocre — 2 zero-hit (XPL removal, 7d-improvement), several transcript-noise scores >1.0",
+    "cited": 3
   },
   "questions_asked": [
     {
-      "question": "what did we say about bb-squeeze+ losses and RSI reband",
+      "question": "what did we say about bb-squeeze+ exits and reband",
       "results_found": 5,
-      "cited": true,
-      "citation": [
-        "copy_trader yolo liquidations",
-        "2026-11-05",
-        "weak topical hit — BB_SQUEEZE_LONG_RSI_MAX=65 prior art lives in hermes_constants:3538 (2026-10-11)"
-      ]
+      "cited": false
     },
     {
-      "question": "have we tried RSI filter on bb-squeeze before what happened",
-      "results_found": 4,
+      "question": "have we tried RSI filter for bb-squeeze long before",
+      "results_found": 3,
       "cited": true,
       "citation": [
         "risk-budget decision",
         "2026-10-21",
-        "RSI filters working; overbought LONG blocking already live"
+        "new RSI filters are working, blocking oversold SHORT and overbought LONG signals"
       ]
     },
     {
-      "question": "manual_sl_hit giveback never armed wick reach",
-      "results_found": 5,
-      "cited": false,
-      "note": "no direct hit — #335 side-find + eval-manualsl-giveback-census (due 12-05) own this"
-    },
-    {
-      "question": "jup_yolo NORMAL LONG winner cell amplify size",
+      "question": "atr_sl_hit stop too tight widening counterfactual",
       "results_found": 5,
       "cited": true,
       "citation": [
         "copy_trader yolo liquidations",
         "2026-11-05",
-        "jup HYPE accumulation losses context"
+        "OOS counterfactual n=97: tighter SL cuts losses smaller, -3pp WR cost — the fix passes"
       ]
     },
     {
-      "question": "chop bleed never-armed entry gate root cause",
-      "results_found": 5,
-      "cited": false,
-      "note": "no direct hit — route CLOSED per #261 anatomy (rsi/gap/momentum do not separate)"
-    },
-    {
-      "question": "CONTINUUM-BULL deadline evaluation",
-      "results_found": 5,
-      "cited": true,
-      "citation": [
-        "Spec and backtest ATR-60 momentum signal",
-        "2026-11-06",
-        "continuum direction refuted in OOS"
-      ]
-    },
-    {
-      "question": "CONTINUUM-BULL shadow-first removal review admitted cohort",
-      "results_found": 4,
+      "question": "chop bleed never-armed prearm exitstack remedy status",
+      "results_found": 0,
       "cited": false
     },
     {
-      "question": "what happened removing continuum block bull gates shadow first",
-      "results_found": 4,
-      "cited": false
-    },
-    {
-      "question": "hl_min floor size multiplier inert notional",
-      "results_found": 4,
-      "cited": false
-    },
-    {
-      "question": "shadow first gate removal review clean ratify revert",
+      "question": "ai-trader-pending losing streak owner",
       "results_found": 5,
-      "cited": true,
-      "citation": [
-        "copy_trader yolo liquidations",
-        "2026-11-05",
-        "gate fail-open honesty pattern"
-      ]
+      "cited": false
+    },
+    {
+      "question": "manual_sl_hit losses pattern giveback",
+      "results_found": 5,
+      "cited": false
+    },
+    {
+      "question": "what happened with favorites long XPL removal",
+      "results_found": 0,
+      "cited": false
+    },
+    {
+      "question": "7d turned positive performance improvement december",
+      "results_found": 0,
+      "cited": false
     }
   ],
   "trade_summary_24h": {
-    "n": 14,
-    "wr": 85.7,
-    "gross": 0.73,
-    "fees": 0.17,
-    "net": 0.56,
-    "windows": {
-      "7d": {
-        "n": 111,
-        "wr": 62.2,
-        "gross": -0.1,
-        "fees": 1.22,
-        "net": -1.32
-      },
-      "14d": {
-        "n": 233,
-        "wr": 58.4,
-        "gross": -0.08,
-        "fees": 2.93,
-        "net": -3.01
-      },
-      "30d": {
-        "n": 495,
-        "wr": 54.3,
-        "gross": -1.91,
-        "fees": 6.69,
-        "net": -8.6
-      }
+    "n": 16,
+    "wr": 81.3,
+    "gross_pnl_usdt": 0.74,
+    "by_signal_dir": "atr-trend- SHORT 4T +0.24 100% · jup_yolo 4T +0.16 100% · pump-chain+ 2T +0.20 · bb-squeeze+ 2T -0.11",
+    "windows_gross": {
+      "7d": "111T 62.2% +0.04",
+      "14d": "234T 58.5% -0.06",
+      "30d": "491T 54.2% -2.10"
     },
-    "open_trades": 0,
-    "sub50_n10_14d": [
-      {
-        "signal": "ai-trader-pending",
-        "direction": "SHORT",
-        "n": 11,
-        "wr": 36.4,
-        "pnl": -0.25,
-        "owner": "CEO"
-      },
-      {
-        "signal": "bb-squeeze+",
-        "direction": "LONG",
-        "n": 16,
-        "wr": 43.8,
-        "pnl": -0.24,
-        "owner": "12-05 amplify-bbsqueeze-module-rsi-reband"
-      }
-    ]
+    "windows_net_note": "PG pnl_usdt is GROSS of fees (#287); auto_1hr net 24h +0.55 / 7d -1.18 / 14d -3.01",
+    "armed_vs_never": {
+      "7d": "ARMED 24T 95.8% +1.11 vs NEVER 87T 52.9% -1.07",
+      "14d": "ARMED 41T 97.6% +2.18 vs NEVER 193T 50.3% -2.24"
+    }
   },
   "kill_line_disposition": {
-    "r2v2-long3": {
-      "status": "CROSS 197.8% holds (04:00Z)",
-      "n_since_cross": 9,
-      "net": -0.3,
-      "wr": 44.4,
-      "action": "default KEEP SHADOW (fired #335); strict n=10 re-read due 12-07; 1 close short"
-    }
+    "status": "n=10 strict re-read due 12-07 (kill-line-shadow-enforce 12-03 entry already done)",
+    "action": "none this run"
   },
   "shadow_analysis": {
-    "contrarian": "join re-ran 04:30Z mandate: overall flip 47.6% n=3754 = demote holds; pump-chain- HETEROGENEOUS per-token; rider do-NOT",
-    "oscillator": "FROZEN/archived — none",
+    "contrarian_join": "RE-RAN 08:30Z (mandate): overall flip 47.6% n=3754 = blanket flip loses; demote holds; per-signal pump-chain- heterogeneous p=0.013",
+    "shadow_trader": "08:32Z: gates all avg-negative (COMBO-STALE 46% -0.17 … CONFLUENCE 54% -0.11) = earning keep; exit A/B pm_trail +27,414 vs hard_max -35,868 = trail-or-nothing",
+    "oscillator": "FROZEN/ARCHIVED — none",
     "wyckoff": "RETIRED — none",
-    "floor_admit": "FINAL NO-SHIP — none",
+    "floor_admit": "join last fresh 11-2x, due ~12-15 — not re-run this light run (own deadline)",
     "rr_shadow": "ORPHANED — none",
-    "shadow_trader": "04:31Z 176,170 signals — pm_trail +27,329 vs hard_max -35,711 = trail-or-nothing; all top gates avg-negative = earning keep; rr_engine -13,595",
-    "overall": "3/5 answerable (contrarian, shadow_trader, floor-final); trail-or-nothing unchanged"
-  },
-  "continuum_removal_review_early": {
-    "due": "2026-12-04",
-    "method": "pipeline.log WOULD-BLOCK parse (regex TOKEN LONG|SHORT WOULD-BLOCK) -> PG trade join same token+dir within 30min; dedupe token|dir|kind|day",
-    "events": 19724,
-    "deduped": 684,
-    "matched_admitted": 11,
-    "result": "CLEAN: n=11 WR 81.8% net +0.19; BLOCK 7T +0.04 / BULL 4T +0.15; 9/11 profit-monster-trail",
-    "caveats": [
-      "pipeline.log starts 2026-11-27 (rotation) — 11-20..11-26 admitted outcomes unrecoverable",
-      "gate_shadow CONTINUUM rows stop at removal date 2026-11-20",
-      "n=11 thin for permanent ratify alone"
-    ],
-    "recommendation": "Do NOT revert on early data; formal disposition 12-04 checkpoint with any new admits; ratify permanent if 12-04 read stays non-negative",
-    "artifact": "data/continuum_removal_review_20261203.json"
+    "round_anchor_shadow": "7d REVIEW DUE 11-28 RAN THIS RUN (5d overdue): n=10 closed trades with WOULD-RATCHET, candle-walk counterfactual = +$0.38 saved << $1.00 bar -> NO-RESTORE, stays shadow; dedup of double-open pairs (17066/67, 17081/83, 17082/84) lowers it further to ~+$0.12; bug_hunter one-way over-count bias only inflates cf so conclusion robust",
+    "overall": "mandate joins fresh; dead sources stay dead; round-anchor review closed"
   },
   "drift_findings": [
-    {
-      "item": "pipeline.log rotation vs shadow-removal review window",
-      "severity": "MED",
-      "detail": "Log starts 11-27; removal shipped 11-20; first week of admitted cohort permanently lost for review"
-    },
-    {
-      "item": "win_capture producer STILL MISSING",
-      "severity": "MED",
-      "detail": "WIN_CAPTURE_SHADOW=True in constants but no data/win_capture* file — 5th consecutive flag, overdue since 11-25"
-    },
-    {
-      "item": "slippage BUILD #1 still owed",
-      "severity": "MED",
-      "detail": "main-session owner, CFs stay stated-not-realized"
-    }
+    "ROUND-ANCHOR review was due 2026-11-28 but lived only as a string inside auto_trader.py log lines — no registry entry, no checkpoint, no disposition -> slipped 5 days. FIXED this run by running it + registering done entry.",
+    "watchdog steer-001 BE move for #17227 correctly SKIPPED by execute_safe_actions (ai-trader-auto = managed by manual_exit_manager/auto_trader) — not a bug; structure-lag R1 already stepped stop 59429->57388 on the 08:35 cycle; ROUND-ANCHOR shadow would take it to 56500 (would-have-saved ledger now quantified)",
+    "hermes_constants.py diff is NOT mine: favorites_updater.py removed XPL from FAVORITES_LONG (auto-daily job); XPL also on OVERSOLD_BOUNCE kill list — benign",
+    "win_capture producer STILL MISSING (5th flag, overdue since 11-25): WIN_CAPTURE_SHADOW=True emits [WIN-CAPTURE-SHADOW] lines (32 in pipeline.log) but no aggregation producer/file"
   ],
   "recurring_problems": [
-    {
-      "problem": "chop-bleed / never-armed losses",
-      "status": "disposition UNCHANGED",
-      "detail": "7d 96.4% / 14d 93.4% / 30d 95.0% dollar share from unarmed-class exits >=92 BREACHED; route CLOSED; owners 12-05 exitstack leg2 + 12-12 prearm-deadline-20m"
-    },
-    {
-      "problem": "fees 2.8x+ gross",
-      "status": "CEO owed",
-      "detail": "30d gross -1.91 fees 6.69 net -8.60; size-reduce 0.25x ~92% inert via HL_MIN=11.0 (#335) — real choice is floor vs fee-tier"
-    }
+    "chop-bleed 7d dollar 96.3% (3.89/4.04) >=92 BREACHED 3rd+ consecutive run — route CLOSED, owners 12-05 exitstack leg2 + 12-12 prearm; no new gate",
+    "sub-50 n>=10 14d: bb-squeeze+ 16T 43.8% -0.24 (7/16 trail_arm_timeout = never-armed class, reband due 12-05) + ai-trader-pending 18T 38.9% -0.14 (CEO domain, SHORT manual_sl_hit 6T -0.78 is the drag)"
   ],
   "missing_implementations": [
-    {
-      "item": "durable WOULD-BLOCK jsonl at SHADOW-REMOVAL log() sites",
-      "status": "suggested this run (creative)"
-    },
-    {
-      "item": "win_capture producer",
-      "status": "overdue 5th flag since 11-25"
-    },
-    {
-      "item": "expired-flow EV join (#334 creative)",
-      "status": "not yet built, carried"
-    }
+    "round-anchor / shadow counterfactual reviews have no scheduler (same class as contrarian join no-producer) — register review due_at at demotion time",
+    "win_capture aggregation producer",
+    "double-open dedup in counterfactual review walkers (17066/67 etc double-count)"
   ],
   "creative_improvements": [
-    "durable WOULD-BLOCK event store (log rotation gap)",
-    "effective-size KPI on size-lever proposals (carried #335)",
-    "trail_arm_timeout rate as signal-health confidence input (bb-squeeze 7/16 timeout exits)"
+    "C1 SHIPPED: round-anchor 7d counterfactual review run + dispositioned (method: first-touch walk of WOULD-RATCHET stops on candles_1m, pnl_usdt units #193)",
+    "C2: register shadow-review deadlines in shadow_disposition.json at demotion time — log-string deadlines (review 2026-11-28) are invisible to checkpoint_watch",
+    "C3 carried: trail_arm_timeout rate as signal-health input (bb-squeeze 7/16 timeouts)"
   ],
   "config_changes_applied": [],
   "changes_from_last_run": [
     {
-      "check": "#335 kill-line default KEEP SHADOW",
-      "result": "HOLDING — CROSS still 197.8% at 04:00Z, n=9/10, no CEO ruling"
+      "check": "#336 continuum checkpoint registered",
+      "result": "HOLDING — continuum-removal-review-20261204 pending due 12-04T12:00Z"
     },
     {
-      "check": "#335 HL_MIN side-find",
-      "result": "HOLDING — size-reduce still 0.25x, floor eats it, CEO fee/size still owed"
+      "check": "#336 kill-line default KEEP SHADOW",
+      "result": "HOLDING — n=10 re-read owned by 12-07 disposition"
     },
     {
-      "check": "#335 manual_sl census",
-      "result": "HOLDING — 14d 14T -1.98 still 3rd loser family; eval due 12-05"
-    },
-    {
-      "check": "last-run verify #335",
-      "result": "ALL PASS: constants EMPTY · PREARM shadow True/enforce False · MFE_CUT False · CONTRARIAN_LIVE False · SIZE_MULT 1.0 · size-reduce 0.25x · recovery rc=0 · checkpoint_registry 1 pending (new continuum) · session_brain live · win_capture STILL MISSING"
+      "check": "last-run verify #336",
+      "result": "PASS: PREARM shadow True/enforce False (CEO 11-22 off by design) · MFE_CUT False · CONTRARIAN_LIVE False · SIZE_MULT 1.0 · size-reduce 0.25x · recovery selfcheck rc=0 · session lock absent · constants diff = favorites_updater only (not auditor) · win_capture producer STILL MISSING"
     }
   ],
   "amplify_light": {
     "new_proposals": 0,
-    "why_not": "11 gross>0 n>=10 cells; net-of-fee>0 all claimed/tracked (jup NORMAL LONG +0.52 · ai-trader-pending +0.56 · rider EXTREME +0.58 VALIDATED · pump-chain EXTREME +0.06 watch · bb-squeeze +0.08 reband 12-05 · atr-trend+ +0.10 below bar); fee-negative excluded; formal weekly 12-07",
+    "why_not": "all 30d n>=10 net-of-fee>0 cells claimed/tracked (jup NORMAL LONG, ai-trader-pending NORMAL SHORT CEO-domain, rider EXTREME LONG VALIDATED, bb-squeeze NORMAL LONG reband 12-05, atr-trend cells watch); underdeploy ai-trader-pending SHORT 0/7d is CEO pending-order flow, not code-amplifiable; formal weekly 12-07",
     "flip_kpi": 0
   },
   "autopsy_48h": {
-    "n_losers": 8,
+    "method": "recovery_replay adverse-first, selfcheck rc=0",
+    "n": 9,
     "never_adverse": 1,
-    "recovered": 6,
+    "recovered": 7,
     "never": 1,
-    "never_detail": "RUNE #17212 btc-pump-rider+ LONG hard_max -0.09",
-    "verdict": "WRONG-SIDE REFUTED ~166th consecutive (#61 p=0.116, #84 t=-0.04)",
-    "selfcheck": "recovery_replay --selfcheck rc=0"
+    "never_detail": "RUNE #17212 btc-pump-rider+ LONG hard_max_loss -0.09",
+    "verdict": "WRONG-SIDE REFUTED ~167th consecutive (#61 p=0.116, #84 t=-0.04)"
   },
   "chop_mandate": {
-    "bleed_share": {
-      "7d": 96.4,
-      "14d": 93.4,
-      "30d": 95.0
-    },
-    "arm_split_7d": "ARMED 65T 95.4% +3.83 vs NEVER 46T 15.2% -3.93",
-    "arm_split_14d": "ARMED 133T 94.7% +8.14 vs NEVER 100T 10.0% -8.22",
-    "exit_families_14d": "profit-monster-trail 107T 96.3% +5.41 vs atr_sl 26T 0% -3.15 + hard_max 21T 0% -2.17 + manual_sl 14T 0% -1.98",
-    "disposition": "UNCHANGED — route CLOSED, owners 12-05 + 12-12"
+    "bleed_7d": "96.3% dollar (3.89/4.04), count 94.9% (37/39) BREACHED >=92",
+    "disposition": "UNCHANGED — route CLOSED, owners 12-05 + 12-12",
+    "arm_gap": "14d ARMED 41T +2.18 vs NEVER 193T -2.24"
+  },
+  "round_anchor_review_1128": {
+    "ran_at": "2026-12-03T08:46:35Z",
+    "n": 10,
+    "cf_saved_usdt": 0.38,
+    "bar": 1.0,
+    "dedup_pair_adjusted": "~0.12",
+    "bias_note": "bug_hunter one-way over-count (legacy-BE) means true save <= 0.38",
+    "verdict": "NO-RESTORE — round-anchor stays shadow, D1(c) structure-only stands"
   },
   "readiness": {
-    "open_trades": 0,
-    "steers": 0,
-    "portfolio_health": "good",
-    "regime": "btc_15m LONG_BIAS vs btc_4h SHORT_BIAS disagree · continuum AT · vol LOW · velocity SLOW · accel NEGATIVE · trend_quality STRONG_DOWN",
-    "call": "sources disagree (chop undertone) → no fresh counter-trend entries; trail-family first; size 0.25x effective ~$12 via HL_MIN; no NEW LONGs until pair+continuum agree"
+    "open": "BTC SHORT #17227 ai-trader-auto entry 57331, price ~56090 (+2.1%), stop 57388 (R1 structure-lag stepped from 59429), BE steer auto-skipped (managed trade), ROUND shadow would-ratchet to 56500",
+    "regime": "btc_15m/4h SHORT_BIAS agree · continuum BELOW · vol LOW · trend STRONG_DOWN · auto CHOP/MANAGE_ONLY (pause 3_consecutive_losses)",
+    "action": "HOLD bracketed short (right side of tape); structure-lag owns the stop; no fresh LONGs; trail-family first; size 0.25x (HL_MIN floor ~$11)"
   },
   "next_actions": [
-    "12-04 CONTINUUM-BULL/BLOCK formal review (checkpoint registered; early CLEAN)",
-    "12-05 batch of 7 (exitstack leg2 headline + manual_sl census + jup walk + bbsqueeze reband + structure-flip + longbypass + rr-relax + zscore deadcode)",
-    "12-06 five evals (atr-trend-accel + be-arm-peak + winner-side + gatesearm + atrws)",
-    "12-07 kill-line n=10 strict re-read + vbo + FORMAL WEEKLY AMPLIFY",
-    "12-12 prearm-deadline-20m (highest value)",
-    "CEO owed: kill-line n=10 ruling 12-07 · fee/size (HL_MIN eats 0.25x) · hotset-pin · jup Option-D · slippage BUILD #1 · win_capture producer (5th)"
+    "12-04 CONTINUUM formal review (checkpoint 12:00Z) + 2 dispositions",
+    "12-05 batch of 7 (exitstack leg2 + manual_sl census + jup walk + bbsqueeze reband + structure-flip + longbypass + rr-relax + zscore deadcode)",
+    "12-06 five evals",
+    "12-07 kill-line n=10 + vbo + FORMAL WEEKLY AMPLIFY",
+    "CEO owed: kill-line n=10 ruling 12-07 · fee/size (HL_MIN eats 0.25x) · win_capture producer (5th) · slippage BUILD #1"
   ]
 }

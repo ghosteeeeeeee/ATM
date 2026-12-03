@@ -3335,6 +3335,15 @@
       "evidence": "#335 dispo: since-cross 8T net -0.44 WR 37.5% (ETC -0.10/-0.12, CASHCAT -0.20, PONS -0.13, PENGU -0.01 losses; XPL/MON/ZEN wins); last-10-any net -0.50 WR 40%; kill_line_shadow 00:00:01Z pct_consumed 197.8% provisional. Session-brain prior art: [shadow mode, 2026-10-17] CEO 'APPROVE with guardrails' pattern for shadow-first enforcement.",
       "notes": "Companion to kill-line-shadow-enforce (default fired 12-03). Register intraday checkpoint only if same-day; this is day-scale -> disposition entry only.",
       "updated": "2026-12-03T00:38:43.095497+00:00"
+    },
+    {
+      "id": "round-anchor-7d-review-1128",
+      "kind": "review",
+      "deadline": "2026-11-28T00:00:00Z",
+      "status": "done",
+      "desc": "Round-anchor 7d counterfactual (saved>=$1 -> restore hybrid). RAN LATE 2026-12-03 run #337: n=10 candle-walk +$0.38 << $1.00 bar (dedup pairs ~+$0.12; bug_hunter over-count bias only inflates) -> NO-RESTORE, stays shadow D1(c).",
+      "adjudicated_at": "2026-12-03T08:46:35Z",
+      "owner": "brain_auditor"
     }
   ],
   "updated_at": "2026-12-01T17:10:00Z",
