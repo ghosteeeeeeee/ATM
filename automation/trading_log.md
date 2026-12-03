@@ -38959,3 +38959,67 @@ BY: auto_1hr
 - 7d -$1.18 / 14d -$3.01 still negative
 - 2 open
 BY: auto_1hr
+
+## [2026-12-03 09:58 UTC] Hourly Analysis
+
+**Storm:** 🌪️ STORM (window-min -5.82% / at-run -5.82% — BOTH limbs, dump in progress)
+
+**Trades:** 1 closed last hour (0W 1L) | 24h 17 closed (13W 4L)
+**PnL NET:** hour -/usr/bin/bash.19 | 24h NET +$0.36 (gross +$0.56, fees $0.20, payoff 0.81, WR 76.5%) | 7d NET -.08 (108T) | 14d NET -.20 (235T) | **size-reduce: 0.25x (file truth)**
+
+**Storm packet:** `🌩️ [STORM-READINESS] window-min -5.82% / at-run -5.82% | blocked 241 (stale-merge 114, hotset-fallout 60, compaction 19, pump-chain-short-high 9, short-rsi-floor 9, pump-chain-long-high 7, rr-engine 6, short-regime-gate 5, long-rsi-ceiling 4, vol-gate 3, oversold-knife 2, pump-chain-rsi-max 2, confluence 1) | true-starvation 25 RSI>=35 | counterfactual $-0.17 (touch 24/25) | waiver: SHADOW=CLOSED ENFORCE=CLOSED (#301 2026-11-26, audit-only)`
+- Split: blocked LONG $-5.33 (n=13) vs blocked SHORT $+5.15 (n=12) — net flat, dump would have favored blocked SHORTs
+- Waiver closed → no bar-tracking action; packet is audit-only
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Last hour: FOGO pump-chain+ LONG hard_sl net -0.19 (pnl_pct -1.65), 1 open
+- Kill policy: no 0%-WR n>=3 signal in 24h (ai-trader-auto-hedge 1T 0% n<3) — nothing to evaluate
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 0/17 (0%) — tpsl fine; profit-monster-trail 11T net +0.40 dominant
+- Boost: 0 candidates (24h max n=4 jup_yolo_mirrored/atr-trend- < 5 bar)
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=62.5% n=40 armed_net=+1.77; bb-squeeze+ arm=78.4% n=37 armed_net=+0.53 — collect only
+- Arm rate: armed 14/17 (92.9% WR, net +$0.71); unarmed 3/17=17.6% net -$0.35 — share below 70%, no chop
+- Frequency: 1/hr — under 20
+- Regime 48h: EXTREME +0.42 / NORMAL +0.29 / HIGH -0.60 — not NEUTRAL + already 0.25x → no size action; hourly nets -0.02/0.00/-0.19, no 3-hour negative streak (7h no closes)
+- Signal flow last hour: 84 EXPIRED / 41 SKIPPED / 8 PENDING / 1 FAILED (stale/hotset/compaction families) — 0 APPROVED 0 EXECUTED; prior hour's 19-APPROVED spike did not repeat
+
+**Open Questions:**
+- BTC dumping hard (-5.82%/60m) — storm in progress; next run should re-check open position (1 open) and whether dump continues
+- 7d -.08 / 14d -.20 still negative
+- Approval→execution gap: quiet this hour (0/0), watch next run
+BY: auto_1hr
+
+## [2026-12-03 10:56 UTC] Hourly Analysis
+
+**Storm:** 🌪️ STORM (window-min -5.89% / at-run +0.32% — window-min limb only; dump recovered by run time)
+
+**Trades:** 0 closed last hour | 24h 17 closed (13W 4L) | 1 open (BTC ai-trader-auto SHORT, +0.89 unrealized)
+**PnL NET:** hour $0.00 | 24h NET +$0.36 (gross +$0.56, fees $0.20, payoff 0.81, WR 76.5%) | 7d NET -$1.03 (107T) | 14d NET -$3.20 (235T) | **size-reduce: 0.25x (file truth)**
+
+**Storm packet:** `🌩️ [STORM-READINESS] window-min -5.89% / at-run +0.32% | blocked 194 (stale-merge 95, compaction 21, short-rsi-floor 20, hotset-fallout 19, pump-chain-short-high 8, vol-gate 7, long-rsi-ceiling 6, rr-engine 6, regime-gate 4, pump-chain-rsi-max 4, oversold-knife 3, spike-filter 1) | true-starvation 29 RSI>=35 | counterfactual $-0.26 (touch 24/29) | waiver: SHADOW=CLOSED ENFORCE=CLOSED (#301 2026-11-26, audit-only)`
+- Split: blocked LONG $-1.79 (n=15) vs blocked SHORT $+1.53 (n=14) — dump-side SHORTs suppressed again, net cf slightly negative
+- Waiver closed → no bar-tracking action; packet is audit-only
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- 0 trades last hour; 1 open (+0.89 unrealized, BTC SHORT from 05:42)
+- Kill policy: no 0%-WR n>=3 signal in 24h (ai-trader-auto-hedge 1T 0% n<3) — nothing to evaluate
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 0/17 (0%) — tpsl fine; profit-monster-trail 11T net +0.40 dominant
+- Boost: 0 candidates (24h max n=4 jup_yolo_mirrored/atr-trend- < 5 bar)
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=62.5% n=40 armed_net=+1.77; bb-squeeze+ arm=78.4% n=37 armed_net=+0.53 — collect only
+- Arm rate: armed 14/17 (92.9% WR, net +$0.71); unarmed 3/17=17.6% WR 0% net -$0.35 — share below 70%, no chop (unarmed losses deepening though: -0.16 → -0.35)
+- Frequency: 0/hr — under 20
+- Regime 48h: EXTREME +0.16 / NORMAL +0.26 / HIGH -0.60 — not NEUTRAL + already 0.25x → no size action; hourly nets 0.00/-0.19 (2 closes only), no 3-hour negative streak
+- Signal flow last hour: 89 EXPIRED / 11 SKIPPED / 5 PENDING (stale-merge 38, short-rsi-floor 14, compaction 13) — 0 APPROVED 0 EXECUTED, quiet after prior hour's 19-APPROVED spike
+
+**Open Questions:**
+- BTC recovered from -5.89% window-min to +0.32% at-run — dump may be over; re-check open BTC SHORT next run
+- 7d -$1.03 / 14d -$3.20 still negative
+- unarmed cohort net -$0.35 on 3 trades — small n, but watch if unarmed share climbs
+BY: auto_1hr
