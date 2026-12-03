@@ -39149,3 +39149,33 @@ BY: auto_1hr
 - 7d -$0.91 / 14d -$3.01 still negative
 - storm-confl-waiver entry missing from shadow_disposition.json while constants SHADOW=True — disposition file drift, reconcile
 BY: auto_1hr
+
+## [2026-12-03 16:57 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.80% / at-run -0.67%)
+
+**Trades:** 1 closed last hour (0W 1L) | 24h 28 closed (18W 10L) | 0 open
+**PnL NET:** hour -$0.04 (BANANA pump-chain+ LONG trail_arm_timeout -0.04, armed) | 24h NET +$0.38 (gross +$0.70, fees $0.32, payoff 0.83, WR 64.3%) | 7d NET -$0.95 (120T) | 14d NET -$3.05 (246T) | **size-reduce: 0.25x (file truth)**
+
+**Entry quality:** winners MAE 0.288% (<0.5% OK) vs losers 0.975%
+
+**Changes:**
+1. none this run — no config/constants change.
+
+**No Change Needed:**
+- Kill policy: no 0%-WR n>=3 signal in 24h (worst: volume-buildup- 4T 50% -0.25, jup_yolo_mirrored 4T 75% -0.16 — token-specific drag, not kill) — nothing to evaluate
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/28 (7.1%) — well under 40%, tpsl fine; profit-monster-trail 11T net +0.34 dominant
+- Boost: 0 candidates — pump-chain+ 8T 50.0% net +0.01 (post-boost decay 57.1%→50%, net 0.05→0.01), fails WR bar; max n=4 for others < 5
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=62.5% n=40 armed_net=+1.77; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- Arm rate: armed 20/28 (90.0% WR, net +$1.82); unarmed 8/28=28.6% share (below 70%, no chop) WR 0% net -$1.44 — bleed flat vs last hour, stall stack owns fix
+- Frequency: 1/hr — under 20
+- Regime 48h: NORMAL +1.25 / EXTREME -0.73 / HIGH -0.09 — not NEUTRAL + already 0.25x → no size action; hourly nets 0.00/+0.56/+0.23/-0.67/-0.04, 2 consecutive negative hours (not 3)
+- Signal flow last hour: 126 EXPIRED / 13 SKIPPED / 12 PENDING / 0 APPROVED / 0 EXECUTED — stale-merge 56 + compaction 32 dominate EXPIRED
+
+**Open Questions:**
+- pump-chain+ post-boost 8T WR 50% net +0.01 — boost (v2, 14:56) not holding; FOGO drag continues, watch another hour before any revert consideration
+- unarmed cohort net -$1.44 on 8 trades — flat vs last hour, track
+- 7d -$0.95 / 14d -$3.05 still negative
+- hourly nets 2 consecutive negatives (-0.67, -0.04) — one more negative hour triggers the avg_pnl streak check
+BY: auto_1hr
