@@ -39347,3 +39347,32 @@ BY: auto_1hr
 - 7d -$0.86 / 14d -$2.50 still negative
 - storm-confl-waiver disposition drift persists
 BY: auto_1hr
+
+## [2026-12-03 22:55 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min +0.00% / at-run +0.11%)
+
+**Trades:** 1 closed last hour (1W 0L) | 24h 30 closed (20W 10L) | 0 open
+**PnL NET:** hour +$0.01 (AIXBT btc-pump-rider+ LONG profit-monster-trail +0.02 gross, armed) | 24h NET +$0.75 (gross +$1.09, fees $0.34, payoff 0.92, WR 66.7%) | 7d NET -$0.85 (121T) | 14d NET -$2.49 (249T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+- None. Two signals met the boost bar but both held:
+  - btc-pump-rider+ 6T 100% WR NET +$0.23 (6 tokens) — boosted 1h ago (v4, 21:57), needs observation window before re-boost
+  - pump-chain+ 9T 55.6% NET +$0.20 (4 tokens) — qualification flipped by a single trade (8T 50% +$0.01 → 9T 55.6% +$0.20), noise-level, already boosted at 14:56 and in post-boost watch
+
+**No Change Needed:**
+- Kill policy: no 0%-WR n>=3 signal in last hour or 24h
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/30 (6.7%) — well under 40%, tpsl fine; profit-monster-trail 13T net +0.38 dominant
+- Entry quality: winners MAE 0.310% avg (<0.5% — entries clean)
+- Frequency: 1/hr — under 20
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=66.7% n=45 armed_net=+2.01; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- Arm rate: armed 23/30 (87.0% WR, net +$2.05); unarmed 7/30=23.3% share (below 70%, no chop) WR 0% net -$1.30 — bleed flat, stall stack owns fix
+- Regime 48h: NORMAL +1.25 / EXTREME -0.30 / HIGH -0.09 — not NEUTRAL + already 0.25x → no size action; hourly nets +0.08/+0.05/+0.29/+0.01 — no 3h negative streak
+- Signal flow last hour: 111 EXPIRED / 25 APPROVED / 19 SKIPPED / 8 PENDING (stale-merge 52, compaction 25 dominate)
+
+**Open Questions:**
+- 25 APPROVED last hour but 0 EXECUTED (13 fell out of hotset before exec) — approval-to-execution drop, watch
+- pump-chain+ single-trade bar flip — re-evaluate next hour before any boost
+- 7d -$0.85 / 14d -$2.49 still negative
+BY: auto_1hr
