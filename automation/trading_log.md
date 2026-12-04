@@ -40116,3 +40116,34 @@ BY: auto_1hr
 - 7d -$0.88 / 14d -$3.29 still negative
 - disposition drift persists (prior runs)
 BY: auto_1hr
+
+## [2026-12-04 21:57 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -1.22% / at-run -0.64% — both inside ±1.5% gate)
+
+**Trades:** 0 closed last hour, 1 open
+**PnL NET:** hour $0.00 | 24h NET **-$0.75** (n=23, gross -$0.51, fees $0.24, payoff 0.50, WR 47.8%) | 7d NET -$0.88 (132T) | 14d NET -$3.29 (256T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None (no config change — 0 trades last hour, no bar met).
+
+**No Change Needed:**
+- Boost: no new boost — btc-pump-rider+ 5T 80.0% net +$0.05 (bar is >$0.05, not met) and already v4 (stability rule); no other signal n>=5 positive.
+- Boost-revert eval: btc-pump-rider+ post-boost 4T 75.0% net +$0.04 (n<10) → KEEP. atr-trend- post 18T 66.7% net -$0.40 — WR limb 66.7>55 fails; control other-SHORT same window 19T 57.9% net -$0.08 also fell → tape, report-only, KEEP.
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/23 (8.7%) — under 40%, tpsl fine; profit-monster-trail 10T net +$0.37 dominant
+- Frequency: 0/hr — under 20
+- Arm rate: armed 14/23 (78.6% WR, net +$0.21); unarmed 9/23 = 39.1% share (below 70%) WR 0% net -$0.96 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=61.8% n=76 armed_net=+1.86; btc-pump-rider+ arm=67.3% n=49 armed_net=+2.20; bb-squeeze+ arm=75.9% n=29 armed_net=+0.27; atr-trend+ arm=60.0% n=40 armed_net=+0.97 — collect only
+- Regime 48h EXTREME -1.05 (45T) / NORMAL +1.00 (4T) / HIGH +0.04 (3T) — not NEUTRAL + already 0.25x → no size action; only 3 negative hours in last 12h but non-contiguous (10:00, 14:00, 20:00) and streak rule needs NEUTRAL → no size action
+- Flow last hour: 102 EXPIRED / 20 SKIPPED / 3 APPROVED / 6 PENDING
+
+**Kill recommendation (report-only, carried forward — needs CEO approval):**
+- **pump-chain+ KILL REC** — 24h 8T 12.5% net -$0.62 (worst cell); 14d EXTREME-only regime negative (n=36 44.4% -$0.09, only populated regime). Bar met, NOT disabled.
+
+**Open Questions:**
+- 24h net -$0.75 worsening (was -$0.41), WR 47.8% below 50
+- pump-chain+ kill rec awaiting CEO adjudication
+- 7d -$0.88 / 14d -$3.29 still negative
+- disposition drift persists (prior runs)
+BY: auto_1hr
