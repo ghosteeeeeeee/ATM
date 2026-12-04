@@ -2238,6 +2238,18 @@ ARM_BE_SHADOW_ENABLED = True  # Revert: set False.
 BRACKET_MIN_NEAR_PCT = 1.0   # >=1% from price (not too close)
 BRACKET_MAX_FAR_PCT = 2.0    # <=2% from price (not too far)
 
+# B1 LEG-FREEZE (own-conclusions r1+r2 2026-12-04, CEO "clean breaks,
+# more of the #17227 class"): while an MTF spike state is active the
+# §17 re-level of the NEAREST rung is skipped on BOTH sides — during
+# a leg the band drags the rung into the counter-bounce zone (#17237:
+# re-level 51000→52500→52750, filled +5.8% off the low; retro-sim of
+# the anti-bounce gate: 8 short WICKs −$1.19, 0 RIDEs lost with the
+# band frozen). Rungs keep their structure anchors for the leg; the
+# add-path (rip-add / D2.3) is untouched. NO persistence: the freeze
+# re-evaluates every keeper cycle — when the spike clears, the band
+# governs again. REVERT: set False.
+BAND_FREEZE_ON_LEG = True
+
 # RIP-CLIMAX GATES (CEO formalized 2026-11-23 — the 64,603 wick
 # autopsy: the 1m RSI topped at 92.6 at 13:46, 41min BEFORE the price
 # peak 64,603; the adds filled at the top (RSI 63.3 / 48.6); the

@@ -967,12 +967,15 @@ def _ladder_keeper(decision, summary):
         # disaster depth are preserved). In-band rungs (incl.
         # CEO-dictated levels) are never touched.
         relevelled = []
+        frozen = []
         try:
             import hermes_constants as _hc17
             _bmin = float(_hc17.BRACKET_MIN_NEAR_PCT)
             _bmax = float(_hc17.BRACKET_MAX_FAR_PCT)
+            _freeze_on_leg = bool(getattr(_hc17, 'BAND_FREEZE_ON_LEG', True))
         except Exception:
             _bmin, _bmax = 1.0, 2.0
+            _freeze_on_leg = True
         for _side in ('short', 'long'):
             _cand = [o for o in orders if o.get('coin') == 'BTC'
                      and o.get('direction') == _side
@@ -989,6 +992,15 @@ def _ladder_keeper(decision, summary):
             # CEO dictations under test carry band_exempt (e.g. the
             # 61,750 sub-62k wick experiment) — the band never fights
             # a flagged level; the outcomes adjust the skill at review.
+            if _spk and _freeze_on_leg:
+                # B1 LEG-FREEZE (own-conclusions r1+r2): inside an
+                # active leg the band drags the nearest rung into the
+                # counter-bounce zone (#17237: 51000→52750, filled
+                # +5.8% off the low) — skip the re-level on BOTH
+                # sides; the rung keeps its structure anchor until
+                # the spike clears (the NEXT cycle re-evaluates).
+                frozen.append((_side, _near.get('id'), _dist(_near)))
+                continue
             if _near.get('band_exempt'):
                 continue
             _pct = _dist(_near) / price * 100.0
@@ -1020,6 +1032,13 @@ def _ladder_keeper(decision, summary):
                 if _sv:
                     _near['sl'] = round(float(_sv) + _d, 2)
             relevelled.append((_side, _old, _new, _near.get('id')))
+
+        if frozen:
+            DB.log_event('INFO',
+                         f"ladder_keeper: B1 leg-freeze (spike {_spk}) — "
+                         f"§17 re-level skipped for "
+                         f"{', '.join(f'{s} {i} (+{p:.1f}%)' for s, i, p in frozen)}; "
+                         f"structure anchors kept until the leg clears")
 
         # ── SHORT side: an unfired BTC rung within reach below price = ready
         short_ready = any(
