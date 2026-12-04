@@ -39956,3 +39956,39 @@ BY: auto_1hr
 - 7d -$1.07 / 14d -$3.03 still negative
 - disposition drift persists (prior runs)
 BY: auto_1hr
+
+## [2026-12-04 17:58 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -1.24% / at-run -0.88%)
+
+**Trades:** 0 closed last hour, 0 open
+**PnL NET:** hour $0.00 | 24h NET **-$0.22** (n=29, gross +$0.09, fees $0.31, payoff 0.71, WR 58.6%) | 7d NET -$0.74 (132T) | 14d NET -$3.03 (259T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None (no config change).
+
+**Boost revert evaluation (brain_auditor #342 rule):**
+- btc-pump-rider+ 1.4 (boosted 12-03 21:56): post-boost 4T 75.0% net +$0.04 — n<10 → KEEP.
+- atr-trend- 1.4 (boosted 11-25): post 21T 71.4% net -$0.36 — WR limb 71.4>55 fails; control other-SHORT same window 20T 55.0% net -$0.19 also fell → tape, report-only, KEEP.
+- pump-chain+ revert already applied 12-04 (1.5→1.4).
+
+**Kill recommendation (report-only, carried forward — needs CEO approval):**
+- **pump-chain+ KILL REC** — 24h 9T 22.2% net -$0.43 (worst cell, 8 tokens); 14d EXTREME-only regime still negative (n=36 44.4% -$0.09 prior read). Bar met, NOT disabled.
+
+**No Change Needed:**
+- Boost: no new boost — btc-pump-rider+ 9T 88.9% net +$0.23 meets the bar but is already v4 (stability rule, held); pump-chain+ fails; no other signal n>=5 positive.
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/29 (6.9%) — under 40%, tpsl fine; profit-monster-trail 16T net +$0.60 dominant
+- Frequency: 0/hr — under 20
+- Arm rate: armed 21/29 (81.0% WR, net +$0.63); unarmed 8/29 = 27.6% share (below 70%) WR 0% net -$0.85 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=61.8% n=76 armed_net=+1.86; btc-pump-rider+ arm=67.3% n=49 armed_net=+2.20; bb-squeeze+ arm=75.9% n=29 armed_net=+0.27; atr-trend+ arm=60.0% n=40 armed_net=+0.97 — collect only
+- Regime 48h EXTREME -0.94 (44T) / NORMAL +1.19 (8T) / HIGH -0.09 (5T) — not NEUTRAL + already 0.25x → no size action; 14:00 hour -$0.10 = 1 negative hour (streak rule needs 3 + NEUTRAL)
+- Entry quality: winners avg |MAE| 0.316% (<0.5%) — entries fine; bleed stays in unarmed/loser exits
+- Flow last hour: 61 EXPIRED / 16 SKIPPED / 10 PENDING / 2 APPROVED
+
+**Open Questions:**
+- 24h net -$0.22 (flat vs prior hour) — 0 trades last hour, nothing to act on
+- pump-chain+ kill rec awaiting CEO adjudication
+- 7d -$0.74 / 14d -$3.03 still negative
+- disposition drift persists (prior runs)
+BY: auto_1hr
