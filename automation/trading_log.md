@@ -39445,3 +39445,36 @@ BY: auto_1hr
 - 7d -$0.42 / 14d -$2.52 still negative
 - disposition drift persists (storm-confl-waiver ABSENT)
 BY: auto_1hr
+
+## [2026-12-04 01:56 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -1.27% / at-run -0.48%) — gate not fired
+
+**Trades:** 2 closed last hour (1W 1L) | 24h 29 closed (18W 11L) | 0 open
+**PnL NET:** hour +$0.01 | 24h NET +$0.37 (gross +$0.69, fees $0.32, payoff 0.85, WR 62.1%) | 7d NET -$0.41 (120T) | 14d NET -$2.47 (249T) | **size-reduce: 0.25x (file truth)**
+
+**Hour detail:**
+- ETH jup_yolo_mirrored LONG profit-monster-trail net +$0.02 (pnl_pct +1.21, armed)
+- AVAX pump-chain+ LONG trail_arm_timeout net -$0.01 (pnl_pct -0.06, armed)
+
+**Changes:**
+- None. No boost applied (see below).
+
+**No Change Needed:**
+- Boost: btc-pump-rider+ 6T 100% net +$0.23 meets the bar, BUT only 1 of those 6 trades (AIXBT 22:28) closed after the v4 1.3→1.4 boost at 21:57 — the other 5 are the pre-boost sample that justified v4. Re-boosting on the same 24h window double-counts it. Held for real post-boost evidence.
+- Kill policy: no 0%-WR n>=3 signal last hour (2 trades only)
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/29 (6.9%) — under 40%, tpsl fine; profit-monster-trail 13T net +0.35 dominant
+- Entry quality: winners avg MAE 0.273% (<0.5%) — clean entries
+- Frequency: 2/hr — under 20
+- Arm rate: armed 22/29 (81.8% WR, net +$1.66); unarmed 7/29 = 24.1% share (below 70%) WR 0% net -$1.30 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=66.7% n=45 armed_net=+2.01; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- No 3h negative streak: hourly nets +0.05/+0.29/+0.01/(0T hour)/+0.01 → no size action
+- Signal flow last hour: 124 EXPIRED / 43 SKIPPED / 16 PENDING / 8 APPROVED / 1 EXECUTED / 2 FAILED (stale-merge 85 dominates)
+
+**Open Questions:**
+- volume-buildup- 4T 50% net -$0.25 worst 24h cell (14d EXTREME 3T -0.25) — n<20 in every regime, no regime-kill bar
+- jup_yolo_mirrored 4T 75% net -$0.14 — single SOL SHORT -$0.23 dominates, not fee drag
+- 7d -$0.41 / 14d -$2.47 still negative
+- storm-confl-waiver entry ABSENT from shadow_disposition.json (drift persists)
+BY: auto_1hr
