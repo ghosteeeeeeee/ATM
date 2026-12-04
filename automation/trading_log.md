@@ -39695,3 +39695,33 @@ BY: auto_1hr
 - 7d -$0.66 / 14d -$2.80 still negative
 - pump-chain+ 12T 33.4% -$0.45 worst cell — n=33 EXTREME-only regime data, keep watching
 BY: auto_1hr
+
+## [2026-12-04 09:56 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -1.14% / at-run -0.22%)
+
+**Trades:** 2 closed last hour (0 wins, 2 losses — both pump-chain+ LONG trail_arm_timeout: GOAT net -0.10, GRASS net -0.07) | 24h 35 closed (57.1% WR) | 1 open
+**PnL NET:** hour -$0.17 | 24h NET +$0.11 (gross $0.49, fees $0.38, payoff 0.91, WR 57.1%) | 7d NET -$0.86 (131T) | 14d NET -$2.96 (253T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None (no config change).
+
+**Kill recommendation (report-only, needs CEO approval):**
+- **pump-chain+ KILL REC** — 24h 13T 30.8% net -$0.42 (worst cell); 14d regime: EXTREME is the ONLY populated regime, n=35, 42.9% WR, net **-$0.11** (flipped negative from +$0.05 at 08:57). Loses in all (only) populated regimes with n≥20 → kill-recommendation bar met per regime policy. NOT disabled — `hermes_constants.py` untouched pending CEO approval.
+
+**No Change Needed:**
+- Boost: btc-pump-rider+ 8T 100% net +$0.35 meets bar but already v4 (1.3→1.4), held (stability rule, 1 boost/hr). No other signal meets 55%WR/n>=5/net>0.05.
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 4/35 (11.4%) — under 40%, tpsl fine; profit-monster-trail 15T net +$0.50 dominant
+- Entry quality: 0/24h winners have mae in _signal_metadata — skipped
+- Frequency: 2/hr — under 20
+- Arm rate: armed 25/35 (80.0% WR, net +$1.68); unarmed 10/35 = 28.6% share (below 70%) WR 0% net -$1.57 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.7% n=75 armed_net=+1.86; btc-pump-rider+ arm=68.8% n=48 armed_net=+2.20; bb-squeeze+ arm=78.8% n=33 armed_net=+0.35 — collect only
+- Regime 48h NORMAL +1.25 / EXTREME -0.70 / HIGH -0.09 — not NEUTRAL + already 0.25x → no size action; 4 consecutive negative hours (-0.15/-0.09/-0.17/-0.17) but streak rule requires NEUTRAL → no change (flagged)
+
+**Open Questions:**
+- 4 consecutive negative hours, 24h net down to +$0.11 — regime not NEUTRAL so size rule doesn't fire
+- pump-chain+ kill rec above — awaiting CEO adjudication (was +0.05 an hour ago, flipped on this hour's 2 trail_arm_timeout losses)
+- 7d -$0.86 / 14d -$2.96 still negative
+- disposition drift persists (prior runs)
+BY: auto_1hr
