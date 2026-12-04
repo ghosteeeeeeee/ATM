@@ -13407,5 +13407,32 @@
     "category": "rejected-with-data",
     "status": "rejected",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-04T05:05:00Z",
+    "idea": "Two-intervention split as a standing rule for every log-based counterfactual join",
+    "rationale": "win-capture's log prints (live,whatif) and both values changed 2026-11-25 (fc000481/b0ca5632, CEO). Pooling the pairs averages two different treatments: 30->20 historical 13T net +0.235 vs 50->30 current 9T net +0.149 over 7.38d. Every parameter-printing shadow must group by the printed parameters, not just by signal.",
+    "expected_impact": "prevents a class of silently-invalid pooled verdicts; encoded in analysis/win_capture_join.py",
+    "category": "methodology",
+    "status": "shipped-in-code",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-04T05:05:00Z",
+    "idea": "CEO_PROTECTED registry-note vs git-value drift detector",
+    "rationale": "hermes_constants.py:3489 still reads 'Audited 30% giveback of peak ... DO NOT CHANGE without re-backtest' (dated 2026-11-20) while the live value is 0.50 since 2026-11-25; comments at :2206/:2208 likewise say 0.20/0.30. A ~15-line check comparing each protected flag's note date to `git log -S` on its assignment would surface every stale guardrail description before an auditor trusts the prose.",
+    "expected_impact": "auditors stop reading guardrail intent from stale prose; catches the next value change the day it lands",
+    "category": "observability",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-04T05:05:00Z",
+    "idea": "Publish capture ratio (realized price move / peak MFE) as a weekly CEO KPI beside WR and payoff",
+    "rationale": "it is the number the CEO's own 2026-11-25 directive targets (0.57 -> 0.70) and costs one SQL query. Measured this run: all armed winners pre-30% 0.5826 (n=260) -> post-50% 0.5603 (n=95); jup-scope 0.6443 (n=75) -> 0.5878 (n=16). It moved immediately in the expected direction when giveback was loosened, and nothing in the weekly CEO packet reports it.",
+    "expected_impact": "the exit-side lever becomes visible weekly instead of only at a 15-day disposition read",
+    "category": "observability",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

@@ -5580,5 +5580,16 @@
     "after": "done NO CHANGE",
     "rationale": "Limb (a) closes entry; block not shipped; no zero-execution code delete in money path",
     "impact": "z-midband cell stays unshipped; deadcode notice remains"
+  },
+  {
+    "timestamp": "2026-12-04T05:05:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #341: BUILT the win-capture PRODUCER (flagged missing 7x) — analysis/win_capture_join.py + data/win_capture_join.json; appended evidence_note_341 to disposition win-side-capture-shadow (atomic); found and encoded the TWO-INTERVENTION landmine (log prints live/whatif, both changed 2026-11-25); reported (not edited) doc drift hermes_constants.py:2206/2208 + protected registry note :3489",
+    "type": "creative",
+    "file": "analysis/win_capture_join.py",
+    "before": "no producer; read required hand-reconstructing a rotation-safe grep + PG join each run",
+    "after": "one command (--selfcheck PASS): 75 lines / 22 distinct trade_ids / 2 intervention pairs split / bars 2/4 / capture era-split",
+    "rationale": "producer-less-artifact class has now recurred 3x (rr_shadow_audit, jup_long_blocked_walk, contrarian timer); the read cannot be trusted if only one agent reconstructs it",
+    "impact": "win_capture flag CLEARED; current-pair bars: n 9<40 FAIL, capture 0.5689<0.70 FAIL, net30 +$0.61/day PASS, fk 0.0 PASS -> COLLECT to 12-19, NO CHANGE"
   }
 ]

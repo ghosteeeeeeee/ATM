@@ -1,15 +1,17 @@
 # Signal Performance Report
-**Generated:** 2026-12-03 19:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-04 01:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,122 | **WR:** 51.8% | **PnL:** -119.11%
-- **Date range:** 2026-07-29 → 2026-12-03
+- **Total trades (all time):** 4,131 | **WR:** 51.9% | **PnL:** -115.25%
+- **Date range:** 2026-07-29 → 2026-12-04
 
 ---
 
 ## WINNERS (WR > 55%, PnL > 0)
 
-None found.
+| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
+|--------|-----|------|-------|--------|-------|--------|---------|--------|
+| btc-pump-rider+ | LONG | 5 | 100.0% | +1.86 | 6 | 100.0% | +2.33 | ❓ |
 
 ---
 
@@ -24,9 +26,8 @@ None found.
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
 | volume-buildup- | SHORT | 4 | 50.0% | -1.85 | ENABLED | Needs more data |
-| bb-squeeze+ | LONG | 2 | 50.0% | -1.04 | ENABLED | Needs more data |
 | jup_yolo_mirrored | SHORT | 2 | 50.0% | -0.79 | ❓ | Needs more data |
-| pump-chain+ | LONG | 8 | 50.0% | -0.28 | ❓ | Borderline |
+| pump-chain+ | LONG | 9 | 44.4% | -0.54 | ❓ | Borderline |
 | ai-trader-auto | SHORT | 2 | 50.0% | +4.69 | ❓ | Needs more data |
 
 ---
@@ -46,10 +47,10 @@ None found. Top performers are already enabled.
 ## RECOMMENDATIONS
 
 1. **[WATCH] volume-buildup- SHORT** — WR=50.0%, PnL=-1.85% over 4 trades. Monitor next cycle.
-2. **[WATCH] bb-squeeze+ LONG** — WR=50.0%, PnL=-1.04% over 2 trades. Monitor next cycle.
-3. **[WATCH] jup_yolo_mirrored SHORT** — WR=50.0%, PnL=-0.79% over 2 trades. Monitor next cycle.
-4. **[WATCH] pump-chain+ LONG** — WR=50.0%, PnL=-0.28% over 8 trades. Monitor next cycle.
-5. **[WATCH] ai-trader-auto SHORT** — WR=50.0%, PnL=+4.69% over 2 trades. Monitor next cycle.
+2. **[WATCH] jup_yolo_mirrored SHORT** — WR=50.0%, PnL=-0.79% over 2 trades. Monitor next cycle.
+3. **[WATCH] pump-chain+ LONG** — WR=44.4%, PnL=-0.54% over 9 trades. Monitor next cycle.
+4. **[WATCH] ai-trader-auto SHORT** — WR=50.0%, PnL=+4.69% over 2 trades. Monitor next cycle.
+5. **[KEEP] 1 winning combos** — btc-pump-rider+. LONG side dominant.
 
 ---
 

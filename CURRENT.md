@@ -1,31 +1,53 @@
-# CURRENT — brain_auditor run #340 (2026-12-04 01:05 UTC)
+# CURRENT — brain_auditor run #341 (2026-12-04 05:05 UTC)
 
 ## READINESS
-- **0 open** / 0 steers / health good / session lock ABSENT
-- **Regime**: btc_15m SHORT_BIAS vs btc_4h SHORT_BIAS agree · continuum BELOW · vol LOW · zscore NEG · velocity SLOW · wyckoff MARKDOWN · trend_quality STRONG_DOWN → **trail-family first; no fresh counter-trend LONGs; size 0.25x (file truth, R2-tier)**
-- **Windows (fee-basis)**: 24h 29T 65.5% gross +0.87 NET **+0.54 GREEN** | 7d 118T 62.7% gross +0.87 NET -0.42 | 14d 247T 58.7% NET -2.61 | 30d 474T 54.9% NET -7.76 (fees 6.45)
-- **armed vs never**: 7d ARMED 81T 88.9% +4.88 vs NEVER 37T 5.4% -4.01 | 14d 149T 89.3% +8.37 vs 100T 14.0% -7.75
+- **0 open** / 0 steers / health good / db healthy / session lock ABSENT
+- **Regime**: btc_15m **LONG_BIAS** vs btc_4h **SHORT_BIAS** = **DISAGREE** · continuum BELOW · vol LOW · zscore NEG · velocity SLOW · accel POSITIVE · wyckoff DISTRIBUTION · market RECOVERY · trend_quality **STRONG_DOWN** · linreg 0.75 → **no fresh counter-trend entries while the two timeframes disagree; trail-family first; size 0.25x (r2_tier file truth, inert at the $11.10 floor)**
+- **Windows (fee-basis)**: 24h 29T 65.5% gross +0.80 NET **+0.48 GREEN** | 7d 123T 63.4% gross +1.09 NET **−0.25** (fees eat 123% of gross) | 14d 250T 59.2% gross +0.59 NET −2.52 | 30d 476T 54.8% gross −0.86 fees 6.36 NET −7.22
+- **armed vs never**: 7d ARMED 86T 88.4% +4.15 vs NEVER 37T 5.4% −4.40 | 30d ARMED 238T 90.3% +10.09 vs NEVER 238T 19.3% −17.31
 
-## RUN #340 HEADLINE — TWO DUE-12-05 DISPOSITIONS SERVED EARLY, BOTH NO-CHANGE
+## RUN #341 HEADLINE — WIN-CAPTURE PRODUCER BUILT (7th flag cleared), AND IT CAUGHT A TWO-INTERVENTION LANDMINE
 
-1. **rr-engine-short-relax-remeasure → done NO CHANGE.** Second read (gate_relax_bar, selfcheck PASS): fwd basis PASSES all windows (14d n=316 +$11.57 p=0.035 / 7d +$7.35 p=0.007 / 30d +$16.87 p=0.010, all same-sign, base-rate beats, conc 50%) — but the #284-mandated realized follow-on join (blocked → PG fill ≤60m, distinct trades) gives **14d n=41 gross +$0.100 fees $0.743 NET -$0.643**. Fwd overstates realized by 115x. Limb (v) fee-aware FAIL → default fires. RR-ENGINE stays live; do not re-propose without realized net>0 AFTER fees n>=30.
-2. **zscore-long-gate-deadcode → done NO CHANGE (limb a).** Anchor2 fresh: 30d band n=60 WR 48.3% net -1.00 fisher **p=0.307** (anchor1 11-28 p=0.137) — both >=0.05 = window-noise. 7d band net **+$0.38 POSITIVE** (kill-condition tripped). Dead decider_run branches left inert (0 lines ever; no money-path edit for zero-execution code).
+`analysis/win_capture_join.py` (selfcheck PASS) — the artifact flagged missing 7x. The shadow's
+log prints `(live,whatif)` and **both** changed 2026-11-25 (fc000481 MFE 30%→50%, b0ca5632
+shadow 20%→30%, both CEO), so pooling rows would average two different treatments:
 
-## RUN #340 OTHER FINDINGS
-- **JOIN MANDATE**: contrarian refreshed 00:31Z — overall flip **47.2%** n=3820 = blanket loses. **pc- 59.4% (101/170) crosses the 58 bar but n halved 352→170 and Nov oscillated 54-67 → WATCH, two-refresh confirmation pre-registered, demote HOLDS, no CEO packet.** rider 46.6% do-NOT het p=4.7e-42.
-- **CHOP MANDATE**: bleed dollar share 7d **96.6%** / 14d 95.8% / 30d 97.3% ALL >=92 BREACHED — disposition UNCHANGED (route CLOSED; owners 12-05 exitstack leg2 + 12-12 prearm).
-- **ATR-TREND KILL trajectory (12-06)**: net limb FAIL x3 — 7d 36T 63.9% -0.25 / 14d 66T 62.1% -0.29 / 30d 113T 60.2% -0.92. NORMAL cells only positives (+0.21/+0.21). Default KILL + 24h CEO clock at adjudication.
-- **AUTOPSY 48h** (adverse-first, selfcheck rc=0): n=11 = 0/11/0 NEVER → wrong-side refuted ~170th.
-- **shadow_trader 00:34Z**: pm_trail +28,278 vs hard_max -36,984 = trail-or-nothing; all top gates avg-negative = earning keep.
-- **DEEP-DIVE sub-50 n>=15 14d**: bb-squeeze+ 15T 46.7% -0.16 (timeout bleed, 12-05 owner) · ai-trader-pending 18T 38.9% -0.14 (manual_sl, CEO + 12-05). Expectancy screen (WR>=50 net<0) = atr-trend only.
-- **REJECTED-WITH-DATA**: EXTREME entry gate (24h 9/10 losers EXTREME) — 7d EXTREME +0.63 65.9% WR n=41. Logged, do not re-derive.
-- **AMPLIFY light**: 0 new (formal weekly 12-07; all net>0 cells claimed/tracked; jup NORMAL SHORT 7d/14d sign not robust). Flip-KPI 0.
-- **CREATIVE x3**: dual-basis collapse ratio on gate-relax reads · two-refresh contrarian re-promote confirm · EXTREME-gate rejection ledger.
-- **SESSION BRAIN** 15q / 5 cited (quality mediocre ~0.9-1.15).
-- **LAST-RUN VERIFY #339 PASS**: constants EMPTY · lock absent · protected present · size 0.25x · MFE_CUT False · CONTRARIAN False · prearm shadow True/enforce False · SIZE_MULT 1.0 · recovery rc=0 · 0 Tracebacks · continuum ckpt pending 12-04 12:00Z · **win_capture STILL MISSING (7th, overdue 11-25)**.
+| pair | n | net | note |
+|---|---|---|---|
+| 30→20 | 13 | +0.235 | HISTORICAL (pre-11-25) |
+| 50→30 | 9 | +0.1495 / 7.38d = **net30 +$0.608/day** | CURRENT A/B |
+
+**BARS (current pair): n 9<40 FAIL · capture 30d 0.5689 <0.70 FAIL (baseline 0.567 = unchanged) ·
+net30 +$0.61 ≥ +$0.10 PASS · fk 0.0 PASS → 2/4, UNDERPOWERED → COLLECT to 12-19, NO CHANGE.**
+
+**ERA SPLIT (regime-confounded, attribution only):** all armed winners capture
+pre-30% **0.5826** (n=260) → post-50% **0.5603** (n=95); jup-scope 0.6443 (n=75) → 0.5878 (n=16)
+— the 11-25 loosening moved capture the expected (worse) way, matching the CEO's own #17098 trigger.
+
+## RUN #341 OTHER FINDINGS
+- **CHOP MANDATE**: never-armed share of gross loss 7d **96.6%** ≥92 **BREACHED again** (14d 95.8 / 30d 97.3) — disposition UNCHANGED, route CLOSED, owners 12-05 exitstack leg2 + 12-12 prearm. NO new gate.
+- **7d exit families**: profit-monster-trail 66T 95.5% **+2.47** || atr_sl 13T 0% −1.90 + hard_max 13T 0% −1.46 + hard_sl −0.54 + manual_sl −0.43 = **TRAIL-OR-NOTHING** (30d: −8.79 / −6.05 / −4.34 vs trail +7.59).
+- **manual_sl_hit 30d 31T 0% −4.34 = 100% single-token BTC ai-trader** — CEO domain, 11th flag.
+- **AUTOPSY 48h** (adverse-first, selfcheck rc=0): n=11 = 0/11/0 NEVER → **wrong-side refuted ~171st** (#61 p=0.116, #84 t=−0.04). 24h's 9 losers = never-armed chop class (FOGO pump-chain+ 3T −0.37 token-specific) + 2 armed-and-still-lost (trail giveback, cheap by design).
+- **KILL SCREEN 1, DO NOT KILL**: bb-squeeze+ LONG 15T 46.7% net −0.32 — owned by the 12-05 rsi-reband disposition; 8 losers avg mfe 0.160/mae 0.575 vs 7 winners mfe 0.586/mae 0.302 = chop entry, not a stop problem.
+- **atr-trend KILL trajectory (12-06)**: net limb FAIL x3 — 7d 36T −0.60 / 14d 64T −1.20 / 30d 113T −2.09. Default KILL + 24h CEO clock. NORMAL cells only positives.
+- **JOIN MANDATE**: contrarian re-ran **04:30:43Z** — flip **46.4%** n=3865 = blanket DO-NOT; pc- 101W/69L 59.4% **identical to 00:31Z (0 new rows)** → two-refresh confirmation earns no independent sample → HOLDS stands. floor re-ran 04:31Z n=2987 PASS / 30d same-sign FAIL = CLOSED stands. shadow_trader 04:32Z pm_trail +28,510 vs hard_max −37,320 = trail-or-nothing, WRONG-SIDE table EMPTY.
+- **SOURCE TABLE CORRECTED**: wyckoff is **RETIRED** (`.retired-2026-10-31`), not PENDING — 3 of 6 shadow sources dead; contrarian + floor still have **no systemd producer**.
+- **AMPLIFY**: 0 NEW — all 5 n≥10 net-of-fee>0 30d cells claimed; early n=5..9 tier EMPTY; formal weekly 12-07; Flip-KPI 0 (stated).
+- **CREATIVE x3**: two-intervention split as a standing join rule (shipped in code) · CEO_PROTECTED registry-note vs git-value drift detector · publish capture ratio as a weekly CEO KPI.
+- **SESSION BRAIN** 9 run-derived queries / 9 hits / relevance mediocre 0.82–1.10 — prior art gated by `creative_improvements.json` + `changes_log.json` greps (the #324 rule).
+- **LAST-RUN VERIFY #340 ALL PASS**: constants EMPTY · lock absent · protected 16/16 · size 0.25x file truth · contrarian mandate HELD · recovery rc=0 · registry 1 pending (continuum 12:00Z today, early read CLEAN #336) · production Tracebacks today 0 (the 2 in trade-watchdog.log are session-ad-hoc) · **win_capture producer ADDRESSED**.
 
 ## NEXT DEADLINES
-**12-04 12:00Z** CONTINUUM formal review (checkpoint pending, early read CLEAN #336) · **12-05** batch of 7 → now 5 remain (jup-short-walk, bbsqueeze-reband, structure-flip, longbypass-reconcile, manualsl-giveback-census; rr/zscore SERVED #340) · **12-06** atr-trend KILL/PROMOTE (early: FAIL net x3) + winner-side-protection + be-arm-peak + atrws-cf + gatesearm-clonehunt · **12-07** kill-line n=10 + vbo + FORMAL WEEKLY AMPLIFY · 12-12 prearm-deadline-20m · 12-15 pc+ re-add
+**12-04 12:00Z** CONTINUUM formal review (checkpoint pending) · **12-05** batch of 5 (jup-short-walk,
+bbsqueeze-reband, structure-flip, longbypass-reconcile, manualsl-giveback-census) · **12-06**
+atr-trend KILL/PROMOTE (early: FAIL net x3) + winner-side-protection + be-arm-peak + atrws-cf +
+gatesearm-clonehunt · **12-07** kill-line n=10 + vbo + FORMAL WEEKLY AMPLIFY · 12-12 prearm-20m ·
+12-15 pc+ re-add · **12-19** win-side-capture-shadow verdict (bars 2/4 today)
 
 ## CEO OWED
-**atr-trend KILL trajectory heads-up (12-06)** · kill-line n=10 ruling 12-07 · fee/size decision (0.25x ~92% eaten by HL_MIN) · win_capture producer (7th) · slippage BUILD #1 · hotset-pin trial-flip
+**atr-trend KILL heads-up (12-06)** · kill-line n=10 (12-07) · fee/size decision (0.25x ~92% eaten by
+HL_MIN) · win_capture producer **CLEARED** — remaining item = the `MFE_EXIT_SIGNALS` scope question
+(still `('jup_yolo',)`) if a global capture number is wanted · **DOC DRIFT** at
+hermes_constants.py:2206/2208 + protected registry note :3489 (needs sign-off, inside
+CEO_PROTECTED_FLAGS) · slippage BUILD #1 · hotset-pin trial-flip
