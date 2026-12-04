@@ -39478,3 +39478,37 @@ BY: auto_1hr
 - 7d -$0.41 / 14d -$2.47 still negative
 - storm-confl-waiver entry ABSENT from shadow_disposition.json (drift persists)
 BY: auto_1hr
+
+## [2026-12-04 02:56 UTC] Hourly Analysis
+
+**Storm:** 🌩️ STORM (window-min -1.98% / at-run -1.72%, dump limb both) — packet emitted
+
+**Trades:** 0 closed last hour | 24h 27 closed (17W 10L) | 0 open
+**PnL NET:** hour $0.00 | 24h NET +$0.36 (gross +$0.66, fees $0.30, payoff 0.80, WR 63.0%) | 7d NET -$0.41 (120T) | 14d NET -$2.68 (247T) | **size-reduce: 0.25x (file truth)**
+
+**Storm packet:**
+- blocked 235 in 2h: stale-merge 122, hotset-fallout 38, rr-engine 18, compaction 15, confluence 12, short-rsi-floor 8, pump-chain-rsi-max 8, vol-gate 6, others 16
+- true-starvation 33 RSI>=35 (first-fire-per-token, walked 33/33) | counterfactual $-2.84 (touch 29/33) NEGATIVE | split LONG $-4.13/25 vs SHORT $+1.30/8
+- waiver: constants SHADOW=True ENFORCE=False; storm-confl-waiver entry ABSENT from shadow_disposition.json — audit-only, no streak bookkeeping
+
+**Changes:**
+- None.
+
+**No Change Needed:**
+- Boost: btc-pump-rider+ 6T 100% net +$0.23 meets bar, BUT only 1/6 trades closed post-v4 boost — re-boost would double-count the pre-boost sample. Held for real post-boost evidence. pump-chain+ 8T 50% net +$0.01 fails WR bar.
+- Kill policy: no 0%-WR n>=3 signal (0 trades last hour)
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/27 (7.4%) — under 40%, tpsl fine; profit-monster-trail 12T net +0.31 dominant
+- Entry quality: winners avg MAE 0.283% (<0.5%) — clean entries
+- Frequency: 0/hr — under 20
+- Arm rate: armed 20/27 (85.0% WR, net +$1.65); unarmed 7/27 = 25.9% share (below 70%) WR 0% net -$1.30 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=66.7% n=45 armed_net=+2.01; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- No 3h negative streak → no size action; regime not NEUTRAL + already 0.25x
+- Signal flow last hour: 79 EXPIRED / 31 SKIPPED / 16 PENDING / 3 FAILED / 2 APPROVED (stale-merge 26, hotset-fallout 20 dominate)
+
+**Open Questions:**
+- counterfactual $-2.84 — first NEGATIVE storm window since 12-03 17:57 (was +5 positive streak), flag for brain_auditor
+- volume-buildup- 4T 50% net -$0.25 worst 24h cell — n<20 in every regime, no regime-kill bar
+- 7d -$0.41 / 14d -$2.68 still negative
+- storm-confl-waiver entry ABSENT from shadow_disposition.json (drift persists)
+BY: auto_1hr
