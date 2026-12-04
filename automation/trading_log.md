@@ -40035,3 +40035,11 @@ BY: auto_1hr
 - 7d -$0.74 / 14d -$3.14 still negative
 - disposition drift persists (prior runs)
 BY: auto_1hr
+
+### [2026-12-04] — Bug Fix: S1 gate placement (post-change bug_hunter on B1/B3/S1)
+- **Symptom:** Latent (S1_ENFORCED=False): with the S1 anti-bounce gate enforced, a deferred rung would be stuck in `pending_orders_state.json` as `triggered` — burned by the monitor BEFORE the gate runs — so it never retries (15-min ORPHANED alert instead), contradicting the gate's "state untouched → retries next cycle".
+- **Root cause:** `_s1_gate` was called in `_execute_pending_order_impl`; both callers run `_monitor_pending_orders_impl` first, which persists the one-shot `triggered` burn at steer-emit time. Every other soft-defer (rip-climax, momentum, heat) sits inside the monitor before that burn; S1 was the only defer after it.
+- **Fix:** moved the gate call to the top of the monitor's final `if crossed:` block (before the serial claim + burn); removed from the exec impl. Single call site → shadow-log volume unchanged.
+- **Files:** scripts/trade_watchdog.py; analysis/test_s1_anti_bounce.py (section F, pre-fix FAIL → post-fix PASS); test_b1_leg_freeze.py (run C revert toggle); test_b3_fill_context.py (NULL/0/no-candle edges)
+- **Verification:** pre-fix real-code demo (cycle 2 = 0 steers, state 'triggered'); post-fix state stays 'retested' + retries; full battery 7/7 PASS
+- **Tracker:** BUG-118

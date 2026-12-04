@@ -2072,6 +2072,24 @@
       "root_cause": "2026-08-21 'amount is MARGIN' fix made amount x leverage the fallback, but amount_usdt IS the notional on this book (measured: hl_notional/amount = 1.0 or 0.9, ZERO rows at 3/5/10).",
       "found_by": "agent-8 BUG-099 residue fix 2026-11-22 (skipped as pnl-math, out of fee-task gates)",
       "fix": "replace fallback with COALESCE(hl_notional_usdt, amount_usdt) in the PnL path too \u2014 pnl math change, needs own gates + verification against hype_realized_pnl_usdt before/after."
+    },
+    {
+      "id": "BUG-118",
+      "title": "S1 gate called in exec path AFTER the monitor one-shot 'triggered' burn \u2014 an enforced defer orphans the rung instead of retrying it",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "files": [
+        "scripts/trade_watchdog.py"
+      ],
+      "symptom": "Latent (S1_ENFORCED=False today): on the planned enforce flip, every S1-deferred rung would be written to pending_orders_state.json as 'triggered' by the monitor before the gate runs. 'triggered' is terminal \u2014 the monitor skips it forever and raises a 15-min ORPHANED ORDER alert telling the CEO to delete the state entry. The rung never retries, contradicting the gate docstring (\"state untouched \u2192 the rung retries next cycle, back at the break\").",
+      "root_cause": "_s1_gate was called in _execute_pending_order_impl, but the one-shot burn happens earlier: _monitor_pending_orders_impl writes state[oid]={'status':'triggered'} at steer-emit time (trade_watchdog.py, final `if crossed:` block) and both callers (pipeline pending_order_monitor + execute_safe_actions) run the monitor BEFORE exec, in separate lock holds. Every other soft-defer (rip-climax, momentum, heat, add-gates) lives inside the monitor BEFORE that burn; S1 was the first defer placed after it.",
+      "fix": "Moved the gate call to the top of the monitor's final `if crossed:` block (before the serial claim and before the 'triggered' burn); removed the call from _execute_pending_order_impl. Same evaluation set (only would-fill rungs reach it), single call site so shadow-log volume is unchanged, deferred rung does not consume the serial one-per-cycle slot.",
+      "verified_by": "bug_hunter 2026-12-04: pre-fix real-code demo (monitor cycle 1 burns 'triggered', exec returns \"s1 defer\", cycle 2 emits 0 steers = never retries); analysis/test_s1_anti_bounce.py section F added (enforced \u21d2 state stays 'retested', no steer; shadow control \u21d2 steer + burn), FAILS pre-fix, PASSES post-fix. Full battery 7/7.",
+      "date_found": "2026-12-04",
+      "date_fixed": "2026-12-04",
+      "found_by": "bug-hunter",
+      "git_commit": null,
+      "related_bugs": []
     }
   ],
   "schema": {

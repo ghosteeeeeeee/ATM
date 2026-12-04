@@ -66,6 +66,29 @@ def main():
         assert meta2.get('rsi_14') == 29.08, f"merge clobbered rsi_14: {meta2}"
         assert meta2.get('fc_relevels') == 2, f"second stamp lost: {meta2}"
 
+        # edge 1 — a coin with NO candle rows: fc_relevels only, no crash
+        cur.execute("UPDATE trades SET _signal_metadata = NULL WHERE id=%s",
+                    (TMP_ID,))
+        conn.commit()
+        tw._stamp_fill_context(TMP_ID, {'coin': 'ZZZNOCANDLE',
+                                        'direction': 'short', 'note': 'x'})
+        meta3 = _meta(cur)
+        assert meta3 == {'fc_relevels': 0}, \
+            f"no-candle coin must collapse to fc_relevels only: {meta3}"
+
+        # edge 2 — entry_price NULL → early return: no stamp, no crash
+        cur.execute("UPDATE trades SET _signal_metadata = NULL, entry_price = NULL "
+                    "WHERE id=%s", (TMP_ID,))
+        conn.commit()
+        tw._stamp_fill_context(TMP_ID, ORDER)
+        assert _meta(cur) is None, f"NULL entry_price must skip the stamp: {_meta(cur)}"
+
+        # edge 3 — entry_price 0 → fail-open: exception swallowed, no partial write
+        cur.execute("UPDATE trades SET entry_price = 0 WHERE id=%s", (TMP_ID,))
+        conn.commit()
+        tw._stamp_fill_context(TMP_ID, ORDER)
+        assert _meta(cur) is None, f"px=0 must not write a partial stamp: {_meta(cur)}"
+
         print("B3 fill-context: PASS —",
               json.dumps({k: v for k, v in meta2.items() if k.startswith('fc_')}))
     finally:

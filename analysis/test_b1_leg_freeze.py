@@ -80,12 +80,30 @@ def main():
         f"B(control): long re-level did NOT fire → {b_by['t-long']['trigger_price']}"
     assert any("§17 re-level" in m for m in b_logs), "B: no re-level log"
 
+    # C — revert path: BAND_FREEZE_ON_LEG=False with the SAME leg active
+    # must behave exactly as before the feature (pre-pass still re-levels)
+    import hermes_constants as _hc
+    _orig_frz = _hc.BAND_FREEZE_ON_LEG
+    _hc.BAND_FREEZE_ON_LEG = False
+    try:
+        c_by, c_logs = _run("down")
+    finally:
+        _hc.BAND_FREEZE_ON_LEG = _orig_frz
+    assert c_by["t-short"]["trigger_price"] != 57000, \
+        "C(revert): toggle OFF but the short re-level did not fire"
+    assert c_by["t-long"]["trigger_price"] != 62400, \
+        "C(revert): toggle OFF but the long re-level did not fire"
+    assert any("§17 re-level" in m for m in c_logs), "C(revert): no re-level log"
+    assert not any("B1 leg-freeze" in m for m in c_logs), \
+        "C(revert): freeze still logged with the toggle OFF"
+
     after = os.stat(real_cfg)
     assert (before.st_mtime_ns, before.st_size) == (after.st_mtime_ns, after.st_size), \
         "the real config was written — a patch leaked"
 
     print("B1 leg-freeze: PASS — both anchors frozen during a leg; "
-          "the control re-level still fires without one")
+          "the control re-level still fires without one; the OFF "
+          "toggle restores the pre-B1 behavior")
 
 
 if __name__ == "__main__":

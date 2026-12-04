@@ -2200,6 +2200,16 @@ def _monitor_pending_orders_impl(btc_price):
                             f"netting: stay-in doctrine)", "INFO")
                         continue
             if crossed:
+                # S1 ANTI-BOUNCE (bug_hunter): the gate MUST sit here —
+                # BEFORE the one-shot 'triggered' burn below. That burn
+                # is terminal (the monitor skips 'triggered' forever,
+                # then raises a 15-min orphan alert), so a defer after
+                # it would kill the rung instead of deferring it. Here
+                # state stays untouched → the rung retries next cycle,
+                # back at the break. Before the serial claim too: a
+                # deferred rung must not consume the one-per-cycle slot.
+                if _s1_gate(order) is not None:
+                    continue
                 if order.get("serial") is True:
                     # ONE serial rung per cycle (ladder integrity: with all
                     # rungs crossed while flat, emission must still be
@@ -2467,9 +2477,6 @@ def _execute_pending_order_impl(order):
                 "auto_executed": False,
                 "hl_result": f"skipped: already {_prev.get('status')}"}
     state = _pre_state                    # same lock hold → use for the write
-    _s1d = _s1_gate(order)                # S1 anti-bounce (shadow): None → proceed
-    if _s1d is not None:
-        return _s1d
     try:
         # Cmd build INSIDE try — a KeyError on a bad payload must mark the
         # order error, not escape to the caller (bug_hunter LOW).
