@@ -1,187 +1,235 @@
 {
-  "timestamp": "2026-12-03T20:51:37Z",
-  "run": 339,
+  "timestamp": "2026-12-04T00:57:18Z",
+  "run": 340,
   "session_brain_stats": {
     "queries": 15,
+    "hits": 44,
     "cited": 5,
-    "quality": "mediocre — atr-trend/FOGO/bb-squeeze hits usable; several 0-hit queries (unarmed-momentum, storm-waiver, expectancy-screen, atr-trend-dec-adjudication = no prior art)",
-    "notes": "native kwargs (since_days, chunk_types); batch timeouts on 2 queries retried"
+    "quality": "mediocre (scores 0.89-1.15, many copy_trader noise hits)"
   },
   "questions_asked": [
     {
-      "question": "what did we say about atr-trend-accel kill trajectory",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "have we tried widening atr_sl_hit stop before",
-      "results_found": 5,
+      "question": "what did we say about atr-trend kill adjudication",
+      "results_found": 4,
       "cited": true
     },
     {
-      "question": "have we tried blocking atr-trend HIGH EXTREME regime",
+      "question": "bb-squeeze trail_arm_timeout exits reband",
       "results_found": 3,
       "cited": true
     },
     {
-      "question": "have we tried blacklisting FOGO token",
-      "results_found": 5,
+      "question": "manual_sl giveback ai-trader exits",
+      "results_found": 3,
+      "cited": false
+    },
+    {
+      "question": "rr-engine short relax gates",
+      "results_found": 3,
       "cited": true
     },
     {
-      "question": "bb-squeeze long entry filter proposal",
-      "results_found": 5,
+      "question": "continuum block removal shadow first",
+      "results_found": 3,
+      "cited": false
+    },
+    {
+      "question": "atr-trend accel disable kill normal only",
+      "results_found": 3,
       "cited": true
     },
     {
-      "question": "why trades never arm momentum no follow through",
-      "results_found": 0,
+      "question": "what did we say about FOGO signal losses",
+      "results_found": 3,
       "cited": false
     },
     {
-      "question": "storm conflation waiver RSI counterfactual",
-      "results_found": 0,
+      "question": "volume-buildup short losses hard_max",
+      "results_found": 3,
       "cited": false
     },
     {
-      "question": "expectancy screen WR high net negative",
-      "results_found": 5,
+      "question": "have we tried momentum filter to avoid chop entries",
+      "results_found": 2,
       "cited": true
-    },
-    {
-      "question": "atr-trend kill adjudication December",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "FOGO token specific losses blacklist",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "win_capture producer missing",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "continuum removal review",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "size reduce 0.25x r2 tier fees",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "bb-squeeze+ exits what happened",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "never armed feeder leaderboard",
-      "results_found": 5,
-      "cited": false
     }
   ],
   "trade_summary_24h": {
-    "closed": "27T WR 63.0% gross +0.70 net-after-fees ~+0.39 (auto_1hr 19:54)",
-    "windows_gross_basis": {
-      "24h": "27T 63.0% +0.70",
-      "7d": "116T 60.3% +0.03",
-      "14d": "242T 58.3% +0.20",
-      "30d": "482T 53.7% -1.94"
-    },
-    "windows_net_fee_basis_auto1hr": {
-      "7d": "-1.26",
-      "14d": "-2.78"
-    },
-    "trail_vs_never_7d": "trail_family 76T 89.5% +4.53 vs other 40T 5.0% -4.50 (bleed 100% never-armed)",
-    "trail_vs_never_14d": "trail_family 161T 83.2% +8.17 vs other 81T 8.6% -7.97",
-    "open_trades": 0,
-    "regime": "btc_15m SHORT_BIAS, btc_4h SHORT_BIAS, continuum BELOW, vol NORMAL, market_phase DECLINING, velocity FAST"
+    "n": 29,
+    "wr": 65.5,
+    "gross": 0.87,
+    "fees": 0.333,
+    "net": 0.54,
+    "green": true,
+    "by_signal_top": "btc-pump-rider+ LONG 6T 100% +0.29 | pump-chain+ LONG 8T 50% +0.08 | volume-buildup- SHORT 4T 50% -0.21 | ai-trader-auto SHORT 2T 50% +0.54",
+    "losers": "10T, 9/10 in EXTREME regime, biggest = BTC ai-trader-auto SHORT -0.40 manual_sl (MAE 3.55); FOGO cluster 3T -0.36 pump-chain+ LONG (7d FOGO n=6 -0.10 = noise)",
+    "windows_fee_basis": {
+      "7d": "118T 62.7% gross +0.87 fees 1.294 NET -0.42",
+      "14d": "247T 58.7% gross +0.48 fees 3.093 NET -2.61",
+      "30d": "474T 54.9% gross -1.31 fees 6.451 NET -7.76"
+    }
   },
   "shadow_analysis": {
-    "contrarian_join": "REFRESHED 2026-12-03T20:31Z (mandate). flip_wr 47.6% n=3762 decided (1783W/1961L/18S). pump-chain- 101W/69L; btc-pump-rider+ 1892L/1682W heterogeneous chi2 p=1.7e-43. Demote/hold per-signal — no blanket flip.",
-    "oscillator": "FROZEN+ARCHIVED fossil — not cited",
-    "wyckoff": "345 rows PENDING JOIN — not usable",
-    "floor_admit": "join shipped; COLLECT to 11-15 per disposition",
-    "rr_shadow": "ORPHANED — do not cite",
-    "shadow_trader_report": "179,926 signals. Gates justified: CONFLUENCE-EXPIRY 21,357 @46% avg -0.13; COMBO-STALE 12,994 @46%. Exit A/B: pm_trail +28,046 (WR100%) vs hard_max -36,637 (0%) vs rr_engine -13,750 vs cut_loser -2,473 — trail-or-nothing. HML sweep: lev=5 -1.00% cut n=8650 avg -0.94 still worst band.",
-    "dead_signals_shadow": "ema300-breakthrough+ 32T 12.5%; tl-bounce+2 47T 17%; grind-breakout+ peak-buyer giveback +2.44pp (n=24) — shadow-only, not live",
-    "overall": "contrarian join + shadow_trader report USED; oscillator/wyckoff/rr not usable"
+    "contrarian": "JOIN RE-RAN 00:31Z (mandate): overall flip 47.2% n=3820 decided (1793W/2009L/18S) = blanket flip loses. pump-chain- 101W/69L/10S = 59.4% n=170 — CROSSES the 58 re-promote bar on this refresh but n halved (was 352) and Nov readings oscillated 54-67 → WATCH only, two-refresh confirmation pre-registered, no CEO packet. rider 46.6% n=3632 do-NOT, het p=4.7e-42 per-token. DEMOTE HOLDS.",
+    "oscillator": "FROZEN (archived 2026-10-27 fossil) — not answerable",
+    "wyckoff": "PENDING JOIN, no outcome column — not answerable",
+    "floor_admit": "FINAL NO-SHIP closed #264 — not re-opened",
+    "rr_shadow": "ORPHANED (no producer, 24d+ stale) — not answerable",
+    "shadow_trader": "FRESH 00:34Z: pm_trail +28,278 (n=74,380) vs hard_max -36,984 (n=38,705) vs rr_engine -13,755 = TRAIL-OR-NOTHING. Every top gate avg-negative (COMBO-STALE 46% -0.17, CTX-GATE 50% -0.11, CONFLUENCE 54% -0.11) = gates earning keep. trail_arm_timeout n=1,990 WR 52.5% avg -0.13.",
+    "floor": "join mtime 12-02, route CLOSED",
+    "overall": "3/6 answerable (contrarian, shadow_trader, live PG). oscillator/wyckoff/rr dead. Contrarian is the only decision-relevant join."
   },
   "drift_findings": [
-    "NONE on constants: hermes_constants.py EMPTY git diff, session lock absent, CEO_PROTECTED present",
-    "auto_1hr 13:56-18:56 claimed storm-confl-waiver ABSENT from shadow_disposition — VERIFIED PRESENT this run (id=storm-confl-waiver); claim was stale/false",
-    "win_capture producer STILL MISSING (6th, overdue since 11-25) — no file, no timer (hermes-study-winning-combos is a different job)",
-    "size-reduce 0.25x r2_tier file truth unchanged since 11-23"
-  ],
-  "recurring_problems": [
-    "Never-armed bleed: 100% of 7d dollar bleed from non-trail exits (40T -4.50) — 117th+ consecutive confirmation",
-    "atr-trend family expectancy-negative despite WR>58%: 14d both directions on expectancy kill screen (atr-trend+ 32T 59.4% -0.22; atr-trend- 34T 64.7% -0.07)",
-    "atr_sl_hit 7d 15T 0% -2.07 still #1 exit bleed (hard_max 14T 0% -1.50 #2)",
-    "FOGO pump-chain+ token drag 5T 40% -0.30 14d post weight-boost (n<20 monitor)"
-  ],
-  "missing_implementations": [
-    "win_capture producer (recurring, 6th miss)",
-    "Expectancy kill screen (WR>=50 net<0) not yet a standing automated screen — manual this run found atr-trend only"
-  ],
-  "creative_improvements": [
     {
-      "date": "2026-12-03T20:51:37Z",
-      "idea": "atr-trend NORMAL-only re-enable path drafted BEFORE 12-06 KILL fires",
-      "rationale": "30d cells: NORMAL LONG 11T +0.21 / NORMAL SHORT 26T +0.21 vs HIGH -0.51 / EXTREME -0.83. Net limb fails all windows so default is KILL, but NORMAL edge is real (fk of H+E block = 64.7% so cannot ship admission block now). Pre-writing ATR_TREND_* NORMAL-gated re-enable spec avoids losing the winner cells if CEO wants a scoped re-add later.",
-      "expected_impact": "Preserves +0.42/30d NORMAL edge if family killed 12-06; zero behavior now",
-      "category": "exit/admission design",
-      "status": "suggested",
-      "risk": "low"
+      "item": "pc- flip-WR 59.4% crosses 58 bar on one refresh with n halved 352->170",
+      "severity": "WATCH",
+      "action": "two-refresh confirmation pre-registered (creative #2); demote holds; no CEO packet"
     },
     {
-      "date": "2026-12-03T20:51:37Z",
-      "idea": "trail_arm_timeout giveback census folded into 12-05 manual_sl census (BANANA-class: MFE>=0.40 close never-armed)",
-      "rationale": "BANANA pump-chain+ -0.03 with MFE 0.505 trail_arm_timeout; bb-squeeze+ 14d bleed is 7x trail_arm_timeout -0.27. Same class as #338 timeout census suggestion — quantify $ given back when trail never arms despite MFE.",
-      "expected_impact": "Measures whether arm timeout is too slow OR entries lack follow-through; informs 12-05 batch",
-      "category": "exit quality",
-      "status": "suggested",
-      "risk": "low"
+      "item": "win_capture producer STILL MISSING (7th flag, overdue 11-25)",
+      "severity": "LOW",
+      "action": "owner main-session; restated"
+    },
+    {
+      "item": "atr-trend KILL trajectory (deadline 12-06): 7d 36T 63.9% -0.25 / 14d 66T 62.1% -0.29 / 30d 113T 60.2% -0.92 — net limb FAIL x3, same as #338/#339",
+      "severity": "HIGH (deadline in 2d)",
+      "action": "default KILL + 24h CEO clock at 12-06; NORMAL-only re-enable path pre-draft stands (NORMAL cells +0.21/+0.21)"
     }
   ],
+  "recurring_problems": [
+    "chop-bleed never-armed dollar share: 7d 96.6% / 14d 95.8% / 30d 97.3% ALL >=92 BREACHED (disposition UNCHANGED — route CLOSED, owners 12-05 exitstack leg2 + 12-12 prearm)",
+    "fee drag: 30d fees 6.45 vs gross -1.31 = net -7.76; 7d gross +0.87 -> net -0.42. HL_MIN floor eats size-reduce 0.25x (CEO fee/size decision still owed)",
+    "armed vs never owns the book: 7d ARMED 81T 88.9% +4.88 vs NEVER 37T 5.4% -4.01; 14d 149T 89.3% +8.37 vs 100T 14.0% -7.75"
+  ],
+  "missing_implementations": [
+    "gate_relax_bar does not print realized-basis net — every relax read needs a hand-rolled follow-on join (shipped today as evidence; automate next)",
+    "win_capture producer (7th flag)",
+    "durable WOULD-BLOCK jsonl at SHADOW-REMOVAL log() sites (creative #336, rotation gap)"
+  ],
+  "losing_trade_autopsy_48h": {
+    "method": "recovery_replay adverse-first, selfcheck exit=0",
+    "n": 11,
+    "never_adverse": 0,
+    "recovered_after_adverse": 11,
+    "never_traded_back": 0,
+    "verdict": "WRONG-SIDE REFUTED ~170th consecutive (#61 p=0.116, #84 t=-0.04)",
+    "clusters": "24h losers all small (-0.01..-0.40); 9/10 EXTREME (rejected-with-data: 7d EXTREME +0.63); FOGO pump-chain+ 3T -0.36 (n=6 7d = monitor); BTC ai-trader-auto SHORT -0.40 manual_sl MAE 3.55 (CEO domain)"
+  },
+  "deep_dive_sub50": [
+    {
+      "signal": "bb-squeeze+",
+      "n14": 15,
+      "wr": 46.7,
+      "net": -0.16,
+      "root": "trail_arm_timeout 7T -0.27 (avg mfe 0.10 never armed)",
+      "owner": "12-05 amplify-bbsqueeze-module-rsi-reband + timeout giveback census",
+      "prior_art": "[copy_trader 2026-11-05] trail-arm-timeout continue for LONGs skips block"
+    },
+    {
+      "signal": "ai-trader-pending",
+      "n14": 18,
+      "wr": 38.9,
+      "net": -0.14,
+      "root": "manual_sl_hit 9T -1.07",
+      "owner": "12-05 eval-manualsl-giveback-census + CEO domain",
+      "prior_art": "manual_sl_hit 0% family flagged 10+ runs"
+    },
+    {
+      "signal": "volume-buildup- SHORT",
+      "n14": 4,
+      "wr": 50.0,
+      "net": -0.21,
+      "root": "hard_max 2T never armed (mfe 0.05/0.36)",
+      "owner": "n<20 MONITOR",
+      "prior_art": "none new"
+    }
+  ],
+  "expectancy_screen_14d": "WR>=50 net<0 n>=10 = atr-trend+ (32T 59.4% -0.22) + atr-trend- (34T 64.7% -0.07) ONLY — owned by 12-06 KILL adjudication",
+  "amplify_light": {
+    "new_proposals": 0,
+    "why_not": "formal weekly 12-07 (amplify-why-not-2026-12-02 open). Ranked 30d n>=10 net>0 cells: rider EXTREME LONG +0.77 net VALIDATED/claimed (14d 22T 90.9% +1.27 accelerating), ai-trader-pending NORMAL SHORT +0.56 claimed, jup NORMAL LONG +0.57 claimed, pump-chain EXTREME +0.09 watch 12-15, atr-trend+ NORMAL +0.10 below +0.25 bar, atr-trend- NORMAL -0.04 fee-negative, jup HIGH both fee-negative, bb-squeeze NORMAL -0.08 fee-negative. jup NORMAL SHORT 30d +0.11 net but 7d/14d net-negative (sign not robust) = no emit.",
+    "flip_kpi": "0 conversions this week (stated; formal 12-07)"
+  },
   "config_changes_applied": [],
   "changes_from_last_run": [
-    "#338 atr-trend-accel early-read attachment: VERIFIED trajectory unchanged — net still FAIL 7d/14d/30d; disposition notes already carry early read; fresh numbers appended this run",
-    "#338 chase-move/arm-timeout/momentum: no new data contradicting; arm-timeout pre-reg still MONITOR per prior",
-    "#337/#336 verify items re-checked: session lock absent ✓ constants EMPTY ✓ protected present ✓ size-reduce 0.25x ✓ continuum checkpoint pending 12-04 ✓ recovery selfcheck path used ✓"
+    {
+      "run": 339,
+      "change": "0 config changes; atr-trend early-read appended to disposition",
+      "verified": "trajectory unchanged FAIL x3; early read still accurate"
+    },
+    {
+      "run": 339,
+      "change": "creatives: NORMAL-only re-enable path + timeout giveback census -> 12-05",
+      "verified": "both still queued, not yet due"
+    },
+    {
+      "run": 338,
+      "change": "expectancy kill screen creative",
+      "verified": "ran this run: atr-trend only (works)"
+    },
+    {
+      "flag": "win_capture producer",
+      "status": "STILL MISSING 7th flag overdue 11-25"
+    }
   ],
+  "dispositions_serviced_early": [
+    "rr-engine-short-relax-remeasure -> done NO CHANGE (fwd PASS all windows, realized net-of-fee -0.64 = limb v FAIL)",
+    "zscore-long-gate-deadcode -> done NO CHANGE (limb a both anchors p>=0.05; 7d band net +0.38 kill-condition)"
+  ],
+  "creative_improvements": [
+    "dual-basis collapse ratio on every gate-relax read (RR 0.9%)",
+    "two-refresh confirmation for contrarian re-promote",
+    "REJECTED-WITH-DATA: EXTREME entry gate (7d EXTREME +0.63)"
+  ],
+  "last_run_verify": {
+    "constants_empty_diff": true,
+    "session_lock": "absent",
+    "ceo_protected": "present (12 lines)",
+    "size_reduce": "0.25x file truth",
+    "mfe_cut": "False",
+    "contrarian_live": "False",
+    "prearm_shadow": "True",
+    "prearm_enforce": "False",
+    "winner_cell_size_mult": "1.0",
+    "recovery_selfcheck": "PASS rc=0",
+    "shadow_disposition_selfcheck": "n/a (served via atomic write)",
+    "pipeline_tracebacks_today": 0,
+    "continuum_checkpoint": "pending 12-04T12:00Z (not yet due)",
+    "win_capture": "STILL MISSING (7th)"
+  },
   "next_actions": [
-    "12-04 12:00Z continuum-removal-review checkpoint (already registered)",
-    "12-05 batch of 7 dispositions (exitstack leg2 headline, bb-squeeze+ tracked, amplify-* deadlines)",
-    "12-06 atr-trend-accel KILL/PROMOTE adjudication — EARLY: net FAIL all windows, default KILL + 24h CEO clock; attach this run's numbers",
-    "12-07 kill-line n=10 + FORMAL WEEKLY AMPLIFY",
-    "CEO owed: atr-trend KILL heads-up, win_capture producer (6th), fee/size 0.25x vs HL_MIN, slippage BUILD #1"
+    "12-04 12:00Z continuum-removal-review checkpoint (registered, pending)",
+    "12-05 batch of 7 remaining: jup-short-walk, bbsqueeze-reband, structure-flip, longbypass-reconcile, manualsl-giveback-census (+ rr/zscore SERVED this run)",
+    "12-06 atr-trend KILL/PROMOTE adjudication (early: FAIL net x3) + winner-side-protection + be-arm-peak + atrws-cf + gatesearm-clonehunt",
+    "12-07 kill-line n=10 + vbo + FORMAL WEEKLY AMPLIFY",
+    "12-12 prearm-deadline-20m",
+    "CEO owed: atr-trend KILL heads-up (12-06) · win_capture producer (7th) · fee/size (HL_MIN eats 0.25x) · slippage BUILD #1 · hotset-pin"
   ],
-  "losing_autopsy": {
-    "method": "recovery_replay adverse-first (selfcheck run via script; --hours flag invalid, used positional)",
-    "48h": "n=10: 0 never-adverse / 10 recovered / 0 NEVER → wrong-side refuted (~169th)",
-    "14d": "n=94: 17 never-adverse / 62 recovered / 15 NEVER (16.0% structural) — NEVER cluster: atr-trend- 6x, btc-pump-rider+ 2x, ai-trader-auto 2x",
-    "notes": "cites #61 p=0.116 and #84 t=-0.04 for wrong-side refutation; vacuous open-anchored method NOT used"
-  },
-  "signal_quality_deep_dive": {
-    "sub_50_n10_14d": "ai-trader-pending SHORT 11T 36.4% -0.25 (CEO-owned) · bb-squeeze+ LONG 15T 46.7% -0.16 (disposition 12-05; bleed = trail_arm_timeout 7T -0.27 not hard SL)",
-    "expectancy_screen_n15_wr50_netneg_14d": "atr-trend+ LONG 32T 59.4% -0.22 · atr-trend- SHORT 34T 64.7% -0.07 — both FAIL net limb of 12-06 bar",
-    "fo_go": "FOGO pump-chain+ 5T 40% -0.30 14d / 6T -0.43 30d — n<20, prior art calwndar 10-31 FOGO kill inversion context; MONITOR not ship",
-    "high_extreme_block_cf": "atr-trend H+E 30d n=76 net -1.34 would-save, but fk 44/68=64.7% > 20% bar → NOT SHIPPABLE"
-  },
-  "amplify_light": {
-    "formal_weekly_due": "2026-12-07",
-    "new_proposals_this_run": 0,
-    "why_not": "Ranked 30d n>=10 net>0 cells all owned/in-flight (ai-trader-pending NORMAL SHORT CEO, rider EXTREME LONG shipped, jup cells owned, atr-trend NORMAL cells blocked by family KILL trajectory pending 12-06). Flip-KPI: 0 conversions this run (base-rate). Formal weekly emits next 12-07.",
-    "in_flight_serviced": [
-      "fade-ctx-exempt",
-      "winner-cell-size-125",
-      "bb-squeeze-hml-entry-profile",
-      "eval-midband-long-4564",
-      "amplify-why-not-2026-12-02"
+  "citations": [
+    [
+      "Spec and backtest ATR-60 momentum signal",
+      "2026-11-06",
+      "atr_trend_accel build + multiplicity/winner's-curse caution — informs 12-06 KILL adjudication"
+    ],
+    [
+      "exit asymmetry",
+      "2026-10-31",
+      "RR_ENGINE_CONF_SHADOW hard-blocks at R:R<0.70 — RR-ENGINE relax second read context"
+    ],
+    [
+      "risk-budget decision",
+      "2026-10-21",
+      "CHOP/momentum filter prior art — momentum-block doctrine already exists"
+    ],
+    [
+      "yolo dash",
+      "2026-11-02",
+      "jup momentum classification vs CHOP filter + arm-threshold curves must walk full sweep"
+    ],
+    [
+      "copy_trader yolo liquidations",
+      "2026-11-05",
+      "trail-arm-timeout continue for LONGs skips block — bb-squeeze timeout exits context"
     ]
-  }
+  ]
 }

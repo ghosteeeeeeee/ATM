@@ -13380,5 +13380,32 @@
     "category": "exit quality",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-04T00:56:02Z",
+    "idea": "Dual-basis collapse ratio as mandatory reporting on every gate-relax read (realized-gross / fwd-basis; RR-engine read2 = 0.9%)",
+    "rationale": "gate_relax_bar reports fwd_4h +$11.57 PASS while the realized follow-on join nets -$0.64 after fees — a 115x overstatement that limb (iii) only caught because we ran the join by hand. Future relax reads must print both bases side-by-side or the fwd number will keep shipping vapor. Prior art: #284 dual-basis landmine, #260 would_pnl multi-count.",
+    "expected_impact": "Prevents shipping any gate relax that is fwd-positive/net-negative; zero trading behavior (reporting only)",
+    "category": "measurement hygiene",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-04T00:56:02Z",
+    "idea": "Two-refresh confirmation before waking CEO on contrarian re-promote (pc- flip-WR 59.4% n=170 crossed the 58 bar this refresh, but n halved from 352 and Nov readings oscillated 54-67)",
+    "rationale": "Single-refresh crossing has burned before: pc- was 60.6% PROMOTE-stands on 11-13 then 49.0% demote-vindicated on 11-14. Rolling joins move with window composition; require 2 consecutive refreshes >=58 with n>=150 before any CEO re-promote packet. Zero-code.",
+    "expected_impact": "Eliminates single-refresh false re-promotes; delays real re-promotes by one run (~4h)",
+    "category": "decision hygiene",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-04T00:56:02Z",
+    "idea": "REJECTED-WITH-DATA: EXTREME-regime entry gate (24h had 9/10 losers in EXTREME) — 7d EXTREME is actually +0.63 net at 65.9% WR over 41T",
+    "rationale": "The 24h loser concentration looked like an EXTREME problem until the 7d window was checked: EXTREME is the second-best regime this week (NORMAL +1.18, EXTREME +0.63, HIGH -0.76). Logged so no run re-derives a gate from a 24h snapshot. Sample 41T>=20, same-sign check done.",
+    "expected_impact": "None — prevents a wrong gate",
+    "category": "rejected-with-data",
+    "status": "rejected",
+    "risk": "low"
   }
 ]

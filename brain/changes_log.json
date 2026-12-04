@@ -5558,5 +5558,27 @@
     "after": "open entry, deadline 2026-12-15, default NO RE-ADD until 30d>=+0.50 n>=40",
     "rationale": "pc+ EXTREME LONG recovering post-#259 drop (7d +0.56/14d +0.51) but bar unmet; tracker prevents premature re-add and missed re-add",
     "impact": "None on live trading; measurement-only"
+  },
+  {
+    "timestamp": "2026-12-04T00:55:46Z",
+    "agent": "brain_auditor",
+    "change": "Served rr-engine-short-relax-remeasure NO CHANGE early (2nd read: fwd bars all PASS 7/14/30d but realized follow-on n=41 gross +0.10 FEES 0.74 NET -0.64 = limb v fee-aware FAIL, dual-basis 115x collapse)",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "open deadline 2026-12-05",
+    "after": "done NO CHANGE",
+    "rationale": "Pre-reg default fires; fwd +11.57 vaporized to -0.64 net-of-fee realized = #284 landmine",
+    "impact": "RR-ENGINE stays live; no relax proposal to CEO"
+  },
+  {
+    "timestamp": "2026-12-04T00:55:46Z",
+    "agent": "brain_auditor",
+    "change": "Served zscore-long-gate-deadcode NO CHANGE early (limb a: anchor1 p=0.137 + anchor2 p=0.307 both >=0.05 = window-noise; 7d band net +0.38 kill-condition tripped; dead decider_run branches left inert)",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "open deadline 2026-12-05",
+    "after": "done NO CHANGE",
+    "rationale": "Limb (a) closes entry; block not shipped; no zero-execution code delete in money path",
+    "impact": "z-midband cell stays unshipped; deadcode notice remains"
   }
 ]

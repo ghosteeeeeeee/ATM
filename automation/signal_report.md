@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-03 13:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-03 19:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,112 | **WR:** 51.8% | **PnL:** -122.71%
+- **Total trades (all time):** 4,122 | **WR:** 51.8% | **PnL:** -119.11%
 - **Date range:** 2026-07-29 → 2026-12-03
 
 ---
@@ -23,10 +23,11 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
+| volume-buildup- | SHORT | 4 | 50.0% | -1.85 | ENABLED | Needs more data |
 | bb-squeeze+ | LONG | 2 | 50.0% | -1.04 | ENABLED | Needs more data |
-| jup_yolo_mirrored | SHORT | 2 | 50.0% | -1.00 | ❓ | Needs more data |
-| volume-buildup- | SHORT | 2 | 50.0% | -0.72 | ENABLED | Needs more data |
-| pump-chain+ | LONG | 3 | 33.3% | +0.16 | ❓ | Needs more data |
+| jup_yolo_mirrored | SHORT | 2 | 50.0% | -0.79 | ❓ | Needs more data |
+| pump-chain+ | LONG | 8 | 50.0% | -0.28 | ❓ | Borderline |
+| ai-trader-auto | SHORT | 2 | 50.0% | +4.69 | ❓ | Needs more data |
 
 ---
 
@@ -44,10 +45,11 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] bb-squeeze+ LONG** — WR=50.0%, PnL=-1.04% over 2 trades. Monitor next cycle.
-2. **[WATCH] jup_yolo_mirrored SHORT** — WR=50.0%, PnL=-1.00% over 2 trades. Monitor next cycle.
-3. **[WATCH] volume-buildup- SHORT** — WR=50.0%, PnL=-0.72% over 2 trades. Monitor next cycle.
-4. **[WATCH] pump-chain+ LONG** — WR=33.3%, PnL=+0.16% over 3 trades. Monitor next cycle.
+1. **[WATCH] volume-buildup- SHORT** — WR=50.0%, PnL=-1.85% over 4 trades. Monitor next cycle.
+2. **[WATCH] bb-squeeze+ LONG** — WR=50.0%, PnL=-1.04% over 2 trades. Monitor next cycle.
+3. **[WATCH] jup_yolo_mirrored SHORT** — WR=50.0%, PnL=-0.79% over 2 trades. Monitor next cycle.
+4. **[WATCH] pump-chain+ LONG** — WR=50.0%, PnL=-0.28% over 8 trades. Monitor next cycle.
+5. **[WATCH] ai-trader-auto SHORT** — WR=50.0%, PnL=+4.69% over 2 trades. Monitor next cycle.
 
 ---
 
@@ -59,6 +61,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-03 | 9360e20 | signals: boost pump-chain+ weight 1.4->1.5 (24h 6T 66.7% net... |
 | 2026-12-01 | bd46fcc | automation: hourly analysis 2026-12-01 18:56 UTC — no config... |
 | 2026-11-30 | e3640da | auto_1hr: hourly analysis 2026-11-30 — no config change, 24h... |
 | 2026-11-30 | c477a77 | brain_auditor #321: 11-30 adjudications — rider EXTREME LONG... |

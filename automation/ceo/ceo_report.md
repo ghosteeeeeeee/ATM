@@ -2260,3 +2260,15 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 25T +1.29 72.0% | 7d 117T +0.97 63.2%
 ### Findings: clean — SHORTs not bleeding (24h 10T +0.72 70%, 7d 27T +0.40 63%); alerts only disk 91% WARN + pump-chain+ freq deviation
 ### Recommendation: none — watch disk usage (91%, 4th consecutive WARN) for the weekly deep run
+
+## CEO Status — 20261203T193856Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 27T +0.70 63.0% | 7d 116T +0.03 60.3%
+### Findings: clean — best signal 7d = pump-chain+ 15T +0.55 66.7% (jup_yolo_mirrored 18T 72.2% but 0.00 flat); only alert is disk 91% (4th consecutive WARN)
+### Recommendation: disk at 91% — weekly deep run should prune logs/DB snapshots before it hits 95%
+
+## CEO Status — 20261203T233856Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 30T +1.09 66.7% | 7d 118T +0.87 62.7%
+### Findings: clean — rotating Q (row 3, date-of-month 3 mod 14): SHORTs NOT bleeding — 7d 28T +0.17 64.3% vs LONG 90T +0.70 62.2%, 30d SHORT 187T +0.18; only alerts are disk 91% WARN (2x) + btc-pump-rider+ freq deviation 2.4x (n=6, watch)
+### Recommendation: disk at 91% for a 5th consecutive WARN — weekly deep run should prune logs/snapshots before 95%

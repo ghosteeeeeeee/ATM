@@ -2562,3 +2562,7 @@
 [2026-12-03 07:43 UTC] No signals with sufficient trades in 24h window
 [2026-12-03 13:43 UTC] === Signal Decay Detector (rapid-response) ===
 [2026-12-03 13:43 UTC] No signals with sufficient trades in 24h window
+[2026-12-03 19:43 UTC] === Signal Decay Detector (rapid-response) ===
+[2026-12-03 19:43 UTC]   🟢 OK: pump-chain+: 8 trades, 50.0% WR, PnL=-0.28
+[2026-12-03 19:43 UTC] Done. Rapid-disabled 0 signals.
+[2026-12-03 19:43 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)
