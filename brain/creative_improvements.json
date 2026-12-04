@@ -13434,5 +13434,35 @@
     "category": "observability",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-04T20:55:00Z",
+    "idea": "PLACEBO LIMB for every 1m-candle-walk counterfactual: run the same walk on a cohort where the treatment CANNOT apply (e.g. unarmed trades for an arm-conditional guard) and report its delta as the walk's systematic bias",
+    "rationale": "This run's manualsl census: unarmed contrast walk delta = +$0.70 over n=18 where delta MUST be 0 (exit reconstruction vs booked pnl). Prior art [calwndar 2026-10-31] measured walk-to-now at 10x overstatement on executed trades — walk bias is a known recurring class and no walk ships a bias number today. Bias-corrected manualsl cf +2.19 still passes its bar, so this run's conclusion is robust; the limb makes future walks honest by construction.",
+    "expected_impact": "Every future CF walk reports bias-adjusted net; catches inflated ships before the independent auditor",
+    "category": "measurement hygiene",
+    "status": "shipped-in-code",
+    "risk": "low",
+    "where": "applied inline in eval-manualsl-giveback-census outcome (evidence_note_343)"
+  },
+  {
+    "date": "2026-12-04T20:55:00Z",
+    "idea": "atr-trend SCOPED KILL (regime-gated) as the 12-06 alternative to blanket kill: keep NORMAL, disable EXTREME+HIGH+FLAT",
+    "rationale": "30d atr-trend NORMAL 37T +$0.42 64.9% vs non-NORMAL 79T -$1.42; blanket KILL (default, net FAIL x3) would also destroy the only positive cell. Scoped kill saves +$1.42/30d while keeping the NORMAL cell. fk = 46 non-NORMAL winners / $1.80 — BUT those winners sit inside a net-negative cohort (losses -3.22), so killing the cohort nets +1.42. One-variable, regime-axis only, no time blocks. Needs the 12-06 adjudication to choose scoped vs blanket vs keep.",
+    "expected_impact": "+1.42/30d saved vs blanket kill's +0 (kill saves nothing extra) while preserving NORMAL cell +0.42",
+    "category": "regime gate",
+    "status": "suggested",
+    "risk": "medium",
+    "where": "pre-computed for the 12-06 atr-trend KILL/PROMOTE disposition"
+  },
+  {
+    "date": "2026-12-04T20:55:00Z",
+    "idea": "Structure-fixed giveback cost as a standing CEO KPI: $/30d that dynamic_sl=False orders give back after arm (manual_sl armed cohort)",
+    "rationale": "The manualsl census measured +$2.19..2.89/30d as the price of the CEO's 2026-11-09 structure-fixed directive on ai-trader. That number was never measured before (atr_sl leg was, manual_sl leg wasn't and it's 3x bigger). Publishing it monthly lets the CEO re-trade the directive against a number instead of a vibe.",
+    "expected_impact": "CEO can re-evaluate structure-fixed vs giveback guard with a real $ figure",
+    "category": "CEO KPI",
+    "status": "suggested",
+    "risk": "low",
+    "where": "one SQL + walk, reuse evidence_note_343 method"
   }
 ]

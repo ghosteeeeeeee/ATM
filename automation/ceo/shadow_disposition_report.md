@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-04T13:05:55.692819+00:00
-registry: 180 entries (open=33)
+# Shadow disposition report — 2026-12-04T20:56:06.205654+00:00
+registry: 180 entries (open=32)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -173,7 +173,7 @@ registry: 180 entries (open=33)
 - OPEN amplify-prearm-deadline-20m-shadow: deadline=2026-12-12T00:00:00Z | (no parseable source)
 - OPEN monitor-r2v2-extreme-cell: deadline=2026-12-20T00:00:00Z | (no parseable source)
 - OPEN amplify-gatesearm-profile-clonehunt: deadline=2026-12-06T00:00:00Z | (no parseable source)
-- OPEN eval-manualsl-giveback-census: deadline=2026-12-05T00:00:00Z | (no parseable source)
+- DONE eval-manualsl-giveback-census: ? (2026-12-04T20:55:00+00:00)
 - OPEN atrws-block-counterfactual-read: deadline=2026-12-06T00:00:00Z | (no parseable source)
 - OPEN amplify-rider-extreme-clonehunt: deadline=2026-12-14T00:00:00Z | (no parseable source)
 - OPEN arm-addon-pyramid-shadow: deadline=2026-12-14T00:00:00Z | (no parseable source)

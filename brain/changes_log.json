@@ -5613,5 +5613,16 @@
     "after": "('pump-chain','pump-chain+'): 1.4 + re-boost bar recorded in-line",
     "rationale": "Boost shipped on n=6. Post-boost (open>=12-03 15:00Z) 10T / 8 distinct tokens = 10.0% WR net-of-fee '-0.66' vs pre-boost baseline 13T 69.2% '+0.60' (fisher p=0.0097). Confounder EXCLUDED: other LONGs same window 55.6%->72.7% (p=0.34, improved) so the tape did not turn; POST pc+ 10% vs otherLONG 72.7% p=0.0075; leave-one-out (drop the one winner) = '-0.85'. Fire rate jumped ~6x = the weight admitted marginal setups. Fails the boost's own bar (WR>55 / net>+$0.05 / multi-token) on every limb. n=10<20 STATED as early — action is a REVERT of a 22h experiment to the 8-week value, not a new signal-level call. Watchdog steer-001 (6-loss streak) root-caused to this.",
     "impact": "Restores prior admission-share; pc-plus-weight-monitor-2 (12-10) still owns the full-kill question."
+  },
+  {
+    "timestamp": "2026-12-04T20:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Served eval-manualsl-giveback-census EARLY (3h before 12-05 deadline): 1m candle-walk UGB-PT n=16 cf NET +$2.89 (placebo-bias-corrected ~+$2.19), bars PASS (net/fk/same-sign) BUT dynamic_sl split = 15/16 UNKNOWN with prior sampling ALL False = structure-fixed by design -> ZERO BEHAVIOR, CEO decision packet (giveback guard est +$2.19-2.89/30d fk0 vs keep design cost)",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "open, deadline 2026-12-05",
+    "after": "done, CEO consult owed",
+    "rationale": "Pre-registered bars passed; ship blocked by structure-fixed directive (CEO 2026-11-09) + standing ai-trader CEO-levels rule",
+    "impact": "No behavior change; CEO now has the manual_sl giveback number for the first time (atr_sl leg was measured 11-18, manual_sl 3x bigger never was)"
   }
 ]

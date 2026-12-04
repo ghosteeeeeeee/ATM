@@ -1,20 +1,37 @@
 {
-  "timestamp": "2026-12-04T15:42:06.767065+00:00",
-  "steers": [],
-  "portfolio_health": "good",
+  "timestamp": "2026-12-04T20:42:08.927302+00:00",
+  "steers": [
+    {
+      "severity": "urgent",
+      "category": "cluster",
+      "title": "Over-exposed to BTC: 2 trades",
+      "detail": "2 open trades on BTC. Diversify or reduce.",
+      "auto_executable": false,
+      "id": "steer-001"
+    },
+    {
+      "severity": "warning",
+      "category": "cluster",
+      "title": "Trade cluster: BTC + BTC",
+      "detail": "Both opened within 0 minutes. Correlation risk.",
+      "auto_executable": false,
+      "id": "steer-002"
+    }
+  ],
+  "portfolio_health": "critical",
   "regime": {
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "BELOW",
-    "volatility": "NORMAL",
+    "volatility": "LOW",
     "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
-    "volume_regime": "NORMAL",
-    "linreg_alignment": 0.75,
+    "acceleration_state": "NEGATIVE",
+    "volume_regime": "LOW",
+    "linreg_alignment": 1.0,
     "wyckoff_phase": "MARKDOWN",
-    "market_phase": "CALM",
+    "market_phase": "DECLINING",
     "trend_quality": "UP"
   },
-  "open_count": 0
+  "open_count": 2
 }

@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-04 13:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-04 19:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,147 | **WR:** 51.8% | **PnL:** -118.10%
+- **Total trades (all time):** 4,149 | **WR:** 51.8% | **PnL:** -118.84%
 - **Date range:** 2026-07-29 → 2026-12-04
 
 ---
@@ -11,13 +11,15 @@
 
 | Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
 |--------|-----|------|-------|--------|-------|--------|---------|--------|
-| btc-pump-rider+ | LONG | — | —% | — | 8 | 100.0% | +3.60 | ❓ |
+| btc-pump-rider+ | LONG | — | —% | — | 9 | 88.9% | +2.58 | ❓ |
 
 ---
 
 ## LOSERS (WR < 30%, PnL < -2%)
 
-None found.
+| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status | Rec |
+|--------|-----|------|-------|--------|-------|--------|---------|--------|-----|
+| pump-chain+ | LONG | — | —% | — | 9 | 22.2% | -2.79 | ❓ | **DISABLE** |
 
 ---
 
@@ -25,10 +27,7 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| pump-chain+ | LONG | 13 | 30.8% | -3.52 | ❓ | Borderline |
-| volume-buildup- | SHORT | 2 | 50.0% | -1.12 | ENABLED | Needs more data |
 | atr-trend- | SHORT | 2 | 50.0% | -0.96 | ❓ | Needs more data |
-| ai-trader-auto | SHORT | 3 | 33.3% | +3.92 | ❓ | Needs more data |
 
 ---
 
@@ -46,11 +45,9 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] pump-chain+ LONG** — WR=30.8%, PnL=-3.52% over 13 trades. Monitor next cycle.
-2. **[WATCH] volume-buildup- SHORT** — WR=50.0%, PnL=-1.12% over 2 trades. Monitor next cycle.
-3. **[WATCH] atr-trend- SHORT** — WR=50.0%, PnL=-0.96% over 2 trades. Monitor next cycle.
-4. **[WATCH] ai-trader-auto SHORT** — WR=33.3%, PnL=+3.92% over 3 trades. Monitor next cycle.
-5. **[KEEP] 1 winning combos** — btc-pump-rider+. LONG side dominant.
+1. **[DISABLE] pump-chain+ LONG** — WR=22.2%, PnL=-2.79% over 9 trades (24h).
+2. **[WATCH] atr-trend- SHORT** — WR=50.0%, PnL=-0.96% over 2 trades. Monitor next cycle.
+3. **[KEEP] 1 winning combos** — btc-pump-rider+. LONG side dominant.
 
 ---
 
@@ -62,6 +59,8 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-04 | 4d9c690 | S1: anti-bounce gate in 7d SHADOW (r2 re-spec: short-only, E... |
+| 2026-12-04 | 2e33c49 | B1: leg-freeze — the §17 re-level of the nearest rung skips ... |
 | 2026-12-03 | 9360e20 | signals: boost pump-chain+ weight 1.4->1.5 (24h 6T 66.7% net... |
 | 2026-12-01 | bd46fcc | automation: hourly analysis 2026-12-01 18:56 UTC — no config... |
 | 2026-11-30 | e3640da | auto_1hr: hourly analysis 2026-11-30 — no config change, 24h... |

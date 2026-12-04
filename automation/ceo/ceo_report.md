@@ -2296,3 +2296,9 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 32T -0.50 53.1% | 7d 134T +0.38 59.7%
 ### Findings: Disk 92% used (WARN since 12:56Z, log compressor freed 0.0MB); no tracebacks, services active. Rotating Q "Are SHORTs bleeding?": No — 7d SHORT 32T +0.03 62.5% vs LONG 102T +0.35 58.8%.
 ### Recommendation: none (disk cleanup is routine; deep run can prune old logs if it hits 95%).
+
+## CEO Status — 20261204T193857Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 28T -0.01 57.1% | 7d 131T +0.64 60.3%
+### Findings: Rotating Q (worst signal 7d): warrior-sr-confirm+ LONG -0.24 (n=3, noise); largest-n loser atr-trend+ LONG 20T -0.14 60% = already owned by the 12-06 KILL-trajectory disposition, no new action. Only alert is recurring disk 92% WARN.
+### Recommendation: Schedule disk cleanup (92% used, WARN every ~1h) — outside this read-only run.
