@@ -2297,6 +2297,24 @@ def _execute_pending_order(order):
             pass
 
 
+def _sixty_min_extreme(token):
+    """(low, high) over the last 60 closed 1m bars — the S1 retrace /
+    B3 provenance window. None when no data (fail-open callers guard)."""
+    import sqlite3 as _sq
+    con = _sq.connect(
+        f"file:{os.path.join(HERMES_DATA, 'candles.db')}?mode=ro", uri=True)
+    try:
+        cur = con.cursor()
+        cur.execute(
+            "SELECT MIN(low), MAX(high) FROM (SELECT low, high FROM "
+            "candles_1m WHERE token=? AND is_closed=1 ORDER BY ts DESC "
+            "LIMIT 60)", (token,))
+        lo, hi = cur.fetchone()
+        return (float(lo), float(hi)) if lo is not None and hi is not None else None
+    finally:
+        con.close()
+
+
 def _stamp_fill_context(trade_id, order):
     """B3 FILL-CONTEXT PROVENANCE (own-conclusions r1+r2, 2026-12-04 —
     the #17227 gap: metadata was backfilled thin, so the fab-trade's
@@ -2330,21 +2348,17 @@ def _stamp_fill_context(trade_id, order):
         side = str(order.get("direction") or "").lower()
         token = str(order.get("coin") or "BTC")
         fields = {"fc_relevels": str(order.get("note") or "").count("§17 re-level")}
+        _ext = _sixty_min_extreme(token)          # shared with the S1 gate
+        if _ext:
+            lo60, hi60 = _ext
+            if side == "short":
+                fields["fc_extreme_pct"] = round((px - lo60) / lo60 * 100, 4)
+            elif side == "long":
+                fields["fc_extreme_pct"] = round((hi60 - px) / hi60 * 100, 4)
         con = _sq.connect(
             f"file:{os.path.join(HERMES_DATA, 'candles.db')}?mode=ro", uri=True)
         try:
             c2 = con.cursor()
-            c2.execute(
-                "SELECT MIN(low), MAX(high) FROM (SELECT low, high FROM "
-                "candles_1m WHERE token=? AND is_closed=1 ORDER BY ts DESC "
-                "LIMIT 60)", (token,))
-            lo60, hi60 = c2.fetchone()
-            if lo60 is not None and hi60 is not None:
-                lo60, hi60 = float(lo60), float(hi60)
-                if side == "short":
-                    fields["fc_extreme_pct"] = round((px - lo60) / lo60 * 100, 4)
-                elif side == "long":
-                    fields["fc_extreme_pct"] = round((hi60 - px) / hi60 * 100, 4)
             c2.execute(
                 "SELECT low, high FROM candles_15m WHERE token=? "
                 "AND is_closed=1 ORDER BY ts DESC LIMIT 150", (token,))
@@ -2384,6 +2398,47 @@ def _stamp_fill_context(trade_id, order):
             pass
 
 
+def _s1_gate(order):
+    """S1 ANTI-BOUNCE GATE (own-conclusions r2 re-spec; SHADOW first —
+    S1_ENFORCED=False logs would-block/would-let and never blocks).
+
+    SHORT side ONLY, EMA-free: price already ≥0.5% off its 60-min low
+    = the bounce started and a fill would chase it (#17237 filled
+    +5.8% off the low; the r2 replay: 30 kills, 0 RIDEs, 8 short
+    WICKs −$1.19). Returns None to proceed, or the DEFER dict when
+    S1_ENFORCED and the retrace qualifies (state untouched → the rung
+    retries next cycle, back at the break).
+    The long mirror is PROVEN harmful (r2: 4-9 long rides dead) —
+    never add it. Fail-open: any failure logs and proceeds.
+    """
+    oid = order.get("id", "?")
+    if str(order.get("direction") or "").lower() != "short":
+        return None
+    try:
+        import hermes_constants as _s1
+        _px = float(order.get("trigger_price") or 0)
+        _ext = _sixty_min_extreme(str(order.get("coin") or "BTC")) if _px else None
+        if not (_ext and _px):
+            return None
+        _lo = _ext[0]
+        _rt = (_px - _lo) / _lo * 100.0
+        _thr = float(getattr(_s1, 'S1_ANTI_BOUNCE_RETRACE_PCT', 0.5))
+        _enf = bool(getattr(_s1, 'S1_ENFORCED', False))
+        _blk = _rt >= _thr
+        if getattr(_s1, 'S1_SHADOW_LOG', True) or _enf:
+            log(f"S1 {'WOULD-BLOCK' if _blk else 'pass'} {oid}: retrace "
+                f"{_rt:.3f}% off the 60-min low {_lo:.0f} (trigger "
+                f"{_px:.0f}) — {'DEFER (enforced)' if _enf and _blk else 'shadow, exec proceeds'}")
+        if _blk and _enf:
+            return {"type": "pending_order", "order_id": oid,
+                    "auto_executed": False,
+                    "hl_result": f"s1 defer: retrace {_rt:.2f}% >= {_thr}%"}
+        return None
+    except Exception as _s1e:
+        log(f"S1 gate {oid}: skipped (non-blocking): {_s1e}", "WARN")
+        return None
+
+
 def _execute_pending_order_impl(order):
     """Place a triggered pending order via brain.py trade add — the regular
     execution path WITHOUT --manual, so vacation pause / kill switch still gate.
@@ -2412,6 +2467,9 @@ def _execute_pending_order_impl(order):
                 "auto_executed": False,
                 "hl_result": f"skipped: already {_prev.get('status')}"}
     state = _pre_state                    # same lock hold → use for the write
+    _s1d = _s1_gate(order)                # S1 anti-bounce (shadow): None → proceed
+    if _s1d is not None:
+        return _s1d
     try:
         # Cmd build INSIDE try — a KeyError on a bad payload must mark the
         # order error, not escape to the caller (bug_hunter LOW).

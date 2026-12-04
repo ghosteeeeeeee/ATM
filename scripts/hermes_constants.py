@@ -2250,6 +2250,23 @@ BRACKET_MAX_FAR_PCT = 2.0    # <=2% from price (not too far)
 # governs again. REVERT: set False.
 BAND_FREEZE_ON_LEG = True
 
+# S1 ANTI-BOUNCE GATE (own-conclusions r2 re-spec — the ORIGINAL S1 was
+# DISPROVEN: the 60min/1.0%+EMA version killed 35 trades/+1.02 incl. 4
+# long rides and did NOT even catch #17237; this re-spec retro-sims:
+# 30 kills, 0 RIDEs lost, 8 short WICKs −$1.19 removed → book +0.24 →
+# +1.00). SHORT side only: defer a rung fill when price already
+# retraced ≥ RETRACE% off its 60-minute low (the bounce already
+# started — the fill would chase it; #17237: 52,750 filled +5.8% off
+# the low, its entry-side analysis #17237's retrace was the 0.50%
+# knife-edge → 7-day shadow first). SHADOW MODE: S1_ENFORCED=False
+# logs would-block/would-let and never blocks; flip to True (with the
+# §12 shadow review) no earlier than 2026-12-11.
+# NEVER add the long mirror (r2: 4-9 long rides dead, −$0.96..−1.41).
+# REVERT: S1_ENFORCED=False (shadow) or S1_SHADOW_LOG=False (silent).
+S1_ANTI_BOUNCE_RETRACE_PCT = 0.5  # % off the 60-min low → defer the SHORT fill
+S1_ENFORCED = False               # False = SHADOW (log only); True = defer the fill
+S1_SHADOW_LOG = True
+
 # RIP-CLIMAX GATES (CEO formalized 2026-11-23 — the 64,603 wick
 # autopsy: the 1m RSI topped at 92.6 at 13:46, 41min BEFORE the price
 # peak 64,603; the adds filled at the top (RSI 63.3 / 48.6); the
