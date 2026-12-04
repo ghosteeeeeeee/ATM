@@ -39540,3 +39540,59 @@ BY: auto_1hr
 - volume-buildup- 4T 50% net -$0.25 worst 24h cell — n<20 in every regime, no regime-kill bar
 - storm-confl-waiver entry ABSENT from shadow_disposition.json (drift persists)
 BY: auto_1hr
+
+## [2026-12-04 04:55 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -1.14% / at-run -0.64%)
+
+**Trades:** 0 closed last hour | 24h 29 closed (65.5% WR) | 0 open
+**PnL NET:** hour +$0.00 | 24h NET +$0.48 (gross +$0.80, fees $0.32, payoff 0.77, WR 65.5%) | 7d NET -$0.25 (123T) | 14d NET -$2.52 (250T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+- None.
+
+**No Change Needed:**
+- Boost: btc-pump-rider+ 8T 100% net +$0.35 meets bar, but already boosted 1.3->1.4 (v4) — re-boost would churn params, held. pump-chain+ 8T 50% net +$0.01 fails WR bar.
+- Kill policy: no 0%-WR n>=3 signal (0 trades last hour)
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/29 (6.9%) — under 40%, tpsl fine; profit-monster-trail 14T net +$0.43 dominant
+- Entry quality: winners avg MAE 0.266% (<0.5%) — clean entries
+- Frequency: 0/hr — under 20
+- Arm rate: armed 22/29 (86.4% WR, net +$1.77); unarmed 7/29 = 24.1% share (below 70%) WR 0% net -$1.30 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=68.8% n=48 armed_net=+2.20; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- No 3h negative streak (last hours +0.01/+0.16); regime 48h NORMAL +1.25 EXTREME -0.13 HIGH -0.09 — not NEUTRAL + already 0.25x → no size action
+- Signal flow last hour: 81 EXPIRED / 9 SKIPPED / 4 PENDING / 3 FAILED / 1 APPROVED (stale-merge 29, hotset-fallout 12 dominate)
+
+**Open Questions:**
+- 7d -$0.25 / 14d -$2.52 still negative
+- volume-buildup- 4T 50% net -$0.25 worst 24h cell — n<20 in every regime, no regime-kill bar
+- storm-confl-waiver entry ABSENT from shadow_disposition.json (drift persists)
+BY: auto_1hr
+
+## [2026-12-04 05:55 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.81% / at-run -0.03%)
+
+**Trades:** 0 closed last hour | 24h 28 closed (67.9% WR) | 0 open
+**PnL NET:** hour +$0.00 | 24h NET +$0.50 (gross $0.81, fees $0.31, payoff 0.69, WR 67.9%) | 7d NET -$0.25 (123T) | 14d NET -$2.50 (249T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+- None.
+
+**No Change Needed:**
+- Boost: btc-pump-rider+ 8T 100% net +$0.35 meets bar but already boosted 1.3->1.4 (v4), only 3/8 trades post-boost — re-boosting hourly churns params, held. pump-chain+ 8T 50% net +$0.01 fails WR bar.
+- Kill policy: no 0%-WR n>=3 signal (0 trades last hour)
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/28 (7.1%) — under 40%, tpsl fine; profit-monster-trail 14T net +$0.43 dominant
+- Entry quality: 0 winners last hour; 24h winners MAE metadata absent (no mae field) — skipped
+- Frequency: 0/hr — under 20
+- Arm rate: armed 22/28 (86.4% WR, net +$1.77); unarmed 6/28 = 21.4% share (below 70%) WR 0% net -$1.28 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=68.8% n=48 armed_net=+2.20; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- No 3h negative streak (hourly +0.01/+0.16); regime 48h NORMAL +1.25 EXTREME -0.13 HIGH -0.09 — not NEUTRAL + already 0.25x → no size action
+- Signal flow last hour: 66 EXPIRED / 11 SKIPPED / 5 PENDING / 2 APPROVED / 1 FAILED (stale-merge 29, short-rsi-floor 10, compaction 9 dominate)
+
+**Open Questions:**
+- 7d -$0.25 / 14d -$2.50 still negative
+- volume-buildup- 4T 50% net -$0.25 worst 24h cell — n<20 in every regime, no regime-kill bar
+- storm-confl-waiver entry ABSENT from shadow_disposition.json (drift persists)
+BY: auto_1hr
