@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-04T04:57:33.321417+00:00
-registry: 179 entries (open=33)
+# Shadow disposition report — 2026-12-04T13:05:55.692819+00:00
+registry: 180 entries (open=33)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -182,3 +182,4 @@ registry: 179 entries (open=33)
 - OPEN amplify-why-not-2026-12-02: deadline=2026-12-07T00:00:00Z | (no parseable source)
 - OPEN kill-line-shadow-enforce-n10: deadline=2026-12-07T00:00:00Z | (no parseable source)
 - DONE round-anchor-7d-review-1128: ? (?)
+- DONE continuum-removal-ratify-20261204: RATIFY PERMANENT REMOVAL — no underperformance signal in the post-removal admitted cohort; nothing to revert. (2026-12-04T12:55:00Z)

@@ -2278,3 +2278,15 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 28T +0.75 64.3% | 7d 122T +1.04 63.1%
 ### Findings: rotating Q (row 4, day 4 mod 14): SHORTs NOT bleeding — 7d SHORT 28T +0.17 64.3% vs LONG 94T +0.87 62.8%; worst SHORT cells n>=5 are jup_yolo_mirrored -0.10 and atr-trend- -0.01, both 71.4% WR = payoff-size, not direction. Elsewhere: disk 92% WARN (6th consecutive), 5 dispositions due 12-05 (T-1)
 ### Recommendation: disk at 92% for a 6th straight WARN — weekly deep run should prune logs/snapshots before 95%
+
+## CEO Status — 20261204T073856Z
+### Health: pipeline=active guardian=active open_pos=3
+### Numbers: 24h 31T +0.67 61.3% | 7d 127T +0.97 62.2%
+### Findings: clean — rotating Q (row 4, day 4 mod 14): SHORTs NOT bleeding — 7d SHORT 29T +0.19 65.5%; alerts only disk 92% WARN (7th consecutive) + redacted TOK block/override chatter; 5 dispositions due 12-05 (T-1)
+### Recommendation: disk at 92% for a 7th straight WARN — weekly deep run should prune logs/snapshots before 95%
+
+## CEO Status — 20261204T113856Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 37T +0.26 54.1% | 7d 132T +0.31 59.1%
+### Findings: clean — rotating Q (row 4, day 4 mod 14): SHORTs NOT bleeding — 7d SHORT 32T +0.03 62.5% vs LONG 100T +0.28 58.0%; alerts only disk 92% WARN (8th consecutive) + redacted TOK block/override chatter; 5 dispositions due 12-05 (T-1)
+### Recommendation: disk at 92% for an 8th straight WARN — weekly deep run should prune logs/snapshots before 95%

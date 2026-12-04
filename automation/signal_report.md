@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-04 01:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-04 13:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,131 | **WR:** 51.9% | **PnL:** -115.25%
+- **Total trades (all time):** 4,147 | **WR:** 51.8% | **PnL:** -118.10%
 - **Date range:** 2026-07-29 → 2026-12-04
 
 ---
@@ -11,7 +11,7 @@
 
 | Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
 |--------|-----|------|-------|--------|-------|--------|---------|--------|
-| btc-pump-rider+ | LONG | 5 | 100.0% | +1.86 | 6 | 100.0% | +2.33 | ❓ |
+| btc-pump-rider+ | LONG | — | —% | — | 8 | 100.0% | +3.60 | ❓ |
 
 ---
 
@@ -25,10 +25,10 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| volume-buildup- | SHORT | 4 | 50.0% | -1.85 | ENABLED | Needs more data |
-| jup_yolo_mirrored | SHORT | 2 | 50.0% | -0.79 | ❓ | Needs more data |
-| pump-chain+ | LONG | 9 | 44.4% | -0.54 | ❓ | Borderline |
-| ai-trader-auto | SHORT | 2 | 50.0% | +4.69 | ❓ | Needs more data |
+| pump-chain+ | LONG | 13 | 30.8% | -3.52 | ❓ | Borderline |
+| volume-buildup- | SHORT | 2 | 50.0% | -1.12 | ENABLED | Needs more data |
+| atr-trend- | SHORT | 2 | 50.0% | -0.96 | ❓ | Needs more data |
+| ai-trader-auto | SHORT | 3 | 33.3% | +3.92 | ❓ | Needs more data |
 
 ---
 
@@ -46,10 +46,10 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] volume-buildup- SHORT** — WR=50.0%, PnL=-1.85% over 4 trades. Monitor next cycle.
-2. **[WATCH] jup_yolo_mirrored SHORT** — WR=50.0%, PnL=-0.79% over 2 trades. Monitor next cycle.
-3. **[WATCH] pump-chain+ LONG** — WR=44.4%, PnL=-0.54% over 9 trades. Monitor next cycle.
-4. **[WATCH] ai-trader-auto SHORT** — WR=50.0%, PnL=+4.69% over 2 trades. Monitor next cycle.
+1. **[WATCH] pump-chain+ LONG** — WR=30.8%, PnL=-3.52% over 13 trades. Monitor next cycle.
+2. **[WATCH] volume-buildup- SHORT** — WR=50.0%, PnL=-1.12% over 2 trades. Monitor next cycle.
+3. **[WATCH] atr-trend- SHORT** — WR=50.0%, PnL=-0.96% over 2 trades. Monitor next cycle.
+4. **[WATCH] ai-trader-auto SHORT** — WR=33.3%, PnL=+3.92% over 3 trades. Monitor next cycle.
 5. **[KEEP] 1 winning combos** — btc-pump-rider+. LONG side dominant.
 
 ---
@@ -68,6 +68,5 @@ None found. Top performers are already enabled.
 | 2026-11-30 | c477a77 | brain_auditor #321: 11-30 adjudications — rider EXTREME LONG... |
 | 2026-11-29 | 27a95c2 | scripts+brain: brain_auditor #317 audit — verify #316 wrong-... |
 | 2026-11-28 | 7f66530 | auto_1hr: hourly analysis log 2026-11-28 — no config change |
-| 2026-11-27 | a3b5049 | Daily trading system update (2026-11-27) |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

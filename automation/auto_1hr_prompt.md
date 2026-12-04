@@ -140,6 +140,34 @@ Boost by raising the confidence weight in `signal_compactor.py` or adding to
 hot-set priority. Log the change + numbers to `trading_log.md`. One boost max
 per hour (same stability rule as kills).
 
+**Revert — the missing half (brain_auditor #342, 2026-12-04).** A boost is a
+licensed experiment, and the license lapses when its own bar inverts. Until now
+this prompt had a boost rule and no revert rule, so "fails bar" could only ever
+mean *don't boost further* — nothing ever backed out (pump-chain+ 1.4→1.5 on
+12-03 sat un-reverted for 22h at 10% WR).
+
+Every boost records `REVERT: <prior value>` **plus a numeric trigger** in the
+same in-file comment. Each hour, for any weight boosted in the last 14 days,
+evaluate the POST-boost cohort (`open_time >=` the boost timestamp) against the
+pre-boost baseline. Revert to the recorded prior value when ALL hold:
+
+- post-boost WR <= 55% at n >= 10
+- post-boost net-of-fee <= $0.00
+- the same-window control did **not** fall with it — all other LONG (or SHORT)
+  trades must be flat-to-better. If the control fell too, it's the tape: do not
+  revert, report it instead.
+
+On revert: log the before/after + fisher p to `trading_log.md` and
+`brain/changes_log.json`, and stamp `n=<n> (<20 = EARLY)` in the comment.
+Do not wait for a brain_auditor deadline to undo a failed boost — a 22h
+experiment that inverted its own admission bar is reverted on sight; the
+cell-kill question stays with the registered monitor.
+
+First application 2026-12-04: **pump-chain+ 1.5→1.4** (post 10T/8tok 10.0%
+net '-0.66' vs pre 13T 69.2% '+0.60', fisher p=0.0097, other-LONG control
+55.6%→72.7% = tape excluded, leave-one-out '-0.85'). **btc-pump-rider+ 1.4
+KEPT** (post-boost 8T 7W '+0.35').
+
 **ARM-BOOST SHADOW (brain_auditor #323 — LOG-ONLY, do NOT apply any weight
 change from this path):** the 24h WR bar above fails on n<5 most hours and a
 3-trade WR carries no information. Also evaluate (report-only) every signal

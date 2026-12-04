@@ -5591,5 +5591,27 @@
     "after": "one command (--selfcheck PASS): 75 lines / 22 distinct trade_ids / 2 intervention pairs split / bars 2/4 / capture era-split",
     "rationale": "producer-less-artifact class has now recurred 3x (rr_shadow_audit, jup_long_blocked_walk, contrarian timer); the read cannot be trusted if only one agent reconstructs it",
     "impact": "win_capture flag CLEARED; current-pair bars: n 9<40 FAIL, capture 0.5689<0.70 FAIL, net30 +$0.61/day PASS, fk 0.0 PASS -> COLLECT to 12-19, NO CHANGE"
+  },
+  {
+    "timestamp": "2026-12-04T13:05:55Z",
+    "agent": "brain_auditor",
+    "change": "REVERTED orphan ATR_TREND_TRAIL_ARM_TIMEOUT_SHADOW (constants + position_manager) — found UNLOGED/UNCOMMITTED self-labeled '#342' at 08:57Z with no run, no changes_log entry, no kanban entry, no registry owner",
+    "type": "config",
+    "file": "scripts/hermes_constants.py, scripts/position_manager.py",
+    "before": "ATR_TREND_TRAIL_ARM_TIMEOUT_SHADOW=True / MIN=60 present (uncommitted)",
+    "after": "clean vs HEAD (flag does not exist)",
+    "rationale": "Prior art REJECTS this family's TAT twice: creative_improvements 2026-12-01 'atr-trend+ never-armed TAT = NO — 7/8 exits die via atr_sl/hard_max before any timeout' (status no-action-prior-art) and #322 killed the symmetric atr-trend- TAT shadow for fires 10/30d < the n>=15 bar. Fresh measure: atr-trend+ never-armed hold>=60m = 9T/30d (-0.85) = same sub-bar fire count; the atr-trend family is itself on a KILL trajectory due 12-06 (net limb FAIL x3). Shadow was log-only (zero behavior) so the revert is also zero-behavior; py_compile PASS.",
+    "impact": "No behavioral delta — restores pre-08:57 state. Logged so the measurement (9 fires/30d, ceiling ~+$0.85/30d) is not lost."
+  },
+  {
+    "timestamp": "2026-12-04T13:05:55Z",
+    "agent": "brain_auditor",
+    "change": "pump-chain+ source weight 1.5 -> 1.4 (revert of the 2026-12-03 15:00Z auto_1hr boost)",
+    "type": "config",
+    "file": "scripts/signal_compactor.py",
+    "before": "('pump-chain','pump-chain+'): 1.5",
+    "after": "('pump-chain','pump-chain+'): 1.4 + re-boost bar recorded in-line",
+    "rationale": "Boost shipped on n=6. Post-boost (open>=12-03 15:00Z) 10T / 8 distinct tokens = 10.0% WR net-of-fee '-0.66' vs pre-boost baseline 13T 69.2% '+0.60' (fisher p=0.0097). Confounder EXCLUDED: other LONGs same window 55.6%->72.7% (p=0.34, improved) so the tape did not turn; POST pc+ 10% vs otherLONG 72.7% p=0.0075; leave-one-out (drop the one winner) = '-0.85'. Fire rate jumped ~6x = the weight admitted marginal setups. Fails the boost's own bar (WR>55 / net>+$0.05 / multi-token) on every limb. n=10<20 STATED as early — action is a REVERT of a 22h experiment to the 8-week value, not a new signal-level call. Watchdog steer-001 (6-loss streak) root-caused to this.",
+    "impact": "Restores prior admission-share; pc-plus-weight-monitor-2 (12-10) still owns the full-kill question."
   }
 ]

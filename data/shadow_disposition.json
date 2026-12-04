@@ -2897,7 +2897,8 @@
       "owner": "brain_auditor",
       "threshold": "14d BOTH-regimes-negative with n>=40 -> kill 1.4 weight; else KEEP with rationale. Cell-scoped: 30d EXTREME net<=0 twice consecutively -> decay boost.",
       "default_action": "KEEP weight (INSUFFICIENT sample)",
-      "evidence": "2026-11-26 read: 14d 13T +0.10 / 30d 34T -0.21, EXTREME-only traffic, 20 tokens; 30d EXTREME first non-positive read."
+      "evidence": "2026-11-26 read: 14d 13T +0.10 / 30d 34T -0.21, EXTREME-only traffic, 20 tokens; 30d EXTREME first non-positive read. || 2026-12-04T13:05:55Z #342 BOOST-REVERT EVIDENCE: weight was 1.4->1.5 by auto_1hr 2026-12-03 15:00Z (n=6). Post-boost open>=12-03T15:00 10T/8 tokens 10.0%WR net-of-fee '-0.66' vs pre-boost 13T 69.2% '+0.60' fisher p=0.0097; other-LONG control SAME WINDOW 55.6%->72.7% (p=0.34) = tape excluded; POST pc+ vs otherLONG p=0.0075; leave-one-out '-0.85'; fire rate ~6x. WEIGHT REVERTED 1.5->1.4 this run (config change 2 of 2). This disposition's own kill-limb (14d BOTH-regimes-negative n>=40) is UNAFFECTED and still due 12-10 — the revert is not the kill; do not read it as one.",
+      "notes": " | boost 1.5 reverted to 1.4 on 2026-12-04 (brain_auditor #342); monitor-2 continues at 1.4."
     },
     {
       "id": "jup-trail-atr-arm-shadow",
@@ -3377,6 +3378,25 @@
       "desc": "Round-anchor 7d counterfactual (saved>=$1 -> restore hybrid). RAN LATE 2026-12-03 run #337: n=10 candle-walk +$0.38 << $1.00 bar (dedup pairs ~+$0.12; bug_hunter over-count bias only inflates) -> NO-RESTORE, stays shadow D1(c).",
       "adjudicated_at": "2026-12-03T08:46:35Z",
       "owner": "brain_auditor"
+    },
+    {
+      "id": "continuum-removal-ratify-20261204",
+      "stream": "CONTINUUM-BLOCK/BULL shadow-first removal (live 2026-11-20) — FORMAL review 2026-12-04T12:00Z",
+      "kind": "eval",
+      "status": "done",
+      "created_by": "brain_auditor #342",
+      "started": "2026-11-20",
+      "deadline": "2026-12-04T12:00:00Z",
+      "done_at": "2026-12-04T12:55:00Z",
+      "disposition": "RATIFY PERMANENT REMOVAL — no underperformance signal in the post-removal admitted cohort; nothing to revert.",
+      "threshold": "Revert if admitted cohort underperforms (WR materially below base, or net negative) — else ratify permanent.",
+      "evidence": "brain/analysis/continuum_removal_review.py --selfcheck PASS; artifact data/continuum_removal_review.json (2026-12-04T12:5xZ, pipeline.log 00:09Z..12:5xZ, 1397 would-block events deduped by token|dir|minute). ADMITTED COHORT (deduped by trade_id, 6 distinct): 5W/1L net +0.14 fee-net, all profit-monster-trail except BTC #17259 manual_sl_hit -0.09 (MFE 2.07% = giveback, not a chop entry). By kind: BLOCK 3/3 +0.16, BULL 2/3 -0.02. **BUG FIXED THIS RUN (root cause): the producer counted one trade once per would-block event-minute — CELO #17258 matched 5 event minutes and appeared 5x. n was 11 rows / net +0.39 / WR 100% -> actually 6 distinct / +0.14 / 83.3%. Both #336's early read (n=11 WR81.8 net+0.19) and the 09:08Z refresh (n=11 net+0.39) were inflated by the same defect; the DEDUP-BY-TRADE-ID class (#156 multi-count / gate-shadow-dedup-convention) — now guarded by dedup_trades() + a selfcheck assertion. Standing corroboration: #138 CONTINUUM-BLOCK LEAK re-eval (104 PG-matched opens, cohort WR 45.6% net -2.34 vs base LONG 45.1% -7.43, two-prop z=0.13) -> pre-reg criteria never met, ENFORCEMENT CLOSED PERMANENTLY.",
+      "default_action": "REVERT removal if admitted cohort underperforms",
+      "owner": "brain_auditor #342",
+      "caveats": [
+        "n=6 distinct is thin on its own; the ratify rests on n=6 post-removal (clean) + #138's 104-open census (no edge to blocking).",
+        "pipeline.log rotation (~6d) still loses 11-20..11-26 — permanently unrecoverable, flagged #336."
+      ]
     }
   ],
   "updated_at": "2026-12-04T04:55:00Z",
