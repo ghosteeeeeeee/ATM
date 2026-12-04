@@ -39754,3 +39754,32 @@ BY: auto_1hr
 - 7d -$1.12 / 14d -$3.21 deteriorating
 - disposition drift persists (prior runs)
 BY: auto_1hr
+
+## [2026-12-04 11:55 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -1.34% / at-run -0.11%)
+
+**Trades:** 0 closed last hour | 24h 37 closed (54.1% WR) | 0 open
+**PnL NET:** hour $0.00 | 24h NET **-$0.14** (gross $0.26, fees $0.40, payoff 0.91, WR 54.1%) | 7d NET -$1.12 (132T) | 14d NET -$3.21 (255T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None (no config change).
+
+**Kill recommendation (report-only, carried forward — needs CEO approval):**
+- **pump-chain+ KILL REC** — 24h 13T 30.8% net -$0.42 (worst cell); 14d EXTREME-only n=35 42.9% net -$0.11. Bar met, NOT disabled.
+
+**No Change Needed:**
+- Boost: btc-pump-rider+ 8T 100% net +$0.35 meets bar but already v4, held (stability rule). No other signal meets bar.
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 4/37 (10.8%) — under 40%, tpsl fine; profit-monster-trail 15T net +$0.50 dominant
+- Frequency: 0/hr — under 20
+- Arm rate: armed 25/37 (80.0% WR, net +$1.68); unarmed 12/37 = 32.4% share (below 70%) WR 0% net -$1.82 — not chop-dominated
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=61.8% n=76 armed_net=+1.86; btc-pump-rider+ arm=68.8% n=48 armed_net=+2.20; bb-squeeze+ arm=78.8% n=33 armed_net=+0.35 — collect only
+- Regime 48h EXTREME -0.95 / NORMAL +1.25 / HIGH -0.09 — not NEUTRAL + already 0.25x → no size action; 6 consecutive negative hours but streak rule requires NEUTRAL → no change (flagged)
+
+**Open Questions:**
+- 24h net -$0.14, 6 consecutive negative hours — regime not NEUTRAL so size rule doesn't fire
+- pump-chain+ kill rec awaiting CEO adjudication
+- 7d -$1.12 / 14d -$3.21 deteriorating
+- disposition drift persists (prior runs)
+BY: auto_1hr
