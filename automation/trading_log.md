@@ -39849,3 +39849,38 @@ BY: auto_1hr
 - 7d -$0.97 / 14d -$3.10 deteriorating
 - disposition drift persists (prior runs)
 BY: auto_1hr
+
+## [2026-12-04 15:01 UTC] Hourly Analysis
+
+**Storm:** 🌪️ STORM (window-min -2.54% / at-run -1.38%, dump limb) — packet emitted to kanban: blocked 229 / starvation 36 RSI>=35 / cf $-3.77 (touch 36/36) NEGATIVE (LONG -4.73/28 vs SHORT +0.96/8) / waiver SHADOW=True ENFORCE=False, storm-confl-waiver CLOSED KEEP-SHADOW → audit-only
+
+**Trades:** 2 closed last hour (JUP pump-chain+ trail_arm_timeout net +$0.02, PUMP btc-pump-rider+ hard_max_loss net -$0.12) | 24h 35 closed (54.3% WR) | 0 open
+**PnL NET:** hour -$0.10 (gross -$0.08, fees $0.02) | 24h NET **-$0.93** (gross -$0.56, fees $0.37, payoff 0.52, WR 54.3%) | 7d NET -$1.07 (134T) | 14d NET -$3.20 (260T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None (no config change).
+
+**Boost revert evaluation (brain_auditor #342 rule):**
+- btc-pump-rider+ 1.4 (boosted 12-03 21:56): post-boost 4T 75% net +$0.04 — n<10, WR>55, net>0 → KEEP.
+- atr-trend- 1.4 (boosted 11-25): post 18T 66.7% net -$0.40 — WR limb fails (66.7% > 55%) → no revert limb fires; control SHORT flat-to-better post (51.6%→57.9% WR, net -$0.31→-$0.08) → KEEP, report-only.
+- pump-chain+ revert already applied 12-04 (1.5→1.4).
+
+**Kill recommendation (report-only, carried forward — needs CEO approval):**
+- **pump-chain+ KILL REC** — 24h 11T 18.2% net -$0.52 (worst cell); 14d EXTREME-only n=36 44.4% net -$0.09; post-revert still dead. Bar met, NOT disabled.
+
+**No Change Needed:**
+- Boost: no signal meets bar this hour (btc-pump-rider+ 9T 88.9% net +$0.32 meets bar but already v4, held — stability rule).
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 3/35 (8.6%) — under 40%, tpsl fine; profit-monster-trail 17T net +$0.61 dominant
+- Frequency: 2/hr — under 20
+- Arm rate: armed 24/35 (79.2% WR, net +$0.64); unarmed 11/35 = 31.4% share (below 70%) WR 0% net -$1.57 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=61.8% n=76 armed_net=+1.86; btc-pump-rider+ arm=67.3% n=49 armed_net=+2.20; bb-squeeze+ arm=76.7% n=30 armed_net=+0.30; atr-trend+ arm=60.0% n=40 armed_net=+0.97 — collect only
+- Regime 48h EXTREME -0.94 / NORMAL +1.25 / HIGH -0.09 — not NEUTRAL + already 0.25x → no size action; 14:00 hour -$0.10 (negative streak broken at 13:00, rule needs NEUTRAL anyway)
+- Entry quality: winners avg |MAE| 0.303% (<0.5%) — entries fine, bleed is in unarmed/loser exits
+
+**Open Questions:**
+- 24h net -$0.93 worsening (was -$0.59); cf -$3.77 second-negative-ish storm window flag brain_auditor
+- pump-chain+ kill rec awaiting CEO adjudication
+- 7d -$1.07 / 14d -$3.20 deteriorating
+- disposition drift persists (prior runs)
+BY: auto_1hr

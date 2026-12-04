@@ -7279,3 +7279,10 @@
 ## Error Alerts — 2026-12-04 13:56 UTC
 - **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
 - **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB (disk 92%)
+
+## Error Alerts — 2026-12-04 14:41 UTC
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] CASHCAT TOK — continuum says TOK+LEAN_BULL+TOK, allowing despite TOK filter`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] CASHCAT TOK — continuum says RECOVERY+NEUTRAL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-04 14:56 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
