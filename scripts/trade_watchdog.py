@@ -2359,7 +2359,7 @@ def _stamp_fill_context(trade_id, order):
         token = str(order.get("coin") or "BTC")
         fields = {"fc_relevels": str(order.get("note") or "").count("§17 re-level")}
         _ext = _sixty_min_extreme(token)          # shared with the S1 gate
-        if _ext:
+        if _ext and px > 0:                        # px<=0 → count-only stamp, never ZeroDivision
             lo60, hi60 = _ext
             if side == "short":
                 fields["fc_extreme_pct"] = round((px - lo60) / lo60 * 100, 4)
@@ -2386,9 +2386,9 @@ def _stamp_fill_context(trade_id, order):
 
             sw_hi = _last_confirmed(highs, True)
             sw_lo = _last_confirmed(lows, False)
-            if sw_hi:
+            if px > 0 and sw_hi:
                 fields["fc_swing_hi_pct"] = round((sw_hi - px) / px * 100, 4)
-            if sw_lo:
+            if px > 0 and sw_lo:
                 fields["fc_swing_lo_pct"] = round((px - sw_lo) / px * 100, 4)
         finally:
             con.close()

@@ -83,11 +83,14 @@ def main():
         tw._stamp_fill_context(TMP_ID, ORDER)
         assert _meta(cur) is None, f"NULL entry_price must skip the stamp: {_meta(cur)}"
 
-        # edge 3 — entry_price 0 → fail-open: exception swallowed, no partial write
+        # edge 3 — entry_price 0 → count-only stamp (guard taken per the
+        # bug-hunter's offered one-liner): no ZeroDivision, fc_relevels
+        # still lands, no candle-derived keys
         cur.execute("UPDATE trades SET entry_price = 0 WHERE id=%s", (TMP_ID,))
         conn.commit()
         tw._stamp_fill_context(TMP_ID, ORDER)
-        assert _meta(cur) is None, f"px=0 must not write a partial stamp: {_meta(cur)}"
+        assert _meta(cur) == {'fc_relevels': 2}, \
+            f"px=0 must stamp count-only: {_meta(cur)}"
 
         print("B3 fill-context: PASS —",
               json.dumps({k: v for k, v in meta2.items() if k.startswith('fc_')}))
