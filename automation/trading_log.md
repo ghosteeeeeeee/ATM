@@ -39662,3 +39662,36 @@ BY: auto_1hr
 - volume-buildup- 4T 50% net -$0.25 worst-cell tie — n<20 in every regime, no regime-kill bar
 - storm-confl-waiver entry ABSENT from shadow_disposition.json (drift persists)
 BY: auto_1hr
+
+## [2026-12-04 08:57 UTC] Hourly Analysis
+
+**Storm:** 🌪️ STORM (window-min -2.37% / at-run +0.92%, dump limb only)
+
+**Trades:** 2 closed last hour (1 win, 1 loss) | 24h 34 closed (58.8% WR) | 2 open
+**PnL NET:** hour -$0.11 (ALGO pump-chain+ hard_max_loss net -0.17, ETH volume-buildup- SHORT trail +0.06) | 24h NET +$0.08 (gross $0.45, fees $0.37, payoff 0.82, WR 58.8%) | 7d NET -$0.66 (130T) | 14d NET -$2.80 (252T) | **size-reduce: 0.25x (file truth)**
+
+**Storm packet:**
+- blocked 168 (2h EXPIRED): stale-merge 57, hotset-fallout 32, compaction_stale 16, vol-gate 15, rr-engine 14, short-rsi-floor 12, oversold-knife 6, pump-chain-rsi-max 5, confluence single-type 6, long-rsi-ceiling 3, others 2
+- true-starvation 22 RSI>=35 (dedupe first-fire-per-token) | counterfactual -$0.88 (touch 21/22) NEGATIVE (LONG -$1.21/11 vs SHORT +$0.33/11)
+- waiver SHADOW=True ENFORCE=False, storm-confl-waiver entry PRESENT in shadow_disposition.json (status=done, closed 2026-11-26 by brain_auditor #301, KEEP-SHADOW) — prior "ABSENT" open-question was WRONG (entry lives in the `entries` list, not top-level)
+
+**Changes:**
+1. None.
+
+**No Change Needed:**
+- Boost: btc-pump-rider+ 8T 100% net +$0.35 meets bar but already v4 (1.3->1.4), ~post-boost only — held (stability rule, 1 boost/hr). No other signal meets 55%WR/n>=5/net>0.05.
+- Kill policy: no 0%-WR n>=3 signal last hour (2 trades). pump-chain+ 12T 33.3% net -$0.45 worst 24h cell but 14d regime: ONLY EXTREME has data (n=33, 45.5% WR, net +$0.05) → wins in its only regime, no regime kill (n<20 bar too).
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 4/34 (11.8%) — under 40%, tpsl fine; profit-monster-trail 15T net +$0.50 dominant
+- Entry quality: 0/24h winners have mae in _signal_metadata — skipped
+- Frequency: 2/hr — under 20
+- Arm rate: armed 23/34 (87.0% WR, net +$1.84); unarmed 11/34 = 32.4% share (below 70%) WR 0% net -$1.76 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.7% n=75 armed_net=+1.86; btc-pump-rider+ arm=68.8% n=48 armed_net=+2.20; bb-squeeze+ arm=76.5% n=34 armed_net=+0.35 — collect only
+- Regime 48h NORMAL +1.25 / EXTREME -0.54 / HIGH -0.09 — not NEUTRAL + already 0.25x → no size action; hourly nets -0.15/-0.09/-0.17 = 3 consecutive negative hours → streak rule requires NEUTRAL for size action, regime is not NEUTRAL → no change (flagged)
+
+**Open Questions:**
+- 3 consecutive negative hours (06/07/08 UTC) with 24h net down to +$0.08 — watching; regime not NEUTRAL so size rule doesn't fire
+- cf -$0.88 NEGATIVE second time (after -$1.33 at 07:57) — flag brain_auditor (storm-window counterfactuals mixed: +0.21, -1.33, -0.88)
+- 7d -$0.66 / 14d -$2.80 still negative
+- pump-chain+ 12T 33.4% -$0.45 worst cell — n=33 EXTREME-only regime data, keep watching
+BY: auto_1hr

@@ -42,3 +42,7 @@ BY: auto_1hr
 - [2026-11-20 19:54 UTC] auto_1hr: NO CONFIG CHANGE — 2T last hour net +0.04 | 24h 17T 58.8% net +0.10 (payoff 1.10) GREEN | kill none | inversion 0 | boost none eligible | arm-rate unarmed 58.8% (stall stack owns fix, no new gate)
 ## TEAM UPDATES
 - [2026-11-24 17:55] auto_1hr: NO CONFIG CHANGE — 0 closes last hour; 24h NET $-0.48 (gross -0.29, fees 0.19, payoff 0.65, WR 47.1%); 7d -2.78, 14d -4.29; size-reduce 0.25x; no storm (window-min -0.65% / at-run +0.53%); unarmed 41.2% WR 0% — stall stack owns fix
+
+## TEAM UPDATES
+- [2026-12-04 08:58 UTC] auto_1hr: 🌪️ [STORM-READINESS] window-min -2.37% / at-run +0.92% | blocked 168 (stale-merge 57, hotset 32, compaction 16, vol-gate 15, rr-engine 14, short-rsi-floor 12, oversold-knife 6, pump-chain-rsi-max 5, confluence single-type 6) | true-starvation 22 RSI>=35 | counterfactual $-0.88 (touch 21/22) NEGATIVE (LONG -1.21/11 vs SHORT +0.33/11) | waiver: SHADOW=True ENFORCE=False, storm-confl-waiver entry PRESENT (done/closed 11-26 #301 KEEP-SHADOW — earlier "ABSENT" notes were wrong, entry is inside `entries` list)
+- [2026-12-04 08:58 UTC] auto_1hr: NO CONFIG CHANGE — 2T last hour net -0.11 (ALGO pump-chain+ hard_max_loss -0.17, ETH volume-buildup- SHORT trail +0.06); 24h 34T 58.8% NET +$0.08 (gross 0.45, fees 0.37, payoff 0.82); 7d -0.66, 14d -2.80; size-reduce 0.25x file truth | kill none | inversion 0 | boost none taken (btc-pump-rider+ already v4) | arm-rate unarmed 32.4% WR 0% — no chop | 3 consecutive negative hours but regime not NEUTRAL -> no size action
