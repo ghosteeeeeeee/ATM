@@ -39725,3 +39725,32 @@ BY: auto_1hr
 - 7d -$0.86 / 14d -$2.96 still negative
 - disposition drift persists (prior runs)
 BY: auto_1hr
+
+## [2026-12-04 10:57 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -1.34% / at-run +1.15%)
+
+**Trades:** 2 closed last hour (0 wins, 2 losses — BTC ai-trader-auto SHORT manual_sl_hit net -0.09, TURBO atr-trend- SHORT cut-loser-CL-T1 net -0.16) | 24h 37 closed (54.1% WR) | 0 open
+**PnL NET:** hour -$0.25 | 24h NET **-$0.14** (gross $0.26, fees $0.40, payoff 0.91, WR 54.1%) — FLIPPED NEGATIVE | 7d NET -$1.12 (132T) | 14d NET -$3.21 (255T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None (no config change).
+
+**Kill recommendation (report-only, carried forward — needs CEO approval):**
+- **pump-chain+ KILL REC** — 24h 13T 30.8% net -$0.42 (worst cell); 14d regime: EXTREME ONLY populated, n=35, 42.9% WR, net **-$0.11** (still negative). Loses in all populated regimes n≥20 → bar met. NOT disabled — awaiting CEO.
+
+**No Change Needed:**
+- Boost: btc-pump-rider+ 8T 100% net +$0.35 meets bar but already v4 (1.3→1.4), held (stability rule). No other signal meets bar.
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 4/37 (10.8%) — under 40%, tpsl fine; profit-monster-trail 15T net +$0.50 dominant
+- Frequency: 2/hr — under 20
+- Arm rate: armed 25/37 (80.0% WR, net +$1.68); unarmed 12/37 = 32.4% share (below 70%) WR 0% net -$1.82 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=61.8% n=76 armed_net=+1.86; btc-pump-rider+ arm=68.8% n=48 armed_net=+2.20; bb-squeeze+ arm=78.8% n=33 armed_net=+0.35 — collect only
+- Regime 48h NORMAL +1.25 / EXTREME -0.95 / HIGH -0.09 — not NEUTRAL + already 0.25x → no size action; 5 consecutive negative hours (-0.15/-0.09/-0.17/-0.17/-0.25) but streak rule requires NEUTRAL → no change (flagged)
+
+**Open Questions:**
+- 24h net flipped NEGATIVE (-$0.14) after 5 consecutive negative hours — regime not NEUTRAL so size rule doesn't fire; watching
+- pump-chain+ kill rec awaiting CEO adjudication
+- 7d -$1.12 / 14d -$3.21 deteriorating
+- disposition drift persists (prior runs)
+BY: auto_1hr
