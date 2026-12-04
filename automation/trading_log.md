@@ -39992,3 +39992,46 @@ BY: auto_1hr
 - 7d -$0.74 / 14d -$3.03 still negative
 - disposition drift persists (prior runs)
 BY: auto_1hr
+
+## [2026-12-04 18:59 UTC] Hourly Analysis
+
+**Storm:** 🌪️ STORM (window-min -2.54% / at-run -1.98% — dump BOTH limbs)
+
+**Trades:** 0 closed last hour, 0 open
+**PnL NET:** hour $0.00 | 24h NET **-$0.22** (n=29, gross +$0.09, fees $0.31, payoff 0.71, WR 58.6%) | 7d NET -$0.74 (132T) | 14d NET -$3.14 (257T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None (no config change — 0 trades last hour, no bar met).
+
+**Storm-readiness packet (both limbs fired):**
+- blocked 160 in 2h: hotset-fallout 50, stale-merge 34, short-rsi-floor 15, vol-gate 13, compaction_stale 13, pump-chain-rsi-max 8, oversold-knife 5, rr-engine 5, confluence single-type 5, pump-chain-short-high 4, long-rsi-ceiling 3, spike-filter 2, others 3
+- true-starvation 33 tokens RSI>=35 (first-fire-per-token dedup), counterfactual **+$0.47 (touch 27/33) POSITIVE**
+- split: SHORT +$2.63/20 vs LONG -$2.17/13 (dump — blocked shorts were the missed money, LONG blocks saved us)
+- waiver SHADOW=True ENFORCE=False; storm-confl-waiver entry CLOSED KEEP-SHADOW 11-26 #301 — audit-only, no streak bookkeeping
+
+**Boost revert evaluation (brain_auditor #342 rule):**
+- btc-pump-rider+ 1.4 (boosted 12-03 21:56): post-boost 4T 75.0% net +$0.04 — n<10 → KEEP.
+- atr-trend- 1.4 (boosted 11-25): post 18T 66.7% net -$0.40 — WR limb 66.7>55 fails; control other-SHORT same window 19T 57.9% net -$0.08 also fell → tape, report-only, KEEP.
+- pump-chain+ revert already applied 12-04 (1.5→1.4): post-revert 8T 12.5% net -$0.62 worsening.
+
+**Kill recommendation (report-only, carried forward — needs CEO approval):**
+- **pump-chain+ KILL REC** — 24h 9T 22.2% net -$0.43 (worst cell); post-revert 8T 12.5% -$0.62; 14d EXTREME-only regime negative (n=36 44.4% -$0.09). Bar met, NOT disabled.
+
+**No Change Needed:**
+- Boost: no new boost — btc-pump-rider+ 9T 88.9% net +$0.23 meets bar but already v4 (stability rule, held); no other signal n>=5 positive.
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/29 (6.9%) — under 40%, tpsl fine; profit-monster-trail 16T net +$0.60 dominant
+- Frequency: 0/hr — under 20
+- Arm rate: armed 21/29 (81.0% WR, net +$0.63); unarmed 8/29 = 27.6% share (below 70%) WR 0% net -$0.85 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=61.8% n=76 armed_net=+1.86; btc-pump-rider+ arm=67.3% n=49 armed_net=+2.20; bb-squeeze+ arm=75.9% n=29 armed_net=+0.27; atr-trend+ arm=60.0% n=40 armed_net=+0.97 — collect only
+- Entry quality: winners avg |MAE| 0.316% (<0.5%) — entries fine, bleed stays in unarmed/loser exits
+- Regime 48h EXTREME -0.94 (44T) / NORMAL +1.12 (6T) / HIGH -0.09 (5T) — not NEUTRAL + already 0.25x → no size action; 14:00 hour -0.10 = 1 negative hour (streak rule needs 3 + NEUTRAL)
+- Flow last hour: 160 EXPIRED / 39 SKIPPED / 9 APPROVED / 3 PENDING (2h)
+
+**Open Questions:**
+- 24h net -$0.22 flat; 0 trades last hour, nothing to act on
+- cf +$0.47 positive after 15:01's -$3.77 — mixed storm windows flag brain_auditor
+- pump-chain+ kill rec awaiting CEO adjudication
+- 7d -$0.74 / 14d -$3.14 still negative
+- disposition drift persists (prior runs)
+BY: auto_1hr
