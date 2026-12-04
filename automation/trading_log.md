@@ -39596,3 +39596,36 @@ BY: auto_1hr
 - volume-buildup- 4T 50% net -$0.25 worst 24h cell — n<20 in every regime, no regime-kill bar
 - storm-confl-waiver entry ABSENT from shadow_disposition.json (drift persists)
 BY: auto_1hr
+
+## [2026-12-04 06:55 UTC] Hourly Analysis
+
+**Storm:** 🌪️ STORM (window-min -2.76% / at-run -2.57%, dump BOTH limbs)
+
+**Trades:** 2 closed last hour (0 wins, 2 losses) | 24h 29 closed (62.1% WR) | 0 open
+**PnL NET:** hour -$0.15 | 24h NET +$0.34 (gross $0.66, fees $0.32, payoff 0.82, WR 62.1%) | 7d NET -$0.40 (125T) | 14d NET -$2.71 (249T) | **size-reduce: 0.25x (file truth)**
+
+**Storm packet:**
+- blocked 160 (2h EXPIRED): stale-merge 49, compaction_stale 30, hotset-fallout 19, vol-gate 14, short-rsi-floor 12, rr-engine 7, pump-chain-rsi-max 6, confluence single-type 6
+- true-starvation 38 RSI>=35 | counterfactual +$0.21 (touch 36/38) POSITIVE (LONG -0.58/19 vs SHORT +0.79/19)
+- waiver SHADOW=True ENFORCE=False, storm-confl-waiver ABSENT (drift persists), audit-only
+
+**Changes:**
+- None.
+
+**No Change Needed:**
+- Boost: btc-pump-rider+ 8T 100% net +$0.35 meets bar but already boosted v4 (1.3->1.4), held (stability rule). pump-chain+ 10T 40% net -$0.14 fails WR bar.
+- Kill policy: no 0%-WR n>=3 signal last hour (2 trades, pump-chain+ both losses but n=2 < 3)
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 3/29 (10.3%) — under 40%, tpsl fine; profit-monster-trail 13T net +$0.43 dominant
+- Entry quality: no mae field in 24h winner metadata — skipped
+- Frequency: 2/hr — under 20
+- Arm rate: armed 21/29 (85.7% WR, net +$1.77); unarmed 8/29 = 27.6% share (below 70%) WR 0% net -$1.43 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=68.8% n=48 armed_net=+2.20; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- Regime not NEUTRAL + already 0.25x → no size action
+
+**Open Questions:**
+- cf +$0.21 back positive after 12-04 02:56's -2.84 — flag brain_auditor (consecutive-positive bar for waiver)
+- 7d -$0.40 / 14d -$2.71 still negative
+- volume-buildup- 4T 50% net -$0.25 worst 24h cell — n<20 in every regime, no regime-kill bar
+- storm-confl-waiver entry ABSENT from shadow_disposition.json (drift persists)
+BY: auto_1hr
