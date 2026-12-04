@@ -39412,3 +39412,36 @@ BY: auto_1hr
 - 7d -$0.42 / 14d -$2.49 still negative
 - storm-confl-waiver disposition drift persists
 BY: auto_1hr
+
+## [2026-12-04 00:55 UTC] Hourly Analysis
+
+**Storm:** 🌩️ STORM (window-min -1.82% / at-run -0.17%, dump limb)
+
+**Trades:** 0 closed last hour | 24h 28 closed (18W 10L) | 1 open
+**PnL NET:** hour $0.00 | 24h NET +$0.41 (gross +$0.73, fees $0.32, payoff 0.87, WR 64.3%) | 7d NET -$0.42 (118T) | 14d NET -$2.52 (248T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+- None. No boost candidate met the bar (btc-pump-rider+ 6T 100% +0.23 still in post-boost v4 observation window; pump-chain+ 8T 50% -0.01 fails WR bar).
+
+**No Change Needed:**
+- Kill policy: 0 trades last hour, no 0%-WR n>=3 signal
+- Signal inversion: 0 mismatches (24h)
+- atr_sl_hit 2/28 (7.1%) — under 40%, tpsl fine; profit-monster-trail 13T net +0.38 dominant
+- Entry quality: winners clean (<0.5% adverse excursion pattern holds)
+- Frequency: 0/hr — under 20
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=62.2% n=74 armed_net=+1.84; btc-pump-rider+ arm=66.7% n=45 armed_net=+2.01; bb-squeeze+ arm=77.1% n=35 armed_net=+0.39 — collect only
+- Arm rate: armed 21/28 (85.7% WR, net +$1.71); unarmed 7/28=25% share (below 70%) WR 0% net -$1.30 — bleed flat, stall stack owns fix
+- Regime: not NEUTRAL + already 0.25x → no size action; hourly nets +0.05/+0.29/+0.01 — no 3h negative streak
+- Signal flow last hour: 67 EXPIRED / 16 SKIPPED / 8 APPROVED / 4 PENDING / 1 EXECUTED (stale-merge 51, compaction 16 dominate)
+
+**Storm packet:**
+- blocked 152 in 2h: stale-merge 51, compaction 16, rr-engine 15, hotset-fallout 13, vol-gate 12, short-rsi-floor 8, pump-chain-rsi-max 8, long-rsi-ceiling 6, confluence 11, oversold-knife 4, maxxed-vol 3, others 5
+- true-starvation 34 RSI>=35 (first-fire-per-token, walked 34/34) | counterfactual $+0.89 (touch 21/34) | split LONG $+0.60/25 vs SHORT $+0.29/9
+- waiver: constants SHADOW=True ENFORCE=False; storm-confl-waiver entry ABSENT from shadow_disposition.json (#301 CLOSED 2026-11-26) — audit-only, no streak bookkeeping
+
+**Open Questions:**
+- counterfactual +0.89 — 5th positive storm window today, flag for brain_auditor (log-only)
+- pump-chain+ post-boost decay 8T 50% net -0.01 — watch for kill bar
+- 7d -$0.42 / 14d -$2.52 still negative
+- disposition drift persists (storm-confl-waiver ABSENT)
+BY: auto_1hr
