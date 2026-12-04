@@ -1117,6 +1117,32 @@ This is the placement half of §16: §16 says a tight-band first poke
 lacks conviction; this rule makes the closest bracket require a real
 move (1–2%) to reach it, on both sides, automatically.
 
+### 17b. DIRECTIONAL-LEG read — the #17227 class, named (CEO, 2026-12-04: "clean breaks we jump in for the ride... we need more of that")
+
+When the SPIKE STATE is active (an MTF leg is running), the §6 ENTRY
+verdict must name **the class setup instead of the generic wait**:
+
+- **The rung IS the entry.** Print the NEAREST armed rung each side:
+  trigger + machine state (`UNFIRED` / `first_break` / `retested`) +
+  distance — that line is where "we waited and took it" lives
+  (#17227: the retest rung armed above the path, filled at 1m RSI 29.1
+  through `--prearmed`, structure trail captured 73% of MFE; the
+  follow-ups that lost were rungs the band had re-leveled to +5.8% off
+  the low).
+- **The gates holding it**: RIP-CLIMAX deferring? the S1-shadow
+  retrace reading (`% off the 60-min low` — the anti-bounce number,
+  SHADOW until 2026-12-11, short-side only)? E1 awaiting displacement?
+- **The B1 anchor-freeze**: during the active leg the keeper's §17
+  re-level is skipped (`BAND_FREEZE_ON_LEG`) — report "anchors frozen"
+  when the keeper's cycle says so, so a rung's position reads as
+  deliberate structure, not drift.
+- **The gap line**: if the leg's side has no armed rung in reach, say
+  it plainly — "no structure armed for this leg: the class setup is
+  absent" — that is the "more of this class" gap in one sentence.
+
+This section changes only what the ENTRY verdict SAYS — never the
+gates, never the placement.
+
 ### MTF Wyckoff Analysis (COMPUTED)
 
 Wyckoff's accumulation sequence read across timeframes, in T's
@@ -1451,6 +1477,12 @@ method + numbers whenever the verdict reviews a series of exits.
     tripped · placement mode [near-edge bracket (spike) / structure
     (calm)] · fill gates [DEFERRING (the RIP-CLIMAX gates) / clear] —
     per the MTF Spike State section]
+  DIRECTIONAL-LEG: [none / active — when a leg is running: the
+    NEAREST armed rung each side (trigger + machine state +
+    distance) + the gates holding it (RIP-CLIMAX / S1-shadow
+    retrace% / E1) · anchors frozen (B1) or re-leveling · or the
+    gap line "no structure armed for this leg" — the #17227 class
+    named per §17b]
 
 ═══════════════════════════════════════════
 ```
