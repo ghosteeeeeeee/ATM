@@ -2297,6 +2297,93 @@ def _execute_pending_order(order):
             pass
 
 
+def _stamp_fill_context(trade_id, order):
+    """B3 FILL-CONTEXT PROVENANCE (own-conclusions r1+r2, 2026-12-04 —
+    the #17227 gap: metadata was backfilled thin, so the fab-trade's
+    provenance had to be reconstructed from rotated logs by hand).
+
+    Stamps the fill's break-vs-bounce context into _signal_metadata:
+      fc_extreme_pct    % price sits off the 60-min extreme (SHORT:
+                        above the low, LONG: below the high) — the S1
+                        retrace metric, logged for the 7d shadow replay
+      fc_swing_hi/lo_pct  distance to the last CONFIRMED 15m swings
+                        (both sides, direction-agnostic replay)
+      fc_relevels       §17 re-level count carried in the rung's note
+                        (the churn the r1 audit measured at ~40)
+    The 1m RSI is already present (rsi_14 via brain's candles_1m
+    backfill). Additive jsonb merge — no key overwrites, zero
+    behavior. Fail-open: any failure logs and returns, never blocks
+    the fill state.
+    """
+    import sqlite3 as _sq
+    conn = None
+    try:
+        conn = get_db()
+        if not conn:
+            return
+        cur = conn.cursor()
+        cur.execute("SELECT entry_price FROM trades WHERE id=%s", (trade_id,))
+        row = cur.fetchone()
+        if not row or row[0] is None:
+            return
+        px = float(row[0])
+        side = str(order.get("direction") or "").lower()
+        token = str(order.get("coin") or "BTC")
+        fields = {"fc_relevels": str(order.get("note") or "").count("§17 re-level")}
+        con = _sq.connect(
+            f"file:{os.path.join(HERMES_DATA, 'candles.db')}?mode=ro", uri=True)
+        try:
+            c2 = con.cursor()
+            c2.execute(
+                "SELECT MIN(low), MAX(high) FROM (SELECT low, high FROM "
+                "candles_1m WHERE token=? AND is_closed=1 ORDER BY ts DESC "
+                "LIMIT 60)", (token,))
+            lo60, hi60 = c2.fetchone()
+            if lo60 is not None and hi60 is not None:
+                lo60, hi60 = float(lo60), float(hi60)
+                if side == "short":
+                    fields["fc_extreme_pct"] = round((px - lo60) / lo60 * 100, 4)
+                elif side == "long":
+                    fields["fc_extreme_pct"] = round((hi60 - px) / hi60 * 100, 4)
+            c2.execute(
+                "SELECT low, high FROM candles_15m WHERE token=? "
+                "AND is_closed=1 ORDER BY ts DESC LIMIT 150", (token,))
+            rows15 = c2.fetchall()[::-1]          # ascending
+            lows = [float(r[0]) for r in rows15]
+            highs = [float(r[1]) for r in rows15]
+
+            def _last_confirmed(vals, want_max, lb=3):
+                hit = None
+                for i in range(lb, len(vals) - lb):
+                    w = vals[i - lb:i + lb + 1]
+                    if (vals[i] == max(w)) if want_max else (vals[i] == min(w)):
+                        hit = vals[i]
+                return hit
+
+            sw_hi = _last_confirmed(highs, True)
+            sw_lo = _last_confirmed(lows, False)
+            if sw_hi:
+                fields["fc_swing_hi_pct"] = round((sw_hi - px) / px * 100, 4)
+            if sw_lo:
+                fields["fc_swing_lo_pct"] = round((px - sw_lo) / px * 100, 4)
+        finally:
+            con.close()
+        cur.execute(
+            "UPDATE trades SET _signal_metadata = "
+            "COALESCE(_signal_metadata, '{}'::jsonb) || %s::jsonb "
+            "WHERE id = %s", (json.dumps(fields, default=str), trade_id))
+        conn.commit()
+        log(f"FILL-CONTEXT #{trade_id}: {json.dumps(fields)}")
+    except Exception as e:
+        log(f"FILL-CONTEXT #{trade_id} stamp failed (non-blocking): {e}", "ERROR")
+    finally:
+        try:
+            if conn:
+                conn.close()
+        except Exception:
+            pass
+
+
 def _execute_pending_order_impl(order):
     """Place a triggered pending order via brain.py trade add — the regular
     execution path WITHOUT --manual, so vacation pause / kill switch still gate.
@@ -2389,6 +2476,9 @@ def _execute_pending_order_impl(order):
         m = _re.search(r"trade #(\d+)", out)
         if m:
             trade_ref = f"#{m.group(1)}"
+            if success:
+                # B3 provenance stamp (fail-open inside) — see helper
+                _stamp_fill_context(int(m.group(1)), order)
         # Update state: fired / rejected / error.
         # no-burn (CEO 2026-11-20 — five rungs burned through the 61500
         # break: 62017/62003/61700/61367/61212 all REJECTED by BANANA
