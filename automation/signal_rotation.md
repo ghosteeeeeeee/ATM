@@ -1,4 +1,4 @@
-# Signal Rotation — 2026-12-04 11:54 UTC
+# Signal Rotation — 2026-12-04 15:54 UTC
 
 ## Market Regime: SHORT_BIAS
 
