@@ -1102,6 +1102,11 @@ auto_trader's run invoke):**
    **CEO-dictated levels always carry `band_exempt`** — T's
    dictations are never touched, in or out of band (the band governs
    the KEEPER's derivations, not his levels).
+   **2026-12-04 B1:** the entire re-level step is SKIPPED while a
+   spike/leg is active (`BAND_FREEZE_ON_LEG`) — during a leg both
+   sides keep their structure anchors (mid-leg the band drags rungs
+   into the counter-bounce zone: #17237's 51000→52750 filled +5.8%
+   off the low); §17b reports "anchors frozen".
 3. Report the closest-bracket distance % in §6 every analysis; out of
    band at report time = flag it.
 4. **`band_exempt` = the experiment flag** (CEO 2026-11-23): a
@@ -1111,7 +1116,9 @@ auto_trader's run invoke):**
    round, wick-accepted by the CEO: "highly likely to get wicked
    though — add that too, we'll adjust the skill depending on how they
    go"). The outcomes of exempt levels are evidence for the band's
-   review — collect them at the 11-29 gate alongside the metrics.
+   review — collect them at the next band review (the 11-29 slot
+   lapsed with the check-in loop; earliest live slot: the S1 shadow
+   review 2026-12-11) alongside the metrics.
 
 This is the placement half of §16: §16 says a tight-band first poke
 lacks conviction; this rule makes the closest bracket require a real
@@ -1132,6 +1139,9 @@ verdict must name **the class setup instead of the generic wait**:
 - **The gates holding it**: RIP-CLIMAX deferring? the S1-shadow
   retrace reading (`% off the 60-min low` — the anti-bounce number,
   SHADOW until 2026-12-11, short-side only)? E1 awaiting displacement?
+  For any FILLED rung the fill's own context is queryable: B3 stamps
+  `fc_extreme_pct` / `fc_swing_hi_pct` / `fc_swing_lo_pct` /
+  `fc_relevels` into `_signal_metadata` at exec.
 - **The B1 anchor-freeze**: during the active leg the keeper's §17
   re-level is skipped (`BAND_FREEZE_ON_LEG`) — report "anchors frozen"
   when the keeper's cycle says so, so a rung's position reads as
@@ -1531,3 +1541,19 @@ unsettled per plan §9 F-3/F-5) + §11 point9 multi-touch EXECUTION rule
 (first break never fills — reclaim→re-cross machine in the watchdog;
 stops at major structure sh1h+0.1·ATR1h, never arbitrary %; #17004
 first-tick/arbitrary-stop loss −6.89% in 3min = the motivating case).
+
+**2026-11-21 → 2026-12-04 upgrade arc**: §16 suppressed/stretched
+band + §17 bracket-band placement (the enforcement block above — its
+11-29 review slot lapsed with the check-in loop, re-slotted to the S1
+shadow review), RSI-STRUCT momentum-structure line, MTF VOLUME line,
+the Wyckoff #2 / live-correction section, the MTF SPIKE STATE
+detectors (range + RSI-top + z-tier) with the near-edge placement and
+SPIKE-MODE notes, the chop-count day-wrap fix (4d7283ad). **2026-12-04
+(the #17227 class, own-conclusions r1+r2)**: §17b DIRECTIONAL-LEG
+(the armed rung's machine state named as §6's ENTRY line during legs)
++ the B1 leg-freeze cross-ref in §17 enforcement item 2 + the S1
+anti-bounce shadow gate (SHORT-only, ≥0.5% off the 60-min low,
+enforced decision 2026-12-11; the B2 MFE-ratchet and the long mirror
+DISPROVEN by r2's retro-sims — never shipped) + the B3 `fc_*`
+fill-provenance stamps (queryable per fill, referenced in §17b's
+gates bullet).
