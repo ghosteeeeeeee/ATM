@@ -15,8 +15,15 @@ Entry = 1m close at/just before block ts. Exit engine (live trail family):
 pnl_usdt = price_move% * NOTIONAL / 100 (UNITS GUARD #193; never leveraged pnl_pct).
 NOTIONAL = 11.10 (size floor). fk=0 by construction (admit-only: no winner touched).
 
-Usage: python3 bbsqueeze_reband_walk_2026-11-24.py [--selfcheck]
+Usage: python3 bbsqueeze_reband_walk_2026-11-24.py [--selfcheck] [--all-logs]
+
+--all-logs (added #344, 2026-12-05): pipeline.log rotates (~26h span), so the
+11-21..12-04 instrumentation history lives in logs/archive/pipeline.log.*.gz.
+Without it the walk silently evaluates only the current log and limb (v) reads
+a truncated window. Zero behavior — analysis only.
 """
+import glob
+import gzip
 import os
 import re
 import sys
@@ -29,6 +36,7 @@ from paths import CANDLES_DB  # noqa: E402
 import sqlite3  # noqa: E402
 
 LOG = '/root/.hermes/logs/pipeline.log'
+ARCHIVE_GLOB = '/root/.hermes/logs/archive/pipeline.log.*.gz'
 ARM = 0.40
 TRAIL = 0.20
 SL_PCT = 0.85
@@ -38,27 +46,41 @@ DEDUP_S = 60 * 60
 RSI_LO, RSI_HI = 65.0, 70.0
 
 
-def parse_events(path=None):
+def _log_paths(path=None, all_logs=False):
+    """Files to parse, oldest first (archives before the live log)."""
+    if path:
+        return [path]
+    if all_logs:
+        return sorted(glob.glob(ARCHIVE_GLOB)) + [LOG]
+    return [LOG]
+
+
+def parse_events(path=None, all_logs=False):
     """-> [(token, epoch, module_rsi)] for 65-70 LONG BLOCKED lines, time-sorted."""
-    path = path or LOG
     ev = []
-    with open(path, 'rb') as f:
-        for line in f:
-            if b'[bb-squeeze]' not in line or b'BLOCKED' not in line:
-                continue
-            s = line.decode('utf-8', 'replace')
-            m = re.match(r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}).*RSI ([0-9.]+) > 65', s)
-            if not m:
-                continue
-            r = float(m.group(2))
-            if not (RSI_LO <= r <= RSI_HI):
-                continue
-            t = re.search(r'\[bb-squeeze\] (\S+) LONG', s)
-            if not t:
-                continue
-            ts = datetime.strptime(m.group(1), '%Y-%m-%d %H:%M:%S').replace(
-                tzinfo=timezone.utc)
-            ev.append((t.group(1), ts.timestamp(), r))
+    for p in _log_paths(path, all_logs):
+        opener = gzip.open if p.endswith('.gz') else open
+        try:
+            f = opener(p, 'rb')
+        except OSError:
+            continue
+        with f:
+            for line in f:
+                if b'[bb-squeeze]' not in line or b'BLOCKED' not in line:
+                    continue
+                s = line.decode('utf-8', 'replace')
+                m = re.match(r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}).*RSI ([0-9.]+) > 65', s)
+                if not m:
+                    continue
+                r = float(m.group(2))
+                if not (RSI_LO <= r <= RSI_HI):
+                    continue
+                t = re.search(r'\[bb-squeeze\] (\S+) LONG', s)
+                if not t:
+                    continue
+                ts = datetime.strptime(m.group(1), '%Y-%m-%d %H:%M:%S').replace(
+                    tzinfo=timezone.utc)
+                ev.append((t.group(1), ts.timestamp(), r))
     ev.sort(key=lambda x: x[1])
     return ev
 
@@ -149,15 +171,33 @@ def run(events, split_at=None):
     return out, decided
 
 
+def windows(decided, now=None):
+    """Windowed nets for limb (v): last 7d / 14d / 30d + span_days (#344)."""
+    now = now or datetime.now(timezone.utc).timestamp()
+    out = {}
+    for d_ in (7, 14, 30):
+        sel = [d for d in decided if d['epoch'] >= now - d_ * 86400]
+        out[f'w{d_}'] = round(sum(d['pnl_usdt'] for d in sel), 2)
+        out[f'n{d_}'] = len(sel)
+    out['span_days'] = round((now - min(d['epoch'] for d in decided)) / 86400, 1) if decided else 0.0
+    return out
+
+
 def bars(res):
-    """Pre-registered verdict (same-sign limb uses in-window halves; the
-    14d/30d limb is NOT EVALUABLE on 5d of log instrumentation)."""
+    """Pre-registered verdict. Limb (v) = 7d/14d/30d windowed nets share one sign
+    AND the instrumentation span reaches 14d (#344 — was False-until-12-05)."""
+    v = False
+    if res.get('span_days', 0) >= 14 and res.get('n7', 0) > 0 and res.get('n14', 0) > 0:
+        sg = [(res['w7'] > 0) - (res['w7'] < 0),
+              (res['w14'] > 0) - (res['w14'] < 0),
+              (res['w30'] > 0) - (res['w30'] < 0)]
+        v = sg[0] != 0 and sg[0] == sg[1] == sg[2]
     return {
         'i_n10': res['n_decided'] >= 10,
         'ii_net_positive': res['net_pnl_usdt'] > 0,
         'iii_halves_same_sign': res.get('same_sign') is True,
         'iv_fk0_admit_only': res['fk_pct'] == 0.0,
-        'v_14d30d_same_sign': False,  # window 11-19..11-24 < 14d — cannot evaluate
+        'v_14d30d_same_sign': v,
     }
 
 
@@ -200,10 +240,12 @@ def main():
     if '--selfcheck' in sys.argv:
         selfcheck()
         return
-    raw = parse_events()
+    all_logs = '--all-logs' in sys.argv
+    raw = parse_events(all_logs=all_logs)
     ev = dedup(raw)
     mid = ev[len(ev) // 2][1] if ev else None
     res, decided = run(ev, split_at=mid)
+    res.update(windows(decided))
     b = bars(res)
     print(f'raw_lines={len(raw)} deduped={len(ev)} span='
           f'{datetime.fromtimestamp(ev[0][1], tz=timezone.utc):%m-%d %H:%M}..'

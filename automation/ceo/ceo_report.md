@@ -2302,3 +2302,15 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 28T -0.01 57.1% | 7d 131T +0.64 60.3%
 ### Findings: Rotating Q (worst signal 7d): warrior-sr-confirm+ LONG -0.24 (n=3, noise); largest-n loser atr-trend+ LONG 20T -0.14 60% = already owned by the 12-06 KILL-trajectory disposition, no new action. Only alert is recurring disk 92% WARN.
 ### Recommendation: Schedule disk cleanup (92% used, WARN every ~1h) — outside this read-only run.
+
+## CEO Status — 20261204T233857Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 23T -0.55 43.5% | 7d 132T +0.47 59.1%
+### Findings: clean — SHORTs not bleeding (proactive Q: 7d SHORT 32T +0.35 65.6% vs LONG 101T +0.31 57.4%); 24h WR 43.5% is a soft day inside a positive 7d; health_monitor WARN: disk 92% used; 4 dispositions due 12-05 (jup-short-walk, bbsqueeze reband, structure-flip, longbypass reconcile)
+### Recommendation: clear disk space before it hits 95% (single action, defer all else to weekly deep run)
+
+## CEO Status — 20261205T033858Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 21T -0.42 38.1% | 7d 126T +0.48 57.9%
+### Findings: Proactive Q5/14 "Is the pipeline healthy?" — YES: both units active, 0 Tracebacks, no overdue decisions. 4 items due ≤24h today (jup-short-walk, bbsqueeze-reband, +2). Watch: disk 93% used (recurring WARN since 01:56Z), jup_yolo_mirrored freq 0.41x baseline. 24h WR 38.1% vs 7d 57.9% = small-n intraday dip, 7d still positive.
+### Recommendation: Free disk space before it hits 95% (one-line, weekly run acts).
