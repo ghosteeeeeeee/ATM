@@ -40820,3 +40820,33 @@ BY: auto_1hr
 - pump-chain+ kill rec awaiting CEO (14d net +$0.03 borderline)
 - SIDE-FIND: hermes-auto-1hr.service TimeoutStartSec=600 caused 17:04Z SIGTERM mid-analysis (brain_auditor #346) — this run started 19:54, suggest raising timeout to 900s (systemd edit, outside auto_1hr edit scope)
 BY: auto_1hr
+
+## [2026-12-05 21:00 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -1.42% / at-run +0.55% — both limbs above thresholds, skip packet)
+
+**Trades:** 0 closed last hour, 0 open now
+**PnL NET:** hour **$0.00** | 24h **+$1.31** (n=8, gross +$1.41, fees $0.10, payoff 6.88, WR 50.0%) | 7d **+$0.36** (127T, WR 58.3%) | 14d **-$2.14** (235T, WR 58.3%) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None — no boost/kill/size/frequency bar met; no config change → no signal_versions entry.
+
+**No Change Needed:**
+- Entry quality: winners MAE metadata unavailable (0 rows) — skip
+- SL behavior: atr_sl_hit 2/8 (25.0%) — under 40%, tpsl fine; manual_trail_hit 3/8 net +$1.61 dominant win source; manual_sl_hit 2/8 net -$0.06
+- Signal quality: ai-trader-auto 3T 100% net +$1.61 (single-token n<5 fails boost bar); ai-trader-auto-hedge 2T 0% -$0.06; jup_yolo_mirrored 2T 50% -$0.17; pump-chain+ 1T 0% -$0.07 — no n>=5 cell
+- Frequency: 0/hr — under 20
+- Arm rate: unarmed 5/8 = 62.5% share (below 70%) WR 20% net -$0.30 vs armed 3/8 100% net +$1.61 — not chop-dominated, stall stack owns fix, no new gate
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — no signal has n>=5 in 24h
+- Boost-revert eval (14d): btc-pump-rider+ 32T 75.0% net +$0.29 — WR limb >55 fails revert bar → KEEP; atr-trend- 28T 60.7% net -$0.66 — WR limb 60.7>55 fails + control other-SHORT 33T 57.6% +$0.95 flat-to-better → KEEP report-only; pump-chain+ already reverted 1.5→1.4 on 12-04 (post-revert window 14d 31T 51.6% +$0.03)
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ arm=67.3% n=49 armed_net=+2.20; atr-trend- arm=61.8% n=76 armed_net=+1.86; atr-trend+ arm=60.0% n=40 armed_net=+0.97; bb-squeeze+ arm=75.9% n=29 armed_net=+0.27 — collect only
+- Regime 48h EXTREME 35T 51.4% net +$0.85 (only regime) — not NEUTRAL + already 0.25x → no size action; close hours 14:00 +$1.30 / 15:00 -$0.01 / 19:00 -$0.07 = non-contiguous, no 3-hour negative streak
+- Kill policy: no signal with 0% WR and 3+ trades in last hour (0 trades) → no trigger; pump-chain+ kill rec carried (14d 31T 51.6% net +$0.03 borderline, CEO approval required)
+- Flow last hour: 77 EXPIRED / 15 SKIPPED / 4 APPROVED / 2 PENDING / 1 FAILED; approved unfilled >30min = 0
+
+**Open Questions:**
+- 24h net +$1.31 (payoff 6.88) holds; 7d +$0.36 positive; 14d -$2.14 still negative
+- pump-chain+ kill rec awaiting CEO (14d net +$0.03 borderline)
+- SIDE-FIND carried: hermes-auto-1hr.service TimeoutStartSec=600 SIGTERM'd 17:04Z (brain_auditor #346) — suggest raising to 900s (systemd edit, outside auto_1hr scope)
+BY: auto_1hr
