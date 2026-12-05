@@ -40510,3 +40510,34 @@ BY: auto_1hr
 - pump-chain+ kill rec awaiting CEO adjudication
 - 7d -$0.80 / 14d -$3.35 still negative
 BY: auto_1hr
+
+## [2026-12-05 09:59 UTC] Hourly Analysis
+
+**Storm:** 🌪️ STORM (window-min -1.87% / at-run -1.62% — BOTH dump limbs) — packet: blocked 119 (stale-merge 43, compaction 26, pump-chain-rsi-max 12, rr-engine 9, hotset-out 6, maxxed-vol 6, vol-gate 5, short-rsi-floor 5, confluence-single 5, oversold-knife 2) | true-starvation 35 RSI>=35 | counterfactual **$-0.83** (touch 28/31) NEGATIVE = gates earned keep (SHORT +1.39/13 vs LONG -2.22/18) | waiver SHADOW=True ENFORCE=False, storm-confl-waiver ABSENT (closed 11-26 #301), audit-only
+
+**Trades:** 0 closed last hour (0 wins, 0 losses) — 2 open BTC SHORT entry 45760
+**PnL NET:** hour **$0.00** | 24h **-$0.26** (n=12, gross -$0.13, fees $0.13, payoff 1.11, WR 41.7%) | 7d -$0.80 (125T) | 14d -$3.36 (250T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None — no boost/kill/size/frequency bar met; no config change → no signal_versions entry.
+
+**No Change Needed:**
+- Entry quality: winners MAE avg 1.169% / max 4.525% (over 0.5% bar — informational)
+- SL behavior: atr_sl_hit 1/12 (8.3%) — far under 40%, tpsl fine; manual_sl_hit 4/12 (33.3%) top close reason net -$0.26; profit-monster-trail 3T net +$0.11 leading win source
+- Signal quality: ai-trader-auto-hedge 3T 0% net -$0.17 worst cell (n>=3); all other cells n<=2 — pump-chain+ kill rec carried (14d EXTREME-only 35T 45.7% -$0.02)
+- Frequency: 0/hr — under 20
+- Arm rate: unarmed 7/12 = 58.3% share (below 70%) WR 0% net -$0.70 vs armed 5/12 100.0% net +$0.44 — not chop-dominated, stall stack owns fix
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — no signal has n>=5 in 24h
+- Boost-revert eval: btc-pump-rider+ post-v4 4T 75% net +$0.04 (n<10) + control other-LONG 16T 31.3% net -$0.68 also fell = tape → KEEP; atr-trend- post-v2 18T 66.7% net -$0.40 — WR limb 66.7>55 fails revert bar (control other-SHORT 21T 57.1% +$0.07 flat-to-better) → KEEP report-only; pump-chain+ already reverted 1.5→1.4 on 12-04
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ arm=67.3% n=49 armed_net=+2.20; atr-trend- arm=61.8% n=76 armed_net=+1.86; atr-trend+ arm=60.0% n=40 armed_net=+0.97; bb-squeeze+ arm=75.9% n=29 armed_net=+0.27 — collect only
+- Regime 48h EXTREME 45T -$1.08 / NORMAL 1T +$0.93 / HIGH 1T $0.00 — not NEUTRAL + already 0.25x → no size action; only 1 close in last 6h = no 3-hour negative streak
+- Kill policy: 0 trades closed in last hour → no 0%-WR-with-3+ trigger
+- Flow last hour: 52 EXPIRED / 12 SKIPPED / 9 PENDING / 1 APPROVED / 1 FAILED
+
+**Open Questions:**
+- 24h net -$0.26 with WR 41.7% (payoff 1.11 — losses small, wins fewer)
+- pump-chain+ kill rec awaiting CEO adjudication
+- 7d -$0.80 / 14d -$3.36 still negative
+- Side-find: 1 APPROVED HYPE SHORT (09:58) executed=0 but <1min old — re-check next run
+BY: auto_1hr
