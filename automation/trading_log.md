@@ -40450,3 +40450,33 @@ BY: auto_1hr
 - 7d -$0.64 / 14d -$2.94 still negative
 - Storm tape is two-sided (dump window, pump at run) — counterfactual negative, gates holding
 BY: auto_1hr
+
+## [2026-12-05 07:55 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.74% / at-run -0.74% — both limbs inside ±1.5)
+
+**Trades:** 0 closed last hour (0 wins, 0 losses) — 2 open BTC SHORT ai-trader-auto (entry 45760)
+**PnL NET:** 24h **-$0.38** (n=15, gross -$0.22, fees $0.16, payoff 1.08, WR 40.0%) | 7d -$0.64 (124T) | 14d -$3.19 (250T) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None — no boost/kill/size/frequency bar met; no config change → no signal_versions entry.
+
+**No Change Needed:**
+- Entry quality: winners MAE avg 1.107% / max 4.525% (over 0.5% bar — informational)
+- SL behavior: atr_sl_hit 0/15 (0%) — far under 40%, tpsl fine; manual_sl_hit 4/15 (26.7%) is top close reason but net only -$0.26; profit-monster-trail 4T net +$0.17 leading win source
+- Signal quality: pump-chain+ 4T 25.0% net -$0.32 and ai-trader-auto-hedge 3T 0% net -$0.17 (only n>=3 cells) — both fail boost bar, pump-chain+ kill rec carried
+- Frequency: 0/hr — under 20
+- Arm rate: unarmed 7/15 = 46.7% share (below 70%) WR 0% net -$0.71 vs armed 8/15 75.0% net +$0.33 — not chop-dominated, stall stack owns fix
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — no signal has n>=5 in 24h (max is pump-chain+ at 4T)
+- Boost-revert eval: btc-pump-rider+ post-1.4 4T 75.0% net +$0.04 (n<10) + control other-LONG 16T 31.3% net -$0.68 also fell = tape → KEEP; atr-trend- post-boost 18T 66.7% net -$0.40 — WR limb 66.7>55 fails revert bar (control other-SHORT 20T 60.0% +$0.23 flat-to-better) → KEEP report-only; pump-chain+ already reverted 1.5→1.4 on 12-04 (post-revert 1T +$0.02)
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ arm=67.3% n=49 armed_net=+2.20; atr-trend- arm=61.8% n=76 armed_net=+1.86; atr-trend+ arm=60.0% n=40 armed_net=+0.97; bb-squeeze+ arm=75.9% n=29 armed_net=+0.27 — collect only
+- Regime 48h EXTREME -$1.11 (45T) / NORMAL +$0.93 (1T) / HIGH $0.00 (1T) — not NEUTRAL + already 0.25x → no size action; 0 closes in last 6h = no 3-hour negative streak
+- Kill policy: 0 trades closed in last hour → no 0%-WR-with-3+ trigger
+- Flow last hour: 60 EXPIRED / 10 FAILED / 6 PENDING / 1 SKIPPED / 0 APPROVED
+
+**Open Questions:**
+- 24h net -$0.38 with WR 40.0% (payoff 1.08 — losses small, wins fewer)
+- pump-chain+ kill rec awaiting CEO adjudication
+- 7d -$0.64 / 14d -$3.19 still negative
+BY: auto_1hr
