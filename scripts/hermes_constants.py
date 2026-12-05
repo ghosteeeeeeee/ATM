@@ -6309,10 +6309,13 @@ SETUP_RECALL_SHADOW = True
 # 1:1 opposite hedge leg as its own trades row (signal suffix '-hedge'),
 # tracked and stopped independently by the existing exit machinery.
 # polarity: 'off' = never; 'shadow' = paper hedge rows only (real main legs
-#   untouched, zero money, zero impact on real gating — CURRENT);
+#   untouched, zero money, zero impact on real gating);
 #   'live' = real account-2 orders — hedge_leg.py REFUSES this until account-2
 #   exit routing is built (fail-closed), do not flip before that work lands.
-HEDGE_MODE = 'shadow'
+# CEO 2026-12-04: PAUSED back to 'off' — shadow twin closes were muddying the
+# headline dashboard P&L (trades.json aggregates now exclude '-hedge' rows).
+# Retried later: keep 'shadow' + the dashboard exclusion is already in place.
+HEDGE_MODE = 'off'
 HEDGE_SIGNALS = ('ai-trader-pending', 'ai-trader-auto')
 HEDGE_COINS = ('BTC',)
 HEDGE_SIZE_MULT = 1.0     # 1:1 same notional as the main leg (CEO decision 2026-11-23)

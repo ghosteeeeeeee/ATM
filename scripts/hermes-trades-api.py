@@ -236,6 +236,7 @@ def get_trades(status='open', limit=20, offset=0):
                    trailing_activation, trailing_distance, exit_price, atr_managed, fees
             FROM trades
             WHERE status = %s
+              AND (signal IS NULL OR signal NOT LIKE '%%-hedge')
             ORDER BY
                 CASE WHEN %s = 'open' THEN id END DESC,
                 CASE WHEN %s = 'closed' THEN close_time END DESC
@@ -289,7 +290,8 @@ def write_trades():
         conn = psycopg2.connect(BRAIN_DB)
         cur = conn.cursor()
         cur.execute(
-            "SELECT COUNT(*) FROM trades WHERE (server = 'Hermes' OR server IS NULL) AND status = 'closed'"
+            "SELECT COUNT(*) FROM trades WHERE (server = 'Hermes' OR server IS NULL) AND status = 'closed' "
+            "AND (signal IS NULL OR signal NOT LIKE '%-hedge')"
         )
         total_closed = cur.fetchone()[0]
         cur.close(); conn.close()
@@ -846,6 +848,7 @@ def write_signals():
     cur.execute(
         "SELECT COUNT(*) FROM trades WHERE status='closed' "
         "AND (server='Hermes' OR server IS NULL) "
+        "AND (signal IS NULL OR signal NOT LIKE '%-hedge') "
         "AND entry_price>0 AND exit_price>0 "
         "AND exit_price/entry_price BETWEEN 0.01 AND 100 "
         "AND pnl_pct IS NOT NULL"
@@ -855,6 +858,7 @@ def write_signals():
         "SELECT COUNT(*) FILTER(WHERE pnl_pct>0), COUNT(*) FILTER(WHERE pnl_pct<=0), "
         "SUM(pnl_pct), AVG(pnl_pct) FROM trades WHERE status='closed' "
         "AND (server='Hermes' OR server IS NULL) "
+        "AND (signal IS NULL OR signal NOT LIKE '%-hedge') "
         "AND entry_price>0 AND exit_price>0 "
         "AND exit_price/entry_price BETWEEN 0.01 AND 100 "
         "AND pnl_pct IS NOT NULL"
@@ -920,6 +924,7 @@ def write_signal_config():
             SELECT signal, pnl_usdt
             FROM trades
             WHERE status = 'closed' AND server = 'Hermes' AND signal IS NOT NULL
+              AND signal NOT LIKE '%-hedge'
         """)
         for row in cur.fetchall():
             sig_raw = row[0] or ''
