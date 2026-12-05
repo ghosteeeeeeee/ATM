@@ -147,11 +147,11 @@ REGIME_SIGNALS = {
         'warrior-sr-confirm+', 'warrior-sr-confirm-',  # Warrior S/R — added 2026-10-12 CEO sync from v1 (all-4 "structural"). v2 omission was an oversight: ATOM SHORT reached exec 10x on 2026-10-12 and vol gate was sole blocker. 90d NORMAL 1T +$0.01.
     },
     'HIGH': {
-        # atr-trend: ATR expansion → established-trend acceleration (2026-11-06).
-        # ALL 4 regimes: a fresh ATR cross fires from ANY prior regime
-        # (quiet→expansion is the common case) — regime-split untested;
-        # shadow collection must not be exec-gated (jup_liq lesson).
-        'atr-trend', 'atr-trend+', 'atr-trend-',
+        # atr-trend REMOVED from HIGH 2026-12-05 (brain_auditor #346, 12-06
+        # reckoning: n=116 PASS / WR 60.3% PASS / net -1.00 FAIL -> disposition
+        # notes allow regime-scoped keep when ONLY the PnL limb fails). HIGH cell
+        # 30d: atr-trend- 39T -0.20 + atr-trend+ 15T -0.31 = -0.51 bleed.
+        # NORMAL/FLAT kept (NORMAL 37T +0.42). Revert: re-add the 3 entries.
         # jup-liq: liquidation-cascade follow — structural, all regimes (T 2026-11-05).
         # LIVE gate (decider context_gate → should_trade_v2) — v1 alone is dead code (bug_hunter #12).
         'jup-liq', 'jup-liq+', 'jup-liq-',
@@ -219,11 +219,11 @@ REGIME_SIGNALS = {
         'warrior-sr-confirm+', 'warrior-sr-confirm-',  # Warrior S/R — added 2026-10-12 CEO sync from v1 (all-4 "structural"); 90d HIGH 0T (never admitted).
     },
     'EXTREME': {
-        # atr-trend: ATR expansion → established-trend acceleration (2026-11-06).
-        # ALL 4 regimes: a fresh ATR cross fires from ANY prior regime
-        # (quiet→expansion is the common case) — regime-split untested;
-        # shadow collection must not be exec-gated (jup_liq lesson).
-        'atr-trend', 'atr-trend+', 'atr-trend-',
+        # atr-trend REMOVED from EXTREME 2026-12-05 (brain_auditor #346, 12-06
+        # reckoning scoped keep — see HIGH entry). EXTREME cell 30d:
+        # atr-trend- 11T -0.75 + atr-trend+ 14T -0.16 = -0.91 bleed.
+        # Revert: re-add the 3 entries. Companion cell read
+        # atr-trend-minus-extreme-cell-read (due 12-10) now moot for admission.
         # jup-liq: liquidation-cascade follow — structural, all regimes (T 2026-11-05).
         # LIVE gate (decider context_gate → should_trade_v2) — v1 alone is dead code (bug_hunter #12).
         'jup-liq', 'jup-liq+', 'jup-liq-',

@@ -13530,5 +13530,25 @@
     "category": "negative result",
     "status": "closed",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-05T17:07:18Z",
+    "idea": "Watchdog info-steer: hedge insurance cost ratio (hedge net / parent net per window)",
+    "rationale": "hedge legs = insurance; standalone PnL meaningless. 24h premium 0.14 on 1.64 parent profit = 8.5% (cheap). Would answer hedge steers without an audit run. hedge_of already in _signal_metadata.",
+    "expected_impact": "kills recurring false-positive steer class; surfaces premium drift",
+    "category": "observability",
+    "status": "suggested",
+    "risk": "low",
+    "by": "brain_auditor #346"
+  },
+  {
+    "date": "2026-12-05T17:07:18Z",
+    "idea": "Windowed arm-rate decay flag on gate-relaxation clone-hunts (7d vs 30d arm-rate + half-split net)",
+    "rationale": "gatesearm run1 false SHIP (entry-candle bug) masked decay; fixed run showed h1 +1.05 / h2 -0.72 and 14d window-dedup -0.86 — windowed arm-rate (7d 52.5% vs 14d 48.9%) flags decay before net sign flips. Pre-register as bar (vi) on future clone-hunts.",
+    "expected_impact": "catches decaying candidates before ship",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low",
+    "by": "brain_auditor #346"
   }
 ]

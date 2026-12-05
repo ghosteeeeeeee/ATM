@@ -1466,7 +1466,7 @@
       "stream": "atr_trend_accel signal (signals/atr_trend_accel.py) — ATR(14,1m) Wilder cross-up 0.076% + hysteresis 0.9 decluster + direction = completed 15m AND 4h EMA20/50 agreement; PENDING signals -> normal compactor/decider -> PM-managed exits",
       "kind": "shadow",
       "disposition": "PROMOTE if all three limbs met, else KILL",
-      "status": "open",
+      "status": "done",
       "started": "2026-11-06",
       "deadline": "2026-12-06T00:00:00Z",
       "threshold": "KEEP at deadline (2026-12-06) requires n >= 30 AND WR >= 52% AND net PnL >= $0; any limb unmet -> KILL. PnL limb is additive (CEO A=1, 2026-11-09). Measure basis: sum(pnl_usdt) over closed trades WHERE signal LIKE 'atr-trend%' (PostgreSQL brain — same basis as the checkpoint evidence: 47 closed, WR 57.4%, sum pnl_usdt -0.63 as of 2026-11-09).",
@@ -1486,9 +1486,27 @@
         "trajectory": "KILL at 12-06 deadline if net limb stays FAIL (default KILL + 24h CEO clock); 3 days of +0.25/day green needed to flip 14d net to >=0 — unlikely at current pace",
         "note": "never-armed 7d feeder #1: atr-trend+ 10T -1.21 gross / -1.32 net (2x next feeder). WR-positive, expectancy-negative = goal-metric-restructure class (WR diagnostic)."
       },
-      "updated": "2026-12-03T16:45:46Z",
+      "updated": "2026-12-05T17:02:26Z",
       "last_early_read_at": "2026-12-03T20:51:50Z",
-      "last_early_read_by": "brain_auditor #339"
+      "last_early_read_by": "brain_auditor #339",
+      "adjudication_20261205": {
+        "at": "2026-12-05T17:02:26Z",
+        "by": "brain_auditor #346",
+        "windows": {
+          "since_start_30d": "n=116 WR 60.3% net -1.00",
+          "14d": "n=60 WR 60.0% net -0.60",
+          "7d": "n=27 WR 66.7% net -0.03"
+        },
+        "limbs": {
+          "n": "PASS (116>=30)",
+          "wr": "PASS (60.3>=52)",
+          "net": "FAIL (-1.00 < 0)"
+        },
+        "decision": "SCOPED KEEP (disposition-notes option for PnL-limb-only failure) — atr-trend family REMOVED from REGIME_SIGNALS HIGH+EXTREME in volatility_gate_v2.py; FLAT+NORMAL kept. 30d blocked cells: HIGH -0.51 (54T) + EXTREME -0.91 (25T) = -1.42; kept cells NORMAL +0.42 (37T). Expected swing +1.42/30d vs blanket-kill +1.00.",
+        "mechanism": "should_trade_v2 hard SKIP (decider_run.py:2414 verified) — admission-side only, shadow collection untouched (separate path).",
+        "ceo_clock": "24h — blanket KILL remains registered default if CEO prefers; revert = re-add 3 entries x2 regimes.",
+        "exit_flip_status": "ATR_TREND_EXIT_TRIAL pre-auth: condition (a) VERIFIED tonight post-11-19 shadow n=1583 paired ride_it-pm +0.080pp t=2.00 halves +0.040/+0.120 = HOLDS; (b) bug_hunter NOT run; (c) this packet = T notification. NOT flipped tonight (one-variable rule; scoped cohort first). See new entry atr-trend-exit-flip-review."
+      }
     },
     {
       "id": "amplify-prearm-breakeven-lock",
@@ -2621,13 +2639,22 @@
       "stream": "pump-chain family + ai-trader-pending as the only live positive-payoff carriers (weight protection, NOT cuts)",
       "kind": "eval",
       "disposition": "EVAL",
-      "status": "open",
+      "status": "done",
       "started": "2026-11-22",
       "deadline": "2026-12-06T00:00:00Z",
       "threshold": "Protect, don't cut: pc- 30d payoff 2.13, ai-trader-pending 30d payoff 1.65 (only live positive-payoff carriers); any amplifier weight change on them needs 14d net>=0 else revert to weight snapshot; diagnosis: pump-chain = 30/100 top trades +$14.06 all-time, 39.6% WR",
       "default_action": "no weight change (protection = do not cut, do not reweight upward without bar)",
       "owner": "auto_1hr/weights",
-      "evidence": "CEO 20261122T194418Z idea8 | 30d cell check 2026-11-22T20:45Z (#290): ai-trader-pending|NORMAL|SHORT 25T net +1.37 WR 48.0% = top positive-payoff cell (CEO-domain source, protection entry stands, no mechanical amplifier proposed)."
+      "evidence": "CEO 20261122T194418Z idea8 | 30d cell check 2026-11-22T20:45Z (#290): ai-trader-pending|NORMAL|SHORT 25T net +1.37 WR 48.0% = top positive-payoff cell (CEO-domain source, protection entry stands, no mechanical amplifier proposed).",
+      "updated": "2026-12-05T17:02:26Z",
+      "eval_20261205": {
+        "at": "2026-12-05T17:02:26Z",
+        "by": "brain_auditor #346",
+        "pump_chain_plus_14d": "n=33 net +0.38 WR 48.5% (30d +0.03) — bar 14d net>=0 PASS",
+        "ai_trader_pending_14d": "n=7 net -0.13 WR 42.9% (30d n=55 net +0.04)",
+        "decision": "NO WEIGHT CHANGE (default) — protection = do not cut, do not reweight; no amplifier proposal on table. pc+ kill-rec separately: captain KEEP (14d net positive, basis weakening).",
+        "status_note": "EVAL complete at deadline."
+      }
     },
     {
       "id": "kpi-framework-formal",
@@ -2982,13 +3009,13 @@
       "created_at": "2026-11-26T21:05:00Z",
       "started": "2026-11-22",
       "owner": "brain_auditor #306 (gap-fill: registry had zero entries mentioning BE_ARM_PEAK_PCT)",
-      "deadline": "2026-12-06T00:00:00Z",
+      "deadline": "2026-12-13T00:00:00Z",
       "evidence": "Ship: commit 1de08caf 2026-11-22 23:45Z 'major-break redesign ... structure-only exits (CEO ruling 20261122T220223Z)'; auto_trader.py:92 _be_armed now needs peak >= BE_ARM_PEAK_PCT (0.025), code comment states REVERT = 0.004. MECHANISM (verified 2026-11-26): ALL 83 armed pending orders carry dynamic_sl:False, so manual_exit_manager.update_trail:197 early-returns and the mxm BE-lock+tiered trail is OFF on every structural leg (CEO-directed per live order note 'CEO 2026-11-12: mxm giveback-trail stands down for these structural legs' — NOT a bug); auto_trader._lag_stop (30-min) is the sole stop authority and its BE-cap is the ONLY profit-lock left. MEASURED: ai-trader 30d peak buckets => <0.40: 26 LOSS -2.21 / 2 WIN +0.06 | 0.40-2.5 (the BE gap): 18 LOSS -1.90 + 16 WIN +2.17 (gross +0.27, net -0.41) | >=2.5: 3 WIN +1.08. CF bracket if BE armed at 0.40 on the gap cohort ONLY: save 14/18 losers that crossed entry = +$1.70 ; cost 7/16 winners that dipped past entry (mae>0.10) = -$1.05 => NET ~ +$0.65/30d, peak-before-dip ordering NOT verified. POST-SHIP (open_time > 2026-11-22 23:45, 4 days): gap cohort n=6 = 4 LOSS -0.90 (all crossed entry, avg mae 1.49) + 2 WIN +0.16 (avg mae 0.02, would SURVIVE a 0.40 BE) => CF ~ +$0.75.",
       "threshold": "READ at day-7 (2026-11-29) and day-14 (2026-12-06). TRIGGER a revert review (BE_ARM_PEAK_PCT 0.025 -> 0.004, the code's own registered REVERT path) only if ALL: (i) gap-cohort n>=20 decided; (ii) CF net >= +$1.50 pnl_usdt (units guard, no fees in the CF, fees reported separately); (iii) 7d/14d same sign; (iv) fk<20% of gap-cohort winners (winners killed by the 0.40 BE). MONITOR-ONLY until n>=20 — today n=6 post-ship / n=34 all-window, both below the 20-trade bar.",
       "default_action": "NO CHANGE — monitor. Reverting a CEO 4-day-old ruling on n=6 would repeat the small-n pattern this prompt bans.",
       "created_by": "brain_auditor #306",
-      "due": "2026-12-06T00:00:00Z",
-      "updated": "2026-11-28T16:45:01Z",
+      "due": "2026-12-13T00:00:00Z",
+      "updated": "2026-12-05T17:02:26Z",
       "day7_read_314": {
         "read_at": "2026-11-28T16:45:01Z",
         "read_by": "brain_auditor #314",
@@ -2998,7 +3025,17 @@
         "bar_i_n_ge_20": "FAIL (8<20) -> MONITOR-ONLY, no revert review",
         "verdict": "NO CHANGE — extend to day-14 (2026-12-06). n=8 < 20 gap-cohort bar; reverting a CEO 6-day-old ruling on n=8 repeats the small-n pattern."
       },
-      "notes": " | #314 day-7 early read 2026-11-28T16:45:01Z: n=8<20 -> MONITOR, deadline moved to day-14 12-06."
+      "notes": " | #314 day-7 early read 2026-11-28T16:45:01Z: n=8<20 -> MONITOR, deadline moved to day-14 12-06.",
+      "day14_read_346": {
+        "read_at": "2026-12-05T17:02:26Z",
+        "read_by": "brain_auditor #346",
+        "post_ship_gap_n": 11,
+        "post_ship_gap_net": -0.9,
+        "method": "MFE pct in [0.40,2.5) post-ship (peak_price column 0/20 populated; mfe_pct is the favorable-peak measure)",
+        "bar_i_n_ge_20": "FAIL (11<20) -> MONITOR-ONLY, no revert review",
+        "verdict": "NO CHANGE — extend. Gap cohort grew 8 (#314 day-7) -> 11 in 7d (~0.43/day); n=20 projected ~12-24. Next read 12-13.",
+        "note": "trailing-11: 8 LOSS -0.90? breakdown: 9 LOSS -1.05 + 2 WIN +0.16 (mfe-grep rows) — all crossed-entry losers dominate; CF bracket still unverifiable at n=11."
+      }
     },
     {
       "id": "rr-engine-short-relax-remeasure",
@@ -3244,7 +3281,7 @@
       "stream": "amplify",
       "kind": "amplify",
       "disposition": "open",
-      "status": "open",
+      "status": "done",
       "deadline": "2026-12-06T00:00:00Z",
       "created_by": "brain_auditor #316",
       "created_at": "2026-11-29T01:04:56Z",
@@ -3252,7 +3289,49 @@
       "desc": "Type-c clone-hunt: counterfactual-walk CONFLUENCE + CTX-GATE blocked events in brain/gate_shadow.db (129,491 events) using the +0.40% arm test (30x5m, same rules as contrarian_outcome_join) and pm_trail exit. Rationale: shadow EXIT A/B shows pm_trail +24,439 vs hard_max -32,163 (trail-or-nothing); live ARMED 63T 88.9% +2.85 vs NEVER 46T 15.2% -4.20 (7d) — blocked setups that WOULD arm are the conversion candidates. NOT a duplicate of win-side-capture (exit-param walk on live winners) or jup-short-walk (single-signal live conversion).",
       "measurement": "For each closed gate_shadow event (gate in CONFLUENCE/CTX-GATE, closed=1): entry=OPEN first closed 5m candle >= blocked_at, walk 30x5m, WIN if +0.40% favorable before -0.40% adverse (arm test); for winners, apply pm_trail exit rules on 1m. Aggregate by gate x direction x source. Units: price-move % only, or pnl_usdt via amount_usdt — NEVER mix with leveraged pnl_pct (units guard #193). Independent unit = token|direction (tok_n), not event row (pseudo-replication warning in gate_shadow.py header).",
       "threshold": "SHIP candidate only if ALL: (i) n>=20 decided token|direction walks; (ii) arm-rate >=50%; (iii) pm_trail net-of-fee >0 (fee 0.01247/trade); (iv) 7d/14d/30d same-sign; (v) fk <=20% of live winners same window. Else NO-SHIP with numbers.",
-      "evidence_note_316": "Proposal emitted per AMPLIFY run mandate. n>=10 net-of-fee>0 cells this run = only atp NORMAL SHORT +0.66 (OWNED, 7d FAILING) and rider EXTREME LONG +0.41 (OWNED due 11-30) — no NEW cell cleared the bar; vb- HIGH SHORT VALIDATED but NORMAL/EXTREME widen both fail (n=2 -0.23 / n=16 -0.40). Clone-hunt is the only compliant new offense."
+      "evidence_note_316": "Proposal emitted per AMPLIFY run mandate. n>=10 net-of-fee>0 cells this run = only atp NORMAL SHORT +0.66 (OWNED, 7d FAILING) and rider EXTREME LONG +0.41 (OWNED due 11-30) — no NEW cell cleared the bar; vb- HIGH SHORT VALIDATED but NORMAL/EXTREME widen both fail (n=2 -0.23 / n=16 -0.40). Clone-hunt is the only compliant new offense.",
+      "updated": "2026-12-05T17:02:26Z",
+      "result_20261205": {
+        "at": "2026-12-05T17:02:26Z",
+        "by": "brain_auditor #346",
+        "verdict": "NO SHIP",
+        "run1_FALSE_SHIP": "first run excluded entry candle from 5m arm walk (ts> vs ts>=) -> SHIP CANDIDATE n=189 arm 58.7% net +1.02 — artifact; early adverse moves invisible",
+        "run2_FIXED": {
+          "n": 189,
+          "arm_rate": 56.1,
+          "net_of_fee": 0.33,
+          "windows_primary": {
+            "w7": -0.08,
+            "w14": 0.01,
+            "w30": 0.33
+          },
+          "bar_iv": "FAIL (7d negative vs 14/30 positive — not same sign)",
+          "half_split": {
+            "h1": 1.05,
+            "h2": -0.72
+          },
+          "decay": "RECENT HALF NEGATIVE",
+          "window_dedup": {
+            "7d": 0.16,
+            "14d": -0.86
+          },
+          "event_level_arm": {
+            "conf_long": "48.9% n=4417",
+            "conf_short": "56.2% n=1378",
+            "ctx_long": "49.8% n=287",
+            "ctx_short": "58.2% n=416"
+          }
+        },
+        "bars": {
+          "i": "PASS",
+          "ii": "PASS",
+          "iii": "PASS",
+          "iv": "FAIL",
+          "v": "fk=0 PASS"
+        },
+        "script": "brain/analysis/gatesearm_clonehunt_2026-12-05.py (selfcheck PASS)",
+        "lesson": "CONFLUENCE/CTX blocked cohort edge is DECAYING (h2 -0.72) — gates earned keep in recent window; no relaxation"
+      }
     },
     {
       "id": "eval-manualsl-giveback-census",
@@ -3277,12 +3356,21 @@
       "id": "atrws-block-counterfactual-read",
       "kind": "eval",
       "status": "open",
-      "deadline": "2026-12-06T00:00:00Z",
+      "deadline": "2026-12-20T00:00:00Z",
       "created_by": "brain_auditor #319",
       "created_at": "2026-11-29T12:50:00Z",
       "note": "#316 shipped ATR_TREND_WRONG_SIDE_BLOCK 2026-11-29 01:04Z with a backtest (blocked 14d 19T 5W -$0.94 / 30d 30T 13W -$0.87, fisher p=0.005/0.024) but registered NO measurement item. This is it. Run `python3 brain/analysis/atrws_blocked_counterfactual.py` (--selfcheck first). BAR: FLIP-CANDIDATE at n>=10 blocked events AND blocked-cohort would-win >=50%; default KEEP at every n; never auto-revert — a flip goes to the CEO. DAY-1 baseline (2026-11-29 12:50Z): n=3, WIN=1 (MNT mfe 0.789, never adverse) LOSS=1 (CHIP mfe 0.234/mae 1.401) AMBIG=1 (FOGO armed 0.735 then stopped 1.471) = would-win 33.3%, same direction as the backtest. Re-run each audit until n>=10.",
       "measurement": "brain/analysis/atrws_blocked_counterfactual.py",
-      "default": "KEEP"
+      "default": "KEEP",
+      "updated": "2026-12-05T17:02:26Z",
+      "read_20261205": {
+        "at": "2026-12-05T17:02:26Z",
+        "by": "brain_auditor #346",
+        "n": 1,
+        "win": 1,
+        "verdict": "COLLECTING — n=1<10 -> KEEP gate (p=0.005 backtest stands; 1 event AIXBT SHORT armed+WIN cannot overturn). selfcheck PASS. Accrual slow (~1 event/6d) — gate rarely fires after wrong-side block shipped."
+      },
+      "due": "2026-12-20T00:00:00Z"
     },
     {
       "id": "amplify-rider-extreme-clonehunt",
@@ -3449,8 +3537,19 @@
       "created_by": "brain_auditor #345",
       "created_at": "2026-12-05T12:45:00Z",
       "notes": "Served early 12-05: NO SHIP. Formal size read deferred to 12-12 to pair with prearm (one-variable)."
+    },
+    {
+      "id": "atr-trend-exit-flip-review",
+      "kind": "eval",
+      "status": "open",
+      "created_at": "2026-12-05T17:02:26Z",
+      "created_by": "brain_auditor #346",
+      "deadline": "2026-12-13T00:00:00Z",
+      "desc": "ATR_TREND_EXIT_TRIAL_ENABLED False->True pre-auth follow-up (CEO checkpoint 20261119T225832Z). 12-06 reckoning shipped SCOPED KEEP (HIGH/EXTREME blocked) — exit flip deferred (one-variable rule).",
+      "threshold": "Flip only if ALL: (a) ride_it-vs-pm_trail edge holds on post-11-19 rows RE-SCOPED to NORMAL/FLAT-admitted cohort (tonight: full-pop n=1583 +0.080pp t=2.00 HOLDS, halves +0.040/+0.120 — but scoped cohort not yet isolated); (b) bug_hunter ON-path verification PASS; (c) T notified (kanban #346 packet = notification). Default: NO FLIP.",
+      "evidence": "constants:4875 pre-auth text; tonight condition (a) full-pop verified; scoped-cohort re-measure + bug_hunter owed."
     }
   ],
-  "updated_at": "2026-12-04T04:55:00Z",
-  "updated_by": "brain_auditor #345"
+  "updated_at": "2026-12-05T17:02:26Z",
+  "updated_by": "brain_auditor #346"
 }

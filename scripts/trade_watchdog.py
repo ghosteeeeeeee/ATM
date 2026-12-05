@@ -1025,6 +1025,12 @@ def analyze_recent_losses(recent_trades):
     for sig, data in sig_losses.items():
         if _signal_is_disabled(sig):
             continue  # DRIFT-W1: historical losses from killed signals — not actionable
+        if sig and sig.endswith('-hedge'):
+            # brain_auditor #346: hedge twins are insurance legs — they LOSE when
+            # their hedge_of parent wins (24h: parents +1.64, hedges -0.14).
+            # Standalone "losing streak, consider disabling" on a hedge is a
+            # false positive; pair-level PnL is the only valid reading.
+            continue
         streak = sig_tail_streak.get(sig, 0)
         if streak >= 3 and sig_pnl.get(sig, 0) < 0:
             # brain_auditor #288: prearm_lock streaks are the breakeven cap
@@ -1061,6 +1067,8 @@ def analyze_signal_quality(signal_perf, btc_regime):
     for sig, perf in signal_perf.items():
         if _signal_is_disabled(sig):
             continue  # DRIFT-W1: skip steers for currently-disabled signals
+        if sig and sig.endswith('-hedge'):
+            continue  # #346: hedge twins are insurance legs — pair-level PnL only
         # Cold signal: lots of trades, negative PnL
         if perf["total"] >= 5 and perf["total_pnl"] < -2:
             steers.append({
