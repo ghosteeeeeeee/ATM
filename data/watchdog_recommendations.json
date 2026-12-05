@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-05T07:12:14.213246+00:00",
+  "timestamp": "2026-12-05T12:42:16.744497+00:00",
   "steers": [
     {
       "severity": "urgent",
@@ -13,9 +13,27 @@
       "severity": "urgent",
       "category": "health",
       "title": "Losing streak: 13/20 recent trades lost",
-      "detail": "Win rate 35% over last 20 trades. Total PnL: -0.47 USDT. Exit mix: manual_sl_hit x5, hard_max_loss x3, atr_sl_hit x2 \u2014 neither armed-giveback nor never-armed dominant. Something is wrong.",
+      "detail": "Win rate 35% over last 20 trades. Total PnL: -0.52 USDT. Exit mix: manual_sl_hit x5, atr_sl_hit x3, hard_max_loss x2 \u2014 neither armed-giveback nor never-armed dominant. Something is wrong.",
       "auto_executable": false,
       "id": "steer-002"
+    },
+    {
+      "severity": "warning",
+      "category": "stale",
+      "title": "BTC open 13h, barely profitable",
+      "detail": "Trade open 13 hours. Only +7.3%. Opportunity cost \u2014 consider freeing capital.",
+      "trade_id": 17276,
+      "auto_executable": true,
+      "id": "steer-003"
+    },
+    {
+      "severity": "warning",
+      "category": "stale",
+      "title": "BTC open 13h, barely profitable",
+      "detail": "Trade open 13 hours. Only +7.3%. Opportunity cost \u2014 consider freeing capital.",
+      "trade_id": 17274,
+      "auto_executable": true,
+      "id": "steer-004"
     },
     {
       "severity": "warning",
@@ -23,7 +41,7 @@
       "title": "Trade cluster: BTC + BTC",
       "detail": "Both opened within 13 minutes. Correlation risk.",
       "auto_executable": false,
-      "id": "steer-003"
+      "id": "steer-005"
     },
     {
       "severity": "warning",
@@ -31,23 +49,57 @@
       "title": "Signal 'ai-trader-auto-hedge' losing streak: 4 consecutive losses",
       "detail": "Net -0.15 USDT over last 20 trades (window losses: -0.15). Consider disabling or tuning this signal.",
       "auto_executable": false,
-      "id": "steer-004"
+      "id": "steer-006"
+    },
+    {
+      "severity": "info",
+      "category": "profit_lock",
+      "title": "Trail stop on BTC \u2014 up 7.3%",
+      "detail": "MFE was 0.0%. Current +7.3%. Move stop from 44986.3357 to 43674.5750 to lock 4.3%.",
+      "trade_id": 17276,
+      "action": {
+        "type": "move_stop",
+        "symbol": "BTC",
+        "direction": "short",
+        "new_stop": 43674.575
+      },
+      "auto_executable": true,
+      "id": "steer-007"
+    },
+    {
+      "severity": "info",
+      "category": "profit_lock",
+      "title": "Trail stop on BTC \u2014 up 7.3%",
+      "detail": "MFE was 0.0%. Current +7.3%. Move stop from 44986.3357 to 43674.5750 to lock 4.3%.",
+      "trade_id": 17274,
+      "action": {
+        "type": "move_stop",
+        "symbol": "BTC",
+        "direction": "short",
+        "new_stop": 43674.575
+      },
+      "auto_executable": true,
+      "id": "steer-008"
     }
   ],
   "portfolio_health": "critical",
   "regime": {
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "ABOVE",
-    "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
-    "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
-    "volume_regime": "LOW",
-    "linreg_alignment": 0.75,
-    "wyckoff_phase": "UNKNOWN",
-    "market_phase": "CALM",
-    "trend_quality": "UP"
+    "continuum": "BELOW",
+    "volatility": "NORMAL",
+    "zscore_tier": "NEG",
+    "velocity_state": "RISING",
+    "acceleration_state": "POSITIVE",
+    "volume_regime": "NORMAL",
+    "linreg_alignment": 1.0,
+    "wyckoff_phase": "MARKDOWN",
+    "market_phase": "NEUTRAL",
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 2
+  "open_count": 2,
+  "deep_analysis": "Two BTC shorts (17274/17276) are on the RIGHT side of a STRONG_DOWN tape: entry 45760, price ~42402, +7.2% each (\u2248+72% ROE at 10x). BTC 1m below EMA300 for 242 bars, continuum BELOW, wyckoff MARKDOWN, regime_5m aggregate 105 SHORT / 1 LONG \u2014 every source agrees SHORT_BIAS (flips/24h: aggregate 24, BTC 22 \u2014 elevated vs p50 20 but below p95 26 anomaly line; standing high-churn state, not a new finding).\n\nReal risks on the open book, in order:\n1) GIVEBACK, not staleness. Automated steers call these 'barely profitable at +7.3%' \u2014 wrong framing (7.2% at 10x = 72% ROE). Stops sit at 44516 (auto R1 already tightened from 44986) and lock only +2.7% if hit; price has traveled to 42402, so a bounce can hand back ~4.6pp of open profit. Trail stop to 43674 (locks +4.3%) or tighter while 1m holds below EMA300.\n2) TP ENFORCEMENT GAP: price 42402 is already THROUGH both targets (17276 target 43349, 17274 target 44408) and both trades remain open with trailing_activated=false, mfe_pct NULL. Either ai-trader-auto exits are trail-only by design (prior winner 17272 exited manual_trail_hit at +13.76%) or target checks are not firing for this signal \u2014 verify before assuming TP will close these.\n3) Hedge leg is the wrong-side machine: 4 consecutive ai-trader-auto-hedge LONGs lost (17260/17273/17275/17277, -$0.15) while their paired SHORTs won. The hedge deliberately fades the trend that is paying us.\n\nLast-20 losing streak (7W/13L, -$0.52) sits inside a still-positive 48h (+0.36, 53.2%) and 7d (+0.56, 58.4%) \u2014 a bad cluster, not a system-wide break. Chop-bleed dollar share 7d 86.3% (37 of 48 loser-$$ from never-armed, 0 NULL mfe) vs ~84-86% baseline: entry quality normal, NOT the \u226592% deterioration tripwire. 7d LONG arm 67% (n=94) \u2014 above the <50 tripwire. Same-day arm 0% is n=1, meaningless.\n\nPattern: counter-trend LONGs are the bleed (hedge 6T 16.7%WR -$0.11; pump-chain+ LONG 23T 47.8% -$0.05, still enabled with live traffic \u2014 not a dead-signal false positive). Shorts that lost did it by shorting oversold (SOL meta_rsi 35.6/39.4 \u2014 BANANA-short lesson repeated). Winners this week: trail-family exits (profit-monster/manual trail) and btc-pump-rider+ LONGs only when momentum actually carried.",
+  "regime_context": "SHORT_BIAS confirmed by three independent sources: regime_5m aggregate (105/1/16 short/long/neutral), continuum BTC ema300_position=BELOW (242 bars, last cross ~10.4h ago), btc_15m and btc_4h both SHORT_BIAS; trend_quality STRONG_DOWN, wyckoff MARKDOWN, zscore NEG. Auto-trader scores long=-35 short=-5 regime=CHOP, decision=MANAGE_ONLY, size_mult self-tuned down to 0.55. Aggregate flip rate 24/24h (p75=22, p95=26) \u2014 direction states average ~1h life; any stay-short prose must be re-tested next cycle. Implication: our 2 shorts are aligned; every open or proposed LONG is counter-trend until 1m reclaims EMA300.",
+  "pattern_alerts": "VERIFIED (PostgreSQL, 2026-12-05):\n1) ai-trader-auto-hedge LONGs \u2014 7d n=6, WR 16.7%, -$0.11; 4 consecutive losses (17260,17273,17275,17277). WINNING side: the paired BTC SHORT (main leg +7.2% open, prior 17272 +13.76%). We WERE on the winning side with the main leg; the hedge leg systematically takes the losing side against a STRONG_DOWN tape. Action: review whether hedge should be suppressed when main leg is in profit and BTC below EMA300 (param change = brain-auditor, watchdog flags only).\n2) pump-chain+ LONG \u2014 7d n=23, WR 47.8%, -$0.05; still ENABLED with live traffic (PUMP_CHAIN_V4_ENABLED=False is the V4 master, pump-chain+ emits via sibling flags \u2014 not a dead signal). Losers: ALGO hard_max_loss (meta_rsi 39.5), FOGO x2, GOAT, GRASS, CASHCAT, INJ, BANANA. WINNING side in this regime: SHORT or no-trade \u2014 BTC 1m below EMA300 the whole window. We keep buying pumps into markdown.\n3) Oversold shorts \u2014 SOL jup_yolo SHORTs at meta_rsi 35.6 and 39.4 lost -$0.37 combined (atr_sl_hit, mfe<0.12). WINNING side: LONG bounce or flat; shorting below the short band (floor 45) catches the squeeze. Same class as the BANANA-short lesson \u2014 check meta_rsi at entry, direction must match the band.\n4) trail_arm_timeout x3 + hard_max_loss x2 in last 20 \u2014 never-armed chop entries, consistent with 7d chop-bleed dollar share 86.3% (baseline band, n=48 losers, 0 NULL mfe). Not new; entry-quality is stable, not deteriorating.",
+  "agent_timestamp": "2026-12-05T12:49:56.367169+00:00"
 }

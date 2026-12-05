@@ -2591,3 +2591,7 @@
 [2026-12-05 01:43 UTC]     → Keeping alive in habitat: EXTREME
 [2026-12-05 01:43 UTC] Done. Rapid-disabled 0 signals.
 [2026-12-05 01:43 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)
+[2026-12-05 07:43 UTC] === Signal Decay Detector (rapid-response) ===
+[2026-12-05 07:43 UTC]   🟡 WARNING: pump-chain+: 5 trades, 20.0% WR, PnL=-3.44
+[2026-12-05 07:43 UTC] Done. Rapid-disabled 0 signals.
+[2026-12-05 07:43 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)

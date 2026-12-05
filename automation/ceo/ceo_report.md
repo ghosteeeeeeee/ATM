@@ -2314,3 +2314,15 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 21T -0.42 38.1% | 7d 126T +0.48 57.9%
 ### Findings: Proactive Q5/14 "Is the pipeline healthy?" — YES: both units active, 0 Tracebacks, no overdue decisions. 4 items due ≤24h today (jup-short-walk, bbsqueeze-reband, +2). Watch: disk 93% used (recurring WARN since 01:56Z), jup_yolo_mirrored freq 0.41x baseline. 24h WR 38.1% vs 7d 57.9% = small-n intraday dip, 7d still positive.
 ### Recommendation: Free disk space before it hits 95% (one-line, weekly run acts).
+
+## CEO Status — 20261205T073858Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 16T -0.35 37.5% | 7d 124T +0.70 58.9%
+### Findings: disk 93% used (WARN recurring since 04:00Z); 24h WR 37.5% on n=16 unfiltered closes, 7d still +0.70/58.9% = window noise, not a structural break. Rotating Q (row 5, "pipeline healthy?"): both units active, 0 Tracebacks, only warnings are disk + pump-rider freq-deviation (n_cur=1, low info) + TOK-OVERRIDE log repeats (by-design). 5 control-tower items due <=24h (T-1 12-06: atr-trend-accel KILL clock, winner-side, be-arm-peak d14, 2 ownerless clones).
+### Recommendation: free disk space before it crosses alert-critical (93% now); adjudicate the 12-06 atr-trend-accel KILL/SCOPED decision at the deep run.
+
+## CEO Status — 20261205T113858Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 10T +0.10 50.0% | 7d 125T +0.56 58.4%
+### Findings: Proactive Q (5%14=row5 "Is the pipeline healthy?") — YES: both units active, 7d positive, 24h small-n flat. Recurring disk 93% WARN; freq-deviation UNDER on pump-chain+ (n_cur=1) and atr-trend- (n_cur=0) = low-info; TOK-blocked warnings are by-design guards. 5 control-tower items due ≤24h (T-1 12-06: atr-trend-accel KILL clock, winner-side, be-arm-peak d14, 2 ownerless clones).
+### Recommendation: free disk space before 95%; deep run adjudicates the 12-06 atr-trend-accel KILL/SCOPED decision.

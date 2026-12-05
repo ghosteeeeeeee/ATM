@@ -1,5 +1,5 @@
 # Signal Performance Report
-**Generated:** 2026-12-05 01:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-05 07:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
 - **Total trades (all time):** 4,150 | **WR:** 51.9% | **PnL:** -117.46%
@@ -17,7 +17,7 @@ None found.
 
 | Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status | Rec |
 |--------|-----|------|-------|--------|-------|--------|---------|--------|-----|
-| pump-chain+ | LONG | — | —% | — | 7 | 14.3% | -4.54 | ❓ | **DISABLE** |
+| pump-chain+ | LONG | — | —% | — | 5 | 20.0% | -3.44 | ❓ | **DISABLE** |
 
 ---
 
@@ -25,7 +25,6 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| atr-trend- | SHORT | 2 | 50.0% | -0.96 | ❓ | Needs more data |
 | ai-trader-auto | SHORT | 2 | 50.0% | +0.61 | ❓ | Needs more data |
 
 ---
@@ -44,9 +43,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[DISABLE] pump-chain+ LONG** — WR=14.3%, PnL=-4.54% over 7 trades (24h).
-2. **[WATCH] atr-trend- SHORT** — WR=50.0%, PnL=-0.96% over 2 trades. Monitor next cycle.
-3. **[WATCH] ai-trader-auto SHORT** — WR=50.0%, PnL=+0.61% over 2 trades. Monitor next cycle.
+1. **[DISABLE] pump-chain+ LONG** — WR=20.0%, PnL=-3.44% over 5 trades (24h).
+2. **[WATCH] ai-trader-auto SHORT** — WR=50.0%, PnL=+0.61% over 2 trades. Monitor next cycle.
 
 ---
 
@@ -58,6 +56,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-05 | 3048acd | scripts: PAUSE hedge study — HEDGE_MODE='off' + dashboard P&... |
 | 2026-12-04 | 4d9c690 | S1: anti-bounce gate in 7d SHADOW (r2 re-spec: short-only, E... |
 | 2026-12-04 | 2e33c49 | B1: leg-freeze — the §17 re-level of the nearest rung skips ... |
 | 2026-12-03 | 9360e20 | signals: boost pump-chain+ weight 1.4->1.5 (24h 6T 66.7% net... |
