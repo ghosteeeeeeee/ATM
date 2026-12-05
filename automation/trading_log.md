@@ -40249,3 +40249,37 @@ BY: auto_1hr
 - 7d -$0.95 / 14d -$3.06 still negative
 - disposition drift persists (prior runs)
 BY: auto_1hr
+
+## [2026-12-05 01:57 UTC] Hourly Analysis
+
+**Storm:** 🌪️ STORM — window-min -4.01% / at-run -2.14% (BOTH dump limbs) — packet emitted to kanban
+
+**Trades:** 0 closed last hour (0 wins, 0 losses) — 2 open BTC SHORT ai-trader-auto (entry 45760)
+**PnL NET:** 24h **-$0.52** (n=23, gross -$0.28, fees $0.24, payoff 0.95, WR 43.5%) | 7d -$0.95 (130T) | 14d -$2.98 (256T) | **size-reduce: 0.25x (file truth)**
+
+**Storm-readiness packet (gate FIRED):**
+🌩️ [STORM-READINESS] window-min -4.01% / at-run -2.14% | blocked 195 in 2h (stale-merge 82, hotset-fallout 41, compaction_stale 17, vol-gate-override 11, short-rsi-floor-knife 9, pump-chain-rsi-max-long 8, long-rsi-ceiling 7, oversold-knife 6, spike-filter-long 4, rr-engine 3, maxxed-vol 3, confluence single-type 3, pump-chain-vel 1) | true-starvation 32 RSI>=35 (first-fire-per-token, walked 32/32) | counterfactual **$-5.68** (touch 27/32) NEGATIVE = gates earned keep this window (LONG $-8.58/19 vs SHORT $+2.90/13) | waiver: SHADOW=True ENFORCE=False (constants); storm-confl-waiver entry CLOSED KEEP-SHADOW 11-26 #301 — audit-only, no streak bookkeeping
+
+**Changes:**
+1. None (no config change — no boost/kill/size bar met; storm packet is log-only).
+
+**No Change Needed:**
+- Entry quality: winners MAE avg 0.732% (over 0.5% bar, not a fix trigger)
+- SL behavior: atr_sl_hit 2/23 (8.7%) — far under 40%, tpsl fine; profit-monster-trail 8T net +$0.34 dominant
+- Signal quality: pump-chain+ 7T 14.3% net -$0.61 worst cell (kill rec carried, CEO approval required; 14d 35T 45.7% -$0.02); ai-trader-auto-hedge 4T 0% net -$0.19; btc-pump-rider+ 4T 75% net +$0.04
+- Frequency: 0/hr — under 20 (flow 100 EXPIRED / 36 SKIPPED / 8 PENDING / 0 APPROVED last hour)
+- Arm rate: unarmed 11/23 = 47.8% share (below 70%) WR 0% net -$1.02 vs armed 12/23 83.3% net +$0.50 — not chop-dominated, stall stack owns fix
+- ARM-BOOST-SHADOW (log-only): atr-trend- arm=61.8% n=76 armed_net=+1.86; btc-pump-rider+ arm=67.3% n=49 armed_net=+2.20; bb-squeeze+ arm=75.9% n=29 armed_net=+0.27; atr-trend+ arm=60.0% n=40 armed_net=+0.97 — collect only
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — no signal meets bar in 24h (btc-pump-rider+ only 4T, n<5 and net +0.04 < 0.05)
+- Boost-revert eval: btc-pump-rider+ post-1.4 11T 81.8% net +$0.35 — WR limb 81.8>55 fails revert bar → KEEP (control other-LONG 27T 40.7% -$0.37 also weak, moot); atr-trend- post-boost 21T 71.4% net -$0.15 — WR limb 71.4>55 fails → KEEP report-only (control other-SHORT 21T 57.1% +$0.38 flat-to-better); pump-chain+ already reverted 1.5→1.4 on 12-04, post-revert 7T 14.3% -$0.61 (kill path)
+- Regime 48h EXTREME -$1.14 (46T) / NORMAL +$0.95 (3T) / HIGH +$0.04 (3T) — not NEUTRAL + already 0.25x → no size action; negative hours 14:00 -0.10, 20:00 -0.11 non-contiguous, 23:00 +0.25 breaks streak
+
+**Side-find (RESOLVED):** prior runs flagged 3 APPROVED signals with executed=0 — 0 APPROVED signals in last hour and 0 unfilled APPROVED in last 3h → executor/hotset latency cleared. No longer carrying.
+
+**Open Questions:**
+- 24h net -$0.52, WR 43.5% below 50
+- pump-chain+ kill rec awaiting CEO adjudication
+- 7d -$0.95 / 14d -$2.98 still negative
+- disposition drift persists (prior runs)
+BY: auto_1hr
