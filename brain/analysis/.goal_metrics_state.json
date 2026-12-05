@@ -5,10 +5,10 @@
   "HML 7d net-of-fees": 0,
   "net 24h (fees in)": 0,
   "net 72h (fees in)": 0,
-  "fill ratio 48h LONG": 10,
+  "fill ratio 48h LONG": 12,
   "net $/trade 7d": 0,
-  "fleet payoff 14d": 87,
+  "fleet payoff 14d": 89,
   "cost % notional RT 14d": 0
  },
- "updated_at": "2026-12-05T15:38:58+00:00"
+ "updated_at": "2026-12-05T23:39:00+00:00"
 }

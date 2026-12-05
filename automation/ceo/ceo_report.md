@@ -2332,3 +2332,15 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 8T +1.37 50.0% | 7d 127T +1.85 59.1%
 ### Findings: disk 93% (>=85% WARN, recurring); 5 decision items due 2026-12-06 (atr-trend-accel-shadow KILL-if-silent, winner-side-protection, be-arm-peak day-14, gatesearm clonehunt, atrws counterfactual)
 ### Recommendation: clean disk before it trips health_monitor hard (93% and climbing); otherwise act on the 12-06 due items in the deep run
+
+## CEO Status — 20261205T193859Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 8T +1.37 50.0% | 7d 126T +1.81 58.7%
+### Findings: disk 93% used (WARN recurring); best 7d signal = ai-trader-auto 6T +2.10 66.7% (btc-pump-rider+ 22T +0.41 72.7% is the material leader); 5 decision items due 12-06
+### Recommendation: clean disk before health_monitor hard-fails; act on 12-06 due items (incl. atr-trend scoped-keep 24h clock) in deep run
+
+## CEO Status — 20261205T233900Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 8T +1.27 50.0% | 7d 125T +1.70 58.4%
+### Findings: No overdue/due≤24h control-tower items; alerts show recurring disk 93% WARN + routine SHORT_BIAS hotset blocks (gating noise, not errors). Proactive (row 3/14: best signal): btc-pump-rider+ LONG is best sustained cell — 7d 22T +0.41 72.7% WR (ai-trader-auto SHORT +2.10 leads on PnL but n=6). Flat book = correct.
+### Recommendation: Free disk space before it hits 95% (health_monitor WARN recurring since 20:56Z); rider+ LONG keep-alive at current mult.
