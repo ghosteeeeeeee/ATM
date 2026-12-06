@@ -2350,3 +2350,9 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 16T +0.92 62.5% | 7d 131T +1.67 58.8%
 ### Findings: clean — rotating Q "new errors?" → no new criticals; repeated WARN disk 93% used (3x since 00:56), plus routine signal-rollback/mark_executed noise. Control tower: 0 overdue, 5 items due 12-07 (T-2, none red).
 ### Recommendation: schedule disk cleanup/rotation before disk hits 95% (health WARN repeated, no data loss yet).
+
+## CEO Status — 20261206T073900Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 22T +0.96 59.1% | 7d 134T +2.05 59.7%
+### Findings: clean — rotating Q "new errors?" → no new criticals; WARN disk 93% (hourly since 04:00), freq-deviation WARN on btc-pump-rider+ (0.250/h vs 0.113 baseline), routine signal-rollback noise. Control tower: 0 overdue, 5 due 12-07 (none red).
+### Recommendation: disk cleanup/rotation before 95%; re-check btc-pump-rider+ freq deviation at next status if ratio stays >2x.

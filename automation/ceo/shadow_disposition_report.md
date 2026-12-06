@@ -1,4 +1,4 @@
-# Shadow disposition report — 2026-12-05T17:02:26.168012+00:00
+# Shadow disposition report — 2026-12-06T08:15:00.176576+00:00
 registry: 184 entries (open=30)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
@@ -148,6 +148,7 @@ registry: 184 entries (open=30)
 - DONE arm-rate-control-tower: BUILD (2026-11-23)
 - DONE amplify-rider-extreme-long-cell: SHIPPED 2026-11-30 (audit #321): cell-add EXECUTED — ('btc-pump-rider+','EXTREME','LONG') added to WINNER_CELLS_VALIDATED (hermes_constants.py:1195). All 5 bars PASS at read: (i) 30d n=21 exact / 24 LIKE net +0.54/+1.06 >0; (ii) 7d +0.19 / 14d +0.58 / 30d +0.54 same-sign positive; (iii) 16 tokens (18 LIKE); (iv) no conflicting amplify (rider-fade done 11-22 = different lever); (v) sibling EXTREME SHORT n=0 = direction-pure. Fee admission CLEARED this read: net/trade $0.0292 >= $0.0186 bar (evidence_note_309 was FAIL by 8% on the smaller cohort). Weekly +0.48/+0.39/+0.19 = 3 consecutive positive weeks. Cell-add is ZERO BEHAVIOR while WINNER_CELL_SIZE_MULT=1.0 (decider_run.py:215 early-return, verified live). Mult re-raise 1.0->1.25 remains CEO-gated: expected delta 0.25 x cell net ~ +$0.19/30d = BELOW the +$1.00/30d materiality bar. MECHANISM NOTE for the CEO packet: pre-floor sizing is now uniformly $11.10 (size-reduce 0.25x), so 11.10x1.25=13.88 > HL_MIN 11.0 -> mult WOULD bite now — #234's '69.5% floored so inert' root cause no longer holds; the blocker is materiality, not mechanism. Units pnl_usdt. (?)
 - OPEN amplify-vbo-short-killreview: deadline=2026-12-07T00:00:00Z | (no parseable source)
+  -> DECISION DUE within 24h for amplify-vbo-short-killreview
 - DONE amplify-atp-short-normal-cell: NO-SHIP / HOLD 2026-11-30 read (audit #321): NOT added to WINNER_CELLS_VALIDATED. Bar (ii) same-sign FAILS and worsened: 7d 1T -0.20 / 14d 5T -0.36 / 30d 27T +1.00 (14d turned NEGATIVE since #316's +0.36). Weekly decay: +1.36 (w11-09, 22T) -> -0.16 (w11-16, 4T) -> -0.20 (w11-23, 1T) — essentially all 30d gross sits in the w11-09 cohort. Default from evidence_note_313 fires: HOLD/NO-SHIP on same-sign failure. Bar (i) CEO ratify/veto of the RSI<35 half-size dampen ALSO unmet — CEO still owes that decision (knife band 30d RSI<35 = 20T -0.32 vs RSI>=35 = 7T +1.32). Cell-add would amplify the knife band if mult ever re-raised without the dampen. Units pnl_usdt net-of-fee 0.01247. (?)
 - DONE entry-hl-entry-invariant: SHIPPED 2026-11-25 brain_auditor #297 (1 day early): writers identified — position_manager.py 4 UPDATE sites rewrote entry_price alone (main _set_cols path ~3030 + 3 entry=0 backfills); hl-sync-guardian.py 0.1% gate let hl_entry_price move while entry stayed stale; guardian flip INSERT + continuum_trader INSERT wrote entry only. FIX: every writer now pairs entry_price+hl_entry_price in the same statement; guardian always-syncs both from HL fill. py_compile PASS, invariant self-check PASS, guardian restarted 00:54Z. Retro-census: 30d big-div=5 (4 ai-trader BTC + 1 vb-), all-time=872 historical. No single-writer module chosen — paired-statement invariant instead (multiple writers exist by design: PM, guardian, brain INSERT); pairing makes disagreement structurally impossible at each write site. Prior art: [🧠 ai-trader live trades 2026-10-15] fill vs signal 0.5% slippage note. (2026-11-25T00:58:42Z)
 - OPEN amplify-stale-block-bleed5: deadline=2026-12-01T00:00:00Z | (no parseable source)
@@ -180,7 +181,9 @@ registry: 184 entries (open=30)
 - OPEN amplify-atp-normal-long-cell-watch: deadline=2026-12-15T00:00:00Z | (no parseable source)
 - OPEN watch-pcplus-extreme-long-readd: deadline=2026-12-15T00:00:00Z | (no parseable source)
 - OPEN amplify-why-not-2026-12-02: deadline=2026-12-07T00:00:00Z | (no parseable source)
+  -> DECISION DUE within 24h for amplify-why-not-2026-12-02
 - OPEN kill-line-shadow-enforce-n10: deadline=2026-12-07T00:00:00Z | (no parseable source)
+  -> DECISION DUE within 24h for kill-line-shadow-enforce-n10
 - DONE round-anchor-7d-review-1128: ? (?)
 - DONE continuum-removal-ratify-20261204: RATIFY PERMANENT REMOVAL — no underperformance signal in the post-removal admitted cohort; nothing to revert. (2026-12-04T12:55:00Z)
 - OPEN amplify-jup-long-blocked-clonehunt-normal: deadline=2026-12-12T00:00:00Z | (no parseable source)

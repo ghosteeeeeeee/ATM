@@ -1,21 +1,25 @@
 # Signal Performance Report
-**Generated:** 2026-12-06 01:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-06 07:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,156 | **WR:** 51.9% | **PnL:** -107.83%
-- **Date range:** 2026-07-29 → 2026-12-05
+- **Total trades (all time):** 4,172 | **WR:** 51.9% | **PnL:** -106.57%
+- **Date range:** 2026-07-29 → 2026-12-06
 
 ---
 
 ## WINNERS (WR > 55%, PnL > 0)
 
-None found.
+| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
+|--------|-----|------|-------|--------|-------|--------|---------|--------|
+| btc-pump-rider+ | LONG | 6 | 100.0% | +2.80 | 6 | 100.0% | +2.80 | ❓ |
 
 ---
 
 ## LOSERS (WR < 30%, PnL < -2%)
 
-None found.
+| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status | Rec |
+|--------|-----|------|-------|--------|-------|--------|---------|--------|-----|
+| pump-chain+ | LONG | 7 | 28.6% | -3.27 | 8 | 25.0% | -3.81 | ❓ | **DISABLE** |
 
 ---
 
@@ -41,7 +45,9 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] jup_yolo_mirrored SHORT** — WR=33.3%, PnL=-1.59% over 3 trades. Monitor next cycle.
+1. **[DISABLE] pump-chain+ LONG** — WR=25.0%, PnL=-3.81% over 8 trades (24h).
+2. **[WATCH] jup_yolo_mirrored SHORT** — WR=33.3%, PnL=-1.59% over 3 trades. Monitor next cycle.
+3. **[KEEP] 1 winning combos** — btc-pump-rider+. LONG side dominant.
 
 ---
 
@@ -53,6 +59,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-06 | 3077b36 | Daily trading system update (2026-12-06) |
 | 2026-12-05 | 3048acd | scripts: PAUSE hedge study — HEDGE_MODE='off' + dashboard P&... |
 | 2026-12-04 | 4d9c690 | S1: anti-bounce gate in 7d SHADOW (r2 re-spec: short-only, E... |
 | 2026-12-04 | 2e33c49 | B1: leg-freeze — the §17 re-level of the nearest rung skips ... |
@@ -60,6 +67,5 @@ None found. Top performers are already enabled.
 | 2026-12-01 | bd46fcc | automation: hourly analysis 2026-12-01 18:56 UTC — no config... |
 | 2026-11-30 | e3640da | auto_1hr: hourly analysis 2026-11-30 — no config change, 24h... |
 | 2026-11-30 | c477a77 | brain_auditor #321: 11-30 adjudications — rider EXTREME LONG... |
-| 2026-11-29 | 27a95c2 | scripts+brain: brain_auditor #317 audit — verify #316 wrong-... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*
