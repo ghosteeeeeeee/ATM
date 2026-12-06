@@ -2344,3 +2344,9 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 8T +1.27 50.0% | 7d 125T +1.70 58.4%
 ### Findings: No overdue/due≤24h control-tower items; alerts show recurring disk 93% WARN + routine SHORT_BIAS hotset blocks (gating noise, not errors). Proactive (row 3/14: best signal): btc-pump-rider+ LONG is best sustained cell — 7d 22T +0.41 72.7% WR (ai-trader-auto SHORT +2.10 leads on PnL but n=6). Flat book = correct.
 ### Recommendation: Free disk space before it hits 95% (health_monitor WARN recurring since 20:56Z); rider+ LONG keep-alive at current mult.
+
+## CEO Status — 20261206T033900Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 16T +0.92 62.5% | 7d 131T +1.67 58.8%
+### Findings: clean — rotating Q "new errors?" → no new criticals; repeated WARN disk 93% used (3x since 00:56), plus routine signal-rollback/mark_executed noise. Control tower: 0 overdue, 5 items due 12-07 (T-2, none red).
+### Recommendation: schedule disk cleanup/rotation before disk hits 95% (health WARN repeated, no data loss yet).

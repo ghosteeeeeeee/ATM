@@ -1,29 +1,30 @@
 {
-  "timestamp": "2026-12-06T00:47:47.167042+00:00",
+  "timestamp": "2026-12-06T07:12:25.539286+00:00",
   "steers": [
     {
-      "severity": "info",
+      "severity": "warning",
       "category": "regime",
-      "title": "BTC timeframes disagree \u2014 chop protocol",
-      "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
+      "title": "APT LONG in bear regime",
+      "detail": "BTC is BELOW but we're long APT. Monitor closely.",
+      "trade_id": 17298,
       "auto_executable": false,
       "id": "steer-001"
     }
   ],
   "portfolio_health": "good",
   "regime": {
-    "btc_15m": "LONG_BIAS",
+    "btc_15m": "NEUTRAL",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "AT",
+    "continuum": "BELOW",
     "volatility": "NORMAL",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "STRONG_NEG",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
+    "acceleration_state": "FLAT",
     "volume_regime": "NORMAL",
-    "linreg_alignment": 0.5,
-    "wyckoff_phase": "UNKNOWN",
-    "market_phase": "CALM",
-    "trend_quality": "STRONG_UP"
+    "linreg_alignment": 1.0,
+    "wyckoff_phase": "MARKDOWN",
+    "market_phase": "RECOVERY",
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 0
+  "open_count": 1
 }
