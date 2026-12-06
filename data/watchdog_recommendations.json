@@ -1,57 +1,20 @@
 {
-  "timestamp": "2026-12-06T10:42:27.142571+00:00",
-  "steers": [
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: FIL + POL",
-      "detail": "Both opened within 24 minutes. Correlation risk.",
-      "auto_executable": false,
-      "id": "steer-001"
-    },
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: POL + MET",
-      "detail": "Both opened within 9 minutes. Correlation risk.",
-      "auto_executable": false,
-      "id": "steer-002"
-    },
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: MET + ADA",
-      "detail": "Both opened within 22 minutes. Correlation risk.",
-      "auto_executable": false,
-      "id": "steer-003"
-    },
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Portfolio heavily long (4 trades)",
-      "detail": "4 long positions. One BTC dump hits all of them.",
-      "auto_executable": false,
-      "id": "steer-004"
-    }
-  ],
-  "portfolio_health": "warning",
+  "timestamp": "2026-12-06T13:42:28.360860+00:00",
+  "steers": [],
+  "portfolio_health": "good",
   "regime": {
     "btc_15m": "LONG_BIAS",
     "btc_4h": "LONG_BIAS",
     "continuum": "ABOVE",
-    "volatility": "LOW",
-    "zscore_tier": "POS",
-    "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
-    "volume_regime": "LOW",
-    "linreg_alignment": 1.0,
-    "wyckoff_phase": "MARKUP",
-    "market_phase": "CALM",
-    "trend_quality": "UP"
+    "volatility": "NORMAL",
+    "zscore_tier": "NEUTRAL",
+    "velocity_state": "FALLING",
+    "acceleration_state": "NEGATIVE",
+    "volume_regime": "NORMAL",
+    "linreg_alignment": 0.0,
+    "wyckoff_phase": "UNKNOWN",
+    "market_phase": "RECOVERY",
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 4,
-  "deep_analysis": "PORTFOLIO: 2 open longs (watchdog.json showed 3 \u2014 DOGE #17301 already closed a profit-monster-trail win +0.03 since snapshot). FIL + ICP, both btc-pump-rider+ opened 09:41, meta_rsi 53.9/61.1 (good band), SLs -1.1%/-1.2%, TP +2.6%. Fresh (<1h), regime-aligned: nothing up 2%/5%, nothing open 8h \u2014 no BE/trail/stale actions due.\n\nREGIME ALIGNMENT: BTC 44295 ABOVE EMA300 44007 (52m duration), linreg LEAN_BULL, zscore STRONG_POS, trend STRONG_UP, 15m aggregate LONG_BIAS 44L/8S. Longs are on the RIGHT side. Sources disagree \u2014 state them: aggregate=LONG_BIAS, regimes.BTC(15m)=NEUTRAL, auto_trader=CHOP (score long+20/short-20, BRACKET), continuum=ABOVE. Flip rate 19 agg / 25 BTC per 24h \u2014 normal band (p50~19-20; 25 is near p95=26, elevated but not beyond), standing state, not a finding.\n\nWHY 24h STILL WON: 25 closes +$1.15 60% WR. 8 losses all mid-band meta_rsi 40-67 \u2014 NO RSI-extreme misentries this cycle. Exit mix: atr_sl_hit 4, trail_arm_timeout 2, hard_max_loss 2. Chop-bleed KPI (dollar share): 7d 85.9% (49 losers, 0 NULL-mfe), 14d 83.2% (93 losers, 0 NULL) vs baseline 84.1/85.6 \u2014 STABLE at baseline, not >=92% entry-quality breach, not <=70% exit-ownership breach. Same-day arm rate 70% (20 closes) \u2014 companion only, not a tripwire.\n\nTHE WINNING SIDE ON OUR LOSERS:\n- SOL jup_yolo LONG -0.15 AND SOL jup_yolo SHORT -0.16 both lost (4 of jup_yolo's 5 7d losses are SOL) \u2014 both sides chopped; winning side was NO SIDE. SOL is coin-specific chop for this family.\n- pump-chain+ losers (DOGE/FOGO/HBAR/CASHCAT): 4/5 never armed (mfe<0.40) \u2014 pump-chase entries into fades. HBAR same day: btc-pump-rider+ LONG +3.54% won while pump-chain+ HBAR -4.74% lost \u2014 right DIRECTION, wrong signal/timing. The winner was the trend-following entry, not the pump chase.\n- ENA (-0.10, mfe +0.57) and CC (-0.06, mfe +0.77): armed then gave back \u2014 small exit-ownership bleed, n=2, no action.\n\nACTIVE BLEED PATTERN (live, enabled): pump-chain+ 7d 33T 39.4% WR -$0.52. By day: Dec 3 +0.30 (55.6%) -> Dec 4 -0.53 (12.5%) -> Dec 5 -0.06 (0%) -> Dec 6 -0.41 (22.2%). 3 consecutive losing days, -$1.00 since Dec 4. CHAIN_FIRE_PLUS_ENABLED=True, 10 trades last 1d = LIVE traffic (dead-signal check passed). All 33 7d trades routed to EXTREME vol regime \u2014 the EXTREME LONG cohort (historically +$3.89 all-time) is the current bleed cell. Recommend brain-auditor measurement of EXTREME-vol pump-chain+ LONG last 14d before any kill \u2014 do NOT re-propose V4/V5 (already killed, NEVER_REENABLE).",
-  "agent_timestamp": "2026-12-06T09:50:13.295770+00:00",
-  "regime_context": "BTC 1m: 44295, ABOVE EMA300 44007 for 52m, linreg LEAN_BULL (alignment 0.75), zscore STRONG_POS 2.75, velocity SLOW, acceleration NEGATIVE, trend_quality STRONG_UP. 15m aggregate LONG_BIAS (44 long / 8 short / 69 neutral of 121 scanned); regimes.BTC(15m)=NEUTRAL. 4h regime LONG_BIAS. Volatility NORMAL. Flip rate 19 agg / 25 BTC per 24h \u2014 normal standing churn (p50~19-20, p95=26). Auto-trader reads CHOP and brackets. Sources disagree; direction claims must name their source. Implication for book: 2/2 longs aligned with aggregate + continuum + 4h. Condition-keyed risk: if BTC 1m loses EMA300 (~44007) for 15-30m and aggregate flips SHORT_BIAS, the long thesis for FIL/ICP expires \u2014 re-test before re-issuing any hold-long steer.",
-  "pattern_alerts": "VERIFIED (PostgreSQL, queried this cycle):\n\n1) pump-chain+ EXTREME-LONG bleed \u2014 LIVE, enabled (CHAIN_FIRE_PLUS_ENABLED=True, 10T last 1d). 7d: n=33, 39.4% WR, -$0.52; all 33 in vol=EXTREME. Daily: Dec4 -0.53 (12.5%WR), Dec5 -0.06 (0%), Dec6 -0.41 (22.2%) = 3 straight losing days, -$1.00 since Dec 4. 20/33 losers never armed (mfe<0.40). WINNING SIDE: the trend-following entry on the same coin (HBar same-day btc-pump-rider+ +3.54% vs pump-chain+ -4.74%) or no trade \u2014 the pump was already fading at our entry. Action: brain-auditor measurement of EXTREME-vol pump-chain+ LONG cell (14d/30d); no re-proposal of V4/V5 kills (shipped, NEVER_REENABLE).\n\n2) jup_yolo_mirrored x SOL chop \u2014 7d family -$0.11 on 17T, but 4 of 5 losses are SOL: LONG -0.15, SHORT -0.16, -0.14, -0.23. BOTH directions lost = coin-specific chop, not direction error. Winning side: no side / stay out of SOL on this family. Action: advisory \u2014 skip SOL on jup_yolo while both-side losses persist; re-measure next cycle.\n\n3) NOT a pattern (checked, cleared): meta_rsi misentry. All 8 24h losers at meta_rsi 40-67 \u2014 no oversold-short/overbought-long misentries. entry_rsi_14 not used (DRIFT-E)."
+  "open_count": 1
 }
