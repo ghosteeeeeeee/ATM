@@ -41260,3 +41260,66 @@ BY: auto_1hr
 - btc-pump-rider+ boost (1.4→1.5) post-boost n=3 — revert trigger armed, needs n>=10
 - SIDE-FIND carried: hermes-auto-1hr.service TimeoutStartSec=600 SIGTERM'd 17:04Z (brain_auditor #346) — suggest 900s (systemd edit, outside auto_1hr scope)
 BY: auto_1hr
+
+## [2026-12-06 12:00 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min +0.03% / at-run +0.36%)
+
+**Trades:** 5 closed (4 wins, 1 loss — ADA bb-squeeze+ trail_arm_timeout -$0.03; wins PENGU btc-pump-rider+ +$0.07, POL +$0.03, FIL continuation+ +$0.02, BTC continuum-trend+ +$0.01); 3 open (AVAX btc-pump-rider+, FIL continuation+, SOL jup_yolo_mirrored)
+**PnL NET:** hour **+$0.05** (gross +$0.10, fees $0.05, WR 80%) | 24h **+$1.44** (n=34, WR 67.6%, gross +$1.80, fees $0.36, payoff 1.17) | 7d **+$1.37** (143T, WR 61.5%) | 14d **-$1.67** (253T, WR 60.1%) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- Entry quality: hour 4 winners, `mae_pct` metadata absent this batch (NULL); 24h pattern of low-MAE winners holds
+- SL behavior: atr_sl_hit 4/34 = 11.8% below 40% bar; tpsl fix deployed (ATR_SL_MIN) → no CEO alert
+- Signal quality (24h net): pump-chain+ 10T 20.0% -$0.57; jup_yolo_mirrored 3T 33.3% -$0.35; btc-pump-rider+ 12T 100% +$0.42 (9 tokens); ai-trader-auto 2T 100% +$1.30 — hour 5T no 0%-WR-3+ trigger
+- Frequency: 5/hr — under 20
+- Arm rate: unarmed 7/34 = 20.6% share (below 70%) WR 14.3% net -$0.86 vs armed 27/34 81.5% net +$2.30 — not chop-dominated, stall stack owns fix, no new gate
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — btc-pump-rider+ meets bar (12T 100% net +$0.42 across 9 tokens) but v5 boost (1.4→1.5) 04:03 has post-boost n=6 <10 → no stacking
+- Boost-revert eval (14d): btc-pump-rider+ post-v5 6T 100% net +$0.19 → n<10 KEEP (other-LONG control 12T 50.0% +$0.18); atr-trend- post-v2 18T 66.7% net -$0.40 → WR limb fails + other-SHORT control 25T 60.0% +$1.18 improved → KEEP; pump-chain+ already reverted 1.5→1.4 on 12-04, post-revert 14d 40T 45.0% net -$0.47 = kill rec firm
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ arm=73.8% n=61 armed_net=+2.74; atr-trend- arm=61.8% n=76 +1.86; atr-trend+ arm=60.0% n=40 +0.97; bb-squeeze+ arm=76.7% n=30 +0.64 — collect only, no boost
+- Regime 48h: EXTREME 39T 61.5% net +$1.02, HIGH 5T 80.0% +$0.41 — not NEUTRAL + already 0.25x → no size action; close hours 01 -$0.21 / 02 -$0.13 / 03 +$0.19 / 04 -$0.10 / 05 +$0.07 / 07 -$0.01 / 09 +$0.02 / 10 +$0.51 / 11 +$0.05 = no 3-hour negative streak
+- Kill policy: pump-chain+ 14d 40T 45.0% net -$0.47, single regime EXTREME = loses in ALL regimes (n>=20) → kill rec re-affirmed to CEO kanban, disable only after CEO approval; hour 0T
+- Flow last hour: 93 EXPIRED / 7 SKIPPED / 6 EXECUTED / 4 FAILED / 1 PENDING; approved unfilled >30min = 0; FAILED = exec safety gates working (RSI ceiling 79.8/84.2 > 75, LONG bypass blocked in SHORT_BIAS)
+
+**Open Questions:**
+- 24h net +$1.44 (payoff 1.17, WR 67.6%) positive; 7d +$1.37 positive; 14d -$1.67 still negative
+- pump-chain+ kill rec awaiting CEO — basis 14d 40T 45.0% net -$0.47 (all-regime loser) + post-revert 18T 16.7% net -$1.18
+- btc-pump-rider+ boost (1.4→1.5) post-boost n=6 — revert trigger armed, needs n>=10
+- SIDE-FIND carried: hermes-auto-1hr.service TimeoutStartSec=600 SIGTERM'd 17:04Z (brain_auditor #346) — suggest 900s (systemd edit, outside auto_1hr scope)
+- SIDE-FIND new: last hour's 10:58 entry landed in trading_log.md but is missing from brain/ceo_kanban.md and automation/ceo_kanban.md (kanban append failed) — this run wrote both
+BY: auto_1hr
+
+## [2026-12-06 13:00 UTC] Hourly Analysis
+
+**Storm:** 🌪️ [STORM-READINESS] window-min -0.75% / at-run +3.80% (PUMP at-run limb) | blocked 187 (compaction_stale 68, combo_key-stale 52, approval-expired 48 incl pump-chain-rsi-max-long 14 / vol-gate-override 13 / confluence-single 6) | true-starvation 61 RSI>=35 | counterfactual $+6.89 (touch 29/61; LONG +8.67/53 touch26, SHORT -1.78/8 touch3) | waiver: SHADOW=True ENFORCE=False (storm-confl-waiver CLOSED 11-26 #301, audit-only — no bar accumulation)
+
+**Trades:** 7 closed (7 wins, 0 losses — all profit-monster-trail: POL bb-squeeze+ 0.00, AVAX btc-pump-rider+ +0.09, POL continuation+ +0.02, SOL jup_yolo_mirrored +0.03, FIL continuation+ +0.01, PENGU continuation+ +0.07, BTC continuum-trend+ +0.01); 2 open
+**PnL NET:** hour **+$0.15** (gross +$0.23, fees $0.08, WR 85.7%) | 24h **+$1.59** (n=40, WR 70.0%, gross +$2.02, fees $0.43, payoff 1.04) | 7d **+$1.50** (149T, WR 62.4%) | 14d **-$1.67** (259T, WR 60.6%) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- Entry quality: hour 7/7 winners, mae_pct metadata NULL this batch; 24h pattern holds
+- SL behavior: atr_sl_hit 4/40 = 10.0% below 40% bar; tpsl fix deployed (ATR_SL_MIN) → no CEO alert
+- Signal quality (24h net): pump-chain+ 10T 20.0% -$0.57; jup_yolo_mirrored 4T 50.0% -$0.34; bb-squeeze+ 3T 33.3% +$0.37; btc-pump-rider+ 13T 100% +$0.50 (10 tokens); ai-trader-auto 2T 100% +$1.30 — hour 7T all trail wins, no 0%-WR-3+ trigger
+- Frequency: 7/hr — under 20
+- Arm rate: unarmed 7/40 = 17.5% share (below 70%) WR 14.3% net -$0.86 vs armed 33/40 81.8% net +$2.45 — not chop-dominated, stall stack owns fix, no new gate
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — btc-pump-rider+ meets bar (13T 100% net +$0.50 across 10 tokens) but v5 boost (1.4→1.5) 04:03 has post-boost n=7 <10 → no stacking
+- Boost-revert eval (14d): btc-pump-rider+ post-v5 7T 100% net +$0.27 → n<10 + WR limb fails → KEEP (other-LONG control 17T 58.8% +$0.25); atr-trend- post-v2 WR limb fails → KEEP; pump-chain+ already reverted 1.5→1.4 on 12-04, post-revert 18T 16.7% net -$1.18 vs other-LONG control 38T 78.9% +$1.02 = tape excluded → kill rec firm
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ arm=74.2% n=62 armed_net=+2.83; atr-trend- arm=61.8% n=76 +1.86; atr-trend+ arm=60.0% n=40 +0.97; bb-squeeze+ arm=76.7% n=30 +0.62 — collect only, no boost
+- Regime 48h: EXTREME 40T 62.5% net +$1.03, HIGH 10T 80.0% +$0.55 — not NEUTRAL + already 0.25x → no size action; close hours 09 +0.02 / 10 +0.51 / 11 +0.05 / 12 +0.15 = no 3-hour negative streak
+- Kill policy: pump-chain+ 14d 40T 45.0% net -$0.47, single regime EXTREME = loses in ALL regimes (n≥20) → kill rec re-affirmed to CEO kanban, disable only after CEO approval; hour 0T
+- Flow last hour: 95 EXPIRED / 27 PENDING / 11 SKIPPED / 6 EXECUTED / 3 APPROVED; approved unfilled >30min = 0
+
+**Open Questions:**
+- 24h net +$1.59 (payoff 1.04, WR 70.0%) positive; 7d +$1.50 positive; 14d -$1.67 still negative
+- pump-chain+ kill rec awaiting CEO — basis 14d 40T 45.0% net -$0.47 (all-regime loser) + post-revert 18T 16.7% net -$1.18 (control 78.9% +$1.02)
+- btc-pump-rider+ boost (1.4→1.5) post-boost n=7 — revert trigger armed, needs n>=10
+- SIDE-FIND carried: hermes-auto-1hr.service TimeoutStartSec=600 SIGTERM'd 17:04Z (brain_auditor #346) — suggest 900s (systemd edit, outside auto_1hr scope)
+BY: auto_1hr
