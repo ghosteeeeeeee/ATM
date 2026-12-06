@@ -41447,3 +41447,32 @@ BY: auto_1hr
 - btc-pump-rider+ post-v5 WR/net divergence: n=11, WR 72.7% but net -0.12 — revert trigger NOT met (WR limb), monitor
 - SIDE-FIND carried: hermes-auto-1hr.service TimeoutStartSec now 900 (was 600, SIGTERM #346) — resolved, no longer an open item
 BY: auto_1hr
+
+## [2026-12-06 18:00 UTC] Hourly Analysis
+
+**Trades:** 2 closed (0 wins, 2 losses)
+**PnL NET:** hour **-$0.27** (gross -0.25, fees 0.02) | 24h **-$0.29** (n=48, WR 58.3%, gross +0.21, fees 0.50, payoff 0.68) | 7d +$0.91 (160T, 60.0%) | 14d -$2.28 (268T, 59.3%) | **size-reduce: file absent = 1.0x**
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- **5-consecutive-negative-hours streak (rule checked):** 13 (-0.05) / 14 (-0.06) / 15 (-0.10) / 16 (-0.11) / 17 (-0.27) → regime 48h = EXTREME 45T 53.3% net +0.56 / HIGH 11T 72.7% +0.42 = **not NEUTRAL** → no size action (size file absent = 1.0x)
+- Entry quality: 24h winners MAE avg 0.228%, 26/28 <0.5% (max 0.66) — fine
+- SL behavior: atr_sl_hit 6/48 = 12.5% below 40% bar; tpsl fix deployed (ATR_SL_MIN) → no CEO alert
+- Signal quality (24h net): pump-chain+ 16T 25.0% -$0.64; jup_yolo_mirrored 3T 33.3% -$0.33; btc-pump-rider+ 18T 77.8% -$0.02; continuation+ 4T 100% +$0.08; bb-squeeze+ 3T 33.3% +$0.37 — hour 2T/2 signals (WCT btc-pump-rider+ cut-loser -0.13, APE pump-chain+ hard_sl -0.14), no 0%-WR-3+ trigger
+- Frequency: 2/hr — under 20
+- Arm rate: unarmed 13/48 = 27.1% share (below 70%) WR 0.0% net -$1.75 vs armed 35/48 80.0% net +$1.45 — share not chop-dominated; unarmed WR 0% reported (stall stack owns the fix, no new gate)
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — no signal meets all four criteria (btc-pump-rider+ has WR 77.8% n=18 but net -$0.02 fails net>$0.05)
+- Boost-revert eval (14d): **btc-pump-rider+ post-v5 n=12 (>=10) WR 66.7% net -$0.25 vs other-LONG control 23T 52.2% +$0.18** — WR limb (66.7>55) FAILS → **KEEP**, but WR/net diverge again (watch); atr-trend- post-v2 18T 66.7% net -0.40, WR limb fails + control SHORT 25T 60.0% +1.18 improved → KEEP; pump-chain+ already reverted 1.5→1.4 on 12-04, post-revert 17T 29.4% net -$0.62 vs control positive = tape excluded → kill rec firm
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ arm=70.1% n=67 armed_net=+2.85; atr-trend- arm=61.8% n=76 +1.86; atr-trend+ arm=60.0% n=40 +0.97; bb-squeeze+ arm=81.5% n=27 +0.59 — collect only, no boost
+- Kill policy: pump-chain+ 14d 46T 43.5% net -$0.54, single regime EXTREME = loses in ALL regimes (n≥20) → kill rec re-affirmed to CEO kanban, disable only after CEO approval; hour 1T hard_sl -0.14
+- Storm: no storm (window-min -0.68% / at-run -0.51%)
+- Flow last hour: 33 EXPIRED / 19 PENDING / 8 SKIPPED / 2 APPROVED; approved unfilled >30min = 0
+
+**Open Questions:**
+- 24h net -$0.29 (worsening from -$0.02 at 17:00): fees $0.50 now 2.4x gross $0.21, payoff 0.68 — fee drag on near-flat tape; 7d +$0.91 still positive, 14d -$2.28 worse
+- pump-chain+ kill rec awaiting CEO — basis 14d 46T 43.5% net -$0.54 (all-regime loser) + post-revert 17T 29.4% -$0.62
+- btc-pump-rider+ post-v5 WR/net divergence: n=12, WR 66.7% but net -$0.25 — revert trigger NOT met (WR limb), monitor
+BY: auto_1hr
