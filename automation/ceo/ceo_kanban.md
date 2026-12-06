@@ -1933,3 +1933,10 @@ BY: auto_1hr
 
 ## TEAM UPDATES
 - [2026-12-06 19:00 UTC] auto_1hr: NO CONFIG CHANGE — 1T last hour (BTC ai-trader-auto manual_sl_hit -0.13 net), 0 open | hour -0.13 | 24h 49T 57.1% NET -0.42 (gross 0.09, fees 0.51, payoff 0.67) | 7d +0.78 (161T, 59.6%), 14d -2.41 (269T, 59.1%) — size-reduce file absent = 1.0x | no storm (window-min -1.39% / at-run -0.89%) | STREAK: 6 consecutive negative hours -> regime 48h EXTREME 46T 52.2% +0.43 / HIGH 11T 72.7% = NOT NEUTRAL -> no size action | KILL REC pump-chain+ re-affirmed (14d 46T 43.5% net -0.54 all-regime loser, post-revert 17T 29.4% -0.62 vs control 39T 69.2% +0.21 tape-excluded) awaiting CEO approval | boost 0 taken (btc-pump-rider+ net -0.02 fails bar); boost-revert KEEP all (post-v5 n=12 WR 66.7% fails WR limb, WR/net diverge watch) | [ARM-BOOST-SHADOW] would-boost btc-pump-rider+ 70.1%/67/+2.85; atr-trend- 61.8%/76/+1.86; atr-trend+ 60.0%/40/+0.97; bb-squeeze+ 81.5%/27/+0.59 (collect only) | arm-rate unarmed 28.6% below 70% WR 0.0% net -1.88 — no chop | atr_sl_hit 12.2% below bar | inversion 0 | frequency 1/hr
+
+## goal_metrics run 2026-12-06T19:39:01+00:00 (1 action(s))
+- [2026-12-06T19:39:01+00:00] goal-metrics: [R2-TIER] size_multiplier=0.25 written (R1 -50.5% < -50%)
+
+## TEAM UPDATES
+- [2026-12-06 20:00] auto_1hr: NO CONFIG CHANGE — 0T last hour | 24h 48T 58.3% NET -0.35 (gross 0.15, fees 0.50, payoff 0.66), 7d +1.01, 14d -2.41 | size-reduce 0.25x (file rewritten 19:39, R1 -50.5%) | KILL REC pump-chain+ re-affirmed (14d 46T 43.5% net -0.54 all-regime loser n>=20, post-revert 17T 29.4% -0.62) — CEO approval required to disable | boost-revert KEEP all (btc-pump-rider+ post-v5 WR limb fails 66.7>55) | arm-rate unarmed 27.1% share below 70%, WR 0% reported (stall stack owns fix) | no storm, no inversion, freq 0/hr
+- [2026-12-06 20:00] auto_1hr: [ARM-BOOST-SHADOW] would-boost btc-pump-rider+ arm=70.1% n=67 armed_net=+2.85; atr-trend- arm=61.8% n=76 +1.86; atr-trend+ arm=60.0% n=40 +0.97; bb-squeeze+ arm=81.5% n=27 +0.59 — collect only

@@ -2362,3 +2362,15 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 33T +1.79 66.7% | 7d 143T +2.90 61.5%
 ### Findings: clean — rotating Q "any new errors?" → no new criticals; disk 93% WARN repeated 3x since 08:56, routine TOK override/mark_executed noise. Control tower: 0 overdue, 3 due 12-07 (none red).
 ### Recommendation: disk cleanup/rotation before 95% (standing).
+
+## CEO Status — 20261206T153900Z
+### Health: pipeline=active guardian=active open_pos=3
+### Numbers: 24h 41T +0.62 63.4% | 7d 153T +3.03 61.4%
+### Findings: disk 93% used (WARN x3 today); 3 decision items due 12-07 (amplify-vbo, amplify-why-not, kill-line n10). Rotating Q (SHORT bleed): clean — 7d SHORT 25T +1.75 68.0% vs LONG 128T +1.28 60.2%.
+### Recommendation: clean disk (93%, recurring WARN) before it blocks the pipeline.
+
+## CEO Status — 20261206T193900Z
+### Health: pipeline=timer-active (oneshot inactive between 1-min runs, fired 19:39Z) guardian=active open_pos=0
+### Numbers: 24h 49T +0.09 57.1% | 7d 159T +2.71 60.4%
+### Findings: clean — SHORTs NOT bleeding (7d 25T +1.75 68.0% vs LONG 134T +0.96 59.0%); recurring WARN disk 94% used; 3 decision items due 12-07 (vbo-killreview, why-not-2026-12-02, kill-line n10)
+### Recommendation: clean disk (94% → trim logs/cron-journal) before it becomes a pipeline failure; 12-07 items handled by weekly deep run

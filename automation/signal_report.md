@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-06 13:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-06 19:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,194 | **WR:** 52.1% | **PnL:** -98.11%
+- **Total trades (all time):** 4,203 | **WR:** 52.0% | **PnL:** -108.01%
 - **Date range:** 2026-07-29 → 2026-12-06
 
 ---
@@ -11,7 +11,7 @@
 
 | Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
 |--------|-----|------|-------|--------|-------|--------|---------|--------|
-| btc-pump-rider+ | LONG | 8 | 87.5% | +1.76 | 14 | 92.9% | +4.57 | ❓ |
+| btc-pump-rider+ | LONG | 4 | 25.0% | -2.89 | 18 | 77.8% | +1.68 | ❓ |
 
 ---
 
@@ -25,8 +25,7 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| pump-chain+ | LONG | 12 | 41.7% | -2.92 | ❓ | Borderline |
-| jup_yolo_mirrored | SHORT | 2 | 50.0% | -0.87 | ❓ | Needs more data |
+| pump-chain+ | LONG | 16 | 37.5% | -8.83 | ❓ | Borderline |
 | jup_yolo_mirrored | LONG | 2 | 50.0% | -0.51 | ❓ | Needs more data |
 
 ---
@@ -45,10 +44,9 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] pump-chain+ LONG** — WR=41.7%, PnL=-2.92% over 12 trades. Monitor next cycle.
-2. **[WATCH] jup_yolo_mirrored SHORT** — WR=50.0%, PnL=-0.87% over 2 trades. Monitor next cycle.
-3. **[WATCH] jup_yolo_mirrored LONG** — WR=50.0%, PnL=-0.51% over 2 trades. Monitor next cycle.
-4. **[KEEP] 1 winning combos** — btc-pump-rider+. LONG side dominant.
+1. **[WATCH] pump-chain+ LONG** — WR=37.5%, PnL=-8.83% over 16 trades. Monitor next cycle.
+2. **[WATCH] jup_yolo_mirrored LONG** — WR=50.0%, PnL=-0.51% over 2 trades. Monitor next cycle.
+3. **[KEEP] 1 winning combos** — btc-pump-rider+. LONG side dominant.
 
 ---
 

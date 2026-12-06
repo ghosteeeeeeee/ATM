@@ -1,20 +1,29 @@
 {
-  "timestamp": "2026-12-06T13:42:28.360860+00:00",
-  "steers": [],
+  "timestamp": "2026-12-06T19:42:31.748235+00:00",
+  "steers": [
+    {
+      "severity": "info",
+      "category": "regime",
+      "title": "BTC timeframes disagree \u2014 chop protocol",
+      "detail": "15m=SHORT_BIAS vs 4h=LONG_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
+      "auto_executable": false,
+      "id": "steer-001"
+    }
+  ],
   "portfolio_health": "good",
   "regime": {
-    "btc_15m": "LONG_BIAS",
+    "btc_15m": "SHORT_BIAS",
     "btc_4h": "LONG_BIAS",
-    "continuum": "ABOVE",
-    "volatility": "NORMAL",
+    "continuum": "BELOW",
+    "volatility": "LOW",
     "zscore_tier": "NEUTRAL",
-    "velocity_state": "FALLING",
-    "acceleration_state": "NEGATIVE",
-    "volume_regime": "NORMAL",
-    "linreg_alignment": 0.0,
+    "velocity_state": "SLOW",
+    "acceleration_state": "POSITIVE",
+    "volume_regime": "LOW",
+    "linreg_alignment": 0.5,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "RECOVERY",
-    "trend_quality": "STRONG_DOWN"
+    "market_phase": "DECLINING",
+    "trend_quality": "UP"
   },
-  "open_count": 1
+  "open_count": 0
 }
