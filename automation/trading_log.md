@@ -41096,3 +41096,39 @@ BY: auto_1hr
 - btc-pump-rider+ boost (1.4→1.5) post-boost cohort n=0 — first data expected next hours, revert trigger armed
 - SIDE-FIND carried: hermes-auto-1hr.service TimeoutStartSec=600 SIGTERM'd 17:04Z (brain_auditor #346) — suggest raising to 900s (systemd edit, outside auto_1hr scope)
 BY: auto_1hr
+
+## LOSERS Update — 2026-12-06 06:05 UTC
+- ADD FOGO (WR=42.9%, PnL=$-0.15, low_wr (42.9%))
+
+Final set: ['FOGO']
+
+## [2026-12-06 06:58 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.60% / at-run -0.60% — neither limb fires)
+
+**Trades:** 0 closed last hour; 1 open (APT pump-chain+ LONG)
+**PnL NET:** hour **$0.00** (0T) | 24h **+$0.71** (n=22, WR 59.1%, gross +$0.96, fees $0.25, payoff 1.35) | 7d **+$0.60** (134T, WR 59.7%) | 14d **-$2.29** (247T, WR 58.7%) | **size-reduce: 0.25x (file truth)**
+
+**Changes:**
+1. None this hour.
+
+**No Change Needed:**
+- Entry quality (24h winners MAE): 12/13 under 0.5% (only HBAR 0.585% over) — fine
+- SL behavior: atr_sl_hit 5/22 = 22.7% below the 40% bar; tpsl fix deployed (ATR_SL_MIN=0.015) → no CEO alert
+- Signal quality (24h): pump-chain+ 8T 25.0% net -$0.55; jup_yolo_mirrored 4T 25.0% net -$0.51; btc-pump-rider+ 6T 100% net +$0.23; ai-trader-auto 2T 100% +$1.30 — 0T last hour, no kill trigger
+- Frequency: 0/hr — under 20
+- Arm rate: unarmed 8/22 = 36.4% share (below 70%) WR 12.5% net -$1.02 vs armed 14/22 85.7% net +$1.73 — not chop-dominated, stall stack owns fix, no new gate
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — btc-pump-rider+ post-v5 (04:00) cohort n=0, stacking a 2nd boost with zero post-boost data would be destabilizing; wait for n>=10
+- Boost-revert eval (14d): btc-pump-rider+ post-04:00 n=0 → n<10 KEEP (pre-v5 16T 93.8% net +$0.50, WR limb fails anyway); atr-trend- post-12-01 6T 83.3% net +$0.05 → n<10 KEEP (control other-SHORT 18T 61.1% +$1.37 flat-to-better); pump-chain+ already reverted 1.5→1.4 on 12-04, post-revert (>=12-04) **16T 18.8% net -$1.16** — revert license spent, kill rec carries
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ arm=70.9% n=55 armed_net=+2.49; atr-trend- arm=61.8% n=76 armed_net=+1.86; atr-trend+ arm=60.0% n=40 armed_net=+0.97; bb-squeeze+ arm=75.9% n=29 armed_net=+0.27 — collect only, no boost
+- Regime 48h EXTREME 40T 50.0% net +$0.18 (only regime) — not NEUTRAL + already 0.25x → no size action; close hours 01 -$0.21 / 02 -$0.13 / 03 +$0.19 / 04 -$0.10 / 05 +$0.07 = no 3-hour negative streak
+- Kill policy: pump-chain+ 14d 38T 47.4% net -$0.45, single regime EXTREME = loses in ALL regimes (n≥20) → kill rec re-affirmed to CEO kanban, disable only after CEO approval; 0T last hour (1 open APT)
+- Flow last hour: 32 EXPIRED / 14 PENDING / 8 SKIPPED / 4 APPROVED / 1 EXECUTED; approved unfilled >30min = 0
+
+**Open Questions:**
+- 24h net +$0.71 (payoff 1.35, WR 59.1%) positive; 7d +$0.60 positive; 14d -$2.29 still negative
+- pump-chain+ kill rec awaiting CEO — basis 14d 38T 47.4% net -$0.45 (all-regime loser) + post-revert 16T 18.8% net -$1.16
+- btc-pump-rider+ boost (1.4→1.5) post-boost cohort n=0 — first data expected next hours, revert trigger armed
+- LOSERS set: FOGO added 06:05 (WR 42.9%, PnL -$0.15) by separate process
+BY: auto_1hr
