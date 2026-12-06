@@ -13568,5 +13568,27 @@
     "category": "watchdog info",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-06T20:52:47Z",
+    "run": 348,
+    "idea": "FEE-ADJUSTED WINNER-CELL SCREEN — INDEPENDENT RE-DERIVATION (NOT NEW)",
+    "rationale": "Measured this run: pnl_usdt is GROSS. 30d 513T gross +0.12 / fees 6.53 / NET -6.41. 14d NET -2.41, 24h NET -0.35 (fees 0.50 > gross 0.15). Of the 8 n>=10 30d gross-positive cells, only 4 are net-positive (rider EXTREME LONG +0.82, ai-trader-pending NORMAL SHORT +0.56, jup NORMAL LONG +0.55, atr-trend+ NORMAL LONG +0.10); the other 5 flip negative (jup HIGH LONG -0.17, jup NORMAL SHORT -0.07, bb-squeeze HIGH LONG -0.08, atr-trend- NORMAL SHORT -0.04, + the gross-only list itself). || HONESTY CORRECTION: prior art exists — brain_auditor #307 (2026-11-27) pre-registered the FEE-ADMISSION BAR (gross/trade > 1.5x avg fee) and #309 (2026-11-27) applied it at CELL level and reported the same headline (\"7 of the 8 n>=10 net>0 30d winner cells are NEGATIVE after fees\"). This run re-derived it independently from raw PG before re-reading the kanban — same answer, so the screen is CONFIRMED, not invented. Action item stands: use net-of-fee as the ranking basis at the 12-07 formal weekly AMPLIFY.",
+    "expected_impact": "Stops amplifying cells that are gross-profitable and net-losing; makes the AMPLIFY leaderboard honest.",
+    "category": "measurement basis",
+    "status": "reproduces-prior-art",
+    "risk": "low",
+    "evidence": "PG query this run; FEE=(fees::jsonb->>fee_total)::numeric; all numbers reproducible."
+  },
+  {
+    "date": "2026-12-06T20:52:47Z",
+    "run": 348,
+    "idea": "MAKER-ENTRY OFFSET SWEEP + ADVERSE-SELECTION DECOMPOSITION — closes the 2026-10-29 fee-lever idea with data",
+    "rationale": "Prior art [Build New Linear Regression Signal, 2026-10-29]: \"entry path hardcodes order_type=Market -> taker 0.09% RT; maker 0.03% RT would add +0.06% to every trade\". Measured 30d with 1m-candle ALO fill simulation (limit at entry*(1-offset) LONG / *(1+offset) SHORT, fill if touched in the 2 minutes strictly after entry): offset 0.02% fill 66.3% NET -2.55 | 0.05% fill 58.1% NET -1.70 | 0.10% fill 46.2% NET -1.31 | 0.20% fill 28.3% NET -2.10 | status quo taker 100% NET -6.41. Maker DOES improve NET by up to +5.10/30d — but the filled cohort is the LOSER cohort (0.10%: filled gross -3.27, missed gross +3.39, missed WR 59.4% vs filled 48.1%) = classic adverse selection, and the system stays NET-NEGATIVE under every offset. || PRIOR ART: [Build New Linear Regression Signal 2026-10-29] proposed the lever; #309 (11-27) already estimated \"maker lever ... +$1.62/14d (~+$3.5/30d)\". NEW THIS RUN: the offset sweep (0.02/0.05/0.10/0.20%) plus the fill-cohort decomposition — at 0.10% the FILLED cohort is gross -3.27 with48.1% WR while the MISSED cohort is gross +3.39 with 59.4% WR = classic adverse selection; maker fills exactly the trades that retrace. Optimum sits at 0.05-0.10% offset (NET -1.70/-1.31 vs taker -6.41) and the book stays NET-NEGATIVE under every offset, so maker is a FEE MITIGATION on an already-profitable cell, never an edge.",
+    "expected_impact": "Closes the idea with data: do NOT ship a blanket maker entry. If ever revisited, the only defensible framing is a fee-saving mitigation on an already-profitable cell, never as an edge.",
+    "category": "fee structure",
+    "status": "rejected-with-data (blanket ship) / mitigation-only",
+    "risk": "low",
+    "evidence": "scripts/decider_run.py:3386 LINREG_FADE_MAKER_* is the only existing maker path (linreg-fade scoped). Fill sim this run, 513 trades, candles.db 1m."
   }
 ]

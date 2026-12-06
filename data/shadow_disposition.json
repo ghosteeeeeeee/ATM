@@ -1506,6 +1506,17 @@
         "mechanism": "should_trade_v2 hard SKIP (decider_run.py:2414 verified) — admission-side only, shadow collection untouched (separate path).",
         "ceo_clock": "24h — blanket KILL remains registered default if CEO prefers; revert = re-add 3 entries x2 regimes.",
         "exit_flip_status": "ATR_TREND_EXIT_TRIAL pre-auth: condition (a) VERIFIED tonight post-11-19 shadow n=1583 paired ride_it-pm +0.080pp t=2.00 halves +0.040/+0.120 = HOLDS; (b) bug_hunter NOT run; (c) this packet = T notification. NOT flipped tonight (one-variable rule; scoped cohort first). See new entry atr-trend-exit-flip-review."
+      },
+      "adjudication_20261206": {
+        "at": "2026-12-06T20:52:11Z",
+        "by": "brain_auditor #348",
+        "event": "24h CEO clock (12-06 17:07Z) EXPIRED without veto -> SCOPED KEEP CONFIRMED, clock closed",
+        "deadline_read": "since_start/30d n=116 (PASS>=30) WR 60.3% (PASS>=52) net -1.00 (FAIL>=0) -> only the PnL limb fails, which is exactly the disposition-notes condition for a regime-scoped keep instead of blanket KILL",
+        "post_change": "0 atr-trend trades closed since the 12-05 17:07Z regime-scoped change (HIGH+EXTREME removed, FLAT+NORMAL kept) — no adverse evidence, no confirming evidence yet",
+        "cell_map_30d": "NORMAL LONG 11T +0.21 / NORMAL SHORT 26T +0.21 (KEPT, +0.42) vs HIGH LONG 15T -0.31 / HIGH SHORT 39T -0.20 / EXTREME LONG 14T -0.16 / EXTREME SHORT 11T -0.75 (BLOCKED, -1.42)",
+        "verdict": "CONFIRM SCOPED KEEP. Blanket KILL (registered default) would have realised +1.00/30d; scoped keep realises +1.42 of avoided bleed AND still books +0.42 of NORMAL winners = +0.42 better than blanket KILL.",
+        "prior_art": "session brain [exit asymmetry, 2026-10-31, \"blanket killing is lazy. Let me do a proper regime breakdown of the losing signals to understand WHERE they're failing\"] + [exit asymmetry, 2026-10-31, \"the orchestrator blanket-killed them instead of using the regime multiplier approach\"]",
+        "status_unchanged": "done (clock was already closed by #346 adjudication; this entry records the expired no-veto confirmation)"
       }
     },
     {
@@ -2034,7 +2045,7 @@
       "done_at": "2026-11-15T00:40:00Z",
       "adjudicated_by": "brain_auditor #264",
       "disposition": "NO-SHIP, route CLOSED. Join re-ran 00:31Z: floor_only n=1835 decided 49.1% vs always_admit n=344 43.9% (blocked n=0); bars: n>=200 PASS, 30d same-sign PASS, fisher p=0.0877 FAIL (>0.05). p trajectory across runs: 0.138 -> 0.0321 -> 0.0442 -> 0.0545 -> 0.0877 = significance DECAYING as n grows (early small-n artifact, classic). Directional edge persists (+5.2pp) but house rule = p>0.05 is noise. Prior-art cite: [calwndar, 2026-10-31, 'census exact where cohort matches... single uncorrected p<0.05 among 20 tests flagged as weak'] = same class of weak-significance caution. Do NOT re-propose without a NEW pre-registered bar; any future ask needs CEO.",
-      "notes": " | JOIN RE-RAN 2026-11-20 12:42Z: floor_only n=1849 49.1% vs always_admit n=430 45.1%, fisher p=0.132 (was 0.0877) — significance keeps DECAYING as n grows (0.138->0.032->0.044->0.0545->0.0877->0.132). NO-SHIP stands, route stays closed; q2 pp_cond p=0.764 null.",
+      "notes": " | JOIN RE-RAN 2026-11-20 12:42Z: floor_only n=1849 49.1% vs always_admit n=430 45.1%, fisher p=0.132 (was 0.0877) — significance keeps DECAYING as n grows (0.138->0.032->0.044->0.0545->0.0877->0.132). NO-SHIP stands, route stays closed; q2 pp_cond p=0.764 null. | JOIN RE-RAN 2026-12-06T20:52:11Z (#348): floor_only n=3313 decided 49.4% vs always_admit n=831 decided 49.2%, fisher p=0.969 (trajectory 0.138->0.032->0.044->0.0545->0.0877->0.132->0.2897->0.969). The directional edge has now fully EVAPORATED as n grew (was +5.2pp, now +0.2pp). Bars n>=200 PASS / same-sign PASS / p FAIL x8 consecutive reads -> NO-SHIP stands, route stays CLOSED, q2 pp_cond p=0.818 null. Do NOT re-propose.",
       "evidence": " | JOIN RE-RAN 2026-11-22 20:42Z (#290): floor_only n=2093 49.7% vs always n=491 46.9%, fisher p=0.2897 (trajectory 0.138->0.032->0.044->0.0545->0.0877->0.132->0.2897 = significance DECAYING), bars n>=200 PASS same-sign PASS but p FAIL -> NO-SHIP stands, route stays closed."
     },
     {
@@ -2928,7 +2939,17 @@
       "threshold": "14d BOTH-regimes-negative with n>=40 -> kill 1.4 weight; else KEEP with rationale. Cell-scoped: 30d EXTREME net<=0 twice consecutively -> decay boost.",
       "default_action": "KEEP weight (INSUFFICIENT sample)",
       "evidence": "2026-11-26 read: 14d 13T +0.10 / 30d 34T -0.21, EXTREME-only traffic, 20 tokens; 30d EXTREME first non-positive read. || 2026-12-04T13:05:55Z #342 BOOST-REVERT EVIDENCE: weight was 1.4->1.5 by auto_1hr 2026-12-03 15:00Z (n=6). Post-boost open>=12-03T15:00 10T/8 tokens 10.0%WR net-of-fee '-0.66' vs pre-boost 13T 69.2% '+0.60' fisher p=0.0097; other-LONG control SAME WINDOW 55.6%->72.7% (p=0.34) = tape excluded; POST pc+ vs otherLONG p=0.0075; leave-one-out '-0.85'; fire rate ~6x. WEIGHT REVERTED 1.5->1.4 this run (config change 2 of 2). This disposition's own kill-limb (14d BOTH-regimes-negative n>=40) is UNAFFECTED and still due 12-10 — the revert is not the kill; do not read it as one.",
-      "notes": " | boost 1.5 reverted to 1.4 on 2026-12-04 (brain_auditor #342); monitor-2 continues at 1.4."
+      "notes": " | boost 1.5 reverted to 1.4 on 2026-12-04 (brain_auditor #342); monitor-2 continues at 1.4.",
+      "decay_read_20261206": {
+        "at": "2026-12-06T20:52:11Z",
+        "by": "brain_auditor #348",
+        "limb": "cell-scoped: 30d EXTREME net<=0 twice consecutively -> decay boost",
+        "reads": "#253 11-13: 49T 40.8% +0.18 | #303 11-26: 34T 38.2% -0.21 (reproduced 33T 0.00, off by one 11-26 morning trade) | #348 12-06: 53T 37.7% -0.30 gross / -0.84 net-of-fee",
+        "verdict": "Limb MET (2nd consecutive non-positive read) -> DECAY SHIPPED: signal_compactor.py SIGNAL_SOURCE_WEIGHTS pump-chain+ 1.4 -> 1.2 (config change 1 of 1 this run)",
+        "supporting": "30d n=53 WR 37.7% vs system 54.2% -> p(X<=20)=0.012; post-1.5-revert 3d cohort 24T 20.8% net -1.25 p=0.0009; 40% of 30d trades never printed +0.2% MFE (mfe<0.2 10T 0% -1.20 vs mfe>=0.4 32T 59.4% +1.41) = chop-entry class",
+        "revert_bar": "back to 1.4 only if 30d EXTREME net>0 for 2 consecutive reads AND post-decay n>=20 WR>=50",
+        "kill_limb": "14d BOTH-regimes-negative n>=40 remains UNSATISFIABLE (EXTREME-only traffic) -> deadline 12-10 read will again default KEEP on the kill question; full kill stays CEO-owned"
+      }
     },
     {
       "id": "jup-trail-atr-arm-shadow",
@@ -2999,7 +3020,8 @@
       "threshold": "SHIP any cell only if ALL: (i) maker/ALO path is LIVE for that cell's direction AND fill>=80%; (ii) cell net30 at maker basis >= +$0.25; (iii) n>=20; (iv) 7d/14d/30d same sign; (v) fk of sibling non-victim cells <20% of their winners. UNITS GUARD (#193 landmine): pnl_usdt vs pnl_usdt; fees from trades.fees JSON 'fee_total'; never raw price-move vs stored pnl_pct (leveraged).",
       "default_action": "NO CHANGE — today's best maker-basis cell is +$0.09 (below the +$0.25 bar), so this entry exists to make the re-run mechanical when amplify-maker-entry-fill-walk (deadline 11-28) lands, not to widen anything now.",
       "created_by": "brain_auditor #306",
-      "notes": "FRESH RE-SCORE 2026-12-01T17:10Z (brain_auditor #328): jup_yolo_mirrored|NORMAL|LONG improved — 30d 42T WR71.4% gross +0.60 / taker-net -0.15 (fees 0.75) -> MAKER-BASIS NET = +0.60 - 0.75*0.283 = +$0.39 >= +$0.25 bar (ii) for the FIRST time (was +0.09 at the 11-26 creation read when gross was +0.14). Same-sign maker-basis all three windows: 7d 5T +0.28 / 14d 8T +0.75 / 30d +0.39 (bar iv limb). n=42 >= 20 (bar iii). STILL BLOCKED on bar (i): maker/ALO fill last measured 79.2% vs 80% bar (#305 2026-11-26 directional post-only proxy) — 0.8pp short; re-measure fill at 12-15 deadline. Other 3 victim cells unchanged (best prior +0.09). NO widen shipped this run."
+      "notes": "FRESH RE-SCORE 2026-12-01T17:10Z (brain_auditor #328): jup_yolo_mirrored|NORMAL|LONG improved — 30d 42T WR71.4% gross +0.60 / taker-net -0.15 (fees 0.75) -> MAKER-BASIS NET = +0.60 - 0.75*0.283 = +$0.39 >= +$0.25 bar (ii) for the FIRST time (was +0.09 at the 11-26 creation read when gross was +0.14). Same-sign maker-basis all three windows: 7d 5T +0.28 / 14d 8T +0.75 / 30d +0.39 (bar iv limb). n=42 >= 20 (bar iii). STILL BLOCKED on bar (i): maker/ALO fill last measured 79.2% vs 80% bar (#305 2026-11-26 directional post-only proxy) — 0.8pp short; re-measure fill at 12-15 deadline. Other 3 victim cells unchanged (best prior +0.09). NO widen shipped this run.",
+      "net_of_fee_screen_note_20261206": "brain_auditor #348: independent re-derivation confirms #309 — 8 n>=10 gross-positive 30d cells, only 4 net-of-fee positive (rider|EXTREME|LONG +0.82, ai-trader-pending|NORMAL|SHORT +0.56, jup|NORMAL|LONG +0.55, atr-trend+|NORMAL|LONG +0.10); other 5 flip negative. Use net-of-fee as the ranking basis at the 12-07 formal weekly AMPLIFY."
     },
     {
       "id": "be-arm-peak-structural-read",
@@ -3193,7 +3215,63 @@
       "measurement": "shadow log line [MAKER-ALO-SHADOW] on SHORT entries only: entry price, 1m low/high within 180s, would-fill y/n, fee delta (0.0009 -> 0.0003 RT on amount_usdt). Join weekly to PG by open_time+token.",
       "not_a_duplicate_of": "amplify-maker-entry-fill-walk (CLOSED 11-28 full-book NO SHIP; this entry is the scoped child that entry itself anticipated) / amplify-feevictim-maker-rescore (re-SCORES cells at maker basis, no wiring) / winner-cell-size-125 + conf-tilt (sizing axes, both closed)",
       "risk": "low (shadow first, zero behavior until CEO sign-off); medium only at enforce (missed momentum fills)",
-      "session_citations": "[Build New Linear Regression Signal, 2026-10-29] fee lever; [calwndar, 2026-10-31] \"headline net negative is gross of fees; true 30d ~= -9.21\""
+      "session_citations": "[Build New Linear Regression Signal, 2026-10-29] fee lever; [calwndar, 2026-10-31] \"headline net negative is gross of fees; true 30d ~= -9.21\"",
+      "offset_sweep_20261206": {
+        "at": "2026-12-06T20:56:34Z",
+        "by": "brain_auditor #348",
+        "method": "30d closed trades (n=513), 1m-candle ALO fill sim: limit at entry*(1-off) LONG / *(1+off) SHORT, fill iff touched in the 2 minutes STRICTLY after entry (excludes the entry-minute print). Maker fee model = taker fee / 3. Price improvement = off * amount_usdt on fills only.",
+        "results": [
+          {
+            "offset_pct": 0.0,
+            "basis": "status quo taker, all trades",
+            "fill_pct": 100.0,
+            "n": 513,
+            "filled_gross": 0.12,
+            "price_imp": 0.0,
+            "maker_fee_paid": 6.53,
+            "NET": -6.41
+          },
+          {
+            "offset_pct": 0.02,
+            "fill_pct": 66.3,
+            "n": 340,
+            "filled_gross": -1.93,
+            "price_imp": 0.868,
+            "maker_fee_paid": 1.488,
+            "NET": -2.55
+          },
+          {
+            "offset_pct": 0.05,
+            "fill_pct": 58.1,
+            "n": 298,
+            "filled_gross": -2.32,
+            "price_imp": 1.879,
+            "maker_fee_paid": 1.261,
+            "NET": -1.7
+          },
+          {
+            "offset_pct": 0.1,
+            "fill_pct": 46.2,
+            "n": 237,
+            "filled_gross": -3.27,
+            "price_imp": 2.966,
+            "maker_fee_paid": 1.01,
+            "NET": -1.31
+          },
+          {
+            "offset_pct": 0.2,
+            "fill_pct": 28.3,
+            "n": 145,
+            "filled_gross": -5.08,
+            "price_imp": 3.617,
+            "maker_fee_paid": 0.633,
+            "NET": -2.1
+          }
+        ],
+        "adverse_selection": "At 0.10%: FILLED cohort n=237 gross -3.27 WR 48.1%; MISSED cohort n=276 gross +3.39 WR 59.4%. Maker fills exactly the trades that retrace through the limit = the worse half. This is the hidden cost the 2026-10-29 fee-lever idea never priced.",
+        "verdict": "Blanket maker REJECTED (book stays NET-NEGATIVE under every offset; fill-walk bars already failed on 11-26: fill 79.2% < 80%, fk 25.8% > 20%). Optimum frontier sits at 0.05-0.10% offset (NET -1.70/-1.31 vs taker -6.41 = +4.7..5.1/30d saved) but that is a FEE MITIGATION, not an edge — and the short-only pilot (this entry) remains the only defensible scope since SHORT fill is 71.7% vs LONG 31.9% at 0.10%.",
+        "relation_to_fill_walk": "extends amplify-maker-entry-fill-walk (done 11-28, zero-offset proxy, fill 79.2%, NET_cf +0.263/14d collapsed from +1.62). Zero-offset has no price improvement; this sweep prices the improvement/fill frontier. Same-sign conclusion: maker is marginal."
+      }
     },
     {
       "id": "zscore-long-gate-deadcode",
@@ -3550,6 +3628,6 @@
       "evidence": "constants:4875 pre-auth text; tonight condition (a) full-pop verified; scoped-cohort re-measure + bug_hunter owed."
     }
   ],
-  "updated_at": "2026-12-05T17:02:26Z",
-  "updated_by": "brain_auditor #346"
+  "updated_at": "2026-12-06T20:56:34Z",
+  "updated_by": "brain_auditor #348"
 }

@@ -5716,5 +5716,16 @@
     "after": "TimeoutStartSec=900",
     "rationale": "#346 side-find: analysis runs can exceed 600s and get SIGTERM mid-write; last run exited SUCCESS but timeout risk remains",
     "impact": "auto_1hr no longer killed at 10min; daemon-reload applied"
+  },
+  {
+    "timestamp": "2026-12-06T20:52:47Z",
+    "agent": "brain_auditor",
+    "change": "pump-chain+ source weight 1.4 -> 1.2 (pre-registered pc-plus-weight-monitor-2 cell-scoped DECAY limb met: 2nd consecutive non-positive 30d EXTREME read)",
+    "type": "config",
+    "file": "scripts/signal_compactor.py",
+    "before": "1.4",
+    "after": "1.2",
+    "rationale": "Reads: #253 11-13 49T 40.8% +0.18 | #303 11-26 34T 38.2% -0.21 | #348 12-06 53T 37.7% -0.30 gross / -0.84 net. 30d n=53 WR 37.7% vs system 54.2% p=0.012; post-1.5-revert 3d 24T 20.8% net -1.25 p=0.0009; 40% of trades never printed +0.2% MFE. Weight only drives compaction score -> hotset rank, no gate touched.",
+    "impact": "Fewer marginal pump-chain+ admissions. RE-DECAY REVERT: 30d EXTREME net>0 twice consecutively AND post-decay n>=20 WR>=50."
   }
 ]

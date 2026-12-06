@@ -1,38 +1,42 @@
-# CURRENT — brain_auditor run #347 (2026-12-06 00:50 UTC)
+# CURRENT — brain_auditor run #348 (2026-12-06 20:56 UTC)
 
 ## READINESS
-- **0 open** / steers: **0 urgent + 1 info (BTC TFs disagree — chop protocol)** / portfolio GOOD / db healthy / session lock ABSENT
-- **Regime (00:45Z)**: 15m LONG_BIAS vs 4h SHORT_BIAS **DISAGREE** · continuum BELOW · vol NORMAL → **chop protocol: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first; size 0.25x (r2_tier file truth, inert at $11.10 floor)**
-- **Windows (gross pnl_usdt)**: 24h 6T 50.0% **+0.97** | 7d 125T 58.4% **+1.70** | 14d 234T 58.1% +0.35 | 30d 480T 53.5% -0.69
-- **Chop mandate 7d**: armed 84T 85.7% **+6.24** vs unarmed 41T 2.4% **-4.54** · chop-bleed canonical 85.1% dollar (BELOW 92 gate) · arm rate 67.2%
+- **0 open** / steers: **0** / portfolio **GOOD** / db healthy / session lock **ABSENT**
+- **Regime (20:12Z)**: BTC 15m **LONG_BIAS** + 4h **LONG_BIAS** AGREE · continuum ABOVE · vol NORMAL · zscore STRONG_POS · wyckoff MARKUP · trend_quality STRONG_UP vs market_phase DECLINING → **the 00:50Z TF-disagreement chop protocol has RESOLVED — normal LONG-bias operations resume. Trail-family first (profit-monster-trail 125T 95.2% +5.45/14d = only paying exit family). Size 0.25x (file truth, r2_tier R1 -50.5%, inert at the $11.10 floor).**
+- **Windows (GROSS / FEES / NET-of-fee)**: 24h 48T 58.3% **+0.15 / 0.50 / -0.35** · 7d 159T 60.4% **+2.71 / 1.70 / +1.01** · 14d 269T 59.1% **+0.53 / 2.94 / -2.41** · 30d 513T 54.2% **+0.12 / 6.53 / -6.41**
+- **Armed vs never (net-of-fee, 14d)**: armed 172T 86.0% **+8.15** vs never 97T 11.3% **-10.56** · chop-bleed 92.4% (7d) / 94.1% (14d) of loss dollars (baselines 84.1 / 85.6 — BOTH BREACHED)
 
-## RUN #347 HEADLINE — #346's HEDGE FIX WAS INCOMPLETE: steer-001's OVERALL window still counted insurance legs
+## RUN #348 HEADLINE — THE 30-DAY EDGE IS ZERO BEFORE COSTS AND -$6.41 AFTER
 
-- **Live false positive**: 00:12Z watchdog fired "Losing streak 12/20 / Something is wrong" — 3 hedge losses pushed the real window 9/17 (53%, below the 60% bar) to 12/20 (60% = fires) and dragged composition to the neither-branch. **FIX (root cause, one shared function)**: diagnose on the non-hedge window (PnL stays full-window + hedge note). **Live replay: 0 steers, GOOD.** Fixtures k/k2.
-- **Same file, 2 more finds**: (1) `analyze_regime_alignment` was **DEAD CODE** — tested 'bull'/'bear' strings; live sources print ABOVE/BELOW + LONG_BIAS/SHORT_BIAS → vocab normalized, warnings can now fire (fixtures a-e); (2) **NEW info-steer "BTC timeframes disagree — chop protocol"** — the standing readiness rule was auditor-prose-only, now on the dashboard (fixture a).
-- **Selfcheck 23 fixtures PASS · py_compile OK · watchdog regenerated 00:47Z.**
-- **SIDE-FIND FIXED**: hermes-auto-1hr TimeoutStartSec 600→900 (#346 SIGTERM, daemon-reload OK).
+- **`pnl_usdt` is GROSS.** Fees are **54x** the 30d gross profit. Every dashboard, auto_1hr packet and prior audit quotes gross; the real 30d number is **-6.41**. Fees/trade $0.0127 on $11.98 avg notional = taker 0.09% RT, exactly as the 2026-10-29 fee-lever note said.
+- **CONFIG CHANGE 1 of 1: pump-chain+ source weight 1.4 → 1.2** (`scripts/signal_compactor.py:635`). Pre-registered `pc-plus-weight-monitor-2` cell-scoped **DECAY limb MET** ("30d EXTREME net<=0 twice consecutively"): #253 11-13 49T 40.8% **+0.18** → #303 11-26 34T 38.2% **-0.21** → #348 12-06 53T 37.7% **-0.30 gross / -0.84 net**.
+  - Supporting: 30d WR 37.7% vs system 54.2% **p=0.012** · post-1.5-revert 3d 24T 20.8% net -1.25 **p=0.0009** · 40% of trades never printed +0.2% MFE (mfe<0.2 10T 0% -1.20 vs mfe>=0.4 32T 59.4% +1.41) = chop-entry class.
+  - Weight only drives compaction score → hotset rank, **no gate touched**. Revert: 30d EXTREME net>0 twice consecutively AND post-decay n>=20 WR>=50.
+  - Full-kill limb (14d BOTH-regimes-negative n>=40) is **structurally unsatisfiable** (EXTREME-only traffic) → monitor-2 deadline 12-10 defaults KEEP on the kill question. **Captain now CONCURS with auto_1hr's KILL REC directionally** — full kill stays CEO-owned.
+- **ATR-TREND DEADLINE CLOSED**: 24h CEO clock (12-06 17:07Z) expired **with no veto → SCOPED KEEP CONFIRMED**. Read: n=116 PASS / WR 60.3% PASS / net -1.00 FAIL = only the PnL limb fails = exactly the disposition's own regime-scoped-keep option. Cell map 30d: NORMAL **+0.42** (37T, KEPT) vs HIGH -0.51 (54T) + EXTREME -0.91 (25T) = **-1.42 (BLOCKED)** → scoped keep is **+0.42 better than blanket KILL**. 0 atr-trend trades since the 12-05 17:07Z change (holding).
+- **FLOOR-ADMIT CONFIRMED NULL**: join re-ran 20:35Z — floor 49.4% (n=3313) vs always 49.2% (n=831), **fisher p=0.969**. Trajectory 0.138→…→0.2897→**0.969** = the +5.2pp edge fully evaporated. Route already NO-SHIP/closed (#264); now confirmed NULL. Do not re-propose.
 
-## LAST-RUN VERIFY #346 — ALL PASS
-- atr-trend **SCOPED KEEP holding**: 0 trades since 17:07Z · 30d NORMAL +0.42 vs OTHER -1.42 (reproduces #346 exactly) · 7d NORMAL +0.24 / EXTREME -0.08 / HIGH -0.04
-- hedge per-signal guards present · gatesearm script present · pc+ signal_versions v3 · registry 0 pending · all 12-06 dispositions DONE · recovery rc=0 · size 0.25x · constants EMPTY · 0 Tracebacks
-- contrarian mandate RE-RAN 00:30Z: flip **47.0%** n=3959 blanket DO-NOT (pc- 101W/69L hetero p=0.013 per-token only; rider do-NOT)
+## LAST-RUN VERIFY #347 — ALL PASS
+- hedge-window fix **holds**: watchdog 20:12Z = 0 steers, GOOD, no false "Something is wrong" despite 3 hedge losses in the window
+- TF-disagreement chop-protocol steer fired 00:45Z and has since **RESOLVED** (both TFs LONG_BIAS)
+- hermes-auto-1hr `TimeoutStartSec=900` confirmed in service (auto_1hr 17:00Z) → #346 side-find closed
+- atr-trend scoped-keep holding: 0 trades since 12-05 17:07Z
 
-## OTHER #347
-- **Autopsy 48h** (adverse-first rc=0): n=16 = 0/12/4 NEVER (25% vs 17.5% baseline, n small, all chop-class) → wrong-side refuted ~176th (#61 p=0.116, #84 t=-0.04)
-- **Kill screen EMPTY** (14d sub-50 n>=15 net<0 = 0 rows)
-- **AMPLIFY light 0 NEW** (formal weekly 12-07): 6 n>=10 net>0 30d cells ALL claimed (VALIDATED/CEO/owned/below materiality); early tier ai-trader EXTREME SHORT 7T +1.08 CEO-domain; Flip-KPI 0 (last met #321)
-- **CREATIVE x2**: TF-disagreement chop-protocol steer (SHIPPED) · pair-level hedge portfolio health (suggested)
-- **Session brain**: 8 run-derived queries / 23 hits / 2 cited (atr-trend design 11-06; HIGH R:R blocked-opportunity 10-12); greps: no hedge-window prior, no TF-steer prior
-- **Side-find (CEO)**: pending ladder order btc-auto-ladder-long-1796425931 shape wrong (need sl<trigger<target) — skipped by watchdog
+## OTHER #348
+- **Autopsy 48h** (adverse-first, selfcheck PASS): n=22 = 0 never-adverse / 20 recovered / **2 NEVER (9.1% vs 17.5% baseline)** → wrong-side refuted ~177th (#61 p=0.116, #84 t=-0.04)
+- **Kill screen 14d**: pump-chain+ 46T 43.5% -0.07 gross = **only row**
+- **Contrarian mandate re-ran 20:30Z**: overall flip **47.5%** → blanket DO-NOT · rider 47.0% · pump-chain- 59.4% n=180 het p=0.013 = per-token only
+- **shadow_trader 20:31Z**: pm_trail **+32,274** vs hard_max **-42,716** vs rr -13,847 = trail-or-nothing · best block PUMP-CHAIN-RSI-MAX-LONG (1394 blocked, would_win 37%)
+- **AMPLIFY light 0 NEW** (formal weekly 12-07): on a NET-of-fee basis only 4 of 8 gross-positive n>=10 30d cells survive, and all 4 are claimed/owned/dead. **Honesty: this screen re-derives #307's FEE-ADMISSION BAR / #309's cell-level application — logged as reproduces-prior-art, not new.**
+- **CREATIVE x2**: fee-adjusted winner-cell screen (REPRODUCES #307/#309) · **maker-entry offset sweep + adverse-selection decomposition (NEW ANGLE)** — 0.02/0.05/0.10/0.20% → NET -2.55/-1.70/-1.31/-2.10 vs taker -6.41, but at 0.10% the FILLED cohort is -3.27/48.1% WR while the MISSED cohort is +3.39/59.4% WR = adverse selection. Blanket maker REJECTED; short-only scope defended (SHORT fill 71.7% vs LONG 31.9%). Appended to `amplify-maker-entry-short-only-pilot`.
+- **Session brain**: 14 run-derived queries / 65 hits / 4 cited — **QUALITY DEGRADED**, youtube-watch transcript chunks flood the index (8/14 queries returned only >1.0-distance noise); rebuild owed 16+ runs
 
 ## QUEUE
-12-07 kill-line n10 + vbo + **FORMAL WEEKLY AMPLIFY** + amplify-why-not → 12-08 hotset-pin + mfe-giveback scope → 12-09 pcfade repromote + double-fire cap → 12-10 pc-weight-2 + atr-trend-minus-extreme-cell-read (moot for admission) + jup-trail-atr-arm → 12-12 prearm + jup-long clonehunt + exitstack-leg2 size read → 12-13 be-arm-peak day-14 + atr-trend-exit-flip-review → 12-15 pc+ re-add → 12-19 win-capture verdict + bb-squeeze monitor → 12-20 atrws re-read
+12-07 kill-line n10 + vbo + amplify-why-not + **FORMAL WEEKLY AMPLIFY (rank on NET-of-fee)** → 12-08 hotset-pin + mfe-giveback → 12-09 pcfade + double-fire → 12-10 pc-plus-weight-monitor-2 deadline (kill limb unsatisfiable; decay shipped) + jup-arm → 12-12 prearm + jup-clonehunt + exitstack leg2 + maker short-only pilot → 12-13 be-arm-peak + atr-trend exit-flip → 12-15 feevictim rescore → 12-19 win-capture + bb-squeeze monitor → 12-20 atrws re-read
 
 ## CEO OWED
-1. **atr-trend SCOPED KEEP clock expires 12-06 17:07Z** (vs registered default blanket KILL)
+1. **pump-chain+ full-kill** — captain concurs directionally (30d all-regime net negative, n>=20); decay shipped as the pre-registered step; full kill needs CEO
 2. manualsl structure-fixed giveback decision (+$2.19..2.89/30d fk 0, #343)
 3. BE-lock executor decision (structure-lag already trails; steers redundant)
-4. pump-chain+ kill rec (captain: KEEP, 14d net positive)
-5. **pending ladder order shape bug** (btc-auto-ladder-long-1796425931)
-6. kill-line n=10 (12-07) · fee/size HL_MIN · DOC DRIFT · slippage BUILD · hotset-pin
+4. pending ladder order shape bug (btc-auto-ladder-long-1796425931, sl<trigger<target)
+5. kill-line n=10 (12-07) · fee/size HL_MIN · DOC DRIFT · slippage BUILD · hotset-pin
