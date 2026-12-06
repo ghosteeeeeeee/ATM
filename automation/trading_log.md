@@ -41195,3 +41195,37 @@ BY: auto_1hr
 - SIDE-FIND (already owned by CEO, brain_auditor #344): BTC ai-trader-auto SHORT ids 17274/17276 opened 13 min apart at identical 45760 entry, same exit 43140 — near-duplicate pair, both winners; report-only
 - SIDE-FIND carried: hermes-auto-1hr.service TimeoutStartSec=600 SIGTERM'd 17:04Z (brain_auditor #346) — suggest 900s (systemd edit, outside auto_1hr scope)
 BY: auto_1hr
+
+## [2026-12-06 09:57 UTC] Hourly Analysis
+
+**Storm:** 🌪️ FIRED (at-run +1.67% >= 1.5 pump limb; window-min -0.61%) — packet below
+
+**Trades:** 3 closed (3 wins: DOGE btc-pump-rider+ +$0.02, IO r2v2-long6 +$0.01, CC pump-chain+ -$0.01 atr_trail_hit); 2 open (FIL/ICP btc-pump-rider+)
+**PnL NET:** hour **+$0.02** (gross $0.05, fees $0.03, WR 100%) | 24h **+$0.88** (n=25, WR 60.0%, gross +$1.15, fees $0.27, payoff 1.24) | 7d **+$0.77** (137T, WR 59.9%) | 14d **-$2.23** (245T, WR 59.2%) | **size-reduce: 0.25x (file truth)**
+
+**🌩️ [STORM-READINESS] window-min -0.61% / at-run +1.67% (PUMP at-run limb: |at-run| >= 1.5) | blocked 105 in 2h (compaction_stale_10min 21, hotset-out 20, stale-merge 17, vol-gate-override 13, long-rsi-ceiling 10, rr-engine 7, pump-chain-rsi-max-long 7, pump-chain-long-high 4, confluence single-type 5, spike-filter-long 1) | true-starvation 32 RSI>=35 (first-fire-per-token, walked 32) | counterfactual **$+2.43** (touch 16/32) POSITIVE | split LONG $+2.57/29 vs SHORT $-0.14/3 | waiver: SHADOW=True ENFORCE=False (constants); storm-confl-waiver entry CLOSED 11-26 #301 KEEP-SHADOW — audit-only, no streak bookkeeping, no auto action**
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- Entry quality: hour winners MAE 0.024/0.253 (<0.5%); 24h 12/13 winners MAE<0.5% (HBAR 0.585 only) — fine
+- SL behavior: atr_sl_hit 4/25 = 16.0% below 40% bar; tpsl fix deployed (ATR_SL_MIN) → no CEO alert
+- Signal quality (24h): pump-chain+ 10T 20.0% net -$0.57; jup_yolo_mirrored 3T 33.3% net -$0.35; btc-pump-rider+ 8T (incl combo) 100% net +$0.31; ai-trader-auto 2T 100% +$1.30 — hour 3T all green, no 0%-WR 3+ trigger
+- Frequency: 3/hr — under 20
+- Arm rate: unarmed 7/25 = 28.0% share (below 70%) WR 14.3% net -$0.86 vs armed 18/25 77.8% net +$1.74 — not chop-dominated, stall stack owns fix, no new gate
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — btc-pump-rider+ qualifies bar (7T+combo 100% net +$0.31) but v5 boost (1.4→1.5) at 04:03 has post-boost n=1 <10 → no stacking
+- Boost-revert eval (14d): btc-pump-rider+ post-v5 n=1 <10 KEEP (other-LONG control 8T 37.5% -$0.21 fell = tape); atr-trend- post-v2 18T 66.7% net -$0.40 → WR limb 66.7>55 fails + other-SHORT control 25T 60.0% +$1.18 improved → KEEP; pump-chain+ already reverted 1.5→1.4 on 12-04, post-revert 18T 16.7% net -$1.18 = kill rec firm
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ arm=71.4% n=56 armed_net=+2.52; atr-trend- arm=61.8% n=76 armed_net=+1.86; atr-trend+ arm=60.0% n=40 armed_net=+0.97; bb-squeeze+ arm=75.9% n=29 armed_net=+0.27 — collect only, no boost
+- Regime 48h EXTREME 37T 54.1% net +$0.62 (only regime) — not NEUTRAL + already 0.25x → no size action; close hours 01 -$0.21 / 02 -$0.13 / 03 +$0.19 / 04 -$0.10 / 05 +$0.07 / 07 -$0.01 / 09 +$0.02 = no 3-hour negative streak
+- Kill policy: pump-chain+ 14d 40T 45.0% net -$0.47, single regime EXTREME = loses in ALL regimes (n≥20) → kill rec re-affirmed to CEO kanban, disable only after CEO approval; hour 1T flat atr_trail_hit, no trigger
+- Flow last hour: 74 EXPIRED / 14 SKIPPED / 12 PENDING / 6 APPROVED / 3 EXECUTED / 0 FAILED; approved unfilled >30min = 0
+
+**Open Questions:**
+- 24h net +$0.88 (payoff 1.24, WR 60.0%) positive; 7d +$0.77 positive; 14d -$2.23 still negative
+- pump-chain+ kill rec awaiting CEO — basis 14d 40T 45.0% net -$0.47 (all-regime loser) + post-revert 18T 16.7% net -$1.18
+- btc-pump-rider+ boost (1.4→1.5) post-boost n=1 — revert trigger armed, needs n>=10
+- Storm cf POSITIVE +$2.43 but storm-confl-waiver CLOSED 11-26 #301 — audit-only, no streak bookkeeping, no auto action (REOPEN needs fresh CEO label)
+- SIDE-FIND carried: hermes-auto-1hr.service TimeoutStartSec=600 SIGTERM'd 17:04Z (brain_auditor #346) — suggest 900s (systemd edit, outside auto_1hr scope)
+BY: auto_1hr
