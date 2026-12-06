@@ -467,7 +467,7 @@ SIGNAL_SOURCE_WEIGHTS = {
     ('macd_divergence_short', 'macd-div-'):  1.25, # SHORT: 80% WR, 5T/24h +$0.24 — boosted 2026-08-27
     ('chain_fire_long',  'chain_fire+'):  1.2,  # data-driven chain signal — slightly boosted
     ('chain_fire_short', 'chain_fire-'):  1.2,  # data-driven chain signal — slightly boosted
-    ('btc_pump_rider_long', 'btc-pump-rider+'): 1.4,  # BTC breakout → alt lagging LONG — BOOSTED 1.3→1.4 2026-12-03 auto_1hr — 24h 5T 100%WR NET +$0.22 across 5 tokens. Meets boost bar (WR>55, n>=5, net>$0.05, multi-token). REVERT: 1.3.
+    ('btc_pump_rider_long', 'btc-pump-rider+'): 1.5,  # BTC breakout → alt lagging LONG — BOOSTED 1.4→1.5 2026-12-06 04:00 auto_1hr — 24h 6T 100%WR NET +$0.23 across 6 tokens (HBAR/FIL/WLD/ICP/LDO/ADA), post-v4 cohort 18T 88.9% net +0.53 vs other-LONG control 31T 35.5% -1.17. Meets boost bar (WR>55, n>=5, net>$0.05, multi-token, control-excluded). REVERT: 1.4 — trigger: post-boost (open>=2026-12-06) WR<=55% at n>=10 AND net-of-fee<=$0.00 AND other-LONG control flat-to-better. Prior history: 1.3 (11-21) → 1.4 (12-03) → 1.5 (12-06).
     ('momentum',  'momentum+'):    1.25,  # combined pct-hermes + accel LONG (77% hit rate)
     ('momentum',  'momentum-'):    1.25,  # combined pct-hermes + accel SHORT (77% hit rate)
     ('mtf_zscore','hzscore,pct-hermes,momentum'): 1.1,  # triple combo — slightly boosted
