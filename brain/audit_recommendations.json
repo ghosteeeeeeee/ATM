@@ -177,6 +177,12 @@
       "finding": "atr-trend SCOPED KEEP (CEO-owed clock 12-06 17:07Z)",
       "impact": "clock expired with no veto -> CONFIRMED; blanket-KILL default retired",
       "status": "CLOSED"
+    },
+    {
+      "finding": "SIDE-FIND (MED-HIGH): data/combo_weights.json (self_learner, daily 06:00) OVERRIDES static SIGNAL_SOURCE_WEIGHTS for 63 of its 67 entries — so auto_1hr BOOST/REVERT writes into signal_compactor.py are INERT for every source combo carries",
+      "impact": "Measured live vs static: btc-pump-rider+ live 1.28 vs static 1.5 (auto_1hr boosted 1.4->1.5 at 04:05 today = no-op; #342's 1.5->1.4 revert = also no-op) · bb-squeeze+ live 1.1 vs static 1.3 (CEO SHIP-LIVE boost inert) · atr-trend- live 1.3 vs static 1.4 · atr-trend+ live 1.14 vs static 1.0 · pump-chain+ live was 1.16 vs static 1.2. self_learner.py:1101 already documented this exact trap on 2026-11-06 and built PINNED_COMBO_WEIGHTS for it — but the pins were emptied 2026-11-14 (#258) and auto_1hr keeps writing to the dead store.",
+      "status": "REPORTED — not fixed this run (would be config change 3; owner = auto_1hr + self_learner). Recommended fix: auto_1hr must read/write the LIVE weight (combo_weights.json, or call a shared set_source_weight() helper) and stop editing the static dict; alternatively _get_source_weight should warn when static and combo diverge.",
+      "severity": "MED-HIGH"
     }
   ],
   "recurring_problems": [
@@ -230,6 +236,14 @@
       "bar": "pre-registered pc-plus-weight-monitor-2 cell-scoped decay limb: 30d EXTREME net<=0 twice consecutively (#253 +0.18 -> #303 -0.21 -> #348 -0.30)",
       "gate_touched": false,
       "note": "weight only drives compaction score -> hotset rank"
+    },
+    {
+      "file": "scripts/self_learner.py (PINNED_COMBO_WEIGHTS) + data/combo_weights.json",
+      "change": "pump-chain+ live weight 1.16 -> 1.2 and PINNED against learner recalc",
+      "type": "config",
+      "bar": "same pre-registered pc-plus-weight-monitor-2 decay limb as change 1; this change is what makes change 1 LIVE",
+      "gate_touched": false,
+      "note": "REQUIRED: change 1 (static SIGNAL_SOURCE_WEIGHTS) was measured INERT at 21:01Z because _get_source_weight checks combo_weights.json first. Without this, the decay was a no-op."
     }
   ],
   "changes_from_last_run": [

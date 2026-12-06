@@ -5727,5 +5727,16 @@
     "after": "1.2",
     "rationale": "Reads: #253 11-13 49T 40.8% +0.18 | #303 11-26 34T 38.2% -0.21 | #348 12-06 53T 37.7% -0.30 gross / -0.84 net. 30d n=53 WR 37.7% vs system 54.2% p=0.012; post-1.5-revert 3d 24T 20.8% net -1.25 p=0.0009; 40% of trades never printed +0.2% MFE. Weight only drives compaction score -> hotset rank, no gate touched.",
     "impact": "Fewer marginal pump-chain+ admissions. RE-DECAY REVERT: 30d EXTREME net>0 twice consecutively AND post-decay n>=20 WR>=50."
+  },
+  {
+    "timestamp": "2026-12-06T21:05:27Z",
+    "agent": "brain_auditor",
+    "change": "DECAY PIN: self_learner.PINNED_COMBO_WEIGHTS[\"pump-chain+\"]=1.2 + data/combo_weights.json 1.16->1.2 — makes the #348 decay LIVE (the static-dict edit alone was INERT)",
+    "type": "config",
+    "file": "scripts/self_learner.py + data/combo_weights.json",
+    "before": "PINNED_COMBO_WEIGHTS = {} ; combo_weights[\"pump-chain+\"] = 1.16 (live weight)",
+    "after": "PINNED_COMBO_WEIGHTS = {\"pump-chain+\": 1.2} ; combo_weights[\"pump-chain+\"] = 1.2 (live weight 1.2, verified via _get_source_weight)",
+    "rationale": "signal_compactor._get_source_weight checks _AUTO_COMBO_WEIGHTS FIRST, so combo_weights.json overrides static SIGNAL_SOURCE_WEIGHTS. Measured 21:01Z: after setting static=1.2 the lookup still returned 1.16. Without the pin the daily 06:00 self_learner recalc (_calc_combo_weight on the current 7d tape would SUPPRESS to 0.7) overwrites any manual combo edit anyway. Same trap self_learner already documented for the boost direction on 2026-11-06.",
+    "impact": "pump-chain+ live weight 1.16 -> 1.2 (decay actually applies). Pin holds it against learner recalc until the revert bar (30d EXTREME net>0 twice + post-decay n>=20 WR>=50) or a CEO full-kill ruling."
   }
 ]

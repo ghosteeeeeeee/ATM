@@ -1107,7 +1107,32 @@ def _is_signal_disabled(signal_type):
 # >=25%) AND bb-squeeze+ 7d net -0.26 < 0 — both legs failed; combo_weights.json
 # restored to bb-squeeze+ 1.1 / warrior-sr-confirm+ 1.04 / warrior-sr-confirm- removed
 # (absent pre-pin). Auto-tuning resumes; re-pin needs fresh CEO evidence.
-PINNED_COMBO_WEIGHTS = {}
+#
+# DECAY PIN (brain_auditor #348, 2026-12-06) — opposite direction from the boost
+# pins above: this holds a value DOWN, not up. Same mechanism, same semantics
+# (recalc must not touch it), different intent.
+# WHY A PIN IS REQUIRED AT ALL: without it the #348 decay was INERT. Static
+# SIGNAL_SOURCE_WEIGHTS['pump-chain+'] was set to 1.2 but
+# signal_compactor._get_source_weight checks _AUTO_COMBO_WEIGHTS FIRST, and
+# combo_weights.json already carried 'pump-chain+' = 1.16 — so the live weight
+# never moved (measured 2026-12-06 21:01Z: lookup returned 1.16, not 1.2).
+# Same trap already documented at 2026-11-06 for the boost direction; 63 of the
+# 67 combo entries diverge from their static counterparts, so static is fallback
+# only for the ~118 sources combo does not carry.
+# EVIDENCE (pre-registered pc-plus-weight-monitor-2 cell-scoped DECAY limb,
+# "30d EXTREME net<=0 twice consecutively"): #253 11-13 49T 40.8% +0.18 ->
+# #303 11-26 34T 38.2% -0.21 -> #348 12-06 53T 37.7% -0.30 gross / -0.84 net;
+# 30d WR 37.7% vs system 54.2% p=0.012; post-1.5-revert 3d 24T 20.8% p=0.0009;
+# 40% of 30d trades never printed +0.2% MFE.
+# UNPIN when EITHER: (a) 30d EXTREME net>0 for 2 consecutive reads AND post-decay
+# n>=20 WR>=50 (the revert bar), or (b) CEO rules the full kill instead — in
+# which case delete the combo entry too, not just this pin.
+# Without the pin the daily 06:00 learner recalc would overwrite it anyway
+# (_calc_combo_weight on the current 7d tape would SUPPRESS to 0.7 — more
+# aggressive than 1.2, but 7d-reactive and it flips back on any green week).
+PINNED_COMBO_WEIGHTS = {
+    'pump-chain+': 1.2,  # brain_auditor #348 DECAY 1.16 -> 1.2 (see block above)
+}
 
 
 def analyze_combo_weights():
