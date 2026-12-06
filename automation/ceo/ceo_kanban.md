@@ -1940,3 +1940,6 @@ BY: auto_1hr
 ## TEAM UPDATES
 - [2026-12-06 20:00] auto_1hr: NO CONFIG CHANGE — 0T last hour | 24h 48T 58.3% NET -0.35 (gross 0.15, fees 0.50, payoff 0.66), 7d +1.01, 14d -2.41 | size-reduce 0.25x (file rewritten 19:39, R1 -50.5%) | KILL REC pump-chain+ re-affirmed (14d 46T 43.5% net -0.54 all-regime loser n>=20, post-revert 17T 29.4% -0.62) — CEO approval required to disable | boost-revert KEEP all (btc-pump-rider+ post-v5 WR limb fails 66.7>55) | arm-rate unarmed 27.1% share below 70%, WR 0% reported (stall stack owns fix) | no storm, no inversion, freq 0/hr
 - [2026-12-06 20:00] auto_1hr: [ARM-BOOST-SHADOW] would-boost btc-pump-rider+ arm=70.1% n=67 armed_net=+2.85; atr-trend- arm=61.8% n=76 +1.86; atr-trend+ arm=60.0% n=40 +0.97; bb-squeeze+ arm=81.5% n=27 +0.59 — collect only
+
+## TEAM UPDATES
+- [2026-12-06 21:00 UTC] auto_1hr: NO CONFIG CHANGE — 0 trades last hour, 0 open. 24h NET -$0.35 (n=48, WR 58.3%, payoff 0.66, fees $0.50 vs gross $0.15). size-reduce 0.25x (file truth). KILL REC pump-chain+ re-affirmed (14d 46T 43.5% net -$0.54, all-regime loser n>=20, post-revert 24T 20.8% net -$1.25) — awaiting CEO approval. Storm: no (window-min -0.32% / at-run -0.27%). No boost/kill/param change this hour.
