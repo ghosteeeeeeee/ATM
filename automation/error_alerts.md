@@ -7555,3 +7555,10 @@
 
 ## Error Alerts — 2026-12-05 23:56 UTC
 - **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-06 00:00 UTC
+- **[WARN]** (freq_deviation_shadow): `ai-trader-auto`: FREQ DEVIATION UNDER source=ai-trader-auto baseline=0.030/h current=0.000/h ratio=0.00 n_base=10 n_cur=0
+
+## Error Alerts — 2026-12-06 00:41 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ← mark_signal_executed returned: N (N=failed/already-claimed, N=success)`
+- **REPEATED** (9x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+NEUTRAL+AT, allowing despite TOK filter`

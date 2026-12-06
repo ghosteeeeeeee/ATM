@@ -585,9 +585,36 @@ def analyze_regime_alignment(open_trades, btc_regime):
     """Check if open trades are aligned with current BTC regime."""
     steers = []
 
-    btc_trend = btc_regime.get("continuum") or btc_regime.get("btc_4h") or btc_regime.get("btc_15m", "unknown")
+    # #347 creative: BTC timeframe disagreement = chop. The standing readiness
+    # rule from audit runs ("no fresh directional entries until a side sustains
+    # 15-30m WITH volume; trail-family first") lived only in auditor prose —
+    # surface it as a dashboard info-steer whenever15m and 4h biases conflict.
+    b15 = str(btc_regime.get("btc_15m") or "").upper()
+    b4 = str(btc_regime.get("btc_4h") or "").upper()
+    _bias = ("LONG_BIAS", "SHORT_BIAS")
+    if b15 in _bias and b4 in _bias and b15 != b4:
+        steers.append({
+            "severity": "info",
+            "category": "regime",
+            "title": "BTC timeframes disagree — chop protocol",
+            "detail": (f"15m={b15} vs 4h={b4}: no fresh directional entries until a "
+                       f"side sustains 15-30m WITH volume; trail-family first."),
+            "auto_executable": False,
+        })
 
-    if btc_trend == "unknown":
+    btc_trend = btc_regime.get("continuum") or btc_regime.get("btc_4h") or btc_regime.get("btc_15m", "unknown")
+    # #347 side-find fix: the checks below test 'bull'/'bear'/'rising'... but the
+    # live sources print ABOVE/BELOW (continuum ema300) or LONG_BIAS/SHORT_BIAS —
+    # the misalignment detector never fired (dead code). Normalize first.
+    _t = str(btc_trend).upper()
+    if _t in ("ABOVE", "LONG_BIAS", "BULL", "EXPANSION", "RISING"):
+        _side = "bull"
+    elif _t in ("BELOW", "SHORT_BIAS", "BEAR", "CONTRACTION", "FALLING"):
+        _side = "bear"
+    else:
+        _side = None
+
+    if _side is None:
         return steers
 
     for trade in open_trades:
@@ -595,7 +622,7 @@ def analyze_regime_alignment(open_trades, btc_regime):
         coin = trade.get("coin", "?")
 
         # Bull regime + short = misaligned
-        if btc_trend in ("bull", "expansion", "rising") and direction == "short":
+        if _side == "bull" and direction == "short":
             steers.append({
                 "severity": "warning",
                 "category": "regime",
@@ -606,7 +633,7 @@ def analyze_regime_alignment(open_trades, btc_regime):
             })
 
         # Bear regime + long = misaligned
-        if btc_trend in ("bear", "contraction", "falling") and direction == "long":
+        if _side == "bear" and direction == "long":
             steers.append({
                 "severity": "warning",
                 "category": "regime",
@@ -901,21 +928,37 @@ def analyze_recent_losses(recent_trades):
     loss_count = len(losses)
     total_pnl = sum(t.get("pnl_usdt", 0) or 0 for t in recent_trades)
 
-    # Overall performance
-    wr = (wins.__len__() / total * 100) if total > 0 else 0
+    # Overall performance. #347: diagnose the STREAK on the non-hedge window.
+    # Hedge twins are insurance — they lose when their parent wins (#346 fixed
+    # the per-signal loops; this overall block was missed). Live 2026-12-06
+    # 00:12Z: 3 hedge losses pushed 9/17 (53%, below the 60% bar) to 12/20
+    # (60% = fires) and dragged composition to "Something is wrong" — with
+    # hedges removed the same window reads 6/9 never-armed = chop cohort.
+    # total_pnl stays full-window: hedge cost is real money.
+    _is_hedge = lambda t: str(t.get("signal_name") or "").endswith("-hedge")
+    _diag = [t for t in recent_trades if not _is_hedge(t)]
+    _hedges = [t for t in recent_trades if _is_hedge(t)]
+    d_total = len(_diag)
+    d_losses = [t for t in _diag if (t.get("pnl_usdt") or 0) < 0]
+    d_wins = [t for t in _diag if (t.get("pnl_usdt") or 0) > 0]
+    wr = (len(d_wins) / d_total * 100) if d_total > 0 else 0
 
-    if loss_count >= 5 and len(losses) >= total * 0.6:
-        detail = (f"Win rate {wr:.0f}% over last {total} trades. "
+    if len(d_losses) >= 5 and len(d_losses) >= d_total * 0.6:
+        detail = (f"Win rate {wr:.0f}% over last {d_total} trades. "
                   f"Total PnL: {total_pnl:+.2f} USDT.")
+        if _hedges:
+            _hp = sum(t.get("pnl_usdt", 0) or 0 for t in _hedges)
+            detail += (f" ({len(_hedges)} hedge legs PnL {_hp:+.2f} excluded "
+                       f"from streak counts — insurance by design)")
         # brain_auditor #289: "Something is wrong" forced every run to re-derive
         # the same chop diagnosis by hand. Say what the window IS: never-armed
         # losses = chop cohort (arm/stall owns the fix), armed-then-gave-back =
         # exit/lock review. Composition only — no advice, no disable/tune.
-        mfes = [float(t["mfe_pct"]) for t in losses if t.get("mfe_pct") is not None]
+        mfes = [float(t["mfe_pct"]) for t in d_losses if t.get("mfe_pct") is not None]
         if mfes:
             armed = sum(1 for m in mfes if m >= STEER_ARMED_MFE_PCT)
             never = len(mfes) - armed
-            reasons = [t.get("exit_reason") or "?" for t in losses]
+            reasons = [t.get("exit_reason") or "?" for t in d_losses]
             mix = ", ".join(f"{r} x{reasons.count(r)}"
                             for r in sorted(set(reasons), key=reasons.count, reverse=True)[:3])
             if never >= len(mfes) * STEER_NEVER_ARMED_SHARE:
@@ -933,7 +976,7 @@ def analyze_recent_losses(recent_trades):
         steers.append({
             "severity": "urgent",
             "category": "health",
-            "title": f"Losing streak: {loss_count}/{total} recent trades lost",
+            "title": f"Losing streak: {len(d_losses)}/{d_total} recent trades lost",
             "detail": detail,
             "auto_executable": False
         })
@@ -3116,6 +3159,7 @@ def main():
         assert _merge_intervals([(h(0), h(1)), (h(1), h(2))]) == [(h(0), h(2))]
         print("selfcheck PASS: 5 interval-merge cases")
         _selfcheck_streak_advice()
+        _selfcheck_regime_alignment()
         return
 
     # Determine mode (recommend → autopilot after 48h)
@@ -3337,7 +3381,67 @@ def _selfcheck_streak_advice():
     assert len(sig) == 1, sig
     assert "3 consecutive losses" in sig[0]["title"], sig[0]["title"]
 
-    print("SELFCHECK PASS: interval-merge 5 + streak-advice 11 fixtures (a-j2)")
+    # (k) #347: hedge legs must not inflate the overall streak window.
+    #     9/17 non-hedge losses (53%, below the 60% bar) + 3 hedge losses
+    #     = 12/20 would fire pre-fix with "Something is wrong"; post-fix no steer.
+    hk = ([_t("jup_yolo_mirrored", -0.10, "hard_max_loss", mfe=0.10) for _ in range(9)] +
+          [_t("other-sig", +0.05, "profit-monster-trail", mfe=1.0) for _ in range(8)] +
+          [_t("ai-trader-auto-hedge", -0.05, "manual_sl_hit", mfe=0.20) for _ in range(3)])
+    steers = analyze_recent_losses(hk)
+    assert not [s for s in steers if s["title"].startswith("Losing streak")], steers
+
+    # (k2) hedges present + non-hedge crossing bar -> chop cohort + hedge note
+    hk2 = ([_t("pump-chain+", -0.05, "hard_max_loss", mfe=0.10) for _ in range(7)] +
+           [_t("other-sig", +0.05, "profit-monster-trail", mfe=1.0) for _ in range(4)] +
+           [_t("ai-trader-auto-hedge", -0.05, "manual_sl_hit", mfe=0.20) for _ in range(3)])
+    steers = analyze_recent_losses(hk2)
+    st = [s for s in steers if s["title"].startswith("Losing streak")]
+    assert len(st) == 1, st
+    assert "Losing streak: 7/11" in st[0]["title"], st[0]["title"]
+    assert "hedge legs" in st[0]["detail"], st[0]["detail"]
+    assert "chop cohort" in st[0]["detail"], st[0]["detail"]
+
+    print("SELFCHECK PASS: interval-merge 5 + streak-advice 13 fixtures (a-k2)")
+
+
+def _selfcheck_regime_alignment():
+    """Fixtures for analyze_regime_alignment (#347): TF-disagreement info-steer
+    + the vocab-normalization fix (BELOW/LONG_BIAS now map to bear/bull — the
+    old 'bull'/'bear' string tests never matched live sources = dead code).
+    """
+    # (a) TF disagreement -> info steer
+    st = analyze_regime_alignment([], {"btc_15m": "LONG_BIAS", "btc_4h": "SHORT_BIAS",
+                                       "continuum": "BELOW"})
+    d = [s for s in st if "timeframes disagree" in s["title"]]
+    assert len(d) == 1 and d[0]["severity"] == "info", st
+    assert "chop protocol" in d[0]["title"], d[0]
+
+    # (b) TF agreement -> no disagreement steer
+    st = analyze_regime_alignment([], {"btc_15m": "SHORT_BIAS", "btc_4h": "SHORT_BIAS",
+                                       "continuum": "BELOW"})
+    assert not [s for s in st if "timeframes disagree" in s["title"]], st
+
+    # (c) LONG open + continuum BELOW -> bear warning (vocab fix; pre-fix: no fire)
+    trade = [{"direction": "long", "coin": "SOL", "id": 1}]
+    st = analyze_regime_alignment(trade, {"btc_15m": "SHORT_BIAS", "btc_4h": "SHORT_BIAS",
+                                          "continuum": "BELOW"})
+    w = [s for s in st if "LONG in bear regime" in s["title"]]
+    assert len(w) == 1, st
+
+    # (d) SHORT open + continuum ABOVE -> bull warning
+    trade = [{"direction": "short", "coin": "BTC", "id": 2}]
+    st = analyze_regime_alignment(trade, {"btc_15m": "LONG_BIAS", "btc_4h": "LONG_BIAS",
+                                          "continuum": "ABOVE"})
+    w = [s for s in st if "SHORT in bull regime" in s["title"]]
+    assert len(w) == 1, st
+
+    # (e) neutral continuum AT + agreeing biases -> no misalignment warnings
+    trade = [{"direction": "long", "coin": "ETH", "id": 3}]
+    st = analyze_regime_alignment(trade, {"btc_15m": "NEUTRAL", "btc_4h": "NEUTRAL",
+                                          "continuum": "AT"})
+    assert not [s for s in st if s["severity"] == "warning"], st
+
+    print("SELFCHECK PASS: regime-alignment 5 fixtures (a-e)")
 
 
 if __name__ == "__main__":

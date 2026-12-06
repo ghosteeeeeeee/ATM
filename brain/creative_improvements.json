@@ -13550,5 +13550,23 @@
     "status": "suggested",
     "risk": "low",
     "by": "brain_auditor #346"
+  },
+  {
+    "date": "2026-12-06T00:49:05Z",
+    "idea": "BTC TF-disagreement chop-protocol info-steer on watchdog (SHIPPED #347)",
+    "rationale": "Standing readiness rule (no fresh directional entries until a side sustains 15-30m WITH volume) lived only in auditor prose; 15m/4h bias conflict is the trigger condition and was invisible on the dashboard",
+    "expected_impact": "entry-discipline reminder every chop window; zero trading behavior (info, auto_executable=False)",
+    "category": "watchdog info",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-06T00:49:05Z",
+    "idea": "Pair-level portfolio health for ai-trader: join hedge_of parents whenever any *-hedge leg appears in a window (extends #346/#347 thread)",
+    "rationale": "#346 fixed per-signal steers, #347 fixed the overall window — the remaining gap is portfolio_health/signal_performance tables that still show hedge legs as standalone losers",
+    "expected_impact": "removes the last class of insurance-leg misreads",
+    "category": "watchdog info",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

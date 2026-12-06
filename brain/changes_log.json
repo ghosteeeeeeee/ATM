@@ -5694,5 +5694,27 @@
     "after": "hedge signals excluded from both steer emitters",
     "rationale": "24h: parents +1.64 vs hedges -0.14 — hedge losing while parent wins is BY DESIGN; standalone disable advice on a hedge is a false positive; no prior art (session brain)",
     "impact": "eliminates recurring hedge losing-streak false-positive steer class"
+  },
+  {
+    "timestamp": "2026-12-06T00:49:05Z",
+    "agent": "brain_auditor",
+    "change": "#347 watchdog steer-001 hedge-window fix: overall losing-streak health steer now diagnoses on non-hedge window (hedges excluded from counts/composition, PnL stays full-window with note) — live replay 12/20 false alarm -> 0 steers; + TF-disagreement info-steer; + regime-alignment vocab fix (BELOW/LONG_BIAS now map bear/bull — old bull/bear tests were dead code)",
+    "type": "bugfix",
+    "file": "scripts/trade_watchdog.py",
+    "before": "overall window counted *-hedge insurance legs (12/20=60% fired \"Something is wrong\" while real window 9/17=53% below bar); analyze_regime_alignment tested bull/bear strings that live sources never print; no TF-disagreement steer",
+    "after": "diag window excludes *-hedge (fixtures k/k2); regime vocab normalized + chop-protocol info-steer on 15m/4h bias conflict (fixtures a-e); selfcheck 23 fixtures PASS",
+    "rationale": "#346 fixed per-signal hedge guards but missed the overall block — same root cause, one shared function; dead misalignment detector found during TF-steer work",
+    "impact": "false losing-streak steers eliminated; chop protocol surfaced on dashboard; misalignment warnings can now fire"
+  },
+  {
+    "timestamp": "2026-12-06T00:49:05Z",
+    "agent": "brain_auditor",
+    "change": "hermes-auto-1hr.service TimeoutStartSec 600 -> 900 (side-find from #346: SIGTERM mid-analysis at 17:04Z)",
+    "type": "config",
+    "file": "/etc/systemd/system/hermes-auto-1hr.service",
+    "before": "TimeoutStartSec=600",
+    "after": "TimeoutStartSec=900",
+    "rationale": "#346 side-find: analysis runs can exceed 600s and get SIGTERM mid-write; last run exited SUCCESS but timeout risk remains",
+    "impact": "auto_1hr no longer killed at 10min; daemon-reload applied"
   }
 ]

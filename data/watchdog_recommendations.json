@@ -1,29 +1,29 @@
 {
-  "timestamp": "2026-12-05T23:42:22.096521+00:00",
+  "timestamp": "2026-12-06T00:47:47.167042+00:00",
   "steers": [
     {
-      "severity": "urgent",
-      "category": "health",
-      "title": "Losing streak: 12/20 recent trades lost",
-      "detail": "Win rate 40% over last 20 trades. Total PnL: +0.68 USDT. Exit mix: manual_sl_hit x4, atr_sl_hit x3, trail_arm_timeout x2 \u2014 neither armed-giveback nor never-armed dominant. Something is wrong.",
+      "severity": "info",
+      "category": "regime",
+      "title": "BTC timeframes disagree \u2014 chop protocol",
+      "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
       "auto_executable": false,
       "id": "steer-001"
     }
   ],
-  "portfolio_health": "critical",
+  "portfolio_health": "good",
   "regime": {
-    "btc_15m": "SHORT_BIAS",
+    "btc_15m": "LONG_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "BELOW",
+    "continuum": "AT",
     "volatility": "NORMAL",
-    "zscore_tier": "NEG",
-    "velocity_state": "RISING",
+    "zscore_tier": "NEUTRAL",
+    "velocity_state": "SLOW",
     "acceleration_state": "POSITIVE",
     "volume_regime": "NORMAL",
-    "linreg_alignment": 1.0,
-    "wyckoff_phase": "MARKDOWN",
-    "market_phase": "DECLINING",
-    "trend_quality": "UP"
+    "linreg_alignment": 0.5,
+    "wyckoff_phase": "UNKNOWN",
+    "market_phase": "CALM",
+    "trend_quality": "STRONG_UP"
   },
   "open_count": 0
 }

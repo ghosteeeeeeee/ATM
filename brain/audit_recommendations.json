@@ -1,232 +1,278 @@
 {
-  "timestamp": "2026-12-05T17:06:59Z",
-  "run": 346,
+  "timestamp": "2026-12-06T00:50:04Z",
+  "run": 347,
   "session_brain_stats": {
-    "queries_run": 6,
-    "hits": 24,
-    "cited": 3,
-    "note": "relevance scores 0.94-1.0 (L2, lower=better) — weak matches; citations labeled"
+    "queries_run": 8,
+    "hits": 23,
+    "cited": 2,
+    "note": "relevance mediocre (scores 0.89-1.22); prior art gated by creative/changes greps per #324 rule"
   },
   "questions_asked": [
     {
-      "question": "what did we say about ai-trader-auto-hedge signal",
-      "results_found": 5,
-      "cited": false,
-      "note": "off-topic hits (youtube-watch) — NO PRIOR ART on hedge pair evaluation"
-    },
-    {
-      "question": "have we tried disabling hedge or reducing hedge",
-      "results_found": 1,
-      "cited": false,
-      "note": "no prior art found — steer was never adjudicated before"
-    },
-    {
-      "question": "atr-trend kill scoped NORMAL regime adjudication",
+      "question": "what did we say about atr-trend regime block scoped keep",
       "results_found": 5,
       "cited": true,
-      "citations": [
-        [
-          "Spec and backtest ATR-60 momentum signal",
-          "2026-11-06",
-          "atr-trend spec/backtest session — Established-TF direction edge, dead-zone notes"
-        ],
-        [
-          "risk-budget decision",
-          "2026-10-21",
-          "NORMAL-regime bleed discussion + filter-accumulation warning"
-        ]
+      "citation": [
+        "Spec and backtest ATR-60 momentum signal",
+        "2026-11-06",
+        "direction should come from the established higher-timeframe trend — the ATR spike is an acceleration of an existing move"
       ]
     },
     {
-      "question": "pump-chain+ kill decision keep net positive",
-      "results_found": 5,
-      "cited": true,
-      "citations": [
-        [
-          "Spec and backtest ATR-60 momentum signal",
-          "2026-11-06",
-          "signal spec context"
-        ]
-      ]
-    },
-    {
-      "question": "atr_sl_hit tight stop losers improvement",
-      "results_found": 5,
-      "cited": false,
-      "note": "no direct hit — exit-side work covered by exitstack/prearm dispositions"
-    },
-    {
-      "question": "armed vs unarmed never-armed loss share exitstack",
-      "results_found": 5,
-      "cited": false,
-      "note": "no direct hit; exitstack-leg2-loss-size-read disposition owns this (due 12-12)"
-    },
-    {
-      "question": "CONFLUENCE CTX gate relaxation blocked arm rate",
+      "question": "have we tried removing signal from HIGH EXTREME regime admission before",
       "results_found": 4,
       "cited": true,
-      "citations": [
-        [
-          "risk-budget decision",
-          "2026-10-21",
-          "confluence gate blocking discussion"
-        ],
-        [
-          "Build New Linear Regression Signal",
-          "2026-10-29",
-          "CTX-GATE blocks at exec, detect-vs-exec ATR drift"
-        ]
+      "citation": [
+        "ceo feedback",
+        "2026-10-12",
+        "30 signals in HIGH regime with R:R between 1.0 and 1.5 being blocked — regime admission changes need blocked-opportunity accounting"
       ]
+    },
+    {
+      "question": "jup_yolo short atr_sl losses what did we say",
+      "results_found": 0,
+      "cited": false
+    },
+    {
+      "question": "watchdog losing streak never armed chop diagnosis",
+      "results_found": 0,
+      "cited": false
+    },
+    {
+      "question": "what did we say about arm rate unarmed bleed",
+      "results_found": 5,
+      "cited": false
+    },
+    {
+      "question": "atr-trend disable HIGH EXTREME admission decision",
+      "results_found": 3,
+      "cited": false
+    },
+    {
+      "question": "trail arm timeout trades never reach momentum exit",
+      "results_found": 3,
+      "cited": false
+    },
+    {
+      "question": "profit monster trail winners how they differ",
+      "results_found": 3,
+      "cited": false
+    },
+    {
+      "question": "prior-art grep: losing streak / streak steer / hedge window",
+      "results_found": "changes_log #288/#289/#346 streak semantics family — NO prior art on excluding hedges from the OVERALL window",
+      "cited": true
+    },
+    {
+      "question": "prior-art grep: TF disagree / regime conflict steer",
+      "results_found": 0,
+      "cited": false
     }
   ],
   "trade_summary_24h": {
-    "trades": 8,
-    "net_pnl_usdt": 1.5,
-    "wr": 50.0,
-    "by_signal": {
-      "ai-trader-auto SHORT": "+1.64 (3T 100%)",
-      "ai-trader-auto-hedge LONG": "-0.14 (3T 0%)",
-      "jup_yolo_mirrored SHORT": "-0.13 (2T 50%)"
-    },
+    "trades": 6,
+    "net_pnl_usdt": 0.97,
+    "wr_pct": 50.0,
+    "by_signal": [
+      {
+        "signal": "jup_yolo_mirrored SHORT",
+        "n": 3,
+        "pnl": -0.29,
+        "wr": 33.3
+      },
+      {
+        "signal": "pump-chain+ LONG",
+        "n": 1,
+        "pnl": -0.06,
+        "wr": 0.0
+      },
+      {
+        "signal": "ai-trader-auto SHORT",
+        "n": 2,
+        "pnl": 1.32,
+        "wr": 100.0
+      }
+    ],
     "windows_gross": {
-      "24h": "+0.10..1.51 (8T)",
-      "7d": "+1.85 (127T 59.1%)",
-      "14d": "-3.6 (244T)",
-      "30d": "-1.54 (479T 53.7%)"
+      "24h": 0.97,
+      "7d": 1.7,
+      "14d": 0.35,
+      "30d": -0.69
     },
-    "regime": "STRONG_DOWN / SHORT_BIAS both TF / continuum BELOW / vol LOW / zscore STRONG_NEG"
+    "armed_7d": {
+      "n": 84,
+      "wr": 85.7,
+      "pnl": 6.24
+    },
+    "unarmed_7d": {
+      "n": 41,
+      "wr": 2.4,
+      "pnl": -4.54
+    },
+    "chop_bleed_canonical_7d": {
+      "dollar_share_pct": 85.1,
+      "count_share_pct": 75.0,
+      "gate": 92,
+      "status": "BELOW gate"
+    },
+    "arm_rate_7d_pct": 67.2,
+    "exit_family_7d": "trail-or-nothing: profit-monster-trail 58T 94.8% +2.83 || atr_sl 14T -1.80 + hard_max 12T -1.29 + manual_sl 7T -0.64 = all 0% WR loss exits"
   },
   "shadow_analysis": {
-    "contrarian": "JOIN RE-RAN 16:32Z (mandate) — overall flip 47.0% n=3953 blanket DO-NOT; by_signal: btc-pump-rider+ 1748W/2017L, pump-chain- HETEROGENEOUS p=0.013 per-token",
-    "oscillator": "FROZEN+ARCHIVED — not used",
-    "wyckoff": "PENDING JOIN — not used",
-    "floor_admit": "p=0.138 COLLECT (unchanged)",
-    "rr_shadow": "ORPHANED — not used",
-    "shadow_trader_report": "pm_trail +30,230 vs hard_max -39,950 = trail-or-nothing; every top gate avg-negative = earning keep (COMBO-STALE -0.17, HOTSET-EXIT -0.11, CTX-GATE -0.11, CONFLUENCE -0.11...)",
-    "hml_dead_signals": "top HML-losers ema300-breakthrough+ 33T 12.1%, tl-bounce+2 47T 17.0% (shadow-only sources)",
-    "overall": "contrarian join + shadow_trader report + gate walks usable (3/6); oscillator/wyckoff/rr dead"
+    "contrarian": "JOIN RE-RAN 00:30Z (mandate): overall flip 47.0% decided (W1851/L2090/SHALLOW18 n=3959) = blanket DO-NOT; pump-chain- 101W/69L hetero p=0.013 per-token only; rider 2021L/1750W do-NOT",
+    "oscillator": "ARCHIVED (fossil 2026-10-27) — dead",
+    "wyckoff": "RETIRED — dead",
+    "floor_admit": "join fresh 12-05 08:58Z, route CLOSED #264 — dead for new decisions",
+    "rr_shadow": "ORPHANED (no producer) — dead",
+    "shadow_trader": "00:31Z: pm_trail +30,662 vs hard_max -40,557 / rr -13,805 = TRAIL-OR-NOTHING; every top gate cohort avg-negative = gates earning keep; HML: open-skies+ largest negative cohort correctly held out",
+    "win_capture": "producer live, join 12-04, COLLECT to 12-19 (bars 2/4)",
+    "overall": "3/6 sources usable (contrarian join + shadow_trader + win_capture); oscillator/wyckoff/rr dead"
   },
   "drift_findings": [
     {
-      "item": "watchdog losing-streak steer fires on hedge twins",
-      "severity": "MED",
-      "detail": "steer-001 'ai-trader-auto-hedge 3 consecutive losses -0.14 consider disabling' — hedge legs LOSE by design when parent wins (24h parents +1.64 vs hedges -0.14). No prior art. FIXED this run: trade_watchdog.py skips *-hedge in streak + signal-quality steers."
+      "item": "#346 hedge fix incomplete",
+      "severity": "MED-FIXED",
+      "detail": "per-signal guards shipped but overall steer-001 window still counted hedge legs — fired false 12/20 'Something is wrong' at 00:12Z; fixed this run (root cause, one shared function)"
     },
     {
-      "item": "atr-trend disposition net-limb vs exit-flip pre-auth tension",
-      "severity": "MED",
-      "detail": "disposition said any-limb-fail->KILL; constants pre-auth (CEO 11-19) contemplates entries-pass/net-fail -> exit flip. Resolved via disposition's OWN notes option: regime-scoped keep (only-PnL-fails branch). Exit flip deferred to atr-trend-exit-flip-review (12-13)."
+      "item": "analyze_regime_alignment dead code",
+      "severity": "MED-FIXED",
+      "detail": "tested 'bull'/'bear' strings; live sources print ABOVE/BELOW and LONG_BIAS/SHORT_BIAS — misalignment warnings never fired; vocab normalized this run"
     },
     {
-      "item": "hermes-auto-1hr.service FAILED 17:04Z (timeout, SIGTERM)",
-      "severity": "MED",
-      "detail": "hourly analysis killed mid-starvation-counterfactual; last kanban entry 15:55Z. Timer retries next hour. Flagged for owner — TimeoutStartSec may need raising (not touched this run)."
+      "item": "hermes-auto-1hr TimeoutStartSec=600",
+      "severity": "LOW-FIXED",
+      "detail": "#346 side-find still open; bumped to 900 + daemon-reload"
+    },
+    {
+      "item": "hermes_constants.py",
+      "severity": "OK",
+      "detail": "EMPTY git diff, CEO_PROTECTED untouched, size-reduce 0.25x file truth"
     }
   ],
   "recurring_problems": [
-    {
-      "problem": "never-armed/chop bleed — trail-or-nothing",
-      "status": "healed dual-KPI (<92% share) but trailing-30 avg loser -0.104 vs bar -0.070 still failing; prearm 12-12 owns"
-    },
-    {
-      "problem": "arm-rate unarmed share near 70% chop bar",
-      "status": "fluctuating 44-71% across hourly reads — report-only, stall stack owns fix"
-    }
+    "never-armed chop bleed (7d unarmed 41T -4.54 vs armed 84T +6.24) — owner prearm 12-12, not re-proposed",
+    "trail-or-nothing exit shape — all loss exits 0% WR by design; entry quality owned by signal stack",
+    "atr-trend scoped keep (HIGH/EXTREME out) — 0 trades since ship 17:07Z, 7d NORMAL +0.24 holding; 24h CEO clock runs to 12-06 17:07Z"
   ],
   "missing_implementations": [
-    {
-      "item": "watchdog pair-level hedge PnL evaluation (hedge_of join)",
-      "status": "suggested this run — not built (see creative)"
-    },
-    {
-      "item": "ATR_TREND_EXIT_TRIAL flip conditions (b) bug_hunter ON-path",
-      "status": "owed at atr-trend-exit-flip-review 12-13"
-    }
+    "pair-level portfolio_health for hedge windows (creative #2, suggested) — portfolio_health table still shows hedge legs standalone"
   ],
   "creative_improvements": [
     {
-      "date": "2026-12-05T17:06:59Z",
-      "idea": "Watchdog info-steer: hedge insurance cost ratio (hedge net / parent net per window)",
-      "rationale": "hedge legs are insurance — standalone PnL is meaningless; 24h read: cost 0.14 on 1.64 parent profit = 8.5% premium (cheap). Would have answered steer-001 without an audit run.",
-      "expected_impact": "kills a recurring false-positive steer class",
-      "category": "observability",
+      "idea": "TF-disagreement chop-protocol info-steer",
+      "status": "SHIPPED this run",
+      "risk": "low"
+    },
+    {
+      "idea": "pair-level hedge portfolio health",
       "status": "suggested",
       "risk": "low"
     },
     {
-      "date": "2026-12-05T17:06:59Z",
-      "idea": "Windowed arm-rate as leading indicator on gate-relaxation walks (7d vs 30d arm-rate delta)",
-      "rationale": "gatesearm run1 SHIP flipped to NO SHIP after entry-candle fix AND showed decay (h1 +1.05 / h2 -0.72) — windowed arm-rate (7d 52.5% vs 14d 48.9%) flags decay before net flips sign.",
-      "expected_impact": "catches decaying clone-hunt candidates before ship",
-      "category": "measurement",
-      "status": "suggested",
+      "idea": "hedge-window fix itself (bugfix, root cause)",
+      "status": "SHIPPED",
       "risk": "low"
     }
   ],
   "config_changes_applied": [
     {
-      "file": "scripts/volatility_gate_v2.py",
-      "change": "atr-trend family removed from REGIME_SIGNALS HIGH + EXTREME (kept FLAT/NORMAL)",
-      "type": "config",
-      "rationale": "12-06 reckoning: n=116 PASS / WR 60.3% PASS / net -1.00 FAIL — disposition notes option for PnL-limb-only failure = regime-scoped keep. Blocked cells 30d -1.42 (HIGH -0.51, EXTREME -0.91); kept NORMAL +0.42. Expected swing +1.42/30d.",
-      "mechanism": "should_trade_v2 hard SKIP at decider_run.py:2414 (verified); shadow collection path untouched",
-      "revert": "re-add 3 entries x2 regime sets (comments in-file)",
-      "ceo_clock": "24h — blanket KILL remains registered default if CEO prefers"
+      "file": "scripts/trade_watchdog.py",
+      "what": "steer-001 non-hedge diag window + TF-disagreement info-steer + regime vocab fix",
+      "selfcheck": "23 fixtures PASS",
+      "py_compile": "OK"
     },
     {
-      "file": "scripts/trade_watchdog.py",
-      "change": "losing-streak + signal-quality steers skip signals ending '-hedge'",
-      "type": "bugfix",
-      "rationale": "hedge twins are insurance legs — standalone 'losing streak, consider disabling' is a false positive (steer-001 this run)",
-      "revert": "remove 2 guards"
+      "file": "/etc/systemd/system/hermes-auto-1hr.service",
+      "what": "TimeoutStartSec 600->900",
+      "daemon_reload": "OK"
     }
   ],
   "changes_from_last_run": [
     {
-      "change": "#345 exitstack leg2 served NO SHIP + exitstack-leg2-loss-size-read registered (12-12)",
-      "status": "HOLDING — entry open, KPI still: share <92 healed, avg-loser -0.104 FAIL"
+      "change": "#346 atr-trend SCOPED KEEP (HIGH/EXTREME out)",
+      "verified": "holding — grep confirms removal comments+code, 0 atr-trend trades since 17:07Z, 7d NORMAL +0.24 / EXTREME -0.08 / HIGH -0.04 (30d NORMAL +0.42 vs OTHER -1.42 reproduces #346 exactly)"
     },
     {
-      "change": "#345 signal_versions pump-chain v3 backfill",
-      "status": "VERIFIED — current_version 3 present"
+      "change": "#346 watchdog hedge per-signal guards",
+      "verified": "holding but INCOMPLETE — overall window missed; completed this run"
     },
     {
-      "change": "#345 contrarian join mandate",
-      "status": "RE-RAN this run 16:32Z flip 47.0% n=3953"
+      "change": "#346 gatesearm NO SHIP + script",
+      "verified": "brain/analysis/gatesearm_clonehunt_2026-12-05.py present"
     },
     {
-      "change": "#345 bb-squeeze monitor registered (12-19)",
-      "status": "HOLDING — open"
+      "change": "#344 signal_versions pc+ v3",
+      "verified": "current_version 3 present"
     },
     {
-      "change": "#344 win_capture producer",
-      "status": "PRESENT — data/win_capture_join.json (Dec 4)"
+      "change": "#345/#346 registrations",
+      "verified": "registry 0 pending; all 12-06 dispositions done; 12-07 items open (kill-line, vbo, formal amplify, why-not)"
     },
     {
-      "change": "#345 prose-deadline registration rule",
-      "status": "APPLIED — all 5 deadline items got disposition entries same run"
+      "change": "recovery selfcheck",
+      "verified": "rc=0"
+    },
+    {
+      "change": "contrarian mandate",
+      "verified": "re-ran 00:30Z this run"
+    },
+    {
+      "change": "size-reduce",
+      "verified": "0.25x r2_tier file truth"
     }
   ],
-  "amplify_light": {
-    "note": "formal weekly due 12-07; light screen this run",
-    "winner_cells_n10_net_pos_30d": [
-      "btc-pump-rider+ EXTREME LONG 32T +1.25 (OWNED validated + clonehunt 12-14)",
-      "ai-trader-pending NORMAL SHORT 27T +1.00 (OWNED protection eval done this run)",
-      "jup_yolo_mirrored NORMAL LONG 13T +0.83 (OWNED amplify-jup-long-blocked-clonehunt-normal 12-12)",
-      "atr-trend- NORMAL SHORT 26T +0.21 (OWNED = scoped keep shipped this run)",
-      "atr-trend+ NORMAL LONG 11T +0.21 (OWNED = scoped keep; cell watch12-15)",
-      "jup_yolo_mirrored HIGH LONG 14T +0.15 (FAIL materiality +$0.50 bar)",
-      "pump-chain+ EXTREME LONG 38T +0.03 (FAIL +$0.50; kill-rec history)"
+  "autopsy_48h": {
+    "method": "recovery_replay adverse-first (selfcheck rc=0)",
+    "n": 16,
+    "never_adverse": 0,
+    "recovered": 12,
+    "never": 4,
+    "never_list": [
+      "TURBO atr-trend- cut-loser -0.15",
+      "SOL jup atr_sl -0.14",
+      "GOAT pump-chain+ atr_sl -0.13",
+      "INJ pump-chain+ hard_max -0.09"
     ],
-    "new_proposals": 0,
-    "why": "every n>=10 net>0 cell is claimed/owned or below materiality bar (+$0.50/30d); early tier n5-9: ai-trader-auto EXTREME SHORT 7T +1.08 = CEO-domain source (ai-trader manual/precheck = CEO), no mechanical amplifier proposed",
-    "flip_kpi": "0 conversions this run (last met #321)"
+    "verdict": "wrong-side refuted ~176th consecutive (#61 p=0.116, #84 t=-0.04); NEVER 25% vs 17.5% baseline, n small, all chop-class"
   },
-  "next_actions": [
-    "12-06 (tonight, due 00:00Z — SERVED EARLY this run): atr-trend-accel adjudication DONE (scoped keep) · winner-side-protection DONE · be-arm-peak day-14 DONE (n=11<20, extended 12-13) · atrws CF DONE (n=1 KEEP, extended 12-20) · gatesearm clonehunt DONE (NO SHIP)",
-    "12-07: kill-line n10 + vbo + FORMAL WEEKLY AMPLIFY (fresh 30d ranking)",
-    "12-10: pc-weight-2 · 12-12: prearm + jup-long clonehunt + exitstack-leg2 size read · 12-13: be-arm-peak read + atr-trend-exit-flip-review · 12-15: pc+ re-add + atp cell watch · 12-19: win-capture verdict + bb-squeeze monitor · 12-20: atrws re-read",
-    "CEO decisions outstanding: 24h clock on atr-trend scoped keep (blanket KILL = registered default alternative) · manualsl giveback (#343) · BE-lock executor · pump-chain+ kill rec (captain: KEEP) · atr-trend exit-flip conditions (b) bug_hunter at 12-13"
+  "kill_screen": "EMPTY (14d sub-50 n>=15 net<0 = 0 rows)",
+  "amplify_light": {
+    "new_proposals": 0,
+    "why_not": "30d n>=10 net>0 cells = 6, ALL claimed: rider EXTREME LONG VALIDATED / ai-trader-pending NORMAL SHORT CEO NO-SHIP / jup NORMAL LONG owned 12-12 clonehunt / atr-trend- NORMAL owned by scoped keep / atr-trend+ NORMAL +0.21 below materiality / jup HIGH LONG +0.15 below materiality. Early tier: only ai-trader-auto EXTREME SHORT 7T +1.08 (CEO domain). Flip-KPI 0 this week (last met #321). Formal weekly due 12-07 tomorrow.",
+    "in_flight": [
+      "amplify-vbo-short-killreview 12-07",
+      "kill-line-shadow-enforce-n10 12-07",
+      "amplify-why-not-2026-12-02 12-07",
+      "amplify-jup-long-blocked-clonehunt-normal 12-12",
+      "amplify-pcfade-windowfix 12-09"
+    ]
+  },
+  "watchdog": {
+    "before": "1 urgent steer: Losing streak 12/20, 'Something is wrong' (false — hedge legs inflated60% bar)",
+    "after_fix": "0 urgent + 1 info (BTC timeframes disagree — chop protocol); portfolio_health GOOD; live replay verified"
+  },
+  "readiness": {
+    "open": 0,
+    "regime": "15m LONG_BIAS vs 4h SHORT_BIAS DISAGREE · continuum BELOW · vol NORMAL (fresh 00:45Z)",
+    "verdict": "FLAT correct — TFs disagree = chop protocol; no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first; size 0.25x file truth",
+    "side_find": "pending order btc-auto-ladder-long-1796425931 shape wrong (need sl < trigger < target) — skipped by watchdog, ai-trader/CEO domain"
+  },
+  "queue": [
+    "12-07: kill-line n10 + vbo + FORMAL WEEKLY AMPLIFY + amplify-why-not",
+    "12-08: hotset-pin + mfe-giveback scope",
+    "12-09: pcfade repromote + double-fire cap",
+    "12-10: pc-weight-2 + atr-trend-minus-extreme-cell-read (moot for admission, may close) + jup-trail-atr-arm",
+    "12-12: prearm + jup-long clonehunt + exitstack-leg2 size read",
+    "12-13: be-arm-peak day-14 + atr-trend-exit-flip-review",
+    "12-06 17:07Z: atr-trend scoped-keep CEO clock expires"
   ],
-  "checkpoint_registry": "0 pending (13 entries, all done) — no intraday checkpoints this run"
+  "ceo_owed": [
+    "24h clock: atr-trend SCOPED KEEP vs registered blanket KILL default (expires 12-06 17:07Z)",
+    "manualsl structure-fixed giveback decision (+$2.19..2.89/30d fk0, #343)",
+    "BE-lock executor decision",
+    "pump-chain+ kill rec (captain: KEEP, 14d net positive)",
+    "pending ladder order shape bug (btc-auto-ladder-long-1796425931)",
+    "kill-line n10 (12-07) · HL_MIN fee/size · slippage BUILD · hotset-pin trial-flip"
+  ]
 }
