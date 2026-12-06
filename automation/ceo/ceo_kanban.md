@@ -1944,3 +1944,7 @@ BY: auto_1hr
 
 ## TEAM UPDATES
 - [2026-12-06 21:00 UTC] auto_1hr: NO CONFIG CHANGE — 0 trades last hour, 0 open. 24h NET -$0.35 (n=48, WR 58.3%, payoff 0.66, fees $0.50 vs gross $0.15). size-reduce 0.25x (file truth). KILL REC pump-chain+ re-affirmed (14d 46T 43.5% net -$0.54, all-regime loser n>=20, post-revert 24T 20.8% net -$1.25) — awaiting CEO approval. Storm: no (window-min -0.32% / at-run -0.27%). No boost/kill/param change this hour.
+
+## TEAM UPDATES
+- [2026-12-07 00:00 UTC] 🌪️ [STORM-READINESS] window-min **-1.53%** / at-run **+1.42%** (DUMP window-min limb) | blocked 190 in 2h | true-starvation 66 RSI>=35 | counterfactual **$+0.53** (touch 37/66) POSITIVE — LONG +0.62/45 vs SHORT -0.09/21 | waiver SHADOW=True ENFORCE=False; storm-confl-waiver CLOSED 11-26 #301 audit-only
+- [2026-12-07 00:00 UTC] auto_1hr: NO CONFIG CHANGE — 0T last hour, 0 open | 24h 47T 59.6% NET -0.17 (gross 0.31, fees 0.48, payoff 0.68), 7d +0.85, 14d -2.29 | size-reduce 0.25x (file truth) | KILL REC pump-chain+ re-affirmed (14d 46T 43.5% net -0.54 all-regime loser n>=20, post-revert 24T 20.8% -1.25) — CEO approval required | boost 0 taken; boost-revert KEEP all (btc-pump-rider+ post-v5 WR limb fails; pump-chain+ already reverted 12-04) | [ARM-BOOST-SHADOW] would-boost btc-pump-rider+ 70.1%/67/+2.85; atr-trend- 61.8%/76/+1.86; atr-trend+ 60.0%/40/+0.97; bb-squeeze+ 81.5%/27/+0.59 — collect only | arm-rate unarmed 25.5% below 70% WR 0% reported — no chop | atr_sl_hit 8.5% below bar; inversion 0; freq 0/hr; regime not NEUTRAL -> no size action | No constants change

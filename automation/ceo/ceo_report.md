@@ -2374,3 +2374,9 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 49T +0.09 57.1% | 7d 159T +2.71 60.4%
 ### Findings: clean — SHORTs NOT bleeding (7d 25T +1.75 68.0% vs LONG 134T +0.96 59.0%); recurring WARN disk 94% used; 3 decision items due 12-07 (vbo-killreview, why-not-2026-12-02, kill-line n10)
 ### Recommendation: clean disk (94% → trim logs/cron-journal) before it becomes a pipeline failure; 12-07 items handled by weekly deep run
+
+## CEO Status — 20261206T233901Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 47T +0.31 59.6% | 7d 156T +2.51 59.6%
+### Findings: disk 93-94% WARN (health_monitor, retention owed before ~95%); 3 decisions due 12-07 (kill-line n10, vbo, amplify-why-not — all default silent-fallbacks). Rotating Q (SHORTs bleeding?): NO — SHORT 7d 25T +1.75 68.0% vs LONG 7d 131T +0.76; 30d SHORT 184T +1.03 56.0%. Shorts are the better book, no regime filter needed.
+### Recommendation: disk retention now (93% vs 95% budget) — one-line rec for the weekly deep run, no action here.

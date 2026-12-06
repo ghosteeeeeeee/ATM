@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-06T19:42:31.748235+00:00",
+  "timestamp": "2026-12-06T23:42:33.667745+00:00",
   "steers": [
     {
       "severity": "info",
@@ -13,17 +13,7 @@
   "portfolio_health": "good",
   "regime": {
     "btc_15m": "SHORT_BIAS",
-    "btc_4h": "LONG_BIAS",
-    "continuum": "BELOW",
-    "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
-    "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
-    "volume_regime": "LOW",
-    "linreg_alignment": 0.5,
-    "wyckoff_phase": "UNKNOWN",
-    "market_phase": "DECLINING",
-    "trend_quality": "UP"
+    "btc_4h": "LONG_BIAS"
   },
   "open_count": 0
 }
