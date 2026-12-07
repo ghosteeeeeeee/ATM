@@ -1,5 +1,5 @@
 # Signal Performance Report
-**Generated:** 2026-12-06 19:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-07 01:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
 - **Total trades (all time):** 4,203 | **WR:** 52.0% | **PnL:** -108.01%
@@ -11,7 +11,7 @@
 
 | Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
 |--------|-----|------|-------|--------|-------|--------|---------|--------|
-| btc-pump-rider+ | LONG | 4 | 25.0% | -2.89 | 18 | 77.8% | +1.68 | ❓ |
+| btc-pump-rider+ | LONG | — | —% | — | 18 | 77.8% | +1.68 | ❓ |
 
 ---
 
@@ -25,7 +25,7 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| pump-chain+ | LONG | 16 | 37.5% | -8.83 | ❓ | Borderline |
+| pump-chain+ | LONG | 15 | 40.0% | -8.28 | ❓ | Borderline |
 | jup_yolo_mirrored | LONG | 2 | 50.0% | -0.51 | ❓ | Needs more data |
 
 ---
@@ -44,7 +44,7 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] pump-chain+ LONG** — WR=37.5%, PnL=-8.83% over 16 trades. Monitor next cycle.
+1. **[WATCH] pump-chain+ LONG** — WR=40.0%, PnL=-8.28% over 15 trades. Monitor next cycle.
 2. **[WATCH] jup_yolo_mirrored LONG** — WR=50.0%, PnL=-0.51% over 2 trades. Monitor next cycle.
 3. **[KEEP] 1 winning combos** — btc-pump-rider+. LONG side dominant.
 
@@ -65,6 +65,5 @@ None found. Top performers are already enabled.
 | 2026-12-03 | 9360e20 | signals: boost pump-chain+ weight 1.4->1.5 (24h 6T 66.7% net... |
 | 2026-12-01 | bd46fcc | automation: hourly analysis 2026-12-01 18:56 UTC — no config... |
 | 2026-11-30 | e3640da | auto_1hr: hourly analysis 2026-11-30 — no config change, 24h... |
-| 2026-11-30 | c477a77 | brain_auditor #321: 11-30 adjudications — rider EXTREME LONG... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

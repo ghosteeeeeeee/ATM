@@ -2616,3 +2616,8 @@
 [2026-12-06 19:43 UTC]   🟢 OK: btc-pump-rider+: 18 trades, 77.8% WR, PnL=1.68
 [2026-12-06 19:43 UTC] Done. Rapid-disabled 0 signals.
 [2026-12-06 19:43 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)
+[2026-12-07 01:43 UTC] === Signal Decay Detector (rapid-response) ===
+[2026-12-07 01:43 UTC]   🟢 OK: pump-chain+: 15 trades, 40.0% WR, PnL=-8.28
+[2026-12-07 01:43 UTC]   🟢 OK: btc-pump-rider+: 18 trades, 77.8% WR, PnL=1.68
+[2026-12-07 01:43 UTC] Done. Rapid-disabled 0 signals.
+[2026-12-07 01:43 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)
