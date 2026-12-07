@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-07T03:42:35.280398+00:00",
+  "timestamp": "2026-12-07T04:42:35.826027+00:00",
   "steers": [
     {
       "severity": "urgent",
@@ -16,26 +16,30 @@
       "detail": "Net -0.21 USDT over last 20 trades (window losses: -0.58). Consider disabling or tuning this signal.",
       "auto_executable": false,
       "id": "steer-002"
+    },
+    {
+      "severity": "info",
+      "category": "regime",
+      "title": "BTC timeframes disagree \u2014 chop protocol",
+      "detail": "15m=SHORT_BIAS vs 4h=LONG_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
+      "auto_executable": false,
+      "id": "steer-003"
     }
   ],
   "portfolio_health": "critical",
   "regime": {
-    "btc_15m": "LONG_BIAS",
+    "btc_15m": "SHORT_BIAS",
     "btc_4h": "LONG_BIAS",
     "continuum": "ABOVE",
-    "volatility": "NORMAL",
-    "zscore_tier": "NEUTRAL",
+    "volatility": "LOW",
+    "zscore_tier": "STRONG_POS",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
-    "volume_regime": "NORMAL",
-    "linreg_alignment": 0.5,
+    "acceleration_state": "NEGATIVE",
+    "volume_regime": "LOW",
+    "linreg_alignment": 0.75,
     "wyckoff_phase": "UNKNOWN",
     "market_phase": "DECLINING",
-    "trend_quality": "STRONG_DOWN"
+    "trend_quality": "STRONG_UP"
   },
-  "open_count": 0,
-  "deep_analysis": "## Plan: Trade Watchdog cycle 2026-12-07 02:45 UTC\n\nRead-only analysis complete. Plan-mode blocks the two writes (`watchdog_recommendations.json` merge, `ai_trader_state.json` pick). Full analysis below \u2014 approve to execute writes.\n\n---\n\n### State snapshot (verified from DB, not stale watchdog.json)\n\n| Fact | Value |\n|---|---|\n| Open trades | **0** (BLUR #17331 closed 02:45 during cycle: `hard_max_loss` \u22124.01%, entry meta_rsi **72.7**) |\n| 24h / 48h / 7d | 48T +$0.48 (60.4%) / 56T +$1.15 / 157T +$2.36 |\n| Chop-bleed 7d (dollar) | **84.1%** (42/57 losers never armed, null_mfe=0) \u2014 at 84.1% baseline, not a breach |\n| Same-day arm rate | 66.7% (2/3) \u2014 tiny sample, informational only |\n| Regime (source: continuum + 15m aggregate 02:30) | `LONG_BIAS` 105/0/23, continuum **ABOVE**, BTC >EMA300 93m, `STRONG_UP`, vol LOW |\n| Auto-trader (disagrees) | `CHOP` / BRACKET, score long 25 short \u221245 |\n| Flips/24h | aggregate **14** (below p50=20), BTC 15m **24** (near p95=26) \u2014 BTC choppy, not a trend tape |\n| AI_TRADER_ENABLED | **False** \u2192 any pick is watchlist-only |\n\n### Deep analysis (ready to merge as `deep_analysis`)\n\n```\n0 open trades \u2014 BLUR LONG died mid-cycle (hard_max_loss \u22124.01%, 31m hold, never reached +0.40% trail arm).\nEntry was pump-chain+ at meta_rsi 72.7 in EXTREME vol: top-of-band chase, price never closed above 0.003532\n(arm level). Winning side would have been: wait for pullback toward 50-60 before long, or no trade \u2014\npump-chain+ is 7d n=39 WR 35.9% \u2212$0.59 (LIVE traffic, not dead \u2014 V5/V4 flags False but bare form still emits).\n\n24h losers: 16 total, 15 LONG + 1 BTC SHORT. Exit mix = chop signature: hard_max_loss 15 / atr_sl 12 /\ntrail_arm_timeout 6 (7d never-armed cohort \u2212$4.59 across 50T, 12% WR). Trail-armed cohort 107T +$6.95 (81% WR).\nThe system still makes money only on trades that arm \u2014 we are still entering before the move exists.\n\nWinners cluster meta_rsi 55-65 with MFE>0.5 (MET bb-squeeze +0.43, ENA pump-chain +0.27, STX +0.19).\nLosers include the high-edge (APE 72.7, FARTCOIN 70.1) AND mid-band (45-60) \u2014 mid-band LONG losers\nn=19 \u2212$1.98 is the largest cell, but winners same band n=31 +$2.21 \u2014 band alone does not key the bleed;\nnever-arming does.\n\nPortfolio: correctly long-side in STRONG_UP/ABOVE continuum. No cluster risk at 0 open.\nOpportunity cost low (flat). Capital free for next setup.\n\nPattern alerts (verified PG, 7d):\n1) pump-chain+ LIVE: n=39 WR 35.9% pnl \u2212$0.59. Exits: trail_arm_timeout 13, atr_sl 7 (0 winners),\n   hard_max_loss 5 (0 winners). WINNING side = trail after +0.40% arm \u2014 we keep entering moves that\n   never start. NOT dead (39 trades/7d) \u2192 brain-auditor entry-quality candidate, not a disable.\n2) Never-armed cohort owns 84.1% of 7d gross loss (dollar share; null_mfe=0). Exit ownership NOT\n   the problem this window \u2014 route to entry gates, not UGB-PT.\n3) jup_yolo_mirrored 7d n=20 WR 67% but pnl \u2212$0.24 \u2014 winners small, BTC SHORT #17329 \u22120.12 single\n   trade explains most; watch, don't act.\n```\n\n### Steers (condition-keyed, re-test next cycle)\n\n| Sev | Steer |\n|---|---|\n| \ud83d\udd34 | **pump-chain+ entry quality** \u2014 7d n=39 WR 35.9% \u2212$0.59, 0/7 atr_sl and 0/5 hard_max_loss winners; BLUR #17331 died same pattern at meta_rsi 72.7. Condition: recommend brain-auditor cell on meta_rsi>65 pump-chain+ LONG while 7d WR <45%. Not auto-exec. age=1 cycle. |\n| \ud83d\udfe1 | **Flat book + STRONG_UP continuum** \u2014 0/6 slots open, regime above EMA300 93m LONG_BIAS (aggregate source). Condition: stay long-biased on picks while continuum `ABOVE` + aggregate `LONG_BIAS`; re-check if either flips. |\n| \ud83d\udfe2 | **Chop-bleed 84.1% (7d, dollar share, null=0)** \u2014 at baseline, no KPI breach (\u226592% entry-deterioration / \u226470% exit-ownership triggers not hit). Informational. |\n| \ud83d\udfe2 | **Auto-trader disagrees with continuum** (`CHOP` vs `STRONG_UP`) \u2014 14 aggregate flips/24h (stable, <p50); BTC 24 flips near p95. Source explicitly: continuum+15m say LONG_BIAS, auto_trader says CHOP BRACKET. No direction steer from the noisy source. |\n\n**Retraction check:** no prior deep_analysis steers standing this cycle (fresh recommendations file has only automated `steer-001` pump-chain streak \u2014 consistent with my \ud83d\udd34, not duplicated as separate urgency).\n\n### AI Trader pick (watchlist-only)\n\n- Slots: **0/6 open**, last pick 2026-12-06 17:48 (>45m), no `rejected_at`\n- Precheck fails skipped: LINK (blacklist), ETH/MET (PENALTY), BABY (RSI 6.8), AVAX/ICP (death-zone 45-55 advisory)\n- **Pick: ENA LONG** conf 75 \u2014 precheck **PASS** all gates, RSI 42.7 (outside death zone), ATR 1.96%, 1h +0.88%, coin4h LONG_BIAS, just banked +0.27 same signal family, regime-aligned with ABOVE/STRONG_UP\n- Report as: `PICK (watchlist only \u2014 AI_TRADER_ENABLED=False, will NOT execute)` \u2014 **not** FIRED\n\n### Writes to perform on approve\n\n1. Merge `deep_analysis`, `regime_context`, `pattern_alerts`, `agent_timestamp` into `/root/.hermes/data/watchdog_recommendations.json` (leave `steers` untouched)\n2. Write `/root/.hermes/data/ai_trader_state.json` (HERMES_DATA path, not www) with ENA LONG + `reasoning` noting watchlist-only\n3. Print Step-7 summary block\n\n### Recommendations for captain\n\n1. Nothing to manage \u2014 book is flat; BLUR already stopped (rule-compliant SL/hard_max_loss).\n2. Next LONG pick: prefer meta_rsi 55-65 pullback entries, not 70+ chases (24h APE/FARTCOIN losses).\n3. Route pump-chain+ 7d cell (n=39, 35.9% WR) to brain-auditor \u2014 **enabled + live traffic**, not a dead-signal report.\n\nSay **approve** to run the two writes + print summary.\n",
-  "agent_timestamp": "2026-12-07T02:50:18.009733+00:00",
-  "regime_context": "",
-  "pattern_alerts": ""
+  "open_count": 0
 }
