@@ -42203,3 +42203,97 @@ BY: auto_1hr
 - pump-chain+ kill rec awaiting CEO — basis 14d 48T 41.7% net -$0.76 (all-regime loser)
 - btc-pump-rider+ boost inert at 1.28 (combo_weights precedence) — weight meaning unresolved pending CEO ownership ruling
 BY: auto_1hr
+
+## [2026-12-07 18:00] Hourly Analysis
+
+**Trades:** 0 closed (0 open)
+**PnL NET:** hour $0.00 | 24h **-$0.90** (n=11, WR 27.3%, gross -$0.78, fees $0.12, payoff 0.38) | 7d +$0.25 (156T, 58.3%) | 14d -$1.77 (263T, 59.3%)
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- **Storm:** gate NOT fired (window-min -1.27% / at-run -0.47%, both inside ±1.5%) → no packet
+- **Arm rate: unarmed 8/11 = 72.7% share — EXCEEDS 70% bar → chop entries dominating, reported only, no new gate (stall stack owns fix); unarmed WR 0.0% net -$1.00 vs armed 3T 100% +$0.10**
+- Streak: 13/14 -0.13, 15 +0.02, 16 -0.21 → not 3 consecutive negative; regime 48h EXTREME 46T 50.0% -$1.35 / HIGH 13T 61.5% +$0.16 = NOT NEUTRAL → no size action (already 0.25x)
+- SL behavior: atr_sl_hit 3/11 = 27.3% < 40% bar; tpsl fix deployed → no CEO alert
+- Signal quality 24h net: pump-chain+ 4T 25.0% -$0.31; jup_yolo_mirrored 2T 0% -$0.26 (n<3); btc-pump-rider+ 3T 66.7% -$0.07 — hour 0T, no 0%-WR-3+ trigger
+- Frequency: 0/hr — fine (flow last hour 120: 89 EXPIRED / 20 PENDING / 9 SKIPPED / 1 APPROVED / 1 FAILED)
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — no signal meets all four bars (all 24h nets negative)
+- Boost-revert eval (recomputed): **btc-pump-rider+ post-1.5 (12-06 04:00) n=15 (>=10) WR 66.7% net -$0.32 vs other-LONG control 30T 43.3% -$0.52** — WR limb (66.7>55) FAILS → **KEEP** (control fell too = tape-excluded); **atr-trend- post 11-25 n=21 WR 71.4% net -$0.36 WR limb fails + other-SHORT control 27T 55.6% +$0.94 improved → KEEP**; pump-chain+ already decayed 1.4→1.2 on 12-06 (post 19T 26.3% -$0.88) → kill rec firm
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ arm=70.0% n=70 armed_net=+2.92; atr-trend- arm=61.3% n=75 +1.82; atr-trend+ arm=60.0% n=40 +0.97; bb-squeeze+ arm=81.5% n=27 +0.59 — collect only, no boost
+- Kill policy: pump-chain+ 14d 50T 42.0% net -$0.85, single regime EXTREME = all-regime loser (n≥20) → kill rec re-affirmed to CEO kanban, disable only after CEO approval
+- Entry quality: winners 3T rough excursion avg 0.388% < 0.5% fine
+
+**SIDE-FIND carried (MED-HIGH, ownership CEO-owed):** static boost/revert writes INERT for `btc-pump-rider+` — `signal_compactor._get_source_weight` returns 1.28 from `combo_weights.json` (checked first) vs static 1.5; 63/67 combos diverge; precedence NOT changed (blast radius = live scoring for 67 combos).
+
+**Open Questions:**
+- 24h net -$0.90 (n=11, WR 27.3%, payoff 0.38) — weak 24h KPI
+- size-reduce 0.25x (file truth, R2-TIER R1 -50.5%)
+- pump-chain+ kill rec awaiting CEO — basis 14d 50T 42.0% net -$0.85 (all-regime loser)
+- btc-pump-rider+ boost inert at 1.28 (combo_weights precedence) — weight meaning unresolved pending CEO ownership ruling
+BY: auto_1hr
+
+## [2026-12-07 19:00] Hourly Analysis
+
+**Trades:** 0 closed (0 open)
+**PnL NET:** hour $0.00 | 24h **-$0.77** (n=10, WR 30.0%, gross -$0.66, fees $0.11, payoff 0.38) | 7d +$0.25 (156T, 58.3%) | 14d -$1.77 (263T, 59.3%)
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- **Storm:** gate NOT fired (window-min -0.55% / at-run +0.70%, both inside ±1.5%) → no packet
+- **Arm rate: unarmed 7/10 = 70.0% — AT the bar (not >70%) → borderline chop, reported only, no new gate; unarmed WR 0.0% net -$0.87 vs armed 3T 100% +$0.10**
+- Streak: 13/14 -0.13, 15 +0.02, 16 -0.21 → not 3 consecutive negative; regime 48h EXTREME 46T 50.0% -$1.35 / HIGH 13T 61.5% +$0.16 = NOT NEUTRAL → no size action (already 0.25x)
+- SL behavior: atr_sl_hit 3/10 = 30.0% < 40% bar; tpsl fix deployed → no CEO alert
+- Signal quality 24h net: pump-chain+ 4T 25.0% -$0.31; jup_yolo_mirrored 2T 0% -$0.26 (n<3); btc-pump-rider+ 3T 66.7% -$0.07 — hour 0T, no 0%-WR-3+ trigger
+- Frequency: 0/hr — fine (flow last hour 139: 82 EXPIRED / 29 APPROVED / 12 SKIPPED / 11 PENDING / 5 FAILED; APPROVED 29 high but 0 fills — observation only)
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — no signal meets all four bars (all 24h nets negative; btc-pump-rider+ n=3<5)
+- Boost-revert eval (recomputed): **btc-pump-rider+ post-1.5 (12-06 04:00) n=15 (>=10) WR 66.7% net -$0.32 vs other-LONG control 30T 43.3% -$0.52** — WR limb (66.7>55) FAILS → **KEEP** (control fell too = tape-excluded); **atr-trend- post 11-25 n=21 WR 71.4% net -$0.36 WR limb fails + other-SHORT control 27T 55.6% +$0.94 improved → KEEP**; pump-chain+ already decayed 1.4→1.2 on 12-06 → kill rec firm
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ arm=70.0% n=70 armed_net=+2.92; atr-trend- arm=60.8% n=74 +1.80; atr-trend+ arm=60.0% n=40 +0.97; bb-squeeze+ arm=81.5% n=27 +0.59 — collect only, no boost
+- Kill policy: pump-chain+ 14d 50T 42.0% net -$0.85, single regime EXTREME = all-regime loser (n≥20) → kill rec re-affirmed to CEO kanban, disable only after CEO approval
+- Entry quality: winners 3T excursion avg 0.388% < 0.5% fine
+
+**SIDE-FIND carried (MED-HIGH, ownership CEO-owed):** static boost/revert writes INERT for `btc-pump-rider+` — `signal_compactor._get_source_weight` returns 1.28 from `combo_weights.json` (checked first, line 759) vs static 1.5; 63/67 combos diverge; precedence NOT changed (blast radius = live scoring for 67 combos).
+
+**Open Questions:**
+- 24h net -$0.77 (n=10, WR 30.0%, payoff 0.38) — weak 24h KPI
+- size-reduce 0.25x (file truth, R2-TIER R1 -50.5%)
+- pump-chain+ kill rec awaiting CEO — basis 14d 50T 42.0% net -$0.85 (all-regime loser)
+- btc-pump-rider+ boost inert at 1.28 (combo_weights precedence) — weight meaning unresolved pending CEO ownership ruling
+- APPROVED 29 in last hour with 0 fills — pipeline execution lag observation
+BY: auto_1hr
+
+## [2026-12-07 20:00] Hourly Analysis
+
+**Trades:** 1 closed (1 win, 0 losses) — SOL jup_yolo_mirrored LONG profit-monster-trail +0.07 gross / +0.05 net (pnl_pct +1.77%)
+**PnL NET:** hour +$0.05 | 24h **-$0.72** (n=11, WR 36.4%, gross -$0.59, fees $0.13, payoff 0.44) | 7d +$0.30 (157T, 58.6%) | 14d -$1.72 (264T, 59.5%)
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- **Storm:** gate NOT fired (window-min -1.16% / at-run +0.30%, both inside ±1.5%) → no packet
+- **Arm rate: unarmed 7/11 = 63.6% < 70% → no chop flag;** unarmed WR 0.0% net -$0.87 vs armed 4T 100% +$0.15
+- Streak: 14 -0.13, 15 +0.02, 16 -0.21, 19 +0.05 → not 3 consecutive negative; regime 48h EXTREME 46T 52.2% -$1.23 / HIGH 13T 61.5% +$0.16 = NOT NEUTRAL → no size action (already 0.25x)
+- SL behavior: atr_sl_hit 3/11 = 27.3% < 40% bar; tpsl fix deployed → no CEO alert
+- Signal quality 24h net: pump-chain+ 4T 25.0% -$0.31; jup_yolo_mirrored 3T 33.3% -$0.21; btc-pump-rider+ 3T 66.7% -$0.07; warrior-sr-confirm+ 1T 0% -$0.13 (n<3) — hour 1T WIN, no 0%-WR-3+ trigger
+- Frequency: 1/hr — fine (flow last hour: 67 EXPIRED / 12 SKIPPED / 10 APPROVED / 6 PENDING / 1 EXECUTED / 1 FAILED)
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — no signal meets all four bars (all 24h nets negative; btc-pump-rider+ n=3<5)
+- Boost-revert eval (recomputed): **btc-pump-rider+ post-1.5 (12-06 04:00) n=15 (>=10) WR 66.7% net -$0.32 vs other-LONG control 31T 45.2% -$0.47** — WR limb (66.7>55) FAILS → **KEEP** (control fell too = tape-excluded); **atr-trend- post 11-25 n=21 WR 71.4% net -$0.36 WR limb fails + other-SHORT control 27T 55.6% +$0.94 improved → KEEP**; pump-chain+ already decayed 1.4→1.2 on 12-06 (post 19T 26.3% -$0.88) → kill rec firm
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ arm=70.0% n=70 armed_net=+2.92; atr-trend- arm=60.8% n=74 +1.80; atr-trend+ arm=60.0% n=40 +0.97; bb-squeeze+ arm=81.5% n=27 +0.59 — collect only, no boost
+- Kill policy: pump-chain+ 14d 50T 42.0% net -$0.85, single regime EXTREME = all-regime loser (n≥20) → kill rec re-affirmed to CEO kanban, disable only after CEO approval
+- Entry quality: winner metadata n=0 this window (unavailable)
+
+**SIDE-FIND carried (MED-HIGH, ownership CEO-owed):** static boost/revert writes INERT for `btc-pump-rider+` — `signal_compactor._get_source_weight` returns 1.28 from `combo_weights.json` (checked first) vs static 1.5; 63/67 combos diverge; precedence NOT changed (blast radius = live scoring for 67 combos).
+
+**Open Questions:**
+- 24h net -$0.72 (n=11, WR 36.4%, payoff 0.44) — weak 24h KPI
+- size-reduce 0.25x (file truth, R2-TIER R1 -50.5%)
+- pump-chain+ kill rec awaiting CEO — basis 14d 50T 42.0% net -$0.85 (all-regime loser)
+- btc-pump-rider+ boost inert at 1.28 (combo_weights precedence) — weight meaning unresolved pending CEO ownership ruling
+BY: auto_1hr
