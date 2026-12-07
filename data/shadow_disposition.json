@@ -1465,7 +1465,7 @@
       "id": "atr-trend-accel-shadow",
       "stream": "atr_trend_accel signal (signals/atr_trend_accel.py) — ATR(14,1m) Wilder cross-up 0.076% + hysteresis 0.9 decluster + direction = completed 15m AND 4h EMA20/50 agreement; PENDING signals -> normal compactor/decider -> PM-managed exits",
       "kind": "shadow",
-      "disposition": "PROMOTE if all three limbs met, else KILL",
+      "disposition": "SCOPED KEEP CONFIRMED (2026-12-06 brain_auditor #348, adjudication_20261206; field backfilled 12-07 #349). Limbs: n=116 PASS / WR 60.3% PASS / net -1.00 FAIL (only PnL limb) -> disposition-notes option: atr-trend family REMOVED from REGIME_SIGNALS HIGH+EXTREME (kept FLAT/NORMAL), 24h CEO clock expired 12-06 17:07Z without veto. Blanket KILL (ATR_TREND_ACCEL_ENABLED=False) was the registered default and remains available if CEO prefers; 0 atr-trend trades since the 12-05 17:07Z change (holding).",
       "status": "done",
       "started": "2026-11-06",
       "deadline": "2026-12-06T00:00:00Z",
@@ -1486,7 +1486,7 @@
         "trajectory": "KILL at 12-06 deadline if net limb stays FAIL (default KILL + 24h CEO clock); 3 days of +0.25/day green needed to flip 14d net to >=0 — unlikely at current pace",
         "note": "never-armed 7d feeder #1: atr-trend+ 10T -1.21 gross / -1.32 net (2x next feeder). WR-positive, expectancy-negative = goal-metric-restructure class (WR diagnostic)."
       },
-      "updated": "2026-12-05T17:02:26Z",
+      "updated": "2026-12-07T00:52:29Z",
       "last_early_read_at": "2026-12-03T20:51:50Z",
       "last_early_read_by": "brain_auditor #339",
       "adjudication_20261205": {
@@ -2754,7 +2754,7 @@
       "id": "amplify-vbo-short-killreview",
       "kind": "amplify",
       "proposal_type": "(a) param-widen counterfactual — volume-breakout-short- was KILLED on n=4 live (0/3 cited in hermes_constants:4371); shadow counterfactual now n=123 deduped. Re-judge the kill, do NOT re-enable yet.",
-      "status": "open",
+      "status": "done",
       "started": "2026-11-23",
       "deadline": "2026-12-07T00:00:00Z",
       "owner": "brain_auditor #293 weekly AMPLIFY",
@@ -2762,7 +2762,9 @@
       "threshold": "SHIP re-enable review only if ALL: (i) restart shadow detection for the source and collect >=60 deduped rows over 14d (current collector produced 0 rows since 2026-10-24); (ii) split-half same-sign; (iii) avg net >= +0.10 (fee+slippage inclusive, pnl basis = net_pnl_pct, units guard: never mix with pnl_usdt); (iv) no single token >25% of cohort PnL; (v) not >50% gated by one gate name; (vi) CEO sign-off before flipping VOLUME_BREAKOUT_MINUS_ENABLED. Default NO-SHIP if (i) cannot be met — stale counterfactual is not evidence.",
       "evidence": "brain/shadow_trades.db 2026-11-23: source=volume-breakout-short- deduped by (token,direction,created_at) n=123 all closed, avg net_pnl_pct +0.1426 (gross +0.2826 - fee 0.04 - slip 0.10), WR 39.8%, tot +17.54. Split-half same-sign: 10-07..10-14 n=95 +0.0999 (36.8% WR) / 10-15..10-23 n=28 +0.2875 (50.0% WR). Positive in all 4 vol regimes: EXTREME n=40 +0.171, HIGH n=55 +0.115, NORMAL n=24 +0.168, FLAT n=4 +0.092. ALL 123 gate_blocked=CONFLUENCE-EXPIRY. Token concentration heavy (top12 all n<=5: ETC -0.077, ENS -0.110, WLD +1.472, USELESS +1.108, TURBO +1.397, NEO -0.758). Live all-time: 4T -0.27 25% WR.",
       "risk": "medium (re-enabling a killed signal) — hence collector-restart + 6 bars, default NO-SHIP",
-      "not_a_duplicate_of": "amplify-r2v2-long3-clonehunt (different signal), volume-breakout kill itself (hermes_constants:4371, decided on n=4)"
+      "not_a_duplicate_of": "amplify-r2v2-long3-clonehunt (different signal), volume-breakout kill itself (hermes_constants:4371, decided on n=4)",
+      "disposition": "NO-SHIP / CLOSED (2026-12-07 brain_auditor #349, default per own threshold). Limb (i) FAIL and structurally unmet: shadow collector still produced 0 rows since 2026-10-24 (gate_shadow.db events table has ZERO volume-* gates at all — checked 00:35Z). Own threshold: \"Default NO-SHIP if (i) cannot be met — stale counterfactual is not evidence.\" The 2026-11-23 n=123 counterfactual (avg net_pnl_pct +0.1426) is now 14d stale and not re-citable. Root-cause context (#330): vb- actually fires and passes confluence but was blocked by DailyFillCap brake, not detector death — re-enabling VOLUME_BREAKOUT_MINUS_ENABLED without a live collector would be blind. RE-REGISTER ONLY if someone restarts the volume-breakout-short- shadow detector; then re-collect >=60 deduped rows/14d before any re-judge.",
+      "updated": "2026-12-07T00:52:29Z"
     },
     {
       "id": "amplify-atp-short-normal-cell",
@@ -3358,7 +3360,7 @@
       "id": "amplify-gatesearm-profile-clonehunt",
       "stream": "amplify",
       "kind": "amplify",
-      "disposition": "open",
+      "disposition": "NO SHIP (2026-12-05 brain_auditor #346, result_20261205; field backfilled 12-07 #349 — verdict was stranded in result key while disposition read \"open\"). run1 false SHIP (entry-candle ts> bug) caught+fixed; run2 n=189 arm 56.1% net +0.33 but bar (iv) FAIL (w7 -0.08 vs w14/w30 +) + half-split h1 +1.05 / h2 -0.72 decay -> CONFLUENCE/CTX gates earned keep. Script brain/analysis/gatesearm_clonehunt_2026-12-05.py selfcheck PASS.",
       "status": "done",
       "deadline": "2026-12-06T00:00:00Z",
       "created_by": "brain_auditor #316",
@@ -3368,7 +3370,7 @@
       "measurement": "For each closed gate_shadow event (gate in CONFLUENCE/CTX-GATE, closed=1): entry=OPEN first closed 5m candle >= blocked_at, walk 30x5m, WIN if +0.40% favorable before -0.40% adverse (arm test); for winners, apply pm_trail exit rules on 1m. Aggregate by gate x direction x source. Units: price-move % only, or pnl_usdt via amount_usdt — NEVER mix with leveraged pnl_pct (units guard #193). Independent unit = token|direction (tok_n), not event row (pseudo-replication warning in gate_shadow.py header).",
       "threshold": "SHIP candidate only if ALL: (i) n>=20 decided token|direction walks; (ii) arm-rate >=50%; (iii) pm_trail net-of-fee >0 (fee 0.01247/trade); (iv) 7d/14d/30d same-sign; (v) fk <=20% of live winners same window. Else NO-SHIP with numbers.",
       "evidence_note_316": "Proposal emitted per AMPLIFY run mandate. n>=10 net-of-fee>0 cells this run = only atp NORMAL SHORT +0.66 (OWNED, 7d FAILING) and rider EXTREME LONG +0.41 (OWNED due 11-30) — no NEW cell cleared the bar; vb- HIGH SHORT VALIDATED but NORMAL/EXTREME widen both fail (n=2 -0.23 / n=16 -0.40). Clone-hunt is the only compliant new offense.",
-      "updated": "2026-12-05T17:02:26Z",
+      "updated": "2026-12-07T00:52:29Z",
       "result_20261205": {
         "at": "2026-12-05T17:02:26Z",
         "by": "brain_auditor #346",
@@ -3518,7 +3520,7 @@
       "stream": "AMPLIFY run #331 — NO NEW PROPOSAL (stated per rule)",
       "kind": "amplify",
       "type": "none",
-      "status": "open",
+      "status": "done",
       "created_by": "brain_auditor #331",
       "created_at": "2026-12-02T05:05:00Z",
       "deadline": "2026-12-07T00:00:00Z",
@@ -3526,13 +3528,15 @@
       "threshold": "re-evaluate at the formal weekly AMPLIFY 12-07 with a fresh 30d ranking",
       "default_action": "NO SHIP — no proposal emitted; weekly 12-07 judge re-runs the ranking",
       "units_guard": "pnl_usdt vs pnl_usdt; net-of-fee = SUM(pnl)-SUM(fees JSON fee_total); never leveraged pnl_pct (#193)",
-      "flip_kpi": "0 shadow->live conversions this run (stated)"
+      "flip_kpi": "0 shadow->live conversions this run (stated)",
+      "disposition": "CLOSED by formal weekly AMPLIFY 2026-12-07 (brain_auditor #349): 0 NEW, why-not re-stated with fresh 30d net-of-fee ranking. n>=10 net>0 cells: (1) btc-pump-rider+|EXTREME|LONG 46T +0.82 VALIDATED + clone-hunt open 12-14; (2) ai-trader-pending|NORMAL|SHORT 27T +0.56 RE-PROPOSE FORBIDDEN (2 prior NO-SHIPs, CEO-domain); (3) jup_yolo_mirrored|NORMAL|LONG 13T +0.55 — fee bar NOW CLEARS ($0.0425/trade vs $0.0186) after window rotation (#331 rejected at +0.07/$0.002 on the 11-02..12-02 window), BUT type-(b) materiality fails (~+$0.14/30d at 1.25x < +$1.00 bar) AND type-(c) is claimed by open amplify-jup-long-blocked-clonehunt-normal (12-12); (4) atr-trend+|NORMAL|LONG 11T +0.10 claimed by open atp-normal-long-cell-watch (12-15). Early n5-9: ai-trader-auto|EXTREME|SHORT 7T +1.01 = CEO-domain (all BTC, manual path); continuation+|HIGH|LONG 6T +0.03 trivial. Flip-KPI: 0 shadow->live conversions this run (stated; last met #321 rider cell-add 11-30).",
+      "updated": "2026-12-07T00:52:29Z"
     },
     {
       "id": "kill-line-shadow-enforce-n10",
       "stream": "kill-line shadow enforce follow-up (strict limb b n=10 completion)",
       "kind": "shadow",
-      "status": "open",
+      "status": "done",
       "started": "2026-12-03",
       "deadline": "2026-12-07T00:00:00Z",
       "owner": "CEO",
@@ -3540,7 +3544,8 @@
       "default_action": "KEEP SHADOW log-only — no disable, no trading-path change",
       "evidence": "#335 dispo: since-cross 8T net -0.44 WR 37.5% (ETC -0.10/-0.12, CASHCAT -0.20, PONS -0.13, PENGU -0.01 losses; XPL/MON/ZEN wins); last-10-any net -0.50 WR 40%; kill_line_shadow 00:00:01Z pct_consumed 197.8% provisional. Session-brain prior art: [shadow mode, 2026-10-17] CEO 'APPROVE with guardrails' pattern for shadow-first enforcement.",
       "notes": "Companion to kill-line-shadow-enforce (default fired 12-03). Register intraday checkpoint only if same-day; this is day-scale -> disposition entry only.",
-      "updated": "2026-12-03T00:38:43.095497+00:00"
+      "updated": "2026-12-07T00:52:29Z",
+      "disposition": "DEFAULT FIRED: KEEP SHADOW log-only (2026-12-07 brain_auditor #349). Limb (a) PASS: r2v2-long3 CROSS 130.4% at 00:00:01Z (dd 0.60 vs line 0.46, n_window=14, provisional). Limb (b) PASS: n=10 closed since 2026-11-19T14:55Z on LIKE basis (7 pure r2v2-long3 -0.37 + 3 combo r2-trend-long3,r2v2-long3 +0.17 = 10T net -0.20, WR 50%) = NEGATIVE. Limb (c) FAIL: CEO approval absent (no ruling in kanban since #335 pre-stage). ENFORCE requires ALL three -> default keeps shadow log-only. CEO package re-issued in kanban: limbs a+b met, c is the only missing piece; ruling either way closes this class. No new checkpoint (day-scale ask lives in kanban CEO owed)."
     },
     {
       "id": "round-anchor-7d-review-1128",
@@ -3626,6 +3631,22 @@
       "desc": "ATR_TREND_EXIT_TRIAL_ENABLED False->True pre-auth follow-up (CEO checkpoint 20261119T225832Z). 12-06 reckoning shipped SCOPED KEEP (HIGH/EXTREME blocked) — exit flip deferred (one-variable rule).",
       "threshold": "Flip only if ALL: (a) ride_it-vs-pm_trail edge holds on post-11-19 rows RE-SCOPED to NORMAL/FLAT-admitted cohort (tonight: full-pop n=1583 +0.080pp t=2.00 HOLDS, halves +0.040/+0.120 — but scoped cohort not yet isolated); (b) bug_hunter ON-path verification PASS; (c) T notified (kanban #346 packet = notification). Default: NO FLIP.",
       "evidence": "constants:4875 pre-auth text; tonight condition (a) full-pop verified; scoped-cohort re-measure + bug_hunter owed."
+    },
+    {
+      "id": "amplify-jup-normal-long-cell-remeasure",
+      "kind": "amplify",
+      "proposal_type": "(b) winner-cell candidacy RE-MEASURE after rejection basis flipped — NOT a re-ship of #331, NOT a mult change, NOT time-based",
+      "status": "open",
+      "created_at": "2026-12-07T00:53:57Z",
+      "created_by": "brain_auditor #349 formal weekly AMPLIFY emit",
+      "deadline": "2026-12-23T00:00:00Z",
+      "default_action": "NO-SHIP — n=13 < 20 promote bar; SOL 69% concentration caveat stands; mult axis inert anyway (WINNER_CELL_SIZE_MULT=1.0)",
+      "desc": "jup_yolo_mirrored|NORMAL|LONG 30d 13T 92.3% gross +0.83 net-of-fee +0.55, net/trade $0.0425 >= $0.0186 bar, 7d 4T +0.19 100% WR, 14d 7T +0.55, weekly -0.15/-0.01/+0.15/+0.36/+0.19 (last 3 consecutive positive). Prior art: #331 (2026-12-02) REJECTED on fee bar (net +0.07, $0.002/trade, 66% one token) — that rejection basis has MATERIALLY FLIPPED on window rotation (the 11-02..11-07 losing cohort aged out; same query on the #331 window still returns n=39 net +0.02 = reproduce). Token mix now BTC 3T +0.37 / SOL 9T +0.15 / ETH 1T +0.03 (SOL 69% of trades, 27% of dollars).",
+      "threshold": "PROMOTE into WINNER_CELLS_VALIDATED only if ALL at re-read: (i) n>=20; (ii) 30d net-of-fee >= +$0.50; (iii) 2/3 positive weekly buckets; (iv) net-of-fee/trade >= $0.0186; (v) 7d AND 14d same-sign positive; (vi) no single token >50% of cohort net dollars. Else CLOSE. Units: pnl_usdt vs pnl_usdt, fees from trades.fees JSON fee_total (#193). Sample grows ~0.43/day -> n=20 ETA ~12-23.",
+      "measurement": "PG trades WHERE signal='jup_yolo_mirrored' AND direction='LONG' AND volatility_regime='NORMAL' AND close_time > NOW()-30d",
+      "not_a_duplicate_of": "amplify-feevictim-maker-rescore (fee AXIS / maker-basis rescore of the same cell, deadline 12-15 — this entry is the winner-cell CANDIDACY axis; both must not touch constants without the other being decided) | amplify-jup-long-flat-cell (FLAT regime, closed noise 11-17) | amplify-jup-long-blocked-clonehunt-normal (blocked-set type-c, 12-12)",
+      "risk": "low — zero behavior while WINNER_CELL_SIZE_MULT=1.0; watch only",
+      "evidence_note_349": "Formal weekly ranking 2026-12-07T00:45Z: 4 n>=10 net>0 cells — rider EXTREME LONG VALIDATED+clonehunt 12-14, atp NORMAL SHORT FORBIDDEN (2 prior NO-SHIP), atr-trend+ NORMAL LONG claimed 12-15, this cell = only one whose prior rejection basis flipped. Early n5-9: ai-trader-auto EXTREME SHORT 7T +1.01 CEO-domain (all BTC), continuation+ HIGH LONG 6T +0.03 trivial."
     }
   ],
   "updated_at": "2026-12-06T20:56:34Z",

@@ -7715,3 +7715,10 @@
 
 ## Error Alerts — 2026-12-06 23:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-07 00:41 UTC
+- **REPEATED** (15x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum +N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-07 00:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)

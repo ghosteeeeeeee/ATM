@@ -13590,5 +13590,32 @@
     "status": "rejected-with-data (blanket ship) / mitigation-only",
     "risk": "low",
     "evidence": "scripts/decider_run.py:3386 LINREG_FADE_MAKER_* is the only existing maker path (linreg-fade scoped). Fill sim this run, 513 trades, candles.db 1m."
+  },
+  {
+    "date": "2026-12-07T00:57:29Z",
+    "idea": "Window-rotation auto-retest for materiality-rejected cells",
+    "rationale": "#331 rejected jup NORMAL LONG at +0.07/$0.002 per trade; fresh 30d window reads +0.55/$0.0425 after the losing cohort aged out. Rolling-window rejection bases silently expire.",
+    "expected_impact": "stale fee-bar rejections get a fair re-read",
+    "category": "measurement hygiene",
+    "status": "shipped-as-entry (amplify-jup-normal-long-cell-remeasure)",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-07T00:57:29Z",
+    "idea": "Combo-vs-static weight divergence daily diff job",
+    "rationale": "63/67 combo entries diverge from static — auto_1hr boost/revert writes into signal_compactor.py have been no-ops since pins emptied 11-14 (#348 side-find).",
+    "expected_impact": "catch silent no-op config writes within a day",
+    "category": "telemetry",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-07T00:57:29Z",
+    "idea": "trail_arm_timeout share as per-signal chop-entry rate KPI",
+    "rationale": "bb-squeeze+ 14d 7/16 exits are trail_arm_timeout (-0.31) = fee-only cost class; rising timeout share precedes hard_max_loss bleed.",
+    "expected_impact": "earlier chop detection per signal",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
