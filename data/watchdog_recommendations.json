@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-07T04:42:35.826027+00:00",
+  "timestamp": "2026-12-07T07:12:37.088678+00:00",
   "steers": [
     {
       "severity": "urgent",
@@ -16,29 +16,21 @@
       "detail": "Net -0.21 USDT over last 20 trades (window losses: -0.58). Consider disabling or tuning this signal.",
       "auto_executable": false,
       "id": "steer-002"
-    },
-    {
-      "severity": "info",
-      "category": "regime",
-      "title": "BTC timeframes disagree \u2014 chop protocol",
-      "detail": "15m=SHORT_BIAS vs 4h=LONG_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
-      "auto_executable": false,
-      "id": "steer-003"
     }
   ],
   "portfolio_health": "critical",
   "regime": {
-    "btc_15m": "SHORT_BIAS",
+    "btc_15m": "LONG_BIAS",
     "btc_4h": "LONG_BIAS",
     "continuum": "ABOVE",
     "volatility": "LOW",
-    "zscore_tier": "STRONG_POS",
+    "zscore_tier": "POS",
     "velocity_state": "SLOW",
     "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
     "linreg_alignment": 0.75,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "DECLINING",
+    "market_phase": "CALM",
     "trend_quality": "STRONG_UP"
   },
   "open_count": 0
