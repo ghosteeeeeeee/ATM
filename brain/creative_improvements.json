@@ -13635,5 +13635,23 @@
     "category": "contrarian",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-07T16:38:39Z",
+    "idea": "NORMAL-regime starvation watch for scoped-keep families",
+    "rationale": "atr-trend scoped-keep (12-05) blocks HIGH/EXTREME only, but market has printed 0 NORMAL trades in 3d (EXTREME 54 / HIGH 13) — the family is de facto fully silent; last atr-trend close 12-04. If NORMAL returns, confirm kept cell still prints winners; if no NORMAL for 14d, scoped keep = silent full kill (note to CEO, not an action).",
+    "expected_impact": "visibility only",
+    "category": "monitor",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-07T16:38:39Z",
+    "idea": "PG-first readiness rule",
+    "rationale": "watchdog open-trade snapshot lagged 26min behind closes this run; readiness should read PG open count when watchdog ts older than 10min",
+    "expected_impact": "prevents stale HOLD/FLAT calls",
+    "category": "ops",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
