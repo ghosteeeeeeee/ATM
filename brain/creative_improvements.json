@@ -13617,5 +13617,23 @@
     "category": "entry sniper",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-07T08:41:53Z",
+    "idea": "fee-ratio escalation tripwire: fees/gross >100% for 3 consecutive calendar days -> one-line maker-path GO escalation to CEO",
+    "rationale": "24h fees 0.35 vs gross 0.04 = 875%; 7d fees eat 74% of gross. auto_1hr already prints both hourly — the tripwire only aggregates and escalates, zero new collection. Ties in-flight maker pilots to a measurable trigger.",
+    "expected_impact": "forces a GO/NO-GO decision on maker wiring instead of drifting",
+    "category": "fee axis",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-07T08:41:53Z",
+    "idea": "pc- 12-09 re-promote review must print tape-split alongside overall flip-WR",
+    "rationale": "pc- overall 59.4% crosses the 58 bar but BELOW-tape 68.6% n=102 drives it while AT is 40.8% n=49 — a composition-driven promote would repeat the Oct-28 era mistake; pre-reg note on the existing disposition, zero code.",
+    "expected_impact": "prevents promote on tape-compositional artifact",
+    "category": "contrarian",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
