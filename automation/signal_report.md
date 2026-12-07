@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-07 13:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-07 19:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,207 | **WR:** 52.0% | **PnL:** -110.64%
+- **Total trades (all time):** 4,213 | **WR:** 52.0% | **PnL:** -118.03%
 - **Date range:** 2026-07-29 → 2026-12-07
 
 ---
@@ -15,17 +15,13 @@ None found.
 
 ## LOSERS (WR < 30%, PnL < -2%)
 
-| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status | Rec |
-|--------|-----|------|-------|--------|-------|--------|---------|--------|-----|
-| pump-chain+ | LONG | — | —% | — | 6 | 16.7% | -7.72 | ❓ | **DISABLE** |
+None found.
 
 ---
 
 ## MARGINAL (30-50% WR)
 
-| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
-|--------|-----|-------|--------|---------|--------|------|
-| btc-pump-rider+ | LONG | 5 | 40.0% | -2.60 | ❓ | Borderline |
+None found.
 
 ---
 
@@ -43,8 +39,6 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[DISABLE] pump-chain+ LONG** — WR=16.7%, PnL=-7.72% over 6 trades (24h).
-2. **[WATCH] btc-pump-rider+ LONG** — WR=40.0%, PnL=-2.60% over 5 trades. Monitor next cycle.
 
 ---
 

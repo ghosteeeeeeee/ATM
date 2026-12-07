@@ -2173,14 +2173,14 @@
       "kind": "shadow",
       "status": "open",
       "started": "2026-11-16",
-      "deadline": "2026-12-08T00:00:00Z",
+      "deadline": "2026-12-14T00:00:00Z",
       "owner": "CEO",
       "threshold": "baseline fell-out=42/day longs; after pin enable: fell-out longs <10/24h AND long APPROVED→EXECUTED >=8/day (vs 2-3 now) AND no negative side effects on compaction (zero gate changes) — flip HOTSET_PIN_APPROVED=True only at this bar with CEO label",
       "default_action": "stay pinned-off",
       "evidence": "CEO 20261116T153048Z: single highest-quality layer —55 longs died post-approval (42 fell-out+13 EXEC-BLOCK) in24h; zero gates touched by the fix",
       "notes": "pin ships INERT: HOTSET_PIN_APPROVED=False (default) = fell-out UPDATE SQL byte-identical + hotset_final untouched (probe: rotation identical with flag off). HOTSET_PIN_SHADOW=True logs the fell-out cohort (dedup token|direction,site,hour).",
-      "disposition": "EXTEND to 11-25 (CEO 20261118T224556Z) — outcome read REQUIRED before flipping HOTSET_PIN_APPROVED: shadow live (451 WOULD-PIN lines), unique long tokens/day 8/30/13 vs baseline42 fell-out longs/d, approved->executed only 2-3/d; long wing -0.031/trade — do not flip blind | 11-25 read 2026-11-24T16:55:00Z: mechanism LIVE (229 WOULD-PIN lines today, 23 unique long tokens; ENFORCE=False throughout). Bar is POST-FLIP by construction (fell-out<10/d + approved->executed>=8/d only measurable after HOTSET_PIN_APPROVED=True) — cannot pass while off. Baseline input today: 23 unique fell-out long tokens (vs stated 42/d baseline — regime mix, do not treat as improvement). CEO TRIAL-FLIP decision owed: flip with same-day A/B read, or extend. Default stay pinned-off. EXTEND to 12-01. | 12-01 READ (brain_auditor #325): mechanism LIVE — 1008 [HOTSET-PIN] lines in current pipeline.log; bar remains POST-FLIP by construction (fell-out<10/d + approved->executed>=8/d only measurable after HOTSET_PIN_APPROVED=True) = cannot pass while off. CEO TRIAL-FLIP decision STILL OWED (owed since 11-24). EXTEND 12-08; if no CEO flip by then, close as CEO-domain-parked with default stay pinned-off.",
-      "updated": "2026-12-01T00:45:00Z"
+      "disposition": "EARLY SERVE at 12-08 read (brain_auditor #352): bar is POST-ENABLE (fell-out longs <10/24h AND APPROVED->EXECUTED >=8/day) and PIN NEVER ENABLED — HOTSET_PIN_APPROVED=False default held all cycle, so the bar is structurally unmeasurable until the CEO trial flip (owed since 11-24, 2 weeks). Shadow healthy: 1,255 HOTSET-PIN-SHADOW WOULD-PIN lines in pipeline.log, still firing (latest 20:21Z today). DEFAULT: stay pinned-off. EXTEND to 12-14; CEO owed decision = run the trial enable or formally close the stream. Prior art: CEO 20261116T153048Z \"single highest-quality layer\"; lead D2 readout 2026-11-21 result-3 \"FLIP NOW + 7-day watch\" = T DECISION #1 still unanswered.",
+      "updated": "2026-12-07T20:50:00Z"
     },
     {
       "id": "amplify-pumpchain-normal-short-early",
@@ -2843,13 +2843,15 @@
       "status": "open",
       "created_at": "2026-11-24T20:45:00Z",
       "created_by": "brain_auditor #296 AMPLIFY (weekly emit — #295 emitted same-day stale-block-bleed5; this is the second, non-duplicate)",
-      "deadline": "2026-12-08T00:00:00Z",
+      "deadline": "2026-12-15T00:00:00Z",
       "owner": "brain_auditor #296",
       "early_label": "EARLY n=10 (bar n>=15) — NO-SHIP default",
       "evidence": "30d PG: armed losers (mfe>=0.40) in loss engines n=13 net -1.09; non-jup non-CEO n=10 net -0.72, naive cf30 giveback saves +1.89 -> cf_net +1.17 (pnl_usdt units, amount_usdt x price_move, NO fees ~-0.10). Path check 10/10 exits at/below giveback threshold = would have fired. By signal: hl_copy n=3 (+1.00), continuum-osc- n=2 (+0.35), pump-chain+ n=3 (+0.32), r2v2-long18 n=1, pump-chain- n=1. In-scope jup armed losers n=2 net -0.27 cf +0.36 = mechanism works where it already applies. NOT a CEO-trade proposal: position_manager.py:4921 `not is_ceo_trade` + CEO 2026-11-21 ruling (structure-governed ladder/pending NOT mfe-closed) both stay untouched — this is non-managed scope only.",
       "threshold": "SHIP only if: (i) n>=15 distinct armed losers in scope; (ii) candle-OOS walk on the wider armed population: fk<20% (armed trades touching peak*(1-0.30) that later recover to winner); (iii) cf net > +$1.00/30d pnl_usdt units net-of-fees, same sign at 14d and 30d; (iv) no regression to current jup mfe_exit cohort; (v) CEO review (MFE_EXIT_SIGNALS scope = money path).",
       "default_action": "NO-SHIP until bars met (n=10 < 15)",
-      "prior_art": "position_manager.py:4906-4924 MFE exit scope = MFE_EXIT_SIGNALS=('jup_yolo',) mirror book; CEO 2026-11-21 four-trade night ledger ruling reverts the 2026-11-20 governed gate for CEO trades; session brain prior-art query 'have we tried extending MFE_EXIT to ai-trader' = no scope-extension item exists for non-CEO signals; win-side-capture/capture-leaderboard are THRESHOLD (0.30->0.20) items inside existing scope, not scope items. NOT a duplicate."
+      "prior_art": "position_manager.py:4906-4924 MFE exit scope = MFE_EXIT_SIGNALS=('jup_yolo',) mirror book; CEO 2026-11-21 four-trade night ledger ruling reverts the 2026-11-20 governed gate for CEO trades; session brain prior-art query 'have we tried extending MFE_EXIT to ai-trader' = no scope-extension item exists for non-CEO signals; win-side-capture/capture-leaderboard are THRESHOLD (0.30->0.20) items inside existing scope, not scope items. NOT a duplicate.",
+      "updated": "2026-12-07T20:50:00Z",
+      "disposition": "EARLY SERVE at 12-08 read (brain_auditor #352, 2026-12-07 20:50Z): bar (i) FAIL — loss-engine scope (atr_sl/hard_max/cut-loser/hard_sl/atr_trail, non-jup non-CEO, mfe>=0.40) = n=10 @30d net -0.71 / n=8 @14d net -0.61, still below the n>=15 bar and NOT GROWING (same n=10 at 11-24 creation read). any-exit armed-loser scope would pass (n=20 @30d net -0.95) but that is not the registered scope. NO-SHIP this cycle per own default. EXTEND to 12-15 with re-measure: if loss-engine n still <15 at 12-15, re-derive the bar (either formally widen scope to any-exit armed losers with a fresh cf walk, or CLOSE as n-starved). Bars (ii)-(v) not evaluated (bar (i) gates them); jup mfe_exit cohort regression check stays moot until (i) passes."
     },
     {
       "id": "regime-conf-extreme-revert-read",

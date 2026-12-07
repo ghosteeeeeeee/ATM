@@ -13653,5 +13653,23 @@
     "category": "ops",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-07T20:55:00Z",
+    "idea": "Packet net-arithmetic self-assert: every packet (audit/auto_1hr/watchdog) prints net == gross - fees and asserts |net-(gross-fees)| < 0.01",
+    "rationale": "#351 reported 30d net -6.46 while its own components (gross -0.67, fees 6.61) sum to -7.28; fresh full-window measure is -7.30. The -0.84 drift means at least one packet computes net with a different fee parse (fees column is JSON text, COALESCE varies). Silent arithmetic drift misstates the book by ~0.8/30d.",
+    "expected_impact": "catches packet arithmetic bugs immediately; one assert, no new infra",
+    "category": "ops",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-07T20:55:00Z",
+    "idea": "Chop-protocol adherence counter: count entries opened while BTC 15m/4h biases disagree, and measure their WR/net vs agreement entries",
+    "rationale": "steer-002 says 'no fresh directional entries until a side sustains', but HBAR warrior-sr-confirm+ LONG opened 20:07Z during active disagreement. The readiness rule is prose, not measured. Proxy available: contrarian join already computes ema300 tape (ABOVE/AT/BELOW) at signal ts — a first pass can join entry ts to tape position before building per-TF bias history. If disagreement entries are materially worse, this becomes evidence for the 12-12 stack; if equal, the prose rule gets quantified as no-cost.",
+    "expected_impact": "turns an unenforced prose rule into a measured KPI; either justifies a gate or retires the steer",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
