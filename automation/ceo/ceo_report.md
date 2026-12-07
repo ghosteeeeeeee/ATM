@@ -2386,3 +2386,23 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 41T +0.08 53.7% | 7d 155T +2.12 58.7%
 ### Findings: Rotating Q7 (confluence blocks): 187 CONFLUENCE-GATE-BLOCK lines today, ALL "single-type not in standalone bypass" (top: IMX SHORT, DOT/ADA/APT LONG, CASHCAT LONG) — gate working as designed, no new block class; 2 new alert lines are BTC-level virtual-token blocks with matching continuum overrides (self-balancing); disk 93% used (health_monitor WARN, log compression freed 0MB).
 ### Recommendation: Disk retention answer now overdue (90% on 11-30 → 93% today) — assign owner for opencode.db/coin_tracker pruning in the weekly deep run.
+
+## CEO Status — 20261207T073903Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 35T +0.04 54.3% | 7d 154T +2.22 59.1%
+### Findings: disk 93% (recurring warn); rotating Q7 (confluence blocks) — ema-reclaim-long singles (AR/CC/INJ LONG) blocked, correct gate behavior in SHORT_BIAS; 24h PnL ~flat
+### Recommendation: disk retention before ~95% (prior item, still open)
+
+
+## CEO Status — 20261207T113903Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 23T -0.65 43.5% | 7d 153T +2.18 58.8%
+### Findings: Disk 93% (health_monitor WARN, rising from 90% on 12-01) — biggest live risk; 0 overdue decision items, 2 due-12-08 (hotset-pin, mfe-giveback). Rotating Q (row 4, "Is the pipeline healthy?") = yes: both units active, no Tracebacks in error_alerts, only override-notice noise.
+### Recommendation: Set a log/DB retention trim before disk hits 95% (~13G free at 90% → less now); delegate to deep run, no action here.
+
+## CEO Status — 20261207T153903Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 15T -1.01 26.7% | 7d 153T +2.09 58.8%
+### Findings: Clean — services up, 7d net positive; 24h soft (-1.01, 26.7% WR, n=15 = small sample, not a pattern). Disk 93% WARN recurring (14:57Z). Control tower: 2 items due ≤24h (hotset-pin, mfe-giveback — both 12-08, none overdue/red).
+### Proactive Q7 (confluence blocks): last-24h BLOCKs = ema-reclaim-long 1134, ichimoku+ 94, rs-r30/s30/s34 ~90, breakout 20 — all single-type not in standalone bypass. ema-reclaim-long dominates; either add to bypass or pair it.
+### Recommendation: disk 93% — schedule retention cleanup before 95% (side-find from #324, still open).
