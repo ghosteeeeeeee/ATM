@@ -41976,3 +41976,38 @@ BY: auto_1hr
 - pump-chain+ kill rec awaiting CEO — basis 14d 48T 41.7% net -$0.76 (all-regime loser)
 - btc-pump-rider+ post-v5 WR/net divergence: n=13, WR 69.2% but net -$0.22 — revert trigger NOT met (WR limb), monitor — **but boost is inert at 1.28 (combo_weights precedence), weight meaning unresolved pending CEO ownership ruling**
 BY: auto_1hr
+
+## [2026-12-07 11:00 UTC] Hourly Analysis
+
+🌩️ [STORM-READINESS] window-min -1.54% / at-run -0.92% | blocked 135 (stale-merge 35, compaction_stale 27, pump-chain-short-high 18, vol-gate 10, pump-chain-rsi-max-long 7, hotset-out 7, confluence-single 6, pump-chain-long-high 5, long-rsi-ceiling 4, short-regime-gate 4, rr-engine 4, oversold-knife 2, short-rsi-floor 2, other 5) | true-starvation 37 RSI>=35 | counterfactual $-1.28 (touch 17/37; SHORT +0.90/12 touch 12/12, LONG -2.18/25 touch 5/25) | waiver: SHADOW=True ENFORCE=False (storm-confl-waiver CLOSED 11-26 #301 audit-only — packet is audit entry, bar not live)
+
+**Trades:** 0 closed (0 open)
+**PnL NET:** hour $0.00 | 24h **-$0.84** (n=28, WR 50.0%, gross -$0.55, fees $0.29, payoff 0.55) | 7d +$0.58 (154T, 59.1%) | 14d -$1.88 (261T, 59.8%) | **size-reduce: 0.25x** (file truth, written 19:39)
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- **Storm:** GATE FIRED (window-min -1.54% ≤ -1.5 dump limb) → packet emitted above; cf NEGATIVE -$1.28 (LONG cohort carried it) so no positive-storm bar accumulation anyway; waiver closed 11-26 audit-only
+- Streak: only 02:00 -0.32 then 03-10 0T = no 3 consecutive negative hours; regime 48h EXTREME 45T 53.3% +$0.13 / HIGH 11T 72.7% +$0.42 = NOT NEUTRAL → no size action (already 0.25x)
+- Entry quality: winners MAE avg 0.272%, 13/14 <0.5% — fine
+- SL behavior: atr_sl_hit 4/28 = 14.3% below 40% bar; tpsl fix deployed → no CEO alert
+- Signal quality (24h net): btc-pump-rider+ 10T 60.0% -$0.33; pump-chain+ 8T 25.0% -$0.29; continuation+ 4T 100% +$0.08; jup_yolo_mirrored 2T 50.0% -$0.12; bb-squeeze+ 2T 0% -$0.05 — hour 0T, no 0%-WR-3+ trigger
+- Frequency: 0/hr — under 20
+- Arm rate: unarmed 11/28 = 39.3% share (below 70%) WR 0.0% net -$1.37 vs armed 17/28 WR 82.4% net +$0.53 — not chop-dominated; unarmed WR 0% reported (stall stack owns fix, no new gate)
+- Signal inversion: 0 mismatches (24h)
+- Boost: 0 taken — no signal meets all four bars (empty HAVING result)
+- Boost-revert eval (14d boosts): **btc-pump-rider+ post-v5 n=13 (>=10) WR 69.2% net -$0.22 vs other-LONG control 26T 46.2% -$0.17** — WR limb (69.2>55) FAILS → **KEEP** (control fell too = tape-excluded); **atr-trend- post 11-25 n=18 WR 66.7% net -$0.40 WR limb fails + other-SHORT control 26T 57.7% +$1.05 improved → KEEP**; pump-chain+ already reverted 1.5→1.4 on 12-04 → kill rec firm
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ arm=70.6% n=68 armed_net=+2.89; atr-trend- arm=61.8% n=76 +1.86; atr-trend+ arm=60.0% n=40 +0.97; bb-squeeze+ arm=81.5% n=27 +0.59 — collect only, no boost
+- Kill policy: pump-chain+ 14d 48T 41.7% net -$0.76, single regime EXTREME = loses in ALL regimes present (n≥20) → kill rec re-affirmed to CEO kanban, disable only after CEO approval
+- Flow last hour: 70 EXPIRED / 14 SKIPPED / 13 PENDING (top: stale-merge 13, pump-chain-short-high 11, compaction_stale 8)
+
+**SIDE-FIND carried (MED-HIGH, ownership CEO-owed):** static boost/revert writes INERT for `btc-pump-rider+` — `signal_compactor._get_source_weight` returns 1.28 from `combo_weights.json` (checked first, line 759) vs static 1.5; 63/67 combos diverge; precedence NOT changed (blast radius = live scoring for 67 combos).
+
+**Open Questions:**
+- 24h net -$0.84, fees $0.29 vs gross -$0.55, payoff 0.55 — worst 24h net of the day; 7d +$0.58, 14d -$1.88
+- size-reduce 0.25x (file truth, R2-TIER R1 -50.5%)
+- pump-chain+ kill rec awaiting CEO — basis 14d 48T 41.7% net -$0.76 (all-regime loser)
+- btc-pump-rider+ post-v5 WR/net divergence: n=13, WR 69.2% but net -$0.22 — revert trigger NOT met (WR limb), monitor — **but boost is inert at 1.28 (combo_weights precedence), weight meaning unresolved pending CEO ownership ruling**
+- Storm cf negative -$1.28 (LONG starvation cost money on this dump; SHORT side +0.90) — waiver closed, no action
+BY: auto_1hr
