@@ -42889,3 +42889,39 @@ BY: auto_1hr
 - ~10x leverage on BTC manual trade — confirm intended vs 3-5x norm
 - 7d -$0.76 / 14d -$1.92
 BY: auto_1hr
+
+## [2026-12-08 15:02] Hourly Analysis
+
+**Trades:** 2 closed (1 win, 1 loss)
+**PnL NET:** hour -$0.08 | 24h **-$0.89** (n=15, WR 33.3%, gross -$0.72, fees $0.17, payoff 0.69) | 7d -$0.48 (139T, WR 54.7%) | 14d -$1.99 (257T, WR 58.8%)
+
+**Storm-readiness packet (gate FIRED — window-min -1.73% / at-run -1.73%):**
+- [2026-12-08 15:02 UTC] 🌪️ [STORM-READINESS] window-min **-1.73%** / at-run **-1.73%** (DUMP: both limbs fire — window-min <= -1.5 AND |at-run| >= 1.5) | blocked 142 in 2h (stale-merge 49, compaction_stale_10min 29, pump-chain-short-high 11, hotset-out 11, vol-gate-override 8, confluence single-type 8, pump-chain-rsi-max-long 6, rr-engine 5, short-rsi-floor-knife 4, short-regime-gate 3, long-rsi-ceiling 2, long-high-70 2, oversold-knife 2, long-midband 1, pump-chain-long-high 1) | true-starvation 37 RSI>=35 (first-fire-per-token, walked 37) | counterfactual **$-3.05 NEGATIVE** (touch 19/37) — LONG $-3.45/30 vs SHORT $+0.40/7 | waiver: SHADOW=True ENFORCE=False (constants); storm-confl-waiver CLOSED 11-26 #301 — audit-only, no streak bookkeeping, no auto action
+
+**Changes:**
+1. None this hour — no rule tripped. Storm packet is report-only (waiver entry CLOSED 11-26 #301).
+
+**No Change Needed:**
+- **Entry quality:** 24h winners MAE 0.000/0.035/0.097/0.165/0.434% — all <0.5%, avg 0.15% → entries fine
+- **SL behavior:** atr_sl_hit 1/15 = 6.7% << 40% bar; tpsl fix deployed → no CEO alert; top reason hard_max_loss 6/15 net -$0.67 (leverage-sized, expected)
+- **Arm rate:** unarmed 10/15 = 66.7% < 70% → no chop flag; unarmed WR 10.0% net -$1.10 vs armed 5T 80% +$0.21
+- **Signal quality 24h net:** btc-pump-rider+ 6T 16.7% -$0.53 (worst); pump-chain+ 3T 33.3% -$0.24; ai-trader-auto 1T -$0.21; warrior-sr-confirm+ 1T -$0.12; bb-squeeze+ 1T -$0.03; jup_yolo_mirrored 2T 100% +$0.17; continuum-osc-,jup_yolo_mirrored 1T +$0.07
+- **Hour trigger:** 2T (1W1L) → no 0%-WR-3+ kill trigger; freq 2/hr → no overtrading
+- **Signal inversion:** 0 mismatches (24h)
+- **Boost:** 0 taken — no signal meets all four bars (best 24h net is jup_yolo_mirrored +0.17 at n=2 <5)
+- **Boost-revert eval:** **btc-pump-rider+ post-1.5 (open≥12-06 04:03) n=19≥10 WR 52.6%≤55 AND net -$0.75≤0 = both signal limbs MET, but other-LONG control fell too (pre 146T 54.1% → post 35T 42.9%) = tape → control limb FAILS → KEEP/report (no revert)**; atr-trend- post n=18 WR 66.7%>55 limb fails → KEEP; pump-chain+ already decayed 1.4→1.2 on 12-06
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ arm=66.2% n=74 armed_net=+2.92; atr-trend- arm=60.8% n=74 +1.80; bb-squeeze+ arm=85.2% n=27 +0.57 — collect only, no boost
+- **Kill policy:** pump-chain+ **KILL RATIFIED by CEO 20261208T143846Z Q3** (protection condition flipped: 14d/7d/30d all fail net>=0; kill-screen bars met) — **pending T ack** (one-line disable + one-line revert, verdict-table owner='CEO (T ack)'); auto_1hr did NOT execute (two-key design, execution = T's)
+- **Streak/regime:** 02 -0.09, 05 -0.21, 14 -0.08 trade-hours, others 0T → no 3 consecutive calendar hours negative (WATCH: 3 of last 3 trade-hours negative); regime 48h EXTREME 20T 30.0% -$1.37 / HIGH 10T 20.0% -$0.77 = NOT NEUTRAL → no size action (already 0.25x)
+
+**SIDE-FIND carried (MED-HIGH, ownership CEO-owed):** static boost/revert writes INERT for `btc-pump-rider+` — `signal_compactor._get_source_weight` returns 1.28 from `combo_weights.json` (checked first) vs static 1.5; 63/67 combos diverge; precedence NOT changed (blast radius = live scoring for 67 combos).
+
+**Open Questions:**
+- 24h net -$0.89 (n=15, WR 33.3%, payoff 0.69) — weak 24h KPI holding
+- size-reduce 0.25x (file truth, R2-TIER R1 -50.5%)
+- pump-chain+ kill RATIFIED by CEO, awaiting T ack to disable
+- btc-pump-rider+ boost inert at 1.28 (combo_weights precedence) — revert blocked by falling LONG tape
+- ~10x leverage on BTC manual trade — confirm intended vs 3-5x norm
+- 7d -$0.48 / 14d -$1.99
+- Storm counterfactual NEGATIVE (-$3.05) — dump did not reward first-fire shorts beyond 7; waiver stays CLOSED
+BY: auto_1hr
