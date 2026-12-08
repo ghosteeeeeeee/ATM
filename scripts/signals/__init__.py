@@ -699,11 +699,24 @@ def _run_signal(args):
     try:
         import sys
         sys.path.insert(0, '/root/.hermes/scripts')
+        fn = None
         try:
             mod = __import__(sig_name, fromlist=[fn_name])
         except ImportError:
-            mod = __import__(f'signals.{sig_name}', fromlist=[fn_name])
-        fn = getattr(mod, fn_name, None)
+            try:
+                mod = __import__(f'signals.{sig_name}', fromlist=[fn_name])
+            except ImportError:
+                # BUG-HUNTER 2026-12-08: registry name may differ from the
+                # module (e.g. 'ai_trader_chop_long' lives in
+                # signals.ai_trader_chop) — resolve the registered callable
+                # directly instead of erroring every cycle.
+                mod = None
+                fn = next((s['run'] for s in SIGNAL_REGISTRY
+                           if s['name'] == sig_name and s.get('run') is not None), None)
+                if fn is None:
+                    raise
+        if mod is not None:
+            fn = getattr(mod, fn_name, None)
         if fn is None:
             return sig_name, None
         if fn.__code__.co_argcount == 0:

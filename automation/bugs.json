@@ -2104,6 +2104,25 @@
       "root_cause": "missing if paper: gate around mirror_open in add_trade.",
       "found_by": "agent-12 maker build review 2026-12-08 (sideways)",
       "fix": "guard mirror_open behind the paper flag (skip real order when paper); verify no legit flow relies on unconditional mirror_open; gates: paper run places no HL order, real run unchanged."
+    },
+    {
+      "id": "BUG-120",
+      "title": "ai-trader-chop never executed: registry names (ai_trader_chop_long/short) resolve no module in _run_signal",
+      "severity": "CRITICAL",
+      "status": "FIXED",
+      "files": [
+        "scripts/signals/__init__.py",
+        "scripts/signals/ai_trader_chop.py"
+      ],
+      "symptom": "Zero emissions since ship; pipeline.log shows \"Signal ai_trader_chop_long: ERROR -> ERROR: No module named signals.ai_trader_chop_long\" every FAST cycle (52 lines / 26 cycles, 17:55-18:45 UTC 2026-12-08).",
+      "root_cause": "_run_signal imports the module from the registry entry NAME (signals/__init__.py ~L703) but the chop entries are named ai_trader_chop_long/ai_trader_chop_short while the module is signals/ai_trader_chop.py \u2014 the only name/module mismatch in the 91-entry registry. Both import attempts raised ImportError before evaluate() could ever run in production.",
+      "fix": "Third fallback in _run_signal: when both name-based imports fail, resolve the registered callable from SIGNAL_REGISTRY by name. Zero behavior change for the other 89 entries (their name imports still succeed first).",
+      "verified_by": "run_all_signals on chop entries: {long:0, short:0} (was ERROR); live pipeline.log 18:47:49 + 18:48:37 = \"Signal ai_trader_chop_long: 0\", \"48 done, 0 errors\"; battery 8/8 PASS; regression hh_hl/engulfing/bb_bounce_v2_long/range_reversion_long/short/coiled_spring all OK.",
+      "date_found": "2026-12-08",
+      "date_fixed": "2026-12-08",
+      "found_by": "bug-hunter",
+      "git_commit": null,
+      "related_bugs": []
     }
   ],
   "schema": {

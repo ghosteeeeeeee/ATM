@@ -1,45 +1,49 @@
 {
-  "timestamp": "2026-12-08T16:42:52.195015+00:00",
+  "timestamp": "2026-12-08T18:42:53.306621+00:00",
   "steers": [
     {
       "severity": "urgent",
       "category": "health",
-      "title": "Losing streak: 14/20 recent trades lost",
-      "detail": "Win rate 30% over last 20 trades. Total PnL: -1.11 USDT. 12/14 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: hard_max_loss x7, atr_sl_hit x3, hard_sl x2.",
+      "title": "Losing streak: 13/20 recent trades lost",
+      "detail": "Win rate 35% over last 20 trades. Total PnL: -1.06 USDT. 12/13 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: hard_max_loss x7, hard_sl x2, atr_sl_hit x2.",
       "auto_executable": false,
       "id": "steer-001"
     },
     {
       "severity": "warning",
-      "category": "health",
-      "title": "Signal 'btc-pump-rider+' losing streak: 5 consecutive losses",
-      "detail": "Net -0.43 USDT over last 20 trades (window losses: -0.50). Consider disabling or tuning this signal.",
+      "category": "cluster",
+      "title": "Trade cluster: POLYX + ACE",
+      "detail": "Both opened within 21 minutes. Correlation risk.",
       "auto_executable": false,
       "id": "steer-002"
     },
     {
-      "severity": "info",
-      "category": "regime",
-      "title": "BTC timeframes disagree \u2014 chop protocol",
-      "detail": "15m=SHORT_BIAS vs 4h=LONG_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
+      "severity": "warning",
+      "category": "health",
+      "title": "Signal 'btc-pump-rider+' losing streak: 5 consecutive losses",
+      "detail": "Net -0.47 USDT over last 20 trades (window losses: -0.50). Consider disabling or tuning this signal.",
       "auto_executable": false,
       "id": "steer-003"
     }
   ],
   "portfolio_health": "critical",
   "regime": {
-    "btc_15m": "SHORT_BIAS",
+    "btc_15m": "LONG_BIAS",
     "btc_4h": "LONG_BIAS",
-    "continuum": "BELOW",
+    "continuum": "ABOVE",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "POS",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
+    "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
     "linreg_alignment": 0.75,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "CALM",
-    "trend_quality": "UP"
+    "market_phase": "DECLINING",
+    "trend_quality": "STRONG_UP"
   },
-  "open_count": 1
+  "open_count": 2,
+  "deep_analysis": "BTC is in markup: 1m price 47708 sits +1.4% above EMA300 (47030), zscore STRONG_POS, wyckoff MARKUP, trend_quality STRONG_UP, 15m+4h both LONG_BIAS. Both open LONGs are on the right side of that. Caveats: volume LOW, acceleration NEGATIVE, market_phase DECLINING, and the auto_trader engine reads CHOP (long -10 / short -30) \u2014 sources disagree, so treat the long bias as real but fragile. BTC 15m flip rate is 26/24h = p95 instability (aggregate 22/24h = normal p75); direction states churn ~1h, so any direction-flavored steer must be re-tested next cycle.\n\nOpen trades: POLYX LONG +1.51% with stop 0.021295 ALREADY above entry 0.021236 (BE locked at +0.28%) \u2014 hold; TP 0.021822 = +2.76%. When +2.00% prints, the mandatory BE rule is already satisfied; at +5% (0.0223) arm the trail. ACE LONG 6min old, flat, meta_rsi 66.7 (extended end of band), 5m NEUTRAL conf 55 with slightly negative slope \u2014 thesis not yet confirmed by its own timeframe. ACE R:R is 1:1 (SL -1.5% / TP +1.5%): if it has not reached +0.40% MFE (trail-arm threshold) within ~2h, or BTC 1m closes back below EMA300 while ACE stays flat, exit early \u2014 that is exactly the never-armed chop cohort that owns 82% of 7d dollar bleed. Fresh entry today: I would take MINA LONG (pumping, RSI 57 center band) and skip ACE at 66.7.\n\nCluster: 2/2 exposure is long, opened within 21min \u2014 one BTC dump hits both. Acceptable while BTC holds above EMA300; exit condition for the cluster is BTC 1m losing EMA300 (47030) for 15-30min.",
+  "agent_timestamp": "2026-12-08T18:20:44.185717+00:00",
+  "regime_context": "LONG_BIAS but contested: 15m LONG_BIAS + 4h LONG_BIAS + continuum ABOVE (1m), STRONG_UP/MARKUP, linreg_alignment 0.75 \u2014 against auto_trader CHOP scores (long -10, short -30), LOW volume, NEGATIVE acceleration, DECLINING market_phase. Flip rate 24h: aggregate 22 (normal p75), BTC 26 (= p95 instability threshold) \u2014 the BTC 15m direction has been churning at the edge of the normal range; states survive ~1h on average. Direction source matters: regime_summary (LONG_BIAS) comes from the 15m/4h scanners; the CHOP reading is the auto_trader's own classifier \u2014 they currently disagree. Historical money: auto_trader lifetime shorts +2.54 (51.2% WR) vs longs -0.83 (33.3% WR), but 24h both sides negative (LONG 10T -0.42, SHORT 3T -0.11). Stay long only while BTC 1m holds above EMA300; the long edge is regime-conditioned, not unconditional.",
+  "pattern_alerts": "VERIFIED (PostgreSQL, run 2026-12-08 18:15Z):\n\n1. CHOP-BLEED KPI (dollar share, mfe<0.40): 7d 82.0% (42T of 58T losers; 0 NULL mfe_pct), 14d 88.4% (82/99), 30d 84.8% (187/227). Baseline 84.1/85.6/80.6 \u2014 within normal band, NOT a >=92 breach. Same-day arm rate today 62.5% (8 closes). Bleed still lives in never-armed entries but is not deteriorating. Measure = dollar share.\n\n2. Last 24h closes (13T): 5W/8L, net -$0.53. LONG 10T -0.42 (3W), SHORT 3T -0.11 (2W). Six losses are hard_max_loss LONGs with MFE<0.11 (RENDER, NEAR, DOGE, FIL, HBAR + GRASS atr_sl_hit MFE 0.07) \u2014 meta_rsi 37-67, i.e. NOT an RSI-band problem: mid-band entries died because the coin never moved. Winners (ONDO, SOL x2, BTC x2) all armed trails MFE>=0.45. WINNING side = trades entered while the coin was actually in motion; we weren't on it because we entered flat/chop ticks instead of active pumps.\n\n3. btc-pump-rider+ DEAD-SIGNAL CHECK: flag=True (hermes_constants.py:1652), 38 trades in 7d (+0.18, 27W) = live traffic, NOT stale. 24h window: 4T, 0W, -0.39, all never-armed. Steer-003 (5 consecutive losses) stands as warning only \u2014 do NOT propose disable; 7d still net positive and that call belongs to brain auditor.\n\n4. Extended-RSI LONGs losing: GRASS LONG meta_rsi 66.6 (-3.76%), BLUR LONG meta_rsi 72.7 (-4.01%). WINNING side at those prints was short/fade or no trade. Contrast: BTC SHORT at meta_rsi 45.7 lost -17.7% @10x \u2014 shorting into an ABOVE-EMA300 markup; winning side was long (BTC ran 46.4k -> 47.7k). Both errors point the same way: pick the side the tape is on, not the mean-reversion fantasy.\n\n5. pump-chain+ ALREADY KILLED 2026-12-08 16:22Z (PUMP_FLOW_PLUS_ENABLED=False, gates pump_chain_long:148) \u2014 last close 14:46Z, 0 trades post-kill. My 7d window (38T -1.12 29% WR) is entirely pre-kill = stale window, NO action, do not re-propose (matches kill-screen bars in the flag comment). warrior-sr-confirm+ 7d 2T -0.23 = small-n, monitor only."
 }
