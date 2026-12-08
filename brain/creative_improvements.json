@@ -13698,5 +13698,27 @@
     "category": "observability",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-08T04:44:04Z",
+    "run": 354,
+    "idea": "REJECTED-WITH-DATA: block LONG when |btc_trend_bias|<=0.1 (neutral BTC tape)",
+    "rationale": "30d LONG near0 n=44 net -1.09 WR 47.7% arm 43% vs mid-bias n=70 +0.73 — anti-chop thesis lookalike",
+    "expected_impact": "n/a — NOT SHIPPED",
+    "category": "entry sniper",
+    "status": "rejected",
+    "risk": "low",
+    "why_rejected": "Fisher p=0.1998; fk 3/68 7d winners; strong-bucket also negative (n=202 -0.35) so not neutral-specific; prior art #320 direction gates refuted 4x + LONG-NEUTRAL-BYPASS collision; logged so no run re-derives"
+  },
+  {
+    "date": "2026-12-08T04:44:04Z",
+    "run": 354,
+    "idea": "Per-signal rolling arm-rate tripwire (enabled signal, 7d arm-rate <40%, n>=10 → steer to prearm tuning)",
+    "rationale": "10/10 24h losers never armed; rider LONG 7d losers 11/11 never armed (avg mfe 0.020); global arm bar exists but signal-level chop-firing hides under healthy global rate",
+    "expected_impact": "detection only — no trade behavior change",
+    "category": "monitoring",
+    "status": "suggested",
+    "risk": "low",
+    "prior_art": "arm-rate-control-tower eval done 2026-11-23 (global); no per-signal producer found"
   }
 ]
