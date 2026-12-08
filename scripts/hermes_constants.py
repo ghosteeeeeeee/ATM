@@ -5578,7 +5578,7 @@ def get_token_amp_class(token):
 # Monitors BTC→HYPE→alt capital rotation and fires signals when rotation
 # patterns are detected with high confidence.
 PUMP_FLOW_ENABLED = True               # master kill-switch
-PUMP_FLOW_PLUS_ENABLED = True        # RE-ENABLED 2026-10-07 CEO — every pump is a LONG opportunity
+PUMP_FLOW_PLUS_ENABLED = False       # KILL EXECUTED 2026-12-08 (CEO 20261208T162241Z, ratified 143846Z, T 'decide and implement'): kill-screen bars met on ALL windows (14d 49T 38.8% -$1.06 | 7d 38T 28.9% -$1.59 | 30d 58T 36.2% -$1.30; EXTREME-only, n>=20, sub-50% WR); the ENTIRE 7d long deficit is this one signal (long ex-pc+ = 65.3% WR ~breakeven); gates pc+ producers (pump_chain_long:148, pump_flow_signal:276); NOT in CEO_PROTECTED/RESEARCH, commented out of NEVER_REENABLE. Expected: 7d net -$0.60 -> ~+$1.7, NS1 +0.010/T, ratio 4.07:1 -> 2.67:1. REVERT = True (one line). Recheck bar 12-15 (registry long-mix-recheck).        # RE-ENABLED 2026-10-07 CEO — every pump is a LONG opportunity
 PUMP_FLOW_MINUS_ENABLED = True        # RE-ENABLED 2026-09-22 (CEO — "every dump is a SHORT opportunity")
 PUMP_CHAIN_V4_ENABLED = False          # KILLED 2026-09-22 — pump-chain+ LONG 15.4%WR -$1.51 (24h). ALL regimes lose. NEVER_REENABLE.
 PUMP_CHAIN_V5_ENABLED = False         # KILLED 2026-10-08 CEO — 3rd re-enable FAILED. Post-Oct-7 cohort 4T 0W -$0.43 (GOAT/GRASS/BLUR/IOTA all hard_max_loss/stale/pump_exit). 30d 15T 33.3%WR -$0.41; NORMAL+HIGH 0%WR; EXTREME 45.5% barely +$0.11. All-time 68.3% bare form does NOT hold in current regime. Re-enable requires fresh backtest + CEO approval (same friction as V4). V5_SHORT stays True (regime-routed, near breakeven).

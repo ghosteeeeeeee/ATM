@@ -96,6 +96,25 @@ for r in cur.fetchall():
 conn.close()
 ```
 
+```python
+# Direction mix — REPORT-ONLY (CEO 20261208T162241Z: never a gate, no target)
+cur.execute("""
+    SELECT direction, COUNT(*),
+           ROUND(100.0*SUM(CASE WHEN pnl_usdt>0 THEN 1 ELSE 0 END)/COUNT(*),0) AS wr,
+           ROUND(SUM(pnl_usdt) - SUM(CASE WHEN fees LIKE '{%' THEN (fees::json->>'fee_total')::numeric ELSE 0 END),2) AS net
+    FROM trades
+    WHERE close_time > NOW() - INTERVAL '7 days' AND status = 'closed'
+    GROUP BY direction ORDER BY 2 DESC
+""")
+rows = cur.fetchall()
+lr = next((r[1] for r in rows if r[0]=='LONG'), 0); sr = next((r[1] for r in rows if r[0]=='SHORT'), 0)
+print(f"\n7d direction mix (report-only, no target): LONG {lr} : SHORT {sr}" +
+      (f" = {lr/sr:.1f}:1" if sr else ""))
+for r in rows:
+    print(r)
+conn.close()
+```
+
 ## Step 3: Diagnose
 
 Answer these:

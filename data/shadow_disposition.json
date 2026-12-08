@@ -7,7 +7,7 @@
   "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
   "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
  ],
- "updated": "2026-12-08T15:20:00Z",
+ "updated": "2026-12-08T16:45:00Z",
  "entries": [
   {
    "id": "flip-contrarian-pc",
@@ -2672,7 +2672,7 @@
    "id": "winner-side-protection-review",
    "stream": "pump-chain family + ai-trader-pending as the only live positive-payoff carriers (weight protection, NOT cuts)",
    "kind": "eval",
-   "disposition": "EVAL | PROTECTION CONDITION FLIPPED \u2014 KILL RATIFIED 2026-12-08 (CEO 20261208T143846Z Q3): pc+ protection required 14d net>=0; verified 14d 49T 38.8% -$1.06 / 7d 38T -$1.51 / 30d 58T 36.2% -$1.30 \u2014 ALL THREE windows fail. Kill-screen bars all met (sub-50%WR, n>=20, net<0, all-regime-negative; 30+ hourly re-affirms; captain concurs; NOT in CEO_PROTECTED). All-time dissent logged: 28/100 top trades +$14.87, last top-100 win closed 2026-10-15 = two-month decay. Expected +$0.22/day (7d bleed). PENDING T ACK (one-line disable, one-line revert) per verdict table owner='CEO (T ack)'.",
+   "disposition": "EVAL | PROTECTION CONDITION FLIPPED \u2014 KILL RATIFIED 2026-12-08 (CEO 20261208T143846Z Q3): pc+ protection required 14d net>=0; verified 14d 49T 38.8% -$1.06 / 7d 38T -$1.51 / 30d 58T 36.2% -$1.30 \u2014 ALL THREE windows fail. Kill-screen bars all met (sub-50%WR, n>=20, net<0, all-regime-negative; 30+ hourly re-affirms; captain concurs; NOT in CEO_PROTECTED). All-time dissent logged: 28/100 top trades +$14.87, last top-100 win closed 2026-10-15 = two-month decay. Expected +$0.22/day (7d bleed). PENDING T ACK (one-line disable, one-line revert) per verdict table owner='CEO (T ack)'. | KILL EXECUTED 2026-12-08T16:3x (CEO 20261208T162241Z 'decide and implement', T directive): PUMP_FLOW_PLUS_ENABLED=False at constants:5581 (gates both pc+ producers; pc- untouched); measured impact 7d net -0.60 -> ~+1.7, NS1 -0.0044 -> +0.010/T, fill ratio 4.07:1 -> 2.67:1; REVERT = True one line. Attribution: the ENTIRE 7d long deficit is this one signal (long ex-pc+ 65.3% WR ~breakeven); birth census refuted birth/admission bias (born 1.20:1, gates block LONGs harder 74.3% vs 58.2%); compaction is the only short-withholding layer (40.3% vs 23.6%). Direction rulings: short-unblock REJECTED (0/6 gates clear bars), long-gating REJECTED (ex-pc+ bleed = -$0.02/day), fill-ratio teeth REJECTED (KPI never existed \u2014 report-only line added to auto_1hr).",
    "status": "done",
    "started": "2026-11-22",
    "deadline": "2026-12-06T00:00:00Z",
@@ -3317,7 +3317,8 @@
     "adverse_selection": "At 0.10%: FILLED cohort n=237 gross -3.27 WR 48.1%; MISSED cohort n=276 gross +3.39 WR 59.4%. Maker fills exactly the trades that retrace through the limit = the worse half. This is the hidden cost the 2026-10-29 fee-lever idea never priced.",
     "verdict": "Blanket maker REJECTED (book stays NET-NEGATIVE under every offset; fill-walk bars already failed on 11-26: fill 79.2% < 80%, fk 25.8% > 20%). Optimum frontier sits at 0.05-0.10% offset (NET -1.70/-1.31 vs taker -6.41 = +4.7..5.1/30d saved) but that is a FEE MITIGATION, not an edge \u2014 and the short-only pilot (this entry) remains the only defensible scope since SHORT fill is 71.7% vs LONG 31.9% at 0.10%.",
     "relation_to_fill_walk": "extends amplify-maker-entry-fill-walk (done 11-28, zero-offset proxy, fill 79.2%, NET_cf +0.263/14d collapsed from +1.62). Zero-offset has no price improvement; this sweep prices the improvement/fill frontier. Same-sign conclusion: maker is marginal."
-   }
+   },
+   "disposition": "GO (money-path sign-off) 2026-12-08 (CEO 20261208T162241Z ruling2, T 'decide and implement') \u2014 SHORT scope ONLY, offset 0.05% (NOT 0.10: #348 adverse selection filled -3.27 vs missed +3.39), LONG stays taker; bars met: fill 93.6%>=80, NET_cf +0.705/30d, fk 8.1%<20, halves same-sign; full-book stays closed (3/7 fail), LONG-only rejected (fill 59.4%, fk 46%). Implementation = new MAKER_SHORT_ENTRY_ENABLED flag on decider ALO path (:3381), revert = flag False; read 12-12 per original bar."
   },
   {
    "id": "zscore-long-gate-deadcode",
@@ -3705,6 +3706,19 @@
    "threshold": "RE-READ 2027-01-31 (~50d pace to n>=10): disable/narrow the bull override for pump-chain+ LONG ONLY IF ALL: (i) override-admitted trades (detect rsi_14>=70) n>=10; (ii) net pnl_usdt < 0; (iii) winners blocked = 0 (impact-on-winners limb); (iv) 7d/14d same-sign negative. Units: pnl_usdt only.",
    "default_action": "NO CHANGE \u2014 override stays if any limb unmet at read",
    "measurement": "PG: signal LIKE 'pump-chain+%' AND (_signal_metadata->>'rsi_14')::float >= 70; verify override eligibility via continuum.db BTC state_score>80 AND zscore_tier='STRONG_POS' at open_time (see audit #353 method)"
+  },
+  {
+   "id": "long-mix-recheck",
+   "kind": "eval",
+   "disposition": "RECHECK",
+   "status": "open",
+   "started": "2026-12-08",
+   "deadline": "2026-12-15T00:00:00Z",
+   "owner": "CEO",
+   "stream": "direction-mix post-pc+-kill recheck (pre-registered so the question closes either way)",
+   "threshold": "At 12-15 (7d post-kill): IF LONG:SHORT fills still >=3:1 AND long-ex-pc+ net < -$0.50/7d -> open a scoped EXTREME-long dampen (shadow-first, per that bar's own terms); OTHERWISE close the direction question permanently (direction mix = downstream of expectancy).",
+   "default_action": "no direction gate change before then (CEO 20261208T162241Z: a fill-ratio gate does not exist and will not be built on a symptom)",
+   "evidence": "CEO 20261208T162241Z decision table row4; baseline at kill: ratio 4.07:1 -> expected 2.67:1, long ex-pc+ -$0.15/7d"
   }
  ],
  "updated_at": "2026-12-06T20:56:34Z",
