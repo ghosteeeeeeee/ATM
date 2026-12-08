@@ -42523,3 +42523,36 @@ BY: auto_1hr
 - btc-pump-rider+ boost inert at 1.28 (combo_weights precedence) — weight meaning unresolved pending CEO ownership ruling
 - 7d -$0.31 / 14d -$1.99
 BY: auto_1hr
+
+## [2026-12-08 04:00] Hourly Analysis
+
+**Trades:** 0 closed last hour — 1 open
+**PnL NET:** hour $0.00 | 24h **-$0.85** (n=14, WR 28.6%, gross -$0.69, fees $0.16, payoff 0.76) | 7d -$0.43 (153T, WR 54.9%) | 14d -$1.99 (266T, WR 58.3%)
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- **Storm:** no gate — window-min -0.66% / at-run +0.25% (both inside ±1.5%)
+- **Arm rate:** unarmed 9/14 = 64.3% < 70% → no chop flag; unarmed WR 0.0% net -$1.07 vs armed 5T 80% +$0.21
+- **Entry quality:** winners' entry_excursion metadata n=0 (unavailable); 0T hour
+- **SL behavior:** atr_sl_hit 1/14 = 7.1% << 40% bar; tpsl fix deployed → no CEO alert; top reason hard_max_loss 6/14 = 42.9% net -$0.67 (leverage-sized, expected)
+- **Signal quality 24h net:** btc-pump-rider+ 6T 16.7% -$0.53 (worst); warrior-sr-confirm+ 2T 0% -$0.25 (n<3); pump-chain+ 2T 50% -$0.09; bb-squeeze+ 1T -$0.03; jup_yolo_mirrored 3T 66.7% +$0.05
+- **Hour trigger:** 0T → no 0%-WR-3+ kill trigger
+- **Frequency:** 0/hr — no overtrading
+- **Signal inversion:** 0 mismatches (24h)
+- **Boost:** 0 taken — no signal meets all four bars (all 24h nets negative)
+- **Boost-revert eval:** **btc-pump-rider+ post-1.5 (12-06 04:00) n=19 (>=10) WR 52.6% (<=55) net -$0.75 (<=0) — both signal limbs MET, but other-LONG control 34T 44.1% -$0.50 fell too = tape → control limb FAILS → KEEP (report, do not revert)**; atr-trend- post 11-25 n=21 WR 71.4% > 55 limb fails → KEEP; pump-chain+ already decayed 1.4→1.2 on 12-06 → kill rec firm
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ arm=66.2% n=74 armed_net=+2.92; atr-trend- arm=60.8% n=74 +1.80; bb-squeeze+ arm=82.1% n=28 +0.57 — collect only, no boost
+- **Kill policy:** pump-chain+ 14d 50T 42.0% net -$0.85, single regime EXTREME = all-regime loser (n≥20) → kill rec re-affirmed to CEO kanban, disable only after CEO approval
+- Streak: 22 -0.13, 23 -0.12, 00/01 0T, 02 -0.09 → no 3 consecutive calendar hours negative (3 of last 3 trade-hours negative, watch); regime 48h EXTREME 37T 45.9% -$1.12 / HIGH 18T 50.0% -$0.08 = NOT NEUTRAL → no size action (already 0.25x)
+
+**SIDE-FIND carried (MED-HIGH, ownership CEO-owed):** static boost/revert writes INERT for `btc-pump-rider+` — `signal_compactor._get_source_weight` returns 1.28 from `combo_weights.json` (checked first) vs static 1.5; 63/67 combos diverge; precedence NOT changed (blast radius = live scoring for 67 combos).
+
+**Open Questions:**
+- 24h net -$0.85 (n=14, WR 28.6%, payoff 0.76) — weak 24h KPI; 3 consecutive negative trade-hours (22/23/02)
+- size-reduce 0.25x (file truth, R2-TIER R1 -50.5%)
+- pump-chain+ kill rec awaiting CEO — basis 14d 50T 42.0% net -$0.85 (all-regime loser)
+- btc-pump-rider+ boost inert at 1.28 (combo_weights precedence) — weight meaning unresolved pending CEO ownership ruling; revert blocked by falling LONG tape
+- 7d -$0.43 / 14d -$1.99
+BY: auto_1hr
