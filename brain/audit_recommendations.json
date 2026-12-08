@@ -1,218 +1,216 @@
 {
-  "timestamp": "2026-12-07T20:55:00Z",
-  "run": 352,
+  "timestamp": "2026-12-08T00:50:00Z",
+  "run": 353,
   "session_brain_stats": {
-    "queries": 9,
-    "hits": 45,
-    "cited": 3,
-    "quality": "degraded (youtube-flood, rebuild owed ~20 runs MED — re-raised)"
+    "queries_run": 9,
+    "queries_with_hits": 9,
+    "cited": 4,
+    "quality_note": "relevance mediocre (0.79-1.33 L2); youtube-transcript flood carried ~20 runs — rebuild owed"
   },
   "questions_asked": [
     {
-      "question": "what did we say about hotset pin approved trial flip",
+      "question": "what did we say about pump-chain bull override RSI max bypass",
       "results_found": 5,
-      "cited": false,
-      "note": "all youtube-flood noise; real prior art = disposition evidence (CEO 20261116 ruling + lead D2 result-3)"
+      "cited": true
     },
     {
-      "question": "have we tried mfe giveback wider stop for armed losers",
-      "results_found": 5,
-      "cited": false,
-      "note": "noise; prior art from disposition itself (position_manager.py MFE_EXIT_SIGNALS, CEO 11-21 four-trade ruling)"
-    },
-    {
-      "question": "kill line enforce r2v2 what happened",
-      "results_found": 5,
-      "cited": false,
-      "citation_weak": [
-        "risk-budget decision",
-        "2026-10-21",
-        "kill chain / filter accumulation"
-      ]
-    },
-    {
-      "question": "pump-chain+ kill ratify losing streak",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "what did we say about never-armed chop entries arm rate",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "atr-trend scoped keep NORMAL regime starvation",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "fee negative book maker order type fee lever",
-      "results_found": 5,
-      "cited": true,
-      "citation": [
-        "Build New Linear Regression Signal",
-        "2026-10-29",
-        "Found the fee lever: entry path hardcodes order_type=Market taker 0.09% RT, maker 0.03% RT unwired"
-      ]
-    },
-    {
-      "question": "pump-chain+ decay kill criteria WR threshold pre-registered",
+      "question": "have we tried removing the pump-chain RSI bull override",
       "results_found": 3,
-      "cited": true,
-      "citation": [
-        "hall of shame",
-        "2026-10-11",
-        "pump-chain 7d losing streak — blocking hours is not the option"
-      ]
+      "cited": true
     },
     {
-      "question": "wrong side trades chop not wrong side arm rate lesson",
+      "question": "what did we say about unarmed never-armed chop cohort prearm",
       "results_found": 5,
-      "cited": true,
-      "citation": [
-        "we need a new pump-chain",
-        "2026-10-08",
-        "execution timing 32.7% WR under 2min age; v6 min-age guard"
-      ]
+      "cited": false
+    },
+    {
+      "question": "jup_yolo_mirrored short losses pattern",
+      "results_found": 5,
+      "cited": false
+    },
+    {
+      "question": "what did we say about warrior-sr-confirm losses",
+      "results_found": 5,
+      "cited": false
+    },
+    {
+      "question": "pump chain long overbought RSI override admitted losers",
+      "results_found": 4,
+      "cited": true
+    },
+    {
+      "question": "bull override RSI 70 to 75 pump chain entry quality decision",
+      "results_found": 4,
+      "cited": true
+    },
+    {
+      "question": "chop protocol timeframe disagreement no fresh entries rule",
+      "results_found": 4,
+      "cited": false
+    },
+    {
+      "question": "never armed trades no momentum arm rate fix prearm",
+      "results_found": 4,
+      "cited": false
     }
   ],
   "steers_dispositioned": [
     {
       "id": "steer-001",
-      "severity": "urgent",
-      "verdict": "VERIFIED — 24h 12T 33.3% net -0.84; 7 of 11 losers never armed (MFE<0.40) = chop cohort, not wrong-side. 7d never-armed bleeds: pump-chain+ -1.72 / jup -1.01 / rider -0.93. Owner = prearm + exitstack (due 12-12). No new gate (#261 anatomy: entry features don't predict never-armed bleed)."
+      "verdict": "VERIFIED — chop cohort not wrong-side: 7d armed 102T 80.4% +$6.69 vs unarmed 53T 11.3% -$5.25; 13/16 recent losses never armed (MFE<0.40). Owner: prearm-20m shadow (due 12-12) + exitstack leg2 (12-12). No new gate.",
+      "action": "report-only"
     },
     {
       "id": "steer-002",
-      "severity": "info",
-      "verdict": "ACKNOWLEDGED — BTC 15m SHORT_BIAS vs 4h LONG_BIAS disagree = chop protocol (no fresh directional entries until a side sustains 15-30m WITH volume). NOTE adherence gap: HBAR warrior-sr-confirm+ LONG opened 20:07Z during the disagreement (bracketed, conf 49.5, n=1, size 0.25x) — monitor only, regime gates already exist and time/regime blocks are banned by rule; warrior 14d n=5 = noise."
+      "verdict": "ACK — btc-pump-rider+ 7d 37T 73% +$0.38 net positive; 3-loss streak = never-armed chop entries (DOGE/FIL hard_max_loss). Keep signal; skip while BTC BELOW EMA300 (fade guard already shadow, amplify-rider-fade-threshold-walk NO-FLIP 11-22).",
+      "action": "monitor"
+    },
+    {
+      "id": "steer-003",
+      "verdict": "ACK — 15m SHORT vs 4h LONG disagree = chop protocol: no fresh directional entries until a side sustains 15-30m with volume; trail-family first; size 0.25x file truth.",
+      "action": "adhere"
+    }
+  ],
+  "watchdog_rec_dispositioned": [
+    {
+      "rec": "pump-chain+ RSI>=70 gate bypass path audit",
+      "verdict": "DONE — NOT a bypass. Gate enforced live (GRASS blocked RSI=73.3, 5788 block lines); 6/6 30d rsi>=70 trades came through the DESIGNED bull override (score>80 STRONG_POS verified vs continuum.db). Band 70-75: 6T 0W -$0.40/30d. n<20 -> monitor registered pc-rsi-override-leak (deadline 2027-01-31).",
+      "action": "monitor registered"
+    },
+    {
+      "rec": "warrior-sr-confirm+ 0/4",
+      "verdict": "WATCH — n=4, all never-armed stalls, no kill",
+      "action": "monitor"
+    },
+    {
+      "rec": "btc-pump-rider+ only while BTC pumps",
+      "verdict": "chop protocol covers it; fade guard exists shadow-only",
+      "action": "adhere"
     }
   ],
   "trade_summary_24h": {
-    "n": 12,
-    "wr": 33.3,
-    "gross": -0.7,
-    "fees": 0.14,
-    "net": -0.84,
-    "losers": 7,
-    "losers_never_armed": 6,
-    "winners": 4,
-    "loser_detail": "6/7 losers MFE 0.085-0.28 (never armed chop class); 1 armed (FARTCOIN mfe 0.73 gave back via atr_sl_hit -0.05)",
-    "windows_full_net_of_fee": {
-      "24h": "12T 33.3% gross -0.70 fees 0.14 NET -0.84",
-      "7d": "158T 58.2% gross +1.87 fees 1.69 NET +0.18 (GREEN)",
-      "14d": "265T 59.2% gross +1.05 fees 2.89 NET -1.84",
-      "30d": "520T 53.5% gross -0.68 fees 6.62 NET -7.30"
+    "n": 15,
+    "wr": 26.7,
+    "gross": -0.92,
+    "fees": 0.17,
+    "net": -1.09,
+    "by_signal": "pump-chain+ 4T -$0.27 · rider 5T -$0.24 · warrior 2T -$0.23 · jup 3T -$0.16 · bb-squeeze 1T -$0.02 (all LONG except jup short)",
+    "windows_net": {
+      "24h": -1.09,
+      "7d": -0.22,
+      "14d": -2.11,
+      "30d": -7.55
     },
-    "armed_vs_never_net": {
-      "7d": "armed 106T 81.1% +5.80 vs never 52T 11.5% -5.62",
-      "14d": "armed 166T 84.9% +8.27 vs never 99T 16.2% -10.10"
+    "windows_gross": {
+      "24h": -0.92,
+      "7d": 1.44,
+      "14d": 0.78,
+      "30d": -0.9
     },
-    "chop_bleed_pct_of_loss_dollars": {
-      "7d": 85.3,
-      "14d": 89.2,
-      "30d": 85.4,
-      "gate": 92,
-      "verdict": "ALL BELOW 92 = baseline, no escalation"
-    },
-    "arm_tripwire_7d": {
-      "LONG": 66.7,
-      "SHORT": 69.2,
-      "verdict": "NOT met (LONG not <50, SHORT not >55)"
-    },
-    "rr_7d": {
-      "avg_win": 0.0877,
-      "avg_loss": -0.105,
-      "ratio": 1.2
-    }
+    "armed_vs_unarmed_7d": "armed 102T 80.4% +$6.69 vs unarmed 53T 11.3% -$5.25",
+    "regime_7d": "NORMAL 19T 78.9% +$1.47 · EXTREME 105T 54.3% +$0.42 · HIGH 31T 51.6% -$0.45"
   },
   "shadow_analysis": {
-    "contrarian": "JOIN RE-RAN 20:30Z (mandate): overall flip 46.4% n=4851 (W2241/L2592/S18) = blanket flip LOSES, DO-NOT holds. pc- 59.4% (101/69) — review pre-reg due 12-09, do NOT act early; tape-split MANDATORY (BELOW 68.6% n=102 drives vs AT 40.8%), het chi2 p=0.013 = per-token. rider ~46% overall but token het chi2 p=1.2e-56 = per-token only, never blanket.",
-    "oscillator": "FROZEN + archived (data/archive/oscillator_shadow.json.fossil-20261027) — no answerable question",
-    "wyckoff": "RETIRED — file gone (data/wyckoff_shadow.jsonl absent), consistent with prior disposition",
-    "floor_admit": "route CLOSED/NULL (p=0.969 at #348) — collector still writing (3.4MB, 20:22Z) harmless, no action",
-    "rr_shadow": "ORPHANED (no producer) — do not cite",
-    "shadow_trader_2032Z": "202,311 signals — pm_trail +33,194 vs hard_max -44,142 vs rr -14,101 = TRAIL-OR-NOTHING; all top-10 gates avg-negative (best block PUMP-CHAIN-RSI-MAX-LONG 1453, would_win 37%, avg -0.21) = every gate earning keep. Exit A/B: trail_arm_timeout n=2224 WR 52.7% total -285 = 3rd-worst ride family (feed to prearm 12-12).",
-    "win_capture": "STILL MISSING (data/win_capture_shadow.jsonl absent) — 5th+ flag, producer never shipped",
-    "overall": "3/6 usable: contrarian (join re-ran by me), shadow_trader, kill_line. floor frozen-NULL, osc archived, wyckoff retired, rr orphaned, win_capture missing."
+    "contrarian": "JOIN RE-RAN 00:31Z (mandate) — overall flip 46.6% n=4873 = blanket DO-NOT; pc- 59.4% (101W/69L) tape-split MANDATORY: BELOW 68.6% n=102 vs AT 40.8%, het p=0.013 → re-promote review due 12-09, do NOT act early; rider het p=5.4e-56 = per-token only, never blanket",
+    "oscillator": "FROZEN + ARCHIVED 2026-10-27 (fossil) — pre-live evidence only, none",
+    "wyckoff": "PENDING JOIN (345 rows, no outcome column) — none",
+    "floor_admit": "join shipped 10-25 — floor_only 47.9% vs always_admit 38.4%, fisher p=0.138 directional not significant (last read); no new data this run",
+    "rr_shadow": "ORPHANED (no producer, 24d stale) — do not cite",
+    "shadow_trader": "report 00:31Z: exit A/B pm_trail +$33,344 n=85,109 vs hard_max -$44,712 n=46,855 = TRAIL-OR-NOTHING; every top-10 gate avg-negative = earning keep (PUMP-CHAIN-RSI-MAX-LONG would_win 37% avg -$0.21, BTC-CRASH 44% -$0.19, COMBO-STALE 47% -$0.17); HML worst-sources all n<50 noise",
+    "arm_addon": "NEW PRODUCER brain/analysis/arm_addon_cf.py (STEP 0, overdue1d): 30d armed 266T, +0.40 fill n=243 net +$0.94 / +0.50 +$0.47 / +0.60 +$0.15, same-sign 7/14/30 (+0.71/+0.67/+0.94 at +0.40), worst -$0.03, no flip before +0.50 → bar (ii) currently FAIL (<+$2.00/30d), read at 12-14",
+    "overall": "usable = contrarian join + floor join + shadow_trader + arm_addon (new); dead = oscillator/wyckoff/rr; win_capture join has NO producer (ad-hoc script, 4d stale) — MED-HIGH side-find, blocks clean 12-19 read"
   },
   "drift_findings": [
     {
-      "finding": "combo/static weight divergence (#348) — auto_1hr BOOST/REVERT writes inert for 63/67 combo sources",
-      "status": "carried, CEO-owed ownership; pump-chain+ pin 1.2 verified live this run"
+      "finding": "watchdog 'RSI gate bypass' steer was a false alarm — gate enforced, designed bull override admits the band",
+      "impact": "0 config change; monitor registered; saves a wrong kill of a working gate",
+      "severity": "info"
     },
     {
-      "finding": "session_brain youtube-flood degradation (~20 runs)",
-      "status": "MED carried, rebuild owed"
+      "finding": "arm-addon STEP 0 producer was overdue (due 12-07, disposition default CLOSE without it)",
+      "impact": "shipped this run; 12-14 read now possible",
+      "severity": "fixed"
     },
     {
-      "finding": "#351 packet 30d net '-6.46' does not equal its own gross-fees (-0.67-6.61=-7.28); fresh measure -7.30",
-      "status": "LOW side-find, method drift across packets — creative #2 this run"
-    },
-    {
-      "finding": "win_capture_shadow producer missing since 11-25",
-      "status": "re-flagged (5th+), owner must ship or close stream"
+      "finding": "win_capture_join.json has no producer script in repo (ad-hoc, stale since 12-04) — same class as contrarian join",
+      "impact": "12-19 win-capture read at risk of stale data",
+      "severity": "MED-HIGH"
     }
   ],
   "recurring_problems": [
-    "never-armed chop cohort owns every bleeding window (7/11 24h losers, 85-89% of loss dollars) — fix stack prearm+exitstack registered 12-12, NO new gate (#261, #326, #327 all measured-and-rejected)",
-    "session_brain query noise from youtube transcripts — 9 queries, only 3 citable"
+    "session_brain youtube-flood quality degradation (~20 runs, rebuild owed)",
+    "combo/static weight divergence — auto_1hr boost writes inert (63/67), CEO-owed",
+    "unarmed chop cohort bleed (7d -$5.25) — owners prearm 12-12 + exitstack 12-12"
   ],
   "missing_implementations": [
-    "prearm 20m + exitstack leg2 (due 12-12) — the standing never-armed fix; not yet built (expected)",
-    "win_capture_shadow producer — registered, never shipped"
+    "win_capture join producer (log-tag live, join ad-hoc/stale)",
+    "BE-lock executor for auto_executable profit_lock steers (carried #344)"
   ],
   "creative_improvements": [
-    "packet net-arithmetic self-assert (net == gross - fees) — see creative log",
-    "chop-protocol adherence counter (entries opened while 15m/4h disagree) — see creative log"
-  ],
-  "config_changes_applied": [],
-  "changes_from_last_run": {
-    "verdict": "ALL PASS",
-    "checks": [
-      "pc pin 1.2 live in combo_weights.json",
-      "atr-trend scoped-keep holding: 0 trades since 12-05 17:07Z; 3d tape = EXTREME 55 / HIGH 13 / 0 NORMAL (starvation watch day-3)",
-      "watchdog hedge-fix holding (no false streak steer from hedge legs)",
-      "constants EMPTY git diff, CEO_PROTECTED 16 keys present, session lock ABSENT, size-reduce 0.25x file truth",
-      "0 Tracebacks in pipeline.log, recovery_replay rc=0, checkpoint registry 0 pending",
-      "contrarian join re-ran by me 20:30Z (mandate), shadow_trader 20:32Z"
-    ]
-  },
-  "kill_screen": [
     {
-      "signal": "pump-chain+",
-      "verdict": "standing KILL REC re-affirmed — 14d 50T 42.0% gross -0.34 net -0.57 / 30d 57T 36.8% -0.57, all-regime loser n>=20, single regime EXTREME, top never-armed feeder 7d -1.72. Captain concurs. CEO RATIFY owed (standing since 12-04). Prior art: [hall of shame 2026-10-11] 'blocking hours is not the option' + pre-registered decay-kill criteria (weight decay 1.4->1.2 shipped #348)."
+      "date": "2026-12-08T00:50:00Z",
+      "idea": "arm_addon_cf producer + first read: add-on EV decays monotonically with later fill (+0.94/+0.47/+0.15 at +0.40/+0.50/+0.60) — the top-up edge lives in the first 10bp past arm",
+      "rationale": "STEP 0 overdue since 12-07; walk re-derives 10-22 fill-at-arm prior on current book in pnl_usdt units",
+      "expected_impact": "informs 12-14 bar (ii) read; currently NO-SHIP (+0.94 < +2.00)",
+      "category": "measurement",
+      "status": "shipped",
+      "risk": "low"
     },
     {
-      "signal": "bb-squeeze+",
-      "verdict": "monitor only (14d 12T 50.0% +0.34 net-positive)"
+      "date": "2026-12-08T00:50:00Z",
+      "idea": "units-landmine sibling: trades.trailing_activation stores the arm THRESHOLD (0.004), not a price — any CF treating it as a price produces absurd numbers (arm_stamp variant printed +$6.9e8 before removal)",
+      "rationale": "#193 units landmine class; caught in producer self-review same-run",
+      "expected_impact": "prevents future bogus CF walks",
+      "category": "data-quality",
+      "status": "shipped",
+      "risk": "low"
+    },
+    {
+      "date": "2026-12-08T00:50:00Z",
+      "idea": "gate-earned KPI: track per-gate shadow would_win% + avg_pnl rolling — gates with would_win>50 and avg_pnl>0 are candidates for re-tuning, gates like PUMP-CHAIN-RSI-MAX (37%/-0.21) are proven keepers",
+      "rationale": "shadow_trader report already computes it; promoting to standing KPI makes 'earning keep' verifiable per run instead of re-derived",
+      "expected_impact": "audit speed, kill-screen discipline",
+      "category": "observability",
+      "status": "suggested",
+      "risk": "low"
     }
   ],
+  "config_changes_applied": [],
+  "changes_from_last_run": [
+    {
+      "change": "#352: 0 config changes; 2 dispositions served early (mfe-giveback EXTEND 12-15, hotset-pin EXTEND 12-14)",
+      "verified": "HOLDING — both entries show new deadlines; constants EMPTY git diff; PINNED pump-chain+ 1.2 live; combo 1.2; size 0.25x file truth; atr-trend 0 trades since 12-05; hedge-fix holding (0 hedge steers); registry 0 pending; recovery selfcheck rc=0; 0 Tracebacks in pipeline.log"
+    },
+    {
+      "change": "#349/#348: pc+ weight decay 1.4->1.2 + pin",
+      "verified": "HOLDING — PINNED_COMBO_WEIGHTS {'pump-chain+': 1.2}, combo_weights 1.2; monitor-2 due 12-10"
+    }
+  ],
+  "kill_screen": {
+    "new": 0,
+    "standing": "pump-chain+ LONG full-kill rec RE-AFFIRMED (14d 50T 42.0% gross -$0.34, 7d 40T 35.0% -$0.86, all-regime loser n>=20) — CEO RATIFY owed, unchanged",
+    "not_killed": "bb-squeeze+ LONG (owned by 12-19 reband monitor) · warrior-sr-confirm+ 0/4 n=4 watch only"
+  },
   "amplify": {
-    "formal_weekly": "ran today #349 00:58Z — light screen only this run",
-    "fresh_30d_net_cells_n10": [
-      "jup|NORMAL|LONG 12T +0.52 (claimed: feevictim 12-15 + jup-clonehunt 12-12)",
-      "rider|EXTREME|LONG 49T +0.75 (VALIDATED, clone-hunt open 12-14)",
-      "atr-trend+|NORMAL|LONG 11T +0.10 (below materiality, watch due 12-15)",
-      "ai-trader-pending|NORMAL|SHORT 27T +0.56 (CEO domain, 2 prior NO-SHIPs)"
-    ],
-    "early_tier": "ai-trader-auto|EXTREME|SHORT 7T net +1.01 (same CEO-domain cell seen #346/#347)",
-    "new_proposals": 0,
-    "why_not": "all n>=10 net>0 cells claimed/owned/CEO/below materiality; early tier CEO-domain",
-    "flip_kpi": "0 shadow->live conversions this week (stated)"
+    "type": "light (formal weekly ran #349 on Mon 12-07)",
+    "ranked_30d_n10_net0": "rider|EXTREME|LONG 49T +1.36 VALIDATED (clone-hunt 12-14) · atp|NORMAL|SHORT 27T +1.00 FORBIDDEN (2 prior NO-SHIPs) · jup|NORMAL|LONG 12T +0.79 owned 12-23 · atr-trend+|NORMAL|LONG 11T +0.21 owned 12-15 · atr-trend-|NORMAL|SHORT 24T +0.15 owned 12-10 · bb-squeeze+|HIGH|LONG 19T +0.10 (net/trade $0.005 < $0.0186 bar) · jup|NORMAL|SHORT 14T +0.09 fee-negative · jup|HIGH|LONG 15T +0.04 trivial",
+    "early_tier_n5_9": "ai-trader-auto SHORT 8T +2.02 CEO-domain all-BTC · continuum-trend+ 6T +0.10 · continuation+ 8T +0.06 trivial",
+    "emitted": 0,
+    "why_not": "every n>=10 net>0 cell is claimed/owned/forbidden or below materiality; early tier below bar or CEO-domain; no cell cleared this run",
+    "flip_kpi": "0 shadow->live this week (stated; last met #321)"
   },
   "dispositions_served_early": [
-    "amplify-mfe-giveback-armed-lossers-scope: bar (i) FAIL (loss-engine n=10@30d <15, not growing) -> NO-SHIP + EXTEND 12-15",
-    "hotset-pin-approved-shadow: bar post-enable unmeasurable (pin never enabled) -> EXTEND 12-14, CEO trial-flip owed 2 weeks"
+    "12-08 pair (hotset-pin, mfe-giveback) already served by #352 — verified holding",
+    "arm-addon STEP 0 producer SHIPPED (was due 12-07) — entry updated with first-read numbers"
   ],
   "next_actions": [
-    "12-08: hotset-pin + mfe-giveback SERVED EARLY this run",
-    "12-09: pcfade re-promote (tape-split MANDATORY, BELOW vs AT) + double-fire cap",
-    "12-10: pc-weight-2 monitor + atrtrend-extreme + jup-arm",
-    "12-11: grind-exempt",
-    "12-12: prearm-20m + jup-clonehunt + exitstack leg2 + maker short-only (Flip-KPI candidates)",
-    "12-13: be-arm-peak + exit-flip",
-    "12-15: feevictim rescore + mfe-giveback re-measure + atp-normal-long",
-    "CEO owed: pump-chain+ kill RATIFY · hotset-pin trial flip · kill-line r2v2 enforce ruling · combo/static divergence · maker-path GO · slippage BUILD"
+    "12-09: pcfade re-promote review (tape-split mandatory) + double-fire cap read",
+    "12-10: pc-plus-weight-monitor-2 + atr-trend-minus-extreme-cell-read + jup-trail-atr-arm-shadow",
+    "12-11: grind-breakout-short-knife-exempt",
+    "12-12: prearm-20m + jup-long clonehunt + exitstack leg2 size read + maker short-only pilot",
+    "12-13: be-arm-peak structural read + atr-trend exit-flip",
+    "12-14: arm-addon STEP 1 bars read + hotset-pin re-read + rider-extreme clonehunt",
+    "REBUILD session_brain index (youtube flood, ~20 runs)",
+    "win_capture join producer rebuild before 12-19"
   ]
 }

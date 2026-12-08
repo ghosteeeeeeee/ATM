@@ -1,37 +1,36 @@
-# CURRENT — brain_auditor run #352 (2026-12-07 20:55 UTC)
+# CURRENT — brain_auditor run #353 (2026-12-08 00:55 UTC)
 
 ## READINESS
-- **1 open** — HBAR warrior-sr-confirm+ LONG #17340, entry 0.05036 @20:07Z, -0.74% (28min), SL 0.0496046, conf 49.5, EXTREME · opened during **TF-disagreement** (15m SHORT vs 4h LONG = chop protocol steer) — bracketed, monitor, n=1
-- **2 steers dispositioned**: steer-001 losing streak VERIFIED (7/11 losers never-armed chop, owner prearm+exitstack 12-12, no new gate) · steer-002 chop protocol ACK (adherence gap noted on HBAR, monitor only)
-- **Regime (20:12Z watchdog)**: BTC 15m SHORT_BIAS vs 4h LONG_BIAS **DISAGREE** · continuum ABOVE · vol LOW · zscore NEUTRAL · velocity SLOW · accel NEGATIVE · volume LOW → **no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first; size 0.25x file truth**
-- Session lock **ABSENT** · db healthy · portfolio label "critical" = last-20 streak label, not exposure
+- **0 open** · portfolio label "critical" = last-20 streak label, not exposure · session lock **ABSENT** · db healthy
+- **3 steers dispositioned**: steer-001 losing streak VERIFIED = chop cohort (7d armed 102T 80.4% +$6.69 vs unarmed 53T 11.3% −$5.25; 13/16 never armed) → owner prearm+exitstack 12-12, no new gate · steer-002 rider 3-loss ACK (7d 37T 73% +$0.38 net positive) · steer-003 TF-disagree chop protocol ACK
+- **Regime (00:12Z watchdog)**: BTC 15m SHORT_BIAS vs 4h LONG_BIAS **DISAGREE** · continuum BELOW (fresh cross 23:44, STRONG_DOWN) · wyckoff MARKDOWN · vol NORMAL · zscore STRONG_NEG → **no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first; size 0.25x file truth**
 
-## WINDOWS (net-of-fee, PG fresh 20:45Z)
-- 24h 12T 33.3% gross -0.70 fees 0.14 **NET -0.84** (6/7 losers never armed, MFE 0.085-0.28)
-- 7d 158T 58.2% gross +1.87 fees 1.69 **NET +0.18 (GREEN)**
-- 14d 265T 59.2% gross +1.05 fees 2.89 **NET -1.84**
-- 30d 520T 53.5% gross -0.68 fees 6.62 **NET -7.30** (fees = 973% of gross loss)
-- Armed vs never (net): 7d +5.80 vs -5.62 · 14d +8.27 vs -10.10 · chop-bleed 85.3/89.2/85.4 ALL below 92 gate = baseline
-- Arm tripwire: 7d LONG 66.7% / SHORT 69.2% — NOT met
+## WINDOWS (net-of-fee, PG fresh 00:45Z)
+- 24h 15T 26.7% gross −0.92 fees 0.17 **NET −1.09**
+- 7d 155T 56.8% gross +1.44 fees 1.66 **NET −0.22**
+- 14d 266T 58.3% gross +0.78 fees 2.89 **NET −2.11**
+- 30d 523T 53.2% gross −0.90 fees 6.65 **NET −7.55**
+- Armed vs never (7d net): **+6.69 vs −5.25** · 7d regime NORMAL 19T 78.9% +$1.47 / EXTREME 105T +$0.42 / HIGH 31T −$0.45
 
-## RUN #352 HEADLINE — 2 STEERS + 2 EARLY DISPOSITIONS, 0 CONFIG CHANGES
-- **Autopsy 48h** (adverse-first, selfcheck PASS): n=24 = 1/20/3 NEVER (BLUR/DYDX/BTC immaterial -0.12..-0.15) → wrong-side refuted **~181st** (#61 p=0.116, #84 t=-0.04)
-- **Contrarian join RE-RAN 20:30Z (mandate)**: overall flip **46.4%** n=4851 DO-NOT · pc- 59.4% (101/69) review due 12-09 do-NOT-act-early, tape-split MANDATORY (BELOW 68.6% n=102 vs AT 40.8%, het p=0.013) · rider het p=1.2e-56 per-token only
-- **shadow_trader 20:32Z**: pm_trail **+33,194** vs hard_max **-44,142** = trail-or-nothing; all top-10 gates avg-negative = earning keep; trail_arm_timeout shadow -285/2224 rides feeds prearm 12-12
-- **KILL SCREEN**: pump-chain+ standing rec RE-AFFIRMED (14d 50T 42.0% gross -0.34 / 30d 57T 36.8% -0.57 / 7d top never-armed feeder -1.72) — **CEO RATIFY owed**
-- **Dispositions SERVED EARLY (due 12-08)**: mfe-giveback bar (i) FAIL loss-engine n=10<15 not growing → NO-SHIP + EXTEND 12-15 · hotset-pin bar post-enable unmeasurable (never enabled, CEO trial owed 2wk) → EXTEND 12-14
-- **LAST-RUN VERIFY #351 ALL PASS**: pc pin 1.2 live · atr-trend 0 trades since 12-05 (3d tape EXTREME 55/HIGH 13/**0 NORMAL** = starvation day-3) · hedge-fix holding · constants EMPTY · 0.25x · 0 Tracebacks · recovery rc=0 · registry 0 pending
-- **AMPLIFY light (formal weekly ran #349 today)**: 4 n>=10 net>0 cells ALL claimed/owned/CEO; early tier ai-trader EXTREME SHORT 7T +1.01 CEO-domain; **0 NEW; Flip-KPI 0 this week stated**
-- **CREATIVE x2**: packet net-arithmetic self-assert (#351's 30d -6.46 ≠ gross-fees -7.28, fresh -7.30) · chop-protocol adherence counter (HBAR opened during disagreement)
-- **SIDE-FIND (LOW)**: #351 30d net arithmetic doesn't reconcile — method drift across packets. **(MED carried)** session_brain youtube-flood ~20 runs. **(re-flag)** win_capture_shadow still missing
+## RUN #353 HEADLINE — RSI-GATE "BYPASS" FALSE ALARM + OVERDUE PRODUCER SHIPPED, 0 CONFIG CHANGES
+- **pump-chain+ RSI>=70 path audit (watchdog rec #2) DONE**: gate ENFORCED live (GRASS blocked RSI=73.3, 5788 block lines, shadow would_win 37% = keeper); the 4/23 7d losers came through the **designed bull override** — all 6/6 30d rsi>=70 trades verified override-eligible vs continuum.db (score 89.4-100, STRONG_POS, age<1m). Band 70-75: 6T 0W −$0.40/30d. n=6 < 20 → **monitor `pc-rsi-override-leak` registered (deadline 2027-01-31, default NO CHANGE)**. Prior art: hall-of-shame 10-11, exit-asymmetry 10-31, risk-budget 10-21
+- **arm-addon STEP 0 SHIPPED** (was due 12-07): `brain/analysis/arm_addon_cf.py`, selfcheck PASS. First read 30d armed 266T: **+0.40 fill n=243 net +$0.94 / +0.50 +$0.47 / +0.60 +$0.15** = monotone decay, no flip before +0.50 (limb iii PASS), same-sign 7/14/30, worst −$0.03. **Bar (ii) CURRENT FAIL (+0.94 < +2.00) → NO-SHIP trajectory, formal read 12-14.** Trap caught: `trailing_activation`=0.004 is threshold-not-price (+$6.9e8 artifact removed)
+- **Contrarian join RE-RAN 00:31Z (mandate)**: overall flip **46.6%** n=4873 DO-NOT · pc- 59.4% (101/69) tape-split MANDATORY (BELOW 68.6% n=102 vs AT 40.8%, het p=0.013) → **review due 12-09, do-NOT-act-early** · rider het p=5.4e-56 per-token only
+- **shadow_trader 00:31Z**: pm_trail **+33,344** vs hard_max **−44,712** = trail-or-nothing; all top-10 gates avg-negative = earning keep
+- **Autopsy 48h adverse-first (selfcheck PASS)**: n=27 = 1/22/4 NEVER (all ≤0.15 chop-class) → wrong-side refuted **~182nd** (#61 p=0.116, #84 t=-0.04)
+- **KILL SCREEN 0 new**: pump-chain+ standing rec RE-AFFIRMED (14d 50T 42.0% gross −0.34 / 7d 40T 35.0% −0.86) — **CEO RATIFY owed**
+- **LAST-RUN VERIFY #352 ALL PASS**: 12-08 dispositions holding (mfe-giveback→12-15, hotset-pin→12-14) · pc pin 1.2 + combo 1.2 · atr-trend 0 trades since 12-05 · hedge-fix holding · constants EMPTY · 0.25x · 0 Tracebacks · recovery rc=0 · registry 0 pending
+- **AMPLIFY light (formal weekly #349 Mon 12-07)**: 0 NEW — all 8 n>=10 net>0 30d cells claimed/owned/forbidden/below-materiality; early tier below bar or CEO-domain; **Flip-KPI 0 this week stated (last met #321)**
+- **CREATIVE x3**: arm_addon fill-decay curve (edge lives in first 10bp past arm) · trailing_activation threshold-not-price trap · gate-earned KPI (rolling per-gate shadow would_win%)
+- **SIDE-FIND (MED-HIGH)**: `win_capture_join.json` has NO producer in repo (ad-hoc, stale 12-04) — same class as contrarian join, blocks clean 12-19 read; **rebuild owed**
 
 ## QUEUE
-12-08 hotset-pin + mfe-giveback **DONE EARLY this run** → 12-09 pcfade re-promote (tape-split mandatory) + double-fire cap → 12-10 pc-weight-2 + atrtrend-extreme + jup-arm → 12-11 grind-exempt → 12-12 prearm-20m + jup-clonehunt + exitstack leg2 + maker short-only → 12-13 be-arm-peak + exit-flip → 12-14 hotset-pin re-read → 12-15 feevictim + mfe-giveback re-measure + atp-normal-long → 12-23 jup-normal-long re-measure
+12-09 pcfade re-promote (tape-split mandatory) + double-fire cap → 12-10 pc-weight-2 + atrtrend-extreme + jup-arm → 12-11 grind-exempt → 12-12 prearm-20m + jup-clonehunt + exitstack leg2 + maker short-only → 12-13 be-arm-peak + exit-flip → 12-14 **arm-addon bar read** + hotset-pin re-read + rider clonehunt → 12-15 feevictim + mfe-giveback re-measure → 12-19 win-capture (**rebuild join first**) → 2027-01-31 pc-rsi-override-leak read
 
 ## CEO OWED
-1. pump-chain+ full-kill RATIFY (captain concurs; re-affirmed #352)
-2. hotset-pin trial flip (owed since 11-24 — 2 weeks; lead D2 result-3 "FLIP NOW" unanswered)
-3. kill-line r2v2 ENFORCE ruling
+1. pump-chain+ full-kill RATIFY (captain concurs; re-affirmed #353)
+2. hotset-pin trial flip (owed since 11-24)
+3. kill-line r2v2 ENFORCE ruling (a+b met, c missing)
 4. combo/static weight divergence (auto_1hr boost writes inert)
-5. maker-path GO when pilots close (fee axis)
+5. maker-path GO when pilots close (fee axis — 30d fees 6.65 vs gross −0.90)
 6. slippage BUILD

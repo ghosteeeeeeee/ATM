@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-05T12:45:00Z",
+  "updated": "2026-12-08T00:50:00Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -3481,7 +3481,8 @@
       "owner": "brain_auditor #324 (correcting own duplicate; producer owed by #313)",
       "evidence": "CORRECTED 2026-11-30 #324: this entry EXISTS ONLY to produce the missing artifact both priors require. 10-22 CF used fill-at-arm assumption; fragility documented (fill +0.60% flips sign). #313 lesson from #311: no disposition until CF producer exists — so threshold step (i) authors the producer. Fresh inputs #324: 30d ARMED 232T +13.67 vs NEVER 321T -18.18; 7d armed 94.5% +2.49 vs never 25% -3.31; armed avg +0.0589/trade. Units guard: pnl_usdt only (#193). Size interaction: base is 0.25x r2_tier $11.10 floor — add-on must scale with base and respect HL_MIN.",
       "threshold": "STEP 0 (producer, due 2026-12-07): author brain/analysis/arm_addon_cf.py — 1m candle walk from each pm_armed_at (or MFE-first-touch +0.40% where stamp missing) to actual exit, add-on = 0.25x base notional, pnl_usdt units, --selfcheck. STEP 1 bars (due 2026-12-14): (i) n>=100 armed trades decided; (ii) counterfactual net add-on pnl >= +$2.00/30d AND same-sign at 7d/14d/30d; (iii) fill-sensitivity limb inherited from 10-22: report at +0.40/+0.50/+0.60 fills — if sign flips before +0.50, NO-SHIP unless resting-stop-limit path is confirmed feasible on HL; (iv) add-side worst-single-trade giveback reported; (v) CEO sign-off before any live sizing change. DEFAULT at deadline without producer = CLOSE. NOTE: 10-22 already computed +$21.18/30d at exact fill — this walk re-derives on CURRENT book with OOS split, not a from-scratch idea.",
-      "measurement": "brain/analysis script computing armed-trade add-on EV; report in audit_recommendations creative_improvements"
+      "measurement": "brain/analysis/arm_addon_cf.py --days 30 (report in audit_recommendations #353)",
+      "step0_done": "2026-12-08T00:47Z brain_auditor #353 — producer brain/analysis/arm_addon_cf.py shipped (--selfcheck PASS); first read 30d: +0.40 fill n=243 net +$0.94 / +0.50 n=220 +$0.47 / +0.60 n=194 +$0.15, same-sign 7d +0.71 / 14d +0.67 / 30d +0.94 at +0.40, worst single -$0.03, no sign flip before +0.50. Bar (i) PASS n=266; bar (ii) CURRENT FAIL (+0.94 < +2.00). Note: trades.trailing_activation = 0.004 threshold NOT a price (arm-stamp variant produced absurd +6.9e8 before removal). Read at deadline 12-14."
     },
     {
       "id": "amplify-atp-normal-long-cell-watch",
@@ -3649,6 +3650,19 @@
       "not_a_duplicate_of": "amplify-feevictim-maker-rescore (fee AXIS / maker-basis rescore of the same cell, deadline 12-15 — this entry is the winner-cell CANDIDACY axis; both must not touch constants without the other being decided) | amplify-jup-long-flat-cell (FLAT regime, closed noise 11-17) | amplify-jup-long-blocked-clonehunt-normal (blocked-set type-c, 12-12)",
       "risk": "low — zero behavior while WINNER_CELL_SIZE_MULT=1.0; watch only",
       "evidence_note_349": "Formal weekly ranking 2026-12-07T00:45Z: 4 n>=10 net>0 cells — rider EXTREME LONG VALIDATED+clonehunt 12-14, atp NORMAL SHORT FORBIDDEN (2 prior NO-SHIP), atr-trend+ NORMAL LONG claimed 12-15, this cell = only one whose prior rejection basis flipped. Early n5-9: ai-trader-auto EXTREME SHORT 7T +1.01 CEO-domain (all BTC), continuation+ HIGH LONG 6T +0.03 trivial."
+    },
+    {
+      "id": "pc-rsi-override-leak",
+      "stream": "pump-chain+ LONG bull-override RSI>=70 admission leak (watchdog rec 2026-12-08 path audit)",
+      "kind": "eval",
+      "status": "open",
+      "created_at": "2026-12-08T00:50:00Z",
+      "deadline": "2027-01-31T00:00:00Z",
+      "owner": "brain_auditor #353",
+      "evidence": "PATH AUDIT #353 (watchdog rec #2): NOT a bypass. PUMP-CHAIN-RSI-MAX gate enforced live — pipeline.log 2026-12-07 23:44-23:53 GRASS LONG blocked RSI=73.3 every cycle, 5788 block lines in window; shadow PUMP-CHAIN-RSI-MAX-LONG would_win 37% avg -$0.21 = gate earns keep. The 4/23 7d losers at meta_rsi>=70 came through the DESIGNED bull override (signal_compactor:3793-3826, FIX 2026-10-11 score>80 STRONG_POS): all 6/6 30d rsi>=70 pump-chain+ trades verified override-eligible vs continuum.db at open_time (score 89.4-100.0, STRONG_POS, age<1m). Band 70-75 (LONG_RSI_CEILING owns 75+): 30d 6T 0W -$0.40, 14d 4T 0W -$0.36, 0 winners in band. n=6 < 20 house bar -> MONITOR, zero change this run. Prior art: [hall of shame 2026-10-11], [exit asymmetry 2026-10-31], [risk-budget 2026-10-21].",
+      "threshold": "RE-READ 2027-01-31 (~50d pace to n>=10): disable/narrow the bull override for pump-chain+ LONG ONLY IF ALL: (i) override-admitted trades (detect rsi_14>=70) n>=10; (ii) net pnl_usdt < 0; (iii) winners blocked = 0 (impact-on-winners limb); (iv) 7d/14d same-sign negative. Units: pnl_usdt only.",
+      "default_action": "NO CHANGE — override stays if any limb unmet at read",
+      "measurement": "PG: signal LIKE 'pump-chain+%' AND (_signal_metadata->>'rsi_14')::float >= 70; verify override eligibility via continuum.db BTC state_score>80 AND zscore_tier='STRONG_POS' at open_time (see audit #353 method)"
     }
   ],
   "updated_at": "2026-12-06T20:56:34Z",

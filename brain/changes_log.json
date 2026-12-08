@@ -5738,5 +5738,16 @@
     "after": "PINNED_COMBO_WEIGHTS = {\"pump-chain+\": 1.2} ; combo_weights[\"pump-chain+\"] = 1.2 (live weight 1.2, verified via _get_source_weight)",
     "rationale": "signal_compactor._get_source_weight checks _AUTO_COMBO_WEIGHTS FIRST, so combo_weights.json overrides static SIGNAL_SOURCE_WEIGHTS. Measured 21:01Z: after setting static=1.2 the lookup still returned 1.16. Without the pin the daily 06:00 self_learner recalc (_calc_combo_weight on the current 7d tape would SUPPRESS to 0.7) overwrites any manual combo edit anyway. Same trap self_learner already documented for the boost direction on 2026-11-06.",
     "impact": "pump-chain+ live weight 1.16 -> 1.2 (decay actually applies). Pin holds it against learner recalc until the revert bar (30d EXTREME net>0 twice + post-decay n>=20 WR>=50) or a CEO full-kill ruling."
+  },
+  {
+    "timestamp": "2026-12-08T00:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Shipped brain/analysis/arm_addon_cf.py — ARM-CONDITIONAL TOP-UP CF-walk producer (disposition arm-addon-pyramid-shadow STEP 0, overdue since 12-07); selfcheck PASS; first read 30d +0.40 fill n=243 net +$0.94 (bar ii currently FAIL < +$2.00)",
+    "type": "creative",
+    "file": "brain/analysis/arm_addon_cf.py",
+    "before": "missing (STEP 0 owed, default CLOSE at 12-14 without it)",
+    "after": "producer present, --selfcheck PASS, report runnable",
+    "rationale": "registry-mandated producer; both prior arts (10-22 add-at-arm CF, #313 top-up) were blocked on it",
+    "impact": "zero behavior; enables 12-14 step-1 bar read"
   }
 ]

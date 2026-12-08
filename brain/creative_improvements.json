@@ -13671,5 +13671,32 @@
     "category": "entry sniper",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-08T00:50:00Z",
+    "idea": "arm_addon_cf producer + first read: add-on EV decays monotonically with later fill (+$0.94/+$0.47/+$0.15 at +0.40/+0.50/+0.60) — the top-up edge lives in the first 10bp past arm",
+    "rationale": "arm-addon-pyramid-shadow STEP 0 was overdue (due 12-07, default CLOSE without producer). Walk re-derives the 10-22 fill-at-arm prior on the current 30d book in pnl_usdt units, same-sign 7/14/30.",
+    "expected_impact": "informs 12-14 bar (ii) read; current read NO-SHIP (+0.94 < +2.00)",
+    "category": "measurement",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-08T00:50:00Z",
+    "idea": "units-landmine sibling: trades.trailing_activation stores the arm THRESHOLD (0.004), not a price — any CF treating it as a price prints absurd numbers (arm_stamp variant showed +$6.9e8 before removal)",
+    "rationale": "#193 units landmine class; caught during producer self-review same-run",
+    "expected_impact": "prevents future bogus CF walks",
+    "category": "data-quality",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-08T00:50:00Z",
+    "idea": "gate-earned KPI: rolling per-gate shadow would_win% + avg_pnl from shadow_trader report — would_win>50 & avg_pnl>0 = retune candidate, PUMP-CHAIN-RSI-MAX (37%/-0.21) = proven keeper",
+    "rationale": "shadow_trader already computes it; standing KPI makes 'gates earning keep' verifiable per run instead of re-derived",
+    "expected_impact": "audit speed + kill-screen discipline",
+    "category": "observability",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
