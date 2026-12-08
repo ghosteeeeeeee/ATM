@@ -5749,5 +5749,27 @@
     "after": "producer present, --selfcheck PASS, report runnable",
     "rationale": "registry-mandated producer; both prior arts (10-22 add-at-arm CF, #313 top-up) were blocked on it",
     "impact": "zero behavior; enables 12-14 step-1 bar read"
+  },
+  {
+    "timestamp": "2026-12-08T08:56:53Z",
+    "agent": "brain_auditor",
+    "change": "shadow_disposition: amplify-pcfade-windowfix-repromote-review -> done NO-SHIP (bar iii live fade NET -0.40 FAIL; bars i/ii PASS; bar iv absent)",
+    "type": "tweak",
+    "file": "data/shadow_disposition.json",
+    "before": "open, deadline 2026-12-09",
+    "after": "done NO-SHIP with measured read",
+    "rationale": "deadline was 15.5h away; all four bars must hold and (iii) is decisively negative",
+    "impact": "CONTRARIAN_LIVE_ENABLED stays False; no trading behavior change"
+  },
+  {
+    "timestamp": "2026-12-08T08:56:53Z",
+    "agent": "brain_auditor",
+    "change": "shadow_disposition: double-fire-concurrent-cap-shadow -> killed (collector never built + measured cohort NET +0.42 over 12 events/14d, blocking would lose money)",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "open, deadline 2026-12-09, bar save>=+$1.00 / n>=20",
+    "after": "killed with 14d census evidence",
+    "rationale": "0 code hits for the collector; scoped-pair 4 events net -0.19 (70d to n=20); all-signal net POSITIVE so no negative save exists",
+    "impact": "no collector will be built; no trading behavior change"
   }
 ]

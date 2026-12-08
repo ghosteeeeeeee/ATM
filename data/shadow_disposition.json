@@ -2097,7 +2097,7 @@
       "stream": "AMPLIFY (weekly offense) — pc- fade edge RE-BASELINED on the window-fixed join (retention bug fix #266)",
       "kind": "amplify",
       "proposal_type": "(a) conditional re-promote counterfactual on a validated shadow cell (tape-scoped, not blanket)",
-      "status": "open",
+      "status": "done",
       "started": "2026-11-15",
       "deadline": "2026-12-09T00:00:00Z",
       "owner": "brain_auditor weekly AMPLIFY + CEO/T sign-off (CONTRARIAN_LIVE is a live flag)",
@@ -2111,7 +2111,7 @@
       "prior_art": "session-brain query 'have we tried flipping pump-chain contrarian direction before demote re-promote' -> hits are the demote/flip trail [watch-pc-flip-demote-55 2026-11-13, 'DEMOTE EXECUTED ... bar breached on any-read basis'] = this entry supersedes that metric basis, not a re-proposal of shipped work",
       "status_note": "AMPLIFY weekly emit #266 (satisfies >=1 proposal/run mandate)",
       "caveat": "Per-token heterogeneity is UNTESTABLE at corrected n (pc- now only 2 tokens with n>=10, chi2 null) — pre-fix 'p=0.0001 HETEROGENEOUS' came from contaminated rows. Bar (ii) tape-split (BELOW n=62) is therefore the ONLY scoping test available; do not widen to unscoped pc- fade on this evidence.",
-      "disposition": "NO-RE-PROMOTE at 12-02 read (brain_auditor #327): bar (i) overall pc- flip 59.9% n=157 >=58 PASS-limb (join re-ran 12:33Z mandate; both-halves same-sign NOT yet computed — owed next run); bar (ii) pc-|BTC-BELOW 70.5% n=95 >=65 PASS; bar (iii) live fee NET -0.40 (38T, fees 0.40) FAIL — structurally fee-negative at $11.10 notional, needs CEO fee/size decision to ever pass; bar (iv) CEO/T sign-off absent. ALL four required → default NO-RE-PROMOTE stands. EXTEND 7d to 12-09 for (a) join time-split halves and (b) fee-gate re-measure. Shadow stays as-is. Units guard: flip-WR count vs pnl_usdt.",
+      "disposition": "NO-SHIP (bars read 2026-12-08T08:35Z, 15.5h BEFORE deadline). bar (i) PASS: corrected pc- overall flip-WR 59.4% (101W/69L n=180 decided) >=58, halves SAME-SIGN POSITIVE (older 51.1% n=90 2026-10-21..11-22 / newer 68.8% n=90 11-22..12-03). bar (ii) PASS: pc-|BTC-BELOW 68.6% n=102 >=65/n>=50 (AT 40.8% n=59, ABOVE 57.9% n=19 -> tape-scoped only). bar (iii) **FAIL — DECISIVE**: live fade cohort (pump-chain-% fills open_time>2026-10-27) n=38 WR 39.5% gross +0.00 fees +0.40 -> NET **-0.40** (prior read -0.209). bar (iv) NOT OBTAINED: CONTRARIAN_LIVE_ENABLED still False, no CEO/T sign-off. Default NO-SHIP holds. Re-open trigger: amplify-maker-entry-short-only-pilot (due 12-12) passes AND bar (iii) recomputed >=0 at maker basis; otherwise this route is closed.",
       "evidence_20261201_preread": {
         "measured_at": "2026-12-01T04:45:00Z",
         "bar_i": "pc- overall flip 59.9% (94W/63L n=157 decided) >=58 LIMB PASS (was 55.2% FAIL at 11-25 read); halves same-sign NOT recomputable from join file — prior halves older 82.4/newer 51.0 at 11-17",
@@ -2120,7 +2120,30 @@
         "bar_iv": "CEO/T sign-off absent",
         "projection": "DEFAULT at 12-02 deadline: NO-RE-PROMOTE (iii+iv fail) → EXTEND to 12-09 with this pre-read; CONTRARIAN_LIVE stays demoted"
       },
-      "evidence_20261201_read": "join 12:33Z: overall pc- 59.9% n=157 (W94/L63/S10) | BELOW 70.5% n=95 | AT 38.6% n=44 never blanket | ABOVE 55.6% n=18 | live cohort 38T gross 0.00 fees 0.40 net -0.40, last fill 11-13 | CONTRARIAN_LIVE_ENABLED=False"
+      "evidence_20261201_read": "join 12:33Z: overall pc- 59.9% n=157 (W94/L63/S10) | BELOW 70.5% n=95 | AT 38.6% n=44 never blanket | ABOVE 55.6% n=18 | live cohort 38T gross 0.00 fees 0.40 net -0.40, last fill 11-13 | CONTRARIAN_LIVE_ENABLED=False",
+      "done_at": "2026-12-08T08:52:17Z",
+      "evidence_current": {
+        "read_at": "2026-12-08T08:52:17Z",
+        "overall_flip_wr": 59.4,
+        "decided": 180,
+        "halves": {
+          "older_20261021_1122": 51.1,
+          "newer_20261122_1203": 68.8
+        },
+        "tape": {
+          "BELOW_68.6_n102": true,
+          "AT_40.8_n59": null,
+          "ABOVE_57.9_n19": null
+        },
+        "live_fade_cohort": {
+          "n": 38,
+          "wr": 39.5,
+          "gross": 0.0,
+          "fees": 0.4,
+          "net": -0.4
+        },
+        "units_guard": "pnl_usdt unleveraged, fees from fees::json->fee_total"
+      }
     },
     {
       "id": "long-rsi-floor30-shadow",
@@ -2869,13 +2892,31 @@
     {
       "id": "double-fire-concurrent-cap-shadow",
       "kind": "shadow",
-      "status": "open",
+      "status": "killed",
       "created_at": "2026-11-25T12:44:22Z",
       "deadline": "2026-12-09T00:00:00Z",
       "owner": "brain_auditor #299",
       "desc": "Per-signal concurrent-open MAX=1 shadow for atr-trend- and btc-pump-rider+ — 14d double-fire census: 7/7 same-minute multi-coin opens net-negative (-$0.79). Existing caps: jup=2, hl_copy=2, pump_flow=4, mtf=2; these two signals have none. Creative improvement #299; session prior-art risk-budget-decision 2026-10-21.",
       "threshold": "Promote to enforce only if shadow n>=20 double-fire events AND blocked cohort would-be net saved >= +$1.00 AND Fisher p<0.05 AND fk <=20% of 14d winners. Units pnl_usdt.",
-      "measurement": "shadow-log when a signal opens a 2nd distinct coin while 1st still open; compare would-be pnl vs actual"
+      "measurement": "shadow-log when a signal opens a 2nd distinct coin while 1st still open; compare would-be pnl vs actual",
+      "done_at": "2026-12-08T08:52:17Z",
+      "disposition": "CLOSED NO-SHIP 2026-12-08T08:35Z, 15.5h before deadline. TWO independent failures. (1) COLLECTOR NEVER BUILT: grep for DOUBLE_FIRE / concurrent-cap / CONCURRENT_MAX over scripts/ = 0 code hits, 0 log lines (same class as xmirror-giveback #273). (2) MEASURED REJECT: 14d PG census of same-minute multi-coin opens, 1m bucket on open_time — scoped pair (atr-trend-, btc-pump-rider+) n=4 events net **-0.19**; ALL-signal n=12 events net **+0.42** (7 of 12 minutes positive). Promotion bar needs blocked-cohort save >= +$1.00 AND n>=20 events: scoped rate 4 events/14d = 70d to n=20 with a -0.19 save; full-population rate reaches +0.42 NET, i.e. blocking double-fires would LOSE money. Event class cannot reach the bar with the right sign. Original census claim \"7/7 net-negative -$0.79\" does NOT reproduce (12 events, 5 negative). No collector built, nothing to re-measure. Do not re-propose without a new census.",
+      "census_20261208": {
+        "scoped_pair": {
+          "events": 4,
+          "net": -0.19,
+          "rate": "4/14d"
+        },
+        "all_signal": {
+          "events": 12,
+          "net": 0.42,
+          "positive_minutes": 7,
+          "rate": "12/14d"
+        },
+        "bar": "n>=20 AND save>=+$1.00 AND p<0.05 AND fk<=20%",
+        "collector": "NEVER BUILT (0 code hits)"
+      },
+      "evidence": " || DISPOSED 2026-12-08 #355: never-built + measured net-positive cohort (see census_20261208)."
     },
     {
       "id": "regime-conf-high-first-read",

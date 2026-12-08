@@ -13720,5 +13720,16 @@
     "status": "suggested",
     "risk": "low",
     "prior_art": "arm-rate-control-tower eval done 2026-11-23 (global); no per-signal producer found"
+  },
+  {
+    "date": "2026-12-08T08:56:53Z",
+    "run": 355,
+    "idea": "PAYOFF KPI: add avg_win/avg_loss + gross-vs-fee split by confidence band and by signal to the control-tower arm-rate section (display-only)",
+    "rationale": "30d WR 52.7% yet NET -8.02 (gross -1.37, fees 6.65 = 4.9x the gross loss). The book is bleeding on PAYOFF and FEES, and every standing KPI reports WR/arm-rate/counts - none of them can see it. conf>=80 looked like the smoking gun (198T -1.42) but is a signal-mix confounder (jup 79/rider 37/pc+ 18), which is exactly the kind of thing a payoff panel surfaces in one glance instead of four queries.",
+    "expected_impact": "detection only - no trade behavior change; makes the fee/payoff bleed visible without opening recent_changes.log",
+    "category": "monitoring",
+    "status": "suggested",
+    "risk": "low",
+    "prior_art": "arm-rate-control-tower (done 2026-11-23, display-only, 'never a goal') is the exact template; exposure KPI #270 is the precedent ship. No payoff/fee panel exists anywhere today."
   }
 ]
