@@ -7947,3 +7947,9 @@
 ## Error Alerts — 2026-12-08 12:42 UTC
 - **REPEATED** (8x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+TOK+TOK, allowing despite TOK filter`
 - **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-08 12:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 13:42 UTC
+- **REPEATED** (10x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`

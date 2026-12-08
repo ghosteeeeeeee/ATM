@@ -1,5 +1,5 @@
 # Signal Performance Report
-**Generated:** 2026-12-08 07:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-08 13:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
 - **Total trades (all time):** 4,222 | **WR:** 51.9% | **PnL:** -123.84%
@@ -17,7 +17,7 @@ None found.
 
 | Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status | Rec |
 |--------|-----|------|-------|--------|-------|--------|---------|--------|-----|
-| btc-pump-rider+ | LONG | 2 | 0.0% | -1.72 | 6 | 16.7% | -4.28 | ❓ | **DISABLE** |
+| btc-pump-rider+ | LONG | — | —% | — | 6 | 16.7% | -4.28 | ❓ | **DISABLE** |
 
 ---
 
@@ -56,6 +56,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-08 | c699cb9 | Auto-1hr: 2026-12-08 13:00 hourly analysis — no config chang... |
 | 2026-12-06 | 3077b36 | Daily trading system update (2026-12-06) |
 | 2026-12-05 | 3048acd | scripts: PAUSE hedge study — HEDGE_MODE='off' + dashboard P&... |
 | 2026-12-04 | 4d9c690 | S1: anti-bounce gate in 7d SHADOW (r2 re-spec: short-only, E... |
