@@ -2474,12 +2474,18 @@ def _s1_gate(order):
     """
     oid = order.get("id", "?")
     if str(order.get("direction") or "").lower() != "short":
+        # silent by design (longs must never spam) — the mirror is banned
         return None
     try:
         import hermes_constants as _s1
         _px = float(order.get("trigger_price") or 0)
         _ext = _sixty_min_extreme(str(order.get("coin") or "BTC")) if _px else None
         if not (_ext and _px):
+            # PRODUCTION-PROBE (2026-12-08): 0 S1 lines since the ship while
+            # a qualifying short filled (#17344) — every silent path must
+            # speak so the next emit reveals which branch runs.
+            log(f"S1 gate {oid}: NO-CONTEXT skip (px={_px} ext="
+                f"{'none' if not _ext else 'ok'}) — exec proceeds", "WARN")
             return None
         _lo = _ext[0]
         _rt = (_px - _lo) / _lo * 100.0
