@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-08T17:19:33.754327+00:00
-registry: 188 entries (open=29)
+# Shadow disposition report — 2026-12-08T21:05:46.511147+00:00
+registry: 189 entries (open=30)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -191,3 +191,4 @@ registry: 188 entries (open=29)
 - OPEN pc-rsi-override-leak: deadline=2027-01-31T00:00:00Z | (no parseable source)
 - OPEN long-mix-recheck: deadline=2026-12-15T00:00:00Z | (no parseable source)
 - OPEN eval-long-slope4h-chase-block: deadline=2026-12-12T00:00:00Z | (no parseable source)
+- OPEN amplify-long-maker-scoped-fill-walk: deadline=2026-12-19T00:00:00Z | (no parseable source)

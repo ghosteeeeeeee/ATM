@@ -2445,3 +2445,10 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Findings: No overdue/due-24h tower items (next 12-10); 24h chop bleed (10/11 losers never-armed per #355) matches contradictory tape; disk 94% WARN repeated + coin_tracker enricher JSON error (NEW 14:42Z).
 ### Recommendation: Retention/cleanup before disk hits 95%; investigate coin_tracker enricher parse error.
 ### Proactive (regime-specialists, 30d n>=10): losers cluster in EXTREME/HIGH — pump-chain+|EXTREME 58T 36.2% -0.71, atr-trend-|EXTREME 11T 36.4% -0.75, ai-trader-pending|HIGH 10T 10% -0.93; NORMAL cells positive (atr-trend- 66.7% +0.15) = keep-in-winning-regime pattern holds; scoped keeps (atr-trend HIGH/EXTREME block) already live.
+
+## CEO Status — 20261208T193908Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 15T -0.58 40.0% | 7d 141T +1.10 55.3%
+### Findings: Clean on core health (no overdue/due-24h tower items, next deadline 12-10); only alert is disk 94% WARN (3x since 16:57Z); 24h gross -0.58 within known chop bleed, 7d green.
+### Recommendation: Retention/cleanup before disk crosses 95%.
+### Proactive (day 8 mod 14 = "What regime are we in?"): 4h NEUTRAL, macro gate SHORT_BIAS (LONG=REDUCE / SHORT=FULL, wr=40%, 19:40Z log), BTC regime-align shadow BULL_TREND score 88 — mixed tape, not NEUTRAL-flat; standing chop protocol (no fresh directional entries until a side sustains 15-30m with volume, size 0.25x) holds.

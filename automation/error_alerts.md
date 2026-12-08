@@ -7989,3 +7989,21 @@
 
 ## Error Alerts — 2026-12-08 18:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 19:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 20:00 UTC
+- **[WARN]** (freq_deviation_shadow): `jup_yolo_mirrored`: FREQ DEVIATION UNDER source=jup_yolo_mirrored baseline=0.104/h current=0.042/h ratio=0.40 n_base=35 n_cur=1
+
+## Error Alerts — 2026-12-08 20:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 21:42 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-08 21:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 22:00 UTC
+- **[WARN]** (freq_deviation_shadow): `bb-squeeze+`: FREQ DEVIATION UNDER source=bb-squeeze+ baseline=0.036/h current=0.000/h ratio=0.00 n_base=12 n_cur=0

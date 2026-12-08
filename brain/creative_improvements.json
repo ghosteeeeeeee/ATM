@@ -13758,5 +13758,25 @@
     "category": "rejected",
     "status": "rejected",
     "risk": "n/a"
+  },
+  {
+    "date": "2026-12-08",
+    "idea": "SUGGESTED (fee-axis, shadow-first): per-signal LONG maker/ALO fill walk — close the 61% fee-coverage gap",
+    "rationale": "Maker went live SHORT-only today (CEO 20261208T162241Z), which addresses 2.57 of 6.61 30d fees (39%). The remaining 4.04 (61%) is all LONG taker. The 11-28 full-book walk failed on a BLENDED LONG fill (59.4%/fk 46%) dominated by momentum riders; the 4 fee-victim signals are separately measurable and their LONG book alone is net -0.65 now vs +0.81 at maker basis (+1.46/30d). Per-signal scoping is exactly how the SHORT child passed after the full book failed.",
+    "expected_impact": "+$0.70 to +$1.46/30d if >=1 signal clears the fill bars; zero behavior until CEO sign-off",
+    "category": "fee axis / entry sniper",
+    "status": "suggested",
+    "risk": "low (walk offline; live gated on 7 bars)",
+    "citation": "[Build New Linear Regression Signal, 2026-10-29] fee lever; [calwndar, 2026-10-31] fee honesty",
+    "registry": "amplify-long-maker-scoped-fill-walk (due 12-19, NO-SHIP default)"
+  },
+  {
+    "date": "2026-12-08",
+    "idea": "REJECTED-WITH-DATA: spend the DailyFillCap's 15 slots preferentially on SHORT while 24h fee-net is red",
+    "rationale": "Tempting asymmetry (30d LONG gross -1.68 vs SHORT +0.58; 7d SHORT armed +2.69) but this is a direction gate by another name. #355/#356 measured 7d LONG 110T 52.7% -0.37 vs SHORT 27T 63.0% +1.48 = Fisher p=0.646, and direction gates are dead 4x (#320) plus #269/#354. Also the SHORT gross edge is only +0.58/30d = thin, and the cap is a fee brake that must price all slots equally. Logged so no run re-derives it.",
+    "expected_impact": "none",
+    "category": "rejected",
+    "status": "rejected",
+    "risk": "n/a"
   }
 ]

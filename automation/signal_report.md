@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-08 13:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-08 19:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,222 | **WR:** 51.9% | **PnL:** -123.84%
+- **Total trades (all time):** 4,228 | **WR:** 51.9% | **PnL:** -124.22%
 - **Date range:** 2026-07-29 → 2026-12-08
 
 ---
@@ -17,7 +17,7 @@ None found.
 
 | Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status | Rec |
 |--------|-----|------|-------|--------|-------|--------|---------|--------|-----|
-| btc-pump-rider+ | LONG | — | —% | — | 6 | 16.7% | -4.28 | ❓ | **DISABLE** |
+| btc-pump-rider+ | LONG | — | —% | — | 5 | 20.0% | -2.60 | ❓ | **DISABLE** |
 
 ---
 
@@ -25,7 +25,7 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| pump-chain+ | LONG | 2 | 50.0% | -0.66 | ❓ | Needs more data |
+| ai-trader-auto | SHORT | 2 | 50.0% | -1.77 | ❓ | Needs more data |
 
 ---
 
@@ -43,8 +43,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[DISABLE] btc-pump-rider+ LONG** — WR=16.7%, PnL=-4.28% over 6 trades (24h).
-2. **[WATCH] pump-chain+ LONG** — WR=50.0%, PnL=-0.66% over 2 trades. Monitor next cycle.
+1. **[DISABLE] btc-pump-rider+ LONG** — WR=20.0%, PnL=-2.60% over 5 trades (24h).
+2. **[WATCH] ai-trader-auto SHORT** — WR=50.0%, PnL=-1.77% over 2 trades. Monitor next cycle.
 
 ---
 
@@ -56,12 +56,14 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-08 | 30dff5c | ai-trader-chop: BTC chop-bounce signal (the 4-tap internal-b... |
+| 2026-12-08 | e1eea82 | logs: hourly analysis 2026-12-08 16:58 — no config change, c... |
+| 2026-12-08 | 595304f | scripts+automation: pump-chain+ KILL EXECUTED + maker short-... |
 | 2026-12-08 | c699cb9 | Auto-1hr: 2026-12-08 13:00 hourly analysis — no config chang... |
 | 2026-12-06 | 3077b36 | Daily trading system update (2026-12-06) |
 | 2026-12-05 | 3048acd | scripts: PAUSE hedge study — HEDGE_MODE='off' + dashboard P&... |
 | 2026-12-04 | 4d9c690 | S1: anti-bounce gate in 7d SHADOW (r2 re-spec: short-only, E... |
 | 2026-12-04 | 2e33c49 | B1: leg-freeze — the §17 re-level of the nearest rung skips ... |
 | 2026-12-03 | 9360e20 | signals: boost pump-chain+ weight 1.4->1.5 (24h 6T 66.7% net... |
-| 2026-12-01 | bd46fcc | automation: hourly analysis 2026-12-01 18:56 UTC — no config... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

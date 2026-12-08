@@ -5782,5 +5782,16 @@
     "after": "188 entries",
     "rationale": "LONG + entry_slope_4h>=0.3 is 67% of the 30d net-of-fee bleed (-5.28 of -7.87); all Step-5c bars pass except the winners-bar, so it is pre-registered rather than shipped",
     "impact": "zero trading behavior while open; formal read 12-12"
+  },
+  {
+    "timestamp": "2026-12-08T21:05:46Z",
+    "agent": "brain_auditor",
+    "change": "shadow_disposition: +amplify-long-maker-scoped-fill-walk (open, due 12-19, NO-SHIP default) — per-signal LONG maker fill walk to close the 61% fee-coverage gap",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "188 entries",
+    "after": "189 entries",
+    "rationale": "Maker is live SHORT-only (39% of the 30d fee pool); the two largest fee victims (btc-pump-rider+ 75T, bb-squeeze+ 25T) have ZERO SHORT trades so current scope cannot touch them. The blended LONG walk failed 11-28; per-signal scoping is untested.",
+    "impact": "zero trading behavior while open; walk + bar read at the 12-19 deadline"
   }
 ]
