@@ -2424,3 +2424,17 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 14T -0.69 28.6% | 7d 153T +1.22 54.9% (gross, pre-fee)
 ### Findings: disk 94% used (WARN, rising 93→94 in last hour); 2 decision items due 12-09 (pcfade, double-fire) — none red. Rotating Q (row 8: regime): 4h scanner 03:39Z = SHORT_BIAS overall (15L/60S/54N) — favor short-side entries, trail-family; 24h's 28.6% WR on n=14 is weak but small-n, not yet a signal.
 ### Recommendation: run disk retention cleanup now (94% and climbing; opencode.db/coin_tracker are the bulk) — before it blocks candle writes.
+
+## CEO Status — 20261208T073905Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 15T -0.89 26.7% | 7d 153T 1.13 54.9%
+### Findings: 24h negative (all-LONG chop cohort per #354 — never-armed losers, known pattern, not new); disk 94% (recurring WARN, was 90% on 11-30); regime Q: 4h SHORT_BIAS (07:39Z, 63S) vs 15m flipped SHORT at 07:30Z — TFs now agree SHORT, continuum BELOW; 2 decision items due 12-09 (pcfade repromote, double-fire cap).
+### Recommendation: disk retention before ~95% (opencode.db 13G) — weekly deep run acts.
+
+## CEO Status — 20261208T113905Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 15T -0.89 26.7% | 7d 144T +0.60 53.5%
+### Findings: Disk 94% (WARN repeated, retention answer owed before ~95%); 24h all-LONG book 26.7% WR = 10/11 losers never-armed chop (known, owned by prearm/exitstack 12-12); no new error classes in alerts.
+### Recommendation: Close the open disk-retention decision (94% used, 13G-ish free) before it hits 95%.
+
+Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BTC 15m/4h SHORT_BIAS but continuum ABOVE, trend UP, market_phase RECOVERY (CURRENT.md 08:12Z). Not NEUTRAL; standing chop protocol holds (flat until one side sustains 15-30m with volume, size 0.25x).

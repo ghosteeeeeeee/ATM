@@ -7909,3 +7909,41 @@
 
 ## Error Alerts — 2026-12-08 06:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 07:42 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: [coin_tracker_api] Enricher failed: Expecting ':' delimiter: line N column N (char N)`
+
+## Error Alerts — 2026-12-08 07:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 08:42 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BULL+TOK, allowing despite TOK filter`
+- **REPEATED** (9x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+LEAN_BULL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-08 08:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 09:42 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-08 09:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 10:42 UTC
+- **REPEATED** (9x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK level: -N.N% from high, +N.N% from low — blocking TOK entries`
+
+## Error Alerts — 2026-12-08 10:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB (disk 94%)
+
+## Error Alerts — 2026-12-08 11:42 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+TOK+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-08 11:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 12:42 UTC
+- **REPEATED** (8x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+TOK+TOK, allowing despite TOK filter`
+- **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
