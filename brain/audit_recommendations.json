@@ -165,7 +165,7 @@
   },
   "signal_quality_deep_dive": {
     "screen": "14d sub-50% WR n>=15 net<0 -> ONE qualifier: pump-chain+ LONG 49T 38.8% -0.56 (gross)",
-    "action": "kill RATIFIED by CEO 20261208T143846Z Q3, PENDING T ack (two-key) - brain_auditor did NOT execute",
+    "action": "kill RATIFIED 20261208T143846Z Q3 -> EXECUTED 2026-12-08T16:46Z by concurrent session (PUMP_FLOW_PLUS_ENABLED=False). brain_auditor did not execute it; recheck bar 12-15 (long-mix-recheck).",
     "new_finding": "LONG + trades.entry_slope_4h >= 0.3 = largest identified NET-of-fee loss bucket: 30d n=150 WR 45.3% net -5.28 = 67% of the whole 30d book net; 14d -2.99 (Fisher p=0.011); 7d -1.42 (p=0.083); split-half -2.08/-3.21 both negative; weekly 5/6 negative; LOO worst drop-BTC still -4.67 across 63 tokens; orthogonal to CHASE_FILTER (gap_at_entry 0.479 vs 0.512); not signal-mix (ex-pump-chain+ still -4.65); not regime-mix (negative in EXTREME/HIGH/NORMAL). Exit anatomy: atr_sl_hit 30T -3.97 + hard_max_loss 18T -2.27 + hard_sl 10T -1.20 while profit-monster-trail only +1.81 on 55T.",
     "why_not_shipped": "Step-5c winners-bar VIOLATED: blocks 34.5%/37.8%/38.6% of 7d/14d/30d winners vs the standing 20% bar. Registered as eval-long-slope4h-chase-block, deadline 12-12, default NO-SHIP, CEO waiver required.",
     "prior_art": "[risk-budget decision, 2026-10-21] chase-block doctrine supports the direction; no implementation of this coin-slope spec exists (grep: no gate reads entry_slope_4h for entry decisions; only sniper_exit uses it for BTC momentum_state)"
@@ -227,7 +227,7 @@
     },
     {
       "change": "hermes_constants.py",
-      "result": "NOT EMPTY this run: +14 lines = MAKER_SHORT_ENTRY_ENABLED=True + MAKER_SHORT_OFFSET_PCT=0.0005, written by a CONCURRENT session on CEO consult 20261208T162241Z (T 'decide and implement', ruling 2). brain_auditor touched 0 constants; CEO_PROTECTED 13/13 present."
+      "result": "brain_auditor 0 changes. Working tree at 16:57Z showed +14 lines = MAKER_SHORT_ENTRY_ENABLED=True / MAKER_SHORT_OFFSET_PCT=0.0005 (CEO GO, concurrent session); plus PUMP_FLOW_PLUS_ENABLED=True->False (pump-chain+ kill EXECUTED 16:46Z, commit 595304fc). Both deliberate CEO rulings from consult 20261208T162241Z, both committed in e1eea826. CEO_PROTECTED_FLAGS 16 keys present, none touched by auditor."
     },
     {
       "change": "size-reduce",
@@ -247,19 +247,47 @@
     "12-14: arm-addon bar read + hotset-pin re-read + rider clonehunt",
     "12-15: feevictim + mfe-giveback + pcplus-extreme-readd + ugb-bypass-hole + atp-normal-long watch",
     "12-19: win-side-capture (rebuild join first)",
-    "CEO owed: pump-chain+ full-kill T-ack (two-key, captain concurs) - hotset-pin trial flip - kill-line r2v2 ENFORCE - combo/static weight divergence (63/67 inert) - makers-path GO - slippage BUILD - winners-bar waiver ruling on eval-long-slope4h-chase-block"
+    "CEO owed: pump-chain+ full-kill T-ack [CLOSED - executed 16:46Z] - hotset-pin trial flip - kill-line r2v2 ENFORCE - combo/static weight divergence (63/67 inert) - makers-path GO - slippage BUILD - winners-bar waiver ruling on eval-long-slope4h-chase-block",
+    "NEW owed from this run: winners-bar WAIVER ruling on eval-long-slope4h-chase-block (38.6% > 20%)"
   ],
   "readiness": {
     "open": "BTC SHORT #17350 ai-trader-auto @46710, price 46420, +0.62%, 0.8h, SL 48746 / TP 44947, lev 10, meta_rsi 36.71",
     "verdict": "HOLD - 15m SHORT_BIAS + trend_quality STRONG_DOWN + continuum BELOW align with the short; 4h LONG_BIAS disagrees = chop undertone, auto_trader STAND_DOWN (short score 45). Levels bracketed. No auditor action.",
     "regime": "btc_15m SHORT_BIAS vs btc_4h LONG_BIAS = DISAGREE -> chop protocol: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first; size 0.25x file truth",
-    "portfolio_health_label": "'critical' = last-20 trade streak label, NOT exposure (1 open, $11.10 notional)"
+    "portfolio_health_label": "'critical' = last-20 trade streak label, NOT exposure (1 open, $11.10 notional)",
+    "side_note": "CONCURRENT SESSION: pump-chain+ kill EXECUTED 16:46Z (PUMP_FLOW_PLUS_ENABLED=False) and maker short-only ENFORCED — both from CEO consult 20261208T162241Z, not from this audit."
   },
   "side_findings": [
     {
       "severity": "INFO",
       "finding": "hermes_constants.py diff appeared DURING this run (0 lines at 16:30Z, +14 at 16:57Z): MAKER_SHORT_ENTRY_ENABLED=True / MAKER_SHORT_OFFSET_PCT=0.0005 from CEO consult 20261208T162241Z. A concurrent main/CEO session is live in the repo; /tmp/hermes-session-active.lock is ABSENT so the session-lock rule did not fire.",
       "action": "flagged, not touched — maker short-only pilot is due 12-12 and now appears already ENFORCED"
+    }
+  ],
+  "concurrent_session_events": [
+    {
+      "ts": "2026-12-08T16:46:35Z",
+      "commit": "595304fc",
+      "what": "pump-chain+ KILL EXECUTED — PUMP_FLOW_PLUS_ENABLED=True->False at constants:5595 (gates pump_chain_long:148 + pump_flow_signal:276; pc- untouched; REVERT = one line). CEO 20261208T162241Z T 'decide and implement', ratified 143846Z. Recheck bar 12-15 = long-mix-recheck.",
+      "correction_to_this_report": "supersedes 'pump-chain+ kill PENDING T ack' written at 16:55Z"
+    },
+    {
+      "ts": "2026-12-08T16:46:35Z",
+      "commit": "595304fc",
+      "what": "maker short-only GO recorded + long-mix-recheck disposition + fill-ratio report-only line in auto_1hr_prompt",
+      "correction_to_this_report": "maker pilot (due 12-12) now already ENFORCED in constants"
+    },
+    {
+      "ts": "2026-12-08T16:5x",
+      "commit": "(working tree)",
+      "what": "MAKER_SHORT_ENTRY_ENABLED=True + MAKER_SHORT_OFFSET_PCT=0.0005 (+14 lines) — decider ALO path :3381",
+      "correction_to_this_report": "this was the '+14 lines mid-run' SIDE-FIND; it is a deliberate CEO GO, not a stray write"
+    },
+    {
+      "ts": "2026-12-08T16:57:07Z",
+      "commit": "e1eea826",
+      "what": "auto-committer swept brain_auditor #356 artifacts (CURRENT.md, ceo_kanban.md, audit_recommendations.json, changes_log.json, creative_improvements.json, shadow_disposition.json) plus the concurrent session's constants/decider_run changes into one commit",
+      "correction_to_this_report": "brain_auditor's own commit attempt found nothing left to stage — work IS committed, just under the auto message"
     }
   ]
 }

@@ -39,7 +39,7 @@
 ## AUTOPSY / KILL SCREEN
 - **24h autopsy (recovery_replay adverse-first, selfcheck rc=0): n=8 = 0 never-adverse / 7 recovered / 1 NEVER (#17343 FIL) → wrong-side REFUTED ~185th** (#61 p=0.116, #84 t=−0.04)
 - only armed loser = BTC #17344 ai-trader-auto SHORT, MFE 0.569 → MAE 1.77 over 290min at 10x = CEO-domain
-- **Kill screen 14d n>=15 sub-50% net<0: ONE qualifier = pump-chain+ LONG 49T 38.8% −0.56 — CEO RATIFIED 20261208T143846Z Q3, PENDING T ack (two-key), auditor did NOT execute**
+- **Kill screen 14d n>=15 sub-50% net<0: ONE qualifier = pump-chain+ LONG 49T 38.8% −0.56 — CEO RATIFIED 143846Z Q3 → KILL EXECUTED 2026-12-08T16:46Z by the concurrent main session (CEO 20261208T162241Z T 'decide and implement'): `PUMP_FLOW_PLUS_ENABLED=False` gates both pc+ producers, pc- untouched, REVERT = one line. Recheck bar 12-15 (`long-mix-recheck`). Expected 7d net −0.60 → ~+1.7.**
 
 ## JOINS (all 3 refreshed this run)
 - **contrarian RE-RAN 16:30Z** — overall flip **46.7% n=4927 (W2330/L2661/SHALLOW18) = blanket DO-NOT**; pc-|BELOW 69.4% n=108 vs AT 40.8% n=49 (tape-scoped, pre-reg 11-18); rider chi2 p=9.7e-59, pc- chi2 p=0.013 = **HETEROGENEOUS, per-token only**
@@ -54,11 +54,11 @@
 12-10 atrtrend-extreme + **pc-weight-2 re-read (1.4→1.2)** + jup-arm → 12-11 grind-exempt → **12-12 maker pilot + prearm-20m + exitstack leg2 + jup-clonehunt + eval-long-slope4h-chase-block FORMAL READ (default NO-SHIP)** → 12-13 be-arm-peak + exit-flip → 12-14 arm-addon bar + hotset-pin + rider clonehunt → 12-15 feevictim + mfe-giveback + pcplus-extreme + ugb-bypass + atp-normal → 12-19 win-capture (rebuild join first)
 
 ## CEO OWED
-1. pump-chain+ full-kill **T-ack** (two-key; captain concurs)
+1. ~~pump-chain+ full-kill T-ack~~ **CLOSED — EXECUTED 2026-12-08T16:46Z (concurrent session)**
 2. hotset-pin trial flip (owed since 11-24)
 3. kill-line r2v2 ENFORCE ruling
 4. combo/static weight divergence (auto_1hr boost writes inert — 63/67 diverge)
 5. makers-path GO (30d fees 6.63 vs gross −1.24)
 6. slippage BUILD
-8. **maker short-only is now ENFORCED in constants (concurrent session) — confirm the 12-12 pilot read matches, and note LONG stays taker**
+8. ~~pump-chain+ T-ack~~ **CLOSED — kill executed 16:46Z**; maker short-only **ENFORCED** (`MAKER_SHORT_ENTRY_ENABLED=True`, offset 0.05%, LONG stays taker) — 12-12 read still due
 7. **NEW: winners-bar WAIVER ruling on `eval-long-slope4h-chase-block`** (38.6% > 20%)
