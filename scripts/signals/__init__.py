@@ -272,6 +272,14 @@ except Exception:
     _range_reversion_short_run = None
 
 try:
+    from signals.ai_trader_chop import (
+        scan_ai_trader_chop_long_signals as _ai_trader_chop_long_run,
+        scan_ai_trader_chop_short_signals as _ai_trader_chop_short_run,
+    )
+except Exception:
+    _ai_trader_chop_long_run = _ai_trader_chop_short_run = None
+
+try:
     from signals.coiled_spring import run as _coiled_spring_run
 except Exception:
     _coiled_spring_run = None
@@ -563,6 +571,8 @@ SIGNAL_REGISTRY: list[dict] = [
     {'name': 'volume_buildup',            'enabled': 'VOLUME_BUILDUP_ENABLED',      'run': _volume_buildup_run},
     {'name': 'range_reversion_long',       'enabled': 'RANGE_REVERSION_PLUS_ENABLED',  'run': _range_reversion_long_run},
     {'name': 'range_reversion_short',      'enabled': 'RANGE_REVERSION_MINUS_ENABLED', 'run': _range_reversion_short_run},
+    {'name': 'ai_trader_chop_long',         'enabled': 'AI_TRADER_CHOP_PLUS_ENABLED',   'run': _ai_trader_chop_long_run},
+    {'name': 'ai_trader_chop_short',        'enabled': 'AI_TRADER_CHOP_MINUS_ENABLED',  'run': _ai_trader_chop_short_run},
     {'name': 'coiled_spring',             'enabled': 'COILED_SPRING_ENABLED',         'run': _coiled_spring_run},
     {'name': 'coiled_spring_trigger',     'enabled': 'COILED_SPRING_TRIGGER_LONG_ENABLED', 'run': _coiled_spring_trigger_run},
     {'name': 'btc_wave_detector',         'enabled': 'BTC_WAVE_DETECTOR_ENABLED',     'run': _btc_wave_detector_run},

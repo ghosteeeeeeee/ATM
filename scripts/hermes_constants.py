@@ -2268,6 +2268,21 @@ S1_ANTI_BOUNCE_RETRACE_PCT = 0.5  # % off the 60-min low → defer the SHORT fil
 S1_ENFORCED = False               # False = SHADOW (log only); True = defer the fill
 S1_SHADOW_LOG = True
 
+# AI-TRADER-CHOP (CEO 2026-12-04: "catch the four internal bounces before
+# the eventual break" — the in-between chop between the major S/R break
+# events). BTC-only signals-path reversal at STRUCTURAL levels (5m/15m
+# swings + round numbers), rejection-confirmed, TP at the opposite chop
+# level, trailing stop. NEVER rides breaks (retires a level on the close
+# beyond 0.5×ATR15 — riding breaks is ai-trader-auto's job). Own cohort:
+# signal LIKE 'ai-trader-chop%' (both tags). The dead range family
+# (range_finder KILLED 2026-08-16 "never captures gains", range_reversion
+# KILLED 2026-09-02) is untouched — different thesis source, different
+# flags. REVERT: set both False (or AI_TRADER_CHOP_SHADOW=True for
+# log-only while retaining the would-fire lines).
+AI_TRADER_CHOP_PLUS_ENABLED = True    # LONG: bounce off established support
+AI_TRADER_CHOP_MINUS_ENABLED = True   # SHORT: rejection at established resistance
+AI_TRADER_CHOP_SHADOW = False         # True = log-only, never emit
+
 # RIP-CLIMAX GATES (CEO formalized 2026-11-23 — the 64,603 wick
 # autopsy: the 1m RSI topped at 92.6 at 13:46, 41min BEFORE the price
 # peak 64,603; the adds filled at the top (RSI 63.3 / 48.6); the
