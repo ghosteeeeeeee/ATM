@@ -5771,5 +5771,16 @@
     "after": "killed with 14d census evidence",
     "rationale": "0 code hits for the collector; scoped-pair 4 events net -0.19 (70d to n=20); all-signal net POSITIVE so no negative save exists",
     "impact": "no collector will be built; no trading behavior change"
+  },
+  {
+    "timestamp": "2026-12-08T16:53:37Z",
+    "agent": "brain_auditor",
+    "change": "shadow_disposition: +eval-long-slope4h-chase-block (open, due 12-12, default NO-SHIP - winners-bar 38.6% > 20% requires CEO waiver)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "187 entries",
+    "after": "188 entries",
+    "rationale": "LONG + entry_slope_4h>=0.3 is 67% of the 30d net-of-fee bleed (-5.28 of -7.87); all Step-5c bars pass except the winners-bar, so it is pre-registered rather than shipped",
+    "impact": "zero trading behavior while open; formal read 12-12"
   }
 ]

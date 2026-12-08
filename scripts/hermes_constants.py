@@ -4761,6 +4761,20 @@ LINREG_FADE_XSEC_MIN_TOKENS = 40
 # edge is a 20-90% improvement.
 LINREG_FADE_MAKER_OFFSET_PCT = 0.001   # 0.1% from live price
 LINREG_FADE_MAKER_WINDOW_S = 20        # seconds to wait for the ALO fill
+
+# ── MAKER SHORT-only entry — CEO GO (consult 20261208T162241Z, ruling 2,
+# T "decide and implement"; bars met #311, read 12-12, REVERT = False) ──────
+# ENFORCE GO — shadow bars met: fill 93.6%>=80, NET_cf +$0.705/30d,
+# fk 8.1%<20, LONG/SHORT halves same-sign.
+# SCOPE: direction=='SHORT' ONLY — LONG stays taker unconditionally (the
+# LONG-only variant was rejected: fill 59.4%, fk 46%).
+# Defers to the LINREG_FADE maker path above (its own 0.10% offset) when the
+# source is linreg-fade. Revert: set MAKER_SHORT_ENTRY_ENABLED = False.
+MAKER_SHORT_ENTRY_ENABLED = True
+# Offset from live price: 0.05%, NOT 0.10% — #348 measured adverse selection
+# at 0.10: filled cohort -$3.27 vs missed +$3.39 (the 0.10 offset selects
+# against us); 0.05% is half the harm.
+MAKER_SHORT_OFFSET_PCT = 0.0005        # 0.05% from live price (SHORT: sell limit ABOVE mark)
 LINREG_FADE_CONF_BASE = 65             # confidence at threshold
 LINREG_FADE_CONF_FLOOR = 50            # system floor
 LINREG_FADE_CONF_CAP = 88              # system ceiling (add_signal also caps)

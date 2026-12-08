@@ -13731,5 +13731,32 @@
     "status": "suggested",
     "risk": "low",
     "prior_art": "arm-rate-control-tower (done 2026-11-23, display-only, 'never a goal') is the exact template; exposure KPI #270 is the precedent ship. No payoff/fee panel exists anywhere today."
+  },
+  {
+    "date": "2026-12-08",
+    "idea": "GROSS-vs-NET gate on every amplify/eval emit: state cells as (SUM(pnl_usdt) - SUM(fees JSON fee_total)) with gross printed beside it",
+    "rationale": "30d gross -1.24 vs fees 6.63 = the entire loss is fees; ranking on gross alone keeps promoting fee-eating cells. Prior art: units rule #193 (pnl_pct vs price-move) - this is its gross-vs-net sibling; amplify-why-not-2026-12-02 adopted the bar informally.",
+    "expected_impact": "stops re-proposing cells whose gross edge is smaller than their fee bill (this run: 5 of 8 winner cells die on the fee test)",
+    "category": "measurement integrity",
+    "status": "suggested",
+    "risk": "zero - reporting only"
+  },
+  {
+    "date": "2026-12-08",
+    "idea": "LONG chase-habitat monitor keyed on trades.entry_slope_4h >= 0.3 (pre-registered eval-long-slope4h-chase-block, due 12-12, default NO-SHIP)",
+    "rationale": "Largest identified net-of-fee bleed (-5.28 of -7.87 over 30d) with the strongest Oos signature in many runs; blocked from shipping only by the winners-bar (38.6% > 20%).",
+    "expected_impact": "+5.28 net/30d IF CEO waives the winners-bar and all 6 bars hold",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "medium - removes ~39% of winners"
+  },
+  {
+    "date": "2026-12-08",
+    "idea": "REJECTED-WITH-DATA: block SHORT when entry_slope_4h >= 0.3 (mirror)",
+    "rationale": "n=18 only, WR 44.4% net -1.10 - sample far below the 20-trade bar and the sign matches LONG's, so no clean mirror edge. Logged so no run re-derives it.",
+    "expected_impact": "none",
+    "category": "rejected",
+    "status": "rejected",
+    "risk": "n/a"
   }
 ]

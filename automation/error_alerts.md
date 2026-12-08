@@ -7953,3 +7953,22 @@
 
 ## Error Alerts — 2026-12-08 13:42 UTC
 - **REPEATED** (10x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-08 13:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 14:42 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: [coin_tracker_api] Enricher failed: Expecting ',' delimiter: line N column N (char N)`
+
+## Error Alerts — 2026-12-08 14:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 15:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 94% used (>= 85%)
+
+## Error Alerts — 2026-12-08 16:00 UTC
+- **[WARN]** (freq_deviation_shadow): `pump-chain+`: FREQ DEVIATION UNDER source=pump-chain+ baseline=0.146/h current=0.042/h ratio=0.29 n_base=49 n_cur=1
+
+## Error Alerts — 2026-12-08 16:42 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] CASHCAT TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+TOK+TOK, allowing despite TOK filter`

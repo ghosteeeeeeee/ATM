@@ -3149,6 +3149,16 @@ def execute_trade(token, direction, price, confidence, source,
     # dual-form match (bug_hunter #9): source 'linreg-fade' or signal_type 'linreg_fade'
     is_linreg_fade = ('linreg-fade' in (source or '') or 'linreg_fade' in (source or ''))
 
+    # ── MAKER SHORT-only entry — CEO GO (consult 20261208T162241Z, ruling 2) ──
+    # ENFORCE: SHORT enters ALO post-only at MAKER_SHORT_OFFSET_PCT (0.05%)
+    # instead of taker Market. LONG stays taker UNCONDITIONALLY (LONG-only
+    # variant rejected: fill 59.4%, fk 46%). linreg-fade keeps its own maker
+    # path (0.10% offset) — is_maker_short excludes it so nothing changes there.
+    from hermes_constants import MAKER_SHORT_ENTRY_ENABLED
+    is_maker_short = (MAKER_SHORT_ENTRY_ENABLED
+                      and str(direction).upper() == 'SHORT'
+                      and not is_linreg_fade)
+
     # Default values for non-pump trades (avoid UnboundLocalError)
     sl = 0.0
     tp = 0.0
@@ -3390,6 +3400,19 @@ def execute_trade(token, direction, price, confidence, source,
             _lim_px = price * (1 + LINREG_FADE_MAKER_OFFSET_PCT)
         cmd += [_barg('--order-type', 'Limit'),
                 _barg('--limit-px', str(round(_lim_px, 8)))]
+    elif is_maker_short:
+        # MAKER-SHORT (CEO GO 20261208T162241Z): same ALO fill-or-cancel path
+        # as linreg-fade — SELL limit 0.05% ABOVE mark (better-than-market sell
+        # = maker fee 0.015% vs taker 0.045%; price tick-rounded SHORT-ceil in
+        # mirror_open, so this can never cross the market). Offset 0.05% NOT
+        # 0.10%: #348 measured adverse selection at 0.10 (filled cohort
+        # -$3.27 vs missed +$3.39) — 0.05% is half the harm.
+        from hermes_constants import MAKER_SHORT_OFFSET_PCT
+        _lim_px = price * (1 + MAKER_SHORT_OFFSET_PCT)
+        cmd += [_barg('--order-type', 'Limit'),
+                _barg('--limit-px', str(round(_lim_px, 8)))]
+        _maker_short_line(f'{token} {direction}: offset=0.05% limit={round(_lim_px, 8)} '
+                          f'(mark={round(price, 8)}) placed')
     if exp_json:
         cmd += [_barg('--experiment', exp_json)]
     if flipped:
@@ -3508,7 +3531,9 @@ def execute_trade(token, direction, price, confidence, source,
         # subprocess.run timeout SIGKILLs, which the in-brain SIGTERM guard
         # cannot catch). 120s keeps the kill path clear; run_pipeline's
         # decider-step timeout (360s) still bounds the overall step.
-        _brain_timeout = 120 if is_linreg_fade else 60
+        # MAKER-SHORT uses the same ALO wait (LINREG_FADE_MAKER_WINDOW_S) →
+        # same 120s budget as the linreg-fade maker path.
+        _brain_timeout = 120 if (is_linreg_fade or is_maker_short) else 60
         result = subprocess.run(cmd, capture_output=True, text=True,
                                 timeout=_brain_timeout)
         # FIX (2026-10-08, BUG-047): log the TAIL of stdout, not the head. brain.py's

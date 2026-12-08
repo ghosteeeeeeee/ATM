@@ -2438,3 +2438,10 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Recommendation: Close the open disk-retention decision (94% used, 13G-ish free) before it hits 95%.
 
 Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BTC 15m/4h SHORT_BIAS but continuum ABOVE, trend UP, market_phase RECOVERY (CURRENT.md 08:12Z). Not NEUTRAL; standing chop protocol holds (flat until one side sustains 15-30m with volume, size 0.25x).
+
+## CEO Status — 20261208T153907Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 14T -0.75 28.6% | 7d 137T +1.11 54.7%
+### Findings: No overdue/due-24h tower items (next 12-10); 24h chop bleed (10/11 losers never-armed per #355) matches contradictory tape; disk 94% WARN repeated + coin_tracker enricher JSON error (NEW 14:42Z).
+### Recommendation: Retention/cleanup before disk hits 95%; investigate coin_tracker enricher parse error.
+### Proactive (regime-specialists, 30d n>=10): losers cluster in EXTREME/HIGH — pump-chain+|EXTREME 58T 36.2% -0.71, atr-trend-|EXTREME 11T 36.4% -0.75, ai-trader-pending|HIGH 10T 10% -0.93; NORMAL cells positive (atr-trend- 66.7% +0.15) = keep-in-winning-regime pattern holds; scoped keeps (atr-trend HIGH/EXTREME block) already live.

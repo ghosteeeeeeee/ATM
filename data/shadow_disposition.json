@@ -3719,8 +3719,56 @@
    "threshold": "At 12-15 (7d post-kill): IF LONG:SHORT fills still >=3:1 AND long-ex-pc+ net < -$0.50/7d -> open a scoped EXTREME-long dampen (shadow-first, per that bar's own terms); OTHERWISE close the direction question permanently (direction mix = downstream of expectancy).",
    "default_action": "no direction gate change before then (CEO 20261208T162241Z: a fill-ratio gate does not exist and will not be built on a symptom)",
    "evidence": "CEO 20261208T162241Z decision table row4; baseline at kill: ratio 4.07:1 -> expected 2.67:1, long ex-pc+ -$0.15/7d"
+  },
+  {
+   "id": "eval-long-slope4h-chase-block",
+   "kind": "eval",
+   "proposal_type": "entry-quality gate CANDIDATE \u2014 LONG blocked when trades.entry_slope_4h >= 0.3 (steep coin 4h uptrend = chase). NOT time-based, NOT a blanket direction kill, NOT a BTC-level bias gate (those are dead: #320 x4 / #269 / #354).",
+   "status": "open",
+   "created_at": "2026-12-08T16:55:00Z",
+   "created_by": "brain_auditor #356",
+   "deadline": "2026-12-12T00:00:00Z",
+   "default_action": "NO-SHIP \u2014 Step-5c winners-bar VIOLATED (blocks 34.5%/37.8%/38.6% of 7d/14d/30d winners, bar is 20%). Default fires unless CEO explicitly waives the winners-bar on the strength of net expectancy. Also NO-SHIP if any bar below fails.",
+   "desc": "LONG + entry_slope_4h>=0.3 is the single largest identified NET-of-fee loss bucket in the book: 30d n=150 WR 45.3% net -$5.28 (of a total 30d book net -$7.87 = 67% of the whole bleed); 14d n=94 net -$2.99; 7d n=47 net -$1.42. Companion spec (entry_trend='uptrend'): 30d n=190 net -$6.26, 7d -$1.59, 14d -$3.08. Exits are the chop classes: atr_sl_hit 30T -$3.97 + hard_max_loss 18T -$2.27 + hard_sl 10T -$1.20 while profit-monster-trail only +$1.81 on 55T = even the trail winners here are small. NOT a signal-mix artifact: excluding pump-chain+ (already kill-ratified) the bucket is still net -$4.65 over 153T; within-signal same-sign for btc-pump-rider+ (EXTREME: downtrend +1.06 n=25 vs uptrend -$0.10 n=23) and atr-trend+. NOT a regime artifact: negative in EXTREME (-$2.84 n=92), HIGH (-$3.17 n=58), NORMAL (-$0.29 n=39); positive counterpart LONG slope<-0.1 = +$0.97 n=99. ORTHOGONAL to the existing chase filter: avg gap_at_entry 0.479 (uptrend) vs 0.512 (downtrend) = CHASE_GAP_MAX does NOT already capture this. Mirror: SHORT slope<=-0.3 +$0.44 n=103 WR 63.1% vs SHORT slope>=0.3 -$1.10 n=18.",
+   "threshold": "SHIP only if ALL at re-read: (i) fresh 7d (post-12-08) replication: A-cohort net-of-fee still negative AND Fisher p<0.05 vs other LONG; (ii) split-half older-15d AND newer-15d both negative (baseline -$2.08 / -$3.21 \u2014 must not flip); (iii) weekly negative >=5 of 6 weeks (baseline 5/6, n=0 first week); (iv) leave-one-token-out worst case still <= -$3.00 (baseline drop BTC -> -$4.67, 63 tokens, no token >12% of cohort); (v) winners-bar: CEO EXPLICIT WAIVER required \u2014 baseline blocks 38.6% of 30d winners vs the standing 20% bar; (vi) prior-art re-query clean (session-brain 2026-10-21 'risk-budget decision' supports chase-block doctrine, does not implement this spec). Units: net = SUM(pnl_usdt) - SUM(fees::json->>'fee_total'), pnl_usdt is GROSS (#193 units rule extended to gross-vs-net).",
+   "measurement": "PG: SELECT ... FROM trades WHERE status='closed' AND direction='LONG' AND entry_slope_4h>=0.3 AND close_time > NOW()-7d/14d/30d; baseline re-runnable verbatim.",
+   "not_a_duplicate_of": "BTC-level direction gates (DEAD, 5+ rejections) \u2014 this is COIN-level 4h slope, a different variable | CHASE_FILTER/CHASE_GAP_MAX_PCT (price-vs-EMA gap; measured orthogonal) | BTC_TIMING_GUARD (BTC 30m momentum, per-signal) | SIGNAL_FILTER_Z_MAX (z+speed chase) | amplify-feevictim-maker-rescore (fee AXIS, 12-15)",
+   "risk": "medium if shipped \u2014 removes ~39% of winners to capture a +$5.28/30d net swing; zero risk while status=open (no code written, no constant touched).",
+   "stat_evidence": {
+    "fisher_p": {
+     "7d": 0.083,
+     "14d": 0.011,
+     "30d": 0.038
+    },
+    "net_of_fee": {
+     "7d": -1.42,
+     "14d": -2.99,
+     "30d": -5.28
+    },
+    "other_long_net": {
+     "7d": -0.12,
+     "14d": 0.53,
+     "30d": -0.64
+    },
+    "n": {
+     "7d": 47,
+     "14d": 94,
+     "30d": 150
+    },
+    "weekly_negative_weeks": "5/6",
+    "split_half": {
+     "older15": -2.08,
+     "newer15": -3.21
+    },
+    "worst_loo": "drop BTC (n=7,-0.61) -> -4.67",
+    "winners_blocked_pct": {
+     "7d": 34.5,
+     "14d": 37.8,
+     "30d": 38.6
+    }
+   }
   }
  ],
- "updated_at": "2026-12-06T20:56:34Z",
- "updated_by": "brain_auditor #348"
+ "updated_at": "2026-12-08T16:50:07Z",
+ "updated_by": "brain_auditor #356"
 }
