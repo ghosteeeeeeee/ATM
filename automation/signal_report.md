@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-07 19:43 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-08 01:43 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,213 | **WR:** 52.0% | **PnL:** -118.03%
+- **Total trades (all time):** 4,218 | **WR:** 51.9% | **PnL:** -120.79%
 - **Date range:** 2026-07-29 → 2026-12-07
 
 ---
@@ -21,7 +21,10 @@ None found.
 
 ## MARGINAL (30-50% WR)
 
-None found.
+| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
+|--------|-----|-------|--------|---------|--------|------|
+| btc-pump-rider+ | LONG | 5 | 40.0% | -2.28 | ❓ | Borderline |
+| jup_yolo_mirrored | LONG | 2 | 50.0% | -0.31 | ❓ | Needs more data |
 
 ---
 
@@ -39,6 +42,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
+1. **[WATCH] btc-pump-rider+ LONG** — WR=40.0%, PnL=-2.28% over 5 trades. Monitor next cycle.
+2. **[WATCH] jup_yolo_mirrored LONG** — WR=50.0%, PnL=-0.31% over 2 trades. Monitor next cycle.
 
 ---
 
@@ -56,6 +61,5 @@ None found. Top performers are already enabled.
 | 2026-12-04 | 2e33c49 | B1: leg-freeze — the §17 re-level of the nearest rung skips ... |
 | 2026-12-03 | 9360e20 | signals: boost pump-chain+ weight 1.4->1.5 (24h 6T 66.7% net... |
 | 2026-12-01 | bd46fcc | automation: hourly analysis 2026-12-01 18:56 UTC — no config... |
-| 2026-11-30 | e3640da | auto_1hr: hourly analysis 2026-11-30 — no config change, 24h... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

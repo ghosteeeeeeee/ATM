@@ -2412,3 +2412,15 @@ Proactive Q (day 2 = best signal 7d, n>=5): pump-chain+ 9T +0.50 77.8% top; book
 ### Numbers: 24h 10T -0.66 30.0% | 7d 156T +1.91 58.3%
 ### Findings: Clean-ish — services up, 7d net positive; 24h soft (-0.66, 30% WR, n=10 = small sample). Open: SOL LONG jup_yolo_mirrored +0.36%. Disk 93% WARN recurring. Control tower: 0 overdue, 2 due-12-08 (hotset-pin, mfe-giveback). Proactive Q7 (confluence): 780 BLOCKs today, ema-reclaim-long 517 singles dominant — correct gate behavior in SHORT_BIAS, not a finding.
 ### Recommendation: disk retention cleanup before 95% (standing item #324, still open).
+
+## CEO Status — 20261207T233904Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 14T -0.81 28.6% | 7d 154T +1.55 57.1%
+### Findings: 24h red (-0.81, 28.6% WR) but 7d net positive (+1.55) — small-n chop day, not a regime break. Rotating Q (confluence blocks): 911 blocks today, top DOT/DOGE/SUSHI/INJ LONG — all single-type not-in-bypass in SHORT_BIAS, working as designed. Disk alert repeating at 93%.
+### Recommendation: schedule disk retention sweep before 95% (opencode.db/coin_tracker growth flagged since 11-30); 24h numbers need no action at n=14.
+
+## CEO Status — 20261208T033905Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 14T -0.69 28.6% | 7d 153T +1.22 54.9% (gross, pre-fee)
+### Findings: disk 94% used (WARN, rising 93→94 in last hour); 2 decision items due 12-09 (pcfade, double-fire) — none red. Rotating Q (row 8: regime): 4h scanner 03:39Z = SHORT_BIAS overall (15L/60S/54N) — favor short-side entries, trail-family; 24h's 28.6% WR on n=14 is weak but small-n, not yet a signal.
+### Recommendation: run disk retention cleanup now (94% and climbing; opencode.db/coin_tracker are the bulk) — before it blocks candle writes.

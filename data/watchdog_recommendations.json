@@ -1,29 +1,45 @@
 {
-  "timestamp": "2026-12-07T20:42:43.169950+00:00",
+  "timestamp": "2026-12-08T07:12:47.875607+00:00",
   "steers": [
     {
       "severity": "urgent",
       "category": "health",
-      "title": "Losing streak: 14/20 recent trades lost",
-      "detail": "Win rate 30% over last 20 trades. Total PnL: -1.23 USDT. 11/14 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: hard_max_loss x5, hard_sl x4, atr_sl_hit x3.",
+      "title": "Losing streak: 15/20 recent trades lost",
+      "detail": "Win rate 25% over last 20 trades. Total PnL: -1.29 USDT. 12/15 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: hard_max_loss x7, atr_sl_hit x3, manual_sl_hit x2.",
       "auto_executable": false,
       "id": "steer-001"
+    },
+    {
+      "severity": "warning",
+      "category": "health",
+      "title": "Signal 'btc-pump-rider+' losing streak: 5 consecutive losses",
+      "detail": "Net -0.43 USDT over last 20 trades (window losses: -0.50). Consider disabling or tuning this signal.",
+      "auto_executable": false,
+      "id": "steer-002"
+    },
+    {
+      "severity": "info",
+      "category": "regime",
+      "title": "BTC timeframes disagree \u2014 chop protocol",
+      "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
+      "auto_executable": false,
+      "id": "steer-003"
     }
   ],
   "portfolio_health": "critical",
   "regime": {
     "btc_15m": "LONG_BIAS",
-    "btc_4h": "LONG_BIAS",
+    "btc_4h": "SHORT_BIAS",
     "continuum": "ABOVE",
-    "volatility": "LOW",
+    "volatility": "NORMAL",
     "zscore_tier": "NEUTRAL",
-    "velocity_state": "RISING",
-    "acceleration_state": "POSITIVE",
-    "volume_regime": "LOW",
+    "velocity_state": "SLOW",
+    "acceleration_state": "NEGATIVE",
+    "volume_regime": "NORMAL",
     "linreg_alignment": 0.5,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "DECLINING",
-    "trend_quality": "STRONG_UP"
+    "market_phase": "RECOVERY",
+    "trend_quality": "STRONG_DOWN"
   },
   "open_count": 0
 }
