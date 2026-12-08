@@ -2845,6 +2845,48 @@ def _long_bypass_short_bias_block(token, direction, source):
         return False
 
 
+# ── [MAKER-SHORT] log identity (CEO verdict 20261208T162241Z, read 12-12) ──
+# One line per (token, direction, outcome, limit px) per process — same
+# module-set dedup pattern as tpsl_utils._STOP_TIGHTEN_LOGGED (resets each
+# pipeline respawn, so the bound is execution cadence). Logging never raises
+# and never changes an execution decision.
+_MAKER_SHORT_LOGGED = set()
+
+
+def _maker_short_line(msg):
+    """Log one '  [MAKER-SHORT] {msg}' line per unique msg per process."""
+    try:
+        if msg not in _MAKER_SHORT_LOGGED:
+            _MAKER_SHORT_LOGGED.add(msg)
+            log(f'  [MAKER-SHORT] {msg}')
+    except Exception:
+        pass
+
+
+def _maker_short_limit_px(direction, price, source=''):
+    """CEO GO 20261208T162241Z: SHORT-only maker (ALO) entry.
+
+    Returns the ALO sell-limit price = price * (1 + MAKER_SHORT_OFFSET_PCT)
+    (0.05% ABOVE mark — a better-than-market SELL never crosses, so post-only
+    cannot become a taker fill), or None = plain taker path (byte-identical
+    baseline): flag off, LONG (unconditional taker — the LONG-only maker
+    variant was rejected), linreg-fade (owns its own 0.10% maker path), or
+    any import failure.
+    """
+    try:
+        from hermes_constants import (MAKER_SHORT_ENTRY_ENABLED,
+                                      MAKER_SHORT_OFFSET_PCT)
+        if not MAKER_SHORT_ENTRY_ENABLED:
+            return None
+        if str(direction).upper() != 'SHORT':
+            return None
+        if 'linreg-fade' in (source or '') or 'linreg_fade' in (source or ''):
+            return None
+        return price * (1 + MAKER_SHORT_OFFSET_PCT)
+    except Exception:
+        return None
+
+
 def execute_trade(token, direction, price, confidence, source,
                   signal_type=None,  # actual signal_type from DB (not merged source tags)
                   leverage=10, paper=False, sl_pct=0.02,
@@ -3153,11 +3195,9 @@ def execute_trade(token, direction, price, confidence, source,
     # ENFORCE: SHORT enters ALO post-only at MAKER_SHORT_OFFSET_PCT (0.05%)
     # instead of taker Market. LONG stays taker UNCONDITIONALLY (LONG-only
     # variant rejected: fill 59.4%, fk 46%). linreg-fade keeps its own maker
-    # path (0.10% offset) — is_maker_short excludes it so nothing changes there.
-    from hermes_constants import MAKER_SHORT_ENTRY_ENABLED
-    is_maker_short = (MAKER_SHORT_ENTRY_ENABLED
-                      and str(direction).upper() == 'SHORT'
-                      and not is_linreg_fade)
+    # path (0.10% offset) — _maker_short_limit_px excludes it, so nothing
+    # changes there. False/None = byte-identical baseline taker path.
+    is_maker_short = _maker_short_limit_px(direction, price, source) is not None
 
     # Default values for non-pump trades (avoid UnboundLocalError)
     sl = 0.0
@@ -3407,8 +3447,7 @@ def execute_trade(token, direction, price, confidence, source,
         # mirror_open, so this can never cross the market). Offset 0.05% NOT
         # 0.10%: #348 measured adverse selection at 0.10 (filled cohort
         # -$3.27 vs missed +$3.39) — 0.05% is half the harm.
-        from hermes_constants import MAKER_SHORT_OFFSET_PCT
-        _lim_px = price * (1 + MAKER_SHORT_OFFSET_PCT)
+        _lim_px = _maker_short_limit_px(direction, price, source)  # price*(1+MAKER_SHORT_OFFSET_PCT)
         cmd += [_barg('--order-type', 'Limit'),
                 _barg('--limit-px', str(round(_lim_px, 8)))]
         _maker_short_line(f'{token} {direction}: offset=0.05% limit={round(_lim_px, 8)} '
@@ -3608,6 +3647,8 @@ def execute_trade(token, direction, price, confidence, source,
                     except Exception as _cp_err:
                         import traceback
                         log(f'  [COPY-PERF] Failed: {_cp_err}\n{traceback.format_exc()[:300]}')
+                if is_maker_short:
+                    _maker_short_line(f'{token} #{tid}: offset=0.05% filled')
                 return True, f'trade #{tid}'
             # RC=0 but no 'trade #' found in stdout — DB INSERT may have failed silently.
             # Do NOT mark signal EXECUTED — return failure so decider_run retries.
@@ -3632,6 +3673,11 @@ def execute_trade(token, direction, price, confidence, source,
             _out = (result.stdout or '').strip()
             _out_tail = _out[-160:] if _out else ''
             _msg = ' | '.join(x for x in (_out_tail, _err[-120:]) if x) or f'brain.py rc={result.returncode}'
+            if is_maker_short and 'maker_' in _msg:
+                # ALO unfilled → cancelled by mirror_open (fill-or-cancel), NO DB
+                # row; run() releases the claim for a bounded retry (see the
+                # MAKER-MISS branch there). Join key: token + outcome + offset.
+                _maker_short_line(f'{token} {direction}: offset=0.05% missed — {_msg.split("|")[0][:80]}')
             return False, _msg
     except Exception as e:
         return False, str(e)[:80]
