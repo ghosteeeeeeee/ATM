@@ -7,7 +7,7 @@
   "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
   "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
  ],
- "updated": "2026-12-08T16:45:00Z",
+ "updated": "2026-12-08T17:20:00Z",
  "entries": [
   {
    "id": "flip-contrarian-pc",
@@ -3318,7 +3318,7 @@
     "verdict": "Blanket maker REJECTED (book stays NET-NEGATIVE under every offset; fill-walk bars already failed on 11-26: fill 79.2% < 80%, fk 25.8% > 20%). Optimum frontier sits at 0.05-0.10% offset (NET -1.70/-1.31 vs taker -6.41 = +4.7..5.1/30d saved) but that is a FEE MITIGATION, not an edge \u2014 and the short-only pilot (this entry) remains the only defensible scope since SHORT fill is 71.7% vs LONG 31.9% at 0.10%.",
     "relation_to_fill_walk": "extends amplify-maker-entry-fill-walk (done 11-28, zero-offset proxy, fill 79.2%, NET_cf +0.263/14d collapsed from +1.62). Zero-offset has no price improvement; this sweep prices the improvement/fill frontier. Same-sign conclusion: maker is marginal."
    },
-   "disposition": "GO (money-path sign-off) 2026-12-08 (CEO 20261208T162241Z ruling2, T 'decide and implement') \u2014 SHORT scope ONLY, offset 0.05% (NOT 0.10: #348 adverse selection filled -3.27 vs missed +3.39), LONG stays taker; bars met: fill 93.6%>=80, NET_cf +0.705/30d, fk 8.1%<20, halves same-sign; full-book stays closed (3/7 fail), LONG-only rejected (fill 59.4%, fk 46%). Implementation = new MAKER_SHORT_ENTRY_ENABLED flag on decider ALO path (:3381), revert = flag False; read 12-12 per original bar."
+   "disposition": "GO (money-path sign-off) 2026-12-08 (CEO 20261208T162241Z ruling2, T 'decide and implement') \u2014 SHORT scope ONLY, offset 0.05% (NOT 0.10: #348 adverse selection filled -3.27 vs missed +3.39), LONG stays taker; bars met: fill 93.6%>=80, NET_cf +0.705/30d, fk 8.1%<20, halves same-sign; full-book stays closed (3/7 fail), LONG-only rejected (fill 59.4%, fk 46%). Implementation = new MAKER_SHORT_ENTRY_ENABLED flag on decider ALO path (:3381), revert = flag False; read 12-12 per original bar. | ENFORCED 2026-12-08 (agent-12, commits 5f90f667 + e1eea826): MAKER_SHORT_ENTRY_ENABLED=True + MAKER_SHORT_OFFSET_PCT=0.0005 at constants:4773/:4777; SHORT-only gate _maker_short_limit_px (decider:2866) -> ALO SELL limit at price*(1+0.05%) ABOVE mark (post-only never crosses; SHORT-ceil rounding; byte-conventional with linreg path :3440); LONG/flag-off/linreg-fade byte-identical taker (probes b/c PASS, 0 deletion lines); shared bounded ALO (20s wait/always-cancel/maker_not_filled/partial-fill cancel/claim-release retry) reused unchanged; 7/7 probes PASS incl offset-direction proof; linter+selfcheck PASS; first-live-line pending (no SHORT trade in build window). Fee note: synthetic fee-JSON still records taker 0.045%x2 on maker fills = net_pnl CONSERVATIVE (understated); future accounting note only. Read 12-12."
   },
   {
    "id": "zscore-long-gate-deadcode",

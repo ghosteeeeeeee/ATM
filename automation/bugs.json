@@ -2090,6 +2090,20 @@
       "found_by": "bug-hunter",
       "git_commit": null,
       "related_bugs": []
+    },
+    {
+      "id": "BUG-119",
+      "title": "brain.py add_trade has no paper gate \u2014 --paper decider run would place a REAL HL order",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "dormant": true,
+      "files": [
+        "scripts/brain.py"
+      ],
+      "symptom": "add_trade: paper flag only lands in the DB row; mirror_open (real HL order) called unconditionally \u2014 a --paper decider run would still place a real order. DORMANT: production always passes --real (paper_flag derived from LIVE_TRADING_ENABLED=True), so unreachable today.",
+      "root_cause": "missing if paper: gate around mirror_open in add_trade.",
+      "found_by": "agent-12 maker build review 2026-12-08 (sideways)",
+      "fix": "guard mirror_open behind the paper flag (skip real order when paper); verify no legit flow relies on unconditional mirror_open; gates: paper run places no HL order, real run unchanged."
     }
   ],
   "schema": {
