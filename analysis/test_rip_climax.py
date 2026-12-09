@@ -213,8 +213,21 @@ def main():
     assert defer and 'z-tier' in why, why
     ok += 1
 
+    # 11c) BUG-126 narrowed: the escape does NOT bypass the evidenced
+    #      climax (a) — the 64,603 signature still defers with the proof
+    closes4 = _rally_then_top()
+    _install(closes4, [(165.0, 100.0, 160.0)] * 30)
+    defer, why = TW._rip_climax_defer(
+        'BTC', closes4[-1], params={'escape_bypass': True},
+        escape_bypass_ok=True)
+    print(f'11c escape vs the climax (a): defer={defer} ({why[:44]})')
+    assert defer and 'divergence' in why, why
+    ok += 1
+
     # 12) the z-COOL-OFF clock: deferred until the arm's minutes pass,
     #     then the spike wait is over; no clock (None) = control defers
+    _install(closes3, [(closes3[-1] + 50.0, closes3[-1] - 1.0,
+                        closes3[-1])] * 30, tier='STRONG_NEG')
     defer, why = TW._rip_climax_defer(
         'BTC', closes3[-1], params={'z_cooloff_min': 30},
         z_elapsed_min=10)
@@ -234,7 +247,7 @@ def main():
 
     shutil.rmtree(TMP, ignore_errors=True)
     paths.HERMES_DATA, paths.WWW_DATA = ORIG_HD, ORIG_WD
-    print(f'RIP-CLIMAX GATES: ALL PASS ({ok}/12)')
+    print(f'RIP-CLIMAX GATES: ALL PASS ({ok}/13)')
 
 
 if __name__ == '__main__':

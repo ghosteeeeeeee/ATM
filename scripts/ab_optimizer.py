@@ -443,6 +443,53 @@ def _spawn_new_variant(test_name: str, surviving: List[Dict]) -> Optional[Dict]:
                 }
             }
 
+    elif test_name == 'rung_fill_governor':
+        # BUG-127 (own-conclusions §7 / the CEO's greedy directive: "use
+        # the answers we get to tune the params"): the param-space
+        # neighbor of the BEST arm — ONE dimension per spawn so the
+        # attribution stays clean. Walks the ladder: creek_mode →
+        # escape_bypass → cont_escape → z_cooloff (0/15/30/60). The
+        # spawned arm carries `params` (the gate's key — a `config`-only
+        # arm would silently behave as the control and corrupt the
+        # attribution).
+        bp = dict(best.get('params') or {})
+        # the ladder scans ALREADY-TRIED dims across ALL survivors (the
+        # best is all-zeros without ab_results rows — scanning only the
+        # best would restart the ladder at step 1 forever)
+        def _tried(k, v):
+            return any((s.get('params') or {}).get(k) == v
+                       for s in surviving)
+        if not _tried('creek_mode', 'collapse_only'):
+            bp['creek_mode'] = 'collapse_only'
+            step = 'creek_mode→collapse_only'
+        elif not any((s.get('params') or {}).get('escape_bypass')
+                     for s in surviving):
+            bp['escape_bypass'] = True
+            step = 'escape_bypass→True'
+        elif not any((s.get('params') or {}).get('cont_escape')
+                     for s in surviving):
+            bp['cont_escape'] = True
+            step = 'cont_escape→True'
+        else:
+            _cool = [0, 15, 30, 60]
+            _cur = int(bp.get('z_cooloff_min', 0) or 0)
+            _nxt = next((c for c in _cool if c > _cur), None) \
+                or next((c for c in reversed(_cool) if c < _cur), 30)
+            bp['z_cooloff_min'] = _nxt
+            step = f'z_cooloff_min→{_nxt}'
+        return {
+            'id': f'gov-evo-{len(surviving) + 1}',
+            'name': f'Governor-Evolve-{len(surviving) + 1} ({step})',
+            'weight': 1,
+            'enabled': True,
+            'params': bp,
+            'config': {
+                'description': f'EVOLVED: {step} (from {best["id"]})',
+                'evolved_from': best['id'],
+                'spawned_at': datetime.now().isoformat(),
+            },
+        }
+
     return None
 
 

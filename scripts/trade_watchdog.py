@@ -1537,10 +1537,9 @@ def _rip_climax_defer(coin, price, params=None, z_elapsed_min=None,
         # OUT of the gate (the per-order isolation would then skip this
         # rung every cycle = silent starvation). Fail toward control.
         _z_cool = 0
-    if escape_bypass_ok:
-        # R2.2: the straight-line escape IS the displacement proof — the
-        # takeoff fill must not be gated by the climax context.
-        return False, ''
+    # R2.2 / BUG-126 narrowed: the escape proof bypasses (b) the creek
+    # zone and (z) the z-tier ONLY — the evidenced climax (a) still
+    # governs (the spec §7; applied at those two trips below).
     con = None
     try:
         import sqlite3
@@ -1621,7 +1620,8 @@ def _rip_climax_defer(coin, price, params=None, z_elapsed_min=None,
         hi, lo, pc = h1[i][0], h1[i][1], h1[i + 1][2]
         trs.append(max(hi - lo, abs(hi - pc), abs(lo - pc)))
     atr = sum(trs) / len(trs) if trs else 0
-    if atr and price < peak and (peak - price) <= zone * atr:
+    if atr and not escape_bypass_ok and price < peak \
+            and (peak - price) <= zone * atr:
         if _mode == 'collapse_only' and not _collapse:
             pass   # proximity without the collapse = the takeoff, not a
                    # climax (the v1/v3 arms; v0_control keeps deferring)
@@ -1636,7 +1636,8 @@ def _rip_climax_defer(coin, price, params=None, z_elapsed_min=None,
         with open(os.path.join(_wp, 'continuum_data.json')) as f:
             _tier = str((json.load(f).get('current') or {})
                         .get('zscore_tier', '') or '')
-        if tier_mark and tier_mark in _tier.upper():
+        if tier_mark and tier_mark in _tier.upper() \
+                and not escape_bypass_ok:
             if _z_cool and z_elapsed_min is not None \
                     and z_elapsed_min >= _z_cool:
                 pass   # the arm's cool-off expired — the spike wait is over
