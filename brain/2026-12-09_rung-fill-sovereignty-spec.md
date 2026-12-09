@@ -129,3 +129,66 @@ timeout (R5). Rollout: R2.1/R4/R5 are gate-*narrowing* fixes for starved
 fills — ship behind `RIP_CREEK_COLLAPSE_ONLY = True` (revert = today's
 behavior) with a 7-day **would-fill/would-defer twin log** (the
 own-conclusions pattern) so the loosening is priced before it is trusted.
+
+---
+
+## 7. A/B WIRING — SHIPPED (2026-12-09, the CEO's greedy directive)
+
+The tunable decision space is now an A/B test instead of one-time calls.
+**Everything reuses the pre-existing machinery** (`ab_optimizer.py`,
+`hermes_ab_utils.py`, `position_manager`'s close-path upsert, the 10-min
+evolution step) — nothing new was built.
+
+**The registry** (`config/ab_tests.json`, runtime dir like `pending_orders`):
+test `rung_fill_governor`, top-level `enabled: true` (it was absent — the
+engine returned `{}` for every lookup before), four arms:
+
+| arm | params | what it tests |
+|---|---|---|
+| `v0_control` | proximity, no escape-bypass, z-cooloff 0 | **today's exact behavior — the revert path** |
+| `v1_collapse_only` | `creek_mode=collapse_only` | gate (b) requires the RSI-collapse signature (the 64,603 evidence) — proximity alone never defers |
+| `v2_escape_bypass` | `escape_bypass=true`, `z_cooloff_min=30` | the straight-line escape proof beats (b)+(z); the z-wait is bounded |
+| `v3_takeoff` | both + `cont_escape` + `stuck_timeout_h=6` | the full R2/R4/R5 package |
+
+**The chain:** the monitor's gate site draws the arm via
+`get_cached_ab_variant('rung_fill_governor', direction)` → the params drive
+`_rip_climax_defer` (the mode / the escape-bypass / the cool-off clock,
+stamped `z_defer_ts` in the rung's state) → the deciding arm rides the order
+dict (`_ab_arm`) → the exec passes **both** `--experiment
+rung_fill_governor:<vid>` (the column position_manager parses on close →
+`ab_results` upsert + `record_ab_outcome`) and `--exp-metadata-json`
+(the `_exp_metadata` provenance). The evolution loop reads the config's
+tests → the greedy (PnL%-primary kill, `MIN_TRADES_EVOLVE=15`) prunes and
+spawns over time. **Verified:** the assignment returns real arms, the cmd
+carries both stamps (driven round-trip test), 12/12 rip-climax (the
+control parity, the collapse_only takeoff, the collapse safety, the
+escape bypass + its no-proof guard, the cool-off clock in/expired/none).
+
+**Decision split per the CEO's directive** ("for variables that have a
+couple of options we should be A/B testing"):
+- **Now arms (the data decides):** D1 (`same_dir_losing`: defer vs add —
+  carried on future spawned arms), D3 (the cool-off: 0/15/30/60 via
+  `z_cooloff_min`), D5 (the timeout: 3/6/12 via `stuck_timeout_h`), and the
+  R2 dims (the creek mode, the escape-bypass, the continuation escape).
+- **Still CEO calls (doctrine/risk, not tunable):** D2 (the opposite-open
+  hedge override of no-netting) and D4 (the exposure/heat cap). `v3_takeoff`
+  does NOT flip D1/D2 — the standing winner-gate and no-netting doctrines
+  stay in force until the CEO rules.
+
+**Measurement caveat (honest):** the A/B objective = the FILLS' pnl. A
+starved fill has no outcome row, so the arms that fill more get more
+samples and the control's starvation is invisible to `ab_results` — the
+starvation cost is priced OUTSIDE the test by the R6 defer-tally (the
+would-fill counterfactual replay, reviewed with the S1 2026-12-11 decision).
+
+**The symmetric evidence (the short side):** the short 50,000
+(`btc-auto-ladder-1796820182`) — crossed ~19:00 on 12-09, `first_break`
+19:09, **escape-qualified at 0.88% past its trigger** (≥0.5%), then
+`z-tier STRONG_NEG` deferred it every minute 19:19→19:33+ while price fell
+to 49,590 (~410pts of missed edge, still armed). The mirror image of the
+long-side starvation: both directions starved behind the same gates; the
+escape-bypass arm (`v2`/`v3`) is the fix under test for exactly this.
+
+**Commits:** `9e008bfa` (the gate indirection + the arm stamp),
+`8c556198` (`--experiment` + the round-trip test). Runtime registry:
+`config/ab_tests.json` (uncommitted, like `pending_orders`).
