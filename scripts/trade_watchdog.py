@@ -2630,12 +2630,16 @@ def _execute_pending_order_impl(order):
         ]
         # A/B stamp: the arm that GATED this fill (set at emit on the
         # same order dict) — brain's exp_metadata lands it in
-        # _exp_metadata so position_manager's close reports it to
-        # ab_results (the rung_fill_governor loop closer).
+        # _exp_metadata (provenance) and --experiment lands it in the
+        # experiment column, which position_manager's close parses
+        # (test:variant) into ab_results — the rung_fill_governor loop
+        # closer (the ON CONFLICT upsert at position_manager ~1175).
         if order.get("_ab_arm"):
             cmd.append("--exp-metadata-json")
             cmd.append(json.dumps({"rung_fill_governor":
                                    order["_ab_arm"]}))
+            cmd.append("--experiment")
+            cmd.append(f"rung_fill_governor:{order['_ab_arm']}")
         if str(order.get("id", "")).startswith(("btc-ceo-",
                                                 "btc-auto-ladder-")):
             cmd.append("--force")
