@@ -2123,6 +2123,141 @@
       "found_by": "bug-hunter",
       "git_commit": null,
       "related_bugs": []
+    },
+    {
+      "id": "BUG-121",
+      "title": "A/B gate site called get_cached_ab_variant with get_ab_variant's 2-arg shape \u2014 TypeError swallowed every cycle, no arm ever drawn",
+      "severity": "CRITICAL",
+      "status": "FIXED",
+      "files": [
+        "scripts/trade_watchdog.py"
+      ],
+      "symptom": "config/ab_tests.json was live and the spec claimed the chain was shipped, but the monitor never drew an arm: the gate site logged nothing and every fill ran control params with no --experiment stamp.",
+      "root_cause": "trade_watchdog.py:2109 imported get_cached_ab_variant (signature: token, direction, test_name \u2014 3 required args) but called it as _gav('rung_fill_governor', direction). TypeError: missing 1 required positional argument 'test_name' was swallowed by the bare `except Exception: _gv, _gp = {}, {}` at the gate site, so _gp was always {} (control params) and _gv.get(\"id\") was always falsy (_ab_arm never set). Verified empirically: hermes_ab_utils.get_cached_ab_variant('rung_fill_governor', 'long') raises TypeError. The call SHAPE matches get_ab_variant(test_name, direction) \u2014 the import name was wrong (and the spec recorded the same wrong name).",
+      "fix": "Import get_ab_variant instead (trade_watchdog.py gate site), and log the failure instead of swallowing it silently. Spec \u00a77 corrected to name get_ab_variant.",
+      "verified_by": "analysis/test_pending_machine.py group 12 now drives the REAL monitor gate site and asserts the drawn arm is one of the registry's enabled ids (would fail on the TypeError); groups 12/13 pass, full 8-test battery green; arm ids observed in the logs ([arm v1_collapse_only], [arm v2_escape_bypass]).",
+      "date_found": "2026-12-09",
+      "date_fixed": "2026-12-09",
+      "found_by": "bug-hunter-ab-wiring",
+      "git_commit": "749fe373",
+      "related_bugs": [],
+      "orchestrator_note": null
+    },
+    {
+      "id": "BUG-122",
+      "title": "Steer payload rebuild dropped _ab_arm \u2014 the exec never saw the deciding arm, so no fill was ever stamped --experiment / --exp-metadata-json",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "files": [
+        "scripts/trade_watchdog.py"
+      ],
+      "symptom": "Even with a correctly drawn arm, the captured brain.py cmd would carry no A/B flags in production; the round-trip test passed because it set _ab_arm by hand on the dict it handed to the exec.",
+      "root_cause": "The monitor sets order[\"_ab_arm\"] on the CONFIG dict (trade_watchdog.py:2136) but the steer it emits is a REBUILT payload (trade_watchdog.py:2338-2364) with an explicit key list. Both production exec callers pass action[\"order\"] \u2014 the rebuilt payload (trade_watchdog.py:3189 execute_safe_actions, pending_order_monitor.py:53). _ab_arm was not in the key list, so it died at the rebuild (the F2 dropped-key class the adjacent comments warn about).",
+      "fix": "Added \"_ab_arm\": order.get(\"_ab_arm\") to the rebuilt payload.",
+      "verified_by": "analysis/test_pending_machine.py group 12 asserts the EMITTED steer payload carries _ab_arm == a registry id (this assertion fails on the pre-fix code). Battery green.",
+      "date_found": "2026-12-09",
+      "date_fixed": "2026-12-09",
+      "found_by": "bug-hunter-ab-wiring",
+      "git_commit": "749fe373",
+      "related_bugs": [],
+      "orchestrator_note": null
+    },
+    {
+      "id": "BUG-123",
+      "title": "z-cool-off clock refreshed on every z-defer \u2014 z_cooloff_min could never expire (the v2/v3 bound was dead, starvation unchanged)",
+      "severity": "HIGH",
+      "status": "FIXED",
+      "files": [
+        "scripts/trade_watchdog.py"
+      ],
+      "symptom": "The 30-min cool-off the v2/v3 arms advertise was unreachable: a continuously deferred rung measured ~1 minute of elapsed time forever.",
+      "root_cause": "On every z-tier defer the gate site wrote state[oid] = {**prev, \"z_defer_ts\": time.time()}. The rung reaches the gate site every cycle while the tier holds, so the stamp was rewritten every cycle \u2192 z_elapsed_min \u2248 one cycle (60s) \u2192 `z_elapsed_min >= 30` never true \u2192 the cool-off never expired. Unit test 12 fed z_elapsed_min directly, so it passed while the integration wiring made the value unreachable.",
+      "fix": "Stamp z_defer_ts only when absent (first z-defer); subsequent defers leave it alone.",
+      "verified_by": "analysis/test_pending_machine.py group 13: two consecutive z-defers keep the identical ts; full battery green; the 77-case old-vs-new differential (git 9e008bfa^ vs working tree) still reports 0 mismatches on the control path.",
+      "date_found": "2026-12-09",
+      "date_fixed": "2026-12-09",
+      "found_by": "bug-hunter-ab-wiring",
+      "git_commit": "749fe373",
+      "related_bugs": [],
+      "orchestrator_note": null
+    },
+    {
+      "id": "BUG-124",
+      "title": "Status-transition writes clobbered z_defer_ts \u2014 a rung transition steals the cool-off clock",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "files": [
+        "scripts/trade_watchdog.py"
+      ],
+      "symptom": "After the stamp-once fix, any full-replacement status write (first_break / retested) dropped the key and restarted the arm's cool-off; a choppy spike that re-crosses or claims every few minutes could keep resetting it indefinitely.",
+      "root_cause": "Four monitor sites replaced the whole entry: state[oid] = {\"status\": ..., \"ts\": ..., \"price\": ...} (the rejected\u2192retested reclaim, the first_break\u2192retested reclaim, and the two first_break writes). The z_defer_ts key introduced by this change was not carried forward.",
+      "fix": "New _status_entry(oid, state, **entry) helper carries ONLY z_defer_ts into a full-replacement write (every other key is still intentionally dropped); all four sites now use it.",
+      "verified_by": "analysis/test_pending_machine.py group 13 drives a reclaim transition between two z-defers and asserts the ts survives; unit check of the helper (carry / no-carry / empty-state); battery green.",
+      "date_found": "2026-12-09",
+      "date_fixed": "2026-12-09",
+      "found_by": "bug-hunter-ab-wiring",
+      "git_commit": "749fe373",
+      "related_bugs": [],
+      "orchestrator_note": null
+    },
+    {
+      "id": "BUG-125",
+      "title": "int(params[\"z_cooloff_min\"]) ran outside the fail-open \u2014 a malformed registry value raised out of the gate and silently skipped the rung every cycle",
+      "severity": "LOW",
+      "status": "FIXED",
+      "files": [
+        "scripts/trade_watchdog.py"
+      ],
+      "symptom": "A hand-edited config/ab_tests.json with e.g. \"z_cooloff_min\": \"soon\" made _rip_climax_defer raise ValueError; the per-order isolation logged one WARN and skipped that rung \u2014 permanently, every cycle (the starvation class this work exists to fix).",
+      "root_cause": "The new param parsing sat between the constants try/except and the DB try/except, in no try of its own. Verified: _rip_climax_defer(..., params={\"z_cooloff_min\": \"soon\"}) raised ValueError before the fix.",
+      "fix": "try/except (TypeError, ValueError) around the coercion \u2192 fall back to 0 (control behavior).",
+      "verified_by": "the old-vs-new differential harness prints params={\"z_cooloff_min\": \"soon\"} -> (False, \"'\") instead of raising; other malformed values (None, \"\", non-str mode) also return normally.",
+      "date_found": "2026-12-09",
+      "date_fixed": "2026-12-09",
+      "found_by": "bug-hunter-ab-wiring",
+      "git_commit": "749fe373",
+      "related_bugs": [],
+      "orchestrator_note": null
+    },
+    {
+      "id": "BUG-126",
+      "title": "Spec \u00a77 says the escape bypass covers (b)+(z) but the code bypasses ALL THREE trips including (a) the RSI divergence \u2014 needs a ruling",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "files": [
+        "scripts/trade_watchdog.py",
+        "brain/2026-12-09_rung-fill-sovereignty-spec.md"
+      ],
+      "symptom": "v2/v3 arms return False for every trip when escape_bypass_ok, so an escape-qualified fill also skips the 64,603 RSI-divergence guard the spec says still governs.",
+      "root_cause": "escape_bypass_ok returns early at the TOP of _rip_climax_defer (before (a), (b), (c)). (a) is reachable under an escape: price >= trigger*1.005 AND price in [0.995*px_hi, px_hi) is satisfiable (trigger=100, price=100.6, px_hi=100.9), _collapse (RSI topped >=90 then <75) is independent of price, and _escaped persists across cycles (the escape path never writes state, so status stays first_break and re-qualifies every cycle). Empirically: the (a) fixture returns (True, \"RSI divergence...\") with defaults and (False, \"\") with escape_bypass_ok=True.",
+      "fix": "NOT CHANGED \u2014 intent is ambiguous (the code comment says \"must not be gated by the climax context\", the spec says \"(b)+(z)\"). Either narrow the bypass to (b)+(z) to match the spec, or amend the spec. Recommendation: narrow (the spec is the contract and (a) is the CEO's formalized 64,603 guard) unless T rules otherwise.",
+      "verified_by": "differential harness + numeric construction above; not code-verified which behavior is wanted.",
+      "date_found": "2026-12-09",
+      "date_fixed": null,
+      "found_by": "bug-hunter-ab-wiring",
+      "git_commit": null,
+      "related_bugs": [],
+      "orchestrator_note": null
+    },
+    {
+      "id": "BUG-127",
+      "title": "Spec \u00a77 claims the evolution \"prunes and spawns\" for rung_fill_governor \u2014 _spawn_new_variant has no branch for it and returns None",
+      "severity": "LOW",
+      "status": "OPEN",
+      "files": [
+        "scripts/ab_optimizer.py",
+        "brain/2026-12-09_rung-fill-sovereignty-spec.md"
+      ],
+      "symptom": "The greedy loop will kill/promote/renormalize arms for this test but will never spawn a new one, so the \"spawn over time\" half of the design never happens.",
+      "root_cause": "ab_optimizer._spawn_new_variant only knows sl-distance-test / entry-timing-test / trailing-stop-test / flip-trade-strategy and falls through to `return None` (line 446) for anything else \u2014 verified by calling it directly for rung_fill_governor.",
+      "fix": "Either add a rung_fill_governor spawn branch (params-space mutation over creek_mode/escape_bypass/z_cooloff_min) or amend the spec to say \"prunes only\". Not changed: spawning is a design decision, not a defect in the shipped wiring.",
+      "verified_by": "ab_optimizer._spawn_new_variant(\"rung_fill_governor\", [...]) -> None (executed).",
+      "date_found": "2026-12-09",
+      "date_fixed": null,
+      "found_by": "bug-hunter-ab-wiring",
+      "git_commit": null,
+      "related_bugs": [],
+      "orchestrator_note": null
     }
   ],
   "schema": {
