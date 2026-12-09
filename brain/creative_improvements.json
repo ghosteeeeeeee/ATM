@@ -13861,5 +13861,32 @@
     "status": "suggested",
     "risk": "low (evidence handoff, no change)",
     "prior_art": "PUMP_CHAIN_LONG_MAX_ENTRY_GAP exists (pump-chain only); no general LONG gap filter. eval-long-slope4h-chase-block open due 12-12 covers the slope variable."
+  },
+  {
+    "date": "2026-12-09T20:42:23Z",
+    "idea": "JUP-SHADOW-TRAIL multi-level arm read executed from logged atr= column (0.40/0.60/0.75 + 1.0xATR) — answers 'what arm level is optimal' with zero new collection",
+    "rationale": "#303 recommended this; 1.0xATR 0/17 arm confirms [yolo dash 2026-11-02] known-bad; 0.40 captures strictly more winner-pnl than 0.60/0.75",
+    "expected_impact": "formal eval can conclude early at 12-17; protects CEO_PROTECTED 0.40 with data",
+    "category": "measurement",
+    "status": "executed",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-09T20:42:23Z",
+    "idea": "Rotation-safe shadow-eval counting: persist distinct trade_ids to a state file at log time; time-box evals at min(N ids, deadline+7d)",
+    "rationale": "jup-trail count regressed 22 ids (11-26) -> 17 (log starts 12-04) — rotation erased 8d of lines; 40-id bars can silently never arrive",
+    "expected_impact": "prevents permanent eval stalls on rotating logs",
+    "category": "governance",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-09T20:42:23Z",
+    "idea": "Direction-mix tilt watchdog steer: flag when 7d LONG:SHORT > 4:1 while btc_15m = SHORT_BIAS (currently 5.2:1 during a dump day, report-only)",
+    "rationale": "auto_1hr already logs the ratio hourly; promoting to a watchdog steer puts one-sided-book risk in the Captain's first read; not a time-block or signal kill",
+    "expected_impact": "earlier detection of book-vs-tape mismatch",
+    "category": "telemetry",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
