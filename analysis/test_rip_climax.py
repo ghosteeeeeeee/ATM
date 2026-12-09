@@ -143,9 +143,98 @@ def main():
     shutil.rmtree(empty, ignore_errors=True)
     ok += 1
 
+    # ── the rung_fill_governor arms (spec R2, the 12-09 starvation) ──
+    CTRL = {'creek_mode': 'proximity', 'escape_bypass': False,
+            'z_cooloff_min': 0}
+
+    # 8) v0_CONTROL parity: the control arm on the creek fixture must
+    #    behave exactly like the defaults (the revert path).
+    closes = [100.0]
+    for i in range(70):
+        closes.append(closes[-1] + 0.25)
+    peak = closes[-1]
+    for i in range(10):
+        closes.append(peak - 0.08 * (i + 1))
+    _install(closes, [(peak + 1.0, peak - 1.0, peak)] * 30)
+    defer, why = TW._rip_climax_defer('BTC', closes[-1], params=CTRL)
+    print(f'8 v0 control parity: defer={defer} ({why[:50]})')
+    assert defer and 'creek zone' in why, why
+    ok += 1
+
+    # 9) v1_COLLAPSE_ONLY: the SAME creek-zone geometry (the price just
+    #    under the peak, in the 1xATR zone) but with NO RSI collapse —
+    #    one/two shallow red bars after the rally keep the RSI > 75 —
+    #    → the takeoff fills (the 12-09 starvation case: a fresh peak
+    #    prints every minute, so proximity is always true in a rally)
+    closes9 = [100.0]
+    for i in range(70):
+        closes9.append(closes9[-1] + 0.25)      # the rally → 117.5
+    peak9 = closes9[-1]
+    closes9.append(peak9 - 0.10)                # one shallow red bar
+    closes9.append(peak9 - 0.15)                # still just under the peak
+    _install(closes9, [(peak9 + 1.0, peak9 - 1.0, peak9)] * 30)
+    defer, why = TW._rip_climax_defer(
+        'BTC', closes9[-1], params=CTRL)
+    print(f'9a control on the no-collapse dip: defer={defer} '
+          f'({why[:40]})')
+    assert defer and 'creek zone' in why, why      # the control starves
+    defer, why = TW._rip_climax_defer(
+        'BTC', closes9[-1], params={'creek_mode': 'collapse_only'})
+    print(f'9 collapse_only, no collapse: defer={defer}')
+    assert not defer, why                          # the arm fills
+    ok += 1
+
+    # 10) v1 safety: with the collapse present the evidenced climax
+    #     still defers (the 64,603 case must never slip through)
+    closes2 = _rally_then_top()
+    _install(closes2, [(165.0, 100.0, 160.0)] * 30)
+    defer, why = TW._rip_climax_defer(
+        'BTC', closes2[-1], params={'creek_mode': 'collapse_only'})
+    print(f'10 collapse_only + collapse: defer={defer} ({why[:50]})')
+    assert defer and 'divergence' in why, why
+    ok += 1
+
+    # 11) v2_ESCAPE_BYPASS: the straight-line escape proof beats the
+    #     z-tier spike context (the short-50,000 starvation: escape-
+    #     qualified 0.88% past, z-deferred for hours)
+    closes3 = _flat_rising()
+    _install(closes3, [(closes3[-1] + 50.0, closes3[-1] - 1.0,
+                        closes3[-1])] * 30, tier='STRONG_NEG')
+    defer, why = TW._rip_climax_defer('BTC', closes3[-1],
+                                      params={'escape_bypass': True},
+                                      escape_bypass_ok=True)
+    print(f'11 escape bypass: defer={defer}')
+    assert not defer, why
+    # and WITHOUT the escape proof the z still governs (the arm's own
+    # guard: bypass only when the state machine qualified the escape)
+    defer, why = TW._rip_climax_defer('BTC', closes3[-1],
+                                      params={'escape_bypass': True})
+    print(f'11b escape arm, no proof: defer={defer} ({why[:40]})')
+    assert defer and 'z-tier' in why, why
+    ok += 1
+
+    # 12) the z-COOL-OFF clock: deferred until the arm's minutes pass,
+    #     then the spike wait is over; no clock (None) = control defers
+    defer, why = TW._rip_climax_defer(
+        'BTC', closes3[-1], params={'z_cooloff_min': 30},
+        z_elapsed_min=10)
+    print(f'12 z cool-off, 10min in: defer={defer}')
+    assert defer and 'z-tier' in why, why
+    defer, why = TW._rip_climax_defer(
+        'BTC', closes3[-1], params={'z_cooloff_min': 30},
+        z_elapsed_min=31)
+    print(f'12b z cool-off expired: defer={defer}')
+    assert not defer, why
+    defer, why = TW._rip_climax_defer(
+        'BTC', closes3[-1], params={'z_cooloff_min': 30},
+        z_elapsed_min=None)
+    print(f'12c no clock (untracked rung): defer={defer}')
+    assert defer, why
+    ok += 1
+
     shutil.rmtree(TMP, ignore_errors=True)
     paths.HERMES_DATA, paths.WWW_DATA = ORIG_HD, ORIG_WD
-    print(f'RIP-CLIMAX GATES: ALL PASS ({ok}/7)')
+    print(f'RIP-CLIMAX GATES: ALL PASS ({ok}/12)')
 
 
 if __name__ == '__main__':

@@ -1480,7 +1480,8 @@ def _local_atr15(coin):
         return None
 
 
-def _rip_climax_defer(coin, price):
+def _rip_climax_defer(coin, price, params=None, z_elapsed_min=None,
+                      escape_bypass_ok=False):
     """RIP-CLIMAX GATES (CEO formalized 2026-11-23 after the 64,603
     wick autopsy). Returns (defer, reason): a ladder rip-fill WAITS when
     the momentum context says CLIMAX, not fresh. Three trips (any =
@@ -1511,6 +1512,17 @@ def _rip_climax_defer(coin, price):
         return False, ''
     if not (top and below and zone):
         return False, ''   # REVERT (RIP_RSI_TOP=0) no-ops the gates
+    # RUNG-FILL GOVERNOR params (A/B rung_fill_governor, spec §R2 — the
+    # 12-09 starvation: the escape-qualified fill deferred for 90+ min by
+    # the proximity gate / the z-tier on BOTH directions). Defaults =
+    # today's behavior (the v0_control arm = the revert path).
+    params = params or {}
+    _mode = str(params.get('creek_mode', 'proximity') or 'proximity')
+    _z_cool = int(params.get('z_cooloff_min', 0) or 0)
+    if escape_bypass_ok:
+        # R2.2: the straight-line escape IS the displacement proof — the
+        # takeoff fill must not be gated by the climax context.
+        return False, ''
     con = None
     try:
         import sqlite3
@@ -1553,12 +1565,18 @@ def _rip_climax_defer(coin, price):
     rmax = max(rsi[-min(win, len(rsi)):])
     rnow = rsi[-1]
     px_hi = max(closes[-min(win, len(closes)):])
+    # the collapse signature — the ONE piece of climax evidence (a) and
+    # (b)-collapse_only share: the RSI topped >= top and has since
+    # fallen below below. Proximity alone is NOT evidence (the 12-09
+    # starvation: a fresh takeoff prints a new peak every minute, so
+    # "price within 1x ATR of the peak" is always true in a rally).
+    _collapse = (rmax >= top and rnow < below)
     # the trip = the price in the near-high band BELOW the window high
     # (the resistance holding at the climax). The price AT/ABOVE the
     # high = the fresh breakout / the leg3 — never deferred here (the
     # test-4 case: after a >=90 top, the breakout with the RSI still
     # recovering must fill).
-    if (rmax >= top and rnow < below
+    if (_collapse
             and px_hi * 0.995 <= price < px_hi):
         return True, (f"RSI divergence: the 1m RSI topped {rmax:.0f} "
                       f"(>= {top:.0f}) and collapsed to {rnow:.0f} "
@@ -1586,9 +1604,13 @@ def _rip_climax_defer(coin, price):
         trs.append(max(hi - lo, abs(hi - pc), abs(lo - pc)))
     atr = sum(trs) / len(trs) if trs else 0
     if atr and price < peak and (peak - price) <= zone * atr:
-        return True, (f"creek zone: the price {price:.0f} is within "
-                      f"{zone:g}x ATR1h ({atr:.0f}) below the recent peak "
-                      f"{peak:.0f} — the confirmation level is ahead")
+        if _mode == 'collapse_only' and not _collapse:
+            pass   # proximity without the collapse = the takeoff, not a
+                   # climax (the v1/v3 arms; v0_control keeps deferring)
+        else:
+            return True, (f"creek zone: the price {price:.0f} is within "
+                          f"{zone:g}x ATR1h ({atr:.0f}) below the recent peak "
+                          f"{peak:.0f} — the confirmation level is ahead")
     # (c) the z-tier STRONG
     try:
         _wp = getattr(sys.modules.get('paths'), 'WWW_DATA',
@@ -1597,7 +1619,12 @@ def _rip_climax_defer(coin, price):
             _tier = str((json.load(f).get('current') or {})
                         .get('zscore_tier', '') or '')
         if tier_mark and tier_mark in _tier.upper():
-            return True, f"z-tier {_tier} (the STRONG tier) — the spike context"
+            if _z_cool and z_elapsed_min is not None \
+                    and z_elapsed_min >= _z_cool:
+                pass   # the arm's cool-off expired — the spike wait is over
+            else:
+                return True, (f"z-tier {_tier} (the STRONG tier) — "
+                              f"the spike context")
     except Exception:
         pass
     return False, ''
@@ -2077,12 +2104,37 @@ def _monitor_pending_orders_impl(btc_price):
                 # fresh breakout, or the cool-off. btc-ceo hand-arms are
                 # out of scope (T's explicit orders).
                 if str(order.get('id', '')).startswith('btc-auto'):
-                    _defer, _why = _rip_climax_defer(coin, px)
+                    _gv, _gp = {}, {}
+                    try:
+                        from hermes_ab_utils import (
+                            get_cached_ab_variant as _gav)
+                        _gv = _gav('rung_fill_governor', direction) or {}
+                        _gp = _gv.get('params') or {}
+                    except Exception:
+                        _gv, _gp = {}, {}
+                    _z0 = (state.get(oid) or {}).get('z_defer_ts')
+                    _z_el = ((time.time() - float(_z0)) / 60.0
+                             if _z0 else None)
+                    _defer, _why = _rip_climax_defer(
+                        coin, px, params=_gp, z_elapsed_min=_z_el,
+                        escape_bypass_ok=bool(_gp.get('escape_bypass'))
+                        and _escaped)
                     if _defer:
                         log(f"pending order {oid}: RIP-CLIMAX defer — "
                             f"{_why}; rung stays armed (the fill waits "
-                            f"for the confirmation/cool-off)", "INFO")
+                            f"for the confirmation/cool-off)"
+                            + (f" [arm {_gv.get('id')}]"
+                               if _gv.get('id') else ""), "INFO")
+                        if _why.startswith("z-tier"):
+                            # the arm's cool-off clock (v2/v3: 30min) —
+                            # keeps the rung's status, adds only the ts
+                            state[oid] = {**(state.get(oid) or {}),
+                                          "z_defer_ts": time.time()}
+                            changed = True
                         continue
+                    if _gv.get("id"):
+                        order["_ab_arm"] = _gv["id"]   # the deciding
+                        # arm rides the order dict into the exec stamp
                 # Throttle: serial one-rung-per-cycle below keeps adds to
                 # one per cycle even on a straight slice.
                 try:
@@ -2576,6 +2628,14 @@ def _execute_pending_order_impl(order):
             "--sl", f'{float(order["sl"]):.8g}',
             "--target", f'{float(order["target"]):.8g}',
         ]
+        # A/B stamp: the arm that GATED this fill (set at emit on the
+        # same order dict) — brain's exp_metadata lands it in
+        # _exp_metadata so position_manager's close reports it to
+        # ab_results (the rung_fill_governor loop closer).
+        if order.get("_ab_arm"):
+            cmd.append("--exp-metadata-json")
+            cmd.append(json.dumps({"rung_fill_governor":
+                                   order["_ab_arm"]}))
         if str(order.get("id", "")).startswith(("btc-ceo-",
                                                 "btc-auto-ladder-")):
             cmd.append("--force")
