@@ -2,7 +2,10 @@
 """Trendline-break signal — the SHADOW build (CEO 2026-12-09, the spec
 brain/2026-12-09_trendline-break-spec.md; the CEO's windows are UTC-5 → +5h).
 
-On each run (every minute, on the last CLOSED 15m bar):
+On each run: knit the THREE PAIRS (lineA=15m, lineB=5m, live=1m — the CEO's
+TF map) and, for each of the six lines, check the break on the pair's OWN
+timeframe's last closed bar against the pair's ATR (the buffers/wiggle scale
+with the TF):
   * knit the PEAK line (trailing TRENDLINE_PEAK_LOOKBACK_H) and the BOTTOM
     line (from the last peak-line break — the CEO's "knit the bottoms from
     the break" rule), both fitters (OLS + the chartist touch-max line);
@@ -62,14 +65,16 @@ def _save_state(state):
         _log(f"[trendline] state save failed (non-blocking): {e}")
 
 
-def _last_closed_15m():
+def _last_closed(tf):
+    """The last closed bar of the pair's timeframe → (ts, close)."""
     import sqlite3
+    table = TL.TF_TABLE.get(tf, 'candles_15m')
     con = sqlite3.connect(
         f"file:{os.path.join(HERMES_DATA, 'candles.db')}?mode=ro", uri=True)
     try:
         cur = con.cursor()
         cur.execute(
-            "SELECT ts, close FROM candles_15m WHERE token='BTC' AND is_closed=1 "
+            f"SELECT ts, close FROM {table} WHERE token='BTC' AND is_closed=1 "
             "ORDER BY ts DESC LIMIT 1")
         return cur.fetchone()
     finally:
@@ -80,15 +85,12 @@ def run(prices_dict=None):
     from hermes_constants import (TRENDLINE_ENABLED, TRENDLINE_SHADOW)
     if not TRENDLINE_ENABLED:
         return 0
-    bar = _last_closed_15m()
-    if not bar:
+    # the knits are computed at the 15m reference bar; each pair's BREAK uses
+    # ITS OWN timeframe's last closed bar + ATR (orange=15m, blue=5m, green=1m)
+    ref = _last_closed('15m')
+    if not ref:
         return 0
-    ts, close = bar
-    atr15 = TL._atr15()
-    if not atr15:
-        return 0
-
-    live = TL.live_knits(now_ts=ts)
+    live = TL.live_knits(now_ts=ref[0])
     if not live or '_error' in live:
         _log(f"[trendline] knit error (non-blocking): {live.get('_error') if live else 'none'}")
         return 0
@@ -97,15 +99,27 @@ def run(prices_dict=None):
     emitted = 0
     for pair_name in ('lineA', 'lineB', 'live'):
         pair = live.get(pair_name) or {}
+        tf = pair.get('tf') or '15m'
+        bar = _last_closed(tf)
+        if not bar:
+            continue
+        ts, close = bar
+        atr = TL.atr_tf(tf)
+        if not atr:
+            continue
+        tf_min = TL.TF_MIN.get(tf, 15)
         for direction, side in (('long', +1), ('short', -1)):
             # each pair's TOP breaks up = LONG; its BOTTOM breaks down = SHORT
             entry = pair.get('top' if direction == 'long' else 'bottom')
             if not entry:
                 continue
+            # the CEO's validity rule: a trendline needs ≥3 touches — an
+            # immature line's "break" is noise, not a signal
+            if (entry.get('touches') or 0) < 3:
+                continue
+            mp = entry.get('method_primary')
             fits = []
-            prim = (entry.get('two_point') or entry.get('touch')
-                    or entry.get('ols'))
-            for f in (prim, entry.get('ols'), entry.get('touch'),
+            for f in (entry.get(mp), entry.get('touch'), entry.get('ols'),
                       entry.get('two_point')):
                 if f is not None and not any(f is g for g in fits):
                     fits.append(f)          # the primary fit first, then the others
@@ -124,8 +138,9 @@ def run(prices_dict=None):
                 _save_state(state)
                 st = None
             st_knit = {'a': st['a'], 'b': st['b'], 't0': st['t0']} if st else None
-            if st and TL.wiggle_cancelled(st_knit, close, atr15, ts,
-                                          int(st.get('fired_ts', 0)), direction):
+            if st and TL.wiggle_cancelled(st_knit, close, atr, ts,
+                                          int(st.get('fired_ts', 0)), direction,
+                                          tf_min=tf_min):
                 _log(f"TRENDLINE-SHADOW {pair_name} {direction.upper()} "
                      f"would-CANCEL (wiggle): close {close:,.0f} re-crossed the "
                      f"knit {TL.line_value(st_knit, ts):,.0f} within "
@@ -139,10 +154,10 @@ def run(prices_dict=None):
                 continue
             fired = False
             for fit in fits:
-                sign, line = TL.break_check(fit, close, atr15, ts)
+                sign, line = TL.break_check(fit, close, atr, ts)
                 if sign != side or line is None:
                     continue
-                touches = fit.get('touches', TL.touch_count(fit, [], atr15))
+                touches = fit.get('touches', TL.touch_count(fit, [], atr))
                 r2 = fit.get('r2')
                 head = (f"TRENDLINE-SHADOW {pair_name} {direction.upper()} "
                         f"would-fire [{fit['method']}] close {close:,.0f} vs knit "

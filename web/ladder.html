@@ -305,7 +305,7 @@ const TL_PAIRS = [
 function renderTrendlines(){
   const TLs = DATA.trendlines||{};
   const tb = $('tl-table').querySelector('tbody');
-  let broken = 0;
+  let broken = 0, immature = 0;
   tb.innerHTML = TL_PAIRS.flatMap(([pk, label, col]) =>
     ['top','bottom'].map(side => {
       const e = (TLs[pk]||{})[side];
@@ -315,6 +315,7 @@ function renderTrendlines(){
       const gap = e.gap_pts||0;
       const isBroken = e.status==='BROKEN';
       if(isBroken) broken++;
+      if(e.status==='IMMATURE') immature++;
       return `<tr>
         <td><span style="color:${col}">■</span> ${nm}</td>
         <td class="mono-r">${fmt(e.line_now,0)}</td>
@@ -324,7 +325,8 @@ function renderTrendlines(){
         <td><span class="tag ${isBroken?'retested':'unfired'}">${e.status}</span></td></tr>`;
     })
   ).join('');
-  $('tl-status').textContent = broken? broken+' broken · '+(6-broken)+' armed' : '6 armed';
+  const armed = 6 - broken - immature;
+  $('tl-status').textContent = `${broken} broken · ${armed} armed` + (immature? ` · ${immature} immature` : '');
 }
 function hl(id){ hlRung = id; draw(); }
 

@@ -96,29 +96,40 @@ def main():
         assert pk in live, f"missing pair {pk}: {list(live)}"
         for side in ('top', 'bottom'):
             e = live[pk][side]
-            # the DEVELOPING pair may legitimately have 0 swings / no line yet
+            # the DEVELOPING pair may legitimately have 0 swings / <3 touches
             # (the CEO: "perhaps doesn't even have 3 touches yet") — it only
             # has to exist with a valid status
             if pk == 'live':
-                assert e.get('status') in ('ARMED', 'BROKEN', 'no-data'), \
-                    f"{pk}.{side}: {e['status']}"
+                assert e.get('status') in ('ARMED', 'BROKEN', 'no-data',
+                                           'IMMATURE'), f"{pk}.{side}: {e['status']}"
                 continue
             assert e.get('n', 0) >= 1, f"{pk}.{side} has no swings: {e}"
             assert e.get('line_now') and e.get('price_now'), f"{pk}.{side}: {e}"
             assert e['status'] in ('ARMED', 'BROKEN'), f"{pk}.{side}: {e['status']}"
             assert e.get('slope_pts_h') is not None, f"{pk}.{side}: {e}"
+            # the historical pairs are mature by construction (the CEO's
+            # windows carry the touches)
+            assert (e.get('touches') or 0) >= 3, f"{pk}.{side} <3 touches: {e}"
 
     # line A's top reproduces the spec knit (the CEO's UTC-5-corrected window)
     a_top = live['lineA']['top']
     assert a_top.get('n', 0) >= 20, a_top.get('n')
-    # line A's bottom = the channel floor: the deep troughs, the pen draw,
-    # ASCENDING (the CEO's "should not be parallel" correction)
+    # line A's bottom = the channel floor: ASCENDING (the CEO's "should not
+    # be parallel" correction) and its far anchor must TAG the CEO's named
+    # bottom — 8 Dec 16:00 UTC (11:00 UTC-5) = 46,191 — not the window's
+    # later un-touch
     a_bot = live['lineA']['bottom']
     assert a_bot['slope_pts_h'] > 0, \
         f"the floor must ascend (not parallel to the peaks): {a_bot['slope_pts_h']:+.1f}/h"
     tp = a_bot.get('two_point') or {}
-    assert tp.get('touches', 0) >= 3, \
-        f"the CEO's pen-draw line needs ≥3 touches of the major troughs: {tp}"
+    assert tp, f"the floor must carry the pen draw: {a_bot}"
+    import datetime as _dt
+    t1_ts = int(_dt.datetime.strptime(
+        TL.TRENDLINE_FLOOR_T1, '%Y-%m-%d %H:%M').replace(
+            tzinfo=_dt.timezone.utc).timestamp())
+    tagged = TL.line_value(tp, t1_ts)
+    assert abs(tagged - 46191) < 60, \
+        f"the floor must tag the 46,191 bottom at its window end: {tagged:,.0f}"
     # line B's pair: the rally's channel from the break — the bottom ascends
     b_bot = live['lineB']['bottom']
     assert b_bot.get('n', 0) >= 4, b_bot.get('n')

@@ -35,7 +35,11 @@ BOTTOM_LOOKBACK_H = 24       # the bottoms window (the "since the break" rule
 # Dictated window (like the CEO-dictated rungs): the swings that DEFINE the
 # line are fixed; the line itself extends with time. REVERT: clear the window.
 TRENDLINE_FLOOR_T0 = '2026-12-06 23:00'   # UTC
-TRENDLINE_FLOOR_T1 = '2026-12-09 03:00'   # UTC
+TRENDLINE_FLOOR_T1 = '2026-12-08 16:00'   # UTC — ends AT the 46,191 bottom
+                                           # (8 Dec 11:00 UTC-5, the CEO's
+                                           # tag): the line's far anchor must
+                                           # sit on that low, not on the
+                                           # window's later un-touch (47,223)
 # line A's TOP window (the decline's peak line — the CEO's, UTC-5 → +5h).
 # Dictated so the historical line never rolls off the dash (the regression:
 # one rolling window tried to be line A, line B, and the live pair at once).
@@ -49,10 +53,15 @@ TRENDLINE_B_T1 = '2026-12-09 19:15'        # UTC
 # the post-break DEVELOPING pair (green): from the blue pair's break → now
 # (the rolling end — "trying to get a trendline post 14:15 UTC-5").
 TRENDLINE_LIVE_T0 = '2026-12-09 19:15'     # UTC
-TOUCH_BAND_ATR = 0.25        # a swing "touches" the line within ±0.25·ATR15
+TOUCH_BAND_ATR = 0.25        # a swing "touches" the line within ±0.25·ATR
 BREAK_BUF_ATR = 0.10         # entry buffer: a close ≥0.1·ATR beyond the line
 WIGGLE_ATR = 0.30            # fake-out tolerance: a close back through >0.3·ATR
 WIGGLE_BARS = 4              # ...within this many bars cancels the signal
+# the pair → timeframe map (the CEO, 2026-12-09: "keep looking for trendlines
+# on the 15min (orange), 5min (blue), and 1min (green)") — each pair knits on
+# ITS timeframe so the lines translate forward correctly.
+TF_TABLE = {'1m': 'candles_1m', '5m': 'candles_5m', '15m': 'candles_15m'}
+TF_MIN = {'1m': 1, '5m': 5, '15m': 15}
 
 
 def _db():
@@ -60,13 +69,15 @@ def _db():
         f"file:{os.path.join(HERMES_DATA, 'candles.db')}?mode=ro", uri=True)
 
 
-def swings_15m(t0, t1):
-    """(peaks, lows) as [(ts, price), ...] over [t0, t1] in 15m closes."""
+def swings_tf(tf, t0, t1):
+    """(peaks, lows) as [(ts, price), ...] over [t0, t1] on the pair's
+    timeframe (TF_TABLE)."""
+    table = TF_TABLE.get(tf, 'candles_15m')
     con = _db()
     try:
         cur = con.cursor()
         cur.execute(
-            "SELECT ts, high, low FROM candles_15m WHERE token='BTC' "
+            f"SELECT ts, high, low FROM {table} WHERE token='BTC' "
             "AND is_closed=1 AND ts BETWEEN ? AND ? ORDER BY ts", (t0, t1))
         rows = cur.fetchall()
     finally:
@@ -79,6 +90,11 @@ def swings_15m(t0, t1):
     lows = [(rows[i][0], rows[i][2]) for i in range(lb, len(rows) - lb)
             if rows[i][2] == min(r[2] for r in rows[i - lb:i + lb + 1])]
     return highs, lows
+
+
+def swings_15m(t0, t1):
+    """Compatibility alias — the 15m pair's vocabulary (line A)."""
+    return swings_tf('15m', t0, t1)
 
 
 def swings_major(t0, t1, k=1.5):
@@ -228,13 +244,14 @@ def break_check(knit, close, atr15, ts):
     return 0, line
 
 
-def wiggle_cancelled(knit, close, atr15, ts, fired_ts, direction):
+def wiggle_cancelled(knit, close, atr15, ts, fired_ts, direction, tf_min=15):
     """The fake-out rule: after a fired LONG, a close back BELOW the line by
-    >WIGGLE_ATR·ATR15 within WIGGLE_BARS bars cancels (mirror for SHORT).
+    >WIGGLE_ATR·ATR within WIGGLE_BARS bars cancels (mirror for SHORT).
+    tf_min = the pair's bar minutes (the 1m pair's wiggle is 4 minutes).
     Returns True when the signal is cancelled (the caller logs + re-arms)."""
     if not knit or not fired_ts or not atr15:
         return False
-    if (ts - fired_ts) / 60.0 > WIGGLE_BARS * 15:   # 15m bars
+    if (ts - fired_ts) / 60.0 > WIGGLE_BARS * tf_min:
         return False
     line = line_value(knit, ts)
     if line is None:
@@ -338,49 +355,63 @@ def live_knits(now_ts=None):
     """
     out = {}
     try:
-        import hermes_constants as hc
-        atr15 = _atr15()
         now_ts = now_ts or int(time.time())
         price = _price()
 
-        # ── pair 1: line A — the decline's channel (dictated windows) ──
-        a_highs, _ = swings_15m(_parse_ts(TRENDLINE_A_T0), _parse_ts(TRENDLINE_A_T1))
-        _, f_lows = swings_major(_parse_ts(TRENDLINE_FLOOR_T0),
-                                 _parse_ts(TRENDLINE_FLOOR_T1))
+        # ── pair 1: line A (15m) — the decline's channel (dictated windows) ──
+        a_tf, a_atr = '15m', atr_tf('15m')
+        a_highs, _ = swings_tf(a_tf, _parse_ts(TRENDLINE_A_T0),
+                               _parse_ts(TRENDLINE_A_T1))
+        # the floor: fetch with +4h of CONFIRMATION SPACE (the zigzag needs
+        # bars after a trough to confirm it — closing the window ON the
+        # 46,191 bottom left it unconfirmed and the line's far anchor landed
+        # on the wrong trough), then trim back to the CEO's window.
+        f_t0, f_t1 = _parse_ts(TRENDLINE_FLOOR_T0), _parse_ts(TRENDLINE_FLOOR_T1)
+        _, f_lows_all = swings_major(f_t0, f_t1 + 4 * 3600)
+        f_lows = [(ts, v) for ts, v in f_lows_all if ts <= f_t1]
         out['lineA'] = {
-            'top': _line_entry(a_highs, atr15, 'high', now_ts),
-            # the floor: the GATED touch-max — it runs UNDER the bottom
-            # cluster (the pen-draw floated 800pts above the middle troughs
-            # and would false-positive on a dip; the touch line sits at
-            # 46,4xx with the biggest gap and the 3-touch minimum)
-            'bottom': _line_entry(f_lows, atr15, 'low', now_ts, primary='touch'),
+            'tf': a_tf,
+            'top': _line_entry(a_highs, a_atr, 'high', now_ts),
+            # the floor: the two-point pen draw — the window ENDS at the
+            # 46,191 bottom (8 Dec 16:00 UTC = 11:00 UTC-5, the CEO's tag):
+            # the line's far anchor sits ON that low; the touch-max instead
+            # pair-jumps between refreshes (the line flickers)
+            'bottom': _line_entry(f_lows, a_atr, 'low', now_ts, primary='two_point'),
         }
 
-        # ── pair 2: line B — the BREAKOUT leg (the CEO's bounded window) ──
-        b_highs, b_lows = swings_15m(_parse_ts(TRENDLINE_B_T0),
-                                      _parse_ts(TRENDLINE_B_T1))
-        out['lineB'] = {
-            'top': _line_entry(b_highs, atr15, 'high', now_ts),
-            'bottom': _line_entry(b_lows, atr15, 'low', now_ts),
-        }
+        # ── pair 2: line B (5m) — the breakout leg (the CEO's window) ──
+        b_tf, b_atr = '5m', atr_tf('5m')
+        b_highs, b_lows = swings_tf(b_tf, _parse_ts(TRENDLINE_B_T0),
+                                    _parse_ts(TRENDLINE_B_T1))
+        out['lineB'] = {'tf': b_tf,
+                        'top': _line_entry(b_highs, b_atr, 'high', now_ts),
+                        'bottom': _line_entry(b_lows, b_atr, 'low', now_ts)}
 
-        # ── pair 3: the post-break DEVELOPING pair (from the blue pair's
-        # break → now — the rolling end) ──
-        l_highs, l_lows = swings_15m(_parse_ts(TRENDLINE_LIVE_T0), now_ts)
-        out['live'] = {
-            'top': _line_entry(l_highs, atr15, 'high', now_ts),
-            'bottom': _line_entry(l_lows, atr15, 'low', now_ts),
-        }
+        # ── pair 3: the post-break DEVELOPING pair (1m, from the blue pair's
+        # break → now — the rolling end; may have <3 touches) ──
+        c_tf, c_atr = '1m', atr_tf('1m')
+        c_highs, c_lows = swings_tf(c_tf, _parse_ts(TRENDLINE_LIVE_T0), now_ts)
+        out['live'] = {'tf': c_tf,
+                       'top': _line_entry(c_highs, c_atr, 'high', now_ts),
+                       'bottom': _line_entry(c_lows, c_atr, 'low', now_ts)}
 
         # ── the statuses (one price for all six lines) ──
         for pair in out.values():
             for name, entry in pair.items():
+                if not isinstance(entry, dict):
+                    continue        # the 'tf' key
                 entry['price_now'] = price
                 if entry.get('line_now') and price:
                     gap = price - entry['line_now']
                     entry['gap_pts'] = gap
-                    entry['status'] = ('BROKEN'
-                                       if (name == 'top' and gap > 0)
+                    # the CEO's validity rule: a trendline needs ≥3 touches —
+                    # below that the knit is drawn but NOT judged (no false
+                    # ARMED/BROKEN on an immature line)
+                    if (entry.get('touches') or 0) < 3:
+                        entry['status'] = 'IMMATURE'
+                    else:
+                        entry['status'] = ('BROKEN'
+                                           if (name == 'top' and gap > 0)
                                        or (name == 'bottom' and gap < 0)
                                        else 'ARMED')
     except Exception as e:      # fail-open: the dashboard shows what it can
@@ -388,13 +419,14 @@ def live_knits(now_ts=None):
     return out
 
 
-def _atr15():
-    """The 14-period ATR on 15m closes (the codebase's band arithmetic)."""
+def atr_tf(tf):
+    """The 14-period ATR on the pair's timeframe (the band arithmetic)."""
+    table = TF_TABLE.get(tf, 'candles_15m')
     con = _db()
     try:
         cur = con.cursor()
         cur.execute(
-            "SELECT high, low, close FROM candles_15m WHERE token='BTC' "
+            f"SELECT high, low, close FROM {table} WHERE token='BTC' "
             "AND is_closed=1 ORDER BY ts DESC LIMIT 15")
         rows = cur.fetchall()[::-1]
     finally:
@@ -407,3 +439,8 @@ def _atr15():
         ph, pl, pclose = rows[i - 1]
         trs.append(max(h - l, abs(h - pclose), abs(l - pclose)))
     return sum(trs) / len(trs)
+
+
+def _atr15():
+    """Compatibility alias — line A's (15m) ATR."""
+    return atr_tf('15m')
