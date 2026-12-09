@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-08T17:20:00Z",
+  "updated": "2026-12-09T16:46:08Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -3788,6 +3788,21 @@
       "risk": "low (walk is offline; live only after (vii))",
       "units_guard": "pnl_usdt vs pnl_usdt; fees from trades.fees JSON fee_total; never raw price-move vs stored pnl_pct (#193)",
       "evidence_note_357": "30d read 2026-12-08 20:40Z: ALL LONG 339T fees 4.04 / ALL SHORT 182T fees 2.57. Victim-signal LONG: rider 75T -0.33 (0 SHORT 30d), bb-squeeze 25T -0.15 (0 SHORT 30d), jup 35T +0.18, ai-trader-pending 15T -0.35. Maker SHORT-only cannot touch rider+bb-squeeze at all (100T, 19% of the book)."
+    },
+    {
+      "id": "amplify-rider-high-widen-counterfactual",
+      "kind": "amplify",
+      "proposal_type": "(a) param-widen counterfactual on validated cell btc-pump-rider+ EXTREME LONG -> widen regime to HIGH",
+      "status": "done",
+      "started": "2026-12-09",
+      "deadline": "2026-12-09T00:00:00Z",
+      "owner": "brain_auditor #361 weekly AMPLIFY",
+      "created_by": "brain_auditor #361",
+      "threshold": "SHIP widen only if rider LONG HIGH 30d n>=10 net>0 AND 7d/14d/30d same-sign AND >=2 consecutive positive weeks (units pnl_usdt). Default NO-SHIP.",
+      "evidence": "PG read 2026-12-09 16:37Z: rider LONG HIGH 30d 23T net -0.87 WR 43.5%; weekly -0.15/-0.16/-0.13/-0.43 ALL FOUR WEEKS NEGATIVE (11-16..12-07). NORMAL 30d 4T +0.09 n<10. Validated EXTREME cell unchanged (7d 27T +0.34 77.8%).",
+      "disposition": "REJECTED same-run 2026-12-09 #361 — every bar fails: net<0, all 4 weeks negative, no same-sign. Widen EXTREME->HIGH would have ADDED a losing regime to a validated cell. Logged so the counterfactual is not re-run.",
+      "units_guard": "pnl_usdt vs pnl_usdt (#193)",
+      "done_at": "2026-12-09T16:46:08Z"
     }
   ],
   "updated_at": "2026-12-09T04:45:00Z",

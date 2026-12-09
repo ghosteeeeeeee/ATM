@@ -5870,5 +5870,38 @@
     "after": "189 entries (0 added)",
     "rationale": "weekly offense mandate - no cell cleared bar",
     "impact": "none"
+  },
+  {
+    "timestamp": "2026-12-09T16:47:27Z",
+    "agent": "brain_auditor",
+    "change": "disposition +amplify-rider-high-widen-counterfactual (REJECTED same-run: rider LONG HIGH 30d 23T -0.87 all 4wk neg)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "entry absent",
+    "after": "entry done/REJECTED",
+    "rationale": "weekly AMPLIFY type-(a) counterfactual ran and self-rejected; log prevents re-run",
+    "impact": "documentation only, zero behavior"
+  },
+  {
+    "timestamp": "2026-12-09T16:47:27Z",
+    "agent": "brain_auditor",
+    "change": "contrarian_outcome_join.py re-run (mandate) -> data/contrarian_outcome_join.json fresh 16:31Z overall flip 47.6% n=5253",
+    "type": "creative",
+    "file": "data/contrarian_outcome_join.json",
+    "before": "08:31Z",
+    "after": "16:31Z",
+    "rationale": "no systemd producer — run every audit",
+    "impact": "pc- BELOW 69.1% n=110; rider do-NOT stands"
+  },
+  {
+    "timestamp": "2026-12-09T16:47:27Z",
+    "agent": "brain_auditor",
+    "change": "brain/audit_recommendations.json run #361 (0 config changes) + creative_improvements +2",
+    "type": "creative",
+    "file": "brain/audit_recommendations.json",
+    "before": "#360 recs",
+    "after": "#361 recs",
+    "rationale": "audit output",
+    "impact": "reporting only"
   }
 ]

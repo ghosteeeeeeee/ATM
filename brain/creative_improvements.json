@@ -13841,5 +13841,25 @@
     "category": "entry sniper",
     "status": "monitor",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-09T16:47:15Z",
+    "idea": "Exec-RSI band monitor: LONG trades with metadata rsi_exec (1m basis) in 70-75 and >75 vs <70",
+    "rationale": "14d LONG: exec<70 = 189T 60.8% +0.13 vs exec 70-75 = 16T 31.3% -0.81 vs exec>75 = 6T 33.3% +0.06. Detect-basis evidence kept 70-75 open (CEO 2026-10-09); exec-basis has never been measured at n>=20.",
+    "expected_impact": "If gate-consistent (5m rsi_utils) exec 70-75 band holds WR<45% net<0 at n>=20: single-variable proposal to tighten exec-time ceiling check for non-volume-breakout LONGs. NOTE: rsi_exec stamp is 1m and NOT the gate's view (#80, decider_run:6433 — sources straddle 17-34%) — any ship proposal MUST replay 5m gate RSI, not reuse the stamp.",
+    "category": "entry sniper",
+    "status": "monitor",
+    "risk": "low (no change; measurement-only, n=16 today <20 bar)",
+    "prior_art": "decider_run.py:1722 exec-time LONG ceiling already exists (DRIFT-002); this is band calibration, not a new gate. pc-rsi-override-leak eval (open, 2027-01-31) is the pump-chain-specific cousin."
+  },
+  {
+    "date": "2026-12-09T16:47:15Z",
+    "idea": "Feed gap_at_entry chase evidence into 12-12 eval-long-slope4h-chase-block read",
+    "rationale": "7d LONG losers mean gap_at_entry 0.786% (n=54) vs winners 0.456% (n=63); sampled 24h losers: ACE gap 0.55 rsi_exec 74.3 bb_pos 1.05 coin SHORT_BIAS, NXPC gap 0.73 falling wave. Gap and slope are correlated chase measures.",
+    "expected_impact": "Cross-check at the 12-12 formal read: if slope block ships, report gap distribution as secondary evidence; if slope fails, gap is a separate candidate (needs own n>=20 + fk check vs winners).",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low (evidence handoff, no change)",
+    "prior_art": "PUMP_CHAIN_LONG_MAX_ENTRY_GAP exists (pump-chain only); no general LONG gap filter. eval-long-slope4h-chase-block open due 12-12 covers the slope variable."
   }
 ]
