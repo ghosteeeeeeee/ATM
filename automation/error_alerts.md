@@ -8112,3 +8112,23 @@
 
 ## Error Alerts — 2026-12-09 14:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 15:42 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+TOK+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-09 15:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB (disk 95%)
+
+## Error Alerts — 2026-12-09 16:42 UTC
+- **REPEATED** (14x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BULL+TOK, allowing despite TOK filter`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   [TS] [TOK] pending order btc-auto-ladder-long-N: momentum confirm data missing — fill deferred (TOK-safe)`
+
+## Error Alerts — 2026-12-09 16:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 17:42 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-09 17:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)

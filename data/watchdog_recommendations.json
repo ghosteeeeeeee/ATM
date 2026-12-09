@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-09T14:43:02.810373+00:00",
+  "timestamp": "2026-12-09T18:43:04.681073+00:00",
   "steers": [
     {
       "severity": "urgent",
       "category": "health",
-      "title": "Losing streak: 13/20 recent trades lost",
-      "detail": "Win rate 35% over last 20 trades. Total PnL: -1.13 USDT. 12/13 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: hard_max_loss x5, cut-loser-CL-T1 x3, atr_sl_hit x3.",
+      "title": "Losing streak: 12/20 recent trades lost",
+      "detail": "Win rate 40% over last 20 trades. Total PnL: -1.01 USDT. 11/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: hard_max_loss x4, cut-loser-CL-T1 x3, atr_sl_hit x3.",
       "auto_executable": false,
       "id": "steer-001"
     },
@@ -23,15 +23,19 @@
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "ABOVE",
-    "volatility": "NORMAL",
-    "zscore_tier": "STRONG_POS",
-    "velocity_state": "RISING",
-    "acceleration_state": "POSITIVE",
-    "volume_regime": "NORMAL",
-    "linreg_alignment": 0.75,
-    "wyckoff_phase": "ACCUMULATION",
-    "market_phase": "DECLINING",
-    "trend_quality": "STRONG_UP"
+    "volatility": "LOW",
+    "zscore_tier": "NEUTRAL",
+    "velocity_state": "SLOW",
+    "acceleration_state": "NEGATIVE",
+    "volume_regime": "LOW",
+    "linreg_alignment": 0.5,
+    "wyckoff_phase": "UNKNOWN",
+    "market_phase": "RECOVERY",
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 1
+  "open_count": 1,
+  "deep_analysis": "Portfolios: 1 open (PURR LONG, -0.31%, 0.3h, meta_rsi 74.3). Engine health=critical on a real streak: 12/20 recent closes lost (-$1.01), but composition says chop, not misdirection \u2014 11/12 losers never armed (MFE<0.40), and the dollar chop-bleed share sits AT baseline (7d 84.5% vs 84.1% baseline; 14d 89.0% vs 85.6%; NULL-mfe losers 0/66 and 0/104 so no backfill distortion; today arm 44.4% 4/9; 7d LONG arm 61.3% >50 tripwire PASS). No entry-quality deterioration vs baseline, no exit-ownership breach \u2014 standing arm-rate/chop work, no new gate from this reading.\n\nThe open PURR LONG is the 4th member of a losing cell: r2v2-long3 closed 4T -0.29 25% WR this week, and every loser (ENA meta_rsi 70.0, GMT 75.0, ACE 66.7) entered at meta_rsi 66-75 \u2014 the top of the signal's own R2_TREND_V2_LONG_MAX_RSI=75 band \u2014 then stalled (MFE 0 to 0.29, never armed or barely). PURR entered at meta_rsi 74.3, same ceiling cell, price now below entry. The winning side this week was entries that pushed to +0.40% MFE immediately (all 7 winners trail-exited: PENDLE 1.07, BTC 1.01, POLYX 1.50/0.78, SOL 0.81, ONDO 0.45, BTC-SHORT 0.76) \u2014 i.e. entries INTO momentum, not into stall at the RSI ceiling. We were on the stall side.\n\nDirection economics over 7d: SHORT +$1.40 (61.5% WR, n=26) vs LONG -$0.94 (51.6% WR, n=124); auto-trader lifetime shorts +$2.54 vs longs -0.83. The paying side is SHORT, yet the only open position is LONG and every r2v2-long3 entry this week was LONG. Not a blanket-LONG ban (banned) \u2014 but new entries should not add LONG exposure in the r2v2 ceiling cell while this pattern stands.\n\nDead-signal checks run: pump-chain+ 7d 38T -$1.12 is PUMP_FLOW_PLUS_ENABLED=False (killed 2026-12-08, 0 post-kill closes) = already killed, stale window, NO action. warrior-sr-confirm+ 3T 0% -0.36 7d is enabled with live traffic but n=3 is below any decision bar \u2014 watch only. R2_TREND_V2_LONG_ENABLED=True with 4 closes + 1 open in 7d = live, flagged normally.",
+  "regime_context": "Sources disagree \u2014 stating each: aggregate 15m SHORT_BIAS (alt breadth 32 short / 4 long / 89 neutral, regime_5m 18:30Z); BTC 15m SHORT_BIAS and BTC 4h SHORT_BIAS (watchdog); continuum ema300_position=ABOVE (BTC 50740 vs EMA300 50389, above for 1423min ~23.7h, last cross 2026-12-08 19:10Z), linreg_direction=LEAN_BULL, market_phase=RECOVERY, trend_quality=STRONG_DOWN; auto_trader regime=CHOP on all recent decisions (decision BRACKET). Flip rate last 24h: aggregate 22 flips (p75=22, standing state \u2014 NOT an anomaly), BTC 15m 27 flips >= p95 (26) = unusually unstable BTC direction. Average direction state survives ~1h. Volatility LOW, volume LOW, velocity SLOW, acceleration NEGATIVE = chop tape, which is exactly the environment where entries stall before trail-arm (matches 84.5% chop-bleed). No snapshot direction-flavored steer is safe at 22-27 flips/24h; all steers below are condition-keyed and re-tested next cycle.",
+  "pattern_alerts": "VERIFIED (PostgreSQL, read 2026-12-09 18:45Z):\n\n1) r2v2-long3 RSI-ceiling cell \u2014 7d n=4, -$0.29, 25% WR; losers ENA -0.09 (meta_rsi 70.0, hard_max_loss, MFE 0.29), GMT -0.13 (75.0, cut-loser-CL-T1, MFE 0.0), ACE -0.14 (66.7, cut-loser-CL-T1, MFE 0.0). All entered meta_rsi 66-75 = top of signal's own band (MAX_RSI=75), none armed. Open PURR = same cell (74.3). WINNING side: momentum-follow-through entries that hit +0.40% MFE immediately (7/7 winners this week were trail exits); why not on it: the signal admits entries at its RSI ceiling where price has already made the move and stalls. Flag to brain-auditor: evaluate tightening R2_TREND_V2_LONG_MAX_RSI 75 -> ~65 (parameter change = auditor's job, not watchdog's). Still enabled + live traffic, NOT dead.\n\n2) Direction split 7d \u2014 SHORT +$1.40 (61.5% WR n=26) vs LONG -$0.94 (51.6% WR n=124). Auto-trader by_direction lifetime: short +$2.541 (51.2% n=43) vs long -$0.826 (33.3% n=36). WINNING side = SHORTs; why not fully on it: 83% of 7d trade count is LONG. No blanket kill proposed \u2014 route via regime/RSI bands only.\n\n3) Last-20 exit census (matches steers): 12/20 lost; 11/12 never armed; hard_max_loss x4, cut-loser-CL-T1 x3, atr_sl_hit x3. All 7 winners exited profit-monster-trail. WINNING side = arm-then-trail; losing side = stall-then-stop. This is the known chop cohort (dollar share 7d 84.5% at baseline) \u2014 arm-rate stack owns it, not a new filter.\n\n4) pump-chain+ 7d 38T -$1.12 28.9% WR: ALREADY KILLED 2026-12-08 (PUMP_FLOW_PLUS_ENABLED=False, 0 post-kill closes) \u2014 stale window, NO action, do not re-propose.\n\n5) warrior-sr-confirm+ 3T 0% -0.36 7d: enabled (WARRIOR_SR_CONFIRM_PLUS_ENABLED=True) with live traffic but n=3 \u2014 below decision bar, watch only.",
+  "agent_timestamp": "2026-12-09T18:50:55.407444+00:00"
 }
