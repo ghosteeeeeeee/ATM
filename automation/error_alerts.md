@@ -8101,3 +8101,14 @@
 
 ## Error Alerts — 2026-12-09 12:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 13:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 14:42 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+- **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+LEAN_BULL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-09 14:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
