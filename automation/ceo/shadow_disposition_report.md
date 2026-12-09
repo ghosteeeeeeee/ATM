@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-09T16:46:09.104238+00:00
-registry: 190 entries (open=30)
+# Shadow disposition report — 2026-12-09T20:41:26.451122+00:00
+registry: 191 entries (open=29)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -159,9 +159,9 @@ registry: 190 entries (open=30)
 - DONE regime-conf-high-first-read: READ FIRED EARLY per its own rule ('n>=15 OR at deadline, whichever first'): post-ship HIGH closes (open_time>=2026-11-25 12:43Z) n=20 >= 15. Result: net -0.39 pnl_usdt, WR 65.0%, armed 11/20. RULE VERDICT = KEEP 0.50 (the rule: RE-RAISE to 0.70 only if WR>=50% AND net>0; KEEP if WR<45% OR net<0 -> net<0 fires KEEP). One-variable rule honored: REGIME_CONF_EXTREME_MULT untouched at 0.85, no HIGH-side lever shipped this run. JOIN: high-long-displacement-read (same 11-29 deadline) now unblocks as the sole remaining HIGH-side candidate. (2026-11-28T00:55:00Z)
 - OPEN amplify-atrtrend-short-tat-shadow: deadline=2026-12-01T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for amplify-atrtrend-short-tat-shadow
-- OPEN atr-trend-minus-extreme-cell-read: deadline=2026-12-10T00:00:00Z | (no parseable source)
-- OPEN pc-plus-weight-monitor-2: deadline=2026-12-10T00:00:00Z | (no parseable source)
-- OPEN jup-trail-atr-arm-shadow: deadline=2026-12-10T00:00:00Z | (no parseable source)
+- DONE atr-trend-minus-extreme-cell-read: ? (?)
+- DONE pc-plus-weight-monitor-2: ? (?)
+- OPEN jup-trail-atr-arm-shadow: deadline=2026-12-17T00:00:00Z | (no parseable source)
 - DONE high-long-displacement-read: NO-SHIP (early read #314, due 11-29): bar (c) Fisher FAILS on independent re-measure — 7d p=0.1682 / 14d p=0.0817 / 30d p=0.1957 (none <0.05), reproducing #311 pre_read (0.177/0.079/0.108). Bar (a) n PASS (29/50/124), bar (b) net same-sign PASS (-1.79/-2.30/-5.06), bar (d) weekly 5/5 negative PASS, bar (f) save +$5.06/30d PASS — but threshold requires ALL six on re-measure; Fisher fail alone = NO-SHIP. Partner regime-conf-high-first-read already DONE #311 (KEEP 0.50, post-ship n=20 net -0.39). One-HIGH-instrument rule: mult stays 0.50; block does not ship. Prior art: [calwndar 2026-10-31] 'LONG in HIGH = regime routing + chop mechanics' (same direction, independent); [mtf macd 2026-10-02] don't blanket disable — armed HIGH-LONG cohort still wins. Re-open only with a method disclosure from #304 that reproduces Fisher p<0.05 on the same cohorts. (2026-11-28T16:45:01Z)
 - OPEN amplify-feevictim-maker-rescore: deadline=2026-12-15T00:00:00Z | (no parseable source)
 - OPEN be-arm-peak-structural-read: deadline=2026-12-13T00:00:00Z | (no parseable source)
@@ -194,3 +194,4 @@ registry: 190 entries (open=30)
 - OPEN eval-long-slope4h-chase-block: deadline=2026-12-12T00:00:00Z | (no parseable source)
 - OPEN amplify-long-maker-scoped-fill-walk: deadline=2026-12-19T00:00:00Z | (no parseable source)
 - DONE amplify-rider-high-widen-counterfactual: REJECTED same-run 2026-12-09 #361 — every bar fails: net<0, all 4 weeks negative, no same-sign. Widen EXTREME->HIGH would have ADDED a losing regime to a validated cell. Logged so the counterfactual is not re-run. (2026-12-09T16:46:08Z)
+- OPEN amplify-bbsqueeze-high-long-cell-watch: deadline=2026-12-16T00:00:00Z | (no parseable source)

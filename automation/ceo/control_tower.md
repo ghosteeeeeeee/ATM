@@ -1,22 +1,8 @@
 # CONTROL TOWER — shadows, trials, decision calendar
-generated 2026-12-09T16:46:09.104238+00:00 by scripts/shadow_disposition.py (daily 08:15 + on any registry change via hermes-shadow-disposition.path) — REGENERATED FILE, do not hand-edit (edit data/shadow_disposition.json)
-30 open / 157 done / 190 registry entries
+generated 2026-12-09T20:41:26.451122+00:00 by scripts/shadow_disposition.py (daily 08:15 + on any registry change via hermes-shadow-disposition.path) — REGENERATED FILE, do not hand-edit (edit data/shadow_disposition.json)
+29 open / 159 done / 191 registry entries
 
-## 🟠 DUE ≤24h (3)
-- 2026-12-10 [T-1] `atr-trend-minus-extreme-cell-read` (owner: brain_auditor #302)
-  - bar: n>=15 closed 30d AND net<0 AND fk<20% of atr-trend- winners -> propose EXTREME admission block via review queue; else...
-  - progress: —
-  - if silent: —
-- 2026-12-10 [T-1] `pc-plus-weight-monitor-2` (owner: brain_auditor)
-  - bar: 14d BOTH-regimes-negative with n>=40 -> kill 1.4 weight; else KEEP with rationale. Cell-scoped: 30d EXTREME net<=0 tw...
-  - progress: —
-  - if silent: KEEP weight (INSUFFICIENT sample)
-- 2026-12-10 [T-1] `jup-trail-atr-arm-shadow` (owner: brain_auditor)
-  - bar: Eval at JUP_YOLO_SHADOW_EVAL_N=40 DISTINCT trade_ids on [JUP-SHADOW-TRAIL] lines: would-arm rate, and counterfactual ...
-  - progress: —
-  - if silent: NO CHANGE — PM_TRAIL_ACTIVATE_PCT stays 0.40% (CEO_PROTECTED_FLAGS, 'MUST BE 0.40% — DO NOT CHANGE').
-
-## 🟡 DUE ≤7d (18)
+## 🟡 DUE ≤7d (19)
 - 2026-12-11 [T-2] `amplify-grindbreakout-short-knife-exempt` (owner: ?)
   - bar: —
   - progress: —
@@ -89,8 +75,16 @@ generated 2026-12-09T16:46:09.104238+00:00 by scripts/shadow_disposition.py (dai
   - bar: At 12-15 (7d post-kill): IF LONG:SHORT fills still >=3:1 AND long-ex-pc+ net < -$0.50/7d -> open a scoped EXTREME-lon...
   - progress: —
   - if silent: no direction gate change before then (CEO 20261208T162241Z: a fill-ratio gate does not exist and will not be built on...
+- 2026-12-16 [T-7] `amplify-bbsqueeze-high-long-cell-watch` (owner: brain_auditor #362)
+  - bar: VALIDATE to WINNER_CELLS_VALIDATED only if: n>=20 closed 30d AND 30d net>=+0.25 AND split-half SAME-SIGN (both halves...
+  - progress: —
+  - if silent: —
 
-## 📅 DUE 8–14d (7)
+## 📅 DUE 8–14d (8)
+- 2026-12-17 [T-8] `jup-trail-atr-arm-shadow` (owner: brain_auditor)
+  - bar: Eval at JUP_YOLO_SHADOW_EVAL_N=40 DISTINCT trade_ids on [JUP-SHADOW-TRAIL] lines: would-arm rate, and counterfactual ...
+  - progress: —
+  - if silent: NO CHANGE — PM_TRAIL_ACTIVATE_PCT stays 0.40% (CEO_PROTECTED_FLAGS, 'MUST BE 0.40% — DO NOT CHANGE').
 - 2026-12-19 [T-10] `win-side-capture-shadow` (owner: CEO)
   - bar: MFE_EXIT_GIVEBACK_PCT 0.30→0.20 and/or PM_TRAIL_DISTANCE_PCT 0.002→0.003 SHADOW: prove no ATR-SL race first — constan...
   - progress: —
@@ -131,20 +125,21 @@ generated 2026-12-09T16:46:09.104238+00:00 by scripts/shadow_disposition.py (dai
   - if silent: NO CHANGE — override stays if any limb unmet at read
 
 ## 📅 CALENDAR — every dated open item, date-ordered
-- 2026-12-10 [T-1]: atr-trend-minus-extreme-cell-read, pc-plus-weight-monitor-2, jup-trail-atr-arm-shadow
 - 2026-12-11 [T-2]: amplify-grindbreakout-short-knife-exempt
 - 2026-12-12 [T-3]: amplify-maker-entry-short-only-pilot, amplify-prearm-deadline-20m-shadow, amplify-jup-long-blocked-clonehunt-normal, exitstack-leg2-loss-size-read, eval-long-slope4h-chase-block
 - 2026-12-13 [T-4]: be-arm-peak-structural-read, atr-trend-exit-flip-review
 - 2026-12-14 [T-5]: hotset-pin-approved-shadow, amplify-rider-extreme-clonehunt, arm-addon-pyramid-shadow
 - 2026-12-15 [T-6]: linreg-fade-storm-admission-shadow, amplify-ugb-bypass-hole, amplify-mfe-giveback-armed-lossers-scope, amplify-feevictim-maker-rescore, amplify-atp-normal-long-cell-watch, watch-pcplus-extreme-long-readd, long-mix-recheck
+- 2026-12-16 [T-7]: amplify-bbsqueeze-high-long-cell-watch
+- 2026-12-17 [T-8]: jup-trail-atr-arm-shadow
 - 2026-12-19 [T-10]: win-side-capture-shadow, amplify-capture-leaderboard-giveback, monitor-bbsqueeze-long-after-reband, amplify-long-maker-scoped-fill-walk
 - 2026-12-20 [T-11]: monitor-r2v2-extreme-cell, atrws-block-counterfactual-read
 - 2026-12-23 [T-14]: amplify-jup-normal-long-cell-remeasure
 - 2027-01-20 [T-42]: amplify-structure-flip-early-exit
 - 2027-01-31 [T-53]: pc-rsi-override-leak
 
-## ✅ DONE / REVERTED (157)
-flip-contrarian-pc, trial-coupled-cutsloser-sl, eval-midband-long-4564, gate-shadow, shadow-trader-bypass, expiry-t5-shadow, mfe-cut-arm-be, relative-regime, rr-engine-shadow, chase-ratio, ichimoku-dampen-flooradmit, volmom-volbreak, tc-temporal-confluence, mom-filter-shadow, acceleration-threshold, wyckoff-shadow, ai-trader-extreme-shadow, oscillator-shadow, bb-tat-shadow, db-mirror-0byte, escalation-17, ugb-pt-045, disposition-cadence-revert, fade-ctx-exempt, winner-cell-size-125, bb-squeeze-hml-entry-profile, amplify-weekly-mandate, fade-volgate-split-analysis, fade-btc-crash-postflip, storm-confl-waiver, storm-readiness-packet, signal-zombie-purge, momentum-cache-regime-coverage, pump-detect-ceiling-mismatch, override-vs-ceiling-contradiction, ichimoku-short-solo-counterfactual, jup-yolo-regime-review, amplify-winner-cell-mult-150, amplify-jup-short-walk, atrtrail-clip-12, reentry-study, chase-move-shadow, conf-filter-parity-split, ichimoku-bypass-lowjoin-ticket, stop-asymmetry-highwr, short-relax-shadow-study, pump-chain-plus-weight-kill-review, trial-wider-sl, trial-extended-time, watch-contrarian-live, gate-shadow-capture-coverage-fix, candle-collector-coverage-audit, stop-tighten-enforce-eval, amplify-grind-breakout-deploy, amplify-pc-fade-cell-split, amplify-stop-tighten-probe-080, jup-hml-shadow-065-050, jup-trail-shadow-1xatr, jup-atrsl-shadow-parity, short-regime-exempt-shadow, flip1-bear-override-reshadow, ichimoku-short-pause, rsi-ceiling-75-live, bear-single-source-shadow, volgate-short-exempt-shadow, maxxed-short-exempt-shadow, gate-shadow-dedup-convention, long-bypass-regime-shadow, short-shadow-join-builder, timer-cadence-recheck, harvest-ship-2026-11-04, amplify-xmirror-giveback, daily-fill-cap-brake, amplify-vb-high-short-clonehunt, amplify-jup-short-high-cell, amplify-ema300-underdeploy, amplify-bbsqueeze-chop-exempt, jup-cluster-gate, jup-anti-chase, jup-pro-selection, btc-standalone-deny-shadow, setup-recall-shadow, linreg-fade-fill-funnel, amplify-bbsqueeze-warrior-uninert, amplify-bbsqueeze-neutral-exempt, atr-trend-accel-shadow, amplify-prearm-breakeven-lock, amplify-cell-conf-tilt-floorproof, dailyfillcap-identity-verify, amplify-bbsqueeze-module-rsi-reband, amplify-stoptighten-scope-widen, amplify-winner-cell-drop-pcplus, stop-tighten-slippage-column, hml-vol-atr-mult-shadow, amplify-atr-trend-short-cell-watch, amplify-tat-neverarmed-age-widen, amplify-atr-trend-short-clonehunt, amplify-ugb-bypass-armgap, amplify-jup-long-flat-cell, amplify-grind-breakout-underdeploy, pc-plus-weight-monitor, amplify-linregfade-volgate-admit, compaction-stale-trend-band-eval, exitstack-day-kpi-1114, amplify-vb-high-short-underdeploy, amplify-warrior-sr-normal-long, watch-pc-flip-demote-55, amplify-slope-jup-short-exempt, amplify-r2v2-long3-clonehunt, amplify-pcv6-extreme-short-cell, amplify-short-rsi-hard-ceiling-85-walk, floor-admit-same-sign-verdict, amplify-ai-trader-pending-normal-short-btc-cell, tape-at-long-remeasure-1129, amplify-pcfade-windowfix-repromote-review, long-rsi-floor30-shadow, hl-copy-plus-shadow, amplify-pumpchain-normal-short-early, kill-line-shadow-enforce, amplify-rider-fade-threshold-walk, amplify-jup-long-blocked-clonehunt, stop-family-entry-filter-shadow, ai-trader-pending-tag-split, gate-interaction-cross-tab, brake-counterfactual-shadow, other-gate-short-withhold-review, regime-gate-tension-check, amplify-longbypass-dual-basis-reconcile, amplify-maker-entry-fill-walk, amplify-ema300-breakthrough-underdeploy, prearm-enforce-day7-read, tp-vs-trail-shadow, prearm-band-lower-candle-oos, goal-metric-restructure, post822-payoff-regrouping, winner-side-protection-review, kpi-framework-formal, r2-drawdown-tier-wiring, arm-rate-control-tower, amplify-rider-extreme-long-cell, amplify-vbo-short-killreview, amplify-atp-short-normal-cell, entry-hl-entry-invariant, regime-conf-extreme-revert-read, regime-conf-high-first-read, high-long-displacement-read, rr-engine-short-relax-remeasure, eval-long-z-midband-1-2, peak-source-divergence-neverarmed, zscore-long-gate-deadcode, amplify-gatesearm-profile-clonehunt, eval-manualsl-giveback-census, amplify-why-not-2026-12-02, kill-line-shadow-enforce-n10, round-anchor-7d-review-1128, continuum-removal-ratify-20261204, amplify-rider-high-widen-counterfactual
+## ✅ DONE / REVERTED (159)
+flip-contrarian-pc, trial-coupled-cutsloser-sl, eval-midband-long-4564, gate-shadow, shadow-trader-bypass, expiry-t5-shadow, mfe-cut-arm-be, relative-regime, rr-engine-shadow, chase-ratio, ichimoku-dampen-flooradmit, volmom-volbreak, tc-temporal-confluence, mom-filter-shadow, acceleration-threshold, wyckoff-shadow, ai-trader-extreme-shadow, oscillator-shadow, bb-tat-shadow, db-mirror-0byte, escalation-17, ugb-pt-045, disposition-cadence-revert, fade-ctx-exempt, winner-cell-size-125, bb-squeeze-hml-entry-profile, amplify-weekly-mandate, fade-volgate-split-analysis, fade-btc-crash-postflip, storm-confl-waiver, storm-readiness-packet, signal-zombie-purge, momentum-cache-regime-coverage, pump-detect-ceiling-mismatch, override-vs-ceiling-contradiction, ichimoku-short-solo-counterfactual, jup-yolo-regime-review, amplify-winner-cell-mult-150, amplify-jup-short-walk, atrtrail-clip-12, reentry-study, chase-move-shadow, conf-filter-parity-split, ichimoku-bypass-lowjoin-ticket, stop-asymmetry-highwr, short-relax-shadow-study, pump-chain-plus-weight-kill-review, trial-wider-sl, trial-extended-time, watch-contrarian-live, gate-shadow-capture-coverage-fix, candle-collector-coverage-audit, stop-tighten-enforce-eval, amplify-grind-breakout-deploy, amplify-pc-fade-cell-split, amplify-stop-tighten-probe-080, jup-hml-shadow-065-050, jup-trail-shadow-1xatr, jup-atrsl-shadow-parity, short-regime-exempt-shadow, flip1-bear-override-reshadow, ichimoku-short-pause, rsi-ceiling-75-live, bear-single-source-shadow, volgate-short-exempt-shadow, maxxed-short-exempt-shadow, gate-shadow-dedup-convention, long-bypass-regime-shadow, short-shadow-join-builder, timer-cadence-recheck, harvest-ship-2026-11-04, amplify-xmirror-giveback, daily-fill-cap-brake, amplify-vb-high-short-clonehunt, amplify-jup-short-high-cell, amplify-ema300-underdeploy, amplify-bbsqueeze-chop-exempt, jup-cluster-gate, jup-anti-chase, jup-pro-selection, btc-standalone-deny-shadow, setup-recall-shadow, linreg-fade-fill-funnel, amplify-bbsqueeze-warrior-uninert, amplify-bbsqueeze-neutral-exempt, atr-trend-accel-shadow, amplify-prearm-breakeven-lock, amplify-cell-conf-tilt-floorproof, dailyfillcap-identity-verify, amplify-bbsqueeze-module-rsi-reband, amplify-stoptighten-scope-widen, amplify-winner-cell-drop-pcplus, stop-tighten-slippage-column, hml-vol-atr-mult-shadow, amplify-atr-trend-short-cell-watch, amplify-tat-neverarmed-age-widen, amplify-atr-trend-short-clonehunt, amplify-ugb-bypass-armgap, amplify-jup-long-flat-cell, amplify-grind-breakout-underdeploy, pc-plus-weight-monitor, amplify-linregfade-volgate-admit, compaction-stale-trend-band-eval, exitstack-day-kpi-1114, amplify-vb-high-short-underdeploy, amplify-warrior-sr-normal-long, watch-pc-flip-demote-55, amplify-slope-jup-short-exempt, amplify-r2v2-long3-clonehunt, amplify-pcv6-extreme-short-cell, amplify-short-rsi-hard-ceiling-85-walk, floor-admit-same-sign-verdict, amplify-ai-trader-pending-normal-short-btc-cell, tape-at-long-remeasure-1129, amplify-pcfade-windowfix-repromote-review, long-rsi-floor30-shadow, hl-copy-plus-shadow, amplify-pumpchain-normal-short-early, kill-line-shadow-enforce, amplify-rider-fade-threshold-walk, amplify-jup-long-blocked-clonehunt, stop-family-entry-filter-shadow, ai-trader-pending-tag-split, gate-interaction-cross-tab, brake-counterfactual-shadow, other-gate-short-withhold-review, regime-gate-tension-check, amplify-longbypass-dual-basis-reconcile, amplify-maker-entry-fill-walk, amplify-ema300-breakthrough-underdeploy, prearm-enforce-day7-read, tp-vs-trail-shadow, prearm-band-lower-candle-oos, goal-metric-restructure, post822-payoff-regrouping, winner-side-protection-review, kpi-framework-formal, r2-drawdown-tier-wiring, arm-rate-control-tower, amplify-rider-extreme-long-cell, amplify-vbo-short-killreview, amplify-atp-short-normal-cell, entry-hl-entry-invariant, regime-conf-extreme-revert-read, regime-conf-high-first-read, atr-trend-minus-extreme-cell-read, pc-plus-weight-monitor-2, high-long-displacement-read, rr-engine-short-relax-remeasure, eval-long-z-midband-1-2, peak-source-divergence-neverarmed, zscore-long-gate-deadcode, amplify-gatesearm-profile-clonehunt, eval-manualsl-giveback-census, amplify-why-not-2026-12-02, kill-line-shadow-enforce-n10, round-anchor-7d-review-1128, continuum-removal-ratify-20261204, amplify-rider-high-widen-counterfactual
 
 ---
-freshness: FRESH | registry mtime: 2026-12-09T16:46:09+00:00 | prev tower render: 2026-12-09T08:15:00+00:00 | last run: 0 packet(s), 0 entry error(s)
+freshness: FRESH | registry mtime: 2026-12-09T20:41:26+00:00 | prev tower render: 2026-12-09T16:46:09+00:00 | last run: 0 packet(s), 0 entry error(s)

@@ -66,15 +66,20 @@ def fit(method, pts):
     return a, b, t0
 
 
-def touchmax(pts, band):
-    """Max-touch line: descending, every peak <= line+band (unbroken resistance),
-    maximize #peaks within +/-band. Tie-break: min total |dev|, then earliest 2nd anchor."""
+def touchmax(pts, band, side='long'):
+    """Max-touch line: direction-correct (long: descending; short: ascending),
+    no swing pierces beyond line+band (unbroken), max #swings within +/-band.
+    Tie-break: min total |dev|, then earliest 2nd anchor."""
     best = None
     n = len(pts)
     for i, j in itertools.combinations(range(n), 2):
         xi, yi = pts[i]
         xj, yj = pts[j]
-        if xj == xi or yj >= yi:      # require descending (strict)
+        if xj == xi:
+            continue
+        if side == 'long' and yj >= yi:      # require descending (strict)
+            continue
+        if side == 'short' and yj <= yi:     # require ascending (strict)
             continue
         b = (yj - yi) / ((xj - xi) * 0.25)
         a = yi
@@ -84,10 +89,11 @@ def touchmax(pts, band):
         for (x, y) in pts:
             v = a + b * (x - t0) * 0.25
             d = y - v
-            if d > band:               # peak pierces the line -> invalid resistance
+            # pierce: swing beyond the line on the break side
+            if (side == 'long' and d > band) or (side == 'short' and d < -band):
                 ok = False
                 break
-            if d >= -band:
+            if abs(d) <= band:
                 touches += 1
             dev += abs(d)
         if not ok:
