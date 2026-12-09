@@ -43889,3 +43889,37 @@ BY: auto_1hr
 - btc-pump-rider+ boost inert at 1.5 (combo_weights precedence) — revert tape-blocked (control limb)
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 BY: auto_1hr
+
+## [2026-12-09 19:58] Hourly Analysis
+
+**Trades:** 1 closed last hour (0 wins, 1 loss); 1 open (BTC ai-trader-auto SHORT)
+**PnL NET:** hour -$0.23; 24h **-$0.91** (n=12, WR 33.3%, gross -$0.77, fees $0.14, payoff 0.59); 7d -$1.48 (149T, 52.3%); 14d -$2.86 (259T, 56.8%)
+
+**Storm:** STORM GATE FIRED (DUMP, window-min limb) — window-min -2.99% / at-run -2.20%
+🌩️ [STORM-READINESS] blocked 139 in 2h (combo_key-stale 36, confluence single-type 29 [ichimoku-bypass 21 / SHORT_BIAS 7 / LONG_BIAS 1], compaction_stale_10min 20, hotset-out 14, vol-gate-override 9, short-rsi-floor-knife 8, pump-chain-short-high 8, short-regime-gate 5, long-high-70 4, spike-filter-long 2, oversold-knife 2, long-midband 2) | true-starvation 33 RSI>=35 | counterfactual **$-1.51 NEGATIVE** (touch 29/33) — LONG $-1.67/15 vs SHORT $+0.16/18 | waiver SHADOW=True ENFORCE=False; storm-confl-waiver CLOSED 11-26 #301 — audit-only
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- **ARM RATE:** unarmed 8/12 = 66.7% < 70% -> chop flag OFF; unarmed WR 0.0% net -$1.18 vs armed 4T 100% +$0.27 — report-only
+- **Entry quality:** 24h winners mae_pct avg 0.318% max 0.643%, 3/4 < 0.5% -> entries fine
+- **SL behavior:** atr_sl_hit 3/12 = 25% < 40%; tpsl deployed -> no alert (top cut-loser-CL-T1 2/12 net -$0.28)
+- **Signal quality 24h net:** r2v2-long3 3T 0% -$0.47 (worst; 14d NORMAL 1T 100% +$0.06 wins / EXTREME 10T 40% -$0.50 / n=12 < 20 -> not ALL-regime kill -> keep per regime policy); rest >= -$0.19
+- **Hour trigger:** 1T last hour -> no 0%-WR-3+ signal; freq 1/hr << 20 -> no overtrading
+- **Signal inversion:** 0 mismatches (24h)
+- **Boost:** 0 taken — no signal reaches n>=5 in 24h (max n=3)
+- **Boost-revert eval:** btc-pump-rider+ post (open >= 12-06 04:03) n=25>=10 WR 52.0<=55 AND net -$1.02<=0 -> both signal limbs MET, but other-LONG equal-window control fell pre 14d 142T 54.9% -> post 44T 40.9% = tape -> control limb FAILS -> KEEP/report
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ arm=66.2% n=77 armed_net=+3.07; atr-trend- 60.6% n=71 +1.76; bb-squeeze+ 88.0% n=25 +0.59; atr-trend+ 60.5% n=38 +0.84 — collect only, no boost
+- **Kill policy:** pump-chain+ **KILL RATIFIED by CEO 20261208T143846Z Q3** — still **pending T ack** (two-key; auto_1hr did not execute). 14d 48T 39.6% net -$0.90
+- **Streak/regime:** 04 +0.09, 06 -0.10, 07 -0.14, 09 +0.05, 14 +0.13, 19 -0.23 -> no 3 consecutive calendar hours negative (WATCH); regime 48h HIGH 18T 38.9% -$0.99 / EXTREME 6T 0.0% -$0.85 / NORMAL 2T 100% +$0.13 = NOT NEUTRAL -> no size action (already 0.25x)
+- **Direction mix 7d (report-only):** LONG 125 : SHORT 24 = 5.2:1 — LONG net -$2.50, SHORT net +$1.02
+
+**SIDE-FIND carried (MED-HIGH, ownership CEO-owed):** static boost/revert writes INERT for `btc-pump-rider+` — `combo_weights.json` precedence, 63/67 combos diverge; blast radius = live scoring for 67 combos.
+
+**Open Questions:**
+- 24h net **-$0.91** (n=12, WR 33.3%, payoff 0.59); 7d -$1.48, 14d -$2.86
+- pump-chain+ kill RATIFIED, awaiting T ack to disable
+- btc-pump-rider+ boost inert at 1.5 (combo_weights precedence) — revert tape-blocked (control limb)
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+BY: auto_1hr
