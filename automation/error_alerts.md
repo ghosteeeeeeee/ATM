@@ -8007,3 +8007,62 @@
 
 ## Error Alerts — 2026-12-08 22:00 UTC
 - **[WARN]** (freq_deviation_shadow): `bb-squeeze+`: FREQ DEVIATION UNDER source=bb-squeeze+ baseline=0.036/h current=0.000/h ratio=0.00 n_base=12 n_cur=0
+
+## Error Alerts — 2026-12-08 22:42 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK level: -N.N% from high, +N.N% from low — blocking TOK entries`
+
+## Error Alerts — 2026-12-08 22:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-08 23:42 UTC
+- **REPEATED** (9x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-08 23:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 00:42 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-09 00:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 01:42 UTC
+- **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (10x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BEAR+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-09 01:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 02:37 UTC
+- **[WARN]** (checkpoint_watch): **DUE** `sol-17355-0230` (due 2026-12-09T02:30:00+00:00): SOL LONG #17355 jup_yolo time-box: exit if 1m fails to hold >60.00 by ~02:30 UTC (watchdog steer-002 deep_analysis condition; entry 59.949, never armed trailing_activated=False, SL cushion 0.12%)
+
+## Error Alerts — 2026-12-09 02:42 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK WARNING: -N.N% | layers: TOK,TOK,MOMENTUM,BTC_LEVEL | vol=N.1x eth_div=-N.N% | MOMENTUM: -N.N% (TOK blocked)`
+
+## Error Alerts — 2026-12-09 02:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 03:00 UTC
+- **[WARN]** (freq_deviation_shadow): `btc-pump-rider+`: FREQ DEVIATION UNDER source=btc-pump-rider+ baseline=0.164/h current=0.042/h ratio=0.25 n_base=55 n_cur=1
+
+## Error Alerts — 2026-12-09 03:07 UTC
+- **[WARN]** (checkpoint_watch): **OVERDUE** `sol-17355-0230` (due 2026-12-09T02:30:00+00:00): SOL LONG #17355 jup_yolo time-box: exit if 1m fails to hold >60.00 by ~02:30 UTC (watchdog steer-002 deep_analysis condition; entry 59.949, never armed trailing_activated=False, SL cushion 0.12%)
+
+## Error Alerts — 2026-12-09 03:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 04:42 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] BIGTIME TOK — continuum says DECLINING+LEAN_BEAR+TOK, allowing despite TOK filter`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (11x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+AT, allowing despite TOK filter`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BULL+AT, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-09 04:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 05:42 UTC
+- **REPEATED** (14x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BULL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-09 05:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)

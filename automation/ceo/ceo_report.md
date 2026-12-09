@@ -2452,3 +2452,16 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Findings: Clean on core health (no overdue/due-24h tower items, next deadline 12-10); only alert is disk 94% WARN (3x since 16:57Z); 24h gross -0.58 within known chop bleed, 7d green.
 ### Recommendation: Retention/cleanup before disk crosses 95%.
 ### Proactive (day 8 mod 14 = "What regime are we in?"): 4h NEUTRAL, macro gate SHORT_BIAS (LONG=REDUCE / SHORT=FULL, wr=40%, 19:40Z log), BTC regime-align shadow BULL_TREND score 88 — mixed tape, not NEUTRAL-flat; standing chop protocol (no fresh directional entries until a side sustains 15-30m with volume, size 0.25x) holds.
+
+## CEO Status — 20261208T233908Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 13T -0.74 38.5% | 7d 143T +0.79 54.5%
+### Findings: disk 95% used (health_monitor WARN x3 today) — 24h WR 38.5% on n=13 is small-sample noise, 7d still green +0.79; regime (rotating Q: What regime are we in?) = btc_15m NEUTRAL + btc_4h NEUTRAL, continuum AT, vol NORMAL, wyckoff ACCUMULATION → NEUTRAL regime, prioritize volume-generating signals per playbook.
+### Recommendation: reclaim disk space before it trips a write failure (95% and climbing 94→95% today).
+
+## CEO Status — 20261209T033908Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 12T -0.92 33.3% | 7d 146T +0.45 53.4%
+### Findings: 3 due-tomorrow (12-10) tower items unstarted; checkpoint `sol-17355-0230` OVERDUE since 02:30Z (SOL LONG #17355 never-armed, time-box breached); disk 95% WARN recurring. 24h -0.92 = known chop/never-armed bleed, 7d still green.
+### Recommendation: service the overdue sol-17355 checkpoint now; reclaim disk before write failure.
+### Proactive (day 9 mod 14 = "Which signals are regime-specialists?", 30d n>=10): jup_yolo_mirrored NORMAL 87.5% +0.99 vs EXTREME 60% -0.36 / HIGH 62.5% +0.01; btc-pump-rider+ EXTREME 76.0% +1.27 vs HIGH 45.5% -0.74. Keep both alive in their winning regimes (no action — regime-scoped already).

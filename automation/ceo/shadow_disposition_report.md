@@ -1,4 +1,4 @@
-# Shadow disposition report — 2026-12-08T21:05:46.511147+00:00
+# Shadow disposition report — 2026-12-09T04:45:28.313912+00:00
 registry: 189 entries (open=30)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
@@ -155,6 +155,7 @@ registry: 189 entries (open=30)
 - OPEN amplify-mfe-giveback-armed-lossers-scope: deadline=2026-12-15T00:00:00Z | (no parseable source)
 - DONE regime-conf-extreme-revert-read: KEEP 0.85 — ADJUDICATED 2026-11-25T16:45Z (brain_auditor #300, early vs 11-26 deadline). Fresh PG: 7d EXTREME 51T 56.9% +0.45 PASS, 14d 79T 50.6% +0.32 PASS, 30d 172T 51.2% -0.37 FAIL -> threshold limb 3/4 -> NO SHIP. Condition REWRITTEN in hermes_constants.py:1412-1415 (0.85 value unchanged, zero-behavior): ship 1.15 only if 7d AND 14d AND 30d ALL net>0 + no compound regime-mult change same run. Old '7d >=45%' limb alone would have shipped on a 30d-negative base — exactly the drift this read exists to catch. (?)
 - OPEN double-fire-concurrent-cap-shadow: deadline=2026-12-09T00:00:00Z | (no parseable source)
+  -> deadline passed (packet already issued) for double-fire-concurrent-cap-shadow
 - DONE regime-conf-high-first-read: READ FIRED EARLY per its own rule ('n>=15 OR at deadline, whichever first'): post-ship HIGH closes (open_time>=2026-11-25 12:43Z) n=20 >= 15. Result: net -0.39 pnl_usdt, WR 65.0%, armed 11/20. RULE VERDICT = KEEP 0.50 (the rule: RE-RAISE to 0.70 only if WR>=50% AND net>0; KEEP if WR<45% OR net<0 -> net<0 fires KEEP). One-variable rule honored: REGIME_CONF_EXTREME_MULT untouched at 0.85, no HIGH-side lever shipped this run. JOIN: high-long-displacement-read (same 11-29 deadline) now unblocks as the sole remaining HIGH-side candidate. (2026-11-28T00:55:00Z)
 - OPEN amplify-atrtrend-short-tat-shadow: deadline=2026-12-01T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for amplify-atrtrend-short-tat-shadow
