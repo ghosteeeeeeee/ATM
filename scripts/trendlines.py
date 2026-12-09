@@ -68,6 +68,47 @@ def swings_15m(t0, t1):
     return highs, lows
 
 
+def swings_major(t0, t1, k=1.5):
+    """The DEEP swings via the codebase's ATR-zigzag (structure_analysis.zigzag,
+    thresh = k×ATR15) — the significant troughs/peaks a chartist connects.
+    The ±2-bar vocabulary threads the wiggle CROWD instead: the floor's first
+    knit ran parallel to the peak line through 47,3xx noise lows while the
+    real troughs (45,868 / 46,067 / 46,191) sat 1,000+pts below it (the
+    CEO's 2026-12-09 correction: "it doesn't look like it is connecting any
+    of the bottoms"). Returns (highs, lows) as [(ts, price)]; falls back to
+    the ±2-bar vocabulary if the zigzag is unavailable (fail-open)."""
+    try:
+        import importlib.util as _ilu
+        _spec = _ilu.spec_from_file_location(
+            '_tl_sa', os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                   'structure_analysis.py'))
+        _sa = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_sa)
+        con = _db()
+        try:
+            cur = con.cursor()
+            cur.execute(
+                "SELECT ts, high, low, close FROM candles_15m WHERE token='BTC' "
+                "AND is_closed=1 AND ts BETWEEN ? AND ? ORDER BY ts", (t0, t1))
+            rows = cur.fetchall()
+        finally:
+            con.close()
+        if len(rows) < 20:
+            return swings_15m(t0, t1)
+        trs = [max(rows[i][1] - rows[i][2],
+                   abs(rows[i][1] - rows[i - 1][3]),
+                   abs(rows[i][2] - rows[i - 1][3])) for i in range(1, len(rows))]
+        atr = sum(trs) / len(trs)
+        sw = _sa.zigzag(rows, k * atr)
+        highs = [(rows[i][0], p) for t, i, p in sw if t == 'H']
+        lows = [(rows[i][0], p) for t, i, p in sw if t == 'L']
+        if not highs and not lows:
+            return swings_15m(t0, t1)
+        return highs, lows
+    except Exception:
+        return swings_15m(t0, t1)
+
+
 def fit_ols(pts):
     """OLS through the swing set. Returns {'method','a','b','r2','n','t0'} —
     value(t) = a + b·(t−t0)/3600 (b in pts/hour). None if degenerate."""
@@ -87,6 +128,22 @@ def fit_ols(pts):
     ss_tot = sum((y - my) ** 2 for y in ys)
     return {'method': 'ols', 'a': a, 'b': b, 'r2': (1 - ss_res / ss_tot) if ss_tot else 0.0,
             'n': n, 't0': t0}
+
+
+def fit_two_point(pts):
+    """The chartist's literal draw: the line through the window's FIRST and
+    LAST swing — 'bottoms connecting from X to Y' (the CEO's floor line).
+    The touch count over the full set is the validity metric (the 3+ rule);
+    the extension — not the interior threading — is what break detection uses
+    (the touch-max fit anchored on a steep interior pair and its extension
+    contradicted the CEO's 'this line was not broken' reading)."""
+    if len(pts) < 2:
+        return None
+    (x1, y1), (x2, y2) = pts[0], pts[-1]
+    if x2 == x1:
+        return None
+    b = (y2 - y1) / ((x2 - x1) / 3600.0)
+    return {'method': 'two_point', 'a': y1, 'b': b, 'n': len(pts), 't0': x1}
 
 
 def fit_touch(pts, atr15):
@@ -251,9 +308,10 @@ def live_knits(now_ts=None):
                 tzinfo=_dt.timezone.utc).timestamp())
             f_t1 = int(_dt.datetime.strptime(TRENDLINE_FLOOR_T1, '%Y-%m-%d %H:%M').replace(
                 tzinfo=_dt.timezone.utc).timestamp())
-            _, f_lows = swings_15m(f_t0, f_t1)
+            _, f_lows = swings_major(f_t0, f_t1)   # the DEEP troughs (the chartist set)
             f_ols = fit_ols(f_lows)
             f_tch = fit_touch(f_lows, atr15)
+            f_two = fit_two_point(f_lows)          # the CEO's literal pen draw
             floor_entry = {'n': len(f_lows), 'atr15': atr15, 'line_now': None,
                            'price_now': None, 'status': 'no-data',
                            'window': (f_t0, f_t1)}
@@ -263,7 +321,10 @@ def live_knits(now_ts=None):
             if f_tch:
                 f_tch['touches'] = touch_count(f_tch, f_lows, atr15)
                 floor_entry['touch'] = f_tch
-            f_primary = f_tch or f_ols
+            if f_two:
+                f_two['touches'] = touch_count(f_two, f_lows, atr15)
+                floor_entry['two_point'] = f_two
+            f_primary = f_two or f_tch or f_ols   # the dictated draw wins
             if f_primary:
                 floor_entry['line_now'] = line_value(f_primary, now_ts)
                 floor_entry['slope_pts_h'] = f_primary['b']

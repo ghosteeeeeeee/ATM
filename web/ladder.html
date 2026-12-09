@@ -306,7 +306,7 @@ function renderTrendlines(){
   tb.innerHTML = rows.map(([name,label])=>{
     const e = TLs[name];
     if(!e || !e.line_now) return `<tr><td>${label}</td><td colspan="5" style="color:var(--dim)">${e&&e.status==='window-error'?'window error':'no data'}</td></tr>`;
-    const fit = e.touch||e.ols||{};
+    const fit = e.two_point||e.touch||e.ols||{};
     const touches = fit.touches!=null?fit.touches:'—';
     const gap = e.gap_pts||0;
     const isBroken = e.status==='BROKEN';
@@ -543,7 +543,7 @@ function drawTrendlines(ctx, x, y, c){
   const now = c[c.length-1].t;
   ['peak','bottom','floor'].forEach(name=>{
     const e = TLs[name]; if(!e) return;
-    const fit = e.touch||e.ols; if(!fit||fit.t0==null) return;
+    const fit = e.two_point||e.touch||e.ols; if(!fit||fit.t0==null) return;
     let i0 = c.findIndex(b=>b.t>=fit.t0); if(i0<0) i0=0;
     const val = ts => fit.a + fit.b*((ts-fit.t0)/3600);
     ctx.save(); ctx.strokeStyle='#ffffff'; ctx.lineWidth=1.5; ctx.setLineDash([]);

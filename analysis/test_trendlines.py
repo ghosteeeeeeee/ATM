@@ -87,27 +87,35 @@ def main():
         e = live[name]
         assert e.get('n', 0) > 0, f"{name} line has no swings: {e}"
         assert e.get('line_now') and e.get('price_now'), e
-    assert live['peak']['slope_pts_h'] < 0, f"the peak line must descend: {live['peak']}"
-    assert live['bottom']['slope_pts_h'] > 0, f"the bottom line must ascend: {live['bottom']}"
+    # the peak/bottom windows ROLL (the 48h / since-break spans slide with
+    # time — their slope is a property of the current window, not a constant;
+    # the floor's window is FIXED in the constants, so its assert below holds)
+    assert live['peak']['slope_pts_h'] is not None, f"the peak line must fit: {live['peak']}"
+    assert live['bottom']['slope_pts_h'] is not None, f"the bottom line must fit: {live['bottom']}"
     # the status is MARKET state, not module state — it must be a valid one,
     # and the since-break rule must have found a break (the CEO's rule)
     assert live['bottom']['status'] in ('ARMED', 'BROKEN'), live['bottom']['status']
     assert live['bottom'].get('since_break'), "the since-break rule found no break"
     # ── the CEO's dictated channel floor (line A's lower rail) ──
     fl = live.get('floor') or {}
-    assert fl.get('n', 0) >= 20, f"the floor window should carry ~25 lows: {fl.get('n')}"
+    assert fl.get('n', 0) >= 20, f"the floor window should carry the major troughs: {fl.get('n')}"
     assert fl.get('line_now') and fl.get('slope_pts_h') is not None, fl
     assert fl['status'] in ('ARMED', 'BROKEN'), fl['status']
-    assert fl.get('touch', {}).get('touches', 0) >= 3, \
-        f"the floor touch line needs ≥3 touches: {fl.get('touch')}"
+    # the CEO's correction: the floor connects the DEEP bottoms and must NOT
+    # run parallel to the descending peak line — for this window it ASCENDS
+    assert fl['slope_pts_h'] > 0, \
+        f"the floor must ascend (not parallel to the peaks): {fl['slope_pts_h']:+.1f}/h"
+    tp = fl.get('two_point') or {}
+    assert tp.get('touches', 0) >= 3, \
+        f"the CEO's pen-draw line needs ≥3 touches of the major troughs: {tp}"
 
     print(f"  live: peak {live['peak']['line_now']:,.0f} ({live['peak']['slope_pts_h']:+.1f}/h, "
           f"status {live['peak']['status']}) | bottom {live['bottom']['line_now']:,.0f} "
           f"({live['bottom']['slope_pts_h']:+.1f}/h, status {live['bottom']['status']}, "
           f"gap {live['bottom'].get('gap_pts', 0):+,.0f}, since-break "
           f"{time.strftime('%m-%d %H:%M', time.gmtime(live['bottom']['since_break']))})")
-    print(f"  floor: {fl['line_now']:,.0f} ({fl['slope_pts_h']:+.1f}/h, touches "
-          f"{fl.get('touch', {}).get('touches')}, status {fl['status']}, gap "
+    print(f"  floor: {fl['line_now']:,.0f} ({fl['slope_pts_h']:+.1f}/h, two-point "
+          f"touches {tp.get('touches')}, status {fl['status']}, gap "
           f"{fl.get('gap_pts', 0):+,.0f})")
 
     print("trendlines: PASS — the peak/bottom/floor lines knit, the break fires on the CEO's "
