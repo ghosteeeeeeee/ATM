@@ -151,7 +151,7 @@ engine returned `{}` for every lookup before), four arms:
 | `v3_takeoff` | both + `cont_escape` + `stuck_timeout_h=6` | the full R2/R4/R5 package |
 
 **The chain:** the monitor's gate site draws the arm via
-`get_cached_ab_variant('rung_fill_governor', direction)` → the params drive
+`get_ab_variant('rung_fill_governor', direction)` → the params drive
 `_rip_climax_defer` (the mode / the escape-bypass / the cool-off clock,
 stamped `z_defer_ts` in the rung's state) → the deciding arm rides the order
 dict (`_ab_arm`) → the exec passes **both** `--experiment

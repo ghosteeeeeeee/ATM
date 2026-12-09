@@ -1400,6 +1400,18 @@ def _load_orders_state():
     return state
 
 
+def _status_entry(oid, state, **entry):
+    """Full-replacement status write that keeps the A/B z-cool-off clock.
+
+    The status writes below replace the whole entry — dropping
+    z_defer_ts restarts the arm's cool-off on every transition (a choppy
+    spike re-crosses/claims every few minutes → the clock never reaches
+    z_cooloff_min → the v2/v3 bound starves exactly as before). Carry the
+    one key; every other key is intentionally dropped (one-shot state)."""
+    cool = (state.get(oid) or {}).get('z_defer_ts')
+    return {**({'z_defer_ts': cool} if cool else {}), **entry}
+
+
 # ── Cross-process one-shot lock (bug_hunter F1 CRITICAL) ───────────────────
 # The state file is read-modify-written by TWO processes (pipeline
 # pending_order_monitor every ~1min + trade_watchdog every ~30min).
@@ -1518,7 +1530,13 @@ def _rip_climax_defer(coin, price, params=None, z_elapsed_min=None,
     # today's behavior (the v0_control arm = the revert path).
     params = params or {}
     _mode = str(params.get('creek_mode', 'proximity') or 'proximity')
-    _z_cool = int(params.get('z_cooloff_min', 0) or 0)
+    try:
+        _z_cool = int(params.get('z_cooloff_min', 0) or 0)
+    except (TypeError, ValueError):
+        # the registry is hand-edited config: a bad value must not raise
+        # OUT of the gate (the per-order isolation would then skip this
+        # rung every cycle = silent starvation). Fail toward control.
+        _z_cool = 0
     if escape_bypass_ok:
         # R2.2: the straight-line escape IS the displacement proof — the
         # takeoff fill must not be gated by the climax context.
@@ -1934,8 +1952,9 @@ def _monitor_pending_orders_impl(btc_price):
                 if crossed:
                     continue
                 if PENDING_ORDERS_CAN_PERSIST:   # F4: dry-run never mutates
-                    state[oid] = {"status": "retested", "ts": time.time(),
-                                  "price": trigger_price}
+                    state[oid] = _status_entry(
+                        oid, state, status="retested", ts=time.time(),
+                        price=trigger_price)
                     changed = True
                 log(f"pending order {oid}: rejected rung retested after "
                     f"trigger reclaim (no-burn) — armed for the re-cross")
@@ -1943,8 +1962,9 @@ def _monitor_pending_orders_impl(btc_price):
             if _ps == "first_break" and not _cont:
                 if not crossed:
                     if PENDING_ORDERS_CAN_PERSIST:   # F4
-                        state[oid] = {"status": "retested", "ts": time.time(),
-                                      "price": trigger_price}
+                        state[oid] = _status_entry(
+                            oid, state, status="retested", ts=time.time(),
+                            price=trigger_price)
                         changed = True
                     log(f"pending order {oid}: level reclaimed after first "
                         f"break — armed for the re-cross (multi-touch)")
@@ -2054,9 +2074,9 @@ def _monitor_pending_orders_impl(btc_price):
                                 f"data missing — fill deferred (fail-safe)",
                                 "WARN")
                         if PENDING_ORDERS_CAN_PERSIST:   # F4
-                            state[oid] = {"status": "first_break",
-                                          "ts": time.time(),
-                                          "price": trigger_price}
+                            state[oid] = _status_entry(
+                                oid, state, status="first_break",
+                                ts=time.time(), price=trigger_price)
                             changed = True
                         log(f"pending order {oid}: FIRST break seen — no fill "
                             f"(multi-touch: wait for reclaim + re-cross)")
@@ -2078,9 +2098,9 @@ def _monitor_pending_orders_impl(btc_price):
                                 f"unconfirmed (displacement < K×ATR) — "
                                 f"falls back to retest-wait")
                         if PENDING_ORDERS_CAN_PERSIST:   # F4
-                            state[oid] = {"status": "first_break",
-                                          "ts": time.time(),
-                                          "price": trigger_price}
+                            state[oid] = _status_entry(
+                                oid, state, status="first_break",
+                                ts=time.time(), price=trigger_price)
                             changed = True
                         continue
                 # crossed + confirmed → fall through = the fill
@@ -2106,11 +2126,21 @@ def _monitor_pending_orders_impl(btc_price):
                 if str(order.get('id', '')).startswith('btc-auto'):
                     _gv, _gp = {}, {}
                     try:
-                        from hermes_ab_utils import (
-                            get_cached_ab_variant as _gav)
+                        # get_ab_variant(test_name, direction) — the call
+                        # shape below. get_cached_ab_variant(token,
+                        # direction, test_name) needs a 3rd arg: the
+                        # 2-arg call TypeError'd into this except on
+                        # EVERY cycle → no arm, control params only, no
+                        # stamp (the whole A/B silently inert).
+                        from hermes_ab_utils import get_ab_variant as _gav
                         _gv = _gav('rung_fill_governor', direction) or {}
                         _gp = _gv.get('params') or {}
-                    except Exception:
+                    except Exception as _gerr:
+                        # visible, not silent: the old bare except hid the
+                        # TypeError above for the whole first day
+                        log(f"pending order {oid}: A/B arm draw failed "
+                            f"({type(_gerr).__name__}: {_gerr}) — control "
+                            f"params (no arm stamp)", "WARN")
                         _gv, _gp = {}, {}
                     _z0 = (state.get(oid) or {}).get('z_defer_ts')
                     _z_el = ((time.time() - float(_z0)) / 60.0
@@ -2127,10 +2157,16 @@ def _monitor_pending_orders_impl(btc_price):
                                if _gv.get('id') else ""), "INFO")
                         if _why.startswith("z-tier"):
                             # the arm's cool-off clock (v2/v3: 30min) —
-                            # keeps the rung's status, adds only the ts
-                            state[oid] = {**(state.get(oid) or {}),
-                                          "z_defer_ts": time.time()}
-                            changed = True
+                            # stamped ONCE at the FIRST z-defer: a refresh
+                            # on every deferred cycle keeps elapsed ≈ one
+                            # cycle (60s), so z_cooloff_min could never
+                            # expire and the arm's bound was dead. Keeps
+                            # the rung's status, adds only the ts.
+                            _zst = state.get(oid) or {}
+                            if not _zst.get("z_defer_ts"):
+                                state[oid] = {**_zst,
+                                              "z_defer_ts": time.time()}
+                                changed = True
                         continue
                     if _gv.get("id"):
                         order["_ab_arm"] = _gv["id"]   # the deciding
@@ -2361,6 +2397,12 @@ def _monitor_pending_orders_impl(btc_price):
                         "skip_be_lock": order.get("skip_be_lock"),
                         "giveback_pct": order.get("giveback_pct"),
                         "min_lock_pct": order.get("min_lock_pct"),
+                        # F2-class (bug_hunter HIGH): the rebuilt payload
+                        # is the ONLY dict the exec ever sees (both callers
+                        # pass action["order"]) — without this key the
+                        # gate site's _ab_arm died here and NO fill was
+                        # ever stamped --experiment / --exp-metadata-json.
+                        "_ab_arm": order.get("_ab_arm"),
                     }}
                 })
                 if PENDING_ORDERS_CAN_PERSIST:

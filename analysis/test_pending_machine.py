@@ -357,6 +357,56 @@ def main():
     finally:
         HC.MOMENTUM_CONFIRM_ENABLED = False   # leave the machine tests' state
 
+    # ── 12. A/B stamp chain hop 1+2 (bug-hunter 2026-12-09) ────────────
+    # The gate site must draw a REAL arm (get_ab_variant's signature —
+    # the old get_cached_ab_variant call TypeError'd into its except on
+    # every cycle → no arm, no stamp) and the REBUILT steer payload must
+    # carry _ab_arm (both exec callers pass action["order"] — the key
+    # died at the payload rebuild and NO fill was ever stamped).
+    MODE[0] = 'ok'; OPEN[0] = None; COUNT[0] = 0; NOTIONAL[0] = 50.0
+    _orig_eq_ab = HLE.get_account_value_curl
+    HLE.get_account_value_curl = lambda: {'account_value': 1000.0}
+    try:
+        _reg = json.load(open('/root/.hermes/config/ab_tests.json'))
+        _ids = {v['id'] for t in _reg.get('tests', [])
+                if t.get('name') == 'rung_fill_governor'
+                for v in t.get('variants', []) if v.get('enabled', True)}
+        setup([mk('btc-auto-ladder-ab', 57000)])
+        _s = steers(TW.monitor_pending_orders(56900.0), 'btc-auto-ladder-ab')
+        assert _s, 'the rung must fill (no candles -> RIP gate fail-open)'
+        _arm = _s[0]['action']['order'].get('_ab_arm')
+        assert _arm in _ids, f'arm {_arm!r} not drawn from {_ids}'
+        print(f'12 A/B arm drawn by the real get_ab_variant + rides the '
+              f'rebuilt payload: {_arm} ✓')
+    finally:
+        HLE.get_account_value_curl = _orig_eq_ab
+
+    # ── 13. z-cool-off clock: stamped ONCE, survives a status steal ────
+    # (refresh-every-defer kept elapsed ≈ 1 cycle → z_cooloff_min could
+    # never expire; a full-replacement status write dropped the key.)
+    _orig_rip = TW._rip_climax_defer
+    TW._rip_climax_defer = lambda *a, **k: (
+        True, 'z-tier STRONG_POS (the STRONG tier) — the spike context')
+    try:
+        setup([mk('btc-auto-ladder-z', 57000, style=None)])
+        TW.monitor_pending_orders(56900.0)   # fresh cross -> first_break
+        TW.monitor_pending_orders(56700.0)   # escape-qualified -> gate
+        _t0 = stt()['btc-auto-ladder-z'].get('z_defer_ts')
+        assert _t0, stt()['btc-auto-ladder-z']
+        TW.monitor_pending_orders(56700.0)   # z-defer #2
+        assert stt()['btc-auto-ladder-z'].get('z_defer_ts') == _t0, \
+            'the cool-off clock must NOT refresh on every defer'
+        TW.monitor_pending_orders(57100.0)   # reclaim -> 'retested' write
+        assert stt()['btc-auto-ladder-z'].get('z_defer_ts') == _t0, \
+            'a status transition must not steal the cool-off clock'
+        TW.monitor_pending_orders(56700.0)   # re-cross -> gate again
+        assert stt()['btc-auto-ladder-z'].get('z_defer_ts') == _t0, \
+            'the clock must survive the re-cross defer'
+        print('13 z-cool-off: stamped once, survives the refresh + the '
+              'status steal ✓')
+    finally:
+        TW._rip_climax_defer = _orig_rip
+
     shutil.rmtree(_tmp, ignore_errors=True)
     print('\nALL PENDING-MACHINE TESTS PASS')
 

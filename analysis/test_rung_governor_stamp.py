@@ -3,7 +3,7 @@
 _execute_pending_order_impl with every external seam patched:
 
   the open-position query → flat · the RIP gate → pass · the S1 gate →
-  pass · the E1 confirm → OFF (legacy fill) · the cached A/B variant →
+  pass · the E1 confirm → OFF (legacy fill) · the A/B variant draw →
   v_test_arm · subprocess.run → CAPTURED (brain never runs).
 
 Asserts: the exec succeeds, the state lands 'fired', and the captured
@@ -31,7 +31,7 @@ ORIG = {
     'tw._s1_gate': TW._s1_gate,
     'tw._sixty_min_extreme': TW._sixty_min_extreme,
     'hc.MOMENTUM_CONFIRM_ENABLED': HC.MOMENTUM_CONFIRM_ENABLED,
-    'ab.get_cached_ab_variant': AB.get_cached_ab_variant,
+    'ab.get_ab_variant': AB.get_ab_variant,
     'subprocess.run': subprocess.run,
 }
 
@@ -65,7 +65,7 @@ def main():
         TW._s1_gate = lambda order: None
         TW._sixty_min_extreme = lambda token: (47400.0, 47760.0)
         HC.MOMENTUM_CONFIRM_ENABLED = False          # E1 off → legacy fill
-        AB.get_cached_ab_variant = lambda t, d: {'id': 'v_test_arm',
+        AB.get_ab_variant = lambda t, d: {'id': 'v_test_arm',
                                                  'params': {}}
         subprocess.run = fake_run
 
@@ -106,7 +106,7 @@ def main():
         TW._s1_gate = ORIG['tw._s1_gate']
         TW._sixty_min_extreme = ORIG['tw._sixty_min_extreme']
         HC.MOMENTUM_CONFIRM_ENABLED = ORIG['hc.MOMENTUM_CONFIRM_ENABLED']
-        AB.get_cached_ab_variant = ORIG['ab.get_cached_ab_variant']
+        AB.get_ab_variant = ORIG['ab.get_ab_variant']
         subprocess.run = ORIG['subprocess.run']
         shutil.rmtree(TMP, ignore_errors=True)
 
