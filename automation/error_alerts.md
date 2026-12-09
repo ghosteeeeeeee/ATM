@@ -8066,3 +8066,9 @@
 
 ## Error Alerts — 2026-12-09 05:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 06:42 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] CC TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-09 06:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
