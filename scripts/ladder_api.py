@@ -424,6 +424,17 @@ def continuum_series(bars):
     return out, cur_val, zout, z_cur
 
 
+def trendlines():
+    """The CEO's trendline knits (brain/2026-12-09_trendline-break-spec.md):
+    the peak line (the LONG-break line) + the bottom line (from the last
+    peak break), both fitters, live values + status. Fail-open."""
+    try:
+        import trendlines as TL
+        return TL.live_knits()
+    except Exception as e:
+        return {'_error': f'{type(e).__name__}: {e}'}
+
+
 def main():
     price, age = live_price()
     # One shared window: 48h of candles (192 x 15m), indicators computed
@@ -453,6 +464,7 @@ def main():
         'candles': _bars,
         'ind': _ind,
         'rungs': rungs(),
+        'trendlines': trendlines(),
         'trades': chart_trades(),
         'stats': stats(),
     }

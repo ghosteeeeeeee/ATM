@@ -524,6 +524,11 @@ try:
 except Exception:
     _volbreak_cont_run = None
 
+try:
+    from signals.trendline_break import run as _trendline_break_run
+except Exception:
+    _trendline_break_run = None
+
 
 # ── Signal Registry ───────────────────────────────────────────────────────────
 # Each entry: {'name': '<name>', 'enabled': <flag>, 'run': <callable>}
@@ -532,6 +537,7 @@ except Exception:
 
 SIGNAL_REGISTRY: list[dict] = [
     {'name': 'hzscore',                  'enabled': 'HZSCORE_ENABLED',              'run': _hzscore_run},
+    {'name': 'trendline_break',          'enabled': 'TRENDLINE_ENABLED',            'run': _trendline_break_run},
     {'name': 'rs',                       'enabled': 'RS_ENABLED',                   'run': _rs_run},
     {'name': 'r2_trend_short',           'enabled': 'R2_TREND_SHORT_ENABLED',       'run': _r2_trend_short_run},
     {'name': 'r2_trend_long',            'enabled': 'R2_TREND_LONG_ENABLED',        'run': _r2_trend_long_run},

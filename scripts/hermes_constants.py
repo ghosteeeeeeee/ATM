@@ -2268,6 +2268,19 @@ S1_ANTI_BOUNCE_RETRACE_PCT = 0.5  # % off the 60-min low → defer the SHORT fil
 S1_ENFORCED = False               # False = SHADOW (log only); True = defer the fill
 S1_SHADOW_LOG = True
 
+# TRENDLINE BREAK (CEO 2026-12-09 — brain/2026-12-09_trendline-break-spec.md).
+# The peak-line break = LONG, the bottom-line break = SHORT, the wiggle room
+# for fake-outs (entry buffer 0.1·ATR15, cancellation re-cross 0.3·ATR15/4
+# bars). Both fitters ship side by side in SHADOW (OLS + the chartist
+# touch-max line — the CEO's "3+ touches, 4-6 for clear breaks, line A broke
+# on the 6th" model); the own-conclusions fit-audit + 7 days of shadow data
+# pick the winner. The CEO's windows are UTC-5 (+5h to UTC).
+# REVERT: TRENDLINE_ENABLED=False (the detector + dashboard hide).
+TRENDLINE_ENABLED = True
+TRENDLINE_SHADOW = True           # True = log would-fire, never emit; False = live
+TRENDLINE_PEAK_LOOKBACK_H = 48    # the peaks window (the corrected example ~47h)
+TRENDLINE_BOTTOM_LOOKBACK_H = 24  # the bottoms window (since-break applied by the caller)
+
 # AI-TRADER-CHOP (CEO 2026-12-04: "catch the four internal bounces before
 # the eventual break" — the in-between chop between the major S/R break
 # events). BTC-only signals-path reversal at STRUCTURAL levels (5m/15m

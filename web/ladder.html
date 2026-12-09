@@ -153,6 +153,18 @@ tr.hl td { background:#1c2430; }
     </div>
 
     <div class="card" style="margin-top:14px">
+      <h2 style="margin-top:0">trendlines · <span id="tl-status">—</span></h2>
+      <div style="font-size:11px;color:var(--dim);margin-bottom:6px">
+        the CEO's break lines (spec 2026-12-09): the peak line breaks UP = long,
+        the bottom line breaks DOWN = short · dashed on the chart</div>
+      <table id="tl-table" style="width:100%">
+        <thead><tr><th></th><th class="mono-r">knit</th><th class="mono-r">slope/h</th>
+          <th class="mono-r">touches</th><th class="mono-r">gap</th><th>state</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top:14px">
       <h2 style="margin-top:0">open positions</h2>
       <div id="open-list" style="font-size:12px;color:var(--dim)">—</div>
     </div>
@@ -203,7 +215,7 @@ async function load(){
   try{
     const r = await fetch('/data/ladder.json', {cache:'no-store'});
     DATA = await r.json();
-    renderHeader(); renderStats(); renderRungs(); renderTrades(); renderIndLegend();
+    renderHeader(); renderStats(); renderRungs(); renderTrendlines(); renderTrades(); renderIndLegend();
     draw(); drawInd(hoverIdx);
     const age = (Date.now()/1000) - DATA.ts;
     $('feed-age').textContent = 'feed '+Math.round(age)+'s';
@@ -283,6 +295,29 @@ function renderRungs(){
       <td><span class="tag ${stateTag==='retested'?'retested':stateTag==='triggered'?'trig':'unfired'}">${stateTag}</span></td></tr>`;
   }).join('');
 }
+function renderTrendlines(){
+  const TLs = DATA.trendlines||{};
+  const tb = $('tl-table').querySelector('tbody');
+  const rows = [['peak','▲ peak line · breaks UP = LONG'],['bottom','▼ bottom line · breaks DOWN = SHORT']];
+  let armed = 0;
+  tb.innerHTML = rows.map(([name,label])=>{
+    const e = TLs[name];
+    if(!e || !e.line_now) return `<tr><td>${label}</td><td colspan="5" style="color:var(--dim)">no data</td></tr>`;
+    const fit = e.touch||e.ols||{};
+    const touches = fit.touches!=null?fit.touches:'—';
+    const gap = e.gap_pts||0;
+    const broken = e.status==='BROKEN';
+    if(!broken) armed++;
+    return `<tr>
+      <td>${label}</td>
+      <td class="mono-r">${fmt(e.line_now,0)}</td>
+      <td class="mono-r">${(e.slope_pts_h>=0?'+':'')+Number(e.slope_pts_h).toFixed(1)}</td>
+      <td class="mono-r">${touches}</td>
+      <td class="mono-r ${gap>=0?'pos':'neg'}">${gap>=0?'+':''}${fmt(gap,0)}</td>
+      <td><span class="tag ${broken?'retested':'unfired'}">${e.status}</span></td></tr>`;
+  }).join('');
+  $('tl-status').textContent = armed? armed+' armed · 1 broken' : 'both broken';
+}
 function hl(id){ hlRung = id; draw(); }
 
 function renderTrades(){
@@ -352,6 +387,8 @@ function draw(){
     ctx.fillStyle = (b.c>=b.o) ? 'rgba(76,175,80,.32)' : 'rgba(239,83,80,.32)';
     ctx.fillRect(x(i)-bw/2, H-P.b-bh, bw, bh);
   });
+
+  drawTrendlines(ctx, x, y, c);
 
   if(priceMode==='candles'){
     // candles
@@ -497,6 +534,21 @@ function idxForTime(c, ts){
   let k = -1;
   for(let i=0;i<c.length;i++){ if(c[i].t <= ts) k=i; else break; }
   return k;
+}
+function drawTrendlines(ctx, x, y, c){
+  const TLs = DATA.trendlines; if(!TLs||!c||!c.length) return;
+  const now = c[c.length-1].t;
+  [['peak','#42a5f5'],['bottom','#ffa726']].forEach(([name,col])=>{
+    const e = TLs[name]; if(!e) return;
+    const fit = e.touch||e.ols; if(!fit||fit.t0==null) return;
+    let i0 = c.findIndex(b=>b.t>=fit.t0); if(i0<0) i0=0;
+    const val = ts => fit.a + fit.b*((ts-fit.t0)/3600);
+    ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=1.5; ctx.setLineDash([6,4]);
+    ctx.beginPath();
+    ctx.moveTo(x(i0), y(val(c[i0].t)));
+    ctx.lineTo(x(c.length-1), y(val(now)));
+    ctx.stroke(); ctx.restore();
+  });
 }
 function drawTrades(ctx, P, x, y, c){
   const ts = (DATA.trades||[]);
