@@ -43342,3 +43342,42 @@ BY: auto_1hr
 - btc-pump-rider+ boost inert at 1.5 (combo_weights precedence) — revert tape-blocked (control limb)
 - 7d -$1.15 / 14d -$2.78
 BY: auto_1hr
+- [2026-12-09 04:00 UTC] 🌪️ [STORM-READINESS] window-min **-1.57%** / at-run **+0.72%** (DUMP window-min limb only; at-run recovered +0.72) | blocked 121 in 2h (stale-merge 35, compaction_stale_10min 19, short-rsi-floor-knife 17, short-regime-gate 10, hotset-out 9, confluence single-type 12, pump-chain-short-high 5, long-high-70 4, rr-engine 4, vol-gate-override 4, long-midband 1, oversold-knife 1) | true-starvation 22 RSI>=35 (56 RSI>=35 blocked, first-fire-per-token, 1 NULL-price dropped) | counterfactual **$+1.73 POSITIVE** (touch 15/22) — LONG $+1.49/7 vs SHORT $+0.24/15 | waiver: SHADOW=True ENFORCE=False (constants); storm-confl-waiver CLOSED 11-26 #301 — audit-only, no streak bookkeeping, no auto action
+
+## [2026-12-09 04:00] Hourly Analysis
+
+**Trades:** 0 closed last hour (0 wins, 0 losses); 1 open (SOL jup_yolo_mirrored LONG 12-09 03:35)
+**PnL NET:** hour **$0.00** | 24h **-$1.05** (n=12, WR 33.3%, gross -$0.92, fees $0.13, payoff 0.37) | 7d -$1.15 (146T, WR 53.4%) | 14d -$2.67 (264T, WR 58.0%)
+
+**Storm:** GATE FIRED (DUMP, window-min limb) — window-min **-1.57%** / at-run **+0.72%**; packet emitted (blocked 121, true-starvation 22 RSI>=35, counterfactual **$+1.73 POSITIVE**, touch 15/22; LONG +1.49/7 vs SHORT +0.24/15); waiver SHADOW=True ENFORCE=False, storm-confl-waiver CLOSED 11-26 #301 = audit-only, no streak bookkeeping.
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- **ARM RATE CHOP FLAG FIRES (2nd consecutive run):** unarmed 9/12 = 75.0% > 70% -> chop entries dominating. Unarmed WR 11.1% net -$1.15 vs armed 3T 100% +$0.10 — report-only, stall stack owns the fix, no new gate.
+- **Entry quality:** 24h winners MAE avg 0.165% max 0.466%, 4/4 < 0.5% -> entries fine
+- **SL behavior:** atr_sl_hit 3/12 = 25% < 40%; tpsl deployed -> no alert (top reason cut-loser-CL-T1 3/12 net -$0.43)
+- **Signal quality 24h net (worst):** r2v2-long3 2T 0% -$0.29, ai-trader-auto 2T 50% -$0.21, bb-bounce-v2-long+,btc-pump-rider+ 1T -$0.19, jup_yolo_mirrored 1T -$0.15, pump-chain+ 1T -$0.15; positives btc-pump-rider+ 1T 100% +$0.08, continuum-osc-,jup_yolo_mirrored +$0.07, btc-pump-rider+,r2v2-long6 +$0.02
+- **Hour trigger:** 0T last hour -> no 0%-WR-3+ signal; r2v2-long3 24h 0% at n=2 < 3 -> no trigger; freq 0/hr << 20 -> no overtrading
+- **Signal inversion:** 0 mismatches (24h)
+- **Boost:** 0 taken — no signal reaches n>=5 in 24h (max n=2)
+- **Boost-revert eval:** btc-pump-rider+ post (open >= 12-06 04:03) n=23>=10 WR 52.2<=55 AND net -$0.93<=0 -> both signal limbs MET, but other-LONG control fell pre 115T 55.7% -> post 39T 38.5% = tape -> control limb FAILS -> KEEP/report. atr-trend- 14d 21T 71.4% > 55 -> limb fails -> KEEP. pump-chain+ decayed (12-06 revert already applied).
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ arm=66.7% n=75 armed_net=+3.01; atr-trend- 61.1% n=72 +1.78; atr-trend+ 60.5% n=38 +0.84; bb-squeeze+ 84.0% n=25 +0.53 — collect only, no boost
+- **Kill policy:** pump-chain+ **KILL RATIFIED by CEO 20261208T143846Z Q3** — still **pending T ack** (two-key; auto_1hr did not execute). 14d 49T 38.8% net -$1.06 = still bleeding.
+- **Streak/regime:** 14 -0.08, 17 +0.02, 18 -0.07, 21 -0.14, 23 -0.19, 02 -0.38 -> no 3 consecutive calendar hours negative (WATCH); regime 48h HIGH 16T 25.0% -$1.33 / EXTREME 9T 33.3% -$0.66 / NORMAL 1T +$0.08 = NOT NEUTRAL -> no size action (already 0.25x)
+- **Direction mix 7d (report-only):** LONG 118 : SHORT 28 = 4.2:1 — LONG net -$2.30, SHORT net +$1.15
+
+**SIDE-FIND carried (MED-HIGH, ownership CEO-owed):** static boost/revert writes INERT for `btc-pump-rider+` — `combo_weights.json` precedence, 63/67 combos diverge; blast radius = live scoring for 67 combos.
+
+**SIDE-FIND carried (LOW):** parameterized SQL with bare `%` inside `fees LIKE` patterns raises psycopg2 IndexError — escape as `%%` when binding args.
+
+**Open Questions:**
+- 24h net flat at **-$1.05** (n=12, WR 33.3%, payoff 0.37) — weakest KPI week-to-date; 14d -$2.67
+- **Armed-rate chop flag 75% (2nd run in a row)** — unarmed cohort ~11% WR
+- storm counterfactual **+$1.73 POSITIVE** while 24h net -$1.05 -> gates still blocking a positive cohort; waiver CLOSED so audit-only
+- size-reduce 0.25x (file truth, R2-TIER R1 -50.5%)
+- pump-chain+ kill RATIFIED, awaiting T ack to disable
+- btc-pump-rider+ boost inert at 1.5 (combo_weights precedence) — revert tape-blocked (control limb)
+- 7d -$1.15 / 14d -$2.67
+BY: auto_1hr
