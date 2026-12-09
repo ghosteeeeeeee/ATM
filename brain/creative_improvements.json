@@ -13823,5 +13823,23 @@
     "category": "drift guard / analysis hygiene",
     "status": "monitor (formal read 12-15 via long-mix-recheck)",
     "risk": "none — no change proposed"
+  },
+  {
+    "date": "2026-12-09T08:42:34Z",
+    "idea": "session_brain topic-index health check (topic= queries return 0)",
+    "rationale": "run #360: 4/4 topic-filtered queries 0 hits; unfiltered dominated by DSH-version chunk - topic column likely unpopulated recently",
+    "expected_impact": "restore citation quality for audit recommendations",
+    "category": "system",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-09T08:42:34Z",
+    "idea": "cross-check r2v2-long3 negative-gap LONG cluster vs slope4h bucket at 12-12",
+    "rationale": "3/3 r2v2-long3 24h losses never-armed gaps -0.18/-0.25/-0.52 pct; if overrepresented in slope>=0.3 bucket the formal read becomes targeted",
+    "expected_impact": "sharper slope4h read; possible r2v2-long3 entry filter",
+    "category": "entry sniper",
+    "status": "monitor",
+    "risk": "low"
   }
 ]

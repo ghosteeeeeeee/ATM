@@ -5848,5 +5848,27 @@
     "after": "fresh: overall flip 46.7% n=5019; pc- tape BELOW 69.1% n=110 / AT 40.8% / ABOVE 57.9%; rider heterogeneous chi2 p=1.9e-58",
     "rationale": "mandate #194: no systemd producer; stale join poisons flip numbers",
     "impact": "pc-/rider flip stats trustworthy for this run"
+  },
+  {
+    "timestamp": "2026-12-09T08:42:34Z",
+    "agent": "brain_auditor",
+    "change": "contrarian_outcome_join.py re-run (mandate) -> data/contrarian_outcome_join.json fresh 08:31Z overall flip 46.8 pct",
+    "type": "creative",
+    "file": "analysis/contrarian_outcome_join.py",
+    "before": "04:30Z (#359)",
+    "after": "08:31Z",
+    "rationale": "mandate every-run refresh",
+    "impact": "fresh flip numbers; pc- BELOW 69.1 pct unchanged"
+  },
+  {
+    "timestamp": "2026-12-09T08:42:34Z",
+    "agent": "brain_auditor",
+    "change": "AMPLIFY 0 NEW why-not logged (all n>=10 cells in-flight/below bar; ai-trader-auto EXTREME SHORT = CEO manual excluded); Flip-KPI 0 stated",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "189 entries",
+    "after": "189 entries (0 added)",
+    "rationale": "weekly offense mandate - no cell cleared bar",
+    "impact": "none"
   }
 ]
