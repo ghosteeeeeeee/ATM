@@ -1,64 +1,63 @@
-# CURRENT — brain_auditor run #356 (2026-12-08 16:55 UTC)
+# CURRENT — brain_auditor run #358 (2026-12-09 00:55 UTC)
 
 ## READINESS
-- **1 open: BTC SHORT #17350 ai-trader-auto @46710, price 46420, +0.62%, 0.8h, bracketed SL 48746 / TP 44947, lev 10, rsi 36.71 → HOLD**
-  (15m SHORT_BIAS + trend_quality STRONG_DOWN + continuum BELOW align with the short; 4h LONG_BIAS disagrees = chop undertone; auto_trader STAND_DOWN short-score 45)
-- **Regime 16:50Z: btc_15m SHORT_BIAS vs btc_4h LONG_BIAS = DISAGREE → chop protocol** — no fresh directional entries until one side sustains 15-30m WITH volume; trail-family first; **size 0.25x file truth**
-- session lock **ABSENT** · **SIDE-FIND: `hermes_constants.py` diff appeared mid-run (+14 lines = `MAKER_SHORT_ENTRY_ENABLED=True` / `MAKER_SHORT_OFFSET_PCT=0.0005`) from CEO consult 20261208T162241Z — a CONCURRENT session is live in the repo; brain_auditor touched 0 constants · db healthy · portfolio label "critical" = last-20 trade streak label, NOT exposure (1 open, $11.10 notional)
-- **size-reduce: `data/vacation_size_reduce.json` → 0.25x, R2-TIER R1 −50.5% < −50%, written 2026-12-06 19:39Z** (unchanged)
+- **1 open: SOL LONG #17355 jup_yolo_mirrored @59.949, opened 20:33Z, never armed (trailing_activated=False, PG mfe_pct NULL while open), price ~59.89 (-0.10%), SL 59.582 (cushion 0.12%), TP 61.359, lev 5, meta_rsi 30.77 → HOLD bracketed with TIME-BOX**
+  - **Checkpoint `sol-17355-0230` due 02:30Z today** (watchdog steer-002 condition: exit if 1m fails to hold >60.00 by ~02:30Z; trail owns it if it arms ≥0.40% MFE first)
+- **Regime 00:12Z: btc_15m SHORT_BIAS vs btc_4h LONG_BIAS = DISAGREE → chop protocol** — no fresh directional entries until one side sustains 15-30m WITH volume; trail-family first; **size 0.25x file truth**
+- session lock **ABSENT** · hermes_constants.py EMPTY diff · CEO_PROTECTED 13/13 · db healthy · portfolio label "critical" = last-20 streak, NOT exposure (1 open, $11.10 notional)
+- **size-reduce: `data/vacation_size_reduce.json` → 0.25x, R2-TIER R1 −50.5% < −50%, written 2026-12-06 19:39Z** (unchanged, inert at HL_MIN floor)
 
-## WINDOWS (PG fresh 16:31Z) — `pnl_usdt` is GROSS
+## WINDOWS (PG fresh 00:35Z) — `pnl_usdt` is GROSS
 | window | n | WR | gross | fees | **NET** |
 |---|---|---|---|---|---|
-| 7d | 137 | 54.7% | +1.11 | 1.50 | **−0.39** |
-| 14d | 257 | 58.8% | +0.81 | 2.80 | **−1.99** |
-| 30d | 522 | 52.9% | −1.24 | 6.63 | **−7.87** |
+| 24h | 12 | 41.7% | −0.63 | 0.13 | **−0.76** |
+| 7d | 143 | 54.5% | +0.79 | 1.56 | **−0.77** |
+| 14d | 262 | 58.4% | +0.44 | 2.84 | **−2.40** |
+| 30d | 519 | 52.8% | −1.49 | 6.59 | **−8.08** |
 
-- **Fees = 5.4× the 30d gross loss.** Correct fee access: `(fees::json->>'fee_total')::numeric` (column is TEXT holding JSON).
-- armed 14d **144T 87.5% +5.36** vs never **113T 22.1% −4.55** · mandate intact
-- 7d LONG 110T 52.7% −0.37 vs SHORT 27T 63.0% +1.48 (direction gates still DEAD, Fisher p=0.646)
-- 14d exits: profit-monster-trail 119T 96.6% **+5.42** ‖ atr_sl_hit 35T 0% **−4.45** · hard_max_loss 29T 0% **−3.26**
+- armed 7d **92T 78.3% +6.06** vs never **51T 11.8% −5.27** · mandate intact
+- 14d exits: profit-monster-trail 120T 96.7% **+5.49** ‖ atr_sl_hit 35T 0% **−4.45** · hard_max_loss 30T 0% **−3.44**
+- 7d regime: EXTREME 103T 50.5% −0.38 (tape EXTREME-heavy) · HIGH 29T −0.30 · NORMAL 11T +1.47
 
-## RUN #356 HEADLINE — 0 CONFIG CHANGES: THE NET-OF-FEE BLEED HAS A SINGLE LARGEST BUCKET
-- **LONG + `entry_slope_4h >= 0.3` (steep coin 4h uptrend = chase): 30d n=150 WR 45.3% NET −5.28 = 67% of the whole 30d book net.**
-  - 14d n=94 **−2.99, Fisher p=0.011** · 7d n=47 **−1.42, p=0.083**
-  - split-half **−2.08 / −3.21 both negative** · weekly **5/6 negative** · LOO worst (drop BTC) **−4.67 over 63 tokens**
-  - **orthogonal to CHASE_FILTER** (avg gap_at_entry 0.479 vs 0.512) · not signal-mix (ex-pump-chain+ −4.65) · not regime-mix (EXTREME −2.84 / HIGH −3.17 / NORMAL −0.29)
-  - exits = chop classes: atr_sl_hit 30T −3.97 + hard_max_loss 18T −2.27 + hard_sl 10T −1.20; profit-monster-trail only +1.81 on 55T
-  - **NOT SHIPPED — winners-bar violated (blocks 34.5/37.8/38.6% of 7d/14d/30d winners vs the 20% bar)**
-  - → pre-registered **`eval-long-slope4h-chase-block`**, due **12-12**, **default NO-SHIP**, CEO waiver on the winners-bar required
-  - prior art: [risk-budget decision, 2026-10-21] chase-block doctrine; **no gate reads entry_slope_4h for entries**
-- **constants: brain_auditor 0 changes; the +14-line diff is the concurrent maker-short GO (see readiness)**
-- **AMPLIFY 0 NEW (stated)** — net-of-fee re-rank leaves exactly 3 n>=10 cells, **all 3 already in-flight**: rider|EXTREME|LONG +0.65 (12-14) · ai-trader-pending|NORMAL|SHORT +0.56 (#264) · jup|NORMAL|LONG +0.52 (12-23). Other 5 previously-ranked cells are fee-NEGATIVE (−0.01 … −0.17). **Flip-KPI 0 this week (last met #321).**
+## RUN #358 HEADLINE — 0 CONFIG CHANGES: CHOP COHORT AGAIN + PC+ KILL FIRST FRUIT
+- **steer-001 (13/20 lost) VERIFIED = never-armed chop** — 6/7 24h losers LONG, 6/7 never armed (MFE −0.057..0.067); owners prearm-20m 12-12 + arm-addon 12-14 + exitstack leg2 12-12 → **no new gate**
+- **pc+ KILL EARLY PEEK: 7d LONG ex-pc+ 77T 63.6% +0.42 vs pc+ 38T 28.9% −1.12**; 0 pc+ opens since 16:46Z kill (GRASS 14:17 was pre-kill) → formal recheck 12-15 stands
+- **jup payoff (watchdog-routed): never-armed atr_sl chop + fee drag, NOT entry direction** — 7d 19T 68.4% gross −0.17 fees 0.31 = NET −0.48; avg_win +0.057 vs avg_loss −0.152; 14d atr_sl 12T −1.74 (mfe 0.082) vs pm_trail 21T +1.30 → owners in-flight, no new change
+- **EVIDENCE-APPEND: 24h gap-chase cluster → eval-long-slope4h-chase-block** (5/6 LONG losers gap>0, 0 winners gap>0.3); bars unchanged; formal read 12-12 default NO-SHIP
+- **REJECTED-WITH-DATA: book-wide LONG gap>0.3 block** (prior art #296 p=0.55 fk 56.6%; #356 slope orthogonal to gap)
+- **AMPLIFY 0 NEW (stated)** — 3 net-of-fee cells all in-flight (jup|NORMAL|LONG +0.70 12-23 · rider|EXTREME|LONG +0.65 12-14 · atp|NORMAL|SHORT +0.56 #264). **Flip-KPI 0 this week (last met #321).**
+- **constants: brain_auditor 0 changes**
 
 ## WATCHDOG STEERS
-- **steer-001 (14/20 lost) VERIFIED = chop cohort** — 7 of 8 24h losers LONG, 6 of 8 never armed (MFE 0.007–0.266%); owners prearm-20m 12-12 + arm-addon 12-14 + exitstack leg2 12-12 → **no new gate**
-- **steer-002 rider 5-consec REFUTED as a streak** — 7d 37T 70.3% +0.15 / 14d 56T 71.4% +0.55 / 30d 79T 67.1% +1.04 gross; fee-net 30d −0.41 = fee-drag only, no disable
-- **steer-003 chop protocol** accepted (see readiness)
+- **steer-001 (14/20→13/20) = chop cohort** — owners assigned, no new gate
+- **steer-002 SOL LONG in bear regime → checkpoint sol-17355-0230 due 02:30Z** (time-box registered)
+- **steer-003 chop protocol accepted**
 
 ## AUTOPSY / KILL SCREEN
-- **24h autopsy (recovery_replay adverse-first, selfcheck rc=0): n=8 = 0 never-adverse / 7 recovered / 1 NEVER (#17343 FIL) → wrong-side REFUTED ~185th** (#61 p=0.116, #84 t=−0.04)
-- only armed loser = BTC #17344 ai-trader-auto SHORT, MFE 0.569 → MAE 1.77 over 290min at 10x = CEO-domain
-- **Kill screen 14d n>=15 sub-50% net<0: ONE qualifier = pump-chain+ LONG 49T 38.8% −0.56 — CEO RATIFIED 143846Z Q3 → KILL EXECUTED 2026-12-08T16:46Z by the concurrent main session (CEO 20261208T162241Z T 'decide and implement'): `PUMP_FLOW_PLUS_ENABLED=False` gates both pc+ producers, pc- untouched, REVERT = one line. Recheck bar 12-15 (`long-mix-recheck`). Expected 7d net −0.60 → ~+1.7.**
+- **24h autopsy (recovery_replay adverse-first, rc=0): n=7 = 1 never-adverse / 4 recovered / 2 NEVER (NEO, NXPC — never-armed chop) → wrong-side REFUTED ~187th** (#61 p=0.116, #84 t=−0.04)
+- only armed loser = BTC #17344 manual_sl_hit mfe 0.569 → mae 1.77 at 10x = CEO-domain
+- **Kill screen 14d n≥15 sub-50 net<0: ONE qualifier = pump-chain+ (already killed 16:46Z)** → 0 new kills
 
 ## JOINS (all 3 refreshed this run)
-- **contrarian RE-RAN 16:30Z** — overall flip **46.7% n=4927 (W2330/L2661/SHALLOW18) = blanket DO-NOT**; pc-|BELOW 69.4% n=108 vs AT 40.8% n=49 (tape-scoped, pre-reg 11-18); rider chi2 p=9.7e-59, pc- chi2 p=0.013 = **HETEROGENEOUS, per-token only**
-- **floor RE-RAN 16:50Z** — n>=200 PASS (3503) but **30d same-sign FAIL → route stays CLOSED**
-- **shadow_trader 16:31Z** — pm_trail **+33,804** (n=86,405) vs hard_max **−45,380** / rr −14,485 = **trail-or-nothing**; all 10 top gates avg-negative = earning keep; HML wrong-side table EMPTY
-- oscillator FROZEN / wyckoff RETIRED / rr ORPHANED → **3/6 answerable, all 3 refreshed**
+- **contrarian RE-RAN 00:30Z** — overall flip **46.6% n=5018 = blanket DO-NOT**; pc-|BELOW 69.4% n=108 tape-scoped; rider chi2 p=1.86e-59 het per-token only
+- **floor RE-RAN 00:40Z** — n≥200 PASS (3515) but **30d same-sign FAIL → route CLOSED**
+- **shadow_trader 00:32Z** — pm_trail **+33,997** vs hard_max **−45,688** = trail-or-nothing; all top-10 gates avg-negative = earning keep
+- oscillator FROZEN / wyckoff RETIRED / rr ORPHANED / **win_capture MISSING (5th+ flag)** → **3/6 answerable, all 3 refreshed**
 
-## LAST-RUN VERIFY #355 — ALL PASS
-`arm_addon_cf --selfcheck` rc=0 · `recovery_replay --selfcheck` rc=0 · `shadow_disposition --selfcheck` rc=0 (188 entries) · pcfade NO-SHIP + double-fire KILL both held (pc- not fired since 12-03) · #355's two REJECTED-WITH-DATA not re-proposed · constants EMPTY diff · size-reduce 0.25x · 0 Tracebacks · checkpoint_registry 0 pending
+## LAST-RUN VERIFY #357/#356 — ALL PASS
+eval-long-slope4h registry live (evidence appended this run) · pc+ kill 0 opens since 16:46Z · maker SHORT ENFORCED · DAILY_FILL_CAP visibility note held · size-reduce inert-at-floor held · recovery rc=0 · constants EMPTY · lock absent · 0.25x · checkpoint sol-17355-0230 registered · 0 Tracebacks
+
+## SIDE-FIND
+- **MED: run #357 has NO kanban entry** (audit_recommendations run=357 exists at 21:08Z, neither kanban file contains it) — logging gap
+- **MED: win_capture_shadow.json still MISSING** (due 12-19, producer owed since #353)
 
 ## QUEUE
-12-10 atrtrend-extreme + **pc-weight-2 re-read (1.4→1.2)** + jup-arm → 12-11 grind-exempt → **12-12 maker pilot + prearm-20m + exitstack leg2 + jup-clonehunt + eval-long-slope4h-chase-block FORMAL READ (default NO-SHIP)** → 12-13 be-arm-peak + exit-flip → 12-14 arm-addon bar + hotset-pin + rider clonehunt → 12-15 feevictim + mfe-giveback + pcplus-extreme + ugb-bypass + atp-normal → 12-19 win-capture (rebuild join first)
+**TODAY 02:30Z sol-17355-0230** → 12-10 atrtrend-extreme + pc-weight-2 + jup-arm → 12-11 grind-exempt → 12-12 maker pilot + prearm-20m + exitstack leg2 + jup-clonehunt + eval-slope4h FORMAL READ (default NO-SHIP) → 12-13 be-arm + exit-flip → 12-14 arm-addon + hotset-pin + rider clonehunt → 12-15 long-mix-recheck (pc+ formal) + feevictim + pcplus-extreme + atp-normal + mfe-giveback → 12-19 maker LONG walk + win-capture (rebuild join first)
 
 ## CEO OWED
-1. ~~pump-chain+ full-kill T-ack~~ **CLOSED — EXECUTED 2026-12-08T16:46Z (concurrent session)**
+1. **winners-bar WAIVER ruling on `eval-long-slope4h-chase-block`** (38.6% > 20%), due 12-12
 2. hotset-pin trial flip (owed since 11-24)
 3. kill-line r2v2 ENFORCE ruling
 4. combo/static weight divergence (auto_1hr boost writes inert — 63/67 diverge)
-5. makers-path GO (30d fees 6.63 vs gross −1.24)
-6. slippage BUILD
-8. ~~pump-chain+ T-ack~~ **CLOSED — kill executed 16:46Z**; maker short-only **ENFORCED** (`MAKER_SHORT_ENTRY_ENABLED=True`, offset 0.05%, LONG stays taker) — 12-12 read still due
-7. **NEW: winners-bar WAIVER ruling on `eval-long-slope4h-chase-block`** (38.6% > 20%)
+5. maker LONG scope GO/NO-GO after 12-19 walk
+6. slippage BUILD #1

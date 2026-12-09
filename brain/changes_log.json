@@ -5793,5 +5793,27 @@
     "after": "189 entries",
     "rationale": "Maker is live SHORT-only (39% of the 30d fee pool); the two largest fee victims (btc-pump-rider+ 75T, bb-squeeze+ 25T) have ZERO SHORT trades so current scope cannot touch them. The blended LONG walk failed 11-28; per-signal scoping is untested.",
     "impact": "zero trading behavior while open; walk + bar read at the 12-19 deadline"
+  },
+  {
+    "timestamp": "2026-12-09T00:55:00Z",
+    "agent": "brain_auditor",
+    "change": "shadow_disposition eval-long-slope4h-chase-block: evidence_24h_gap_cluster_358 appended (5/6 LONG losers gap>0, 0 winners gap>0.3; bars/default unchanged)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "no 24h gap-cluster evidence field",
+    "after": "evidence_24h_gap_cluster_358 appended",
+    "rationale": "Independent same-direction evidence for the 12-12 formal read on the slope4h chase bucket (watchdog steer-001 chop cohort shares the chase habitat)",
+    "impact": "0 behavior; better-informed CEO waiver decision on 12-12"
+  },
+  {
+    "timestamp": "2026-12-09T00:55:00Z",
+    "agent": "brain_auditor",
+    "change": "checkpoint_registry: +sol-17355-0230 due 2026-12-09T02:30Z (SOL #17355 time-box per watchdog steer-002 condition)",
+    "type": "creative",
+    "file": "data/checkpoint_registry.json",
+    "before": "registry 0 pending",
+    "after": "1 pending: sol-17355-0230 grace 30m",
+    "rationale": "Intraday time-box conditions left only in prose sit unread until the window closes (17:12Z slip class); checkpoint_watch timer verified active",
+    "impact": "Prevents unread time-box on the only open trade"
   }
 ]

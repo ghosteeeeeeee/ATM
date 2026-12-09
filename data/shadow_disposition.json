@@ -3766,7 +3766,8 @@
           "14d": 37.8,
           "30d": 38.6
         }
-      }
+      },
+      "evidence_24h_gap_cluster_358": "brain_auditor #358 (2026-12-09T00:45Z): 24h gap_at_entry cluster SUPPORTS the chase thesis for the 12-12 formal read. 6 LONG losers: NEO +0.312, ACE +0.555, NXPC +0.726, RENDER +0.926, NEAR +0.656, GRASS -0.215 -> 5/6 positive, 4/6 >0.3. 5 winners LONG: ONDO +0.014, SOL +0.082, POLYX -0.711 (dip-buy) + 2 BTC SHORTs n/a -> no winner entered with gap>0.3. 7d LONG by gap bucket (context only, NOT a new proposal — #296 rejected gap>=0.15 book-wide p=0.55 fk 56.6%, and #356 proved slope-chase orthogonal to gap): gap>0.3 77T 50.6% -0.75 | gap 0-0.3 8T 62.5% +0.31 | gap<=0 23T 65.2% -0.03 | null 7T -0.23. Evidence-append only; bars/threshold/default unchanged."
     },
     {
       "id": "amplify-long-maker-scoped-fill-walk",
