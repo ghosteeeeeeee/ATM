@@ -43932,3 +43932,37 @@ BY: auto_1hr
 - **Verification:** full 8-test battery green (12/12 rip-climax, stamp round-trip, b1, b3, s1, pending-machine incl. the new 12/13, spike-state, manual-exit 20/20); a 77-comparison old-vs-new differential (`9e008bfa^` vs working tree) reports 0 mismatches = control byte-identical; live `data/pending_orders_state.json` verified free of test residue and `z_defer_ts` keys; 3 W&B offline run dirs before and after.
 - **OPEN (needs a ruling, not changed):** BUG-126 spec says the escape bypass covers (b)+(z) but the code bypasses (a) too — reachable (evidence in the verdict), recommend narrowing to the spec unless T rules otherwise. BUG-127 spec says the evolution "prunes and spawns" but `_spawn_new_variant` has no `rung_fill_governor` branch → returns None (spawn never happens).
 - **Tracker:** BUG-121..125 FIXED (commit 749fe373), BUG-126/127 OPEN
+
+## [2026-12-09 20:58] Hourly Analysis
+
+**Trades:** 2 closed last hour (0 wins, 2 losses); 1 open (WLFI r2v2-long3 LONG)
+**PnL NET:** hour -$0.27 (BTC jup_yolo_mirrored LONG atr_sl_hit net -$0.10, BTC ai-trader-auto SHORT manual_sl_hit net -$0.17); 24h **-$1.18** (n=14, WR 28.6%, gross -$1.02, fees $0.16, payoff 0.60); 7d -$1.82 (149T, 51.0%); 14d -$3.33 (260T, 56.2%)
+
+**Storm:** no storm (window-min +0.33% / at-run +0.33%)
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- **ARM RATE CHOP FLAG FIRES (report-only):** unarmed 10/14 = 71.4% > 70% of 24h closes; unarmed WR 0.0% net -$1.45 vs armed 4T 100% +$0.27 — stall stack owns the fix, no new gate
+- **Entry quality:** 24h winners mae_pct avg 0.318% max 0.643%, 3/4 < 0.5% -> entries fine
+- **SL behavior:** atr_sl_hit 4/14 = 28.6% < 40%; tpsl deployed -> no alert (top cut-loser-CL-T1/hard_max_loss 2 each)
+- **Signal quality 24h net:** r2v2-long3 3T 0% -$0.47 (worst; 14d EXTREME 10T 40% -$0.50 / HIGH 1T 0% / NORMAL 1T 100% +$0.06, n=12 < 20 -> not ALL-regime kill -> keep per regime policy); all others >= -$0.19
+- **Hour trigger:** 2T last hour, each signal 1T -> no 0%-WR-3+ signal; freq 2/hr << 20 -> no overtrading
+- **Signal inversion:** 0 mismatches (24h)
+- **Boost:** 0 taken — no signal reaches n>=5 in 24h (max n=3)
+- **Boost-revert eval:** btc-pump-rider+ post (open >= 12-06 04:03) n=25>=10 WR 52.0<=55 AND net -$1.02<=0 -> both signal limbs MET, but other-LONG equal-window control fell pre 14d 113T 55.8% -> post 45T 40.0% = tape -> control limb FAILS -> KEEP/report
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ arm=66.2% n=77 armed_net=+3.07; atr-trend- 60.6% n=71 +1.76; bb-squeeze+ 88.0% n=25 +0.59; atr-trend+ 60.5% n=38 +0.84 — collect only, no boost
+- **Kill policy:** pump-chain+ **KILL RATIFIED by CEO 20261208T143846Z Q3** — still **pending T ack** (two-key; auto_1hr did not execute). 14d 48T 39.6% net -$0.90
+- **Streak/regime:** 07 -0.14, 09 +0.05, 14 +0.13, 19 -0.23, 20 -0.27 -> 2 consecutive negative hours (WATCH, need 3); regime 48h NORMAL 2T 100% +$0.13 / HIGH 20T 35.0% -$1.26 / EXTREME 5T 0.0% -$0.73 = NOT NEUTRAL -> no size action (already 0.25x)
+- **Direction mix 7d (report-only):** LONG 124 : SHORT 25 = 5.0:1 — LONG net -$2.67, SHORT net +$0.85
+
+**SIDE-FIND carried (MED-HIGH, ownership CEO-owed):** static boost/revert writes INERT for `btc-pump-rider+` — `combo_weights.json` precedence, 63/67 combos diverge; blast radius = live scoring for 67 combos.
+
+**Open Questions:**
+- 24h net **-$1.18** (n=14, WR 28.6%, payoff 0.60); 7d -$1.82, 14d -$3.33 — deteriorating
+- ARM chop flag ON (unarmed 71.4%) — stall stack owns fix
+- pump-chain+ kill RATIFIED, awaiting T ack to disable
+- btc-pump-rider+ boost inert at 1.5 (combo_weights precedence) — revert tape-blocked (control limb)
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+BY: auto_1hr
