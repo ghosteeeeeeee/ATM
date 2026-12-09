@@ -29,6 +29,13 @@ SWING_LB = 2                 # ±2-bar local extremes (the CEO's chart match)
 PEAK_LOOKBACK_H = 48         # the peaks window (the corrected example: ~47h)
 BOTTOM_LOOKBACK_H = 24       # the bottoms window (the "since the break" rule
                              # is applied by the caller when it has a break ts)
+# The CEO's dictated CHANNEL FLOOR (line A's lower rail): the bottoms from
+# 6 Dec 18:00 → 8 Dec 22:00 UTC-5 = 12-06 23:00 → 12-09 03:00 UTC. Not
+# broken (the price is ~3,300pts above it) — tracked so a break below = SHORT.
+# Dictated window (like the CEO-dictated rungs): the swings that DEFINE the
+# line are fixed; the line itself extends with time. REVERT: clear the window.
+TRENDLINE_FLOOR_T0 = '2026-12-06 23:00'   # UTC
+TRENDLINE_FLOOR_T1 = '2026-12-09 03:00'   # UTC
 TOUCH_BAND_ATR = 0.25        # a swing "touches" the line within ±0.25·ATR15
 BREAK_BUF_ATR = 0.10         # entry buffer: a close ≥0.1·ATR beyond the line
 WIGGLE_ATR = 0.30            # fake-out tolerance: a close back through >0.3·ATR
@@ -237,6 +244,34 @@ def live_knits(now_ts=None):
             bottom_entry['method_primary'] = b_primary['method']
         out['bottom'] = bottom_entry
 
+        # the dictated channel floor (line A's lower rail — the CEO's window)
+        try:
+            import datetime as _dt
+            f_t0 = int(_dt.datetime.strptime(TRENDLINE_FLOOR_T0, '%Y-%m-%d %H:%M').replace(
+                tzinfo=_dt.timezone.utc).timestamp())
+            f_t1 = int(_dt.datetime.strptime(TRENDLINE_FLOOR_T1, '%Y-%m-%d %H:%M').replace(
+                tzinfo=_dt.timezone.utc).timestamp())
+            _, f_lows = swings_15m(f_t0, f_t1)
+            f_ols = fit_ols(f_lows)
+            f_tch = fit_touch(f_lows, atr15)
+            floor_entry = {'n': len(f_lows), 'atr15': atr15, 'line_now': None,
+                           'price_now': None, 'status': 'no-data',
+                           'window': (f_t0, f_t1)}
+            if f_ols:
+                f_ols['touches'] = touch_count(f_ols, f_lows, atr15)
+                floor_entry['ols'] = f_ols
+            if f_tch:
+                f_tch['touches'] = touch_count(f_tch, f_lows, atr15)
+                floor_entry['touch'] = f_tch
+            f_primary = f_tch or f_ols
+            if f_primary:
+                floor_entry['line_now'] = line_value(f_primary, now_ts)
+                floor_entry['slope_pts_h'] = f_primary['b']
+                floor_entry['method_primary'] = f_primary['method']
+            out['floor'] = floor_entry
+        except Exception:
+            out['floor'] = {'status': 'window-error'}
+
         # the price for the status
         import json
         with open(os.path.join(HERMES_DATA, 'prices.json')) as f:
@@ -246,9 +281,10 @@ def live_knits(now_ts=None):
             if entry.get('line_now') and price:
                 gap = price - entry['line_now']
                 entry['gap_pts'] = gap
-                # the peak line: broken when price is ABOVE; the bottom line: broken when BELOW
+                # the peak line: broken when price is ABOVE; the bottom/floor
+                # lines: broken when price is BELOW (support breaks down)
                 entry['status'] = ('BROKEN' if (name == 'peak' and gap > 0)
-                                   or (name == 'bottom' and gap < 0)
+                                   or (name in ('bottom', 'floor') and gap < 0)
                                    else 'ARMED')
     except Exception as e:      # fail-open: the dashboard shows what it can
         out['_error'] = str(e)

@@ -93,13 +93,24 @@ def main():
     # and the since-break rule must have found a break (the CEO's rule)
     assert live['bottom']['status'] in ('ARMED', 'BROKEN'), live['bottom']['status']
     assert live['bottom'].get('since_break'), "the since-break rule found no break"
+    # ── the CEO's dictated channel floor (line A's lower rail) ──
+    fl = live.get('floor') or {}
+    assert fl.get('n', 0) >= 20, f"the floor window should carry ~25 lows: {fl.get('n')}"
+    assert fl.get('line_now') and fl.get('slope_pts_h') is not None, fl
+    assert fl['status'] in ('ARMED', 'BROKEN'), fl['status']
+    assert fl.get('touch', {}).get('touches', 0) >= 3, \
+        f"the floor touch line needs ≥3 touches: {fl.get('touch')}"
+
     print(f"  live: peak {live['peak']['line_now']:,.0f} ({live['peak']['slope_pts_h']:+.1f}/h, "
           f"status {live['peak']['status']}) | bottom {live['bottom']['line_now']:,.0f} "
           f"({live['bottom']['slope_pts_h']:+.1f}/h, status {live['bottom']['status']}, "
           f"gap {live['bottom'].get('gap_pts', 0):+,.0f}, since-break "
           f"{time.strftime('%m-%d %H:%M', time.gmtime(live['bottom']['since_break']))})")
+    print(f"  floor: {fl['line_now']:,.0f} ({fl['slope_pts_h']:+.1f}/h, touches "
+          f"{fl.get('touch', {}).get('touches')}, status {fl['status']}, gap "
+          f"{fl.get('gap_pts', 0):+,.0f})")
 
-    print("trendlines: PASS — the two lines knit, the break fires on the CEO's "
+    print("trendlines: PASS — the peak/bottom/floor lines knit, the break fires on the CEO's "
           "window, the wiggle cancels inside 4 bars, the dashboard knits are sane")
 
 

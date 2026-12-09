@@ -96,18 +96,31 @@ def run(prices_dict=None):
     state = _load_state()
     emitted = 0
     for direction, side in (('long', +1), ('short', -1)):
-        entry = live.get('peak' if direction == 'long' else 'bottom') or {}
-        fits = [f for f in (entry.get('ols'), entry.get('touch')) if f]
+        # the LONG = the peak line only; the SHORT = the post-break bottom
+        # line AND the CEO's dictated channel floor (line A's lower rail —
+        # "if that trendline had been broken we would go short")
+        if direction == 'long':
+            entries = [live.get('peak') or {}]
+        else:
+            entries = [live.get('bottom') or {}, live.get('floor') or {}]
+        fits = []
+        for entry in entries:
+            prim = entry.get('touch') or entry.get('ols')
+            for f in (prim, entry.get('ols'), entry.get('touch')):
+                if f is not None and not any(f is g for g in fits):
+                    fits.append(f)          # the primary fit first, then the others
         if not fits:
             continue
 
         # ── the wiggle: a fired break re-crossed inside the window = the fake-out
+        # (evaluated against the knit that ACTUALLY fired — stored in the state)
         st = state.get(direction)
-        if st and TL.wiggle_cancelled(fits[0], close, atr15, ts,
+        st_knit = {'a': st['a'], 'b': st['b'], 't0': st['t0']} if st else None
+        if st and TL.wiggle_cancelled(st_knit, close, atr15, ts,
                                       int(st.get('fired_ts', 0)), direction):
             _log(f"TRENDLINE-SHADOW {direction.upper()} would-CANCEL (wiggle): "
                  f"close {close:,.0f} re-crossed the knit "
-                 f"{TL.line_value(fits[0], ts):,.0f} within "
+                 f"{TL.line_value(st_knit, ts):,.0f} within "
                  f"{TL.WIGGLE_BARS} bars — the fake-out, state cleared")
             state.pop(direction, None)
             _save_state(state)
