@@ -115,6 +115,13 @@ def run(prices_dict=None):
         # ── the wiggle: a fired break re-crossed inside the window = the fake-out
         # (evaluated against the knit that ACTUALLY fired — stored in the state)
         st = state.get(direction)
+        if st and (ts - int(st.get('fired_ts', 0))) / 60.0 > TL.WIGGLE_BARS * 15:
+            # the wiggle window expired: the event is settled — clear the stale
+            # state (the lines roll as the windows advance; a stale state would
+            # otherwise suppress the NEXT break's event forever)
+            state.pop(direction, None)
+            _save_state(state)
+            st = None
         st_knit = {'a': st['a'], 'b': st['b'], 't0': st['t0']} if st else None
         if st and TL.wiggle_cancelled(st_knit, close, atr15, ts,
                                       int(st.get('fired_ts', 0)), direction):
@@ -145,7 +152,8 @@ def run(prices_dict=None):
             head = (f"TRENDLINE-SHADOW {direction.upper()} would-fire "
                     f"[{fit['method']}] close {close:,.0f} vs knit {line:,.0f} "
                     f"(+{abs(close - line):,.0f}pts, n={fit.get('n')} "
-                    f"touches={touches}{', R²=%.2f' % r2 if r2 is not None else ''})")
+                    f"touches={touches} pierces={fit.get('pierces', '—')}"
+                    f"{', R²=%.2f' % r2 if r2 is not None else ''})")
             if TRENDLINE_SHADOW:
                 _log(head)
                 if not fired:       # the first fit owns the wiggle state

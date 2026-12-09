@@ -2279,7 +2279,13 @@ S1_SHADOW_LOG = True
 TRENDLINE_ENABLED = True
 TRENDLINE_SHADOW = True           # True = log would-fire, never emit; False = live
 TRENDLINE_PEAK_LOOKBACK_H = 48    # the peaks window (the corrected example ~47h)
-TRENDLINE_BOTTOM_LOOKBACK_H = 24  # the bottoms window (since-break applied by the caller)
+TRENDLINE_BOTTOM_LOOKBACK_H = 24  # the bottoms window fallback (since-break auto-detect)
+# The bottom line's DICTATED start = the CEO's line-A break (12-09 07:00 UTC,
+# the validated 6th-touch close-break; their visual 02:25 UTC-5 = 07:25 UTC).
+# The auto since-break fallback can span the V-shape when the rolling peak
+# line's flip goes stale (the −114/h nonsense) — the dictated start is the
+# honest window. Clear to re-enable the auto rule.
+TRENDLINE_BOTTOM_T0 = '2026-12-09 07:00'   # UTC
 
 # AI-TRADER-CHOP (CEO 2026-12-04: "catch the four internal bounces before
 # the eventual break" — the in-between chop between the major S/R break

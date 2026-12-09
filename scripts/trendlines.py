@@ -146,10 +146,17 @@ def fit_two_point(pts):
     return {'method': 'two_point', 'a': y1, 'b': b, 'n': len(pts), 't0': x1}
 
 
-def fit_touch(pts, atr15):
+def fit_touch(pts, atr15, side='high'):
     """The chartist line: the swing-pair whose extended line carries the MOST
-    swings within ±TOUCH_BAND_ATR·ATR15. Returns {'method','a','b','touches',
-    'anchors','n','t0'} or None. O(n³) — n≈25 peaks ⇒ ~15k ops, trivial."""
+    swings within ±TOUCH_BAND_ATR·ATR15, gated by the own-conclusions r1
+    PIERCE rule — a line price keeps crossing is not a line: swings on the
+    WRONG side of the line by more than the band are pierces (side='high':
+    peaks — a swing above the resistance; side='low': troughs — below the
+    support), and pairs are ranked by (fewest pierces, most touches).
+    The ungated methods were all net-negative in the 30-day causal replay
+    (OLS −269 median); the gated touch-max: +591 median, 17/22 wins.
+    Returns {'method','a','b','touches','pierces','anchors','n','t0'} or None.
+    O(n³) — n≈26 ⇒ ~17k ops, trivial."""
     if len(pts) < 3 or not atr15:
         return None
     t0 = pts[0][0]
@@ -162,12 +169,18 @@ def fit_touch(pts, atr15):
                 continue
             b = (y2 - y1) / ((x2 - x1) / 3600.0)
             a = y1 - b * ((x1 - t0) / 3600.0)
-            touches = sum(
-                1 for ts, v in pts
-                if abs(v - (a + b * ((ts - t0) / 3600.0))) <= band)
-            if best is None or touches > best['touches']:
+            touches = pierces = 0
+            for ts, v in pts:
+                d = v - (a + b * ((ts - t0) / 3600.0))
+                if abs(d) <= band:
+                    touches += 1
+                elif (side == 'high' and d > 0) or (side == 'low' and d < 0):
+                    pierces += 1
+            if (best is None or pierces < best['pierces']
+                    or (pierces == best['pierces'] and touches > best['touches'])):
                 best = {'method': 'touch', 'a': a, 'b': b, 'touches': touches,
-                        'anchors': (pts[i], pts[j]), 'n': len(pts), 't0': t0}
+                        'pierces': pierces, 'anchors': (pts[i], pts[j]),
+                        'n': len(pts), 't0': t0}
     return best
 
 
@@ -221,7 +234,13 @@ def wiggle_cancelled(knit, close, atr15, ts, fired_ts, direction):
 
 def _last_peak_break(peak_knit, t0, now_ts):
     """The 'from the break' rule: the LAST time the closes flipped from below
-    to above the peak line (the LONG break) inside [t0, now]. None if never."""
+    to above the peak line (the LONG break) inside [t0, now]. None if never
+    (the caller falls back to the trailing window). NOTE (2026-12-09): a 7d
+    scan was tried and REVERTED — the rolling peak line's steep ascents make
+    an old flip look current, the window then spans the V-shape, and the
+    bottom knit goes nonsense (−114/h through the air). The window-scoped
+    scan + the fallback is the honest behavior until the bottom window is
+    anchored to the OBSERVED break event instead."""
     if not peak_knit:
         return None
     con = _db()
@@ -276,15 +295,28 @@ def live_knits(now_ts=None):
             peak_entry['method_primary'] = primary['method']
         out['peak'] = peak_entry
 
-        # the bottom line: from the last peak-line break (the CEO's rule)
-        break_ts = _last_peak_break(primary, peak_t0, now_ts)
-        if break_ts:
-            bottom_t0 = break_ts
+        # the bottom line's window: the CEO's DICTATED start (their line-A
+        # break — 12-09 07:00 UTC, the validated 6th-touch close-break; their
+        # visual was 02:25 UTC-5 = 07:25 UTC) → now. The auto since-break
+        # stays as the fallback when the constant is cleared — NOTE: it can
+        # span the V-shape when the rolling peak line's flip goes stale (the
+        # −114/h nonsense), hence the dictated start.
+        import datetime as _dt
+        break_ts = None
+        _bstart = getattr(hc, 'TRENDLINE_BOTTOM_T0', None)
+        if _bstart:
+            bottom_t0 = int(_dt.datetime.strptime(
+                _bstart, '%Y-%m-%d %H:%M').replace(
+                    tzinfo=_dt.timezone.utc).timestamp())
         else:
-            bottom_t0 = now_ts - int(getattr(hc, 'TRENDLINE_BOTTOM_LOOKBACK_H', BOTTOM_LOOKBACK_H) * 3600)
+            break_ts = _last_peak_break(primary, peak_t0, now_ts)
+            if break_ts:
+                bottom_t0 = break_ts
+            else:
+                bottom_t0 = now_ts - int(getattr(hc, 'TRENDLINE_BOTTOM_LOOKBACK_H', BOTTOM_LOOKBACK_H) * 3600)
         _, lows = swings_15m(bottom_t0, now_ts)
         b_ols = fit_ols(lows)
-        b_tch = fit_touch(lows, atr15)
+        b_tch = fit_touch(lows, atr15, side='low')
         bottom_entry = {'n': len(lows), 'atr15': atr15, 'line_now': None,
                         'price_now': None, 'status': 'no-data',
                         'since_break': break_ts}
@@ -310,7 +342,7 @@ def live_knits(now_ts=None):
                 tzinfo=_dt.timezone.utc).timestamp())
             _, f_lows = swings_major(f_t0, f_t1)   # the DEEP troughs (the chartist set)
             f_ols = fit_ols(f_lows)
-            f_tch = fit_touch(f_lows, atr15)
+            f_tch = fit_touch(f_lows, atr15, side='low')
             f_two = fit_two_point(f_lows)          # the CEO's literal pen draw
             floor_entry = {'n': len(f_lows), 'atr15': atr15, 'line_now': None,
                            'price_now': None, 'status': 'no-data',

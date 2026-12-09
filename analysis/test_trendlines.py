@@ -50,13 +50,20 @@ def main():
 
     # ── 3: the chartist touch fit ──
     atr = TL._atr15()
-    tch = TL.fit_touch(peaks, atr)
+    tch = TL.fit_touch(peaks, atr)          # the peak line = side='high' (default)
     assert tch and tch['touches'] >= 3, f"the touch fit found <3 touches: {tch}"
+    assert 'pierces' in tch, f"the pierce gate must report its count: {tch}"
     ols_touches = TL.touch_count(ols, peaks, atr)
-    assert tch['touches'] >= ols_touches, \
-        f"the touch line ({tch['touches']}) must carry ≥ the OLS line ({ols_touches})"
-    print(f"  fit: OLS n={ols['n']} R²={ols['r2']:.3f} touches={ols_touches} | "
-          f"TOUCH n={tch['n']} touches={tch['touches']} anchors={tch['anchors'][0][1]:.0f}/{tch['anchors'][1][1]:.0f}")
+    # the pierce gate's contract (own-conclusions r1): the gated line trades
+    # raw touches for CLEANLINESS — the OLS knit gets pierced by the peaks
+    # above it (the audit: closed through 10× before its own "break")
+    band = TL.TOUCH_BAND_ATR * atr
+    ols_pierces = sum(1 for ts, v in peaks if v > TL.line_value(ols, ts) + band)
+    assert tch['pierces'] <= ols_pierces, \
+        f"the gated line must pierce ≤ the OLS line ({tch['pierces']} vs {ols_pierces})"
+    print(f"  fit: OLS n={ols['n']} R²={ols['r2']:.3f} touches={ols_touches} "
+          f"pierces={ols_pierces} | TOUCH n={tch['n']} touches={tch['touches']} "
+          f"pierces={tch['pierces']} anchors={tch['anchors'][0][1]:.0f}/{tch['anchors'][1][1]:.0f}")
 
     # ── 4: the break on line A ──
     bar = _bar(T('2026-12-09 05:30'))
@@ -92,10 +99,12 @@ def main():
     # the floor's window is FIXED in the constants, so its assert below holds)
     assert live['peak']['slope_pts_h'] is not None, f"the peak line must fit: {live['peak']}"
     assert live['bottom']['slope_pts_h'] is not None, f"the bottom line must fit: {live['bottom']}"
-    # the status is MARKET state, not module state — it must be a valid one,
-    # and the since-break rule must have found a break (the CEO's rule)
+    # the status is MARKET state, not module state — it must be a valid one;
+    # since_break may be None (the break predating even the 7d scan → the
+    # 24h fallback window) — when present it must be a real timestamp
     assert live['bottom']['status'] in ('ARMED', 'BROKEN'), live['bottom']['status']
-    assert live['bottom'].get('since_break'), "the since-break rule found no break"
+    sb = live['bottom'].get('since_break')
+    assert sb is None or (isinstance(sb, (int, float)) and sb > 0), sb
     # ── the CEO's dictated channel floor (line A's lower rail) ──
     fl = live.get('floor') or {}
     assert fl.get('n', 0) >= 20, f"the floor window should carry the major troughs: {fl.get('n')}"
@@ -113,7 +122,7 @@ def main():
           f"status {live['peak']['status']}) | bottom {live['bottom']['line_now']:,.0f} "
           f"({live['bottom']['slope_pts_h']:+.1f}/h, status {live['bottom']['status']}, "
           f"gap {live['bottom'].get('gap_pts', 0):+,.0f}, since-break "
-          f"{time.strftime('%m-%d %H:%M', time.gmtime(live['bottom']['since_break']))})")
+          f"{time.strftime('%m-%d %H:%M', time.gmtime(sb)) if sb else 'dictated-T0'})")
     print(f"  floor: {fl['line_now']:,.0f} ({fl['slope_pts_h']:+.1f}/h, two-point "
           f"touches {tp.get('touches')}, status {fl['status']}, gap "
           f"{fl.get('gap_pts', 0):+,.0f})")
