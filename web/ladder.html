@@ -156,8 +156,8 @@ tr.hl td { background:#1c2430; }
       <h2 style="margin-top:0">trendlines · <span id="tl-status">—</span></h2>
       <div style="font-size:11px;color:var(--dim);margin-bottom:6px">
         the three trendline pairs (spec 2026-12-09): <b style="color:#ffa726">A</b> =
-        the decline's channel (dictated) · <b style="color:#66bb6a">B</b> = the rally's
-        channel from the line-A break · <b style="color:#42a5f5">live</b> = the
+        the decline's channel (dictated) · <b style="color:#42a5f5">B</b> = the breakout
+        leg from A (07:15–19:15 UTC) · <b style="color:#66bb6a">C</b> = the post-break
         developing pair · a top breaks UP = long, a bottom breaks DOWN = short</div>
       <table id="tl-table" style="width:100%">
         <thead><tr><th></th><th class="mono-r">knit</th><th class="mono-r">slope/h</th>
@@ -299,8 +299,8 @@ function renderRungs(){
 }
 const TL_PAIRS = [
   ['lineA', 'A · decline channel', '#ffa726'],
-  ['lineB', 'B · rally from break', '#66bb6a'],
-  ['live',  'live · developing',    '#42a5f5'],
+  ['lineB', 'B · breakout leg', '#42a5f5'],
+  ['live',  'C · post-break',   '#66bb6a'],
 ];
 function renderTrendlines(){
   const TLs = DATA.trendlines||{};
@@ -311,8 +311,7 @@ function renderTrendlines(){
       const e = (TLs[pk]||{})[side];
       const nm = `${label} ${side==='top'?'▲':'▼'}`;
       if(!e || !e.line_now) return `<tr><td><span style="color:${col}">■</span> ${nm}</td><td colspan="5" style="color:var(--dim)">no data</td></tr>`;
-      const fit = e.two_point||e.touch||e.ols||{};
-      const touches = fit.touches!=null?fit.touches:'—';
+      const touches = e.touches!=null?e.touches:'—';
       const gap = e.gap_pts||0;
       const isBroken = e.status==='BROKEN';
       if(isBroken) broken++;
@@ -547,7 +546,7 @@ function idxForTime(c, ts){
 function drawTrendlines(ctx, x, y, c){
   const TLs = DATA.trendlines; if(!TLs||!c||!c.length) return;
   const now = c[c.length-1].t;
-  const PAIRS = [['lineA','#ffa726'],['lineB','#66bb6a'],['live','#42a5f5']];
+  const PAIRS = [['lineA','#ffa726'],['lineB','#42a5f5'],['live','#66bb6a']];
   PAIRS.forEach(([pk,col])=>{
     ['top','bottom'].forEach(side=>{
       const e = (TLs[pk]||{})[side]; if(!e) return;

@@ -41,6 +41,14 @@ TRENDLINE_FLOOR_T1 = '2026-12-09 03:00'   # UTC
 # one rolling window tried to be line A, line B, and the live pair at once).
 TRENDLINE_A_T0 = '2026-12-07 08:45'        # UTC
 TRENDLINE_A_T1 = '2026-12-09 07:25'        # UTC
+# line B = the BREAKOUT leg from the orange pair (the CEO, 2026-12-09):
+# 9 Dec 02:15 → 14:15 UTC-5 = 07:15 → 19:15 UTC — a bounded window; the
+# pair's break (19:15 UTC) starts the post-break pair below.
+TRENDLINE_B_T0 = '2026-12-09 07:15'        # UTC
+TRENDLINE_B_T1 = '2026-12-09 19:15'        # UTC
+# the post-break DEVELOPING pair (green): from the blue pair's break → now
+# (the rolling end — "trying to get a trendline post 14:15 UTC-5").
+TRENDLINE_LIVE_T0 = '2026-12-09 19:15'     # UTC
 TOUCH_BAND_ATR = 0.25        # a swing "touches" the line within ±0.25·ATR15
 BREAK_BUF_ATR = 0.10         # entry buffer: a close ≥0.1·ATR beyond the line
 WIGGLE_ATR = 0.30            # fake-out tolerance: a close back through >0.3·ATR
@@ -298,16 +306,17 @@ def _line_entry(pts, atr15, side, now_ts, primary='touch'):
     if tch:
         tch['touches'] = touch_count(tch, pts, atr15)
         out['touch'] = tch
-    if primary == 'two_point':
-        two = fit_two_point(pts)
-        if two:
-            two['touches'] = touch_count(two, pts, atr15)
-            out['two_point'] = two
+    two = fit_two_point(pts)          # always computed (the reported pen draw)
+    if two:
+        two['touches'] = touch_count(two, pts, atr15)
+        out['two_point'] = two
     prim = out.get(primary) or tch or ols
     if prim:
         out['line_now'] = line_value(prim, now_ts)
         out['slope_pts_h'] = prim['b']
         out['method_primary'] = prim['method']
+        out['touches'] = prim.get('touches')      # the PRIMARY's counts (the
+        out['pierces'] = prim.get('pierces')      # display must not mix fits)
     return out
 
 
@@ -340,27 +349,24 @@ def live_knits(now_ts=None):
                                  _parse_ts(TRENDLINE_FLOOR_T1))
         out['lineA'] = {
             'top': _line_entry(a_highs, atr15, 'high', now_ts),
-            'bottom': _line_entry(f_lows, atr15, 'low', now_ts, primary='two_point'),
+            # the floor: the GATED touch-max — it runs UNDER the bottom
+            # cluster (the pen-draw floated 800pts above the middle troughs
+            # and would false-positive on a dip; the touch line sits at
+            # 46,4xx with the biggest gap and the 3-touch minimum)
+            'bottom': _line_entry(f_lows, atr15, 'low', now_ts, primary='touch'),
         }
 
-        # ── pair 2: line B — the rally's channel from the break ──
-        _bstart = getattr(hc, 'TRENDLINE_BOTTOM_T0', None)
-        b_t0 = (_parse_ts(_bstart) if _bstart
-                else now_ts - int(getattr(hc, 'TRENDLINE_BOTTOM_LOOKBACK_H',
-                                          BOTTOM_LOOKBACK_H) * 3600))
-        b_highs, b_lows = swings_15m(b_t0, now_ts)
+        # ── pair 2: line B — the BREAKOUT leg (the CEO's bounded window) ──
+        b_highs, b_lows = swings_15m(_parse_ts(TRENDLINE_B_T0),
+                                      _parse_ts(TRENDLINE_B_T1))
         out['lineB'] = {
             'top': _line_entry(b_highs, atr15, 'high', now_ts),
             'bottom': _line_entry(b_lows, atr15, 'low', now_ts),
         }
 
-        # ── pair 3: the live developing pair (the rolling windows) ──
-        pk_t0 = now_ts - int(getattr(hc, 'TRENDLINE_PEAK_LOOKBACK_H',
-                                     PEAK_LOOKBACK_H) * 3600)
-        bk_t0 = now_ts - int(getattr(hc, 'TRENDLINE_BOTTOM_LOOKBACK_H',
-                                     BOTTOM_LOOKBACK_H) * 3600)
-        l_highs, _ = swings_15m(pk_t0, now_ts)
-        _, l_lows = swings_15m(bk_t0, now_ts)
+        # ── pair 3: the post-break DEVELOPING pair (from the blue pair's
+        # break → now — the rolling end) ──
+        l_highs, l_lows = swings_15m(_parse_ts(TRENDLINE_LIVE_T0), now_ts)
         out['live'] = {
             'top': _line_entry(l_highs, atr15, 'high', now_ts),
             'bottom': _line_entry(l_lows, atr15, 'low', now_ts),

@@ -96,10 +96,17 @@ def main():
         assert pk in live, f"missing pair {pk}: {list(live)}"
         for side in ('top', 'bottom'):
             e = live[pk][side]
-            assert e.get('n', 0) > 0, f"{pk}.{side} has no swings: {e}"
-            assert e.get('line_now') and e.get('price_now'), e
-            assert e['status'] in ('ARMED', 'BROKEN'), e['status']
-            assert e.get('slope_pts_h') is not None, e
+            # the DEVELOPING pair may legitimately have 0 swings / no line yet
+            # (the CEO: "perhaps doesn't even have 3 touches yet") — it only
+            # has to exist with a valid status
+            if pk == 'live':
+                assert e.get('status') in ('ARMED', 'BROKEN', 'no-data'), \
+                    f"{pk}.{side}: {e['status']}"
+                continue
+            assert e.get('n', 0) >= 1, f"{pk}.{side} has no swings: {e}"
+            assert e.get('line_now') and e.get('price_now'), f"{pk}.{side}: {e}"
+            assert e['status'] in ('ARMED', 'BROKEN'), f"{pk}.{side}: {e['status']}"
+            assert e.get('slope_pts_h') is not None, f"{pk}.{side}: {e}"
 
     # line A's top reproduces the spec knit (the CEO's UTC-5-corrected window)
     a_top = live['lineA']['top']
@@ -122,10 +129,13 @@ def main():
     for pk in ('lineA', 'lineB', 'live'):
         for side in ('top', 'bottom'):
             e = live[pk][side]
-            fit = e.get('two_point') or e.get('touch') or e.get('ols') or {}
-            print(f"    {pk:6}.{side:6} {e['line_now']:>8,.0f} {e['slope_pts_h']:+7.1f}/h "
-                  f"{e['status']:6} n={e['n']} touches={fit.get('touches')} "
-                  f"pierces={fit.get('pierces', '—')} gap {e.get('gap_pts', 0):+,.0f}")
+            ln = (f"{e['line_now']:>8,.0f}" if e.get('line_now')
+                  else ' ' * 8 + '-')
+            sl = (f"{e['slope_pts_h']:+7.1f}/h" if e.get('slope_pts_h') is not None
+                  else ' ' * 9 + '-')
+            print(f"    {pk:6}.{side:6} {ln} {sl} "
+                  f"{e['status']:6} n={e['n']} touches={e.get('touches')} "
+                  f"pierces={e.get('pierces', '—')} gap {e.get('gap_pts', 0):+,.0f}")
 
     print("trendlines: PASS — the three pairs knit, the break fires on the CEO's "
           "window, the wiggle cancels inside 4 bars, the dashboard knits are sane")
