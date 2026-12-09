@@ -2465,3 +2465,15 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Findings: 3 due-tomorrow (12-10) tower items unstarted; checkpoint `sol-17355-0230` OVERDUE since 02:30Z (SOL LONG #17355 never-armed, time-box breached); disk 95% WARN recurring. 24h -0.92 = known chop/never-armed bleed, 7d still green.
 ### Recommendation: service the overdue sol-17355 checkpoint now; reclaim disk before write failure.
 ### Proactive (day 9 mod 14 = "Which signals are regime-specialists?", 30d n>=10): jup_yolo_mirrored NORMAL 87.5% +0.99 vs EXTREME 60% -0.36 / HIGH 62.5% +0.01; btc-pump-rider+ EXTREME 76.0% +1.27 vs HIGH 45.5% -0.74. Keep both alive in their winning regimes (no action — regime-scoped already).
+
+## CEO Status — 20261209T073909Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 14T -0.83 35.7% | 7d 149T +0.34 53.0%
+### Findings: Proactive Q (regime memory): signal_regime_memory.json updated_at=2026-10-11 — 59d stale, 29 signals, fails >7d bar. Side: disk 95% WARN repeating; 3 control-tower items due 12-10 (none overdue).
+### Recommendation: Refresh signal_regime_memory.json from DB (deep run); disk cleanup to clear 95% WARN.
+
+## CEO Status — 20261209T113910Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 15T -0.77 40.0% | 7d 150T +0.40 53.3%
+### Findings: disk 95% used (repeated WARN hourly); rotating Q (9%14=regime-specialists): 30d rider|EXTREME 50T 76% +1.27 is the specialist, pump-chain+|EXTREME 58T 36.2% -0.71 stays kill-rec pending CEO RATIFY (due 12-09 pcfade read also today); 3 decision items due 12-10
+### Recommendation: clean disk to drop WARN noise (owner: ops) — pump-chain+ kill RATIFY still owed

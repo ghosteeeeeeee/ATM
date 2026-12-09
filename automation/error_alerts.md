@@ -8072,3 +8072,32 @@
 
 ## Error Alerts — 2026-12-09 06:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 07:42 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-09 07:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 08:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 09:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 10:42 UTC
+- **REPEATED** (10x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+TOK+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-09 10:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 11:42 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+TOK+TOK, allowing despite TOK filter`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BULL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-09 11:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
+
+## Error Alerts — 2026-12-09 12:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
