@@ -95,90 +95,87 @@ def run(prices_dict=None):
 
     state = _load_state()
     emitted = 0
-    for direction, side in (('long', +1), ('short', -1)):
-        # the LONG = the peak line only; the SHORT = the post-break bottom
-        # line AND the CEO's dictated channel floor (line A's lower rail —
-        # "if that trendline had been broken we would go short")
-        if direction == 'long':
-            entries = [live.get('peak') or {}]
-        else:
-            entries = [live.get('bottom') or {}, live.get('floor') or {}]
-        fits = []
-        for entry in entries:
-            prim = entry.get('touch') or entry.get('ols')
-            for f in (prim, entry.get('ols'), entry.get('touch')):
+    for pair_name in ('lineA', 'lineB', 'live'):
+        pair = live.get(pair_name) or {}
+        for direction, side in (('long', +1), ('short', -1)):
+            # each pair's TOP breaks up = LONG; its BOTTOM breaks down = SHORT
+            entry = pair.get('top' if direction == 'long' else 'bottom')
+            if not entry:
+                continue
+            fits = []
+            prim = (entry.get('two_point') or entry.get('touch')
+                    or entry.get('ols'))
+            for f in (prim, entry.get('ols'), entry.get('touch'),
+                      entry.get('two_point')):
                 if f is not None and not any(f is g for g in fits):
                     fits.append(f)          # the primary fit first, then the others
-        if not fits:
-            continue
-
-        # ── the wiggle: a fired break re-crossed inside the window = the fake-out
-        # (evaluated against the knit that ACTUALLY fired — stored in the state)
-        st = state.get(direction)
-        if st and (ts - int(st.get('fired_ts', 0))) / 60.0 > TL.WIGGLE_BARS * 15:
-            # the wiggle window expired: the event is settled — clear the stale
-            # state (the lines roll as the windows advance; a stale state would
-            # otherwise suppress the NEXT break's event forever)
-            state.pop(direction, None)
-            _save_state(state)
-            st = None
-        st_knit = {'a': st['a'], 'b': st['b'], 't0': st['t0']} if st else None
-        if st and TL.wiggle_cancelled(st_knit, close, atr15, ts,
-                                      int(st.get('fired_ts', 0)), direction):
-            _log(f"TRENDLINE-SHADOW {direction.upper()} would-CANCEL (wiggle): "
-                 f"close {close:,.0f} re-crossed the knit "
-                 f"{TL.line_value(st_knit, ts):,.0f} within "
-                 f"{TL.WIGGLE_BARS} bars — the fake-out, state cleared")
-            state.pop(direction, None)
-            _save_state(state)
-            st = None
-
-        # ── an ACTIVE break is an event, not a state: while the state holds,
-        # the price staying beyond the line must NOT re-fire every cycle (the
-        # first shadow run spammed the LONG 2×/cycle). The wiggle-cancel above
-        # clears the state → the re-break below is the fresh event (the
-        # thrownumber). The primary fit (the touch line) is evaluated first.
-        if st:
-            continue
-        primary = entry.get('touch') or entry.get('ols')
-        fits = ([primary] if primary else []) + [f for f in fits if f is not primary]
-        fired = False
-        for fit in fits:
-            sign, line = TL.break_check(fit, close, atr15, ts)
-            if sign != side or line is None:
+            if not fits:
                 continue
-            touches = fit.get('touches', TL.touch_count(fit, [], atr15))
-            r2 = fit.get('r2')
-            head = (f"TRENDLINE-SHADOW {direction.upper()} would-fire "
-                    f"[{fit['method']}] close {close:,.0f} vs knit {line:,.0f} "
-                    f"(+{abs(close - line):,.0f}pts, n={fit.get('n')} "
-                    f"touches={touches} pierces={fit.get('pierces', '—')}"
-                    f"{', R²=%.2f' % r2 if r2 is not None else ''})")
-            if TRENDLINE_SHADOW:
-                _log(head)
-                if not fired:       # the first fit owns the wiggle state
-                    state[direction] = {'fired_ts': ts, 'method': fit['method'],
-                                        'a': fit['a'], 'b': fit['b'], 't0': fit['t0']}
-                    _save_state(state)
-                    fired = True
-                emitted += 1
-            else:
-                # live: ONE emission per event (the primary fit), the standard
-                # merge-by-direction machinery dedups any later re-breaks
-                try:
-                    from signal_schema import add_signal
-                    add_signal('BTC', direction.upper(), SOURCE, SOURCE,
-                               confidence=65, price=close, timeframe='15m')
-                    _log(f"[trendline] LIVE {direction.upper()} emitted at {close:,.0f} "
-                         f"(knit {line:,.0f}, {fit['method']}, touches={touches})")
-                    state[direction] = {'fired_ts': ts, 'method': fit['method'],
-                                        'a': fit['a'], 'b': fit['b'], 't0': fit['t0']}
-                    _save_state(state)
+            state_key = f'{pair_name}:{direction}'
+
+            # ── the wiggle: a fired break re-crossed inside the window = the
+            # fake-out (evaluated against the knit that ACTUALLY fired) ──
+            st = state.get(state_key)
+            if st and (ts - int(st.get('fired_ts', 0))) / 60.0 > TL.WIGGLE_BARS * 15:
+                # the wiggle window expired: the event is settled — clear the
+                # stale state (the lines roll; a stale state would otherwise
+                # suppress the NEXT break's event forever)
+                state.pop(state_key, None)
+                _save_state(state)
+                st = None
+            st_knit = {'a': st['a'], 'b': st['b'], 't0': st['t0']} if st else None
+            if st and TL.wiggle_cancelled(st_knit, close, atr15, ts,
+                                          int(st.get('fired_ts', 0)), direction):
+                _log(f"TRENDLINE-SHADOW {pair_name} {direction.upper()} "
+                     f"would-CANCEL (wiggle): close {close:,.0f} re-crossed the "
+                     f"knit {TL.line_value(st_knit, ts):,.0f} within "
+                     f"{TL.WIGGLE_BARS} bars — the fake-out, state cleared")
+                state.pop(state_key, None)
+                _save_state(state)
+                st = None
+
+            # ── an ACTIVE break is an event, not a state (the anti-spam guard)
+            if st:
+                continue
+            fired = False
+            for fit in fits:
+                sign, line = TL.break_check(fit, close, atr15, ts)
+                if sign != side or line is None:
+                    continue
+                touches = fit.get('touches', TL.touch_count(fit, [], atr15))
+                r2 = fit.get('r2')
+                head = (f"TRENDLINE-SHADOW {pair_name} {direction.upper()} "
+                        f"would-fire [{fit['method']}] close {close:,.0f} vs knit "
+                        f"{line:,.0f} (+{abs(close - line):,.0f}pts, "
+                        f"n={fit.get('n')} touches={touches} "
+                        f"pierces={fit.get('pierces', '—')}"
+                        f"{', R²=%.2f' % r2 if r2 is not None else ''})")
+                if TRENDLINE_SHADOW:
+                    _log(head)
+                    if not fired:       # the first fit owns the wiggle state
+                        state[state_key] = {'fired_ts': ts, 'method': fit['method'],
+                                            'a': fit['a'], 'b': fit['b'], 't0': fit['t0']}
+                        _save_state(state)
+                        fired = True
                     emitted += 1
-                    break
-                except Exception as e:
-                    _log(f"[trendline] LIVE emit failed (non-blocking): {e}")
-                    break
+                else:
+                    # live: ONE emission per event (the primary fit), the standard
+                    # merge-by-direction machinery dedups any later re-breaks
+                    try:
+                        from signal_schema import add_signal
+                        add_signal('BTC', direction.upper(), SOURCE, SOURCE,
+                                   confidence=65, price=close, timeframe='15m')
+                        _log(f"[trendline] LIVE {pair_name} {direction.upper()} "
+                             f"emitted at {close:,.0f} (knit {line:,.0f}, "
+                             f"{fit['method']}, touches={touches})")
+                        state[state_key] = {'fired_ts': ts, 'method': fit['method'],
+                                            'a': fit['a'], 'b': fit['b'], 't0': fit['t0']}
+                        _save_state(state)
+                        emitted += 1
+                        break
+                    except Exception as e:
+                        _log(f"[trendline] LIVE emit failed (non-blocking): {e}")
+                        break
     return emitted
 
 

@@ -87,47 +87,47 @@ def main():
     assert TL.wiggle_cancelled(ols, line_at_cancel + w + 1, atr, cancel_ts, fired, 'short'), \
         "the short mirror must cancel on the up-re-cross"
 
-    # ── 6: the live dashboard knits ──
+    # ── 6: the three pairs (the CEO's architecture: the A pair = the decline's
+    # channel, the B pair = the rally's channel from the break, the live pair =
+    # the developing one) ──
     live = TL.live_knits()
     assert '_error' not in live, live.get('_error')
-    for name in ('peak', 'bottom'):
-        e = live[name]
-        assert e.get('n', 0) > 0, f"{name} line has no swings: {e}"
-        assert e.get('line_now') and e.get('price_now'), e
-    # the peak/bottom windows ROLL (the 48h / since-break spans slide with
-    # time — their slope is a property of the current window, not a constant;
-    # the floor's window is FIXED in the constants, so its assert below holds)
-    assert live['peak']['slope_pts_h'] is not None, f"the peak line must fit: {live['peak']}"
-    assert live['bottom']['slope_pts_h'] is not None, f"the bottom line must fit: {live['bottom']}"
-    # the status is MARKET state, not module state — it must be a valid one;
-    # since_break may be None (the break predating even the 7d scan → the
-    # 24h fallback window) — when present it must be a real timestamp
-    assert live['bottom']['status'] in ('ARMED', 'BROKEN'), live['bottom']['status']
-    sb = live['bottom'].get('since_break')
-    assert sb is None or (isinstance(sb, (int, float)) and sb > 0), sb
-    # ── the CEO's dictated channel floor (line A's lower rail) ──
-    fl = live.get('floor') or {}
-    assert fl.get('n', 0) >= 20, f"the floor window should carry the major troughs: {fl.get('n')}"
-    assert fl.get('line_now') and fl.get('slope_pts_h') is not None, fl
-    assert fl['status'] in ('ARMED', 'BROKEN'), fl['status']
-    # the CEO's correction: the floor connects the DEEP bottoms and must NOT
-    # run parallel to the descending peak line — for this window it ASCENDS
-    assert fl['slope_pts_h'] > 0, \
-        f"the floor must ascend (not parallel to the peaks): {fl['slope_pts_h']:+.1f}/h"
-    tp = fl.get('two_point') or {}
+    for pk in ('lineA', 'lineB', 'live'):
+        assert pk in live, f"missing pair {pk}: {list(live)}"
+        for side in ('top', 'bottom'):
+            e = live[pk][side]
+            assert e.get('n', 0) > 0, f"{pk}.{side} has no swings: {e}"
+            assert e.get('line_now') and e.get('price_now'), e
+            assert e['status'] in ('ARMED', 'BROKEN'), e['status']
+            assert e.get('slope_pts_h') is not None, e
+
+    # line A's top reproduces the spec knit (the CEO's UTC-5-corrected window)
+    a_top = live['lineA']['top']
+    assert a_top.get('n', 0) >= 20, a_top.get('n')
+    # line A's bottom = the channel floor: the deep troughs, the pen draw,
+    # ASCENDING (the CEO's "should not be parallel" correction)
+    a_bot = live['lineA']['bottom']
+    assert a_bot['slope_pts_h'] > 0, \
+        f"the floor must ascend (not parallel to the peaks): {a_bot['slope_pts_h']:+.1f}/h"
+    tp = a_bot.get('two_point') or {}
     assert tp.get('touches', 0) >= 3, \
         f"the CEO's pen-draw line needs ≥3 touches of the major troughs: {tp}"
+    # line B's pair: the rally's channel from the break — the bottom ascends
+    b_bot = live['lineB']['bottom']
+    assert b_bot.get('n', 0) >= 4, b_bot.get('n')
+    assert b_bot['slope_pts_h'] > 0, \
+        f"lineB's bottom (the rally's lows) must ascend: {b_bot['slope_pts_h']:+.1f}/h"
 
-    print(f"  live: peak {live['peak']['line_now']:,.0f} ({live['peak']['slope_pts_h']:+.1f}/h, "
-          f"status {live['peak']['status']}) | bottom {live['bottom']['line_now']:,.0f} "
-          f"({live['bottom']['slope_pts_h']:+.1f}/h, status {live['bottom']['status']}, "
-          f"gap {live['bottom'].get('gap_pts', 0):+,.0f}, since-break "
-          f"{time.strftime('%m-%d %H:%M', time.gmtime(sb)) if sb else 'dictated-T0'})")
-    print(f"  floor: {fl['line_now']:,.0f} ({fl['slope_pts_h']:+.1f}/h, two-point "
-          f"touches {tp.get('touches')}, status {fl['status']}, gap "
-          f"{fl.get('gap_pts', 0):+,.0f})")
+    print("  pairs:")
+    for pk in ('lineA', 'lineB', 'live'):
+        for side in ('top', 'bottom'):
+            e = live[pk][side]
+            fit = e.get('two_point') or e.get('touch') or e.get('ols') or {}
+            print(f"    {pk:6}.{side:6} {e['line_now']:>8,.0f} {e['slope_pts_h']:+7.1f}/h "
+                  f"{e['status']:6} n={e['n']} touches={fit.get('touches')} "
+                  f"pierces={fit.get('pierces', '—')} gap {e.get('gap_pts', 0):+,.0f}")
 
-    print("trendlines: PASS — the peak/bottom/floor lines knit, the break fires on the CEO's "
+    print("trendlines: PASS — the three pairs knit, the break fires on the CEO's "
           "window, the wiggle cancels inside 4 bars, the dashboard knits are sane")
 
 

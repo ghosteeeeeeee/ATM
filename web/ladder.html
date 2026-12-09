@@ -155,8 +155,10 @@ tr.hl td { background:#1c2430; }
     <div class="card" style="margin-top:14px">
       <h2 style="margin-top:0">trendlines · <span id="tl-status">—</span></h2>
       <div style="font-size:11px;color:var(--dim);margin-bottom:6px">
-        the CEO's break lines (spec 2026-12-09): the peak line breaks UP = long,
-        the bottom line breaks DOWN = short · dashed on the chart</div>
+        the three trendline pairs (spec 2026-12-09): <b style="color:#ffa726">A</b> =
+        the decline's channel (dictated) · <b style="color:#66bb6a">B</b> = the rally's
+        channel from the line-A break · <b style="color:#42a5f5">live</b> = the
+        developing pair · a top breaks UP = long, a bottom breaks DOWN = short</div>
       <table id="tl-table" style="width:100%">
         <thead><tr><th></th><th class="mono-r">knit</th><th class="mono-r">slope/h</th>
           <th class="mono-r">touches</th><th class="mono-r">gap</th><th>state</th></tr></thead>
@@ -295,31 +297,35 @@ function renderRungs(){
       <td><span class="tag ${stateTag==='retested'?'retested':stateTag==='triggered'?'trig':'unfired'}">${stateTag}</span></td></tr>`;
   }).join('');
 }
+const TL_PAIRS = [
+  ['lineA', 'A · decline channel', '#ffa726'],
+  ['lineB', 'B · rally from break', '#66bb6a'],
+  ['live',  'live · developing',    '#42a5f5'],
+];
 function renderTrendlines(){
   const TLs = DATA.trendlines||{};
   const tb = $('tl-table').querySelector('tbody');
-  const rows = [
-    ['peak','▲ peak line · breaks UP = LONG'],
-    ['bottom','▼ bottom line · breaks DOWN = SHORT'],
-    ['floor','▬ floor line (channel rail) · breaks DOWN = SHORT']];
   let broken = 0;
-  tb.innerHTML = rows.map(([name,label])=>{
-    const e = TLs[name];
-    if(!e || !e.line_now) return `<tr><td>${label}</td><td colspan="5" style="color:var(--dim)">${e&&e.status==='window-error'?'window error':'no data'}</td></tr>`;
-    const fit = e.two_point||e.touch||e.ols||{};
-    const touches = fit.touches!=null?fit.touches:'—';
-    const gap = e.gap_pts||0;
-    const isBroken = e.status==='BROKEN';
-    if(isBroken) broken++;
-    return `<tr>
-      <td>${label}</td>
-      <td class="mono-r">${fmt(e.line_now,0)}</td>
-      <td class="mono-r">${(e.slope_pts_h>=0?'+':'')+Number(e.slope_pts_h).toFixed(1)}</td>
-      <td class="mono-r">${touches}</td>
-      <td class="mono-r ${gap>=0?'pos':'neg'}">${gap>=0?'+':''}${fmt(gap,0)}</td>
-      <td><span class="tag ${isBroken?'retested':'unfired'}">${e.status}</span></td></tr>`;
-  }).join('');
-  $('tl-status').textContent = broken? broken+' broken · '+(3-broken)+' armed' : '3 armed';
+  tb.innerHTML = TL_PAIRS.flatMap(([pk, label, col]) =>
+    ['top','bottom'].map(side => {
+      const e = (TLs[pk]||{})[side];
+      const nm = `${label} ${side==='top'?'▲':'▼'}`;
+      if(!e || !e.line_now) return `<tr><td><span style="color:${col}">■</span> ${nm}</td><td colspan="5" style="color:var(--dim)">no data</td></tr>`;
+      const fit = e.two_point||e.touch||e.ols||{};
+      const touches = fit.touches!=null?fit.touches:'—';
+      const gap = e.gap_pts||0;
+      const isBroken = e.status==='BROKEN';
+      if(isBroken) broken++;
+      return `<tr>
+        <td><span style="color:${col}">■</span> ${nm}</td>
+        <td class="mono-r">${fmt(e.line_now,0)}</td>
+        <td class="mono-r">${(e.slope_pts_h>=0?'+':'')+Number(e.slope_pts_h).toFixed(1)}</td>
+        <td class="mono-r">${touches}</td>
+        <td class="mono-r ${gap>=0?'pos':'neg'}">${gap>=0?'+':''}${fmt(gap,0)}</td>
+        <td><span class="tag ${isBroken?'retested':'unfired'}">${e.status}</span></td></tr>`;
+    })
+  ).join('');
+  $('tl-status').textContent = broken? broken+' broken · '+(6-broken)+' armed' : '6 armed';
 }
 function hl(id){ hlRung = id; draw(); }
 
@@ -541,16 +547,19 @@ function idxForTime(c, ts){
 function drawTrendlines(ctx, x, y, c){
   const TLs = DATA.trendlines; if(!TLs||!c||!c.length) return;
   const now = c[c.length-1].t;
-  ['peak','bottom','floor'].forEach(name=>{
-    const e = TLs[name]; if(!e) return;
-    const fit = e.two_point||e.touch||e.ols; if(!fit||fit.t0==null) return;
-    let i0 = c.findIndex(b=>b.t>=fit.t0); if(i0<0) i0=0;
-    const val = ts => fit.a + fit.b*((ts-fit.t0)/3600);
-    ctx.save(); ctx.strokeStyle='#ffffff'; ctx.lineWidth=1.5; ctx.setLineDash([]);
-    ctx.beginPath();
-    ctx.moveTo(x(i0), y(val(c[i0].t)));
-    ctx.lineTo(x(c.length-1), y(val(now)));
-    ctx.stroke(); ctx.restore();
+  const PAIRS = [['lineA','#ffa726'],['lineB','#66bb6a'],['live','#42a5f5']];
+  PAIRS.forEach(([pk,col])=>{
+    ['top','bottom'].forEach(side=>{
+      const e = (TLs[pk]||{})[side]; if(!e) return;
+      const fit = e.two_point||e.touch||e.ols; if(!fit||fit.t0==null) return;
+      let i0 = c.findIndex(b=>b.t>=fit.t0); if(i0<0) i0=0;
+      const val = ts => fit.a + fit.b*((ts-fit.t0)/3600);
+      ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=1.5; ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(x(i0), y(val(c[i0].t)));
+      ctx.lineTo(x(c.length-1), y(val(now)));
+      ctx.stroke(); ctx.restore();
+    });
   });
 }
 function drawTrades(ctx, P, x, y, c){
