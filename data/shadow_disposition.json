@@ -3387,7 +3387,8 @@
       "not_a_duplicate_of": "BB_/PUMP_CHAIN_/BB_BOUNCE_/JUP_/VB_TRAIL_ARM_TIMEOUT (same mechanic but T=45-90m, 5 signals, gated on live_pnl<activate) | amplify-atrtrend-short-tat-shadow (12-01, atr-trend- only = the signal this measures NEGATIVE at every T) | amplify-structure-flip-early-exit (12-05, BTC ema300 flip trigger not a deadline) | amplify-stale-block-bleed5 (12-01, entry-staleness not arm time)",
       "risk": "medium (exit behavior); low at shadow (zero behavior)",
       "owner": "brain_auditor weekly AMPLIFY",
-      "counter_signal": "PRE-READ: atr-trend- delta NEGATIVE at every T tested (15m -0.96 / 20m -1.09 / 30m -0.77 / 45m -0.72 / 60m -0.61 / 90m -0.58 / 120m -0.29) and pump-chain- -0.36 at 20m. The queued atr-trend- TAT shadow is therefore predicted COSTLY - run it (collection-only) but do not expect a ship."
+      "counter_signal": "PRE-READ: atr-trend- delta NEGATIVE at every T tested (15m -0.96 / 20m -1.09 / 30m -0.77 / 45m -0.72 / 60m -0.61 / 90m -0.58 / 120m -0.29) and pump-chain- -0.36 at 20m. The queued atr-trend- TAT shadow is therefore predicted COSTLY - run it (collection-only) but do not expect a ship.",
+      "shadow_ab_evidence_359": "brain_auditor #359 (2026-12-09T04:40Z): shadow exit A/B supports the prearm lever — trail_arm_timeout n=2298 WR=52.7% avg_pnl=-0.13 vs hard_max n=48023 WR=0% avg=-0.95 vs cut_loser n=2121 WR=0% avg=-1.21 (shadow_trader --report 04:33Z). Live never-armed 7d: 54T 11.1% net -5.61 vs armed 93T 78.5% +6.17; 7d fees 1.56 flip gross +0.79 to net -0.77. Arm-deadline exit at shadow economics would capture ~0.5-0.8/trade of unarmed bleed + fee drag. No config change; bars/producer still owed."
     },
     {
       "id": "monitor-r2v2-extreme-cell",
@@ -3767,7 +3768,8 @@
           "30d": 38.6
         }
       },
-      "evidence_24h_gap_cluster_358": "brain_auditor #358 (2026-12-09T00:45Z): 24h gap_at_entry cluster SUPPORTS the chase thesis for the 12-12 formal read. 6 LONG losers: NEO +0.312, ACE +0.555, NXPC +0.726, RENDER +0.926, NEAR +0.656, GRASS -0.215 -> 5/6 positive, 4/6 >0.3. 5 winners LONG: ONDO +0.014, SOL +0.082, POLYX -0.711 (dip-buy) + 2 BTC SHORTs n/a -> no winner entered with gap>0.3. 7d LONG by gap bucket (context only, NOT a new proposal — #296 rejected gap>=0.15 book-wide p=0.55 fk 56.6%, and #356 proved slope-chase orthogonal to gap): gap>0.3 77T 50.6% -0.75 | gap 0-0.3 8T 62.5% +0.31 | gap<=0 23T 65.2% -0.03 | null 7T -0.23. Evidence-append only; bars/threshold/default unchanged."
+      "evidence_24h_gap_cluster_358": "brain_auditor #358 (2026-12-09T00:45Z): 24h gap_at_entry cluster SUPPORTS the chase thesis for the 12-12 formal read. 6 LONG losers: NEO +0.312, ACE +0.555, NXPC +0.726, RENDER +0.926, NEAR +0.656, GRASS -0.215 -> 5/6 positive, 4/6 >0.3. 5 winners LONG: ONDO +0.014, SOL +0.082, POLYX -0.711 (dip-buy) + 2 BTC SHORTs n/a -> no winner entered with gap>0.3. 7d LONG by gap bucket (context only, NOT a new proposal — #296 rejected gap>=0.15 book-wide p=0.55 fk 56.6%, and #356 proved slope-chase orthogonal to gap): gap>0.3 77T 50.6% -0.75 | gap 0-0.3 8T 62.5% +0.31 | gap<=0 23T 65.2% -0.03 | null 7T -0.23. Evidence-append only; bars/threshold/default unchanged.",
+      "evidence_24h_gap_cluster_359": "brain_auditor #359 (2026-12-09T04:40Z): 24h LONG loser gap re-read — 7 losers: NEO +0.312, ACE +0.555, NXPC +0.726 (>0.3); GMT -0.380, SOL -0.039, WLD -0.672, GRASS -0.215 -> 3/7 >0.3, weaker than #358's 4/6. 3 LONG winners: ONDO +0.014, POLYX -0.711, SOL -1.129 -> 0/3 gap>0.3. Direction consistent, cluster smaller; 12-12 formal read unchanged (default NO-SHIP, winners-bar violated)."
     },
     {
       "id": "amplify-long-maker-scoped-fill-walk",
@@ -3788,6 +3790,6 @@
       "evidence_note_357": "30d read 2026-12-08 20:40Z: ALL LONG 339T fees 4.04 / ALL SHORT 182T fees 2.57. Victim-signal LONG: rider 75T -0.33 (0 SHORT 30d), bb-squeeze 25T -0.15 (0 SHORT 30d), jup 35T +0.18, ai-trader-pending 15T -0.35. Maker SHORT-only cannot touch rider+bb-squeeze at all (100T, 19% of the book)."
     }
   ],
-  "updated_at": "2026-12-08T21:05:46Z",
-  "updated_by": "brain_auditor #357"
+  "updated_at": "2026-12-09T04:45:00Z",
+  "updated_by": "brain_auditor #359"
 }

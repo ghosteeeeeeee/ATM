@@ -13805,5 +13805,23 @@
     "category": "operations",
     "status": "shipped",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-09T04:45:00Z",
+    "idea": "Wire shadow trail_arm_timeout economics as the prearm-20m lever's success bar (exit never-armed trades at arm-deadline instead of riding to atr_sl/hard_max)",
+    "rationale": "Shadow A/B #359: trail_arm_timeout n=2298 WR 52.7% avg -0.13 vs hard_max 0% -0.95 vs cut_loser 0% -1.21. Live 7d never-armed 54T 11.1% net -5.61 while armed 93T 78.5% +6.17; 7d fees 1.56 flip gross +0.79 to net -0.77 — unarmed trades pay fees to bleed. Session prior art: [risk-budget decision 2026-10-21] chop-gate/momentum work + [yolo dash 2026-11-02] jup MOMENTUM override = the arm/stall stack is the accepted remedy class, not new gates.",
+    "expected_impact": "Captures ~0.5-0.8/trade of the 54T/7d unarmed bleed + fee drag if prearm-20m ships with timeout economics matching shadow",
+    "category": "exit engine / arm stack",
+    "status": "evidence-appended (amplify-prearm-deadline-20m-shadow, due 12-14 producer owed)",
+    "risk": "low — no code written this run; in-flight lever already owns the fix"
+  },
+  {
+    "date": "2026-12-09T04:45:00Z",
+    "idea": "LONG|ABOVE-bleed decomposition: attribute the -1.28/14d LONG|BTC-ABOVE cell to pump-chain+ before any tape gate (ex-pc+ 7d = 54T -0.15 WR 63% = flat)",
+    "rationale": "Raw cell looks shippable (30d 210T -1.73, both halves same-sign) but 14d by-signal: pc+ 33T -0.83 of -1.28; rider LONG|ABOVE 41T +0.21. The pc+ kill (ratified 12-08) already owns the bleed. Prior art: tape-AT remeasure done, amplify-ema300-underdeploy done, long-mix-recheck pre-registered 12-15 (CEO: no fill-ratio gate on a symptom).",
+    "expected_impact": "Prevents a contaminated tape-gate re-proposal; 12-15 recheck closes the direction question with clean ex-pc+ numbers",
+    "category": "drift guard / analysis hygiene",
+    "status": "monitor (formal read 12-15 via long-mix-recheck)",
+    "risk": "none — no change proposed"
   }
 ]

@@ -5815,5 +5815,38 @@
     "after": "1 pending: sol-17355-0230 grace 30m",
     "rationale": "Intraday time-box conditions left only in prose sit unread until the window closes (17:12Z slip class); checkpoint_watch timer verified active",
     "impact": "Prevents unread time-box on the only open trade"
+  },
+  {
+    "timestamp": "2026-12-09T04:42:00Z",
+    "agent": "brain_auditor",
+    "change": "checkpoint_registry: sol-17355-0230 -> done (SOL #17355 closed 02:23Z atr_sl_hit -0.13 mfe 0.344 never-armed, before 02:30Z due)",
+    "type": "creative",
+    "file": "data/checkpoint_registry.json",
+    "before": "surfaced",
+    "after": "done (disposed by brain_auditor #359)",
+    "rationale": "trade resolved before checkpoint due time; watcher would otherwise report OVERDUE",
+    "impact": "watcher noise removed; successor SOL #17359 jup LONG +0.11 pm_trail"
+  },
+  {
+    "timestamp": "2026-12-09T04:42:00Z",
+    "agent": "brain_auditor",
+    "change": "shadow_disposition: +prearm-20m shadow A/B evidence (trail_arm_timeout 52.7%WR avg -0.13 vs hard_max 0% -0.95); +eval-long-slope4h-chase-block evidence_24h_gap_cluster_359",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "prearm entry without #359 shadow numbers; slope4h evidence ended at #358",
+    "after": "both evidence fields appended (zero behavior)",
+    "rationale": "strengthen in-flight lever evidence; keep 12-12 formal read supplied with fresh window",
+    "impact": "better-informed 12-12 reads; no trading behavior change"
+  },
+  {
+    "timestamp": "2026-12-09T04:42:00Z",
+    "agent": "brain_auditor",
+    "change": "contrarian_outcome_join.py re-run (mandate) -> data/contrarian_outcome_join.json fresh 04:30Z",
+    "type": "creative",
+    "file": "data/contrarian_outcome_join.json",
+    "before": "stale from prior run",
+    "after": "fresh: overall flip 46.7% n=5019; pc- tape BELOW 69.1% n=110 / AT 40.8% / ABOVE 57.9%; rider heterogeneous chi2 p=1.9e-58",
+    "rationale": "mandate #194: no systemd producer; stale join poisons flip numbers",
+    "impact": "pc-/rider flip stats trustworthy for this run"
   }
 ]
