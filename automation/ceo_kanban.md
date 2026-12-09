@@ -966,3 +966,5 @@ BY: auto_1hr
 BY: auto_1hr
 ## TEAM UPDATES
 - [2026-12-09 06:58] auto_1hr: NO CHANGE — 1T ENA r2v2-long3 hard_max_loss net -$0.10; 24h 13T 38.5% NET -$0.85 payoff 0.50; arm 69.2% under chop bar; no storm; inversion 0; boost 0; [ARM-BOOST-SHADOW] btc-pump-rider+ 66.7%/75/+3.01 etc (collect only); pump-chain+ kill still awaiting T ack
+## TEAM UPDATES
+- [2026-12-09 11:58] auto_1hr: NO CHANGE — 0T last hour, 0 open; 24h 15T 40.0% NET -$0.94 (gross -$0.77, fees $0.17, payoff 0.50), 7d -$1.25, 14d -$2.83; size-reduce 0.25x file truth; no storm (window-min -0.22% / at-run -0.11%); arm 66.7% under chop bar; inversion 0; boost 0 (max n=3); boost-revert KEEP (btc-pump-rider+ signal limbs MET, equal-window control 43.2%->39.0% = tape); [ARM-BOOST-SHADOW] btc-pump-rider+ 66.2%/77/+3.07; atr-trend- 60.6%/71/+1.76; bb-squeeze+ 84.0%/25/+0.53; atr-trend+ 60.5%/38/+0.84 — collect only; pump-chain+ kill still awaiting T ack
