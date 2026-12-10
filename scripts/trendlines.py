@@ -97,15 +97,15 @@ def swings_15m(t0, t1):
     return swings_tf('15m', t0, t1)
 
 
-def swings_major(t0, t1, k=1.5):
+def swings_major_tf(tf, t0, t1, k=1.5):
     """The DEEP swings via the codebase's ATR-zigzag (structure_analysis.zigzag,
-    thresh = k×ATR15) — the significant troughs/peaks a chartist connects.
-    The ±2-bar vocabulary threads the wiggle CROWD instead: the floor's first
-    knit ran parallel to the peak line through 47,3xx noise lows while the
-    real troughs (45,868 / 46,067 / 46,191) sat 1,000+pts below it (the
-    CEO's 2026-12-09 correction: "it doesn't look like it is connecting any
-    of the bottoms"). Returns (highs, lows) as [(ts, price)]; falls back to
-    the ±2-bar vocabulary if the zigzag is unavailable (fail-open)."""
+    thresh = k×ATR of the pair's timeframe) — the significant troughs/peaks a
+    chartist connects. The ±2-bar vocabulary threads the wiggle CROWD: on the
+    1m pair it captured 5-minute noise wiggles and the touch-max anchored on
+    arbitrary noise pairs (the green lines sat ±5,000pts from the price — the
+    CEO: "doesn't seem to be tracking at all"). Returns (highs, lows) as
+    [(ts, price)]; falls back to the ±2-bar vocabulary if the zigzag is
+    unavailable (fail-open)."""
     try:
         import importlib.util as _ilu
         _spec = _ilu.spec_from_file_location(
@@ -113,17 +113,18 @@ def swings_major(t0, t1, k=1.5):
                                    'structure_analysis.py'))
         _sa = _ilu.module_from_spec(_spec)
         _spec.loader.exec_module(_sa)
+        table = TF_TABLE.get(tf, 'candles_15m')
         con = _db()
         try:
             cur = con.cursor()
             cur.execute(
-                "SELECT ts, high, low, close FROM candles_15m WHERE token='BTC' "
+                f"SELECT ts, high, low, close FROM {table} WHERE token='BTC' "
                 "AND is_closed=1 AND ts BETWEEN ? AND ? ORDER BY ts", (t0, t1))
             rows = cur.fetchall()
         finally:
             con.close()
         if len(rows) < 20:
-            return swings_15m(t0, t1)
+            return swings_tf(tf, t0, t1)
         trs = [max(rows[i][1] - rows[i][2],
                    abs(rows[i][1] - rows[i - 1][3]),
                    abs(rows[i][2] - rows[i - 1][3])) for i in range(1, len(rows))]
@@ -132,10 +133,15 @@ def swings_major(t0, t1, k=1.5):
         highs = [(rows[i][0], p) for t, i, p in sw if t == 'H']
         lows = [(rows[i][0], p) for t, i, p in sw if t == 'L']
         if not highs and not lows:
-            return swings_15m(t0, t1)
+            return swings_tf(tf, t0, t1)
         return highs, lows
     except Exception:
-        return swings_15m(t0, t1)
+        return swings_tf(tf, t0, t1)
+
+
+def swings_major(t0, t1, k=1.5):
+    """Compatibility alias — the 15m pair's deep vocabulary (line A)."""
+    return swings_major_tf('15m', t0, t1, k)
 
 
 def fit_ols(pts):
@@ -388,15 +394,29 @@ def live_knits(now_ts=None):
                         'bottom': _line_entry(b_lows, b_atr, 'low', now_ts)}
 
         # ── pair 3: the post-break DEVELOPING pair (1m, from the blue pair's
-        # break → now — the rolling end; may have <3 touches) ──
+        # break → now — the rolling end; may have <3 touches). The DEEP
+        # vocabulary (the 1m ATR-zigzag): the ±2-bar swings on 1m are
+        # 5-minute noise and the touch-max anchored on noise pairs (the lines
+        # sat ±5,000pts from the price — "not tracking at all") ──
         c_tf, c_atr = '1m', atr_tf('1m')
-        c_highs, c_lows = swings_tf(c_tf, _parse_ts(TRENDLINE_LIVE_T0), now_ts)
+        c_highs, c_lows = swings_major_tf(c_tf, _parse_ts(TRENDLINE_LIVE_T0),
+                                          now_ts)
+        # the pen draw (first→last significant swing) is the primary: the 1m
+        # touch band is ~5pts, so the touch-max threads arbitrary points and
+        # projects wild slopes (the −1,848/h nonsense); the deterministic
+        # draw tracks the window's actual endpoints
         out['live'] = {'tf': c_tf,
-                       'top': _line_entry(c_highs, c_atr, 'high', now_ts),
-                       'bottom': _line_entry(c_lows, c_atr, 'low', now_ts)}
+                       'top': _line_entry(c_highs, c_atr, 'high', now_ts,
+                                          primary='two_point'),
+                       'bottom': _line_entry(c_lows, c_atr, 'low', now_ts,
+                                             primary='two_point')}
 
         # ── the statuses (one price for all six lines) ──
-        for pair in out.values():
+        # the ≥3-touch validity gate applies to the DEVELOPING pair only —
+        # the dictated pairs (lineA/lineB) are the CEO's lines by dictation;
+        # their touch counts are display information, not a validity test
+        # (the band flickers with the ATR and would flap the status)
+        for pname, pair in out.items():
             for name, entry in pair.items():
                 if not isinstance(entry, dict):
                     continue        # the 'tf' key
@@ -404,10 +424,7 @@ def live_knits(now_ts=None):
                 if entry.get('line_now') and price:
                     gap = price - entry['line_now']
                     entry['gap_pts'] = gap
-                    # the CEO's validity rule: a trendline needs ≥3 touches —
-                    # below that the knit is drawn but NOT judged (no false
-                    # ARMED/BROKEN on an immature line)
-                    if (entry.get('touches') or 0) < 3:
+                    if pname == 'live' and (entry.get('touches') or 0) < 3:
                         entry['status'] = 'IMMATURE'
                     else:
                         entry['status'] = ('BROKEN'

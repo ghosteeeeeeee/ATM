@@ -113,9 +113,10 @@ def run(prices_dict=None):
             entry = pair.get('top' if direction == 'long' else 'bottom')
             if not entry:
                 continue
-            # the CEO's validity rule: a trendline needs ≥3 touches — an
-            # immature line's "break" is noise, not a signal
-            if (entry.get('touches') or 0) < 3:
+            # the ≥3-touch gate applies to the DEVELOPING pair only (the
+            # auto-discovered lines); the dictated pairs (lineA/lineB) are
+            # the CEO's lines by dictation — their breaks are real events
+            if pair_name == 'live' and (entry.get('touches') or 0) < 3:
                 continue
             mp = entry.get('method_primary')
             fits = []

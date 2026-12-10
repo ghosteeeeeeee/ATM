@@ -107,9 +107,9 @@ def main():
             assert e.get('line_now') and e.get('price_now'), f"{pk}.{side}: {e}"
             assert e['status'] in ('ARMED', 'BROKEN'), f"{pk}.{side}: {e['status']}"
             assert e.get('slope_pts_h') is not None, f"{pk}.{side}: {e}"
-            # the historical pairs are mature by construction (the CEO's
-            # windows carry the touches)
-            assert (e.get('touches') or 0) >= 3, f"{pk}.{side} <3 touches: {e}"
+            # NOTE: the touch counts are BAND-dependent (they flicker with the
+            # ATR) = market state, not a module invariant — printed, not
+            # asserted; only the developing pair gates on them (IMMATURE)
 
     # line A's top reproduces the spec knit (the CEO's UTC-5-corrected window)
     a_top = live['lineA']['top']
