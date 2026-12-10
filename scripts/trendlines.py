@@ -50,9 +50,16 @@ TRENDLINE_A_T1 = '2026-12-09 07:25'        # UTC
 # pair's break (19:15 UTC) starts the post-break pair below.
 TRENDLINE_B_T0 = '2026-12-09 07:15'        # UTC
 TRENDLINE_B_T1 = '2026-12-09 19:15'        # UTC
-# the post-break DEVELOPING pair (green): from the blue pair's break → now
-# (the rolling end — "trying to get a trendline post 14:15 UTC-5").
-TRENDLINE_LIVE_T0 = '2026-12-09 19:15'     # UTC
+# the C pair (green): the CEO's "bigger trend developing" — the TOP line is
+# the descending resistance through their two named peaks (9 Dec 14:00 +
+# 18:50 UTC-5 = 19:00 + 23:50 UTC; the first peak's bar is 18:45) — a
+# BOUNDED fit window (the pen draw through those two swings); the BOTTOM
+# tracks the downtrend that started at the second peak (18:50 UTC-5 =
+# 23:50 UTC), rolling to now. The old single T0 (19:15) missed the first
+# peak by 15 minutes — "not being tracked at all".
+TRENDLINE_C_TOP_T0 = '2026-12-09 18:45'   # UTC (the first peak's bar)
+TRENDLINE_C_TOP_T1 = '2026-12-09 23:55'   # UTC (past the second peak)
+TRENDLINE_C_BOT_T0 = '2026-12-09 23:50'   # UTC (the downtrend's start)
 TOUCH_BAND_ATR = 0.25        # a swing "touches" the line within ±0.25·ATR
 BREAK_BUF_ATR = 0.10         # entry buffer: a close ≥0.1·ATR beyond the line
 WIGGLE_ATR = 0.30            # fake-out tolerance: a close back through >0.3·ATR
@@ -165,20 +172,37 @@ def fit_ols(pts):
             'n': n, 't0': t0}
 
 
-def fit_two_point(pts):
-    """The chartist's literal draw: the line through the window's FIRST and
-    LAST swing — 'bottoms connecting from X to Y' (the CEO's floor line).
-    The touch count over the full set is the validity metric (the 3+ rule);
-    the extension — not the interior threading — is what break detection uses
-    (the touch-max fit anchored on a steep interior pair and its extension
-    contradicted the CEO's 'this line was not broken' reading)."""
+def fit_two_point(pts, side='high'):
+    """The chartist's literal draw: the window's HIGHEST swing (a
+    resistance — the CEO's two-peak line anchors on their highest peak) or
+    its FIRST swing (a support — the leg's span), connected to the LAST
+    swing (the second peak / the leg's end). The extreme-first rule pins
+    pins the CEO's dictated lines: the zigzag's first-recorded swing can be
+    a wide start bar, not the actual peak (the C pair's line landed 240pts
+    off 51,054 until this). Degenerate case (the extreme IS the last swing)
+    falls back to the first swing. The touch count over the full set is the
+    validity metric (the 3+ rule); the extension — not the interior
+    threading — is what break detection uses."""
     if len(pts) < 2:
         return None
-    (x1, y1), (x2, y2) = pts[0], pts[-1]
+    # the anchor rule by side: a RESISTANCE must clear the window's HIGHEST
+    # peak (max→last — the CEO's two-peak line anchors on 51,054, which the
+    # zigzag's first-recorded swing can miss by a wide start bar); a SUPPORT
+    # tracks the leg's SPAN (first→last — min→last degenerated when the
+    # deepest trough was the leg's end and made the decline's bottom ASCEND)
+    if side == 'high':
+        i1 = max(range(len(pts)), key=lambda i: pts[i][1])
+    else:
+        i1 = 0
+    i2 = len(pts) - 1
+    if i1 == i2:
+        i1 = 0
+    (x1, y1), (x2, y2) = pts[i1], pts[i2]
     if x2 == x1:
         return None
     b = (y2 - y1) / ((x2 - x1) / 3600.0)
-    return {'method': 'two_point', 'a': y1, 'b': b, 'n': len(pts), 't0': x1}
+    return {'method': 'two_point', 'a': y1, 'b': b, 'n': len(pts), 't0': x1,
+            'anchors': (pts[i1], pts[i2])}
 
 
 def fit_touch(pts, atr15, side='high'):
@@ -329,7 +353,7 @@ def _line_entry(pts, atr15, side, now_ts, primary='touch'):
     if tch:
         tch['touches'] = touch_count(tch, pts, atr15)
         out['touch'] = tch
-    two = fit_two_point(pts)          # always computed (the reported pen draw)
+    two = fit_two_point(pts, side)   # always computed (the reported pen draw)
     if two:
         two['touches'] = touch_count(two, pts, atr15)
         out['two_point'] = two
@@ -393,18 +417,19 @@ def live_knits(now_ts=None):
                         'top': _line_entry(b_highs, b_atr, 'high', now_ts),
                         'bottom': _line_entry(b_lows, b_atr, 'low', now_ts)}
 
-        # ── pair 3: the post-break DEVELOPING pair (1m, from the blue pair's
-        # break → now — the rolling end; may have <3 touches). The DEEP
-        # vocabulary (the 1m ATR-zigzag): the ±2-bar swings on 1m are
-        # 5-minute noise and the touch-max anchored on noise pairs (the lines
-        # sat ±5,000pts from the price — "not tracking at all") ──
+        # ── pair 3: the C pair (1m) — the CEO's "bigger trend developing":
+        # the TOP = the line through their two named peaks (the bounded fit
+        # window with zigzag confirmation headroom, trimmed back); the
+        # BOTTOM = the downtrend from the second peak (the rolling end) ──
         c_tf, c_atr = '1m', atr_tf('1m')
-        c_highs, c_lows = swings_major_tf(c_tf, _parse_ts(TRENDLINE_LIVE_T0),
-                                          now_ts)
-        # the pen draw (first→last significant swing) is the primary: the 1m
-        # touch band is ~5pts, so the touch-max threads arbitrary points and
-        # projects wild slopes (the −1,848/h nonsense); the deterministic
-        # draw tracks the window's actual endpoints
+        ct_t0, ct_t1 = _parse_ts(TRENDLINE_C_TOP_T0), _parse_ts(TRENDLINE_C_TOP_T1)
+        c_highs_all, _ = swings_major_tf(c_tf, ct_t0, ct_t1 + 4 * 3600)
+        c_highs = [(ts, v) for ts, v in c_highs_all if ts <= ct_t1]
+        # the bottom: the ±2-bar vocabulary + the pen draw — the decline is
+        # one monotonic leg so far (the zigzag carves no trough until a
+        # ≥ATR bounce), but the pen draw ignores the middle noise anyway and
+        # the endpoints are the leg's real span
+        c_lows = swings_tf(c_tf, _parse_ts(TRENDLINE_C_BOT_T0), now_ts)[1]
         out['live'] = {'tf': c_tf,
                        'top': _line_entry(c_highs, c_atr, 'high', now_ts,
                                           primary='two_point'),

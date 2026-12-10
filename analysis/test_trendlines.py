@@ -136,6 +136,27 @@ def main():
     assert b_bot['slope_pts_h'] > 0, \
         f"lineB's bottom (the rally's lows) must ascend: {b_bot['slope_pts_h']:+.1f}/h"
 
+    # the CEO's two named peaks (9 Dec 14:00 + 18:50 UTC-5 = 19:00 + 23:50
+    # UTC): the C pair's top must be the DESCENDING line through them
+    c_top = live['live']['top']
+    assert c_top.get('line_now'), f"the C pair's top must knit: {c_top}"
+    assert c_top['slope_pts_h'] < 0, \
+        f"the two-peak line must descend (lower highs): {c_top['slope_pts_h']:+.1f}/h"
+    ct_fit = c_top.get('two_point') or {}
+    assert ct_fit, f"the C top must carry the pen draw: {c_top}"
+    ct0 = int(_dt.datetime.strptime(
+        TL.TRENDLINE_C_TOP_T0, '%Y-%m-%d %H:%M').replace(
+            tzinfo=_dt.timezone.utc).timestamp())
+    ct1 = int(_dt.datetime.strptime(
+        TL.TRENDLINE_C_TOP_T1, '%Y-%m-%d %H:%M').replace(
+            tzinfo=_dt.timezone.utc).timestamp())
+    at_first = TL.line_value(ct_fit, ct0)
+    at_second = TL.line_value(ct_fit, ct1)
+    assert abs(at_first - 51054) < 60, \
+        f"the line must start on the first peak (51,054): {at_first:,.0f}"
+    assert abs(at_second - 50642) < 150, \
+        f"the line must run to the second peak (50,642): {at_second:,.0f}"
+
     print("  pairs:")
     for pk in ('lineA', 'lineB', 'live'):
         for side in ('top', 'bottom'):
