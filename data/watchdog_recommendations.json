@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T15:43:19.657033+00:00",
+  "timestamp": "2026-12-10T16:13:20.314553+00:00",
   "steers": [
     {
       "severity": "urgent",
@@ -13,7 +13,7 @@
       "severity": "urgent",
       "category": "health",
       "title": "Losing streak: 12/20 recent trades lost",
-      "detail": "Win rate 40% over last 20 trades. Total PnL: -1.03 USDT. 12/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x4, hard_max_loss x2, cut-loser-CL-T1 x2.",
+      "detail": "Win rate 40% over last 20 trades. Total PnL: -1.03 USDT. 12/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x4, cut-loser-CL-T1 x2, hard_max_loss x2.",
       "auto_executable": false,
       "id": "steer-002"
     },
@@ -21,7 +21,7 @@
       "severity": "warning",
       "category": "stale",
       "title": "BTC open 14h, barely profitable",
-      "detail": "Trade open 14 hours. Only +1.5%. Opportunity cost \u2014 consider freeing capital.",
+      "detail": "Trade open 14 hours. Only +1.9%. Opportunity cost \u2014 consider freeing capital.",
       "trade_id": 17372,
       "auto_executable": true,
       "id": "steer-003"
@@ -32,19 +32,15 @@
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "BELOW",
-    "volatility": "LOW",
+    "volatility": "NORMAL",
     "zscore_tier": "NEG",
     "velocity_state": "SLOW",
     "acceleration_state": "NEGATIVE",
-    "volume_regime": "LOW",
+    "volume_regime": "NORMAL",
     "linreg_alignment": 1.0,
-    "wyckoff_phase": "MARKDOWN",
+    "wyckoff_phase": "UNKNOWN",
     "market_phase": "CALM",
-    "trend_quality": "UP"
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 2,
-  "deep_analysis": "3 open: 2x BTC SHORT (duplicate cluster, same entry 48361.8, 10x each, both +0.45%, SLs auto-tightened to 48852.65 by R1) + 1 fresh SOL LONG (jup-liq+, 12min old, meta_rsi 55.0, SL 59.653 = -0.97%, TP 61.44 = +2.0%).\n\nBTC cluster: the two shorts are effectively ONE position at double size \u2014 same entry, same SL, both stop out together at 48852 = double loss. Stale leg #17372 open 12.7h (TP 47538) vs #17375 open 5.4h (TP 46583). Both green now. CONDITION STEER: BTC 1m has held above continuum EMA300 for 72 consecutive minutes (price ~48165-48248 vs EMA300 48137, linreg LEAN_BULL) while the 15m aggregate is SHORT_BIAS \u2014 the shorts are counter to the 1m lean but aligned with 15m. If BTC 1m closes hold above EMA300 for 15-30m with volume: take profit on stale #17372 while green (~12.7h old, capital efficiency) and let #17375 ride to 46583. If 15m SHORT_BIAS sustains and BTC loses EMA300 again: hold both with SL 48852. BTC 15m flip rate = 26/24h (p95 unstable) \u2014 direction states churn ~hourly, do not read either side as trend yet.\n\nSOL LONG: fresh entry at meta_rsi 55 = center of the allowed band, aligned with 4h LONG_BIAS, counter to 15m SHORT_BIAS. Would open this fresh today \u2014 no action. Condition exit: if 1m loses EMA300 AND 15m SHORT_BIAS sustains 15-30m with volume, exit before SL 59.653 does it for us.\n\nEnforced checks: no trade up 2%+ (no BE action), none up 5%+ (no trail action), #17372 flagged 8h+ (12.7h), portfolio 2 short / 1 long = roughly net-flat directional exposure, short-tilt aligned with 15m SHORT_BIAS.",
-  "agent_timestamp": "2026-12-10T14:50:58.989169+00:00",
-  "regime_context": "Sources (stated explicitly): regime_5m aggregate = SHORT_BIAS (13 long / 18 short / 81 neutral, 14:30 dump); regimes.BTC 15m = NEUTRAL at same dump; btc_4h = LONG_BIAS; continuum = AT ABOVE EMA300 for 72 bars, linreg LEAN_BULL, but trend_quality STRONG_DOWN and wyckoff DISTRIBUTION disagree \u2014 mixed tape. auto_trader: regime CHOP, decision MANAGE_ONLY, score long 0 / short 10. Market phase CALM, velocity SLOW, volume NORMAL.\n\nFlip rate 24h: aggregate 19 (normal, p50=19-20), BTC 15m = 26 (at p95 = unstable threshold). Chop protocol stands: no fresh directional entries until one side sustains 15-30m WITH volume; trail-family only. The 15m-vs-4h disagreement (SHORT_BIAS vs LONG_BIAS) means longs are counter on 15m, shorts are counter on 4h \u2014 neither side has confirmation, which is why the chop-bleed KPI is elevated.",
-  "pattern_alerts": "VERIFIED (PostgreSQL, run this cycle):\n\n1. Chop-bleed dollar share (share of gross loss from never-armed trades, mfe<0.40): 7d 85.2% ($ loss basis, 0/67 NULL-mfe losers), 14d 89.3% (0/106), 30d 85.0% (0/224). 14d is up vs the 85.6% baseline measured 2026-10-25 but below the 92% tripwire \u2014 entry quality is the owner, not exits. Companions: same-day arm rate 0/4 (0%) \u2014 LAGGING measure, per brain_auditor #196 do not read as warning; 7d LONG arm rate 56.9% (n=123) \u2014 above the 50 tripwire, OK.\n\n2. r2v2-long3 \u2014 LIVE (8T/7d, not a dead signal), 25% WR, -$0.51/7d. 4 of its 7d losses were LONGs entered at meta_rsi 70-75: XTEN 73.5 (-3.5%), PURR 74.3 (-6.0%), GMT 75.0 (-3.4%), ENA 70.0 (-4.1%) \u2014 all never armed or cut early. WINNING SIDE: short those pops or stand aside; we were longing overbought. LONG_MIDBAND block covers 60-70 non-EXTREME but 70-75 passes SIGNAL_FILTER_RSI_MAX=75. Context: all LONGs at meta_rsi>=70, 14d = 14T 35.7% WR -$0.57. Parameter change is brain-auditor territory \u2014 flagging only, not proposing a gate.\n\n3. warrior-sr-confirm+ \u2014 LIVE (4T/7d), 0 wins, -$0.47. AR LONG -5.1% hard_max_loss at meta_rsi 47.2. Winning side = no trade / short the failed support retest; entry never reached +0.40% MFE.\n\n4. pump-chain+ \u2014 LIVE (35T/7d), 10 wins (28.6%), -$1.14. Net-negative but emitting \u2014 brain-auditor roster item, not a kill candidate from this seat.\n\n5. Last 20 closes: 40% WR, -$0.89. 12/12 losses never armed (MFE<0.40) = chop cohort \u2014 the winning side in that cohort was simply NOT BEING IN THE TRADE; trail-family winners (86.5% WR doctrine) are the only things paying. Exits: atr_sl_hit x5, hard_max_loss x2, cut-loser x2. The exception that is genuinely wrong-side (not just chop): the meta_rsi 70-75 long subset in alert #2.\n\n6. ai-trader-auto-hedge: 6T 16.7% WR -$0.11 in window \u2014 hedge leg is a drag; ai-trader-auto core is 50% WR +$1.63."
+  "open_count": 2
 }

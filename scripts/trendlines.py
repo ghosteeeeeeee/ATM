@@ -60,6 +60,12 @@ TRENDLINE_B_T1 = '2026-12-09 19:00'        # UTC — 22:00 UTC-5); the blue's
 # tracks the downtrend that started at the second peak (18:50 UTC-5 =
 # 23:50 UTC), rolling to now. The old single T0 (19:15) missed the first
 # peak by 15 minutes — "not being tracked at all".
+TRENDLINE_R_TOP_T0 = '2026-12-09 19:00'   # UTC — the red pair's FULL span
+                                            # (the blue's break) so the pine
+                                            # connects every top ("red tops
+                                            # are not connected")
+TRENDLINE_G_T0 = '2026-12-10 14:00'        # UTC — the green's trend start
+                                            # (10 Dec 0900 UTC-5)
 TRENDLINE_C_TOP_T0 = '2026-12-09 18:45'   # UTC (the first peak's bar)
 TRENDLINE_C_TOP_T1 = '2026-12-09 23:55'   # UTC (past the second peak)
 TRENDLINE_C_BOT_T0 = '2026-12-09 23:50'   # UTC (the downtrend's start)
@@ -443,7 +449,9 @@ def _bootstrap_generations():
                     'primary': 'two_point', 'vocab': 'zigzag'}},
         # the CEO's dictated span: the orange break (8 Dec 22:00 UTC-5 =
         # 12-09 03:00 UTC) -> the blue break (9 Dec 14:00 UTC-5 = 12-09
-        # 19:00 UTC)
+        # 19:00 UTC). The CHANNEL model: the bottom = the pine-fitted rising
+        # support, the top = its PARALLEL rail (the CEO: "blue upper should
+        # be more of a channel parallel to the lower line")
         {'id': 2, 'tf': '5m', 'parent': None, 'end': '2026-12-09 19:00',
          'label': 'B \u00b7 breakout',
          'top': {'t0': TRENDLINE_B_T0, 't1': TRENDLINE_B_T1,
@@ -452,14 +460,25 @@ def _bootstrap_generations():
          # (at 12:45 the line 49,126 vs the candles 48,504-49,900)
          'bottom': {'t0': TRENDLINE_B_T0, 't1': TRENDLINE_B_T1,
                     'primary': 'ols', 'vocab': 'swing2'}},
+        # the CHANNEL: the top = the pine-fitted falling resistance over the
+        # pair's FULL span (the CEO: "red tops are not connected" — the
+        # bounded two-peak window left the later lower-highs off the line),
+        # the bottom = its PARALLEL rail
         {'id': 3, 'tf': '15m', 'parent': None, 'end': None,
          'label': 'R \u00b7 two-peak',
-         'top': {'t0': TRENDLINE_C_TOP_T0, 't1': TRENDLINE_C_TOP_T1,
-                 'primary': 'two_point', 'vocab': 'zigzag'},
-         # the CEO's spec: the bottom tracks the downtrend from the SECOND
-         # peak (18:50 UTC-5 = 23:50 UTC) — anchored at 18:45 (the top's
-         # window) straddled the bounce and the line hung in the void
+         'top': {'t0': TRENDLINE_R_TOP_T0, 't1': None,
+                 'primary': 'two_point', 'vocab': 'swing2'},
          'bottom': {'t0': TRENDLINE_C_BOT_T0, 't1': None,
+                    'primary': 'two_point', 'vocab': 'swing2'}},
+        # the GREEN: the most recent trend (the CEO: "started at 10th Dec
+        # 0900 UTC-5" = 12-10 14:00 UTC) — the auto channel: the pine fits
+        # whichever side it validates, the other rail derives as its
+        # parallel
+        {'id': 4, 'tf': '1m', 'parent': None, 'end': None,
+         'label': 'G \u00b7 recent',
+         'top': {'t0': TRENDLINE_G_T0, 't1': None,
+                 'primary': 'two_point', 'vocab': 'swing2'},
+         'bottom': {'t0': TRENDLINE_G_T0, 't1': None,
                     'primary': 'two_point', 'vocab': 'swing2'}},
         # NO bootstrapped green: per the CEO's model the green pair SPAWNS
         # from the red's break ("still to happen") — the lifecycle creates
@@ -488,6 +507,7 @@ def _fit_side_once(g, side, now_ts):
         return None
     line = {'a': prim['a'], 'b': prim['b'], 't0': prim['t0'],
             'method': prim['method'],
+            'touches': prim.get('touches'),
             'win': [w.get('t0'), w.get('t1')]}
     lines[side] = line
     g['lines'] = lines
@@ -507,6 +527,11 @@ def load_generations():
         if gens:
             boot = {g['id']: g for g in _bootstrap_generations()}
             changed = False
+            have = {g.get('id') for g in gens}
+            for gid, bg in boot.items():
+                if gid not in have:
+                    gens.append(dict(bg))
+                    changed = True
             for g in gens:
                 b = boot.get(g.get('id'))
                 if b and not g.get('parent'):
@@ -590,6 +615,8 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
     # and rising support) carry NO line — the legacy fits are stripped so
     # the signal cannot fire on a line the pine would never draw.
     if g.get('auto', True):
+        cp = g.get('channel_primary')
+        other = 'bottom' if side == 'top' else 'top'
         try:
             piv_hi, piv_lo, prows = pivots_tf(tf, t0, fit_end)
             pivs = piv_hi if side == 'top' else piv_lo
@@ -606,9 +633,11 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
             entry['touches'] = auto['touches']
             entry['pierces'] = auto.get('pierces')
         elif side == 'bottom':
-            # no pine-valid support on this side: no line at all
+            # no rail found on this side: no line at all (the channel's
+            # other rail cannot be invented)
             for k in ('ols', 'touch', 'two_point'):
                 entry.pop(k, None)
+            (g.get('lines') or {}).pop(side, None)
             entry['method_primary'] = None
             entry['line_now'] = None
             entry['slope_pts_h'] = None
@@ -619,7 +648,8 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
         # the DRAWN line (persisted at fit time) is the line — the fresh
         # fits stay in the entry as the signal's secondary candidates
         knit = dict(frozen)
-        knit['touches'] = touch_count(knit, pts, atr)
+        if knit.get('touches') is None:
+            knit['touches'] = touch_count(knit, pts, atr)
         entry[frozen.get('method') or 'two_point'] = knit
         entry['method_primary'] = frozen.get('method') or 'two_point'
         if g.get('end'):
@@ -711,7 +741,8 @@ def pivots_tf(tf, t0, t1, left=None, right=None):
     return highs, lows, rows
 
 
-def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15):
+def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15,
+                    directional=False):
     """The casoon Directional-scan port (see the block header). pivots =
     [(bar_idx, ts, price)] chronological; rows = the window's bars (the
     closes for the violation filter + the bar-index mapping). Returns the
@@ -744,11 +775,15 @@ def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15):
                 if xi == xj:
                     continue
                 slope0 = (yj - yi) / (xj - xi)
-                # the DIRECTIONAL prior: the resistance anchors must fall,
-                # the support anchors must rise (the pine's Directional mode)
-                if is_resist and slope0 > 0:
+                # the channel model (the CEO: "assume the trend is a channel
+                # unless it actually isn't"): the rails are fitted to their
+                # own pivots UNCONSTRAINED — parallel/widening/narrowing all
+                # emerge from the data (the pine's Directional prior is kept
+                # as an option but it blocked the red's narrowing bottom and
+                # an uptrend's rising top)
+                if directional and is_resist and slope0 > 0:
                     continue
-                if not is_resist and slope0 < 0:
+                if directional and not is_resist and slope0 < 0:
                     continue
                 intercept = yi - slope0 * xi
                 anchor_at_top = top_thresh is not None and (
@@ -782,7 +817,11 @@ def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15):
                                 not is_resist and c < line_y - tol):
                             violations += 1
                 viol_pct = 100.0 * violations / max(1, span)
-                if viol_pct > AUTO_MAX_VIOL_PCT:
+                # the violation filter only rejects DIRECTIONAL lines: a
+                # falling support in a decline is "violated" by every new
+                # low (that's the trend progressing, not the line failing) —
+                # the score's violation penalty still ranks it down fairly
+                if directional and viol_pct > AUTO_MAX_VIOL_PCT:
                     continue
 
                 # the relevance filter: the line at the current bar must be

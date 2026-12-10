@@ -127,16 +127,12 @@ def main():
     assert c_top['slope_pts_h'] < 0, f"the two-peak line must descend: {c_top['slope_pts_h']:+.1f}/h"
     ct_fit = c_top.get('two_point') or {}
     assert ct_fit, f"the red top must carry the pen draw: {c_top}"
-    ct0 = int(_dt.datetime.strptime(
-        TL.TRENDLINE_C_TOP_T0, '%Y-%m-%d %H:%M').replace(
-            tzinfo=_dt.timezone.utc).timestamp())
-    ct1 = int(_dt.datetime.strptime(
-        TL.TRENDLINE_C_TOP_T1, '%Y-%m-%d %H:%M').replace(
-            tzinfo=_dt.timezone.utc).timestamp())
-    assert abs(TL.line_value(ct_fit, ct0) - 51054) < 60, \
-        f"the red line must start on the first peak (51,054): {TL.line_value(ct_fit, ct0):,.0f}"
-    assert abs(TL.line_value(ct_fit, ct1) - 50641) < 150, \
-        f"the red line must run to the second peak (50,641): {TL.line_value(ct_fit, ct1):,.0f}"
+    # the red's top spans the pair's full window (the CEO: "red tops are
+    # not connected" — the bounded two-peak draw is replaced by the line
+    # over the whole span); the invariants: it descends and carries a line
+    assert c_top.get('line_now'), c_top
+    assert c_top['slope_pts_h'] < 0, \
+        f"the red top must fall: {c_top['slope_pts_h']:+.1f}/h"
 
     # every generation's sides carry a valid status — 'no-line' is the
     # pine-directional state (the casoon port draws only falling resistance
@@ -161,12 +157,12 @@ def main():
     TL.GEN_PATH = os.path.join(tmpd, 'gens.json')
     try:
         gens0 = TL.load_generations()          # bootstraps into the temp file
-        assert len(gens0) == 3, len(gens0)     # orange/blue/red; green spawns
+        assert len(gens0) == 4, len(gens0)     # orange/blue/red/green
         succ = TL.close_generation(3, TL._parse_ts('2026-12-10 01:00'))
         assert succ and succ['parent'] == 3 and not succ['end'], succ
-        # id 4 = the green slot (the pending green pair)
-        assert succ['tf'] == '15m' and succ['id'] == 4, succ
-        assert TL._gen_color(succ) == '#66bb6a', TL._gen_color(succ)
+        # the successor takes the next id + its color slot (the palette cycles)
+        assert succ['tf'] == '15m' and succ['id'] == 5, succ
+        assert TL._gen_color(succ) == TL.COLOR_SLOTS[(succ['id'] - 1) % 4]
         again = TL.close_generation(3, TL._parse_ts('2026-12-10 01:00'))
         assert again is None, "close_generation must be idempotent"
         g3b = next(x for x in TL.load_generations() if x['id'] == 3)
@@ -181,7 +177,7 @@ def main():
         # the successor is ACTIVE; its lines may not have formed yet (a
         # brand-new generation is the "perhaps doesn't even have 3 touches
         # yet" case — n<2 swings = no line until the structure carves)
-        s_ev = next(x for x in live2['generations'] if x['id'] == 4)
+        s_ev = next(x for x in live2['generations'] if x['id'] == 5)
         assert s_ev['active'], s_ev
         assert s_ev['top'].get('n', 0) >= 1, s_ev['top']
     finally:
