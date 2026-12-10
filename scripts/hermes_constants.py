@@ -1387,6 +1387,30 @@ SHORT_MIDBAND_BLOCK_ENABLED = True  # brain_auditor 2026-10-16. Revert: set Fals
 LONG_HIGH_OVERBOUGHT_RSI_MIN = 70
 LONG_HIGH_OVERBOUGHT_BLOCK = True  # brain_auditor 2026-10-11
 
+# ── rider LONG in HIGH vol SHADOW (brain_auditor #364 2026-12-10) ─────────────
+# LOG-ONLY. Zero behavior. Fires beside the LONG gates above; ENFORCE=False.
+# Evidence (PG, pnl_usdt GROSS, volatility_regime set at trade OPEN — brain.py:595
+# via signal_schema._get_volatility_regime, candles_1h ATR% 0.48/1.0/1.5 thresholds
+# IDENTICAL to volatility_gate_v2.classify_volatility used at this gate = same basis):
+#   30d btc-pump-rider+|HIGH|LONG  n=24 gross -$0.79 net-of-fee -$1.05 WR 45.8% arm 8/24=33.3%
+#       vs |EXTREME|LONG          n=51 gross +$1.34 net-of-fee +$0.70 WR 76.5% arm 35/51=68.6%
+#       Fisher HIGH-vs-EXTREME p=0.0168 · 4/4 ISO weeks negative (-0.15/-0.16/-0.13/-0.35)
+#       7d 9T -$0.34 WR44.4% · 14d 18T -$0.55 WR50.0%  = same-sign all three windows
+#       token concentration MAX 2 trades/token (AVAX, FIL) = not a single-token artifact
+#       not a fee artifact (gross negative) · no RSI split (W 54.2 vs L 49.9)
+#       no existing gate covers it: midband 60-70 non-EXTREME + HIGH-70 both miss RSI<60
+#   fk (winners blocked): 7d 4/28 = 14.3% PASS on the mandated 7d basis;
+#       14d 9/36 = 25.0% and 30d 11/53 = 20.8% are OVER the 20% bar — this is WHY it
+#       ships shadow-first (automatic-implementation) instead of as a block.
+# Prior art: session brain 0 hits for a rider-HIGH block. Registry entry
+#   amplify-rider-high-widen-counterfactual (2026-12-09, REJECTED same-run) is the
+#   OPPOSITE direction (widen/offense) on the same cell — cite it, do not conflate.
+# ENFORCE bar (pre-registered): 14d shadow-joined n>=20 token-day-dedup, same-sign,
+#   fk<=20% measured on the 30d window, CEO label. Join builder OWE (log lines only
+#   until a shadow_tag_join-style fwd_4h join is added for this tag).
+# Revert: BTC_PUMP_RIDER_LONG_HIGH_SHADOW = False (logging stops, zero behavior).
+BTC_PUMP_RIDER_LONG_HIGH_SHADOW = True
+
 # ── SHORT BB dead zone: block SHORT at mid-upper band (noise zone) ──────
 # 0.70-0.85 BB = not extreme enough for mean-reversion, not low enough for trend.
 # 7d: 17T 41.2%WR -$1.05. All other zones: 162T 57.8%WR +$3.77.

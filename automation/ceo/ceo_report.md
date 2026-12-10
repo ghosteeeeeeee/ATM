@@ -2501,3 +2501,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 13T -0.31 53.8% | 7d 145T -0.59 50.3%
 ### Findings: Disk at 95% (health_monitor WARN, log compression freed 0MB); regime memory stale — data/signal_regime_memory.json last written 2026-10-11 (~60d). Control tower: 0 overdue, 19 due ≤7d (next: grind-exempt 12-11, 12-12 batch). 24h WR 53.8% but PnL negative = small winners, not a construction artifact (unfiltered query).
 ### Recommendation: Rebuild signal_regime_memory.json from DB (stale >7d per standing rule) and free disk space before it hits 100%.
+
+## CEO Status — 20261210T073913Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 11T -0.34 54.5% | 7d 144T -0.74 50.0%
+### Findings: Proactive Q (regime memory): data/signal_regime_memory.json stale since 2026-10-11 (~60d, >7d bar) — needs DB re-derivation. Also: disk 96% (warned hourly), trendline_break ENABLED but module import fails (defunct import).
+### Recommendation: Refresh signal_regime_memory.json from DB and clean up trendline_break import; disk at 96% needs a purge pass.

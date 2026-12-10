@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-09 23:48:51",
+  "timestamp": "2026-12-10 07:48:51",
   "total_checks": 20,
-  "passed": 13,
+  "passed": 12,
   "critical_count": 7,
-  "warning_count": 0,
+  "warning_count": 1,
   "criticals": [
     {
       "name": "sqlite_leaks",
@@ -37,7 +37,7 @@
     },
     {
       "name": "non_atomic_json",
-      "msg": "109 files write JSON without atomic pattern: continuum_api.py, cascade_flip.py, ladder_api.py, hl_wallet_discovery.py, ceo_dashboard_api.py",
+      "msg": "110 files write JSON without atomic pattern: continuum_api.py, cascade_flip.py, ladder_api.py, hl_wallet_discovery.py, ceo_dashboard_api.py",
       "file": "",
       "fix": "Use 'from hermes_file_lock import atomic_write_json' instead of open/json.dump"
     },
@@ -48,5 +48,12 @@
       "fix": "Use 'from _secrets import BRAIN_DB_DICT' instead of inline passwords"
     }
   ],
-  "warnings": []
+  "warnings": [
+    {
+      "name": "trade_frequency",
+      "msg": "1 trades in 6h (0.2/hr)",
+      "file": "",
+      "fix": "Enable more signals or reduce filters if rate < 0.5/hr"
+    }
+  ]
 }

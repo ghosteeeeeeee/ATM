@@ -8217,3 +8217,31 @@
 
 ## Error Alerts — 2026-12-10 06:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 07:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB (disk 96%)
+
+## Error Alerts — 2026-12-10 08:42 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-10 08:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 09:42 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: TOK TOK — signal TOK rolled back (prevents retry loop)`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🏷️ signal N marked TOK (executed=N, no trade opened) — analytics-safe terminal state`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): TOK TOK — TOK floor: N.N < N`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: TOK floor: N.N < N`
+
+## Error Alerts — 2026-12-10 09:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 10:42 UTC
+- **REPEATED** (8x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BEAR+TOK, allowing despite TOK filter`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: USELESS TOK — signal TOK rolled back (prevents retry loop)`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): USELESS TOK — TOK bypass blocked in SHORT_BIAS (LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK_ENABLED)`
+
+## Error Alerts — 2026-12-10 10:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)

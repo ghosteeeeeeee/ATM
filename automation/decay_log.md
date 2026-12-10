@@ -2661,3 +2661,5 @@
 [2026-12-10 01:43 UTC]   🟡 WARNING: r2v2-long3: 5 trades, 20.0% WR, PnL=-4.7
 [2026-12-10 01:43 UTC] Done. Rapid-disabled 0 signals.
 [2026-12-10 01:43 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)
+[2026-12-10 07:44 UTC] === Signal Decay Detector (rapid-response) ===
+[2026-12-10 07:44 UTC] No signals with sufficient trades in 24h window

@@ -4589,7 +4589,7 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
             # ── Global spike filter: block SHORT after recent bullish 5m candle ──
             # Prevents entering SHORT at spike highs (TIA/CFX/IO pattern)
             # EXEMPTION: Skip in downtrends (linreg BEAR) — green candles are normal pullbacks (2026-09-23)
-            from hermes_constants import SPIKE_FILTER_ENABLED, SPIKE_FILTER_5M_THRESHOLD, SPIKE_FILTER_RSI_THRESHOLD, SHORT_VEL_FILTER_ENABLED, SHORT_VEL_FILTER_VEL_THRESHOLD, SHORT_VEL_FILTER_GREEN_THRESHOLD, SHORT_RSI_FLOOR, SHORT_RSI_HARD_FLOOR, SHORT_RSI_CEILING, SHORT_BB_DEAD_ZONE_MIN, SHORT_BB_DEAD_ZONE_MAX, SHORT_BB_DEAD_ZONE2_MIN, SHORT_BB_DEAD_ZONE2_MAX, LONG_RSI_FLOOR, LONG_RSI_CEILING, LONG_RSI_SWEET_SPOT_MIN, LONG_RSI_SWEET_SPOT_MAX, LONG_RSI_SWEET_SPOT_BOOST, LONG_MIDBAND_RSI_MIN, LONG_MIDBAND_RSI_MAX, LONG_MIDBAND_NON_EXTREME_BLOCK, LONG_HIGH_OVERBOUGHT_RSI_MIN, LONG_HIGH_OVERBOUGHT_BLOCK
+            from hermes_constants import SPIKE_FILTER_ENABLED, SPIKE_FILTER_5M_THRESHOLD, SPIKE_FILTER_RSI_THRESHOLD, SHORT_VEL_FILTER_ENABLED, SHORT_VEL_FILTER_VEL_THRESHOLD, SHORT_VEL_FILTER_GREEN_THRESHOLD, SHORT_RSI_FLOOR, SHORT_RSI_HARD_FLOOR, SHORT_RSI_CEILING, SHORT_BB_DEAD_ZONE_MIN, SHORT_BB_DEAD_ZONE_MAX, SHORT_BB_DEAD_ZONE2_MIN, SHORT_BB_DEAD_ZONE2_MAX, LONG_RSI_FLOOR, LONG_RSI_CEILING, LONG_RSI_SWEET_SPOT_MIN, LONG_RSI_SWEET_SPOT_MAX, LONG_RSI_SWEET_SPOT_BOOST, LONG_MIDBAND_RSI_MIN, LONG_MIDBAND_RSI_MAX, LONG_MIDBAND_NON_EXTREME_BLOCK, LONG_HIGH_OVERBOUGHT_RSI_MIN, LONG_HIGH_OVERBOUGHT_BLOCK, BTC_PUMP_RIDER_LONG_HIGH_SHADOW
             if direction == 'SHORT' and SPIKE_FILTER_ENABLED:
                 # Skip spike filter in downtrends — green candles are pullbacks, not reversals
                 _skip_spike = False
@@ -5084,6 +5084,21 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                             log(f"  🚫 [LONG-HIGH-70] {tkn}: LONG blocked — RSI {float(_lhb_rsi):.1f} > {LONG_HIGH_OVERBOUGHT_RSI_MIN} + HIGH vol (exhaustion chase; meta-source)")
                             _tombstone_pending(tkn, direction, 'long-high-70', dry)  # CEO label 20261030
                             continue
+                except Exception:
+                    pass  # non-fatal
+            # ── rider LONG in HIGH vol SHADOW (brain_auditor #364 2026-12-10) ──────
+            # Log-only counterfactual — zero behavior, no tombstone, no continue.
+            # Full evidence + pre-registered ENFORCE bar: hermes_constants
+            # BTC_PUMP_RIDER_LONG_HIGH_SHADOW block. Component match on src so combo
+            # fills (e.g. 'btc-pump-rider+,r2v2-long6') are captured too; the 30d
+            # evidence cohort is the exact cell (24T -$0.79), combo slice 3T -$0.23
+            # same-sign. src= is logged so a later join can split the two.
+            if direction == 'LONG' and BTC_PUMP_RIDER_LONG_HIGH_SHADOW and 'btc-pump-rider+' in (src or ''):
+                try:
+                    _rhl_atr = _get_atr_pct(tkn)
+                    _rhl_vreg = _classify_volatility(_rhl_atr) if _rhl_atr is not None else 'NORMAL'
+                    if _rhl_vreg == 'HIGH':
+                        log(f"  👁️ [RIDER-HIGH-LONG-SHADOW] {tkn} LONG WOULD-BLOCK — src={src} HIGH vol (30d exact cell n=24 gross -$0.79 WR45.8% fisher p=0.0168 vs EXTREME +$1.34 76.5%; ENFORCE=False)")
                 except Exception:
                     pass  # non-fatal
             # ── SHORT RSI ceiling: block SHORT at overbought RSI (momentum favors LONG) ──
