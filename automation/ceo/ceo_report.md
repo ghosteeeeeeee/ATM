@@ -2519,3 +2519,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 12T -0.87 33.3% | 7d 137T -1.70 48.2%
 ### Findings: disk 96% WARN repeated 3x since 12:57Z; bb-squeeze+ freq deviation 0/h (15:00Z); control tower 0 overdue / 1 due 12-11 (grindbreakout knife-exempt); rotating Q = regime memory updated? → NO — signal_regime_memory.json stale since Oct 11 (~60d, >7d bar)
 ### Recommendation: update signal_regime_memory.json from DB (stale 60d); disk cleanup before it trips a failure
+
+## CEO Status — 20261210T193913Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 11T -0.65 36.4% | 7d 133T -1.21 48.9%
+### Findings: Regime memory stale — signal_regime_memory.json last updated Oct 11 (~2mo, bar is 7d); disk 96% used WARN repeating.
+### Recommendation: Refresh signal_regime_memory.json from DB and trim disk; everything else clean (both services active, 2 open = one BTC SHORT stack).

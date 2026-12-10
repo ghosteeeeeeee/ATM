@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-10 13:44 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-10 19:44 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,250 | **WR:** 51.8% | **PnL:** -134.56%
+- **Total trades (all time):** 4,251 | **WR:** 51.8% | **PnL:** -135.62%
 - **Date range:** 2026-07-29 → 2026-12-10
 
 ---
@@ -23,7 +23,8 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| jup_yolo_mirrored | LONG | 4 | 50.0% | -0.50 | ❓ | Needs more data |
+| jup_yolo_mirrored | LONG | 3 | 33.3% | -1.30 | ❓ | Needs more data |
+| r2v2-long3 | LONG | 3 | 33.3% | -1.04 | ❓ | Needs more data |
 
 ---
 
@@ -41,7 +42,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] jup_yolo_mirrored LONG** — WR=50.0%, PnL=-0.50% over 4 trades. Monitor next cycle.
+1. **[WATCH] jup_yolo_mirrored LONG** — WR=33.3%, PnL=-1.30% over 3 trades. Monitor next cycle.
+2. **[WATCH] r2v2-long3 LONG** — WR=33.3%, PnL=-1.04% over 3 trades. Monitor next cycle.
 
 ---
 
@@ -53,6 +55,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-10 | 7b74c37 | auto_1hr: storm packet (window-min -1.57%) + hourly log 2026... |
 | 2026-12-10 | cfa782b | automation: hourly analysis 2026-12-10 10:58 — no config cha... |
 | 2026-12-09 | f901d6f | trendline: the own-conclusions r1 recipe applied — the pierc... |
 | 2026-12-09 | 6d41510 | trendline module in SHADOW: the peak/bottom knit (OLS + the ... |
@@ -62,6 +65,5 @@ None found. Top performers are already enabled.
 | 2026-12-08 | c699cb9 | Auto-1hr: 2026-12-08 13:00 hourly analysis — no config chang... |
 | 2026-12-06 | 3077b36 | Daily trading system update (2026-12-06) |
 | 2026-12-05 | 3048acd | scripts: PAUSE hedge study — HEDGE_MODE='off' + dashboard P&... |
-| 2026-12-04 | 4d9c690 | S1: anti-bounce gate in 7d SHADOW (r2 re-spec: short-only, E... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

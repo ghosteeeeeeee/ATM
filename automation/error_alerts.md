@@ -8286,3 +8286,25 @@
 
 ## Error Alerts — 2026-12-10 16:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 17:42 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   [brain.py] ❌ TOK rc=N: stderr_tail=[TOK-TOK] info_rate: waited N.1s total, retrying (throttled: N line/60s)`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Price must be divisible by tick size. asset=N | [TOK-TOK] info_rate: waited N.1s total, retrying (throttled: N line`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: None, total_sz=None, notional_usdt=None, entry_price=None`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Price must be divisible by tick size. asset=N | [TOK-TOK] info_rate: waited N.1s total, retrying (throttled: N line`
+
+## Error Alerts — 2026-12-10 17:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 18:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 19:42 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: TOK TOK — signal TOK rolled back (prevents retry loop)`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🏷️ signal N marked TOK (executed=N, no trade opened) — analytics-safe terminal state`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): TOK TOK — TOK bypass blocked in SHORT_BIAS (LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK_ENABLED)`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: TOK bypass blocked in SHORT_BIAS (LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK_ENABLED)`
+- **REPEATED** (8x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-10 19:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)

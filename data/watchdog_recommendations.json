@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T16:43:20.442072+00:00",
+  "timestamp": "2026-12-10T19:43:22.789937+00:00",
   "steers": [
     {
       "severity": "urgent",
@@ -20,11 +20,20 @@
     {
       "severity": "warning",
       "category": "stale",
-      "title": "BTC open 15h, barely profitable",
-      "detail": "Trade open 15 hours. Only +1.9%. Opportunity cost \u2014 consider freeing capital.",
-      "trade_id": 17372,
+      "title": "BTC open 10h, barely profitable",
+      "detail": "Trade open 10 hours. Only +2.0%. Opportunity cost \u2014 consider freeing capital.",
+      "trade_id": 17375,
       "auto_executable": true,
       "id": "steer-003"
+    },
+    {
+      "severity": "warning",
+      "category": "stale",
+      "title": "BTC open 18h, barely profitable",
+      "detail": "Trade open 18 hours. Only +2.0%. Opportunity cost \u2014 consider freeing capital.",
+      "trade_id": 17372,
+      "auto_executable": true,
+      "id": "steer-004"
     }
   ],
   "portfolio_health": "critical",
@@ -32,15 +41,19 @@
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "BELOW",
-    "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "volatility": "NORMAL",
+    "zscore_tier": "STRONG_NEG",
     "velocity_state": "SLOW",
-    "acceleration_state": "FLAT",
-    "volume_regime": "LOW",
+    "acceleration_state": "NEGATIVE",
+    "volume_regime": "NORMAL",
     "linreg_alignment": 0.5,
-    "wyckoff_phase": "UNKNOWN",
-    "market_phase": "RECOVERY",
-    "trend_quality": "UP"
+    "wyckoff_phase": "ACCUMULATION",
+    "market_phase": "CALM",
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 2
+  "open_count": 2,
+  "deep_analysis": "```\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\nTRADE WATCHDOG \u2014 WARNING\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nOpen Trades: 2 (0 long, 2 short) \u2014 both BTC, same entry 48361.80\nUnrealized PnL: +1.73% each (SL 47811 locks +1.14%)\nRegime: SHORT_BIAS (agg 50/7 of 128, BTC 15m+4h short, continuum BELOW) | Vol: NORMAL\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udd34 [cluster] Close duplicate BTC short #17372 \u2014 identical entry/direction to #17375, its TP 47538 already at market (price 47494). Condition: still open at next cycle. Halves 100%-BTC correlation.\n\ud83d\udfe1 [stale] #17372 open 17h, #17375 open 9.8h \u2014 both flagged; keep #17375, SL 47811 is the exit. Exit/reassess only if 1m holds above continuum EMA300 ~47847 for 15-30m (SL sits just under it).\n\ud83d\udfe1 [regime] BTC 15m flipped 25x/24h (p95=26) \u2014 chop tape; directional bias re-test each cycle, aggregate 17 flips/24h = normal band.\n\ud83d\udfe2 [info] ICP SHORT pick written \u2014 watchlist only (AI_TRADER_ENABLED=False, will NOT execute).\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nBoth open shorts are on the RIGHT side \u2014 SHORT_BIAS everywhere, price falling, SL already in profit. Fresh-entry test: would open #17375 today; #17372 adds nothing.\n\nBleed pattern (7d, verified): ~46 of 64 losers were LONGs in a bear tape \u2014 pump-chain+ LONG n=20, btc-pump-rider+ LONG n=11 (0 armed), r2v2-long3 LONG n=6 avg meta_rsi 69.7. Winning side was short/flat; we bought strength the regime was selling. r2v2-long3 @ meta_rsi\u226570: 33% WR (14d, live traffic \u2014 auditor candidate, not a dead signal).\n\nChop-bleed KPI: 7d 86.9% / 14d 89.5% dollar share (baseline 84.1/85.6, NULL mfe=0, today arm 0/5) \u2014 elevated, under 92% breach. Entry-quality ownership stands.\n\n\u2500\u2500 Recommendations \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n1. Close duplicate BTC short #17372 (condition: open at next cycle)\n2. Hold #17375 \u2014 SL 47811 is the machine-checkable exit\n3. Prefer short-side setups while aggregate stays SHORT_BIAS (re-test \u2014 this condition flips ~17x/day)\n4. Brain-auditor: r2v2-long3 long-leg RSI\u226570 cell + btc-pump-rider+ 11-trade never-armed cohort\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n```\n\nSideways find: `signals.json` pending rows show impossible RSI values (IOTA SHORT rsi=100.0, GRASS LONG rsi=90.02) \u2014 likely a clamped/buggy RSI in those emitters; worth a look before those pendings fill.\n",
+  "agent_timestamp": "2026-12-10T19:21:17.326265+00:00",
+  "regime_context": "Source-pinned: 15m_regime.log 19:00 UTC aggregate=SHORT_BIAS (50/7/71 of 128); regimes.BTC 15m=SHORT_BIAS, 4h=SHORT_BIAS; continuum BELOW EMA300; volatility NORMAL; velocity SLOW, acceleration POSITIVE; wyckoff ACCUMULATION, market phase DECLINING, trend_quality UP (conflicting lagging read \u2014 do not trade on trend_quality alone). Flip rates 24h: aggregate 17 (normal band), BTC 15m 25 (near p95=26 \u2014 high churn, ~1h direction half-life). Directional steers above are condition-keyed to aggregate SHORT_BIAS + continuum BELOW and must be re-tested next cycle; BTC reclaiming EMA300 47847 invalidates the short thesis (SL 47811 already sits just under it).",
+  "pattern_alerts": "VERIFIED (PostgreSQL, 7d closes, meta_rsi from _signal_metadata):\n- P1: LONG-side entries vs SHORT_BIAS tape \u2014 ~46 of 64 losers LONG. Families: pump-chain+ LONG n=20 avg -$0.10 (armed 6/20), btc-pump-rider+ LONG n=11 avg -$0.11 (armed 0/11), r2v2-long3 LONG n=6 avg -$0.12 (armed 0/6), jup_yolo LONG n=5, warrior-sr-confirm+ LONG n=4. Winning side: short/flat. Why not us: long emitters firing into bear regime, entries avg meta_rsi 60-70 (chasing strength the regime sells).\n- P2: r2v2-long3 overbought-long cell \u2014 14d by entry meta_rsi: >=70 n=6 33% WR -$0.31; 55-69 n=7 43% WR -$0.09. Winning side: short the pump or stay flat. Live traffic (6 trades/7d) \u2014 not a dead signal; entry-RSI cap = brain-auditor work.\n- P3: chop-bleed dollar share 7d 86.9% / 14d 89.5% (baseline 84.1/85.6), NULL mfe losers = 0 both windows, today arm rate 0/5. Under 92% breach line; entry-quality ownership stands.\n- Not flagged: all families above have live 7d traffic (dead-signal check passed); no re-proposed kills."
 }
