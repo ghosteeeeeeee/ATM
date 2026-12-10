@@ -195,8 +195,11 @@ def run(prices_dict=None):
                     # merge-by-direction machinery dedups any later re-breaks
                     try:
                         from signal_schema import add_signal
+                        # timeframe = the pair's OWN TF: a hardcoded '15m'
+                        # would mislabel the 5m/1m pairs the moment the
+                        # shadow flips live
                         add_signal('BTC', direction.upper(), SOURCE, SOURCE,
-                                   confidence=65, price=close, timeframe='15m')
+                                   confidence=65, price=close, timeframe=tf)
                         _log(f"[trendline] LIVE {pair_name} {direction.upper()} "
                              f"emitted at {close:,.0f} (knit {line:,.0f}, "
                              f"{fit['method']}, touches={touches})")
