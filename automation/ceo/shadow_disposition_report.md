@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-10T08:15:00.224802+00:00
-registry: 192 entries (open=30)
+# Shadow disposition report — 2026-12-10T16:52:39.960436+00:00
+registry: 193 entries (open=31)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -196,3 +196,4 @@ registry: 192 entries (open=30)
 - DONE amplify-rider-high-widen-counterfactual: REJECTED same-run 2026-12-09 #361 — every bar fails: net<0, all 4 weeks negative, no same-sign. Widen EXTREME->HIGH would have ADDED a losing regime to a validated cell. Logged so the counterfactual is not re-run. (2026-12-09T16:46:08Z)
 - OPEN amplify-bbsqueeze-high-long-cell-watch: deadline=2026-12-16T00:00:00Z | (no parseable source)
 - OPEN amplify-weekly-why-not-2026-12-10: deadline=2026-12-14T00:00:00Z | (no parseable source)
+- OPEN long-bias-above-shadow: deadline=? | (no parseable source)

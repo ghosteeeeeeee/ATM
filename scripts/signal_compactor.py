@@ -3550,6 +3550,40 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                     else:
                         log(f"  📊 [LONG-NEUTRAL] {token} LONG WOULD-BLOCK — 4h regime NEUTRAL, no LONG edge — demoted 2026-11-20, ×0.7, review 2026-12-04 (D4 Batch-1)")
                     _d4_gate_mult[(token.upper(), direction.upper())] = PENALTY_MULT
+            # ── LONG-BIAS-ABOVE SHADOW (brain_auditor #364 2026-12-10) ────────
+            # 30d closed LONGs: token-4h LONG_BIAS = 107T net -3.57 WR 43.9%
+            # (6/6 consecutive negative ISO weeks, Fisher p=0.035 vs other LONG);
+            # the ABOVE-BTC-EMA300 subset = 60T net -2.33 WR 38.3% (5/5 neg weeks
+            # binom p=0.031, blocks only 12.7% of 30d LONG winners). BELOW subset
+            # won (+...51.7%) so the cell is label+mean-position specific, not a
+            # blanket long block. Crash-month confounder NOT ruled out (30d window
+            # IS the -33% Dec crash) -> LOG-ONLY shadow, BTC_REGIME_ALIGN pattern:
+            # flag False = zero behavior; flip to enforce only via CEO after a 7d
+            # shadow review with same-sign hold. Registry: shadow_disposition
+            # entry long-bias-above-shadow (due 2026-12-17).
+            if direction.upper() == 'LONG' and _regime_4h == 'LONG_BIAS':
+                try:
+                    from hermes_constants import LONG_BIAS_ABOVE_SHADOW as _lba
+                    if _lba:
+                        _lba_ema = None
+                        try:
+                            import os as _lba_os, sqlite3 as _lba_sq
+                            from paths import HERMES_DATA as _lba_hd
+                            _lba_c = _lba_sq.connect(f'{_lba_hd}/continuum.db', timeout=3)
+                            try:
+                                _lba_r = _lba_c.execute(
+                                    "SELECT ema300_position FROM continuum_states "
+                                    "WHERE token='BTC' ORDER BY ts DESC LIMIT 1").fetchone()
+                            finally:
+                                _lba_c.close()
+                            if _lba_r:
+                                _lba_ema = _lba_r[0]
+                        except Exception:
+                            pass
+                        if _lba_ema == 'ABOVE':
+                            log(f"  📊 [LONG-BIAS-ABOVE-SHADOW] {token} LONG WOULD-BLOCK — token4h LONG_BIAS + BTC ABOVE EMA300 (30d 60T net -2.33 WR 38.3%, 5/5 neg wks) — counterfactual only, no deny")
+                except Exception:
+                    pass
             # ── EXTREME/FLAT regime blocks for v3 signals ──────────────────────
             # v3 SHORT: EXTREME 42% WR, FLAT 33% WR — no edge
             # v3 LONG: EXTREME 42% WR, FLAT 33% WR — no edge

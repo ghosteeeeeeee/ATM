@@ -5947,5 +5947,27 @@
     "after": "run 363",
     "rationale": "audit deliverable",
     "impact": "n/a"
+  },
+  {
+    "timestamp": "2026-12-10T16:58:29Z",
+    "agent": "brain_auditor",
+    "change": "Shipped LONG-BIAS-ABOVE log-only shadow gate (flag LONG_BIAS_ABOVE_SHADOW=True + signal_compactor WOULD-BLOCK branch)",
+    "type": "shadow",
+    "file": "scripts/hermes_constants.py + scripts/signal_compactor.py",
+    "before": "no gate/logging for LONG token-4h LONG_BIAS + BTC ABOVE EMA300",
+    "after": "log-only [LONG-BIAS-ABOVE-SHADOW] WOULD-BLOCK lines; zero deny; flag False reverts",
+    "rationale": "30d 60T -2.33 WR 38.3% 5/5 neg weeks p=0.031, 12.7% winners blocked, no prior art; crash-month confounder -> shadow not enforce",
+    "impact": "counterfactual collection starts next compactor run; enforce decision due 12-17"
+  },
+  {
+    "timestamp": "2026-12-10T16:58:29Z",
+    "agent": "brain_auditor",
+    "change": "Refreshed contrarian_outcome_join (16:30Z) + floor_admit_outcome_join (16:45Z, was 12h stale, no producer)",
+    "type": "creative",
+    "file": "data/contrarian_outcome_join.json + data/floor_admit_outcome_join.json",
+    "before": "contrarian 04:30Z, floor 04:40Z",
+    "after": "both fresh 16:30-16:45Z",
+    "rationale": "mandated unconditional join refresh",
+    "impact": "contrarian flip 47.7% n=5344; floor verdict FAIL sign-flipped, CLOSED route reconfirmed"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T16:13:20.314553+00:00",
+  "timestamp": "2026-12-10T16:43:20.442072+00:00",
   "steers": [
     {
       "severity": "urgent",
@@ -20,8 +20,8 @@
     {
       "severity": "warning",
       "category": "stale",
-      "title": "BTC open 14h, barely profitable",
-      "detail": "Trade open 14 hours. Only +1.9%. Opportunity cost \u2014 consider freeing capital.",
+      "title": "BTC open 15h, barely profitable",
+      "detail": "Trade open 15 hours. Only +1.9%. Opportunity cost \u2014 consider freeing capital.",
       "trade_id": 17372,
       "auto_executable": true,
       "id": "steer-003"
@@ -32,15 +32,15 @@
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "BELOW",
-    "volatility": "NORMAL",
-    "zscore_tier": "NEG",
+    "volatility": "LOW",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
-    "volume_regime": "NORMAL",
-    "linreg_alignment": 1.0,
+    "acceleration_state": "FLAT",
+    "volume_regime": "LOW",
+    "linreg_alignment": 0.5,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "CALM",
-    "trend_quality": "STRONG_DOWN"
+    "market_phase": "RECOVERY",
+    "trend_quality": "UP"
   },
   "open_count": 2
 }

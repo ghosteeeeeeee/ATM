@@ -3853,6 +3853,17 @@
       "disposition": "0 NEW proposals. Ranked 30d n>=10 net>0 = rider EXTREME LONG +1.34 (claimed 12-14) · atp NORMAL SHORT +1.02 (CEO, NO-SHIP 11-21) · jup NORMAL LONG +0.95 (claimed 12-12/12-23) · bb-squeeze HIGH LONG +0.42 (claimed 12-16) · jup HIGH LONG +0.16 / HIGH SHORT +0.13 / NORMAL SHORT +0.10 below +0.25 bar. n>=5 early: ai-trader-auto EXTREME SHORT n=7 +1.08 = 100% BTC token-concentration FAIL + CEO-manual excluded 12-09 + ai-trader-extreme-shadow already KILL; atr-trend+ NORMAL LONG n=9 +0.17 = CLAIMED (amplify-atp-normal-long-cell-watch 12-01) + weekly sign-flip (+0.20/-0.03) same-sign FAIL. Type-(a): no widen candidate survives (#361 rider HIGH widen REJECTED). Type-(b): WINNER_CELL_SIZE_MULT=1.0 re-raise CEO-gated, #234 showed 69.5% fills floor at HL_MIN. Flip-KPI 0 this week; next candidate maker pilot 12-12.",
       "default": "NO CHANGE",
       "deadline": "2026-12-14T00:00:00Z"
+    },
+    {
+      "id": "long-bias-above-shadow",
+      "kind": "eval",
+      "status": "open",
+      "due_at": "2026-12-17T00:00:00Z",
+      "created_by": "brain_auditor #364",
+      "title": "LONG-BIAS-ABOVE shadow first read (log-only gate shipped 2026-12-10)",
+      "desc": "signal_compactor shadow emits [LONG-BIAS-ABOVE-SHADOW] WOULD-BLOCK when token4h=LONG_BIAS AND BTC ema300=ABOVE (flag LONG_BIAS_ABOVE_SHADOW, log-only, zero deny). Pre-reg bars for ENFORCE: (a) >=30 shadow would-block lines collected, (b) counterfactual cohort same-sign negative on 7d AND 14d windows at read time, (c) blocked-would-win share of LONG winners <=20%, (d) crash-month confounder addressed — must hold in a non-crash sub-window or be labeled regime-specific and left shadow. FAIL any bar -> keep shadow or kill flag. Evidence base: 30d 60T net -2.33 WR 38.3% 5/5 neg ISO wks binom p=0.031, blocks 12.7% of 181 LONG winners; full LONG_BIAS LONG 107T -3.57 6/6 neg wks Fisher p=0.035.",
+      "evidence": "PG trades 30d: LONG x entry_regime_4h=LONG_BIAS x metadata btc_ema300_position=ABOVE = 60T -2.33 WR 38.3% arm 36.7%; NEUTRAL+ABOVE control 147T -0.19 WR 55.1% (label-specific, not EMA-specific); BELOW cohort 29T -0.52 WR 51.7% won. Weekly -0.02/-0.05/-0.42/-0.74/-1.09.",
+      "not_a_duplicate_of": "BTC_REGIME_ALIGN (continuum-score allow for NEUTRAL longs, different direction) / LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK (SHORT_BIAS side, bypass path) / LONG_NEUTRAL_BLOCK (NEUTRAL, demoted to x0.7 2026-11-20)"
     }
   ],
   "updated_at": "2026-12-10T04:52:21Z",

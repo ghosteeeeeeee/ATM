@@ -13915,5 +13915,33 @@
     "category": "measurement",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-10T16:58:29Z",
+    "idea": "LONG-BIAS-ABOVE shadow gate: log WOULD-BLOCK when token4h=LONG_BIAS AND BTC ema300=ABOVE",
+    "rationale": "30d 60T net -2.33 WR 38.3%, 5/5 consecutive negative ISO weeks (binom p=0.031), Fisher p=0.035 vs other LONG; blocks only 12.7% of LONG winners; NEUTRAL+ABOVE control flat (-0.19) proves label-specific not EMA-specific; BELOW cohort won. No prior art found for this exact cell.",
+    "expected_impact": "+2.33/30d if cohort holds OOS (~$0.08/day at current 0.25x size)",
+    "category": "entry sniper",
+    "status": "shipped_shadow",
+    "risk": "low — log-only, flag off = zero behavior",
+    "confounder": "30d window IS the -33% Dec crash — enforcement blocked pending 7d shadow review (registry long-bias-above-shadow due 12-17)"
+  },
+  {
+    "date": "2026-12-10T16:58:29Z",
+    "idea": "Shadow-cohort denominator guard: tag shadow WOULD-BLOCK lines with whether the signal survived ALL downstream gates, so 7d reviews don't overcount mid-pipeline would-blocks",
+    "rationale": "reviewer finding: shadow sits before pump-chain HIGH / volume-breakout / confluence / vol-gate deny paths, so raw WOULD-BLOCK count > true trade count",
+    "expected_impact": "corrects counterfactual denominator for this and BTC-REGIME-ALIGN shadows",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-10T16:58:29Z",
+    "idea": "Stack-aware watchdog exposure: dedupe open rows by (token, direction, hl_entry_price) or read HL clearinghouseState before emitting 'Over-exposed' steers",
+    "rationale": "steer-001 urgent fired 2 consecutive runs against ONE HL position (0.00047 BTC) — false alarms train the CEO to ignore the steer",
+    "expected_impact": "eliminates recurring false over-exposure steer",
+    "category": "ops",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

@@ -3037,6 +3037,16 @@ R2_TREND_SHORT_MIN_PRE_MOVE = 0.0     # min pre-entry move % — block SHORT whe
 R2_TREND_SHORT_MIN_BARS     = 3       # min bars since trend started — raised from 2, match LONG (2 = fading moves)
 SHORT_NEUTRAL_BLOCK_ENABLED = True    # CEO 2026-08-22 — block SHORT in NEUTRAL regime (0% WR, -1.12/7d). No SHORT edge in flat market.
 LONG_NEUTRAL_BLOCK_ENABLED  = True    # CEO 2026-09-02 — block LONG in NEUTRAL regime (399T/7d -$2.33, ALL LONG signals bleed). No LONG edge in flat chop.
+# ── LONG-BIAS-ABOVE SHADOW (brain_auditor #364, 2026-12-10) ──────────────────
+# LOG-ONLY counterfactual: LONG when token 4h = LONG_BIAS AND BTC ema300_position
+# = ABOVE. 30d cohort 60T net -2.33 WR 38.3%, 5/5 consecutive negative ISO weeks
+# (binom p=0.031), blocks only 12.7% of 30d LONG winners; full LONG_BIAS LONG
+# cohort 107T -3.57 (6/6 neg wks, Fisher p=0.035 vs other LONG). BELOW subset
+# won (51.7% WR) so it is NOT a blanket long block. Crash-month confounder not
+# ruled out -> SHADOW ONLY (BTC_REGIME_ALIGN pattern). True = log WOULD-BLOCK
+# lines in signal_compactor, ZERO deny. Flip to enforce ONLY via CEO after 7d
+# shadow review with same-sign hold. Revert: set False (log line disappears).
+LONG_BIAS_ABOVE_SHADOW = True
 ACCEL_300_V3_SHORT_EXTREME_BLOCK = True  # 2026-09-07 — block v3 SHORT in EXTREME (42% WR, -$0.34). No SHORT edge in extreme volatility.
 ACCEL_300_V3_SHORT_FLAT_BLOCK = True     # 2026-09-07 — block v3 SHORT in FLAT (33% WR). No SHORT edge in flat market.
 ACCEL_300_V3_LONG_EXTREME_BLOCK = True   # 2026-09-07 — block v3 LONG in EXTREME (42% WR, -$0.96). No LONG edge in extreme volatility.
