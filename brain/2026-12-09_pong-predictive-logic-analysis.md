@@ -20,10 +20,11 @@ extrapolation MAE 1.7–2.8× worse than persistence, n=7.6M bars, token-bootstr
 direct standardization), (2) the **landing distribution** after a bounce — at the
 4h horizon median travel is ~47–49% of the court, only ~20–24% cross to the
 opposite wall (at the 8h production hold: 35% cross, median 67% — re-derive
-before use), (3) **time-to-target feasibility** — Pong computes whether the ball
-arrives before the clock; we set TPs without ever asking this.
-Three concrete integration points below, all requiring OOS validation before any
-live use (single-period probes, in-sample, no fees).
+before use), (3) ~~time-to-target feasibility~~ — **REFUTED at trade level
+(§6): velocity-ETA adds nothing at production decision points; only two
+integration points now stand, both unvalidated at their decision points.**
+All require OOS validation before any live use (single-period probes,
+in-sample, no fees).
 
 ---
 
@@ -116,20 +117,18 @@ Mid-court, velocity sign → which wall gets hit first within 4h (n=211,889 hits
 
 ## 4. Integration proposal (what survives)
 
-### ✅ TP feasibility — "can the ball reach the paddle before the clock?"
-Pong's AI doesn't just predict *where* — it checks *when* (intercept before the
-ball passes). We set TP prices and never ask whether velocity implies reaching
-them inside `UNIVERSAL_MAX_HOLD_MINUTES=480`. **Add a time-to-target check where
-TPs are computed** (`tpsl_utils.compute_atr_tp_price` / RR engine): if
-dist_to_tp / velocity > max_hold, the TP is unreachable → pull the target in or
-let the structural level be the target. This is trajectory math applied where it
-survives: a feasibility check on one segment, not a full path forecast.
-(Auditor verified genuinely new: `_momentum_projected_tp` only *extends* TP with
-no time dimension, `compute_atr_tp_price` is pure ATR-distance, no time-to-target
-code exists anywhere. **Caveat: needs velocity-*toward*-TP + an ATR speed floor,
-or it degenerates into constant target-pulling** — Probe A undercuts naive
-velocity as a level forecast, so the check must gate on feasibility only, never
-on projected landing price.)
+### ❌ TP feasibility (velocity-ETA vs the clock) — **REFUTED by trade-level validation, 2026-12-10**
+*Originally proposed here as ✅; §6 documents the three-test validation that
+killed it.* Pong's AI checks *when*, not just *where* — but at production
+decision points, entry-time velocity toward the TP adds ~nothing to predicting
+whether the ball arrives: the clock test was null at real entries (REACH 2.8% vs
+AWAY 2.7% conservative fills), the TP-vs-SL race was null within R:R strata
+(+1.5–2.2pp raw, reversed or tied OOS), and 91–98% of trades exit without ever
+touching their target — the 480-min clock barely binds because trail/SL exits
+preempt it. The real TP-placement question belongs to the already-approved
+`tp_vs_trail_sim.py` shadow study (arms A2–A5), not to a new velocity check.
+Distance remains the dominant fill predictor (85–90% at <0.5% → 15–33% at >4%)
+but the RR engine already caps TP distance via regime `tp_max`.
 
 ### ✅ Approach-speed modifier at walls — the 8-segment paddle
 Pong: contact point determines return angle. Trading: entry quality depends on
@@ -173,7 +172,7 @@ historical tape. No new machinery needed now.
 ## 5. Validation requirements before ANY live use (the PATTERN rules)
 
 These probes are single-period, in-sample, no fees, no OOS split. Before any of
-the three ✅ items ships:
+the two remaining ✅ items ships (a) is now refuted — see §6:
 1. Reproducibility — rerun scripts, same numbers.
 2. p-values / CIs (break-rate z≈8.3 reproduced by auditor with cluster bootstrap,
    but ~60% momentum-composition means the *causal* reading needs the
@@ -185,7 +184,71 @@ the three ✅ items ships:
    aligned — the new modifier must not double-count or contradict it).
 6. Shadow rollout via `automatic-implementation` skill (off → collect → flip).
 
+## 6. §5 step-1 validation results (2026-12-10): TP feasibility REFUTED
+
+Three tests, run in order of increasing production realism. All parameter-free
+(the only constant is the production clock, 480). Scripts committed under
+`scripts/analysis/`.
+
+**Test 1 — random-bar OOS probe** (`pong_tp_feasibility_oos.py`, 179 tokens,
+70/30 split, step-120 main + step-480 non-overlapping robustness):
+- REACH vs AWAY fill lift *within* distance bins: **+2.8 to +5.8pp at <1%
+  (stable across both samplings)**, −1.4 to +10.4pp at 1–4% (unstable),
+  ≈0 at >4%.
+- SLOW (ETA>480) vs REACH within bins: **~no difference at 1–4% distances**;
+  gap only at >4% LONG (13.5% vs 32.0%, n=126). SLOW = **1.5%** of bars;
+  AWAY = **54%** — the action space is broken: act on SLOW alone and the check
+  is near a no-op; act on AWAY too and it degenerates into constant
+  target-pulling (exactly the auditor's caveat).
+- Distance dominates: fill falls monotonically 85–90% (<0.5%) → 15–33% (>4%).
+
+**Test 2 — trade-level clock test** (`pong_tp_feasibility_trades.py`, 505 real
+closed entries within candle coverage, conservative fill window ending at the
+actual exit, entry bar excluded):
+- **Null.** OOS: REACH 2.8% (n=71) vs AWAY 2.7% (n=75) conservative fill;
+  IS showed +6pp at 1–2% but +1pp at >2% — no stable separation.
+- **Key structural finding: 91–98% of trades exit without ever touching their
+  stored target** (fill 2–9% across buckets) — trail/SL exits preempt the clock,
+  so "TP vs 480-min clock" is the wrong race under current exit architecture.
+- Bucket shares at real entries ≈ random bars (REACH ~47%, SLOW ~3–4%,
+  AWAY ~49%) — the fire-rate concern transfers to production entries.
+
+**Test 3 — trade-level TP-vs-SL race** (`pong_race_trades.py`, 439 entries after
+sanity, pure 480-min race ignoring actual exit, floor-first tie → SL wins,
+stratified by entry R:R):
+- **Velocity cannot call the race.** REACH 21.4/23.2% TP-first vs AWAY
+  19.9/21.0% (IS/OOS) — +1.5/+2.2pp raw, and **null or reversed within R:R
+  strata** (R:R≥2: 20.6 vs 22.3 IS, 24.4 vs 23.9 OOS). SLOW n=10/5 —
+  uninformative. Geometry dominates: R:R<1 → 67–100% TP-first, R:R≥2 → 21–24%.
+- Overall race: **SL-first 72–73%, TP-first 20–24%, no-touch 3–7%** — the ball
+  reaches the stop paddle ~3× more often than the target paddle.
+- Caveats: `stop_loss` in the DB is the *final* (possibly trailed) stop — 64
+  trailed-past-entry trades were sanity-skipped; entry-time SL not recoverable
+  from trades (no audit column), so R:R strata are noisy for trailed winners.
+  Bias is unlikely bucket-correlated (trailing shouldn't correlate with
+  entry-velocity bucket), and Tests 1–2 plus Probe C are SL-free nulls, so the
+  conclusion doesn't rest on this. n=123 OOS is thin.
+
+**Verdict: integration point (a) is dead as designed.** Velocity-toward-TP adds
+~nothing at the three points where production would use it. This is the same
+finding as Probe A/C and `linreg-fade-research`: raw slope forecasts nothing;
+its only validated use is *fading extremes*. Points (b) approach-speed wall
+modifier and (c) half-court prior remain standing but **unvalidated at their
+decision points** — (b)'s residual after momentum standardization is only
+~1.8pp, so skepticism applies there too; both still require their own OOS +
+independent audit before any shadow rollout. Nothing from this section ships.
+
+Side-context for `tp_vs_trail_sim.py` (untouched, CEO-approved, pre-registered):
+the conservative2–9% target-touch-before-exit rate is exactly the gap its
+fixed-TP arms (A2–A5) measure — no collision, no re-proposal.
+
 ## Probe scripts
+- `/tmp/pong_probe.py` — trajectory vs persistence
+- `/tmp/pong_bounce_probe.py` — break rate by speed + landing distribution
+- `/tmp/pong_firstwall_probe.py` — first-wall accuracy + ETA error
+- `scripts/analysis/pong_tp_feasibility_oos.py` — §6 Test 1: random-bar OOS probe
+- `scripts/analysis/pong_tp_feasibility_trades.py` — §6 Test 2: trade-level clock test
+- `scripts/analysis/pong_race_trades.py` — §6 Test 3: TP-vs-SL race at entries
 - `/tmp/pong_probe.py` — trajectory vs persistence
 - `/tmp/pong_bounce_probe.py` — break rate by speed + landing distribution
 - `/tmp/pong_firstwall_probe.py` — first-wall accuracy + ETA error
