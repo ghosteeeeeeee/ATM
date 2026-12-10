@@ -1,0 +1,138 @@
+# Pong Predictive Logic → Hermes Integration Analysis (2026-12-09)
+
+**TL;DR:** Pong's core trick — linear trajectory extrapolation to predict where
+the ball lands — **fails on market data** (49.6% first-wall accuracy, worse than
+a coin flip; ETA error 91%; extrapolation MAE 1.7–2.8× worse than persistence,
+n=7.6M bars). What DOES transfer from Pong: (1) the **bounce interaction** — fast
+approach breaks through a wall 39% vs 32% for slow (z≈8.7, n=24k), (2) the
+**landing distribution** after a bounce — median travel is 47% of the court, only
+20% cross to the opposite wall, (3) **time-to-target feasibility** — Pong computes
+whether the ball arrives before the clock; we set TPs without ever asking this.
+Three concrete integration points below, all requiring OOS validation before any
+live use (single-period probes, in-sample, no fees).
+
+---
+
+## 1. What Pong actually does (research: Wikipedia/Pong)
+
+Mechanics that matter for prediction:
+
+| # | Pong mechanic | Detail |
+|---|---------------|--------|
+| 1 | **Deterministic ball physics** | Ball moves linearly (x,y velocity), reflects off walls/paddles. The AI opponent predicts the intercept point and moves the paddle there — the entire game is solved trajectory math. |
+| 2 | **8-segment paddle** | Contact point determines return angle: center segment → 90°, outer segments → sharper angles. Where the ball hits determines where it goes next. (Alcorn's original design.) |
+| 3 | **Ball accelerates during a rally** | Speed increases the longer it stays in play; resets on a miss. |
+| 4 | **Defect as difficulty** | Paddles can't reach top of screen (circuit defect Alcorn kept) — hard bounds create predictable failure zones. |
+| 5 | **Difficulty levels / self-play** | AI difficulty = reaction time + prediction error. Auto mode = two AIs rallying indefinitely — continuous self-play for hours. |
+
+The user's framing: use the game's logic to predict "where the ball will land"
+in the trading system — i.e., price trajectory forecasting.
+
+## 2. What we already have (inventory, no duplication)
+
+| Pong concept | Existing Hermes component | File |
+|---|---|---|
+| The court (walls) | S/R map from candles + liquidation + book | `risk_reward_engine.build_sr_map` |
+| Ball velocity | `_compute_velocity_aligned` (5-bar close-to-close velocity vs ATR) | `risk_reward_engine.py:510` |
+| Trajectory projection | `_momentum_projected_tp` — projects TP forward from per-candle velocity, extend-only, capped | `risk_reward_engine.py:540` |
+| Slope forecast (validated) | `linreg_fade` — 20-bar OLS slope vs own P10/P90 deciles → 8h forward return. The ONLY validated trajectory-style edge (SHORT WR 54.7%, +0.217%/t, n=6138) | `signals/linreg_fade.py` |
+| Direction prediction | `candle_predictor` — LLM 4h direction with per-token inversion logic (DOWN predictions measurably anti-correct, 57,550 predictions) | `candle_predictor.py` |
+| Wall-break prediction | `predict_stop_hunt`, `predict_cascade` | `coin_tracker_score.py:372,444` |
+| Self-play simulation | auto_trader **shadow mode** — hypotheticals advance against real price, zero live effect | `auto_trader.py` |
+| Ball acceleration | accel family (`accel_300*`, `atr_trend_accel`, speed_tracker) | `signals/` |
+
+**Key overlap:** `_momentum_projected_tp` already IS ball-trajectory projection
+for TP placement. `linreg_fade` already IS the validated version of slope→future
+return. Any new "Pong predictor" must not duplicate these.
+
+## 3. Probe results (ran against `candles.db`, 7.6M closed 1m bars, ~30d)
+
+### Probe A — trajectory extrapolation vs persistence (the Pong core)
+Forecast price at h ∈ {30,60,120,240} bars using OLS slope extrapolation:
+
+| Horizon | Persistence MAE% | Velocity MAE% | Lift | Direction acc |
+|---|---|---|---|---|
+| 30m | 0.59 | 1.02 | **−72%** | 46.2% |
+| 1h | 0.84 | 1.83 | **−118%** | 47.4% |
+| 2h | 1.19 | 3.42 | **−188%** | 47.7% |
+| 4h | 1.71 | 6.53 | **−282%** | 48.8% |
+
+**Verdict: naive Pong physics loses to "price stays here" at every horizon, and
+direction accuracy is *below* coin-flip.** The market ball has friction, other
+players, and news — it is not a frictionless projectile. (Consistent with our own
+linreg research: raw slope is a *fade* signal at extremes, not a continuation
+signal — `brain/linreg-fade-research.md`.)
+
+### Probe B — the bounce (wall interaction)
+Court = prior 4h high/low; touch = within 0.2%:
+
+- **Fast approach (≥0.15%/10bar) breaks the upper wall 39.0% of the time vs 32.4%
+  for slow** (n=19,152 vs 4,868; z≈8.7). Caveat: partially entangled with plain
+  momentum continuation — needs OOS + drift-disentangle before use.
+- **Post-bounce landing distribution** (bounce off lower wall, n=11,011): 20.1%
+  reach the opposite wall, 27.2% stop mid-court, **52.7% fall back to the same
+  wall**. Median peak travel = **47% of court**.
+- Baseline comparison as constructed is confounded (different starting positions,
+  max-over-horizon bias) — treat the 47% as the usable number, not the baseline.
+
+### Probe C — first-wall prediction (the actual "where will the ball land")
+Mid-court, velocity sign → which wall gets hit first within 4h (n=211,889 hits):
+
+- **Accuracy 49.6% (z = −3.8 vs 50%) — significantly *worse* than coin flip.**
+- **ETA error (linear extrapolation): median 91%** — timing is worthless too.
+- No speed bucket rescues it (49.0–50.0% across all three).
+
+## 4. Integration proposal (what survives)
+
+### ✅ TP feasibility — "can the ball reach the paddle before the clock?"
+Pong's AI doesn't just predict *where* — it checks *when* (intercept before the
+ball passes). We set TP prices and never ask whether velocity implies reaching
+them inside `UNIVERSAL_MAX_HOLD_MINUTES=480`. **Add a time-to-target check where
+TPs are computed** (`tpsl_utils.compute_atr_tp_price` / RR engine): if
+dist_to_tp / velocity > max_hold, the TP is unreachable → pull the target in or
+let the structural level be the target. This is trajectory math applied where it
+survives: a feasibility check on one segment, not a full path forecast.
+
+### ✅ Approach-speed modifier at walls — the 8-segment paddle
+Pong: contact point determines return angle. Trading: entry quality depends on
+*where in the zone* and *how fast* price arrives. The 39%/32% break signal says:
+**don't fade a wall when the ball is fast** (this empirically supports the
+standing doctrine "never fade momentum"). Concrete, minimal use: a confidence
+modifier in the RR engine when entry is against a wall and approach speed is in
+the top tercile — down-weight, don't block (philosophy: never blanket-block).
+
+### ✅ Half-court TP prior — the landing distribution
+Median bounce travels 47% of the court; only 20% cross fully. When the nearest
+S/R target implies a full-court crossing, the fill odds are ~1-in-5. Use the
+landing distribution as a prior for TP placement: prefer targets at ≤50% court
+travel unless approach speed says the wall breaks (fast-ball exception).
+
+### 🎮 Self-play / difficulty — already built, extend later
+auto_trader shadow mode is the "plays with itself for hours" equivalent.
+" increasing difficulty" maps to regime-tiered walk-forward backtests (trend =
+easy mode, chop = hard mode) — the signal-backtest skill already runs on
+historical tape. No new machinery needed now.
+
+### ❌ Rejected
+- **Full trajectory predictor** (predict landing price/time from velocity) —
+  refuted by Probes A and C. Would duplicate `_momentum_projected_tp` and
+  `linreg_fade` anyway, both of which already exist and (in linreg's case) are
+  validated.
+
+## 5. Validation requirements before ANY live use (the PATTERN rules)
+
+These probes are single-period, in-sample, no fees, no OOS split. Before any of
+the three ✅ items ships:
+1. Reproducibility — rerun scripts, same numbers.
+2. p-values / CIs (break-rate has z≈8.7 but is partially tautological).
+3. OOS split — derive on first 70%, validate on last 30% + last-14d holdout.
+4. Out-of-sample on data not used to derive (the 39/32 split especially).
+5. Filter-collision check — approach-speed modifier vs existing momentum gates
+   (`RR_ENGINE_MOMENTUM_SR_FILTER` already skips nearby levels when velocity
+   aligned — the new modifier must not double-count or contradict it).
+6. Shadow rollout via `automatic-implementation` skill (off → collect → flip).
+
+## Probe scripts
+- `/tmp/pong_probe.py` — trajectory vs persistence
+- `/tmp/pong_bounce_probe.py` — break rate by speed + landing distribution
+- `/tmp/pong_firstwall_probe.py` — first-wall accuracy + ETA error
