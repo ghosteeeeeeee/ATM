@@ -138,15 +138,18 @@ def main():
     assert abs(TL.line_value(ct_fit, ct1) - 50641) < 150, \
         f"the red line must run to the second peak (50,641): {TL.line_value(ct_fit, ct1):,.0f}"
 
-    # every generation's lines exist with a valid status (the status itself
-    # is market state — ARMED/BROKEN/IMMATURE/CLOSED are all legal)
+    # every generation's sides carry a valid status — 'no-line' is the
+    # pine-directional state (the casoon port draws only falling resistance
+    # and rising support: a decline's falling base has NO valid support
+    # line, so that side legitimately carries none)
     for gid in [g['id'] for g in gens if g.get('active')]:
         g = by_id[gid]
         for side in ('top', 'bottom'):
             e = g[side]
-            assert e.get('line_now') is not None, f"gen{gid}.{side}: {e}"
-            assert e['status'] in ('ARMED', 'BROKEN', 'IMMATURE', 'CLOSED'), \
-                f"gen{gid}.{side}: {e['status']}"
+            assert e['status'] in ('ARMED', 'BROKEN', 'IMMATURE', 'CLOSED',
+                                   'no-line'), f"gen{gid}.{side}: {e['status']}"
+            if e['status'] != 'no-line':
+                assert e.get('line_now') is not None, f"gen{gid}.{side}: {e}"
 
     # ── 7: the lifecycle — a CONFIRMED break closes the generation and
     # spawns its successor (the new-trend detection), idempotently; the

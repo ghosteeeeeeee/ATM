@@ -8273,3 +8273,6 @@
 
 ## Error Alerts — 2026-12-10 15:00 UTC
 - **[WARN]** (freq_deviation_shadow): `bb-squeeze+`: FREQ DEVIATION UNDER source=bb-squeeze+ baseline=0.039/h current=0.000/h ratio=0.00 n_base=13 n_cur=0
+
+## Error Alerts — 2026-12-10 15:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)

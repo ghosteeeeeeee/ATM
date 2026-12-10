@@ -435,7 +435,8 @@ def _bootstrap_generations():
     4 green   1m the newest leg (from the second peak) — ACTIVE"""
     return [
         {'id': 1, 'tf': '15m', 'parent': None, 'end': '2026-12-09 07:00',
-         'label': 'A \u00b7 decline',
+         'label': 'A \u00b7 decline', 'auto': False,   # the CEO's approved
+         # lines stay (the orange is correct — no auto refit)
          'top': {'t0': TRENDLINE_A_T0, 't1': TRENDLINE_A_T1,
                  'primary': 'two_point', 'vocab': 'swing2'},
          'bottom': {'t0': TRENDLINE_FLOOR_T0, 't1': TRENDLINE_FLOOR_T1,
@@ -509,8 +510,8 @@ def load_generations():
             for g in gens:
                 b = boot.get(g.get('id'))
                 if b and not g.get('parent'):
-                    for k in ('tf', 'label'):
-                        if b.get(k) is not None:
+                    for k in ('tf', 'label', 'auto'):
+                        if k in b:
                             g[k] = b[k]
                     for side in ('top', 'bottom'):
                         g[side] = dict(b[side])
@@ -580,6 +581,39 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
     pts = hi if side == 'top' else lo
     entry = _line_entry(pts, atr, 'high' if side == 'top' else 'low',
                         now_ts, primary=w.get('primary') or 'two_point')
+    # the CEO's trusted pinescript (the casoon port): the auto line is the
+    # displayed + break-checked primary when the scan finds one; the legacy
+    # fits (ols/touch/two_point) stay as the signal's candidates and the
+    # fallback for TOPS too young to yield 3 confirmed pivots. Sides that
+    # EXPECT the auto but find none (the pine-invalid direction — e.g. a
+    # falling support in a decline: the pine only draws falling resistance
+    # and rising support) carry NO line — the legacy fits are stripped so
+    # the signal cannot fire on a line the pine would never draw.
+    if g.get('auto', True):
+        try:
+            piv_hi, piv_lo, prows = pivots_tf(tf, t0, fit_end)
+            pivs = piv_hi if side == 'top' else piv_lo
+            auto = find_auto_lines(pivs, prows, atr, side == 'top',
+                                   tf_min=TF_MIN.get(tf, 15))
+        except Exception:
+            auto = None
+        if auto:
+            entry['auto'] = auto
+            entry['method_primary'] = 'auto'
+            entry['line_now'] = line_value(
+                auto, (end_ts if g.get('end') and not t1 else now_ts))
+            entry['slope_pts_h'] = auto['b']
+            entry['touches'] = auto['touches']
+            entry['pierces'] = auto.get('pierces')
+        elif side == 'bottom':
+            # no pine-valid support on this side: no line at all
+            for k in ('ols', 'touch', 'two_point'):
+                entry.pop(k, None)
+            entry['method_primary'] = None
+            entry['line_now'] = None
+            entry['slope_pts_h'] = None
+            entry['touches'] = None
+            entry['status'] = 'no-line'
     frozen = (g.get('lines') or {}).get(side) if _frozen_ok else None
     if frozen and frozen.get('a') is not None:
         # the DRAWN line (persisted at fit time) is the line — the fresh
@@ -629,6 +663,177 @@ def close_generation(gen_id, break_ts):
     save_generations(gens)
     return succ
 
+
+
+# ── the Auto-Trendlines port (the CEO's trusted pinescript) ──────────────────
+# Ported from casoon/pine-scripts auto_trendlines.pine v1.2.0
+# (WavesUnchained) — "the pinescript that predicted these multiframe
+# trendlines well" (the CEO, 2026-12-10). The pieces my earlier fits lacked:
+# the DIRECTIONAL prior (falling-resistance / rising-support anchors only),
+# the 1.0xATR tolerance (0.25 was 4x too tight — it threaded noise), the
+# extreme-anchor tolerance doubling, the violation-% filter, the relevance
+# filter, the composite quality score and the greedy non-overlap selection.
+AUTO_MIN_TOUCHES = 3
+AUTO_TOL_MULT = 1.0          # x ATR — the pine's default
+AUTO_MIN_SPAN_BARS = 15
+AUTO_MAX_VIOL_PCT = 20.0
+AUTO_RELEVANCE_ATR = 5.0
+AUTO_MAX_PIVOTS = 30
+AUTO_PIVOT_LEFT = 5
+AUTO_PIVOT_RIGHT = 5
+
+
+def pivots_tf(tf, t0, t1, left=None, right=None):
+    """The pine's ta.pivothigh/pivotlow port: bar i is a pivot HIGH when its
+    high dominates `left` bars before and `right` bars after (the pivot's bar
+    = i). Returns (highs, lows) as [(bar_idx, ts, price)] — bar_idx is the
+    position within the fetched window's bar array."""
+    left = AUTO_PIVOT_LEFT if left is None else left
+    right = AUTO_PIVOT_RIGHT if right is None else right
+    table = TF_TABLE.get(tf, 'candles_15m')
+    con = _db()
+    try:
+        cur = con.cursor()
+        cur.execute(
+            f"SELECT ts, high, low, close FROM {table} WHERE token='BTC' "
+            "AND is_closed=1 AND ts BETWEEN ? AND ? ORDER BY ts", (t0, t1))
+        rows = cur.fetchall()
+    finally:
+        con.close()
+    highs, lows = [], []
+    n = len(rows)
+    for i in range(left, n - right):
+        win = rows[i - left:i + right + 1]
+        if rows[i][1] == max(r[1] for r in win):
+            highs.append((i, rows[i][0], rows[i][1]))
+        if rows[i][2] == min(r[2] for r in win):
+            lows.append((i, rows[i][0], rows[i][2]))
+    return highs, lows, rows
+
+
+def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15):
+    """The casoon Directional-scan port (see the block header). pivots =
+    [(bar_idx, ts, price)] chronological; rows = the window's bars (the
+    closes for the violation filter + the bar-index mapping). Returns the
+    selected line as {'a','b','t0','method':'auto','touches','violations',
+    'score'} in the a + b*(t-t0)/3600 form (b in pts/hour), or None.
+    Greedy non-overlap with max_lines=1 (one drawn line per side — the
+    strongest candidate wins)."""
+    try:
+        n = len(pivots)
+        if n < AUTO_MIN_TOUCHES or not atr or atr <= 0 or len(rows) < 2:
+            return None
+        tol = atr * AUTO_TOL_MULT
+        xs = [p[0] for p in pivots]
+        ys = [p[2] for p in pivots]
+        closes = [r[3] for r in rows]
+        last_idx = len(rows) - 1
+
+        # the extreme threshold: the 15th percentile of the pivot prices
+        # (the pine's topThresh) — anchors at the extreme earn a 2x
+        # tolerance and the score's extreme bonus
+        srt = sorted(ys, reverse=is_resist)
+        top_idx = max(0, int(n * 0.15) - 1)
+        top_thresh = srt[top_idx] if srt else None
+
+        cands = []
+        for i in range(n - 1):
+            for j in range(i + 1, n):
+                xi, yi = xs[i], ys[i]
+                xj, yj = xs[j], ys[j]
+                if xi == xj:
+                    continue
+                slope0 = (yj - yi) / (xj - xi)
+                # the DIRECTIONAL prior: the resistance anchors must fall,
+                # the support anchors must rise (the pine's Directional mode)
+                if is_resist and slope0 > 0:
+                    continue
+                if not is_resist and slope0 < 0:
+                    continue
+                intercept = yi - slope0 * xi
+                anchor_at_top = top_thresh is not None and (
+                    (is_resist and (yi >= top_thresh or yj >= top_thresh))
+                    or (not is_resist and (yi <= top_thresh or yj <= top_thresh)))
+                eff_tol = tol * 2.0 if anchor_at_top else tol
+                touches, sum_res, old_b, new_b = 0, 0.0, xi, xj
+                for k in range(n):
+                    expected = slope0 * xs[k] + intercept
+                    resid = abs(ys[k] - expected)
+                    if resid <= eff_tol:
+                        sum_res += resid
+                        old_b = min(old_b, xs[k])
+                        new_b = max(new_b, xs[k])
+                        touches += 1
+                if touches < AUTO_MIN_TOUCHES:
+                    continue
+                span = new_b - old_b
+                if span < AUTO_MIN_SPAN_BARS:
+                    continue
+
+                # the violation %: the closes between the anchors that sit
+                # beyond the line by more than the tolerance (the pine's
+                # violSrc=Close)
+                violations = 0
+                for ibar in range(int(old_b) + 1, int(new_b)):
+                    if 0 <= ibar <= last_idx:
+                        line_y = slope0 * ibar + intercept
+                        c = closes[ibar]
+                        if (is_resist and c > line_y + tol) or (
+                                not is_resist and c < line_y - tol):
+                            violations += 1
+                viol_pct = 100.0 * violations / max(1, span)
+                if viol_pct > AUTO_MAX_VIOL_PCT:
+                    continue
+
+                # the relevance filter: the line at the current bar must be
+                # near the price (the pine's relevanceATR = 5x ATR)
+                line_now = slope0 * last_idx + intercept
+                if abs(line_now - closes[last_idx]) > atr * AUTO_RELEVANCE_ATR:
+                    continue
+
+                # the composite score: touches * span * extreme * recency *
+                # fit * violation (the pine's formula)
+                extreme_touches = 0
+                if top_thresh is not None:
+                    for k in range(n):
+                        if abs(ys[k] - (slope0 * xs[k] + intercept)) <= tol:
+                            if ((is_resist and ys[k] >= top_thresh)
+                                    or (not is_resist and ys[k] <= top_thresh)):
+                                extreme_touches += 1
+                recency = last_idx - new_b
+                rec_bonus = max(0.2, 1.0 - recency / max(1, AUTO_MAX_PIVOTS * 5))
+                avg_res = sum_res / touches if touches else tol
+                fit_fact = 1.0 / (1.0 + avg_res / tol)
+                viol_pen = 1.0 / (1.0 + viol_pct / 5.0)
+                ext_bonus = (0.5 if extreme_touches == 0
+                             else min(3.0, 1.0 + extreme_touches * 0.5))
+                score = (touches * span * ext_bonus * rec_bonus
+                         * fit_fact * viol_pen)
+                cands.append({'slope': slope0, 'intercept': intercept,
+                              'old_b': old_b, 'new_b': new_b,
+                              'touches': touches, 'violations': violations,
+                              'score': score, 'sum_res': sum_res})
+
+        if not cands:
+            return None
+        # the greedy non-overlap: the top-scoring candidate first; its
+        # inliers are consumed (max_lines = 1 for the drawn line)
+        cands.sort(key=lambda c: -c['score'])
+        best = cands[0]
+
+        # the display form: the line through the (idx, price) space,
+        # re-expressed as a + b*(t - t0)/3600 (b in pts/hour)
+        bar_secs = tf_min * 60
+        t0_ts = rows[int(best['old_b'])][0]
+        a = best['slope'] * best['old_b'] + best['intercept']
+        b_per_hour = best['slope'] * 3600.0 / bar_secs
+        return {'method': 'auto', 'a': a, 'b': b_per_hour, 't0': t0_ts,
+                'touches': best['touches'],
+                'violations': best['violations'],
+                'pierces': best['violations'],
+                'score': round(best['score'], 1), 'n': n}
+    except Exception:
+        return None      # fail-open: the legacy fits stay as the fallback
 
 def live_knits(now_ts=None):
     """The trend generations (the CEO's dynamic lifecycle — see the block

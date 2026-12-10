@@ -132,6 +132,10 @@ def run(prices_dict=None):
         for direction, side in (('long', +1), ('short', -1)):
             # a generation's TOP breaks up = LONG; its BOTTOM breaks down = SHORT
             entry = TL._gen_side(g, 'top' if direction == 'long' else 'bottom', ts)
+            # a side with NO line (the pine-invalid direction — the auto
+            # found no falling-resistance/rising-support line) cannot fire
+            if entry.get('line_now') is None:
+                continue
             # the >=3-touch gate applies to SPAWNED generations only (the
             # auto-detected lines); the bootstraps are the CEO's lines by
             # dictation — their breaks are real events
