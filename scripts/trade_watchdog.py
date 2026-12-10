@@ -258,6 +258,29 @@ def collect_open_trades():
             trade['volatility_regime'] = trade.get('regime')
             trades.append(trade)
 
+        # HL stack adds write one PG row per add with byte-identical
+        # (coin, direction, entry_price) — ONE exchange position, not N.
+        # Without this, every stack fires a false urgent "Over-exposed"
+        # steer (17372/17375 BTC SHORT 48361.8, brain_auditor #365).
+        # Ceiling: two genuinely separate fills at the exact same float
+        # would merge — rare, and the undercount is the cheaper error.
+        _seen, _deduped = set(), []
+        for t in trades:
+            _key = (t.get('coin'), (t.get('direction') or '').lower(), t.get('entry_price'))
+            if _key not in _seen:
+                _seen.add(_key)
+                _deduped.append(t)
+            else:
+                # keep the OLDEST row of the stack (the leader) so stale/age
+                # steers report true position age, not the latest add
+                _i = next(i for i, x in enumerate(_deduped)
+                          if (x.get('coin'), (x.get('direction') or '').lower(),
+                              x.get('entry_price')) == _key)
+                _old, _new = _deduped[_i].get('entry_time'), t.get('entry_time')
+                if _old is None or (_new is not None and _new < _old):
+                    _deduped[_i] = t
+        trades = _deduped
+
         log(f"Found {len(trades)} open trades")
         return trades
     except Exception as e:

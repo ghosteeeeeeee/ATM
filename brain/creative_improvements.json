@@ -13943,5 +13943,23 @@
     "category": "ops",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-10T20:46:24Z",
+    "idea": "Watchdog pattern alerts must include the complementary-band counterfactual before routing a parameter change",
+    "rationale": "r2v2 steer cited 3 named losers at RSI 70-75 vs 1 winner at 57 — looks airtight — but full-band query shows 55-70 bleeds 4x more (-0.79 vs -0.18) and the proposed ceiling change kills 4 winners to save 3 losers. Winner-vs-loser exemplar pairs are selection-on-outcome (THE pattern from 2026-10-08).",
+    "expected_impact": "Eliminates near-miss parameter routes; saves auditor cycles",
+    "category": "process",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-10T20:46:24Z",
+    "idea": "HL stack-row identity key (coin, direction, entry_price) as a first-class concept across watchdog steers",
+    "rationale": "One exchange position wrote 2 PG rows and produced a false URGENT exposure steer + duplicate stale steers every cycle. Shipped for collect_open_trades this run; stale/profit-lock/summary paths now inherit it.",
+    "expected_impact": "False urgent steers on every HL stack eliminated",
+    "category": "infra",
+    "status": "shipped",
+    "risk": "low"
   }
 ]

@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-09T16:46:08Z",
+  "updated": "2026-12-10T20:45:08Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -3864,10 +3864,23 @@
       "desc": "signal_compactor shadow emits [LONG-BIAS-ABOVE-SHADOW] WOULD-BLOCK when token4h=LONG_BIAS AND BTC ema300=ABOVE (flag LONG_BIAS_ABOVE_SHADOW, log-only, zero deny). Pre-reg bars for ENFORCE: (a) >=30 shadow would-block lines collected, (b) counterfactual cohort same-sign negative on 7d AND 14d windows at read time, (c) blocked-would-win share of LONG winners <=20%, (d) crash-month confounder addressed — must hold in a non-crash sub-window or be labeled regime-specific and left shadow. FAIL any bar -> keep shadow or kill flag. Evidence base: 30d 60T net -2.33 WR 38.3% 5/5 neg ISO wks binom p=0.031, blocks 12.7% of 181 LONG winners; full LONG_BIAS LONG 107T -3.57 6/6 neg wks Fisher p=0.035.",
       "evidence": "PG trades 30d: LONG x entry_regime_4h=LONG_BIAS x metadata btc_ema300_position=ABOVE = 60T -2.33 WR 38.3% arm 36.7%; NEUTRAL+ABOVE control 147T -0.19 WR 55.1% (label-specific, not EMA-specific); BELOW cohort 29T -0.52 WR 51.7% won. Weekly -0.02/-0.05/-0.42/-0.74/-1.09.",
       "not_a_duplicate_of": "BTC_REGIME_ALIGN (continuum-score allow for NEUTRAL longs, different direction) / LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK (SHORT_BIAS side, bypass path) / LONG_NEUTRAL_BLOCK (NEUTRAL, demoted to x0.7 2026-11-20)"
+    },
+    {
+      "id": "monitor-warrior-chop-neverarmed",
+      "kind": "eval",
+      "status": "open",
+      "created_at": "2026-12-10T20:45:08Z",
+      "created_by": "brain_auditor #365",
+      "deadline": "2026-12-24T00:00:00Z",
+      "stream": "warrior-sr-confirm+ 30d 11T 30%WR -0.81; 7d 4T 0W -0.47; winners = 3/11 armed (mfe 0.54-1.14, RSI 21-50), losers = 8/11 never-armed (max mfe 0.193, RSI 35-55) — RSI ranges OVERLAP, no entry separator; chop-never-armed class",
+      "threshold": "Re-measure at deadline. Act ONLY if 14d n>=20 AND never-armed share of losses >=80% AND signal arm-rate <30% -> then evaluate chop-gate (disable in non-trending BTC) as ONE variable. Default NO CHANGE. n stays <20 -> close as insufficient.",
+      "default": "NO CHANGE",
+      "not_a_duplicate_of": "amplify-warrior-sr-normal-long (done 11-20, was NORMAL-cell clone-hunt, different lever); monitor-r2v2-extreme-cell is r2v2",
+      "watchdog_routed": "watchdog pattern alert #2 2026-12-10 (brain auditor candidate)"
     }
   ],
-  "updated_at": "2026-12-10T04:52:21Z",
-  "updated_by": "brain_auditor #363",
+  "updated_at": "2026-12-10T20:45:08Z",
+  "updated_by": "brain_auditor #365",
   "items": [
     {
       "id": "flip-contrarian-pc",

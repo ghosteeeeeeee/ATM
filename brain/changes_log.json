@@ -5969,5 +5969,16 @@
     "after": "both fresh 16:30-16:45Z",
     "rationale": "mandated unconditional join refresh",
     "impact": "contrarian flip 47.7% n=5344; floor verdict FAIL sign-flipped, CLOSED route reconfirmed"
+  },
+  {
+    "timestamp": "2026-12-10T20:45:08Z",
+    "agent": "brain_auditor",
+    "change": "trade_watchdog: dedupe HL stack rows (same coin+direction+byte-identical entry_price = ONE position); keep oldest row for true age",
+    "type": "bug",
+    "file": "scripts/trade_watchdog.py",
+    "before": "collect_open_trades returned every PG open row; 2-row HL stack (17372/17375 BTC SHORT 48361.8) counted as 2 positions -> permanent false URGENT \"Over-exposed to BTC: 2 trades\" steer + duplicate stale steers",
+    "after": "dedupe on (coin, direction, entry_price), leader (earliest entry_time) wins; live verify: 2 rows -> 1, cluster steers [], stale = single 19h leader steer",
+    "rationale": "#364 side-find MED: PG rows != exchange exposure; false urgent steer pollutes every run on every HL stack",
+    "impact": "Removes recurring false urgent steer + duplicate stale steers; real multi-entry over-exposure (different entry prices) still detected"
   }
 ]
