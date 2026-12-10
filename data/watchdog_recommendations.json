@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T10:43:14.495281+00:00",
+  "timestamp": "2026-12-10T15:43:19.657033+00:00",
   "steers": [
     {
       "severity": "urgent",
@@ -12,125 +12,39 @@
     {
       "severity": "urgent",
       "category": "health",
-      "title": "Losing streak: 13/20 recent trades lost",
-      "detail": "Win rate 35% over last 20 trades. Total PnL: -1.21 USDT. 13/13 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x5, hard_max_loss x3, cut-loser-CL-T1 x3.",
+      "title": "Losing streak: 12/20 recent trades lost",
+      "detail": "Win rate 40% over last 20 trades. Total PnL: -1.03 USDT. 12/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x4, hard_max_loss x2, cut-loser-CL-T1 x2.",
       "auto_executable": false,
       "id": "steer-002"
     },
     {
       "severity": "warning",
-      "category": "regime",
-      "title": "APE LONG in bear regime",
-      "detail": "BTC is BELOW but we're long APE. Monitor closely.",
-      "trade_id": 17377,
-      "auto_executable": false,
-      "id": "steer-003"
-    },
-    {
-      "severity": "warning",
-      "category": "regime",
-      "title": "SOL LONG in bear regime",
-      "detail": "BTC is BELOW but we're long SOL. Monitor closely.",
-      "trade_id": 17376,
-      "auto_executable": false,
-      "id": "steer-004"
-    },
-    {
-      "severity": "warning",
       "category": "stale",
-      "title": "BTC open 9h, barely profitable",
-      "detail": "Trade open 9 hours. Only +1.1%. Opportunity cost \u2014 consider freeing capital.",
+      "title": "BTC open 14h, barely profitable",
+      "detail": "Trade open 14 hours. Only +1.5%. Opportunity cost \u2014 consider freeing capital.",
       "trade_id": 17372,
       "auto_executable": true,
-      "id": "steer-005"
-    },
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: BTC + SOL",
-      "detail": "Both opened within 22 minutes. Correlation risk.",
-      "auto_executable": false,
-      "id": "steer-006"
-    },
-    {
-      "severity": "info",
-      "category": "regime",
-      "title": "BTC timeframes disagree \u2014 chop protocol",
-      "detail": "15m=SHORT_BIAS vs 4h=LONG_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
-      "auto_executable": false,
-      "id": "steer-007"
+      "id": "steer-003"
     }
   ],
   "portfolio_health": "critical",
   "regime": {
     "btc_15m": "SHORT_BIAS",
-    "btc_4h": "LONG_BIAS",
+    "btc_4h": "SHORT_BIAS",
     "continuum": "BELOW",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "NEG",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
+    "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.0,
-    "wyckoff_phase": "UNKNOWN",
+    "linreg_alignment": 1.0,
+    "wyckoff_phase": "MARKDOWN",
     "market_phase": "CALM",
-    "trend_quality": "STRONG_UP"
+    "trend_quality": "UP"
   },
-  "open_count": 4,
-  "deep_analysis": "MARKET: BTC 47845 sits BELOW 1m EMA300 (48211) for 444 consecutive minutes (~7.4h), yet 15m and 4h regime scanners both say LONG_BIAS while the token aggregate says SHORT_BIAS (73/128 tokens short-bias, only 7 long-bias) \u2014 sources disagree and auto_trader has been CHOP/MANAGE_ONLY for 6+ straight cycles (score short +15 / long -5). Regime flip rate 24h: aggregate 17 flips (normal, p50~19), BTC 15m 24 flips (elevated but below the p95=26 unstable threshold). This is chop with a bear lean underneath \u2014 the chop protocol stands: no fresh directional entries until one side sustains 15-30m WITH volume.\n\nOPEN TRADES \u2014 on the right side vs wrong side:\n- BTC SHORT #17372 (+1.07%, 8.6h) and #17375 (+1.07%, 1.4h): DUPLICATE exposure \u2014 identical entry 48361.8, identical SL 48946, 10x leverage each. The shorts are on the correct side of the tape (price below EMA300, down from 48361). auto_trader already corrected both SLs from 48285 (which was BELOW entry \u2014 invalid for a short) to 48946 via rule R1. Net portfolio +0.45 unrealized is almost entirely these two.\n- APE LONG #17377 (+0.13%, fresh): r2v2-long3 in EXTREME vol, meta_rsi 58.8 \u2014 entry RSI is in the winning band (45-60), so the entry quality is fine, but it is a LONG into an aggregate SHORT_BIAS tape with BTC under EMA300.\n- SOL LONG #17376 (-0.13%, 1h): jup_yolo_mirrored at meta_rsi 43.1 \u2014 below the 45-60 sweet spot, counter to SHORT_BIAS aggregate. Weakest open thesis of the four.\n\nRIGHT-SIDE TEST (what would a fresh entry look like?): fresh directional entries are blocked by chop protocol; the shorts are the only positions aligned with the sub-EMA300 tape. If forced to pick one side today: shorts, because 73/128 tokens are short-bias and BTC has spent 7.4h under EMA300 \u2014 but BTC's own 15m/4h say LONG_BIAS, which is exactly why the shorts' edge is fragile: a 1m reclaim of EMA300 48211 invalidates them.\n\nCAPITAL: 4/6 slots used, 2 of them the same BTC short. Correlation is effectively 3 BTC-directional bets (2 shorts + the longs are alt-beta to BTC). One BTC pump above 48211 hurts everything at once; one dump below 47500 helps only the shorts while the two longs bleed.",
-  "regime_context": "Regime = CHOP with bear undercurrent. continuum: BELOW EMA300 (1m, 444 bars). btc_15m=SHORT_BIAS (scanner) vs regimes.BTC=LONG_BIAS (same 15m log, different source) vs btc_4h=LONG_BIAS vs aggregate=SHORT_BIAS \u2014 four sources, three answers; quote the source with any direction call. volatility LOW, volume LOW, velocity SLOW, acceleration POSITIVE, trend_quality STRONG_UP (disagrees with BELOW-EMA300 \u2014 another reason this is chop, not trend). auto_trader decision=MANAGE_ONLY, CHOP, last 6 cycles all MANAGE_ONLY. Flip rate 24h: aggregate 17, BTC 24 (elevated, < p95 26). Implication for positions: the 2 BTC shorts are regime-aligned on the 1m/continuum view but counter to the 4h LONG_BIAS; the 2 alt LONGs are counter to the aggregate. Chop protocol applies \u2014 trail existing positions, no fresh directional adds until a side sustains 15-30m with volume.",
-  "pattern_alerts": "VERIFIED (PostgreSQL, run this cycle):\n\n1) CHOP-BLEED SHARE (dollar share, 7d): 85.8% of gross loss came from never-armed trades (53 of 68 losers, mfe<0.40), 14d 89.2% (88/105). NULL mfe_pct losers: 0 in both windows (no backfill confound). Baseline 84.1/85.6 \u2014 STABLE, below the >=92% entry-deterioration threshold. Same-day arm rate: 0% (0 of 2 closes today \u2014 tiny n, companion reading only, not a tripwire). 7d LONG arm rate 57.9% (70/121) \u2014 above the <50 tripwire. Cohorts 7d: never-armed 60T -$6.32 (11.7% WR) vs armed 84T +$5.65 (77.4% WR). The trail family keeps winning; chop entries keep losing. Exit mix 7d: losses = atr_sl_hit -$2.54, hard_max_loss -$2.28, manual_sl_hit -$1.11; wins = profit-monster-trail +$2.61, manual_trail_hit +$2.64.\n\n2) r2v2-long3 OVERBOUGHT-CHASE (LIVE \u2014 R2_TREND_LONG_ENABLED=True): 7d 6T 16.7% WR -$0.67 (+1 combo trade +$0.19). Losers entered at meta_rsi 70-75: XTEN 73.5, PURR 74.3, ENA 70.0, GMT 75.0 \u2014 all cut -3.4% to -6.0%, none armed. The single pure winner (WLFI +1.68%) entered at meta_rsi 57.1. LONG meta_rsi >=70 band 7d: 12T 25% WR -$0.68 \u2014 worst band; 45-60 band: 49T 51% WR. WINNING SIDE: mid-band RSI 45-60 entries; we were on the wrong side by chasing 70+ RSI longs. Why we were there: R2_TREND_LONG_MAX_RSI=75 lets 73-74 through (only >=75 blocks). NOT proposing a param change \u2014 that's brain-auditor territory; flagging the pattern. Fresh APE #17377 entered at 58.8 = the good band.\n\n3) warrior-sr-confirm+ (LIVE \u2014 WARRIOR_SR_CONFIRM_PLUS_ENABLED=True, 4 trades/7d so not a dead window): 7d 4T 0% WR -$0.47. AR -5.12% in 18 min (hard_max_loss, MFE -0.04%, meta_rsi 47), NXPC -3.58% (RSI 42.9). Both never armed \u2014 chop cohort, S/R longs printed during the sub-EMA300 tape. WINNING side: the short side of those dumps; we bought support while the aggregate was short-biased. Candidate for brain-auditor review (still emitting, still losing).\n\n4) pump-chain+ \u2014 DEAD-SIGNAL CHECK: 7d 35T 28.6% WR -$1.14 looks like a live bleeder, but PUMP_FLOW_PLUS_ENABLED=False killed 2026-12-08; 0 trades in last 24h, 1 in 48h (pre-kill). Report: already killed 2026-12-08 \u2014 stale window, NO action. Not brain-auditor work.\n\n5) LOSING-SIDE FORENSICS, last 24h: BTC SHORT #17366 -13.79% (manual_sl_hit, entered RSI 52.5) \u2014 the winning side was LONG: BTC LONG #17363 +4.10% same window (entered RSI 44, trail hit). We shorted into a bounce while 15m/4h said LONG_BIAS. SOL LONG #17373 -3.56% at meta_rsi 67.2 \u2014 winning side was the pullback long: SOL LONG #17359 +2.86% at RSI 30.2 and #17371 +1.70% at RSI 54.9. Pattern: entries at the extremes (RSI >67 or into opposing regime) lose; mid-band and pullback entries win. ai-trader-auto-hedge 5T 20% WR -$0.10 \u2014 hedge leg is a persistent small loser, worth an auditor look.",
-  "additional_steers": [
-    {
-      "severity": "urgent",
-      "category": "cluster",
-      "title": "Duplicate BTC short exposure \u2014 2x 10x-leverage shorts, same entry",
-      "detail": "#17372 (8.6h) and #17375 (1.4h) are the same trade: entry 48361.8, SL 48946, 10x. Close one (recommend #17375, keep the older #17372) OR accept 2x BTC risk explicitly. Condition: stay short only while 1m closes hold below EMA300 (48211); if 1m closes above 48211 for 15-30m, exit BOTH \u2014 a reclaim invalidates the sub-EMA300 thesis that both shorts depend on. Flip context: BTC 15m flips/24h=24 (elevated, <p95 26), aggregate 17 (normal).",
-      "auto_executable": false,
-      "id": "agent-steer-001",
-      "trade_ids": [
-        17372,
-        17375
-      ]
-    },
-    {
-      "severity": "warning",
-      "category": "regime",
-      "title": "SOL LONG #17376 is the weak thesis \u2014 counter-trend, RSI below sweet spot",
-      "detail": "jup_yolo_mirrored LONG at meta_rsi 43.1 (below 45-60 band) into aggregate SHORT_BIAS (73/128) with BTC under EMA300 7.4h. Condition: exit if BTC 1m holds below EMA300 and SOL loses 59.32 SL; it is only -0.13% now. Same-coin pattern: SOL longs at RSI 67 lost -3.56% (#17373), at RSI 30-55 won (#17359/#17371) \u2014 43 is edge-of-band, not center.",
-      "auto_executable": false,
-      "id": "agent-steer-002",
-      "trade_id": 17376
-    },
-    {
-      "severity": "warning",
-      "category": "stale",
-      "title": "BTC #17372 open 8.6h at +1.07% \u2014 pre-position the breakeven trigger",
-      "detail": "Not yet at the 2% BE threshold. Trigger: IF #17372 reaches +2% (price 47404), move SL 48946 -> entry 48361.8 (breakeven). If it never gets there and 1m closes reclaim EMA300 48211 for 15-30m, exit per agent-steer-001. age=1 cycle unexecuted for the duplicate-close half of this.",
-      "auto_executable": true,
-      "id": "agent-steer-003",
-      "trade_id": 17372
-    },
-    {
-      "severity": "info",
-      "category": "health",
-      "title": "Chop-bleed share stable at 85.8% (7d dollar share) \u2014 no entry-quality breach",
-      "detail": "7d 85.8% (53/68 losers never armed), 14d 89.2%, NULL mfe=0, LONG arm 57.9% >50 tripwire. Below the >=92% push-entry-filters threshold and above the <=70% exit-ownership threshold \u2014 current ownership is correct (trail family +77.4% WR armed vs 11.7% never-armed). No gate change recommended this cycle.",
-      "auto_executable": false,
-      "id": "agent-steer-004"
-    },
-    {
-      "severity": "info",
-      "category": "opportunity",
-      "title": "AI Trader pick SKIPPED this cycle",
-      "detail": "Slot open (4/6) but chop protocol blocks fresh directional adds: four regime sources disagree (aggregate SHORT_BIAS vs BTC 15m/4h LONG_BIAS), auto_trader MANAGE_ONLY 6 cycles, 13/20 recent losses. AI_TRADER_ENABLED=False anyway \u2014 any pick would be watchlist-only. Nothing passes the 'would I open this fresh today' test while chop persists.",
-      "auto_executable": false,
-      "id": "agent-steer-005"
-    }
-  ],
-  "ai_trader_pick": {
-    "skipped": true,
-    "reason": "Chop protocol \u2014 four regime sources disagree, auto_trader MANAGE_ONLY, 13/20 recent losses. Slot open (4/6) but no setup passes fresh-entry test. AI_TRADER_ENABLED=False (watchlist-only regardless)."
-  },
-  "agent_timestamp": "2026-12-10T10:50:43.059063+00:00"
+  "open_count": 2,
+  "deep_analysis": "3 open: 2x BTC SHORT (duplicate cluster, same entry 48361.8, 10x each, both +0.45%, SLs auto-tightened to 48852.65 by R1) + 1 fresh SOL LONG (jup-liq+, 12min old, meta_rsi 55.0, SL 59.653 = -0.97%, TP 61.44 = +2.0%).\n\nBTC cluster: the two shorts are effectively ONE position at double size \u2014 same entry, same SL, both stop out together at 48852 = double loss. Stale leg #17372 open 12.7h (TP 47538) vs #17375 open 5.4h (TP 46583). Both green now. CONDITION STEER: BTC 1m has held above continuum EMA300 for 72 consecutive minutes (price ~48165-48248 vs EMA300 48137, linreg LEAN_BULL) while the 15m aggregate is SHORT_BIAS \u2014 the shorts are counter to the 1m lean but aligned with 15m. If BTC 1m closes hold above EMA300 for 15-30m with volume: take profit on stale #17372 while green (~12.7h old, capital efficiency) and let #17375 ride to 46583. If 15m SHORT_BIAS sustains and BTC loses EMA300 again: hold both with SL 48852. BTC 15m flip rate = 26/24h (p95 unstable) \u2014 direction states churn ~hourly, do not read either side as trend yet.\n\nSOL LONG: fresh entry at meta_rsi 55 = center of the allowed band, aligned with 4h LONG_BIAS, counter to 15m SHORT_BIAS. Would open this fresh today \u2014 no action. Condition exit: if 1m loses EMA300 AND 15m SHORT_BIAS sustains 15-30m with volume, exit before SL 59.653 does it for us.\n\nEnforced checks: no trade up 2%+ (no BE action), none up 5%+ (no trail action), #17372 flagged 8h+ (12.7h), portfolio 2 short / 1 long = roughly net-flat directional exposure, short-tilt aligned with 15m SHORT_BIAS.",
+  "agent_timestamp": "2026-12-10T14:50:58.989169+00:00",
+  "regime_context": "Sources (stated explicitly): regime_5m aggregate = SHORT_BIAS (13 long / 18 short / 81 neutral, 14:30 dump); regimes.BTC 15m = NEUTRAL at same dump; btc_4h = LONG_BIAS; continuum = AT ABOVE EMA300 for 72 bars, linreg LEAN_BULL, but trend_quality STRONG_DOWN and wyckoff DISTRIBUTION disagree \u2014 mixed tape. auto_trader: regime CHOP, decision MANAGE_ONLY, score long 0 / short 10. Market phase CALM, velocity SLOW, volume NORMAL.\n\nFlip rate 24h: aggregate 19 (normal, p50=19-20), BTC 15m = 26 (at p95 = unstable threshold). Chop protocol stands: no fresh directional entries until one side sustains 15-30m WITH volume; trail-family only. The 15m-vs-4h disagreement (SHORT_BIAS vs LONG_BIAS) means longs are counter on 15m, shorts are counter on 4h \u2014 neither side has confirmation, which is why the chop-bleed KPI is elevated.",
+  "pattern_alerts": "VERIFIED (PostgreSQL, run this cycle):\n\n1. Chop-bleed dollar share (share of gross loss from never-armed trades, mfe<0.40): 7d 85.2% ($ loss basis, 0/67 NULL-mfe losers), 14d 89.3% (0/106), 30d 85.0% (0/224). 14d is up vs the 85.6% baseline measured 2026-10-25 but below the 92% tripwire \u2014 entry quality is the owner, not exits. Companions: same-day arm rate 0/4 (0%) \u2014 LAGGING measure, per brain_auditor #196 do not read as warning; 7d LONG arm rate 56.9% (n=123) \u2014 above the 50 tripwire, OK.\n\n2. r2v2-long3 \u2014 LIVE (8T/7d, not a dead signal), 25% WR, -$0.51/7d. 4 of its 7d losses were LONGs entered at meta_rsi 70-75: XTEN 73.5 (-3.5%), PURR 74.3 (-6.0%), GMT 75.0 (-3.4%), ENA 70.0 (-4.1%) \u2014 all never armed or cut early. WINNING SIDE: short those pops or stand aside; we were longing overbought. LONG_MIDBAND block covers 60-70 non-EXTREME but 70-75 passes SIGNAL_FILTER_RSI_MAX=75. Context: all LONGs at meta_rsi>=70, 14d = 14T 35.7% WR -$0.57. Parameter change is brain-auditor territory \u2014 flagging only, not proposing a gate.\n\n3. warrior-sr-confirm+ \u2014 LIVE (4T/7d), 0 wins, -$0.47. AR LONG -5.1% hard_max_loss at meta_rsi 47.2. Winning side = no trade / short the failed support retest; entry never reached +0.40% MFE.\n\n4. pump-chain+ \u2014 LIVE (35T/7d), 10 wins (28.6%), -$1.14. Net-negative but emitting \u2014 brain-auditor roster item, not a kill candidate from this seat.\n\n5. Last 20 closes: 40% WR, -$0.89. 12/12 losses never armed (MFE<0.40) = chop cohort \u2014 the winning side in that cohort was simply NOT BEING IN THE TRADE; trail-family winners (86.5% WR doctrine) are the only things paying. Exits: atr_sl_hit x5, hard_max_loss x2, cut-loser x2. The exception that is genuinely wrong-side (not just chop): the meta_rsi 70-75 long subset in alert #2.\n\n6. ai-trader-auto-hedge: 6T 16.7% WR -$0.11 in window \u2014 hedge leg is a drag; ai-trader-auto core is 50% WR +$1.63."
 }

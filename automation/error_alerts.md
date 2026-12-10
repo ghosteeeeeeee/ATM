@@ -8245,3 +8245,31 @@
 
 ## Error Alerts — 2026-12-10 10:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 11:42 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+AT, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-10 11:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 12:42 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] AR TOK — continuum says DECLINING+LEAN_BULL+AT, allowing despite TOK filter`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] AR TOK BLOCKED — WARNING: TOK level: -N.N% from high, +N.N% from low — blocking TOK entries`
+
+## Error Alerts — 2026-12-10 12:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 13:42 UTC
+- **REPEATED** (10x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-10 13:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 14:42 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-10 14:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 15:00 UTC
+- **[WARN]** (freq_deviation_shadow): `bb-squeeze+`: FREQ DEVIATION UNDER source=bb-squeeze+ baseline=0.039/h current=0.000/h ratio=0.00 n_base=13 n_cur=0

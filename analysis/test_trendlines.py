@@ -92,7 +92,9 @@ def main():
     live = TL.live_knits()
     assert '_error' not in live, live.get('_error')
     gens = live.get('generations') or []
-    assert len(gens) >= 4, f"the four bootstrapped generations must exist: {len(gens)}"
+    # the CEO's model: THREE bootstrapped pairs (orange/blue/red) — the
+    # green SPAWNS from the red's break ("still to happen")
+    assert len(gens) >= 3, f"the three bootstrapped generations must exist: {len(gens)}"
     by_id = {g['id']: g for g in gens}
 
     # gen1 (orange, CLOSED at its 6th-touch break): the historical lines are
@@ -138,7 +140,7 @@ def main():
 
     # every generation's lines exist with a valid status (the status itself
     # is market state — ARMED/BROKEN/IMMATURE/CLOSED are all legal)
-    for gid in (3, 4):
+    for gid in [g['id'] for g in gens if g.get('active')]:
         g = by_id[gid]
         for side in ('top', 'bottom'):
             e = g[side]
@@ -156,10 +158,12 @@ def main():
     TL.GEN_PATH = os.path.join(tmpd, 'gens.json')
     try:
         gens0 = TL.load_generations()          # bootstraps into the temp file
-        assert len(gens0) == 4, len(gens0)
+        assert len(gens0) == 3, len(gens0)     # orange/blue/red; green spawns
         succ = TL.close_generation(3, TL._parse_ts('2026-12-10 01:00'))
         assert succ and succ['parent'] == 3 and not succ['end'], succ
-        assert succ['tf'] == '15m' and succ['id'] == 5, succ
+        # id 4 = the green slot (the pending green pair)
+        assert succ['tf'] == '15m' and succ['id'] == 4, succ
+        assert TL._gen_color(succ) == '#66bb6a', TL._gen_color(succ)
         again = TL.close_generation(3, TL._parse_ts('2026-12-10 01:00'))
         assert again is None, "close_generation must be idempotent"
         g3b = next(x for x in TL.load_generations() if x['id'] == 3)
@@ -174,7 +178,7 @@ def main():
         # the successor is ACTIVE; its lines may not have formed yet (a
         # brand-new generation is the "perhaps doesn't even have 3 touches
         # yet" case — n<2 swings = no line until the structure carves)
-        s_ev = next(x for x in live2['generations'] if x['id'] == 5)
+        s_ev = next(x for x in live2['generations'] if x['id'] == 4)
         assert s_ev['active'], s_ev
         assert s_ev['top'].get('n', 0) >= 1, s_ev['top']
     finally:

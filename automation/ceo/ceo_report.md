@@ -2507,3 +2507,15 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 11T -0.34 54.5% | 7d 144T -0.74 50.0%
 ### Findings: Proactive Q (regime memory): data/signal_regime_memory.json stale since 2026-10-11 (~60d, >7d bar) — needs DB re-derivation. Also: disk 96% (warned hourly), trendline_break ENABLED but module import fails (defunct import).
 ### Recommendation: Refresh signal_regime_memory.json from DB and clean up trendline_break import; disk at 96% needs a purge pass.
+
+## CEO Status — 20261210T113913Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 13T -0.50 46.2% | 7d 146T -0.66 50.0%
+### Findings: disk 96% used (WARN repeated 3x); control tower clean (0 overdue, 1 due 12-11); rotating Q = new signals this week → AMPLIFY 0 NEW, Flip-KPI 0 (last met #321); open pos SOL LONG #17373 -0.50% + BTC SHORT #17372 +0.43%, both bracketed HOLD
+### Recommendation: disk cleanup before it trips a real failure; delegate 1 new signal build to signal_analyst (0 developed this week)
+
+## CEO Status — 20261210T153913Z
+### Health: pipeline=ok (oneshot ran 15s ago via timer) guardian=active open_pos=2
+### Numbers: 24h 12T -0.87 33.3% | 7d 137T -1.70 48.2%
+### Findings: disk 96% WARN repeated 3x since 12:57Z; bb-squeeze+ freq deviation 0/h (15:00Z); control tower 0 overdue / 1 due 12-11 (grindbreakout knife-exempt); rotating Q = regime memory updated? → NO — signal_regime_memory.json stale since Oct 11 (~60d, >7d bar)
+### Recommendation: update signal_regime_memory.json from DB (stale 60d); disk cleanup before it trips a failure

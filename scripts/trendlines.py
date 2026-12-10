@@ -49,8 +49,10 @@ TRENDLINE_A_T1 = '2026-12-09 07:25'        # UTC
 # line B = the BREAKOUT leg from the orange pair (the CEO, 2026-12-09):
 # 9 Dec 02:15 → 14:15 UTC-5 = 07:15 → 19:15 UTC — a bounded window; the
 # pair's break (19:15 UTC) starts the post-break pair below.
-TRENDLINE_B_T0 = '2026-12-09 07:15'        # UTC
-TRENDLINE_B_T1 = '2026-12-09 19:15'        # UTC
+TRENDLINE_B_T0 = '2026-12-09 03:00'        # UTC — the orange break (8 Dec
+TRENDLINE_B_T1 = '2026-12-09 19:00'        # UTC — 22:00 UTC-5); the blue's
+                                            # end = the blue break (9 Dec
+                                            # 14:00 UTC-5 = 19:00 UTC)
 # the C pair (green): the CEO's "bigger trend developing" — the TOP line is
 # the descending resistance through their two named peaks (9 Dec 14:00 +
 # 18:50 UTC-5 = 19:00 + 23:50 UTC; the first peak's bar is 18:45) — a
@@ -438,7 +440,10 @@ def _bootstrap_generations():
                  'primary': 'two_point', 'vocab': 'swing2'},
          'bottom': {'t0': TRENDLINE_FLOOR_T0, 't1': TRENDLINE_FLOOR_T1,
                     'primary': 'two_point', 'vocab': 'zigzag'}},
-        {'id': 2, 'tf': '5m', 'parent': None, 'end': '2026-12-09 19:15',
+        # the CEO's dictated span: the orange break (8 Dec 22:00 UTC-5 =
+        # 12-09 03:00 UTC) -> the blue break (9 Dec 14:00 UTC-5 = 12-09
+        # 19:00 UTC)
+        {'id': 2, 'tf': '5m', 'parent': None, 'end': '2026-12-09 19:00',
          'label': 'B \u00b7 breakout',
          'top': {'t0': TRENDLINE_B_T0, 't1': TRENDLINE_B_T1,
                  'primary': 'two_point', 'vocab': 'swing2'},
@@ -455,16 +460,10 @@ def _bootstrap_generations():
          # window) straddled the bounce and the line hung in the void
          'bottom': {'t0': TRENDLINE_C_BOT_T0, 't1': None,
                     'primary': 'two_point', 'vocab': 'swing2'}},
-        {'id': 4, 'tf': '1m', 'parent': None, 'end': None,
-         'label': 'G \u00b7 leg',
-         # the top = the chord (it stayed ABOVE the highs — a valid
-         # resistance envelope); the bottom = the two DEEPEST troughs (the
-         # convex fast-then-slow fall admits no other straight support —
-         # every other anchor leaves the middle lows piercing below)
-         'top': {'t0': TRENDLINE_C_BOT_T0, 't1': None,
-                 'primary': 'two_point', 'vocab': 'swing2'},
-         'bottom': {'t0': TRENDLINE_C_BOT_T0, 't1': None,
-                    'primary': 'deep2', 'vocab': 'swing2'}},
+        # NO bootstrapped green: per the CEO's model the green pair SPAWNS
+        # from the red's break ("still to happen") — the lifecycle creates
+        # it (gen4 = green by the color slot) and the micro-gen4/5/6 history
+        # from the old model is cleared with the state reset,
     ]
 
 
@@ -475,14 +474,20 @@ def _fit_side_once(g, side, now_ts):
     ATR band breathes — the blue bottom moved 50,885->49,003 in an hour).
     Returns the frozen line or None (no swings yet)."""
     lines = g.get('lines') or {}
+    w = g.get(side) or {}
     if side in lines:
-        return lines[side]
+        # a config window move invalidates the freeze (the line was fit on
+        # the old span — the CEO's dictated windows must refit it)
+        if lines[side].get('win') == [w.get('t0'), w.get('t1')]:
+            return lines[side]
+        lines.pop(side, None)
     entry = _gen_side(g, side, now_ts, _frozen_ok=False)
     prim = entry.get(entry.get('method_primary'))
     if not prim or prim.get('a') is None or prim.get('t0') is None:
         return None
     line = {'a': prim['a'], 'b': prim['b'], 't0': prim['t0'],
-            'method': prim['method']}
+            'method': prim['method'],
+            'win': [w.get('t0'), w.get('t1')]}
     lines[side] = line
     g['lines'] = lines
     return line
@@ -513,16 +518,10 @@ def load_generations():
                 # bootstrap config whose PRIMARY changed invalidates the old
                 # frozen line (it was fit under the previous rule)
                 for side in ('top', 'bottom'):
-                    lines = g.get('lines') or {}
-                    cfg_prim = (g.get(side) or {}).get('primary')
-                    if side in lines and cfg_prim and \
-                            lines[side].get('method') != cfg_prim:
-                        g.setdefault('lines', {}).pop(side, None)
-                        lines = g.get('lines') or {}
+                    before = (g.get('lines') or {}).get(side)
+                    after = _fit_side_once(g, side, int(time.time()))
+                    if after is not None and after is not before:
                         changed = True
-                    if side not in lines:
-                        if _fit_side_once(g, side, int(time.time())):
-                            changed = True
             if changed:
                 save_generations(gens)
             return gens
