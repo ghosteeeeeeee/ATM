@@ -2495,3 +2495,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 14T -0.80 35.7% | 7d 149T -0.23 51.0% (gross, PG fresh 23:39Z)
 ### Findings: clean — both units active, no overdue red decision items; disk 95% WARN carried hourly. Proactive Q (day 9 % 14 rows → "Has regime memory been updated?"): NO — data/signal_regime_memory.json updated_at 2026-10-11, ~59d stale vs 7d bar. (Bonus: regime-specialist query — btc-pump-rider+ EXTREME 50T 76% +1.27 vs HIGH 23T 43.5% -0.87; ai-trader-pending HIGH 10T 10% -0.93 worst cell.)
 ### Recommendation: regenerate signal_regime_memory.json from DB (deep run) + disk cleanup before 100%.
+
+## CEO Status — 20261210T033912Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 13T -0.31 53.8% | 7d 145T -0.59 50.3%
+### Findings: Disk at 95% (health_monitor WARN, log compression freed 0MB); regime memory stale — data/signal_regime_memory.json last written 2026-10-11 (~60d). Control tower: 0 overdue, 19 due ≤7d (next: grind-exempt 12-11, 12-12 batch). 24h WR 53.8% but PnL negative = small winners, not a construction artifact (unfiltered query).
+### Recommendation: Rebuild signal_regime_memory.json from DB (stale >7d per standing rule) and free disk space before it hits 100%.

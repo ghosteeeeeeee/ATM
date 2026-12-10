@@ -305,12 +305,12 @@ const TL_PAIRS = [
 function renderTrendlines(){
   const TLs = DATA.trendlines||{};
   const tb = $('tl-table').querySelector('tbody');
-  let broken = 0, immature = 0;
+  let broken = 0, immature = 0, nodata = 0;
   tb.innerHTML = TL_PAIRS.flatMap(([pk, label, col]) =>
     ['top','bottom'].map(side => {
       const e = (TLs[pk]||{})[side];
       const nm = `${label} ${side==='top'?'▲':'▼'}`;
-      if(!e || !e.line_now) return `<tr><td><span style="color:${col}">■</span> ${nm}</td><td colspan="5" style="color:var(--dim)">no data</td></tr>`;
+      if(!e || !e.line_now){ nodata++; return `<tr><td><span style="color:${col}">■</span> ${nm}</td><td colspan="5" style="color:var(--dim)">no data</td></tr>`; }
       const touches = e.touches!=null?e.touches:'—';
       const gap = e.gap_pts||0;
       const isBroken = e.status==='BROKEN';
@@ -325,7 +325,7 @@ function renderTrendlines(){
         <td><span class="tag ${isBroken?'retested':'unfired'}">${e.status}</span></td></tr>`;
     })
   ).join('');
-  const armed = 6 - broken - immature;
+  const armed = 6 - broken - immature - nodata;
   $('tl-status').textContent = `${broken} broken · ${armed} armed` + (immature? ` · ${immature} immature` : '');
 }
 function hl(id){ hlRung = id; draw(); }
@@ -552,7 +552,11 @@ function drawTrendlines(ctx, x, y, c){
   PAIRS.forEach(([pk,col])=>{
     ['top','bottom'].forEach(side=>{
       const e = (TLs[pk]||{})[side]; if(!e) return;
-      const fit = e.two_point||e.touch||e.ols; if(!fit||fit.t0==null) return;
+      // the SAME fit the table's knit is computed from (method_primary) —
+      // a two_point-first order drew lineB's top ~3,800pts under its own
+      // knit column (the table showed the touch line)
+      const fit = (e.method_primary && e[e.method_primary]) || e.two_point || e.touch || e.ols;
+      if(!fit||fit.t0==null) return;
       let i0 = c.findIndex(b=>b.t>=fit.t0); if(i0<0) i0=0;
       const val = ts => fit.a + fit.b*((ts-fit.t0)/3600);
       ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=1.5; ctx.setLineDash([]);

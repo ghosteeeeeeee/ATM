@@ -8193,3 +8193,11 @@
 ## Error Alerts — 2026-12-10 02:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 95% used (>= 85%)
 - **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB (disk 95%)
+
+## Error Alerts — 2026-12-10 03:00 UTC
+- **[WARN]** (freq_deviation_shadow): `ai-trader-auto`: FREQ DEVIATION OVER source=ai-trader-auto baseline=0.033/h current=0.083/h ratio=2.55 n_base=11 n_cur=2
+
+## Error Alerts — 2026-12-10 03:42 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BEAR+TOK, allowing despite TOK filter`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+LEAN_BEAR+TOK, allowing despite TOK filter`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] USELESS TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`

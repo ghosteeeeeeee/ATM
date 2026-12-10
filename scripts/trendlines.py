@@ -332,9 +332,15 @@ def _parse_ts(s):
 
 
 def _price():
+    """The live BTC price, or 0 when unavailable — fail-open: a missing or
+    half-written prices.json must not take the six knits down with it (the
+    status loop already skips a falsy price)."""
     import json
-    with open(os.path.join(HERMES_DATA, 'prices.json')) as f:
-        return float(json.load(f)['prices'].get('BTC') or 0)
+    try:
+        with open(os.path.join(HERMES_DATA, 'prices.json')) as f:
+            return float(json.load(f)['prices'].get('BTC') or 0)
+    except Exception:
+        return 0
 
 
 def _line_entry(pts, atr15, side, now_ts, primary='touch'):
@@ -373,8 +379,8 @@ def live_knits(now_ts=None):
       lineA — the DECLINE's channel (oldest, largest timeframe, both windows
               DICTATED): the top = the peaks of the line-A window, the
               bottom = the channel floor (the deep-trough pen draw).
-      lineB — the RALLY's channel FROM THE BREAK (top and bottom pair): both
-              windows start at TRENDLINE_BOTTOM_T0 (the line-A break) → now.
+      lineB — the BREAKOUT leg (top and bottom pair): both windows are the
+              CEO's bounded breakout window TRENDLINE_B_T0 → T1.
       live  — the currently DEVELOPING pair (rolling windows, smallest
               timeframe feel): may not have 3 touches yet — it is tracked,
               not judged.

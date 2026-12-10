@@ -6,9 +6,10 @@ On each run: knit the THREE PAIRS (lineA=15m, lineB=5m, live=1m — the CEO's
 TF map) and, for each of the six lines, check the break on the pair's OWN
 timeframe's last closed bar against the pair's ATR (the buffers/wiggle scale
 with the TF):
-  * knit the PEAK line (trailing TRENDLINE_PEAK_LOOKBACK_H) and the BOTTOM
-    line (from the last peak-line break — the CEO's "knit the bottoms from
-    the break" rule), both fitters (OLS + the chartist touch-max line);
+  * each line's knits come from trendlines.live_knits — the DICTATED
+    windows (lineA's peaks + the channel floor, lineB's bounded breakout
+    window, the C top's two named peaks) with all three fitters (OLS +
+    the chartist touch-max + the two-point pen draw);
   * break_check each fit: close ≥0.1·ATR15 beyond the line → the LONG/SHORT
     break. TRENDLINE_SHADOW=True (the shipped default) logs
     `TRENDLINE-SHADOW <dir> would-fire [...]` for BOTH fitters and emits
@@ -36,6 +37,10 @@ from paths import HERMES_DATA
 SIGNAL_LOG = '/var/www/hermes/logs/signals.log'
 STATE_PATH = os.path.join(HERMES_DATA, 'trendline_shadow_state.json')
 SOURCE = 'trendline_break'
+PAIRS = ('lineA', 'lineB', 'live')
+# the state keys are '<pair>:<direction>' — the older key formats
+# ('long'/'short') are never read again, so they are pruned at load
+STATE_KEYS = {f'{p}:{d}' for p in PAIRS for d in ('long', 'short')}
 
 
 def _log(msg):
@@ -50,9 +55,17 @@ def _log(msg):
 def _load_state():
     try:
         with open(STATE_PATH) as f:
-            return json.load(f)
+            state = json.load(f)
     except Exception:
         return {}
+    stale = [k for k in state if k not in STATE_KEYS]
+    if stale:
+        for k in stale:
+            state.pop(k)
+        _save_state(state)      # persist, or the next run re-reads + re-logs it
+        _log(f"[trendline] pruned {len(stale)} stale state key(s) "
+             f"(old key format, never read): {stale}")
+    return state
 
 
 def _save_state(state):
@@ -97,7 +110,7 @@ def run(prices_dict=None):
 
     state = _load_state()
     emitted = 0
-    for pair_name in ('lineA', 'lineB', 'live'):
+    for pair_name in PAIRS:
         pair = live.get(pair_name) or {}
         tf = pair.get('tf') or '15m'
         bar = _last_closed(tf)
@@ -131,7 +144,10 @@ def run(prices_dict=None):
             # ── the wiggle: a fired break re-crossed inside the window = the
             # fake-out (evaluated against the knit that ACTUALLY fired) ──
             st = state.get(state_key)
-            if st and (ts - int(st.get('fired_ts', 0))) / 60.0 > TL.WIGGLE_BARS * 15:
+            # the expiry IS the pair's wiggle window (WIGGLE_BARS × the
+            # pair's bar minutes) — a hardcoded 15 swallowed the 5m pair's
+            # re-breaks 3× and the 1m pair's 15× longer than their window
+            if st and (ts - int(st.get('fired_ts', 0))) / 60.0 > TL.WIGGLE_BARS * tf_min:
                 # the wiggle window expired: the event is settled — clear the
                 # stale state (the lines roll; a stale state would otherwise
                 # suppress the NEXT break's event forever)

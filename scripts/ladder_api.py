@@ -97,6 +97,7 @@ def stats():
     except Exception as e:
         return {'error': f'brain import: {e}'}
     out = {}
+    conn = None
     try:
         conn = get_db_connection()
         cur = conn.cursor()
@@ -207,6 +208,13 @@ def stats():
         cur.close()
         conn.close()
     except Exception as e:
+        # the success path closes the cursor+conn; an error path must too
+        # (a leaked PG connection per failed run adds up — 14s cadence)
+        if conn is not None:
+            try:
+                conn.close()
+            except Exception:
+                pass
         out = {'error': str(e)}
     return out
 
@@ -310,6 +318,7 @@ def chart_trades():
     except Exception:
         return []
     out = []
+    conn = None
     try:
         conn = get_db_connection()
         cur = conn.cursor()
@@ -332,6 +341,11 @@ def chart_trades():
         cur.close()
         conn.close()
     except Exception:
+        if conn is not None:      # same as stats(): no leak on the error path
+            try:
+                conn.close()
+            except Exception:
+                pass
         return out
     return out
 

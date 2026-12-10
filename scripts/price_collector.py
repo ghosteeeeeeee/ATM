@@ -541,11 +541,15 @@ def save_prices(tokens, prices, universe=None):
     # Write all prices to local SQLite via upsert_prices_from_allMids
     inserted = upsert_prices_from_allMids(prices_clean, tokens_clean)
 
-    # Cache JSON for other scripts
+    # Cache JSON for other scripts — ATOMIC (tmp + os.replace): a reader
+    # (ladder_api, trendlines._price, trade_watchdog, hype_cache, ...) must
+    # never catch a half-written prices.json (it blanked the ladder feed).
     now = int(time.time())
     os.makedirs('/root/.hermes/data', exist_ok=True)
-    with open(TTL_FILE, 'w') as f:
+    _tmp = TTL_FILE + '.tmp'
+    with open(_tmp, 'w') as f:
         json.dump({'prices': prices_clean, 'tokens': tokens_clean, 'updated': now}, f)
+    os.replace(_tmp, TTL_FILE)
 
     return inserted
 

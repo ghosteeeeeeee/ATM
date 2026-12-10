@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-10T02:43:08.522267+00:00",
+  "timestamp": "2026-12-10T03:43:08.895692+00:00",
   "steers": [
     {
       "severity": "urgent",
       "category": "health",
       "title": "Losing streak: 12/20 recent trades lost",
-      "detail": "Win rate 40% over last 20 trades. Total PnL: -1.01 USDT. 12/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x4, cut-loser-CL-T1 x4, hard_max_loss x2.",
+      "detail": "Win rate 40% over last 20 trades. Total PnL: -1.01 USDT. 12/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: cut-loser-CL-T1 x4, atr_sl_hit x4, hard_max_loss x2.",
       "auto_executable": false,
       "id": "steer-001"
     },
@@ -25,30 +25,22 @@
       "detail": "Both opened within 13 minutes. Correlation risk.",
       "auto_executable": false,
       "id": "steer-003"
-    },
-    {
-      "severity": "info",
-      "category": "regime",
-      "title": "BTC timeframes disagree \u2014 chop protocol",
-      "detail": "15m=SHORT_BIAS vs 4h=LONG_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
-      "auto_executable": false,
-      "id": "steer-004"
     }
   ],
   "portfolio_health": "critical",
   "regime": {
-    "btc_15m": "SHORT_BIAS",
+    "btc_15m": "LONG_BIAS",
     "btc_4h": "LONG_BIAS",
     "continuum": "BELOW",
     "volatility": "LOW",
     "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
+    "acceleration_state": "POSITIVE",
     "volume_regime": "LOW",
     "linreg_alignment": 0.5,
-    "wyckoff_phase": "MARKDOWN",
+    "wyckoff_phase": "UNKNOWN",
     "market_phase": "CALM",
-    "trend_quality": "STRONG_DOWN"
+    "trend_quality": "UP"
   },
   "open_count": 2
 }
