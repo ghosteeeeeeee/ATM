@@ -547,6 +547,11 @@ function drawTrendlines(ctx, x, y, c){
   const last = c[c.length-1].t;
   gens.forEach(g=>{
     const col = g.color||'#fff';
+    // the chart gate: a generation's span must be real (the micro-gens
+    // scribble the right edge; the table still tracks them)
+    const t0s = ['top','bottom'].map(s=>{ const e=g[s]; const f=e&&(e.two_point||e.touch||e.ols); return f&&f.t0; }).filter(Boolean);
+    const spanEnd = g.end || last;
+    if(!t0s.length || (spanEnd - Math.min(...t0s)) < 90*60) return;
     ['top','bottom'].forEach(side=>{
       const e = g[side]; if(!e) return;
       // the SAME fit the table's knit is computed from (method_primary)
@@ -557,7 +562,11 @@ function drawTrendlines(ctx, x, y, c){
       // against today's price and fabricated present-tense gaps)
       const tEnd = g.end ? Math.min(g.end, last) : last;
       if(tEnd <= fit.t0) return;
-      let i0 = c.findIndex(b=>b.t>=fit.t0); if(i0<0) i0=0;
+      let i0 = c.findIndex(b=>b.t>=fit.t0);
+      // a t0 beyond the chart's last candle: the line starts outside the
+      // visible window — draw NOTHING (i0<0 used to fall back to 0 = the
+      // left edge, projecting a nonsense value across the whole chart)
+      if(i0<0) return;
       let i1 = c.findIndex(b=>b.t>tEnd); i1 = (i1<0) ? c.length-1 : Math.max(i1-1, i0);
       const val = ts => fit.a + fit.b*((ts-fit.t0)/3600);
       ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=1.5; ctx.setLineDash([]);
