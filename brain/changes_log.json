@@ -5903,5 +5903,49 @@
     "after": "#361 recs",
     "rationale": "audit output",
     "impact": "reporting only"
+  },
+  {
+    "timestamp": "2026-12-10T04:52:05Z",
+    "agent": "brain_auditor",
+    "type": "creative",
+    "change": "analysis/contrarian_outcome_join.py re-run (mandate) -> data/contrarian_outcome_join.json fresh; overall flip 47.8% n=5253, pump-chain- 60.1% per-signal, rider chi2 p=9.7e-61",
+    "file": "data/contrarian_outcome_join.json",
+    "before": "2026-12-09T16:31Z",
+    "after": "2026-12-10T04:52:05Z",
+    "rationale": "mandatory refresh (no systemd producer)",
+    "impact": "flip numbers no longer stale"
+  },
+  {
+    "timestamp": "2026-12-10T04:52:05Z",
+    "agent": "brain_auditor",
+    "type": "creative",
+    "change": "analysis/floor_admit_outcome_join.py re-run (was 28h stale, NO producer) -> verdict FAIL sign-flipped; floor_only 49.0% n=3549 vs always_admit 49.5% n=946 fisher p=0.8262",
+    "file": "data/floor_admit_outcome_join.json",
+    "before": "2026-12-09T00:32Z",
+    "after": "2026-12-10T04:52:05Z",
+    "rationale": "reconfirm closed route floor-admit-same-sign-verdict",
+    "impact": "NO-SHIP reconfirmed, 55d window"
+  },
+  {
+    "timestamp": "2026-12-10T04:52:05Z",
+    "agent": "brain_auditor",
+    "type": "creative",
+    "change": "ARM-SEPARABILITY AUC test run: 10 entry features, 518 30d trades, max AUC 0.540 -> NO separator; recorded in brain/audit_recommendations.json.arm_separability_test",
+    "file": "brain/audit_recommendations.json",
+    "before": "n/a",
+    "after": "arm_separability_test block",
+    "rationale": "test whether the chop cohort is identifiable at entry before proposing any entry filter",
+    "impact": "blocks a whole family of noise filter proposals"
+  },
+  {
+    "timestamp": "2026-12-10T04:52:05Z",
+    "agent": "brain_auditor",
+    "type": "creative",
+    "change": "brain/audit_recommendations.json run #363 (0 config changes) + creative_improvements +3",
+    "file": "brain/audit_recommendations.json",
+    "before": "run 362",
+    "after": "run 363",
+    "rationale": "audit deliverable",
+    "impact": "n/a"
   }
 ]

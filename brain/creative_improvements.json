@@ -13888,5 +13888,32 @@
     "category": "telemetry",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-10T04:52:05Z",
+    "idea": "ARM-SEPARABILITY AUC gate (AUC>=0.60 on 30d armed-vs-never) as precondition for ANY entry-filter proposal",
+    "rationale": "Run #363 measured 10 entry features on 518 30d trades: max AUC 0.540 (btc_score), volume_spike 0.439, rsi_14 0.506, gap 0.512, conf 66.3 vs 64.8. No separator exists. Prior art [ugb_pt exit 2026-10-31] said the same. Without the gate every losing streak re-proposes an RSI/gap/conf filter that cannot work.",
+    "expected_impact": "Rejects un-separable entry filters before auditor time is spent; forces levers onto signal x regime or exit-side where the measurable edge lives",
+    "category": "meta / anti-noise",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-10T04:52:05Z",
+    "idea": "trail_arm_timeout REDUNDANCY check: timeout_min must be < the signal's never-armed MEDIAN hold time",
+    "rationale": "jup MIN=90 vs never-armed atr_sl_hit median 76.7min (fires after the loss) · rider has no timeout but hard_max_loss median 30.6min (same). Two flags that look like coverage but are inert.",
+    "expected_impact": "Stops shipping inert exit protections; surfaces which signals truly have an exit-speed gap",
+    "category": "exit stack integrity",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-10T04:52:05Z",
+    "idea": "Pump-chain kill matched-window counterfactual for the 12-15 recheck bar",
+    "rationale": "Raw post-kill 21T -0.98 vs pre-kill 138T +1.12 compares 2 days to 7 in a different tape and makes a correct kill look like a failure. pc+ itself was 16T -1.70/7d never-armed.",
+    "expected_impact": "Gives the CEO a defensible keep/revert read at the registry long-mix-recheck deadline",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

@@ -2046,7 +2046,7 @@
       "adjudicated_by": "brain_auditor #264",
       "disposition": "NO-SHIP, route CLOSED. Join re-ran 00:31Z: floor_only n=1835 decided 49.1% vs always_admit n=344 43.9% (blocked n=0); bars: n>=200 PASS, 30d same-sign PASS, fisher p=0.0877 FAIL (>0.05). p trajectory across runs: 0.138 -> 0.0321 -> 0.0442 -> 0.0545 -> 0.0877 = significance DECAYING as n grows (early small-n artifact, classic). Directional edge persists (+5.2pp) but house rule = p>0.05 is noise. Prior-art cite: [calwndar, 2026-10-31, 'census exact where cohort matches... single uncorrected p<0.05 among 20 tests flagged as weak'] = same class of weak-significance caution. Do NOT re-propose without a NEW pre-registered bar; any future ask needs CEO.",
       "notes": " | JOIN RE-RAN 2026-11-20 12:42Z: floor_only n=1849 49.1% vs always_admit n=430 45.1%, fisher p=0.132 (was 0.0877) — significance keeps DECAYING as n grows (0.138->0.032->0.044->0.0545->0.0877->0.132). NO-SHIP stands, route stays closed; q2 pp_cond p=0.764 null. | JOIN RE-RAN 2026-12-06T20:52:11Z (#348): floor_only n=3313 decided 49.4% vs always_admit n=831 decided 49.2%, fisher p=0.969 (trajectory 0.138->0.032->0.044->0.0545->0.0877->0.132->0.2897->0.969). The directional edge has now fully EVAPORATED as n grew (was +5.2pp, now +0.2pp). Bars n>=200 PASS / same-sign PASS / p FAIL x8 consecutive reads -> NO-SHIP stands, route stays CLOSED, q2 pp_cond p=0.818 null. Do NOT re-propose.",
-      "evidence": " | JOIN RE-RAN 2026-11-22 20:42Z (#290): floor_only n=2093 49.7% vs always n=491 46.9%, fisher p=0.2897 (trajectory 0.138->0.032->0.044->0.0545->0.0877->0.132->0.2897 = significance DECAYING), bars n>=200 PASS same-sign PASS but p FAIL -> NO-SHIP stands, route stays closed."
+      "evidence": " | JOIN RE-RAN 2026-11-22 20:42Z (#290): floor_only n=2093 49.7% vs always n=491 46.9%, fisher p=0.2897 (trajectory 0.138->0.032->0.044->0.0545->0.0877->0.132->0.2897 = significance DECAYING), bars n>=200 PASS same-sign PASS but p FAIL -> NO-SHIP stands, route stays closed. || RE-RUN 2026-12-10T04:52:21Z (brain_auditor #363, join was 28h stale, no producer): floor_only n=3549 decided 49.0% vs always_admit n=946 49.5%, fisher_p=0.8262, blocked n=0, days_since_shadow_start=55, verdict='READY FOR VERDICT — FAIL (sign flipped or reversed)'. Route stays CLOSED NO-SHIP."
     },
     {
       "id": "amplify-ai-trader-pending-normal-short-btc-cell",
@@ -3842,10 +3842,21 @@
       "evidence": "PG 2026-12-09: n=16 wr=43.8% net=+0.32 net7=+0.33 net14=+0.36 tokens=14 arm=56.3% avg_mfe=0.898; weekly -0.10/+0.14/-0.05/+0.29/+0.04 (last 2 positive); split-half older=-0.04 newer=+0.36 (SIGN FLIP — reason this is a watch, not a validate). 14d cell traffic: LONG HIGH 8T +0.36, LONG NORMAL 5T +0.03. Signal live (last fill 2026-12-09 14:57Z).",
       "prior_art": "session brain: no prior bb-squeeze HIGH LONG cell proposal found (2 queries, generic hits only); monitor-bbsqueeze-long-after-reband (12-19) owns the overall-LONG reband question, NOT this HIGH-scoped cell; WINNER_CELLS_VALIDATED does not contain bb-squeeze+ (NORMAL LONG dropped #312).",
       "why_new": "Only unclaimed n>=10 net>=+0.25 30d winner cell on the board this run (7 cells: rider claimed/clonehunt, jup NORMAL LONG claimed x2, ai-trader-pending NORMAL SHORT n7=0 dead, jup HIGH/normal SHORT below +0.25 bar)."
+    },
+    {
+      "id": "amplify-weekly-why-not-2026-12-10",
+      "stream": "AMPLIFY rule-3 why-not (non-weekly run #363)",
+      "kind": "amplify",
+      "status": "open",
+      "created_at": "2026-12-10T04:52:21Z",
+      "created_by": "brain_auditor #363",
+      "disposition": "0 NEW proposals. Ranked 30d n>=10 net>0 = rider EXTREME LONG +1.34 (claimed 12-14) · atp NORMAL SHORT +1.02 (CEO, NO-SHIP 11-21) · jup NORMAL LONG +0.95 (claimed 12-12/12-23) · bb-squeeze HIGH LONG +0.42 (claimed 12-16) · jup HIGH LONG +0.16 / HIGH SHORT +0.13 / NORMAL SHORT +0.10 below +0.25 bar. n>=5 early: ai-trader-auto EXTREME SHORT n=7 +1.08 = 100% BTC token-concentration FAIL + CEO-manual excluded 12-09 + ai-trader-extreme-shadow already KILL; atr-trend+ NORMAL LONG n=9 +0.17 = CLAIMED (amplify-atp-normal-long-cell-watch 12-01) + weekly sign-flip (+0.20/-0.03) same-sign FAIL. Type-(a): no widen candidate survives (#361 rider HIGH widen REJECTED). Type-(b): WINNER_CELL_SIZE_MULT=1.0 re-raise CEO-gated, #234 showed 69.5% fills floor at HL_MIN. Flip-KPI 0 this week; next candidate maker pilot 12-12.",
+      "default": "NO CHANGE",
+      "deadline": "2026-12-14T00:00:00Z"
     }
   ],
-  "updated_at": "2026-12-09T04:45:00Z",
-  "updated_by": "brain_auditor #359",
+  "updated_at": "2026-12-10T04:52:21Z",
+  "updated_by": "brain_auditor #363",
   "items": [
     {
       "id": "flip-contrarian-pc",
