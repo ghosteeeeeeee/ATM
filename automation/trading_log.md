@@ -44168,3 +44168,11 @@ BY: auto_1hr
 - btc-pump-rider+ boost inert at 1.5 (combo_weights precedence); revert KEEP this hour (WR limb 58.3% > 55)
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 BY: auto_1hr
+
+### [2026-12-10] — Bug Fix: trendline audit (7 files, 10 findings)
+- **Symptom:** the trendline shadow swallowed 5m/1m re-breaks (hardcoded 15-min wiggle expiry), the ladder chart drew a different fit than its own knit column (lineB top off by 3,916pts), one missing/partial prices.json blanked all six lines, prices.json was written non-atomically, an orphaned legacy state key never cleared, "no data" rows counted as ARMED, ladder_api leaked a PG connection on error paths, and the dark live path hardcoded timeframe='15m'.
+- **Root cause:** the three-pair TF map never propagated into the state expiry; the pen-draw-first display order was hardcoded instead of following method_primary; live_knits' single catch-all let an optional price input abort the whole compute; the one JSON writer without tmp+os.replace; a key-format rename with no migration; a counter that skipped the no-data row; error paths that never closed the conn; a 15m-only leftover in the emission call.
+- **Fix:** tf_min in the expiry; method_primary first in drawTrendlines (+ served copy); _price() fail-open; atomic prices.json write; _load_state prunes unknown keys (persisted + logged); nodata counter; guarded conn.close() in stats()/chart_trades(); timeframe=tf. Two lying docstrings corrected.
+- **Files:** scripts/signals/trendline_break.py, scripts/trendlines.py, scripts/ladder_api.py, scripts/price_collector.py, web/ladder.html, /var/www/hermes/ladder.html
+- **Verification:** repro /tmp/repro_tl.py (A: emitted 0→1, B: 0/6→6/6 lines), node fit check (chart==table on all six lines), injected-exception conn check (closed=True), full battery 8/8 green, shadow run 0 emissions with add_signal patched, price_collector timer cycle wrote a valid atomic prices.json.
+- **Tracker:** BUG-128 (HIGH, fixed), BUG-129/130/131 (MEDIUM, fixed), BUG-132/133/134/137 (LOW, fixed), BUG-135 (LOW, OPEN — dead TRENDLINE_* constants + dead _last_peak_break, CEO ruling), BUG-136 (MEDIUM, OPEN — persistent breaks re-fire every wiggle window, CEO ruling)
