@@ -213,6 +213,29 @@ def fit_two_point(pts, side='high'):
             'anchors': (pts[i1], pts[i2])}
 
 
+def fit_deep2(pts, side='low'):
+    """The line through the two DEEPEST (side='low') / two HIGHEST (side=
+    'high') swings — the only straight support a convex/two-legged decline
+    admits: every other anchor leaves the middle troughs piercing below it
+    (the green leg's 01:45 slide was steeper than any line from its first
+    trough). Falls back to first→last when the set is degenerate."""
+    if len(pts) < 2:
+        return None
+    key = (lambda p: p[1]) if side == 'low' else (lambda p: -p[1])
+    order = sorted(range(len(pts)), key=lambda i: key(pts[i]))
+    i1, i2 = order[0], order[1]
+    if i1 == i2:
+        return fit_two_point(pts, side)
+    if i1 > i2:
+        i1, i2 = i2, i1
+    (x1, y1), (x2, y2) = pts[i1], pts[i2]
+    if x2 == x1:
+        return fit_two_point(pts, side)
+    b = (y2 - y1) / ((x2 - x1) / 3600.0)
+    return {'method': 'deep2', 'a': y1, 'b': b, 'n': len(pts), 't0': x1,
+            'anchors': (pts[i1], pts[i2])}
+
+
 def fit_touch(pts, atr15, side='high'):
     """The chartist line: the swing-pair whose extended line carries the MOST
     swings within ±TOUCH_BAND_ATR·ATR15, gated by the own-conclusions r1
@@ -371,6 +394,11 @@ def _line_entry(pts, atr15, side, now_ts, primary='touch'):
     if two:
         two['touches'] = touch_count(two, pts, atr15)
         out['two_point'] = two
+    if primary == 'deep2':
+        d2 = fit_deep2(pts, 'low' if side == 'low' else 'high')
+        if d2:
+            d2['touches'] = touch_count(d2, pts, atr15)
+            out['deep2'] = d2
     prim = out.get(primary) or tch or ols
     if prim:
         out['line_now'] = line_value(prim, now_ts)
@@ -414,21 +442,50 @@ def _bootstrap_generations():
          'label': 'B \u00b7 breakout',
          'top': {'t0': TRENDLINE_B_T0, 't1': TRENDLINE_B_T1,
                  'primary': 'two_point', 'vocab': 'swing2'},
+         # the OLS hug: the endpoint chord cut THROUGH the rally's candles
+         # (at 12:45 the line 49,126 vs the candles 48,504-49,900)
          'bottom': {'t0': TRENDLINE_B_T0, 't1': TRENDLINE_B_T1,
-                    'primary': 'two_point', 'vocab': 'swing2'}},
+                    'primary': 'ols', 'vocab': 'swing2'}},
         {'id': 3, 'tf': '15m', 'parent': None, 'end': None,
          'label': 'R \u00b7 two-peak',
          'top': {'t0': TRENDLINE_C_TOP_T0, 't1': TRENDLINE_C_TOP_T1,
                  'primary': 'two_point', 'vocab': 'zigzag'},
-         'bottom': {'t0': TRENDLINE_C_TOP_T0, 't1': None,
+         # the CEO's spec: the bottom tracks the downtrend from the SECOND
+         # peak (18:50 UTC-5 = 23:50 UTC) — anchored at 18:45 (the top's
+         # window) straddled the bounce and the line hung in the void
+         'bottom': {'t0': TRENDLINE_C_BOT_T0, 't1': None,
                     'primary': 'two_point', 'vocab': 'swing2'}},
         {'id': 4, 'tf': '1m', 'parent': None, 'end': None,
          'label': 'G \u00b7 leg',
+         # the top = the chord (it stayed ABOVE the highs — a valid
+         # resistance envelope); the bottom = the two DEEPEST troughs (the
+         # convex fast-then-slow fall admits no other straight support —
+         # every other anchor leaves the middle lows piercing below)
          'top': {'t0': TRENDLINE_C_BOT_T0, 't1': None,
                  'primary': 'two_point', 'vocab': 'swing2'},
          'bottom': {'t0': TRENDLINE_C_BOT_T0, 't1': None,
-                    'primary': 'two_point', 'vocab': 'swing2'}},
+                    'primary': 'deep2', 'vocab': 'swing2'}},
     ]
+
+
+def _fit_side_once(g, side, now_ts):
+    """Fit the side's line ONCE and persist it in the generation — the
+    chartist model: a trendline is DRAWN AT A MOMENT, then tracked; a re-fit
+    every cycle makes the line drift under review (the swings extend, the
+    ATR band breathes — the blue bottom moved 50,885->49,003 in an hour).
+    Returns the frozen line or None (no swings yet)."""
+    lines = g.get('lines') or {}
+    if side in lines:
+        return lines[side]
+    entry = _gen_side(g, side, now_ts, _frozen_ok=False)
+    prim = entry.get(entry.get('method_primary'))
+    if not prim or prim.get('a') is None or prim.get('t0') is None:
+        return None
+    line = {'a': prim['a'], 'b': prim['b'], 't0': prim['t0'],
+            'method': prim['method']}
+    lines[side] = line
+    g['lines'] = lines
+    return line
 
 
 def load_generations():
@@ -443,6 +500,7 @@ def load_generations():
             gens = json.load(f).get('generations') or []
         if gens:
             boot = {g['id']: g for g in _bootstrap_generations()}
+            changed = False
             for g in gens:
                 b = boot.get(g.get('id'))
                 if b and not g.get('parent'):
@@ -451,6 +509,22 @@ def load_generations():
                             g[k] = b[k]
                     for side in ('top', 'bottom'):
                         g[side] = dict(b[side])
+                # freeze the drawn lines (once per side, ever) — but a
+                # bootstrap config whose PRIMARY changed invalidates the old
+                # frozen line (it was fit under the previous rule)
+                for side in ('top', 'bottom'):
+                    lines = g.get('lines') or {}
+                    cfg_prim = (g.get(side) or {}).get('primary')
+                    if side in lines and cfg_prim and \
+                            lines[side].get('method') != cfg_prim:
+                        g.setdefault('lines', {}).pop(side, None)
+                        lines = g.get('lines') or {}
+                        changed = True
+                    if side not in lines:
+                        if _fit_side_once(g, side, int(time.time())):
+                            changed = True
+            if changed:
+                save_generations(gens)
             return gens
     except Exception:
         pass
@@ -473,7 +547,7 @@ def _gen_color(g):
     return COLOR_SLOTS[(int(g.get('id', 1)) - 1) % len(COLOR_SLOTS)]
 
 
-def _gen_side(g, side, now_ts):
+def _gen_side(g, side, now_ts, _frozen_ok=True):
     """One generation's side line: the swings in the side's window on the
     generation's TF, fitted with the side's primary. A CLOSED generation is
     evaluated at ITS END (historical line_now, no live gap/status — the
@@ -486,14 +560,15 @@ def _gen_side(g, side, now_ts):
     t1 = _parse_ts(w['t1']) if w.get('t1') else None
     end_ts = _parse_ts(g['end']) if g.get('end') else None
     fit_end = t1 or end_ts or now_ts
-    if end_ts and not t1 and (w.get('primary') or 'two_point') == 'two_point':
-        # a CLOSED generation's PEN DRAW gets its break's own wiggle window
-        # as confirmation headroom — the break's trough (e.g. the green leg's
+    if end_ts and not t1:
+        # a CLOSED generation's fit gets its break's own wiggle window as
+        # confirmation headroom — the break's trough (e.g. the green leg's
         # 48,668 at 04:10, two minutes past the 04:08 break) is part of the
-        # structure the line must reach; the line's VALUE still evaluates at
-        # end (the no-projection rule below). Touch-fit sides keep their
-        # exact dictated window — the headroom churns their pair search and
-        # moved the blue bottom off the line the CEO approved.
+        # structure the line must reach; without it the deep2 anchors picked
+        # an adjacent double-bottom and drew a +991/h near-vertical line.
+        # The line's VALUE still evaluates at end (the no-projection rule).
+        # (The earlier primary-scoping protected against touch-max churn —
+        # moot now the lines are FROZEN at fit time.)
         fit_end = end_ts + WIGGLE_BARS * TF_MIN.get(tf, 15) * 60
     vocab = w.get('vocab') or 'swing2'
     if vocab == 'zigzag':
@@ -506,6 +581,20 @@ def _gen_side(g, side, now_ts):
     pts = hi if side == 'top' else lo
     entry = _line_entry(pts, atr, 'high' if side == 'top' else 'low',
                         now_ts, primary=w.get('primary') or 'two_point')
+    frozen = (g.get('lines') or {}).get(side) if _frozen_ok else None
+    if frozen and frozen.get('a') is not None:
+        # the DRAWN line (persisted at fit time) is the line — the fresh
+        # fits stay in the entry as the signal's secondary candidates
+        knit = dict(frozen)
+        knit['touches'] = touch_count(knit, pts, atr)
+        entry[frozen.get('method') or 'two_point'] = knit
+        entry['method_primary'] = frozen.get('method') or 'two_point'
+        if g.get('end'):
+            entry['line_now'] = line_value(knit, end_ts or now_ts)
+        else:
+            entry['line_now'] = line_value(knit, now_ts)
+        entry['slope_pts_h'] = knit['b']
+        entry['touches'] = knit['touches']
     if g.get('end'):
         # the closed generation: the line's value at ITS END, never at now
         prim = entry.get(entry.get('method_primary')) or entry.get('two_point')
@@ -535,7 +624,7 @@ def close_generation(gen_id, break_ts):
             'label': f'gen {new_id}',
             'top': {'t0': iso, 't1': None, 'primary': 'two_point',
                     'vocab': 'swing2'},
-            'bottom': {'t0': iso, 't1': None, 'primary': 'two_point',
+            'bottom': {'t0': iso, 't1': None, 'primary': 'ols',
                        'vocab': 'swing2'}}
     gens.append(succ)
     save_generations(gens)

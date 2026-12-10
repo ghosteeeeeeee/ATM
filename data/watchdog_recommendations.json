@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-10T04:43:09.456648+00:00",
+  "timestamp": "2026-12-10T05:13:09.682928+00:00",
   "steers": [
     {
       "severity": "urgent",
       "category": "health",
       "title": "Losing streak: 12/20 recent trades lost",
-      "detail": "Win rate 40% over last 20 trades. Total PnL: -1.01 USDT. 12/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: cut-loser-CL-T1 x4, atr_sl_hit x4, hard_max_loss x2.",
+      "detail": "Win rate 40% over last 20 trades. Total PnL: -1.01 USDT. 12/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x4, cut-loser-CL-T1 x4, hard_max_loss x2.",
       "auto_executable": false,
       "id": "steer-001"
     },
@@ -33,14 +33,14 @@
     "btc_4h": "LONG_BIAS",
     "continuum": "BELOW",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "STRONG_NEG",
     "velocity_state": "SLOW",
     "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.5,
+    "linreg_alignment": 0.75,
     "wyckoff_phase": "ACCUMULATION",
-    "market_phase": "DECLINING",
-    "trend_quality": "STRONG_UP"
+    "market_phase": "RECOVERY",
+    "trend_quality": "STRONG_DOWN"
   },
   "open_count": 2
 }
