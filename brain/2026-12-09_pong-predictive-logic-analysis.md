@@ -1,5 +1,17 @@
 # Pong Predictive Logic → Hermes Integration Analysis (2026-12-09)
 
+> **FINAL ANSWER (2026-12-10):** the core question "where will price land" was
+> put to a third independent study with pre-registered predictors — verdict:
+> **nothing beats persistence on level or majority-sign on direction at any
+> horizon (30m–8h); the only predictors are position geometry (which wall first,
+> 67–81%) and two sub-fee reversal rank-effects at 30m/1h.** Strategic
+> conclusion: *know the court (geometry), watch the tape (feedback), don't
+> forecast the ball (dynamics).* Full report:
+> `brain/verdicts/2026-12-10-price-landing-verdict.md`.
+> **Flag for CEO:** it also found linreg-fade SHORT's numbers reproduce but its
+> *selection alpha vs blind-short* does not (this window) — warrants its own
+> verification before any signal change.
+
 > **AUDIT (own-conclusions, 2026-12-10):** Verdict `AGREE/AGREE/AGREE/PARTIAL/PARTIAL`
 > on claims 1–5 — full report in `brain/verdicts/2026-12-09-pong-analysis-verdict.md`.
 > Core negative result (Pong trajectory math fails) survived adversarial re-testing.
