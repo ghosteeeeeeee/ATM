@@ -8308,3 +8308,28 @@
 
 ## Error Alerts — 2026-12-10 19:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 20:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 21:42 UTC
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   ← mark_signal_executed returned: N (N=failed/already-claimed, N=success)`
+
+## Error Alerts — 2026-12-10 21:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 22:00 UTC
+- **[WARN]** (freq_deviation_shadow): `btc-pump-rider+`: FREQ DEVIATION UNDER source=btc-pump-rider+ baseline=0.155/h current=0.042/h ratio=0.27 n_base=52 n_cur=1
+
+## Error Alerts — 2026-12-10 22:42 UTC
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   TS   [brain.py] ❌ TOK rc=N: stderr_tail=(empty)`
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Price must be divisible by tick size. asset=N; claim released for retry`
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Price must be divisible by tick size. asset=N`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS [TOK]   ⚠️ maker-miss release failed for N: TOK constraint failed: signals.combo_key`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: z=None, notional_usdt=None, entry_price=None`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_not_filled: no TOK fill in 20s (order cancelled, no position opened) | .1s total, retrying (throttled: N line/60s)`
+
+## Error Alerts — 2026-12-10 22:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)

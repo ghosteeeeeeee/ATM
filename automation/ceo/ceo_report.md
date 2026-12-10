@@ -2525,3 +2525,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 11T -0.65 36.4% | 7d 133T -1.21 48.9%
 ### Findings: Regime memory stale — signal_regime_memory.json last updated Oct 11 (~2mo, bar is 7d); disk 96% used WARN repeating.
 ### Recommendation: Refresh signal_regime_memory.json from DB and trim disk; everything else clean (both services active, 2 open = one BTC SHORT stack).
+
+## CEO Status — 20261210T233914Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 8T -0.23 50.0% | 7d 127T -1.55 47.2%
+### Findings: Regime memory stale — signal_regime_memory.json updated_at 2026-10-11 (~60d, bar is 7d); disk WARN now 97% used; new maker_rejected tick-size errors in alerts.
+### Recommendation: Refresh signal_regime_memory.json from DB, free disk, check maker price tick rounding — else clean (both services active, 2 open = one BTC SHORT stack).
