@@ -2,10 +2,12 @@
 """Trendline-break signal — the SHADOW build (CEO 2026-12-09, the spec
 brain/2026-12-09_trendline-break-spec.md; the CEO's windows are UTC-5 → +5h).
 
-On each run: knit the THREE PAIRS (lineA=15m, lineB=5m, live=1m — the CEO's
-TF map) and, for each of the six lines, check the break on the pair's OWN
-timeframe's last closed bar against the pair's ATR (the buffers/wiggle scale
-with the TF):
+On each run: iterate the ACTIVE trend GENERATIONS (the lifecycle in
+trendlines.py — a generation spawns when its predecessor's line breaks, the
+break IS the new-trend detection) and check each generation's top/bottom on
+ITS timeframe's last closed bar against the generation's ATR. A CONFIRMED
+break (the state survives the wiggle window) closes the generation and
+spawns its successor:
   * each line's knits come from trendlines.live_knits — the DICTATED
     windows (lineA's peaks + the channel floor, lineB's bounded breakout
     window, the C top's two named peaks) with all three fitters (OLS +
@@ -37,10 +39,18 @@ from paths import HERMES_DATA
 SIGNAL_LOG = '/var/www/hermes/logs/signals.log'
 STATE_PATH = os.path.join(HERMES_DATA, 'trendline_shadow_state.json')
 SOURCE = 'trendline_break'
-PAIRS = ('lineA', 'lineB', 'live')
-# the state keys are '<pair>:<direction>' — the older key formats
-# ('long'/'short') are never read again, so they are pruned at load
-STATE_KEYS = {f'{p}:{d}' for p in PAIRS for d in ('long', 'short')}
+
+
+def _active_state_keys():
+    """The valid state keys = the ACTIVE generations' 'g<id>:<direction>'.
+    Everything else is history and pruned at load (BUG-132): the legacy
+    'long'/'short', the pre-generation 'lineA:long' formats, and closed
+    generations' keys."""
+    try:
+        return {f'g{g.get("id")}:{d}' for g in TL.load_generations()
+                if not g.get('end') for d in ('long', 'short')}
+    except Exception:
+        return set()
 
 
 def _log(msg):
@@ -58,7 +68,7 @@ def _load_state():
             state = json.load(f)
     except Exception:
         return {}
-    stale = [k for k in state if k not in STATE_KEYS]
+    stale = [k for k in state if k not in _active_state_keys()]
     if stale:
         for k in stale:
             state.pop(k)
@@ -98,21 +108,19 @@ def run(prices_dict=None):
     from hermes_constants import (TRENDLINE_ENABLED, TRENDLINE_SHADOW)
     if not TRENDLINE_ENABLED:
         return 0
-    # the knits are computed at the 15m reference bar; each pair's BREAK uses
-    # ITS OWN timeframe's last closed bar + ATR (orange=15m, blue=5m, green=1m)
+    # each generation's break uses ITS TF's last closed bar + ATR; a CLOSED
+    # generation is history and cannot fire
     ref = _last_closed('15m')
     if not ref:
-        return 0
-    live = TL.live_knits(now_ts=ref[0])
-    if not live or '_error' in live:
-        _log(f"[trendline] knit error (non-blocking): {live.get('_error') if live else 'none'}")
         return 0
 
     state = _load_state()
     emitted = 0
-    for pair_name in PAIRS:
-        pair = live.get(pair_name) or {}
-        tf = pair.get('tf') or '15m'
+    for g in TL.load_generations():
+        if g.get('end'):
+            continue
+        gen_id = g.get('id')
+        tf = g.get('tf') or '15m'
         bar = _last_closed(tf)
         if not bar:
             continue
@@ -122,35 +130,37 @@ def run(prices_dict=None):
             continue
         tf_min = TL.TF_MIN.get(tf, 15)
         for direction, side in (('long', +1), ('short', -1)):
-            # each pair's TOP breaks up = LONG; its BOTTOM breaks down = SHORT
-            entry = pair.get('top' if direction == 'long' else 'bottom')
-            if not entry:
-                continue
-            # the ≥3-touch gate applies to the DEVELOPING pair only (the
-            # auto-discovered lines); the dictated pairs (lineA/lineB) are
-            # the CEO's lines by dictation — their breaks are real events
-            if pair_name == 'live' and (entry.get('touches') or 0) < 3:
+            # a generation's TOP breaks up = LONG; its BOTTOM breaks down = SHORT
+            entry = TL._gen_side(g, 'top' if direction == 'long' else 'bottom', ts)
+            # the >=3-touch gate applies to SPAWNED generations only (the
+            # auto-detected lines); the bootstraps are the CEO's lines by
+            # dictation — their breaks are real events
+            if g.get('parent') and (entry.get('touches') or 0) < 3:
                 continue
             mp = entry.get('method_primary')
             fits = []
             for f in (entry.get(mp), entry.get('touch'), entry.get('ols'),
                       entry.get('two_point')):
-                if f is not None and not any(f is g for g in fits):
+                if f is not None and not any(f is x for x in fits):
                     fits.append(f)          # the primary fit first, then the others
             if not fits:
                 continue
-            state_key = f'{pair_name}:{direction}'
+            state_key = f'g{gen_id}:{direction}'
 
             # ── the wiggle: a fired break re-crossed inside the window = the
             # fake-out (evaluated against the knit that ACTUALLY fired) ──
             st = state.get(state_key)
-            # the expiry IS the pair's wiggle window (WIGGLE_BARS × the
-            # pair's bar minutes) — a hardcoded 15 swallowed the 5m pair's
-            # re-breaks 3× and the 1m pair's 15× longer than their window
+            # the expiry IS the generation's wiggle window (WIGGLE_BARS x the
+            # bar minutes) — a hardcoded 15 swallowed the 5m pair's re-breaks
+            # 3x and the 1m pair's 15x longer than their window (BUG-128)
             if st and (ts - int(st.get('fired_ts', 0))) / 60.0 > TL.WIGGLE_BARS * tf_min:
-                # the wiggle window expired: the event is settled — clear the
-                # stale state (the lines roll; a stale state would otherwise
-                # suppress the NEXT break's event forever)
+                # the break SURVIVED its wiggle window = CONFIRMED: the
+                # generation closes at its break and its successor spawns
+                # (the new-trend detection — the CEO's directive: "as soon
+                # as a new trend is detected ... they show up and are
+                # actively tracked"). Idempotent: a re-confirmed state finds
+                # the generation already closed.
+                TL.close_generation(gen_id, int(st.get('fired_ts', 0)))
                 state.pop(state_key, None)
                 _save_state(state)
                 st = None
@@ -158,7 +168,7 @@ def run(prices_dict=None):
             if st and TL.wiggle_cancelled(st_knit, close, atr, ts,
                                           int(st.get('fired_ts', 0)), direction,
                                           tf_min=tf_min):
-                _log(f"TRENDLINE-SHADOW {pair_name} {direction.upper()} "
+                _log(f"TRENDLINE-SHADOW gen{gen_id} {direction.upper()} "
                      f"would-CANCEL (wiggle): close {close:,.0f} re-crossed the "
                      f"knit {TL.line_value(st_knit, ts):,.0f} within "
                      f"{TL.WIGGLE_BARS} bars — the fake-out, state cleared")
@@ -176,7 +186,7 @@ def run(prices_dict=None):
                     continue
                 touches = fit.get('touches', TL.touch_count(fit, [], atr))
                 r2 = fit.get('r2')
-                head = (f"TRENDLINE-SHADOW {pair_name} {direction.upper()} "
+                head = (f"TRENDLINE-SHADOW gen{gen_id} {direction.upper()} "
                         f"would-fire [{fit['method']}] close {close:,.0f} vs knit "
                         f"{line:,.0f} (+{abs(close - line):,.0f}pts, "
                         f"n={fit.get('n')} touches={touches} "
@@ -195,12 +205,10 @@ def run(prices_dict=None):
                     # merge-by-direction machinery dedups any later re-breaks
                     try:
                         from signal_schema import add_signal
-                        # timeframe = the pair's OWN TF: a hardcoded '15m'
-                        # would mislabel the 5m/1m pairs the moment the
-                        # shadow flips live
+                        # timeframe = the generation's OWN TF (BUG-137)
                         add_signal('BTC', direction.upper(), SOURCE, SOURCE,
                                    confidence=65, price=close, timeframe=tf)
-                        _log(f"[trendline] LIVE {pair_name} {direction.upper()} "
+                        _log(f"[trendline] LIVE gen{gen_id} {direction.upper()} "
                              f"emitted at {close:,.0f} (knit {line:,.0f}, "
                              f"{fit['method']}, touches={touches})")
                         state[state_key] = {'fired_ts': ts, 'method': fit['method'],

@@ -19,6 +19,7 @@ Pure functions + a live-knit helper for the dashboard/signals; no writes,
 no state. Fail-open everywhere (returns None/0 rather than raising).
 """
 import os
+import json
 import sqlite3
 import time
 
@@ -373,95 +374,181 @@ def _line_entry(pts, atr15, side, now_ts, primary='touch'):
     return out
 
 
-def live_knits(now_ts=None):
-    """THREE PAIRS of trendlines (the CEO's architecture, 2026-12-09):
+# ── the trend-generation lifecycle ──────────────────────────────────────
+# The CEO's directive (2026-12-10): "as soon as a new trend is detected
+# (new peaks and troughs) on each timeframe they show up and are actively
+# tracked". A PAIR = one trend generation: it spawns when its predecessor's
+# line breaks (the break IS the new-trend detection), lives fitted to its
+# own window's swings, and CLOSES at its own break — a closed generation
+# does NOT project into the present (the false-positive fix: an old
+# window's extrapolation was evaluated against today's price and
+# fabricated present-tense gaps/statuses). Colors = the generation slots.
+GEN_PATH = os.path.join(HERMES_DATA, 'trendline_generations.json')
+COLOR_SLOTS = ['#ffa726', '#42a5f5', '#ef5350', '#66bb6a']  # orange, blue, red, green
 
-      lineA — the DECLINE's channel (oldest, largest timeframe, both windows
-              DICTATED): the top = the peaks of the line-A window, the
-              bottom = the channel floor (the deep-trough pen draw).
-      lineB — the BREAKOUT leg (top and bottom pair): both windows are the
-              CEO's bounded breakout window TRENDLINE_B_T0 → T1.
-      live  — the currently DEVELOPING pair (rolling windows, smallest
-              timeframe feel): may not have 3 touches yet — it is tracked,
-              not judged.
 
-    One rolling window can't be all three (the regression: line A's window
-    rolled into the recovery and the dash lost the original lines). Returns
-    {'lineA': {'top', 'bottom'}, 'lineB': {...}, 'live': {...}}; never raises.
-    """
-    out = {}
+def _bootstrap_generations():
+    """The CEO's four dictated generations (the documented narrative):
+    1 orange 15m the decline channel (the A windows) — closed at its
+                 6th-touch break (12-09 07:00)
+    2 blue    5m the breakout leg (the B window) — closed when the price
+                 fell out of the channel (12-09 19:15)
+    3 red    15m the two-peak trend (the CEO's peaks, the fit bounded to
+                 23:55; the bottom = the leg's troughs rolling) — ACTIVE
+    4 green   1m the newest leg (from the second peak) — ACTIVE"""
+    return [
+        {'id': 1, 'tf': '15m', 'parent': None, 'end': '2026-12-09 07:00',
+         'label': 'A \u00b7 decline',
+         'top': {'t0': TRENDLINE_A_T0, 't1': TRENDLINE_A_T1,
+                 'primary': 'touch', 'vocab': 'swing2'},
+         'bottom': {'t0': TRENDLINE_FLOOR_T0, 't1': TRENDLINE_FLOOR_T1,
+                    'primary': 'two_point', 'vocab': 'zigzag'}},
+        {'id': 2, 'tf': '5m', 'parent': None, 'end': '2026-12-09 19:15',
+         'label': 'B \u00b7 breakout',
+         'top': {'t0': TRENDLINE_B_T0, 't1': TRENDLINE_B_T1,
+                 'primary': 'touch', 'vocab': 'swing2'},
+         'bottom': {'t0': TRENDLINE_B_T0, 't1': TRENDLINE_B_T1,
+                    'primary': 'touch', 'vocab': 'swing2'}},
+        {'id': 3, 'tf': '15m', 'parent': None, 'end': None,
+         'label': 'R \u00b7 two-peak',
+         'top': {'t0': TRENDLINE_C_TOP_T0, 't1': TRENDLINE_C_TOP_T1,
+                 'primary': 'two_point', 'vocab': 'zigzag'},
+         'bottom': {'t0': TRENDLINE_C_TOP_T0, 't1': None,
+                    'primary': 'two_point', 'vocab': 'swing2'}},
+        {'id': 4, 'tf': '1m', 'parent': None, 'end': None,
+         'label': 'G \u00b7 leg',
+         'top': {'t0': TRENDLINE_C_BOT_T0, 't1': None,
+                 'primary': 'two_point', 'vocab': 'swing2'},
+         'bottom': {'t0': TRENDLINE_C_BOT_T0, 't1': None,
+                    'primary': 'two_point', 'vocab': 'swing2'}},
+    ]
+
+
+def load_generations():
+    """The persisted generation list (bootstrapped on first load)."""
     try:
+        with open(GEN_PATH) as f:
+            gens = json.load(f).get('generations') or []
+        if gens:
+            return gens
+    except Exception:
+        pass
+    gens = _bootstrap_generations()
+    save_generations(gens)
+    return gens
+
+
+def save_generations(gens):
+    try:
+        tmp = GEN_PATH + '.tmp'
+        with open(tmp, 'w') as f:
+            json.dump({'generations': gens}, f, indent=1)
+        os.replace(tmp, GEN_PATH)
+    except OSError:
+        pass        # fail-open: the next load re-bootstraps
+
+
+def _gen_color(g):
+    return COLOR_SLOTS[(int(g.get('id', 1)) - 1) % len(COLOR_SLOTS)]
+
+
+def _gen_side(g, side, now_ts):
+    """One generation's side line: the swings in the side's window on the
+    generation's TF, fitted with the side's primary. A CLOSED generation is
+    evaluated at ITS END (historical line_now, no live gap/status — the
+    no-projection rule); an active one at now."""
+    import json as _json
+    w = g.get(side) or {}
+    tf = g.get('tf') or '15m'
+    atr = atr_tf(tf)
+    t0 = _parse_ts(w['t0'])
+    t1 = _parse_ts(w['t1']) if w.get('t1') else None
+    end_ts = _parse_ts(g['end']) if g.get('end') else None
+    fit_end = t1 or end_ts or now_ts
+    vocab = w.get('vocab') or 'swing2'
+    if vocab == 'zigzag':
+        # +4h of zigzag confirmation space, trimmed back to the window
+        hi, lo = swings_major_tf(tf, t0, fit_end + 4 * 3600)
+        hi = [(ts, v) for ts, v in hi if ts <= fit_end]
+        lo = [(ts, v) for ts, v in lo if ts <= fit_end]
+    else:
+        hi, lo = swings_tf(tf, t0, fit_end)
+    pts = hi if side == 'top' else lo
+    entry = _line_entry(pts, atr, 'high' if side == 'top' else 'low',
+                        now_ts, primary=w.get('primary') or 'two_point')
+    if g.get('end'):
+        # the closed generation: the line's value at ITS END, never at now
+        prim = entry.get(entry.get('method_primary')) or entry.get('two_point')
+        if prim and end_ts:
+            entry['line_now'] = line_value(prim, end_ts)
+        entry['status'] = 'CLOSED'
+        entry['closed_at'] = g['end']
+        entry['gap_pts'] = None
+        entry['price_now'] = None
+    return entry
+
+
+def close_generation(gen_id, break_ts):
+    """A generation's break CONFIRMED (its shadow state survived the wiggle
+    window): freeze it at its break and SPAWN its successor — the new
+    trend's pair (the same TF, the windows rolling from the break, the pen
+    draw, the next color slot). Idempotent; returns the successor or None.
+    break_ts = epoch seconds."""
+    gens = load_generations()
+    g = next((x for x in gens if x.get('id') == gen_id), None)
+    if not g or g.get('end'):
+        return None
+    iso = time.strftime('%Y-%m-%d %H:%M', time.gmtime(int(break_ts)))
+    g['end'] = iso
+    new_id = max(int(x.get('id', 0)) for x in gens) + 1
+    succ = {'id': new_id, 'tf': g.get('tf'), 'parent': gen_id, 'end': None,
+            'label': f'gen {new_id}',
+            'top': {'t0': iso, 't1': None, 'primary': 'two_point',
+                    'vocab': 'swing2'},
+            'bottom': {'t0': iso, 't1': None, 'primary': 'two_point',
+                       'vocab': 'swing2'}}
+    gens.append(succ)
+    save_generations(gens)
+    return succ
+
+
+def live_knits(now_ts=None):
+    """The trend generations (the CEO's dynamic lifecycle — see the block
+    above): every ACTIVE pair fitted from its own window's swings and
+    evaluated against the live price; every CLOSED pair frozen at its own
+    break (no projection). Returns {'generations': [...]}; never raises."""
+    out = {'generations': []}
+    try:
+        import json as _json
         now_ts = now_ts or int(time.time())
         price = _price()
-
-        # ── pair 1: line A (15m) — the decline's channel (dictated windows) ──
-        a_tf, a_atr = '15m', atr_tf('15m')
-        a_highs, _ = swings_tf(a_tf, _parse_ts(TRENDLINE_A_T0),
-                               _parse_ts(TRENDLINE_A_T1))
-        # the floor: fetch with +4h of CONFIRMATION SPACE (the zigzag needs
-        # bars after a trough to confirm it — closing the window ON the
-        # 46,191 bottom left it unconfirmed and the line's far anchor landed
-        # on the wrong trough), then trim back to the CEO's window.
-        f_t0, f_t1 = _parse_ts(TRENDLINE_FLOOR_T0), _parse_ts(TRENDLINE_FLOOR_T1)
-        _, f_lows_all = swings_major(f_t0, f_t1 + 4 * 3600)
-        f_lows = [(ts, v) for ts, v in f_lows_all if ts <= f_t1]
-        out['lineA'] = {
-            'tf': a_tf,
-            'top': _line_entry(a_highs, a_atr, 'high', now_ts),
-            # the floor: the two-point pen draw — the window ENDS at the
-            # 46,191 bottom (8 Dec 16:00 UTC = 11:00 UTC-5, the CEO's tag):
-            # the line's far anchor sits ON that low; the touch-max instead
-            # pair-jumps between refreshes (the line flickers)
-            'bottom': _line_entry(f_lows, a_atr, 'low', now_ts, primary='two_point'),
-        }
-
-        # ── pair 2: line B (5m) — the breakout leg (the CEO's window) ──
-        b_tf, b_atr = '5m', atr_tf('5m')
-        b_highs, b_lows = swings_tf(b_tf, _parse_ts(TRENDLINE_B_T0),
-                                    _parse_ts(TRENDLINE_B_T1))
-        out['lineB'] = {'tf': b_tf,
-                        'top': _line_entry(b_highs, b_atr, 'high', now_ts),
-                        'bottom': _line_entry(b_lows, b_atr, 'low', now_ts)}
-
-        # ── pair 3: the C pair (1m) — the CEO's "bigger trend developing":
-        # the TOP = the line through their two named peaks (the bounded fit
-        # window with zigzag confirmation headroom, trimmed back); the
-        # BOTTOM = the downtrend from the second peak (the rolling end) ──
-        c_tf, c_atr = '1m', atr_tf('1m')
-        ct_t0, ct_t1 = _parse_ts(TRENDLINE_C_TOP_T0), _parse_ts(TRENDLINE_C_TOP_T1)
-        c_highs_all, _ = swings_major_tf(c_tf, ct_t0, ct_t1 + 4 * 3600)
-        c_highs = [(ts, v) for ts, v in c_highs_all if ts <= ct_t1]
-        # the bottom: the ±2-bar vocabulary + the pen draw — the decline is
-        # one monotonic leg so far (the zigzag carves no trough until a
-        # ≥ATR bounce), but the pen draw ignores the middle noise anyway and
-        # the endpoints are the leg's real span
-        c_lows = swings_tf(c_tf, _parse_ts(TRENDLINE_C_BOT_T0), now_ts)[1]
-        out['live'] = {'tf': c_tf,
-                       'top': _line_entry(c_highs, c_atr, 'high', now_ts,
-                                          primary='two_point'),
-                       'bottom': _line_entry(c_lows, c_atr, 'low', now_ts,
-                                             primary='two_point')}
-
-        # ── the statuses (one price for all six lines) ──
-        # the ≥3-touch validity gate applies to the DEVELOPING pair only —
-        # the dictated pairs (lineA/lineB) are the CEO's lines by dictation;
-        # their touch counts are display information, not a validity test
-        # (the band flickers with the ATR and would flap the status)
-        for pname, pair in out.items():
-            for name, entry in pair.items():
-                if not isinstance(entry, dict):
-                    continue        # the 'tf' key
-                entry['price_now'] = price
-                if entry.get('line_now') and price:
-                    gap = price - entry['line_now']
-                    entry['gap_pts'] = gap
-                    if pname == 'live' and (entry.get('touches') or 0) < 3:
-                        entry['status'] = 'IMMATURE'
-                    else:
-                        entry['status'] = ('BROKEN'
-                                           if (name == 'top' and gap > 0)
-                                       or (name == 'bottom' and gap < 0)
-                                       else 'ARMED')
+        for g in load_generations():
+            entry = {'id': g.get('id'), 'tf': g.get('tf'),
+                     'color': _gen_color(g),
+                     'label': g.get('label') or f"gen {g.get('id')}",
+                     'end': g.get('end'), 'active': not g.get('end'),
+                     'top': _gen_side(g, 'top', now_ts),
+                     'bottom': _gen_side(g, 'bottom', now_ts)}
+            if entry['active']:
+                for side in ('top', 'bottom'):
+                    e = entry[side]
+                    if e.get('line_now') and price:
+                        gap = price - e['line_now']
+                        e['gap_pts'] = gap
+                        e['price_now'] = price
+                        # the >=3-touch gate applies to SPAWNED generations
+                        # only (the auto-detected ones) — the bootstrapped
+                        # pairs are the CEO's lines by dictation (their
+                        # touch counts are display information, and the band
+                        # flickers with the ATR)
+                        if g.get('parent') and (e.get('touches') or 0) < 3:
+                            e['status'] = 'IMMATURE'
+                        else:
+                            e['status'] = ('BROKEN'
+                                           if (side == 'top' and gap > 0)
+                                           or (side == 'bottom' and gap < 0)
+                                           else 'ARMED')
+            out['generations'].append(entry)
     except Exception as e:      # fail-open: the dashboard shows what it can
         out['_error'] = str(e)
     return out

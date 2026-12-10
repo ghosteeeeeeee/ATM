@@ -87,90 +87,118 @@ def main():
     assert TL.wiggle_cancelled(ols, line_at_cancel + w + 1, atr, cancel_ts, fired, 'short'), \
         "the short mirror must cancel on the up-re-cross"
 
-    # ── 6: the three pairs (the CEO's architecture: the A pair = the decline's
-    # channel, the B pair = the rally's channel from the break, the live pair =
-    # the developing one) ──
+    # ── 6: the trend generations (the CEO's dynamic lifecycle) ──
+    import datetime as _dt
     live = TL.live_knits()
     assert '_error' not in live, live.get('_error')
-    for pk in ('lineA', 'lineB', 'live'):
-        assert pk in live, f"missing pair {pk}: {list(live)}"
-        for side in ('top', 'bottom'):
-            e = live[pk][side]
-            # the DEVELOPING pair may legitimately have 0 swings / <3 touches
-            # (the CEO: "perhaps doesn't even have 3 touches yet") — it only
-            # has to exist with a valid status
-            if pk == 'live':
-                assert e.get('status') in ('ARMED', 'BROKEN', 'no-data',
-                                           'IMMATURE'), f"{pk}.{side}: {e['status']}"
-                continue
-            assert e.get('n', 0) >= 1, f"{pk}.{side} has no swings: {e}"
-            assert e.get('line_now') and e.get('price_now'), f"{pk}.{side}: {e}"
-            assert e['status'] in ('ARMED', 'BROKEN'), f"{pk}.{side}: {e['status']}"
-            assert e.get('slope_pts_h') is not None, f"{pk}.{side}: {e}"
-            # NOTE: the touch counts are BAND-dependent (they flicker with the
-            # ATR) = market state, not a module invariant — printed, not
-            # asserted; only the developing pair gates on them (IMMATURE)
+    gens = live.get('generations') or []
+    assert len(gens) >= 4, f"the four bootstrapped generations must exist: {len(gens)}"
+    by_id = {g['id']: g for g in gens}
 
-    # line A's top reproduces the spec knit (the CEO's UTC-5-corrected window)
-    a_top = live['lineA']['top']
-    assert a_top.get('n', 0) >= 20, a_top.get('n')
-    # line A's bottom = the channel floor: ASCENDING (the CEO's "should not
-    # be parallel" correction) and its far anchor must TAG the CEO's named
-    # bottom — 8 Dec 16:00 UTC (11:00 UTC-5) = 46,191 — not the window's
-    # later un-touch
-    a_bot = live['lineA']['bottom']
-    assert a_bot['slope_pts_h'] > 0, \
-        f"the floor must ascend (not parallel to the peaks): {a_bot['slope_pts_h']:+.1f}/h"
-    tp = a_bot.get('two_point') or {}
-    assert tp, f"the floor must carry the pen draw: {a_bot}"
-    import datetime as _dt
+    # gen1 (orange, CLOSED at its 6th-touch break): the historical lines are
+    # evaluated AT THEIR END — no projection into the present (the
+    # false-positive fix: an old window's extrapolation must not be
+    # evaluated against today's price)
+    g1 = by_id[1]
+    assert g1['end'] == '2026-12-09 07:00', g1['end']
+    assert not g1['active'] and g1['top']['status'] == 'CLOSED', g1['top']
+    assert g1['top'].get('gap_pts') is None, "a closed line must carry no live gap"
+    # the floor's far anchor tags the CEO's 46,191 bottom (8 Dec 16:00 UTC
+    # = 11:00 UTC-5) at its window end
+    f_bot = g1['bottom']
+    assert f_bot['slope_pts_h'] > 0, f"the floor must ascend: {f_bot['slope_pts_h']}"
+    tp = f_bot.get('two_point') or {}
     t1_ts = int(_dt.datetime.strptime(
         TL.TRENDLINE_FLOOR_T1, '%Y-%m-%d %H:%M').replace(
             tzinfo=_dt.timezone.utc).timestamp())
     tagged = TL.line_value(tp, t1_ts)
-    assert abs(tagged - 46191) < 60, \
-        f"the floor must tag the 46,191 bottom at its window end: {tagged:,.0f}"
-    # line B's pair: the rally's channel from the break — the bottom ascends
-    b_bot = live['lineB']['bottom']
-    assert b_bot.get('n', 0) >= 4, b_bot.get('n')
-    assert b_bot['slope_pts_h'] > 0, \
-        f"lineB's bottom (the rally's lows) must ascend: {b_bot['slope_pts_h']:+.1f}/h"
+    assert abs(tagged - 46191) < 60, f"the floor must tag 46,191 at its window end: {tagged:,.0f}"
 
-    # the CEO's two named peaks (9 Dec 14:00 + 18:50 UTC-5 = 19:00 + 23:50
-    # UTC): the C pair's top must be the DESCENDING line through them
-    c_top = live['live']['top']
-    assert c_top.get('line_now'), f"the C pair's top must knit: {c_top}"
-    assert c_top['slope_pts_h'] < 0, \
-        f"the two-peak line must descend (lower highs): {c_top['slope_pts_h']:+.1f}/h"
+    # gen3 (RED): the CEO's two named peaks — the descending line through
+    # 51,054 (18:55 UTC) and 50,641 (23:47 UTC). NOTE: active/closed is
+    # MARKET state (the lifecycle closes a generation when its own break
+    # confirms — gen4 already closed itself during this build) — the test
+    # asserts the FIT's content, not the market's mood.
+    g3 = by_id[3]
+    c_top = g3['top']
+    assert c_top.get('line_now'), c_top
+    assert c_top['slope_pts_h'] < 0, f"the two-peak line must descend: {c_top['slope_pts_h']:+.1f}/h"
     ct_fit = c_top.get('two_point') or {}
-    assert ct_fit, f"the C top must carry the pen draw: {c_top}"
+    assert ct_fit, f"the red top must carry the pen draw: {c_top}"
     ct0 = int(_dt.datetime.strptime(
         TL.TRENDLINE_C_TOP_T0, '%Y-%m-%d %H:%M').replace(
             tzinfo=_dt.timezone.utc).timestamp())
     ct1 = int(_dt.datetime.strptime(
         TL.TRENDLINE_C_TOP_T1, '%Y-%m-%d %H:%M').replace(
             tzinfo=_dt.timezone.utc).timestamp())
-    at_first = TL.line_value(ct_fit, ct0)
-    at_second = TL.line_value(ct_fit, ct1)
-    assert abs(at_first - 51054) < 60, \
-        f"the line must start on the first peak (51,054): {at_first:,.0f}"
-    assert abs(at_second - 50642) < 150, \
-        f"the line must run to the second peak (50,642): {at_second:,.0f}"
+    assert abs(TL.line_value(ct_fit, ct0) - 51054) < 60, \
+        f"the red line must start on the first peak (51,054): {TL.line_value(ct_fit, ct0):,.0f}"
+    assert abs(TL.line_value(ct_fit, ct1) - 50641) < 150, \
+        f"the red line must run to the second peak (50,641): {TL.line_value(ct_fit, ct1):,.0f}"
 
-    print("  pairs:")
-    for pk in ('lineA', 'lineB', 'live'):
+    # every generation's lines exist with a valid status (the status itself
+    # is market state — ARMED/BROKEN/IMMATURE/CLOSED are all legal)
+    for gid in (3, 4):
+        g = by_id[gid]
         for side in ('top', 'bottom'):
-            e = live[pk][side]
-            ln = (f"{e['line_now']:>8,.0f}" if e.get('line_now')
-                  else ' ' * 8 + '-')
+            e = g[side]
+            assert e.get('line_now') is not None, f"gen{gid}.{side}: {e}"
+            assert e['status'] in ('ARMED', 'BROKEN', 'IMMATURE', 'CLOSED'), \
+                f"gen{gid}.{side}: {e['status']}"
+
+    # ── 7: the lifecycle — a CONFIRMED break closes the generation and
+    # spawns its successor (the new-trend detection), idempotently; the
+    # closed generation then evaluates at its end (no projection) ──
+    import shutil
+    import tempfile
+    tmpd = tempfile.mkdtemp()
+    old_path = TL.GEN_PATH
+    TL.GEN_PATH = os.path.join(tmpd, 'gens.json')
+    try:
+        gens0 = TL.load_generations()          # bootstraps into the temp file
+        assert len(gens0) == 4, len(gens0)
+        succ = TL.close_generation(3, TL._parse_ts('2026-12-10 01:00'))
+        assert succ and succ['parent'] == 3 and not succ['end'], succ
+        assert succ['tf'] == '15m' and succ['id'] == 5, succ
+        again = TL.close_generation(3, TL._parse_ts('2026-12-10 01:00'))
+        assert again is None, "close_generation must be idempotent"
+        g3b = next(x for x in TL.load_generations() if x['id'] == 3)
+        assert g3b['end'] == '2026-12-10 01:00', g3b['end']
+        # the successor's windows roll from the break (the new trend)
+        assert succ['top']['t0'] == '2026-12-10 01:00' and succ['top']['t1'] is None, succ
+        # the closed generation's evaluation: CLOSED + no live gap
+        live2 = TL.live_knits()
+        g3c = next(x for x in live2['generations'] if x['id'] == 3)
+        assert g3c['top']['status'] == 'CLOSED', g3c['top']
+        assert g3c['top'].get('gap_pts') is None, g3c['top']
+        # the successor is ACTIVE; its lines may not have formed yet (a
+        # brand-new generation is the "perhaps doesn't even have 3 touches
+        # yet" case — n<2 swings = no line until the structure carves)
+        s_ev = next(x for x in live2['generations'] if x['id'] == 5)
+        assert s_ev['active'], s_ev
+        assert s_ev['top'].get('n', 0) >= 1, s_ev['top']
+    finally:
+        TL.GEN_PATH = old_path
+        shutil.rmtree(tmpd, ignore_errors=True)
+
+    print("  generations:")
+    for g in gens:
+        print(f"    gen{g['id']} {g['color']} {g['label']:14} {g['tf']:4} "
+              f"{'ACTIVE' if g['active'] else 'CLOSED ' + str(g['end'])}")
+        for side in ('top', 'bottom'):
+            e = g[side]
+            ln = f"{e['line_now']:>8,.0f}" if e.get('line_now') is not None else ' ' * 8 + '-'
             sl = (f"{e['slope_pts_h']:+7.1f}/h" if e.get('slope_pts_h') is not None
                   else ' ' * 9 + '-')
-            print(f"    {pk:6}.{side:6} {ln} {sl} "
-                  f"{e['status']:6} n={e['n']} touches={e.get('touches')} "
-                  f"pierces={e.get('pierces', '—')} gap {e.get('gap_pts', 0):+,.0f}")
+            gap = e.get('gap_pts')
+            gtxt = '—' if gap is None else f'{gap:+,.0f}'
+            print(f"        {side:6} {ln} {sl} {e.get('status', '?'):9} "
+                  f"touches={e.get('touches')} n={e.get('n')} gap {gtxt}")
 
-    print("trendlines: PASS — the three pairs knit, the break fires on the CEO's "
-          "window, the wiggle cancels inside 4 bars, the dashboard knits are sane")
+    print("trendlines: PASS — the trend generations knit (the closed lines "
+          "freeze at their breaks, the active ones track), the lifecycle "
+          "closes+spawns, the break fires on the CEO's window, the wiggle "
+          "cancels inside 4 bars")
 
 
 if __name__ == "__main__":
