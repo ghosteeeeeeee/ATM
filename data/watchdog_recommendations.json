@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10T04:13:09.217245+00:00",
+  "timestamp": "2026-12-10T04:43:09.456648+00:00",
   "steers": [
     {
       "severity": "urgent",
@@ -33,14 +33,14 @@
     "btc_4h": "LONG_BIAS",
     "continuum": "BELOW",
     "volatility": "LOW",
-    "zscore_tier": "STRONG_NEG",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
     "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
     "linreg_alignment": 0.5,
     "wyckoff_phase": "ACCUMULATION",
-    "market_phase": "RECOVERY",
-    "trend_quality": "STRONG_DOWN"
+    "market_phase": "DECLINING",
+    "trend_quality": "STRONG_UP"
   },
   "open_count": 2
 }

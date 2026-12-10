@@ -8204,3 +8204,6 @@
 
 ## Error Alerts — 2026-12-10 03:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 96% used (>= 85%)
+
+## Error Alerts — 2026-12-10 04:42 UTC
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: [signals/__init__] WARNING: 'trendline_break' is ENABLED (TRENDLINE_ENABLED) but its module failed to import — it will TOK fire. Check for defunct imports (signal_gen / remov`

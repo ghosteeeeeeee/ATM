@@ -186,18 +186,25 @@ def fit_two_point(pts, side='high'):
     threading — is what break detection uses."""
     if len(pts) < 2:
         return None
-    # the anchor rule by side: a RESISTANCE must clear the window's HIGHEST
-    # peak (max→last — the CEO's two-peak line anchors on 51,054, which the
+    # the anchor rule by side: a RESISTANCE clears the window's HIGHEST peak
+    # (max→last — the CEO's two-peak line anchors on 51,054, which the
     # zigzag's first-recorded swing can miss by a wide start bar); a SUPPORT
-    # tracks the leg's SPAN (first→last — min→last degenerated when the
-    # deepest trough was the leg's end and made the decline's bottom ASCEND)
+    # runs FIRST trough → DEEPEST trough (the CEO's red-bottom correction:
+    # anchoring on the LAST swing left the line floating above the 01:45
+    # trough and piercing its own support; the deepest anchor puts the line's
+    # end ON the leg's bottom). Degenerate (the deepest IS the first) falls
+    # back to the last swing (the leg's span — the floor's window ends on
+    # its tagged 46,191 trough, where the deepest is the first).
     if side == 'high':
         i1 = max(range(len(pts)), key=lambda i: pts[i][1])
+        i2 = len(pts) - 1
+        if i1 == i2:
+            i1 = 0
     else:
         i1 = 0
-    i2 = len(pts) - 1
-    if i1 == i2:
-        i1 = 0
+        i2 = min(range(len(pts)), key=lambda i: pts[i][1])
+        if i2 == i1:
+            i2 = len(pts) - 1
     (x1, y1), (x2, y2) = pts[i1], pts[i2]
     if x2 == x1:
         return None
@@ -400,15 +407,15 @@ def _bootstrap_generations():
         {'id': 1, 'tf': '15m', 'parent': None, 'end': '2026-12-09 07:00',
          'label': 'A \u00b7 decline',
          'top': {'t0': TRENDLINE_A_T0, 't1': TRENDLINE_A_T1,
-                 'primary': 'touch', 'vocab': 'swing2'},
+                 'primary': 'two_point', 'vocab': 'swing2'},
          'bottom': {'t0': TRENDLINE_FLOOR_T0, 't1': TRENDLINE_FLOOR_T1,
                     'primary': 'two_point', 'vocab': 'zigzag'}},
         {'id': 2, 'tf': '5m', 'parent': None, 'end': '2026-12-09 19:15',
          'label': 'B \u00b7 breakout',
          'top': {'t0': TRENDLINE_B_T0, 't1': TRENDLINE_B_T1,
-                 'primary': 'touch', 'vocab': 'swing2'},
+                 'primary': 'two_point', 'vocab': 'swing2'},
          'bottom': {'t0': TRENDLINE_B_T0, 't1': TRENDLINE_B_T1,
-                    'primary': 'touch', 'vocab': 'swing2'}},
+                    'primary': 'two_point', 'vocab': 'swing2'}},
         {'id': 3, 'tf': '15m', 'parent': None, 'end': None,
          'label': 'R \u00b7 two-peak',
          'top': {'t0': TRENDLINE_C_TOP_T0, 't1': TRENDLINE_C_TOP_T1,
@@ -425,11 +432,25 @@ def _bootstrap_generations():
 
 
 def load_generations():
-    """The persisted generation list (bootstrapped on first load)."""
+    """The persisted generation list (bootstrapped on first load). The
+    BOOTSTRAPS' dictated configs (windows, primaries, vocab, label, tf) are
+    re-derived from the constants on every load — the file persists only the
+    LIFECYCLE (the ends + the spawns), so a constants change (e.g. the
+    display primary) reaches the live state without losing the
+    close/spawn history."""
     try:
         with open(GEN_PATH) as f:
             gens = json.load(f).get('generations') or []
         if gens:
+            boot = {g['id']: g for g in _bootstrap_generations()}
+            for g in gens:
+                b = boot.get(g.get('id'))
+                if b and not g.get('parent'):
+                    for k in ('tf', 'label'):
+                        if b.get(k) is not None:
+                            g[k] = b[k]
+                    for side in ('top', 'bottom'):
+                        g[side] = dict(b[side])
             return gens
     except Exception:
         pass
@@ -465,6 +486,15 @@ def _gen_side(g, side, now_ts):
     t1 = _parse_ts(w['t1']) if w.get('t1') else None
     end_ts = _parse_ts(g['end']) if g.get('end') else None
     fit_end = t1 or end_ts or now_ts
+    if end_ts and not t1 and (w.get('primary') or 'two_point') == 'two_point':
+        # a CLOSED generation's PEN DRAW gets its break's own wiggle window
+        # as confirmation headroom — the break's trough (e.g. the green leg's
+        # 48,668 at 04:10, two minutes past the 04:08 break) is part of the
+        # structure the line must reach; the line's VALUE still evaluates at
+        # end (the no-projection rule below). Touch-fit sides keep their
+        # exact dictated window — the headroom churns their pair search and
+        # moved the blue bottom off the line the CEO approved.
+        fit_end = end_ts + WIGGLE_BARS * TF_MIN.get(tf, 15) * 60
     vocab = w.get('vocab') or 'swing2'
     if vocab == 'zigzag':
         # +4h of zigzag confirmation space, trimmed back to the window
