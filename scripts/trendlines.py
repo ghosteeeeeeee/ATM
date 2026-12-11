@@ -799,16 +799,51 @@ def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15,
                     continue
                 if directional and not is_resist and slope0 < 0:
                     continue
-                intercept = yi - slope0 * xi
+                intercept0 = yi - slope0 * xi
                 anchor_at_top = top_thresh is not None and (
                     (is_resist and (yi >= top_thresh or yj >= top_thresh))
                     or (not is_resist and (yi <= top_thresh or yj <= top_thresh)))
                 eff_tol = tol * 2.0 if anchor_at_top else tol
+                # the inliers of the ANCHOR line
+                inl = [k for k in range(n)
+                       if abs(ys[k] - (slope0 * xs[k] + intercept0)) <= eff_tol]
+                if len(inl) < AUTO_MIN_TOUCHES:
+                    continue
+                # the Combinatorial + Outer (the pine's fitMode default):
+                # OLS refit through ALL the inliers, then shift the line to
+                # the OUTERMOST inlier (the resistance up to its highest
+                # touch / the support down to its lowest) — this is what
+                # makes the line sit ON the peaks and troughs instead of
+                # merely near them
+                sx = sum(xs[k] for k in inl)
+                sy = sum(ys[k] for k in inl)
+                sxx = sum(xs[k] * xs[k] for k in inl)
+                sxy = sum(xs[k] * ys[k] for k in inl)
+                m = len(inl)
+                denom = m * sxx - sx * sx
+                if denom == 0:
+                    continue
+                slope = (m * sxy - sx * sy) / denom
+                intercept = (sy - slope * sx) / m
+                # the Outer shift
+                shift = None
+                for k in inl:
+                    resid = ys[k] - (slope * xs[k] + intercept)
+                    if is_resist:
+                        if shift is None or resid > shift:
+                            shift = resid
+                    else:
+                        if shift is None or resid < shift:
+                            shift = resid
+                if shift:
+                    intercept += shift
+                # the re-evaluated touches on the shifted line (the pine
+                # re-counts with the base tolerance)
                 touches, sum_res, old_b, new_b = 0, 0.0, xi, xj
                 for k in range(n):
-                    expected = slope0 * xs[k] + intercept
+                    expected = slope * xs[k] + intercept
                     resid = abs(ys[k] - expected)
-                    if resid <= eff_tol:
+                    if resid <= tol:
                         sum_res += resid
                         old_b = min(old_b, xs[k])
                         new_b = max(new_b, xs[k])
@@ -825,7 +860,7 @@ def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15,
                 violations = 0
                 for ibar in range(int(old_b) + 1, int(new_b)):
                     if 0 <= ibar <= last_idx:
-                        line_y = slope0 * ibar + intercept
+                        line_y = slope * ibar + intercept
                         c = closes[ibar]
                         if (is_resist and c > line_y + tol) or (
                                 not is_resist and c < line_y - tol):
@@ -843,7 +878,7 @@ def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15,
                 extreme_touches = 0
                 if top_thresh is not None:
                     for k in range(n):
-                        if abs(ys[k] - (slope0 * xs[k] + intercept)) <= tol:
+                        if abs(ys[k] - (slope * xs[k] + intercept)) <= tol:
                             if ((is_resist and ys[k] >= top_thresh)
                                     or (not is_resist and ys[k] <= top_thresh)):
                                 extreme_touches += 1
@@ -856,7 +891,7 @@ def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15,
                              else min(3.0, 1.0 + extreme_touches * 0.5))
                 score = (touches * span * ext_bonus * rec_bonus
                          * fit_fact * viol_pen)
-                cands.append({'slope': slope0, 'intercept': intercept,
+                cands.append({'slope': slope, 'intercept': intercept,
                               'old_b': old_b, 'new_b': new_b,
                               'touches': touches, 'violations': violations,
                               'score': score, 'sum_res': sum_res})
