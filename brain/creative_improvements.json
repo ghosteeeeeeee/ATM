@@ -13961,5 +13961,32 @@
     "category": "infra",
     "status": "shipped",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-11T01:00:00Z",
+    "idea": "Signal-dedup as a MANDATORY pre-read on every shadow_trades.db counterfactual (row -> distinct signal via token+created_at)",
+    "rationale": "Independent verification of #307's grind-breakout knife-exempt found 39 rows = 15 distinct signals (one row per gate per signal): WR 92.3%->80.0%, sum +45.65->+11.79, and the knife-gate cohort was only 2 of 34 blocked rows. Every prior row-level shadow report in this DB overstates n ~2.6x. This is the same class as #260 basis defect and the row-duplication pattern the auditor keeps catching — except it lives in OUR OWN shadow book.",
+    "expected_impact": "Stops inflated-n proposals reaching disposition bars; catches wrong-gate attribution before CEO sees it",
+    "category": "measurement hygiene",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-11T01:00:00Z",
+    "idea": "Netted-position identity: PG open rows keyed to exchange position, not to ladder fires — one hl position = one accounting row (or rows carry leg_size share of hl_unrealized)",
+    "rationale": "Side-find: ladder fired twice, HL netted to one position, PeakReanchor rewrote BOTH rows to the netted entry 48361.8 and both carry the same hl_unrealized 0.710 = 2x unrealized double-count. watchdog #365 dedupe shows exchange truth (1) but PG/auto_1hr still count 2. Registered as pg-netted-position-double-count (due 12-14).",
+    "expected_impact": "Correct portfolio exposure and PnL; prevents 'close duplicate' steers from closing a real pyramid leg",
+    "category": "data integrity",
+    "status": "suggested",
+    "risk": "med (hot path, live positions — disposition-gated)"
+  },
+  {
+    "date": "2026-12-11T01:00:00Z",
+    "idea": "Early-trigger telemetry for pre-registered reads: when a disposition's threshold conditions are ALREADY met days before deadline (long-mix-recheck: 7.5:1 >= 3:1 AND long-ex-pc+ -0.95 < -0.50 at 12-11 vs read 12-15), emit a NON-ACTIONING 'pre-trigger met' line so the owner isn't surprised",
+    "rationale": "long-mix-recheck (CEO-owned, 12-15) already satisfies both trigger limbs on 12-11 data. The read must still wait for the full 7d post-kill window, but the owner should know the trajectory now. Today this is prose-only; a one-line registry field would make it visible to checkpoint_watch.",
+    "expected_impact": "Earlier CEO awareness without breaking pre-registration discipline",
+    "category": "governance telemetry",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

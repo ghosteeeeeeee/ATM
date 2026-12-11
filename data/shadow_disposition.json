@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-10T20:45:08Z",
+  "updated": "2026-12-11T00:54:36Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -3159,7 +3159,7 @@
       "id": "amplify-grindbreakout-short-knife-exempt",
       "kind": "amplify",
       "type": "param-widen counterfactual (signal-scoped gate exemption)",
-      "status": "open",
+      "status": "done",
       "deadline": "2026-12-11T00:00:00Z",
       "created_by": "brain_auditor #307",
       "created_at": "2026-11-27T04:50:00+00:00",
@@ -3192,7 +3192,26 @@
         "token concentration worsens (excl top-2 drops below 80% WR)",
         "population SHORT base rate rises above 70% WR (gate becomes the non-binding constraint)"
       ],
-      "notes": "Formal weekly AMPLIFY due Mon 11-30; this is the week's Flip-KPI candidate. Not shipped this run: 0 trading-constant changes, session lock absent, hermes_constants EMPTY git diff, CEO_PROTECTED 16/16 untouched."
+      "notes": "Formal weekly AMPLIFY due Mon 11-30; this is the week's Flip-KPI candidate. Not shipped this run: 0 trading-constant changes, session lock absent, hermes_constants EMPTY git diff, CEO_PROTECTED 16/16 untouched.",
+      "verdict": "REFUTED-CLOSED-NO-SHIP",
+      "closed_at": "2026-12-11T00:53:31Z",
+      "read_12_11": {
+        "independent_verification": "own-conclusions subagent 2026-12-11T00:45Z VERDICT=REFUTE (~80% conf)",
+        "fatal_flaws": [
+          "row-level duplication: 39 rows = 15 distinct signals (one row per gate per signal) -> effective n=15 < 20 bar; WR 92.3%->80.0%, sum +45.65->+11.79",
+          "wrong gate attribution: knife gates (EXEC-FAIL/OVERSOLD-KNIFE/SHORT-RSI-HARD-FLOOR) blocked only 2 of 34 blocked rows for this source; the 25/25 blocked-winner story rests on EXEC-FAIL/COOLDOWN/CTX = different gates, different proposal",
+          "stale+concentrated: 79% of signal-level profit = one CRV trade in W43 (2026-10-30); last 30d signals net -0.42; only 1 signal in last 14d; 1/39 rows ever EXECUTED",
+          "base rate: knife-blocked SHORT population 30d 49.7% WR avg -0.094 net-negative vs pop SHORT 53.3% -> gate is working, waiver exposes a losing cohort",
+          "creation-time rsi_14 min 37.78 for this source, 0 rows <35 (gate evaluates at exec, but the n=14 knife<35 claim could not be reproduced from context)"
+        ],
+        "my_bars_recheck": {
+          "vi_substitute_n_ge_35": "MET raw (n=39, halves +0.726/+1.593) but INVALID under signal-dedup (n=15)",
+          "v_token_recheck": "top5 count 69.2% <70 raw PASS; excl top2-by-net 89.3% PASS; BUT CRV=1 signal=79% of profit",
+          "kill_conditions": "none fired on raw rows; kill effectively fired via dedup+staleness"
+        },
+        "blocking_requirements_state": "(iii) substitute bar nominally met but refuted by dedup; (i) independent verification DONE = REFUTE; (ii) CEO sign-off NOT sought (verification failed first)"
+      },
+      "notes_append_12_11": "CLOSED NO-SHIP at deadline. Independent verification refuted the core claim (wrong-gate attribution + row-duplication inflation + single-week concentration). Prior art lesson reconfirmed: #307 counterfactual alone was not sufficient — exactly why blocking requirement (i) existed. If EXEC-FAIL/COOLDOWN/CTX relaxation for this source is ever proposed it is a NEW disposition with its own bars (verifier explicitly scoped that out)."
     },
     {
       "id": "eval-long-z-midband-1-2",
@@ -3691,7 +3710,12 @@
       "owner": "brain_auditor",
       "created_by": "brain_auditor #345",
       "created_at": "2026-12-05T12:45:00Z",
-      "notes": "Served early 12-05: NO SHIP. Formal size read deferred to 12-12 to pair with prearm (one-variable)."
+      "notes": "Served early 12-05: NO SHIP. Formal size read deferred to 12-12 to pair with prearm (one-variable).",
+      "pre_read_12_11": {
+        "trailing30_avg_loser": "-0.1213 (n=30) vs bar -0.070 -> LOSS-SIZE LEG FAILS (magnitude 0.1213 > 0.070)",
+        "origin_share": "chop_bleed_kpi 7d dollar 87.1% / count 81.0% / NULL 0 -> between 70 and 92 gates (HEALED, leg1 pass)",
+        "formal_read": "2026-12-12 joint with prearm as registered; dual-metric: origin-share PASS, loss-size FAIL -> no pass"
+      }
     },
     {
       "id": "atr-trend-exit-flip-review",
@@ -3794,7 +3818,13 @@
         }
       },
       "evidence_24h_gap_cluster_358": "brain_auditor #358 (2026-12-09T00:45Z): 24h gap_at_entry cluster SUPPORTS the chase thesis for the 12-12 formal read. 6 LONG losers: NEO +0.312, ACE +0.555, NXPC +0.726, RENDER +0.926, NEAR +0.656, GRASS -0.215 -> 5/6 positive, 4/6 >0.3. 5 winners LONG: ONDO +0.014, SOL +0.082, POLYX -0.711 (dip-buy) + 2 BTC SHORTs n/a -> no winner entered with gap>0.3. 7d LONG by gap bucket (context only, NOT a new proposal — #296 rejected gap>=0.15 book-wide p=0.55 fk 56.6%, and #356 proved slope-chase orthogonal to gap): gap>0.3 77T 50.6% -0.75 | gap 0-0.3 8T 62.5% +0.31 | gap<=0 23T 65.2% -0.03 | null 7T -0.23. Evidence-append only; bars/threshold/default unchanged.",
-      "evidence_24h_gap_cluster_359": "brain_auditor #359 (2026-12-09T04:40Z): 24h LONG loser gap re-read — 7 losers: NEO +0.312, ACE +0.555, NXPC +0.726 (>0.3); GMT -0.380, SOL -0.039, WLD -0.672, GRASS -0.215 -> 3/7 >0.3, weaker than #358's 4/6. 3 LONG winners: ONDO +0.014, POLYX -0.711, SOL -1.129 -> 0/3 gap>0.3. Direction consistent, cluster smaller; 12-12 formal read unchanged (default NO-SHIP, winners-bar violated)."
+      "evidence_24h_gap_cluster_359": "brain_auditor #359 (2026-12-09T04:40Z): 24h LONG loser gap re-read — 7 losers: NEO +0.312, ACE +0.555, NXPC +0.726 (>0.3); GMT -0.380, SOL -0.039, WLD -0.672, GRASS -0.215 -> 3/7 >0.3, weaker than #358's 4/6. 3 LONG winners: ONDO +0.014, POLYX -0.711, SOL -1.129 -> 0/3 gap>0.3. Direction consistent, cluster smaller; 12-12 formal read unchanged (default NO-SHIP, winners-bar violated).",
+      "pre_read_12_11": {
+        "limb_i_7d_replication": "MET so far: 7d LONG slope>=0.3 n=52 net -2.24 WR 34.6% vs slope<0.3 n=56 net +0.02; Fisher two-sided p=0.0076",
+        "limb_ii_halves": "14d A -2.67 / 30d A -4.40 both negative (same sign)",
+        "limb_v_winners_bar": "STILL VIOLATED: blocks 34.6%/36.1%/37.4% of 7d/14d/30d LONG winners vs 20% bar -> CEO EXPLICIT WAIVER still required; default NO-SHIP holds",
+        "formal_read": "2026-12-12 as registered; early serve does not advance status"
+      }
     },
     {
       "id": "amplify-long-maker-scoped-fill-walk",
@@ -3877,10 +3907,29 @@
       "default": "NO CHANGE",
       "not_a_duplicate_of": "amplify-warrior-sr-normal-long (done 11-20, was NORMAL-cell clone-hunt, different lever); monitor-r2v2-extreme-cell is r2v2",
       "watchdog_routed": "watchdog pattern alert #2 2026-12-10 (brain auditor candidate)"
+    },
+    {
+      "id": "pg-netted-position-double-count",
+      "kind": "bug",
+      "status": "open",
+      "created_at": "2026-12-11T00:53:51Z",
+      "created_by": "brain_auditor #366",
+      "deadline": "2026-12-14T00:00:00Z",
+      "owner": "brain_auditor + position_manager/auto_trader owner",
+      "desc": "One Hyperliquid netted BTC SHORT position is represented by TWO open PG rows (#17372 + #17375). Root cause chain: (1) btc-auto-ladder fired twice 2026-12-10 (02:07Z ladder 49500 confirmed HL 48993; 09:23Z ladder 48000 confirmed HL 47757) writing two rows; (2) HL netted them into one position; (3) position_manager PeakReanchor (position_manager.py:3015-3038) rewrites BOTH rows' entry_price to the single hl_entry 48361.8 and BOTH rows get the same hl_unrealized pnl_usdt (0.710 each) -> unrealized PnL and exposure double-counted in every row-counting consumer (auto_1hr 'BTC SHORT x2', PG open COUNT(*), portfolio sums). watchdog.json dedupe (brain_auditor #365) correctly shows 1 = exchange truth; PG does not.",
+      "evidence": {
+        "rows": "17372 open 2026-12-10T02:07:06Z TP 47538 rsi 52.75 fc_relevels 1; 17375 open 2026-12-10T09:23:15Z TP 46583 rsi 75.41 fc_relevels 3; both entry_price=48361.80 pnl_usdt=0.710 amount 11.20 lev 10",
+        "fills": "pending_orders_state.json: #17372 'confirmed on HL @ $48993'; #17375 'confirmed on HL @ $47757'; ladder keys btc-auto-ladder-1796843586 / -1796800379",
+        "rewrite": "pipeline.log 2026-12-10 09:23:44 [PeakReanchor] BTC SHORT trade=17375 entry 47757.0 -> 48361.8",
+        "hl_truth": "position_manager uses hl_positions[token].entry_px/unrealized_pnl as ground truth for ALL open rows of that token -> netted entry applied to both rows"
+      },
+      "threshold": "SHIP fix only if: (i) root cause confirmed (exchange shows 1 netted position; ladder double-fire is either intended pyramiding with proper per-leg accounting OR a re-fire bug - determine which); (ii) fix merges rows or scopes unrealized to one row without breaking single-position books (regression: 7d closed trades unchanged); (iii) independent bug_hunter review; (iv) no live-position disruption (close path must still reconcile both rows if merged).",
+      "default_action": "NO CODE CHANGE this run - live positions open, hot-path edit to position_manager/brain.py write path risky; watchdog dedupe already corrects exposure display",
+      "risk": "MED-HIGH: double-counted unrealized PnL inflates portfolio health; 'close duplicate' steers could close a real second leg if ladder pyramiding was intended"
     }
   ],
-  "updated_at": "2026-12-10T20:45:08Z",
-  "updated_by": "brain_auditor #365",
+  "updated_at": "2026-12-11T00:54:36Z",
+  "updated_by": "brain_auditor #366",
   "items": [
     {
       "id": "flip-contrarian-pc",

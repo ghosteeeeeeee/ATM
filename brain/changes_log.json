@@ -5980,5 +5980,49 @@
     "after": "dedupe on (coin, direction, entry_price), leader (earliest entry_time) wins; live verify: 2 rows -> 1, cluster steers [], stale = single 19h leader steer",
     "rationale": "#364 side-find MED: PG rows != exchange exposure; false urgent steer pollutes every run on every HL stack",
     "impact": "Removes recurring false urgent steer + duplicate stale steers; real multi-entry over-exposure (different entry prices) still detected"
+  },
+  {
+    "timestamp": "2026-12-11T00:56:59Z",
+    "agent": "brain_auditor",
+    "change": "CLOSED amplify-grindbreakout-short-knife-exempt NO-SHIP at 12-11 deadline: independent verification (own-conclusions subagent) REFUTED — 39 rows = 15 distinct signals, knife gates only 2/34 blocked rows, 79% profit = one CRV week, knife-blocked pop 49.7% WR net-neg",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "open (deadline 2026-12-11)",
+    "after": "done / REFUTED-CLOSED-NO-SHIP with read_12_11 evidence",
+    "rationale": "blocking requirement (i) independent verification was mandatory and it failed; default NO-SHIP fires",
+    "impact": "grind-breakout knife exemption cannot ship; prevents a wrong-gate proposal reaching CEO"
+  },
+  {
+    "timestamp": "2026-12-11T00:56:59Z",
+    "agent": "brain_auditor",
+    "change": "REGISTERED pg-netted-position-double-count: one netted HL BTC SHORT = two PG rows (#17372/#17375), PeakReanchor rewrote both entries to 48361.8, both carry same hl_unrealized — exposure/PnL double-counted in row-counting consumers",
+    "type": "bug",
+    "file": "data/shadow_disposition.json",
+    "before": "no disposition",
+    "after": "open, deadline 2026-12-14, NO hot-path edit while positions open",
+    "rationale": "root-cause bug found while verifying watchdog duplicate steer; watchdog #365 dedupe masks it in display only",
+    "impact": "MED-HIGH data integrity; fixes portfolio double-count once adjudicated"
+  },
+  {
+    "timestamp": "2026-12-11T00:56:59Z",
+    "agent": "brain_auditor",
+    "change": "Appended pre-reads: eval-long-slope4h-chase-block (7d replication p=0.0076 MET, winners-bar 37.4% VIOLATED -> default holds) + exitstack-leg2-loss-size-read (trailing-30 avg loser -0.1213 vs bar -0.070 FAIL)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "no 12-11 pre-read",
+    "after": "pre_read_12_11 on both entries",
+    "rationale": "serve 12-12 reads early with fresh evidence so tomorrow's adjudication is immediate",
+    "impact": "no behavior change; formal reads stay on their deadlines"
+  },
+  {
+    "timestamp": "2026-12-11T00:56:59Z",
+    "agent": "brain_auditor",
+    "change": "Re-ran contrarian_outcome_join (00:31Z) + floor_admit_outcome_join (00:37Z) per mandate; creative_improvements +3; audit_recommendations.json run #366",
+    "type": "creative",
+    "file": "brain/audit_recommendations.json + data/*_join.json",
+    "before": "contrarian 20:31Z / floor 16:49Z",
+    "after": "both fresh 00:31-00:37Z",
+    "rationale": "mandated unconditional refresh; joins have no systemd producer",
+    "impact": "flip numbers current (47.7% n=5345); floor verdict FAIL stands"
   }
 ]
