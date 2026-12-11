@@ -2462,7 +2462,7 @@
       "date_found": "2026-12-11",
       "date_fixed": "2026-12-11",
       "found_by": "bug_hunter (dd153ad3 accuracy audit)",
-      "git_commit": null,
+      "git_commit": "f46a59f5",
       "related_bugs": []
     },
     {
