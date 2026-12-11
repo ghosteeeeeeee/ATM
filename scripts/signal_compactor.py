@@ -3584,6 +3584,27 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                             log(f"  📊 [LONG-BIAS-ABOVE-SHADOW] {token} LONG WOULD-BLOCK — token4h LONG_BIAS + BTC ABOVE EMA300 (30d 60T net -2.33 WR 38.3%, 5/5 neg wks) — counterfactual only, no deny")
                 except Exception:
                     pass
+            # ── LONG in BTC-TRANSITIONING SHADOW (brain_auditor #367 2026-12-11) ──
+            # LOG-ONLY. Zero behavior. 30d closed LONGs while BTC continuum regime
+            # == TRANSITIONING (|momentum|>0.6, BTC whipping): 82T gross -$3.87
+            # WR 42.7% arm 43.9% across 47 tokens vs other LONG 241T +$2.30 WR 58.1%
+            # (Fisher p=0.0206); same-sign 7d/14d/30d, both split-halves, 5/5 neg ISO
+            # weeks, holds ex-pump-chain+ (65T -$2.91). SHORT|TRANSITIONING is
+            # neutral (50T -$0.14) = direction-specific interaction. fk 35/175=20.0%
+            # (7d 16.7%) -> shadow-first, never an auto-block. Multiple-comparison
+            # caveat (12-cell scan) recorded in the constants block; this branch is
+            # the counterfactual that resolves it. Registry: shadow_disposition
+            # entry long-btc-trans-shadow (due 2026-12-18). Revert: flag False.
+            if direction.upper() == 'LONG':
+                try:
+                    from hermes_constants import LONG_BTC_TRANSITIONING_SHADOW as _lbt
+                    if _lbt:
+                        from continuum_context import get_btc_trend_context as _lbt_get
+                        _lbt_ctx = _lbt_get()
+                        if _lbt_ctx and _lbt_ctx.get('available') and _lbt_ctx.get('regime') == 'TRANSITIONING':
+                            log(f"  📊 [LONG-BTC-TRANS-SHADOW] {token} LONG WOULD-BLOCK — BTC regime TRANSITIONING (|momentum|>0.6; 30d 82T gross -$3.87 WR 42.7% vs other LONG +$2.30/58.1%, p=0.0206, fk 20.0%) — counterfactual only, no deny")
+                except Exception:
+                    pass
             # ── EXTREME/FLAT regime blocks for v3 signals ──────────────────────
             # v3 SHORT: EXTREME 42% WR, FLAT 33% WR — no edge
             # v3 LONG: EXTREME 42% WR, FLAT 33% WR — no edge

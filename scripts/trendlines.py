@@ -542,14 +542,15 @@ def load_generations():
                             g[k] = b[k]
                     for side in ('top', 'bottom'):
                         g[side] = dict(b[side])
-                # freeze the drawn lines (once per side, ever) — but a
-                # bootstrap config whose PRIMARY changed invalidates the old
-                # frozen line (it was fit under the previous rule)
-                for side in ('top', 'bottom'):
-                    before = (g.get('lines') or {}).get(side)
-                    after = _fit_side_once(g, side, int(time.time()))
-                    if after is not None and after is not before:
-                        changed = True
+                # freeze the drawn lines ONLY for closed generations (the
+                # reviewed pairs keep their stability); an ACTIVE pair
+                # re-fits every cycle — that is the tracking the CEO wants
+                if g.get('end'):
+                    for side in ('top', 'bottom'):
+                        before = (g.get('lines') or {}).get(side)
+                        after = _fit_side_once(g, side, int(time.time()))
+                        if after is not None and after is not before:
+                            changed = True
             if changed:
                 save_generations(gens)
             return gens
@@ -645,7 +646,8 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
             entry['slope_pts_h'] = None
             entry['touches'] = None
             entry['status'] = 'no-line'
-    frozen = (g.get('lines') or {}).get(side) if _frozen_ok else None
+    frozen = ((g.get('lines') or {}).get(side)
+              if _frozen_ok and g.get('end') else None)
     if frozen and frozen.get('a') is not None:
         # the DRAWN line (persisted at fit time) is the line — the fresh
         # fits stay in the entry as the signal's secondary candidates

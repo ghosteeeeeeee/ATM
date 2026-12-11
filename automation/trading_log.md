@@ -45078,3 +45078,8 @@ BY: auto_1hr
 - btc-pump-rider+ boost inert at 1.5 (combo_weights precedence); revert KEEP this hour (WR limb 57.1% > 55)
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 BY: auto_1hr
+
+## LOSERS Update — 2026-12-11 06:05 UTC
+- REMOVE FOGO (insufficient data)
+
+Final set: []

@@ -319,9 +319,8 @@ LOSERS_SHORT = {
 }
 # Legacy combined set — DIRECTION-BLIND in decider (HARD-BLOCK + conf penalty).
 # BTC removed 2026-10-24 → LOSERS_LONG (see above). ME/PUMP left per CEO scope.
-LOSERS = {
-    'FOGO'
-}
+LOSERS = set()
+
 
 
 
@@ -3047,6 +3046,34 @@ LONG_NEUTRAL_BLOCK_ENABLED  = True    # CEO 2026-09-02 — block LONG in NEUTRAL
 # lines in signal_compactor, ZERO deny. Flip to enforce ONLY via CEO after 7d
 # shadow review with same-sign hold. Revert: set False (log line disappears).
 LONG_BIAS_ABOVE_SHADOW = True
+# ── LONG in BTC-TRANSITIONING SHADOW (brain_auditor #367, 2026-12-11) ────────
+# LOG-ONLY counterfactual: LONG while BTC continuum regime == TRANSITIONING
+# (continuum_context.get_btc_regime: |momentum| > 0.6 = BTC score moving fast,
+# direction unclear — i.e. BTC whipping, alts get run over).
+# Evidence (PG, pnl_usdt GROSS, btc_regime written at signal creation by
+# signal_schema.py:2380 from the SAME continuum_context source the gate reads):
+#   30d LONG|TRANSITIONING  n=82 gross -$3.87 WR 42.7% arm 43.9% (47 distinct tokens,
+#       max 8/token = not a token artifact)
+#     vs other LONG         n=241 gross +$2.30 WR 58.1% arm ~55%  Fisher p=0.0206
+#   windows all same-sign: 7d -$1.56 (24T, 33.3%) · 14d -$2.16 (49T, 42.9%) · 30d -$3.87
+#   split-half same-sign:  d1-15 -$2.65 (58T) · d16-30 -$1.22 (24T) — NOT crash-only
+#   5/5 consecutive ISO weeks negative (-0.36/-0.89/-1.00/-1.02/-0.60)
+#   robust to the killed signal: ex-pump-chain+ 65T -$2.91 WR 44.6%
+#   DIRECTION-SPECIFIC: SHORT|TRANSITIONING 50T -$0.14 WR 58.0% = neutral, so this
+#       is a LONG x fast-BTC interaction, not a "TRANSITIONING is bad" main effect
+# fk (30d LONG winners blocked): 35/175 = 20.0% (7d 16.7% / 14d 19.6% — both under
+#   the 20% bar) -> clears shadow-first, NOT an enforce bar.
+# CAVEAT recorded honestly: selected from a 12-cell direction x regime scan, so the
+#   unadjusted p=0.021 would NOT survive Bonferroni(12)=0.0042. Mitigations: a-priori
+#   mechanism, 5/5 weeks, both split-halves, direction-specific, n=82>=20. Resolved
+#   by shipping LOG-ONLY (automatic-implementation shadow->enforce), never by blocking.
+# No prior art: 0 hits in hermes_constants / signal_compactor for TRANSITIONING;
+#   session brain 5 hits, none about a LONG-TRANSITIONING gate (oldest is the
+#   OPPOSITE complaint, risk-budget 2026-10-21 "trend filter blocks LONG in bullish").
+# True = log [LONG-BTC-TRANS-SHADOW] WOULD-BLOCK in signal_compactor, ZERO deny,
+#   fail-open try/except. Flip to enforce ONLY via CEO after a 7d shadow review
+#   with same-sign hold + fk re-measure. Revert: set False (log line disappears).
+LONG_BTC_TRANSITIONING_SHADOW = True
 ACCEL_300_V3_SHORT_EXTREME_BLOCK = True  # 2026-09-07 — block v3 SHORT in EXTREME (42% WR, -$0.34). No SHORT edge in extreme volatility.
 ACCEL_300_V3_SHORT_FLAT_BLOCK = True     # 2026-09-07 — block v3 SHORT in FLAT (33% WR). No SHORT edge in flat market.
 ACCEL_300_V3_LONG_EXTREME_BLOCK = True   # 2026-09-07 — block v3 LONG in EXTREME (42% WR, -$0.96). No LONG edge in extreme volatility.

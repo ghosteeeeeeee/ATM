@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-11T02:43:26.535446+00:00",
+  "timestamp": "2026-12-11T05:43:27.896050+00:00",
   "steers": [],
   "portfolio_health": "good",
   "regime": {
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "BELOW",
-    "volatility": "LOW",
-    "zscore_tier": "STRONG_NEG",
+    "volatility": "NORMAL",
+    "zscore_tier": "NEG",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
-    "volume_regime": "LOW",
-    "linreg_alignment": 0.75,
+    "acceleration_state": "NEGATIVE",
+    "volume_regime": "NORMAL",
+    "linreg_alignment": 0.5,
     "wyckoff_phase": "UNKNOWN",
     "market_phase": "RECOVERY",
     "trend_quality": "STRONG_DOWN"
