@@ -7,7 +7,7 @@ Direction: LONG
 Backtest WR: 62.0%
 Backtest PnL: +0.5514%
 Backtest trades: 392
-Generated: 2026-12-10 20:18 UTC
+Generated: 2026-12-11 08:18 UTC
 
 STATUS: CANDIDATE — requires human review before enabling.
 """

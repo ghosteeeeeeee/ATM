@@ -1,5 +1,5 @@
 # Signal Performance Report
-**Generated:** 2026-12-11 01:44 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-11 07:44 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
 - **Total trades (all time):** 4,254 | **WR:** 51.9% | **PnL:** -130.72%
@@ -21,9 +21,7 @@ None found.
 
 ## MARGINAL (30-50% WR)
 
-| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
-|--------|-----|-------|--------|---------|--------|------|
-| jup_yolo_mirrored | LONG | 2 | 50.0% | -0.50 | ❓ | Needs more data |
+None found.
 
 ---
 
@@ -41,7 +39,6 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] jup_yolo_mirrored LONG** — WR=50.0%, PnL=-0.50% over 2 trades. Monitor next cycle.
 
 ---
 
@@ -53,6 +50,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-11 | c6cb19e | trendline: the active-refit / closed-freeze split (the CEO: ... |
 | 2026-12-10 | 7b74c37 | auto_1hr: storm packet (window-min -1.57%) + hourly log 2026... |
 | 2026-12-10 | cfa782b | automation: hourly analysis 2026-12-10 10:58 — no config cha... |
 | 2026-12-09 | f901d6f | trendline: the own-conclusions r1 recipe applied — the pierc... |
@@ -62,6 +60,5 @@ None found. Top performers are already enabled.
 | 2026-12-08 | 595304f | scripts+automation: pump-chain+ KILL EXECUTED + maker short-... |
 | 2026-12-08 | c699cb9 | Auto-1hr: 2026-12-08 13:00 hourly analysis — no config chang... |
 | 2026-12-06 | 3077b36 | Daily trading system update (2026-12-06) |
-| 2026-12-05 | 3048acd | scripts: PAUSE hedge study — HEDGE_MODE='off' + dashboard P&... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

@@ -6024,5 +6024,27 @@
     "after": "both fresh 00:31-00:37Z",
     "rationale": "mandated unconditional refresh; joins have no systemd producer",
     "impact": "flip numbers current (47.7% n=5345); floor verdict FAIL stands"
+  },
+  {
+    "timestamp": "2026-12-11T08:46:24Z",
+    "agent": "brain_auditor",
+    "change": "APPENDED evidence to pg-netted-position-double-count: both rows closed 00:52-53Z +0.24/+0.24 manual_trail_hit; auto_1hr 00:56Z reported +0.98 for pair — three-way reconciliation owed at 12-14 deadline; no hot-path edit",
+    "type": "disposition",
+    "file": "data/shadow_disposition.json",
+    "before": "entry open, no evidence_log",
+    "after": "evidence_log +1 append (brain_auditor #368)",
+    "rationale": "Position now closed — raw evidence would evaporate from hourly logs before the 12-14 reconciliation deadline",
+    "impact": "Enables 12-14 reconciliation without re-deriving from stale logs"
+  },
+  {
+    "timestamp": "2026-12-11T08:46:24Z",
+    "agent": "brain_auditor",
+    "change": "Verified #367 orphaned ship LONG_BTC_TRANSITIONING_SHADOW: 108 fires since 04:47Z across 13 tokens, py_compile OK, flag True in HEAD; run left NO kanban/audit/changes_log — flagged MED side-find",
+    "type": "verify",
+    "file": "scripts/hermes_constants.py",
+    "before": "n/a (verification)",
+    "after": "ship confirmed working; record gap flagged",
+    "rationale": "Last-run change tracking mandate; #367 partial run detection",
+    "impact": "Shadow telemetry confirmed live; orphan-run sentinel added as creative practice"
   }
 ]

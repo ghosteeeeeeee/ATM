@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-10 23:48:54",
+  "timestamp": "2026-12-11 07:48:54",
   "total_checks": 20,
   "passed": 12,
   "critical_count": 7,
@@ -51,7 +51,7 @@
   "warnings": [
     {
       "name": "trade_frequency",
-      "msg": "1 trades in 6h (0.2/hr)",
+      "msg": "0 trades in 6h (0.0/hr)",
       "file": "",
       "fix": "Enable more signals or reduce filters if rate < 0.5/hr"
     }

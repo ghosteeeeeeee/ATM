@@ -13988,5 +13988,32 @@
     "category": "governance telemetry",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-11T08:44:36Z",
+    "idea": "Orphaned-audit-run sentinel: any disposition created_by 'brain_auditor #N' must have a matching 'AUDIT RUN #N' kanban entry within 24h; #367 shipped LONG_BTC_TRANSITIONING_SHADOW + disposition at 04:56Z but left NO kanban/audit_recommendations/changes_log — detected only by cross-referencing this run",
+    "rationale": "A partial run leaves live config (constants flag True, compactor branch) with zero audit trail; next auditor cannot verify what was done or why. #367's ship works (108 fires since 04:47Z) but is unowned in the record.",
+    "expected_impact": "Catches partial/crashed audit runs within one cycle; zero code (checklist step in audit flow)",
+    "category": "ops integrity",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-11T08:44:36Z",
+    "idea": "Realized double-count ledger entry: when a netted HL position's stacked PG rows all close, record phantom-sum delta (auto_1hr hour sum vs single-position truth) in the pg-netted disposition so portfolio KPIs can be retro-corrected",
+    "rationale": "BTC SHORT stack closed 00:52-53Z with +0.24/+0.24 per row while auto_1hr reported +0.98 for the pair — three numbers, none reconciled; 12-14 deadline owns resolution but the raw evidence evaporates from hourly logs in days",
+    "expected_impact": "One evidence append per netted close; enables the 12-14 reconciliation without re-deriving from stale hourly logs",
+    "category": "ops integrity",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-11T08:44:36Z",
+    "idea": "Log-only shadow saturation read: pre-register that if a WOULD-BLOCK shadow exceeds ~30 raw fires/day, pull its first read forward (LONG-BTC-TRANS-SHADOW hit 108 fires / 13 tokens in first 4h — the 12-18 read may have full n days early)",
+    "rationale": "#366 pre-trigger telemetry idea applied to a concrete case: fire-rate tells you when the deadline, not the calendar, is the binding constraint",
+    "expected_impact": "Earlier verdicts on high-rate shadows; no code (monitor line in audit)",
+    "category": "shadow ops",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
