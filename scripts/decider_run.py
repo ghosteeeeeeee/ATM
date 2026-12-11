@@ -3448,10 +3448,14 @@ def execute_trade(token, direction, price, confidence, source,
         # 0.10%: #348 measured adverse selection at 0.10 (filled cohort
         # -$3.27 vs missed +$3.39) — 0.05% is half the harm.
         _lim_px = _maker_short_limit_px(direction, price, source)  # price*(1+MAKER_SHORT_OFFSET_PCT)
+        # MAKER_SHORT_WINDOW_S (180s) matches the GO evidence basis (fill@180s);
+        # shared LINREG_FADE_MAKER_WINDOW_S is 20s and measured 6.2% live fill.
+        from hermes_constants import MAKER_SHORT_WINDOW_S as _MSW
         cmd += [_barg('--order-type', 'Limit'),
-                _barg('--limit-px', str(round(_lim_px, 8)))]
+                _barg('--limit-px', str(round(_lim_px, 8))),
+                _barg('--maker-window-s', str(int(_MSW)))]
         _maker_short_line(f'{token} {direction}: offset=0.05% limit={round(_lim_px, 8)} '
-                          f'(mark={round(price, 8)}) placed')
+                          f'(mark={round(price, 8)}) window={int(_MSW)}s placed')
     if exp_json:
         cmd += [_barg('--experiment', exp_json)]
     if flipped:
@@ -3570,9 +3574,13 @@ def execute_trade(token, direction, price, confidence, source,
         # subprocess.run timeout SIGKILLs, which the in-brain SIGTERM guard
         # cannot catch). 120s keeps the kill path clear; run_pipeline's
         # decider-step timeout (360s) still bounds the overall step.
-        # MAKER-SHORT uses the same ALO wait (LINREG_FADE_MAKER_WINDOW_S) →
-        # same 120s budget as the linreg-fade maker path.
-        _brain_timeout = 120 if (is_linreg_fade or is_maker_short) else 60
+        # MAKER-SHORT waits MAKER_SHORT_WINDOW_S (180s) → 240s budget so the
+        # subprocess cannot SIGKILL mid-wait; linreg-fade keeps 120s @ 20s window.
+        if is_maker_short:
+            from hermes_constants import MAKER_SHORT_WINDOW_S as _MSW_T
+            _brain_timeout = int(_MSW_T) + 60
+        else:
+            _brain_timeout = 120 if is_linreg_fade else 60
         result = subprocess.run(cmd, capture_output=True, text=True,
                                 timeout=_brain_timeout)
         # FIX (2026-10-08, BUG-047): log the TAIL of stdout, not the head. brain.py's

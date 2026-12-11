@@ -4870,6 +4870,10 @@ MAKER_SHORT_ENTRY_ENABLED = True
 # at 0.10: filled cohort -$3.27 vs missed +$3.39 (the 0.10 offset selects
 # against us); 0.05% is half the harm.
 MAKER_SHORT_OFFSET_PCT = 0.0005        # 0.05% from live price (SHORT: sell limit ABOVE mark)
+# Fill-wait must match the CEO-GO evidence basis (post-only fill@180s = 93.6%).
+# Live at 20s (shared LINREG_FADE window) measured 6.2% fill (2/32) — brain_auditor
+# #369. Revert: set to 20. Not linreg-fade — that path keeps its own 20s window.
+MAKER_SHORT_WINDOW_S = 180             # seconds to wait for the MAKER-SHORT ALO fill
 LINREG_FADE_CONF_BASE = 65             # confidence at threshold
 LINREG_FADE_CONF_FLOOR = 50            # system floor
 LINREG_FADE_CONF_CAP = 88              # system ceiling (add_signal also caps)

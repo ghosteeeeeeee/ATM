@@ -3364,7 +3364,15 @@
         "verdict": "Blanket maker REJECTED (book stays NET-NEGATIVE under every offset; fill-walk bars already failed on 11-26: fill 79.2% < 80%, fk 25.8% > 20%). Optimum frontier sits at 0.05-0.10% offset (NET -1.70/-1.31 vs taker -6.41 = +4.7..5.1/30d saved) but that is a FEE MITIGATION, not an edge — and the short-only pilot (this entry) remains the only defensible scope since SHORT fill is 71.7% vs LONG 31.9% at 0.10%.",
         "relation_to_fill_walk": "extends amplify-maker-entry-fill-walk (done 11-28, zero-offset proxy, fill 79.2%, NET_cf +0.263/14d collapsed from +1.62). Zero-offset has no price improvement; this sweep prices the improvement/fill frontier. Same-sign conclusion: maker is marginal."
       },
-      "disposition": "GO (money-path sign-off) 2026-12-08 (CEO 20261208T162241Z ruling2, T 'decide and implement') — SHORT scope ONLY, offset 0.05% (NOT 0.10: #348 adverse selection filled -3.27 vs missed +3.39), LONG stays taker; bars met: fill 93.6%>=80, NET_cf +0.705/30d, fk 8.1%<20, halves same-sign; full-book stays closed (3/7 fail), LONG-only rejected (fill 59.4%, fk 46%). Implementation = new MAKER_SHORT_ENTRY_ENABLED flag on decider ALO path (:3381), revert = flag False; read 12-12 per original bar. | ENFORCED 2026-12-08 (agent-12, commits 5f90f667 + e1eea826): MAKER_SHORT_ENTRY_ENABLED=True + MAKER_SHORT_OFFSET_PCT=0.0005 at constants:4773/:4777; SHORT-only gate _maker_short_limit_px (decider:2866) -> ALO SELL limit at price*(1+0.05%) ABOVE mark (post-only never crosses; SHORT-ceil rounding; byte-conventional with linreg path :3440); LONG/flag-off/linreg-fade byte-identical taker (probes b/c PASS, 0 deletion lines); shared bounded ALO (20s wait/always-cancel/maker_not_filled/partial-fill cancel/claim-release retry) reused unchanged; 7/7 probes PASS incl offset-direction proof; linter+selfcheck PASS; first-live-line pending (no SHORT trade in build window). Fee note: synthetic fee-JSON still records taker 0.045%x2 on maker fills = net_pnl CONSERVATIVE (understated); future accounting note only. Read 12-12."
+      "disposition": "GO (money-path sign-off) 2026-12-08 (CEO 20261208T162241Z ruling2, T 'decide and implement') — SHORT scope ONLY, offset 0.05% (NOT 0.10: #348 adverse selection filled -3.27 vs missed +3.39), LONG stays taker; bars met: fill 93.6%>=80, NET_cf +0.705/30d, fk 8.1%<20, halves same-sign; full-book stays closed (3/7 fail), LONG-only rejected (fill 59.4%, fk 46%). Implementation = new MAKER_SHORT_ENTRY_ENABLED flag on decider ALO path (:3381), revert = flag False; read 12-12 per original bar. | ENFORCED 2026-12-08 (agent-12, commits 5f90f667 + e1eea826): MAKER_SHORT_ENTRY_ENABLED=True + MAKER_SHORT_OFFSET_PCT=0.0005 at constants:4773/:4777; SHORT-only gate _maker_short_limit_px (decider:2866) -> ALO SELL limit at price*(1+0.05%) ABOVE mark (post-only never crosses; SHORT-ceil rounding; byte-conventional with linreg path :3440); LONG/flag-off/linreg-fade byte-identical taker (probes b/c PASS, 0 deletion lines); shared bounded ALO (20s wait/always-cancel/maker_not_filled/partial-fill cancel/claim-release retry) reused unchanged; 7/7 probes PASS incl offset-direction proof; linter+selfcheck PASS; first-live-line pending (no SHORT trade in build window). Fee note: synthetic fee-JSON still records taker 0.045%x2 on maker fills = net_pnl CONSERVATIVE (understated); future accounting note only. Read 12-12.",
+      "live_fill_12_11": {
+        "at": "2026-12-11T12:48:53Z",
+        "by": "brain_auditor #369",
+        "live_fill_rate": "2/32 = 6.2% (unique [MAKER-SHORT] placed vs filled) vs bar >=80%",
+        "root_cause": "implementation waited LINREG_FADE_MAKER_WINDOW_S=20s but GO evidence basis was fill@180s (93.6%)",
+        "fix_shipped": "MAKER_SHORT_WINDOW_S=180 + --maker-window-s pass-through + brain timeout 240s (config change #369); probes ALL PASS",
+        "note": "CEO already GO enforce 12-08; this aligns wait with the evidence that GO was based on"
+      }
     },
     {
       "id": "zscore-long-gate-deadcode",
@@ -3434,7 +3442,21 @@
       "risk": "medium (exit behavior); low at shadow (zero behavior)",
       "owner": "brain_auditor weekly AMPLIFY",
       "counter_signal": "PRE-READ: atr-trend- delta NEGATIVE at every T tested (15m -0.96 / 20m -1.09 / 30m -0.77 / 45m -0.72 / 60m -0.61 / 90m -0.58 / 120m -0.29) and pump-chain- -0.36 at 20m. The queued atr-trend- TAT shadow is therefore predicted COSTLY - run it (collection-only) but do not expect a ship.",
-      "shadow_ab_evidence_359": "brain_auditor #359 (2026-12-09T04:40Z): shadow exit A/B supports the prearm lever — trail_arm_timeout n=2298 WR=52.7% avg_pnl=-0.13 vs hard_max n=48023 WR=0% avg=-0.95 vs cut_loser n=2121 WR=0% avg=-1.21 (shadow_trader --report 04:33Z). Live never-armed 7d: 54T 11.1% net -5.61 vs armed 93T 78.5% +6.17; 7d fees 1.56 flip gross +0.79 to net -0.77. Arm-deadline exit at shadow economics would capture ~0.5-0.8/trade of unarmed bleed + fee drag. No config change; bars/producer still owed."
+      "shadow_ab_evidence_359": "brain_auditor #359 (2026-12-09T04:40Z): shadow exit A/B supports the prearm lever — trail_arm_timeout n=2298 WR=52.7% avg_pnl=-0.13 vs hard_max n=48023 WR=0% avg=-0.95 vs cut_loser n=2121 WR=0% avg=-1.21 (shadow_trader --report 04:33Z). Live never-armed 7d: 54T 11.1% net -5.61 vs armed 93T 78.5% +6.17; 7d fees 1.56 flip gross +0.79 to net -0.77. Arm-deadline exit at shadow economics would capture ~0.5-0.8/trade of unarmed bleed + fee drag. No config change; bars/producer still owed.",
+      "offline_cf_12_11": {
+        "at": "2026-12-11T12:48:53Z",
+        "by": "brain_auditor #369",
+        "method": "offline PG+candles 20m peak CF (producer [PREARM-DEADLINE-SHADOW] never wired — 0 log lines since 11-28)",
+        "n": 50,
+        "exclusions": "atr-trend-, pump-chain- excluded per bar (v)",
+        "actual_pnl": -5.69,
+        "cf_pnl": -1.44,
+        "delta_14d": "+4.25",
+        "halves": "older-7d +2.398 / newer-7d +1.851 SAME-SIGN POSITIVE",
+        "improved": "45/50 = 90%",
+        "bars_status": "i PASS (n=50>=30) | ii PASS (+4.25>+1.00) | iv PASS same-sign | iii substitution NOT measured offline | v exclusions applied | vi fees: CF delta is gross",
+        "blocking": "bar (iii) re-fire substitution + live producer still missing; default stays NO CHANGE until 12-12 joint read"
+      }
     },
     {
       "id": "monitor-r2v2-extreme-cell",
@@ -3717,6 +3739,13 @@
         "trailing30_avg_loser": "-0.1213 (n=30) vs bar -0.070 -> LOSS-SIZE LEG FAILS (magnitude 0.1213 > 0.070)",
         "origin_share": "chop_bleed_kpi 7d dollar 87.1% / count 81.0% / NULL 0 -> between 70 and 92 gates (HEALED, leg1 pass)",
         "formal_read": "2026-12-12 joint with prearm as registered; dual-metric: origin-share PASS, loss-size FAIL -> no pass"
+      },
+      "pre_read_12_11_fresh": {
+        "at": "2026-12-11T12:48:53Z",
+        "by": "brain_auditor #369",
+        "trailing30_avg_loser": "-0.1250 (n=30) vs bar -0.070 -> LOSS-SIZE LEG FAILS",
+        "origin_share": "7d loser never-armed count 85.5% / dollar 88.7% (both <92 gate)",
+        "note": "formal joint read still 12-12 with prearm; early signal = loss-size still failing"
       }
     },
     {
@@ -3826,6 +3855,17 @@
         "limb_ii_halves": "14d A -2.67 / 30d A -4.40 both negative (same sign)",
         "limb_v_winners_bar": "STILL VIOLATED: blocks 34.6%/36.1%/37.4% of 7d/14d/30d LONG winners vs 20% bar -> CEO EXPLICIT WAIVER still required; default NO-SHIP holds",
         "formal_read": "2026-12-12 as registered; early serve does not advance status"
+      },
+      "re_read_12_11": {
+        "at": "2026-12-11T12:48:53Z",
+        "by": "brain_auditor #369",
+        "bar_i": "7d A n=50 net-of-fee -2.22 vs rest LONG -0.57; fisher p=0.017 PASS; post-12-08 A -1.36 vs rest -0.13 (A worse)",
+        "bar_ii": "split-half older-15d -3.31 / newer-15d -4.51 both negative PASS",
+        "bar_iii": "7 consecutive ISO weeks negative (10-26..12-07) >=5/6 PASS",
+        "bar_iv": "top token BTC 8/157=5.1% share; LOO still strongly negative PASS",
+        "bar_v": "winners-bar 68/182=37.4% > 20% VIOLATED (was 38.6%, still fails) — CEO waiver required",
+        "bar_vi": "prior art: chase-block doctrine [calwndar 2026-10-31] supports, no prior art for this exact spec",
+        "verdict": "DEFAULT NO-SHIP stands (winners-bar). CEO may waive on net expectancy: 30d net-of-fee -7.82 is 67%+ of book bleed."
       }
     },
     {
@@ -3974,8 +4014,35 @@
         "independent reproduction fails (own-conclusions agent)"
       ],
       "notes": "Regime source = continuum_context.get_btc_trend_context() (same source signal_schema writes into metadata['btc_regime']). Metadata is written at signal creation, gate evaluates live at compaction - timing skew possible, same as BTC-REGIME-ALIGN precedent. Self-check: python3 scripts/test_long_btc_trans_shadow.py"
+    },
+    {
+      "id": "amplify-aitrader-extreme-short-early",
+      "kind": "amplify",
+      "amplify_type": "(b) winner-cell notional early watch + clone-hunt seed — NOT a gate, NOT time-based",
+      "status": "open",
+      "created_at": "2026-12-11T12:48:53Z",
+      "created_by": "brain_auditor #369",
+      "deadline": "2026-12-24T00:00:00Z",
+      "default_action": "NO SHIP — n=8 < 20 and 8/8 single-token BTC; CEO domain (ai-trader). Default fires unless non-BTC clone evidence arrives.",
+      "desc": "ai-trader-auto|EXTREME|SHORT 30d n=8 net-of-fee +1.18 (+0.137/trade = 7.4x fee bar $0.0185); same-sign 7d +1.74 / 14d +1.26 / 30d +1.18. Early cell (n5-9). All 8 trades BTC — cannot size-amplify a one-token book without clone evidence.",
+      "threshold": "SHIP only if: (i) n>=15 with net/trade still > $0.0185; (ii) >=1 non-BTC token in cohort with same-sign; (iii) 7d/14d/30d same-sign hold; (iv) independent verification; (v) CEO sign-off (ai-trader domain).",
+      "measurement": "PG cell query signal=ai-trader-auto AND volatility_regime=EXTREME AND direction=SHORT; join non-BTC opens.",
+      "not_a_duplicate_of": "amplify-atp-short-normal-cell (atr-trend- NORMAL, done) / ai-trader-pending|NORMAL|SHORT adjudicated NO-SHIP 11-21 (different cell)",
+      "session_citations": [
+        [
+          "Build New Linear Regression Signal",
+          "2026-10-29",
+          "fee lever / maker basis"
+        ],
+        [
+          "risk-budget decision",
+          "2026-10-21",
+          "kill bottom quintile cells / select WHICH combos fire"
+        ]
+      ],
+      "risk": "low (watch only, no behavior)"
     }
   ],
-  "updated_at": "2026-12-11T08:44:16Z",
-  "updated_by": "brain_auditor #368"
+  "updated_at": "2026-12-11T12:48:53Z",
+  "updated_by": "brain_auditor #369"
 }

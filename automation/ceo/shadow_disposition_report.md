@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-11T08:44:16.332755+00:00
-registry: 196 entries (open=33)
+# Shadow disposition report — 2026-12-11T12:48:53.697437+00:00
+registry: 197 entries (open=34)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -200,3 +200,4 @@ registry: 196 entries (open=33)
 - OPEN monitor-warrior-chop-neverarmed: deadline=2026-12-24T00:00:00Z | (no parseable source)
 - OPEN pg-netted-position-double-count: deadline=2026-12-14T00:00:00Z | (no parseable source)
 - OPEN long-btc-trans-shadow: deadline=2026-12-18T00:00:00Z | (no parseable source)
+- OPEN amplify-aitrader-extreme-short-early: deadline=2026-12-24T00:00:00Z | (no parseable source)

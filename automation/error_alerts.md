@@ -8414,3 +8414,39 @@
 
 ## Error Alerts — 2026-12-11 09:42 UTC
 - **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum +N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-11 09:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)
+
+## Error Alerts — 2026-12-11 10:00 UTC
+- **[WARN]** (freq_deviation_shadow): `ai-trader-auto`: FREQ DEVIATION UNDER source=ai-trader-auto baseline=0.036/h current=0.000/h ratio=0.00 n_base=12 n_cur=0
+
+## Error Alerts — 2026-12-11 10:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)
+
+## Error Alerts — 2026-12-11 11:00 UTC
+- **[WARN]** (freq_deviation_shadow): `r2v2-long3`: FREQ DEVIATION UNDER source=r2v2-long3 baseline=0.030/h current=0.000/h ratio=0.00 n_base=10 n_cur=0
+
+## Error Alerts — 2026-12-11 11:42 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-11 11:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)
+
+## Error Alerts — 2026-12-11 12:42 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK level: -N.N% from high, +N.N% from low — blocking TOK entries`
+
+## Error Alerts — 2026-12-11 12:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)
+
+## Error Alerts — 2026-12-11 13:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)
+
+## Error Alerts — 2026-12-11 14:42 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+NEUTRAL+TOK, allowing despite TOK filter`
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+LEAN_BEAR+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-11 14:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB (disk 97%)

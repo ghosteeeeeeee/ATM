@@ -2543,3 +2543,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 7T +0.24 57.1% | 7d 120T -1.31 47.5%
 ### Findings: disk 97% used (health_monitor WARN, repeated 04:57/05:57/06:57Z) — only hard warning; alerts otherwise repeat known block/rollback classes. Rotating Q (11 mod 14 = "new signals this week?"): 0 new signals shipped — AMPLIFY 0 NEW stated across recent runs, Flip-KPI 0 (last met #321), queue holds evals (grindbreakout 12-11, slope4h formal 12-12) not builds.
 ### Recommendation: prune disk before 100%; delegate a signal_analyst build slot — 0-developed is now a multi-week streak. Else clean.
+
+## CEO Status — 20261211T113915Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 6T +0.27 66.7% | 7d 115T -0.49 49.6%
+### Findings: disk 97% (repeated WARN); rotating Q "accumulation coins?" = non-discriminating — 87/117 coin_tracker tables report wyckoff_phase='accumulation' (fresh, 0 stale), so phase carries no signal today.
+### Recommendation: disk cleanup before it trips the 85% gate deeper; treat wyckoff_phase as default-noise until a phase-distribution audit runs in the deep session.

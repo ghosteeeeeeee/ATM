@@ -427,8 +427,9 @@ def add_trade(token: str, side_type: str, amount_usdt: float, entry_price: float
                # ── Signal indicator fields (captured at entry from hotset) ──
                signal_z_score: float = None,
                signal_rsi_14: float = None,
-               order_type: str = "Market",
-               limit_px: float = None,
+                order_type: str = "Market",
+                limit_px: float = None,
+                maker_window_s: float = None,
                signal_macd_hist: float = None,
                signal_macd_value: float = None,
                signal_macd_signal: float = None,
@@ -882,7 +883,8 @@ def add_trade(token: str, side_type: str, amount_usdt: float, entry_price: float
     _precomputed_size = max(_precomputed_size, HL_MIN_NOTIONAL_USDT)
     print(f"[brain.py] → mirror_open({hype_token}, {direction}, entry_price={entry_price}, leverage={leverage}, size_mult={_size_mult}, size_usdt=${_precomputed_size:.2f}, is_manual={is_manual})")
     result = mirror_open(hype_token, direction, float(entry_price), leverage=leverage, size_mult=_size_mult, size_usdt_override=_precomputed_size, is_manual=is_manual,
-                         order_type=order_type, limit_px=limit_px)
+                         order_type=order_type, limit_px=limit_px,
+                         maker_window_s=maker_window_s)
     print(f"[brain.py] ← mirror_open returned: success={result.get('success')}, "
           f"size={result.get('size')}, total_sz={result.get('total_sz')}, "
           f"notional_usdt={result.get('notional_usdt')}, entry_price={result.get('entry_price')}")
@@ -1719,6 +1721,8 @@ if __name__ == "__main__":
                                 help="Entry order type (default Market=taker)")
         add_parser.add_argument("--limit-px", type=float, default=None,
                                 help="Limit price for --order-type Limit")
+        add_parser.add_argument("--maker-window-s", type=float, default=None,
+                                help="ALO fill wait seconds (default: LINREG_FADE_MAKER_WINDOW_S)")
         # FIX (2026-10-16, bug_hunter): default was "Tokyo" — trades added without
         # --server landed on server='Tokyo', which NO exit manager sees:
         # position_manager.get_open_positions(), profit_monster.py:93 and
@@ -1819,6 +1823,7 @@ if __name__ == "__main__":
                 target=args.target,
                 order_type=args.order_type,
                 limit_px=args.limit_px,
+                maker_window_s=args.maker_window_s,
                 server=args.server,
                 signal=args.signal,
                 address=args.address,
