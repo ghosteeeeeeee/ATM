@@ -38,7 +38,8 @@ from paths import HERMES_DATA
 
 SIGNAL_LOG = '/var/www/hermes/logs/signals.log'
 STATE_PATH = os.path.join(HERMES_DATA, 'trendline_shadow_state.json')
-SOURCE = 'trendline_break'
+SOURCE = 'ai-trader-trend'   # the signal name (the CEO's directive: it
+                               # shows in signals.json/trades as ai-trader-trend)
 
 
 def _active_state_keys():
