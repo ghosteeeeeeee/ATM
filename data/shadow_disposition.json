@@ -3294,7 +3294,7 @@
       "status": "open",
       "created_at": "2026-11-28T00:55:00Z",
       "created_by": "brain_auditor #311 weekly AMPLIFY emit",
-      "deadline": "2026-12-12T00:00:00Z",
+      "deadline": "2026-12-15T00:00:00Z",
       "default": "NO SHIP - shadow logging only until CEO signs the money path",
       "proposal": "Wire hyperliquid_exchange order_type=Limit + tif=Alo (already supported, hyperliquid_exchange.py:1099-1238) for SHORT entries ONLY, behind a SHADOW leg that logs would-fill ALO outcomes with zero behavior first. LONG-only cohort is explicitly OUT OF SCOPE (fill 59.4% / fk 46% / mixed halves = measured loser).",
       "why_now": "Amplify-maker-entry-fill-walk closed at its 11-28 deadline: full-book FAILS (fill 79.2%<80, fk 25.8%>20, halves flip) but the SHORT-only scope passes 4 of the 7 bars and the deadline would have thrown it away.",
@@ -3372,6 +3372,16 @@
         "root_cause": "implementation waited LINREG_FADE_MAKER_WINDOW_S=20s but GO evidence basis was fill@180s (93.6%)",
         "fix_shipped": "MAKER_SHORT_WINDOW_S=180 + --maker-window-s pass-through + brain timeout 240s (config change #369); probes ALL PASS",
         "note": "CEO already GO enforce 12-08; this aligns wait with the evidence that GO was based on"
+      },
+      "read_12_11": {
+        "at": "2026-12-11T20:55:00Z",
+        "by": "brain_auditor #371",
+        "lifetime_since_enforce": "32 placed / 2 filled = 6.25% vs bar >=80% (IMX #17380 09:47Z, BTC #17382 11:23Z)",
+        "post_fix_attempts": 0,
+        "root_cause": "ALL 32 attempts pre-date the window fix (MAKER_SHORT_WINDOW_S 20s->180s shipped #369 at 12:48Z to match the GO evidence basis fill@180s=93.6%); zero SHORT entries attempted since the fix",
+        "verdict": "CANNOT ADJUDICATE on pre-fix data — n-clock resets at fix",
+        "action": "EXTEND to 2026-12-15, bar unchanged (>=80% fill on >=30 post-fix attempts)",
+        "side_find": "missed lines log None fields (total_sz=None, notional_usdt=None, entry_price=None) — log hygiene LOW, no behavior impact"
       }
     },
     {
@@ -3406,7 +3416,7 @@
       "status": "open",
       "created_at": "2026-11-28T09:05:00Z",
       "created_by": "brain_auditor #312 weekly AMPLIFY emit",
-      "deadline": "2026-12-12T00:00:00Z",
+      "deadline": "2026-12-13T00:00:00Z",
       "default": "NO CHANGE - shadow logging only until all bars clear + CEO sign-off on exit behavior",
       "why_now": "the armed/unarmed split is the whole book: 30d armed 337T +19.55 (87.8%) vs unarmed 293T -23.21 (13.3%); 7d reached+0.40 75T 85.3% +3.25 vs never 51T 13.7% -4.31. Unarmed bleed (-23.21) exceeds the entire 30d gross deficit (-3.66). Entry metadata cannot predict arming (8 features x n=630 all land 46-62% arm-rate, noise nets) -> the lever must be time, not entry quality.",
       "evidence": {
@@ -3456,7 +3466,21 @@
         "improved": "45/50 = 90%",
         "bars_status": "i PASS (n=50>=30) | ii PASS (+4.25>+1.00) | iv PASS same-sign | iii substitution NOT measured offline | v exclusions applied | vi fees: CF delta is gross",
         "blocking": "bar (iii) re-fire substitution + live producer still missing; default stays NO CHANGE until 12-12 joint read"
-      }
+      },
+      "read_12_11_formal": {
+        "at": "2026-12-11T20:55:00Z",
+        "by": "brain_auditor #371",
+        "bar_i_n30": "PASS (offline CF n=50, #369)",
+        "bar_ii_delta": "PASS (+4.25/14d > +1.00, #369)",
+        "bar_iii_substitution": "PASS — measured THIS RUN offline: 163 would-cut named-signal trades, only 4 (2.5%) re-fire same token+direction within 30m -> 97.5% do NOT re-fire vs >=70% bar (fee drag 4x0.0125=~0.05 vs +4.25 = negligible)",
+        "bar_iv_halves": "PASS (older-7d +2.40 / newer-7d +1.85 same-sign, #369)",
+        "bar_v_exclusions": "PASS (atr-trend-, pump-chain- excluded)",
+        "bar_vi_fees": "PASS (substitution fee ~$0.05 vs delta +4.25; CF delta gross disclosed)",
+        "bar_vii_ceo": "OUTSTANDING — only remaining blocker",
+        "producer_status": "[PREARM-DEADLINE-SHADOW] still 0 log lines since 11-28 (never wired); offline PG+candle CF substitutes and is disclosed — measurement as written is NOT running",
+        "verdict": "ALL NUMERIC BARS CLEAR -> ESCALATE CEO GO (exit-behavior change, bar vii is CEO-owned)"
+      },
+      "escalation": "CEO GO requested 2026-12-11 #371; default stays NO CHANGE until sign-off"
     },
     {
       "id": "monitor-r2v2-extreme-cell",
@@ -3694,7 +3718,7 @@
       "id": "amplify-jup-long-blocked-clonehunt-normal",
       "kind": "amplify",
       "type": "c-clonehunt",
-      "status": "open",
+      "status": "done",
       "created": "2026-12-05T05:05:00Z",
       "deadline": "2026-12-12T00:00:00Z",
       "owner": "brain_auditor #344 AMPLIFY (light screen; FORMAL WEEKLY 12-07)",
@@ -3706,7 +3730,26 @@
       "pre_read_2026_12_05": "jup_yolo_long blocked@approval 30d: 663 rows / 3 tokens. token-day n=45 decided WR 66.7% net **+$1.36/30d** (w7 +0.88 n21 / w14 +1.31 n44 / w30 +1.36 n45 = same-sign), exits trail 28 / timeout 9 / hard_sl 8, stop-sensitivity 0.75->0.85 keeps sign. Per-gate token-day: long-rsi-ceiling +$0.92 (n33) · long-high-70 +$0.57 (n13) · pump-chain-rsi-max-long +$0.42 (n6) · rr-engine +0.05 · long-midband -$0.13 · spike-filter-long -$0.14 · long-rsi-floor -$0.26 -> only LONG-RSI-CEILING and LONG-HIGH-70 legs clear +$0.50; the negative legs must stay. Live cell: jup_yolo_mirrored|NORMAL|LONG 13T 92.3% net-of-fee +0.55 (7d +0.19 / 14d +0.71 / 30d +0.55).",
       "why_not_other_cells": "30d n>=10 net>0 screen #344: btc-pump-rider+|EXTREME|LONG 32T +1.25 netfee +0.81 (VALIDATED, mult re-raise closed below materiality) · ai-trader-pending|NORMAL|SHORT 27T +1.00 netfee +0.56 (done 11-22) · jup|NORMAL|SHORT 17T +0.22 netfee **-0.02** (fee-negative) · atr-trend-|NORMAL|SHORT 26T +0.21 netfee -0.04 (owned by 12-06 KILL/PROMOTE) · atr-trend+|NORMAL|LONG 11T +0.21 netfee +0.10 (7d -0.10 not same-sign) · jup|HIGH|LONG 14T +0.15 (below materiality). Only the uncovered jup NORMAL LONG cell cleared n+net+same-sign+fee.",
       "flip_kpi": "0 shadow->live conversions this week (stated); last conversion #321.",
-      "not_a_duplicate_of": "amplify-jup-short-walk (CLOSED NO SHIP 12-05, SHORT side) · amplify-jup-long-blocked-clonehunt (done 11-23, gate-shadow provenance dispute #276) · amplify-jup-long-flat-cell (done 11-18) · amplify-atp-normal-long-cell-watch (different signal, 12-15)"
+      "not_a_duplicate_of": "amplify-jup-short-walk (CLOSED NO SHIP 12-05, SHORT side) · amplify-jup-long-blocked-clonehunt (done 11-23, gate-shadow provenance dispute #276) · amplify-jup-long-flat-cell (done 11-18) · amplify-atp-normal-long-cell-watch (different signal, 12-15)",
+      "read_12_11_deadline": {
+        "at": "2026-12-11T20:55:00Z",
+        "by": "brain_auditor #371",
+        "script": "brain/analysis/jup_long_blocked_walk_2026-12-11.py (reuses 12-05 walk machinery, --selfcheck PASS)",
+        "cohort": "644 raw blocked@approval rows, 3 tokens (SOL/BTC/ETH), span 11-27..12-11",
+        "total_token_day": "n=45 WR 75.6% net +$1.40/30d; 7/14/30 = +0.72/+1.29/+1.40 SAME-SIGN; t=3.24 p=0.0012 SIGNIFICANT -> bars (i)(ii)(iii) PASS",
+        "per_gate_within_gate_dedup": {
+          "long-midband": "n=34 +0.93 same-sign BUT SIGN-FLIP vs pre-read (-0.13) -> UNSTABLE, disqualified",
+          "rr-engine-hard-block": "n=44 +0.78 (7/14/30 = 0.89/0.92/0.78 same-sign) t=1.54 p=0.124 NOT significant",
+          "long-rsi-ceiling": "n=27 +0.50 (0.33/0.52/0.50 same-sign) t=1.26 p=0.206 NOT significant; ONLY leg clearing +$0.50 same-sign at BOTH pre-read AND deadline re-read",
+          "long-high-70": "n=17 +0.16 — collapsed from pre-read +0.57 (below bar)"
+        },
+        "verdict": "NO SHIP — no per-gate leg passes BOTH the numeric leg bar AND house Step-5c p<0.05 with stable sign (precedent: #261 jup anti-chase, numeric bars PASS / significance FAIL). Total cohort IS significant but one-gate-per-proposal bars a pooled ship.",
+        "reopen": "long-rsi-ceiling leg at p<0.05 (needs n~40+) or rr-engine leg at p<0.05 (needs n~60+); midband disqualified until a third reading re-confirms sign",
+        "fk": "0 by construction (admit-only, no live trade touched)",
+        "citations": "[risk-budget decision, 2026-10-21] significance-before-ship discipline"
+      },
+      "done_at": "2026-12-11T20:55:00Z",
+      "disposition": "NO-SHIP (significance) at 12-12 deadline; reopen conditions named above"
     },
     {
       "id": "monitor-bbsqueeze-long-after-reband",
@@ -3725,7 +3768,7 @@
     {
       "id": "exitstack-leg2-loss-size-read",
       "kind": "eval",
-      "status": "open",
+      "status": "done",
       "deadline": "2026-12-12T00:00:00Z",
       "desc": "exitstack leg2 (was prose-only, due 12-05, SERVED #345 with NO SHIP). Dual KPI at serve time: origin-share HEALED (7d 86.3% / 14d 82.6% / 30d 85.3% all <92) while loss-size leg STILL FAILS (trailing-30 avg loser -0.104 vs bar -0.070). Loss-size is blocked on arm-side: prearm-deadline-20m-shadow (12-12) is the paired lever. Formal read at 12-12 joint with prearm: report trailing-30 avg loser AND never-armed share together (dual-metric rule #269/#1172). arm-deadline shadow creative (2026-12-02) CLOSED as superseded — prior art wider-SL FAIL [shadow mode 2026-10-17] + arm-width no-op [calwndar 2026-10-31].",
       "threshold": "trailing-30 avg loser >= -0.070 (magnitude <=0.070) at n>=30 closes after 12-12 prearm read; report origin-share alongside (either leg failing = no pass)",
@@ -3746,7 +3789,17 @@
         "trailing30_avg_loser": "-0.1250 (n=30) vs bar -0.070 -> LOSS-SIZE LEG FAILS",
         "origin_share": "7d loser never-armed count 85.5% / dollar 88.7% (both <92 gate)",
         "note": "formal joint read still 12-12 with prearm; early signal = loss-size still failing"
-      }
+      },
+      "formal_read_12_11": {
+        "at": "2026-12-11T20:55:00Z",
+        "by": "brain_auditor #371",
+        "loss_size_leg": "trailing-30 avg loser -0.1250 vs bar -0.070 -> FAIL (magnitude 1.79x bar)",
+        "origin_share_leg": "7d dollar 88.5% / 14d 90.6% / 30d 86.5% all <92 gate -> PASS",
+        "dual_metric_rule": "either leg failing = NO PASS -> NO SHIP",
+        "n_context": "5 closes last 12h; paired prearm lever escalated to CEO same run",
+        "verdict": "NO PASS — loss-size leg fails; origin-share healed. Report both to CEO alongside prearm GO (paired lever, one-variable)."
+      },
+      "done_at": "2026-12-11T20:55:00Z"
     },
     {
       "id": "atr-trend-exit-flip-review",

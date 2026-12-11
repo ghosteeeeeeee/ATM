@@ -14045,5 +14045,35 @@
     "status": "suggested",
     "risk": "low",
     "run": 370
+  },
+  {
+    "date": "2026-12-11T20:55:00Z",
+    "idea": "TWO-READING LEG STABILITY — a per-gate scoped-exemption leg must clear +$0.50 same-sign at BOTH the pre-read AND the deadline re-read before shipping; a sign-flip between readings disqualifies regardless of current p-value",
+    "rationale": "jup clonehunt deadline read: long-midband went -0.13 (pre-read) -> +0.93 (now, p=0.03) and long-high-70 +0.57 -> +0.16; only long-rsi-ceiling held sign across readings. Shipping midband on its p=0.03 alone would have shipped a sign-flip artifact.",
+    "expected_impact": "prevents shipping unstable legs; forces temporal OOS into the leg bar itself",
+    "category": "suggestion-quality",
+    "status": "adopted this run",
+    "risk": "low",
+    "run": 371
+  },
+  {
+    "date": "2026-12-11T20:55:00Z",
+    "idea": "POST-FIX N-CLOCK RESET — when a fix ships inside a measurement window (maker wait 20s->180s at 12-11 12:48Z), pre-fix attempts cannot adjudicate the post-fix bar; reset n to 0 at fix time instead of reporting a stale lifetime fill rate",
+    "rationale": "maker pilot lifetime fill 2/32=6.2% looks like a failed enforce, but all 32 attempts ran the OLD 20s window; post-fix n=0. Adjudicating on 12-12 would have produced a false NO on a fix that matches the 93.6% GO evidence.",
+    "expected_impact": "stops false-fail verdicts on just-shipped fixes",
+    "category": "measurement",
+    "status": "adopted this run",
+    "risk": "low",
+    "run": 371
+  },
+  {
+    "date": "2026-12-11T20:55:00Z",
+    "idea": "SUBSTITUTION-FIRST BAR ORDERING — measure offline-substitutable bars (re-fire, halves, exclusions) BEFORE declaring a missing producer 'blocking'; prearm's producer sat unbuilt 13 days while its bar (iii) was computable from PG+candles the whole time",
+    "rationale": "bar (iii) took 5 minutes offline this run; the disposition had carried 'producer still missing' as blocking since 11-28.",
+    "expected_impact": "unblocks deadline reads that were waiting on infrastructure that offline data already answers",
+    "category": "process",
+    "status": "suggested",
+    "risk": "low",
+    "run": 371
   }
 ]
