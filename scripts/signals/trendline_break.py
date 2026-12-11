@@ -129,6 +129,7 @@ def run(prices_dict=None):
         if not atr:
             continue
         tf_min = TL.TF_MIN.get(tf, 15)
+        nscale = TL.noise_scale(tf)
         for direction, side in (('long', +1), ('short', -1)):
             # a generation's TOP breaks up = LONG; its BOTTOM breaks down = SHORT
             entry = TL._gen_side(g, 'top' if direction == 'long' else 'bottom', ts)
@@ -157,7 +158,7 @@ def run(prices_dict=None):
             # the expiry IS the generation's wiggle window (WIGGLE_BARS x the
             # bar minutes) — a hardcoded 15 swallowed the 5m pair's re-breaks
             # 3x and the 1m pair's 15x longer than their window (BUG-128)
-            if st and (ts - int(st.get('fired_ts', 0))) / 60.0 > TL.WIGGLE_BARS * tf_min:
+            if st and (ts - int(st.get('fired_ts', 0))) / 60.0 > TL.WIGGLE_BARS * nscale * tf_min:
                 # the break SURVIVED its wiggle window = CONFIRMED. Only the
                 # REVERSAL side ends the generation: a declining pair (the
                 # top line sloping down) ends on its TOP breaking up; a
@@ -181,7 +182,7 @@ def run(prices_dict=None):
             st_knit = {'a': st['a'], 'b': st['b'], 't0': st['t0']} if st else None
             if st and TL.wiggle_cancelled(st_knit, close, atr, ts,
                                           int(st.get('fired_ts', 0)), direction,
-                                          tf_min=tf_min):
+                                          tf_min=tf_min, scale=nscale):
                 _log(f"TRENDLINE-SHADOW gen{gen_id} {direction.upper()} "
                      f"would-CANCEL (wiggle): close {close:,.0f} re-crossed the "
                      f"knit {TL.line_value(st_knit, ts):,.0f} within "
@@ -201,7 +202,8 @@ def run(prices_dict=None):
                 lt = fit.get('last_touch')
                 if lt and ts > lt + TL.PROJECT_BARS * tf_min * 60:
                     continue
-                sign, line = TL.break_check(fit, close, atr, ts)
+                sign, line = TL.break_check(fit, close, atr, ts,
+                                            scale=nscale)
                 if sign != side or line is None:
                     continue
                 touches = fit.get('touches', TL.touch_count(fit, [], atr))
@@ -209,6 +211,7 @@ def run(prices_dict=None):
                 head = (f"TRENDLINE-SHADOW gen{gen_id} {direction.upper()} "
                         f"would-fire [{fit['method']}] close {close:,.0f} vs knit "
                         f"{line:,.0f} (+{abs(close - line):,.0f}pts, "
+                        f"buf={TL.BREAK_BUF_ATR * nscale * atr:,.0f}pts, "
                         f"n={fit.get('n')} touches={touches} "
                         f"pierces={fit.get('pierces', '—')}"
                         f"{', R²=%.2f' % r2 if r2 is not None else ''})")

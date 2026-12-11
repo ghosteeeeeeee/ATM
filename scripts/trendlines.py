@@ -73,6 +73,15 @@ TOUCH_BAND_ATR = 0.25        # a swing "touches" the line within ±0.25·ATR
 BREAK_BUF_ATR = 0.10         # entry buffer: a close ≥0.1·ATR beyond the line
 WIGGLE_ATR = 0.30            # fake-out tolerance: a close back through >0.3·ATR
 WIGGLE_BARS = 4              # ...within this many bars cancels the signal
+# the per-timeframe noise scale: the 1m pair's break buffer of 0.10xATR is
+# ~2pts (any tick crosses it); the green (1m) gets a wider band + window so
+# its breaks mean something — the CEO's "a little bit more wiggle room"
+TF_NOISE_SCALE = {'1m': 4.0, '5m': 2.0, '15m': 1.0}
+
+
+def noise_scale(tf):
+    '''The break/wiggle noise multiplier for a timeframe (the CEO's knob).'''
+    return TF_NOISE_SCALE.get(tf, 1.0)
 # the pair → timeframe map (the CEO, 2026-12-09: "keep looking for trendlines
 # on the 15min (orange), 5min (blue), and 1min (green)") — each pair knits on
 # ITS timeframe so the lines translate forward correctly.
@@ -300,13 +309,15 @@ def line_value(knit, ts):
     return knit['a'] + knit['b'] * ((ts - knit['t0']) / 3600.0)
 
 
-def break_check(knit, close, atr15, ts):
-    """(sign, line) — +1: the close is ≥BREAK_BUF·ATR ABOVE the line (the LONG
-    break); −1: below by the buffer (the SHORT break); 0: no break."""
+def break_check(knit, close, atr15, ts, scale=1.0):
+    """(sign, line) — +1: the close is >=BREAK_BUF*ATR*scale ABOVE the line
+    (the LONG break); -1: below by the buffer (the SHORT break); 0: no break.
+    scale = the timeframe's noise multiplier (the green's 1m breaks need a
+    wider band than the 15m's or any tick counts as a break)."""
     line = line_value(knit, ts)
     if line is None:
         return 0, None
-    buf = BREAK_BUF_ATR * (atr15 or 0)
+    buf = BREAK_BUF_ATR * scale * (atr15 or 0)
     if close > line + buf:
         return 1, line
     if close < line - buf:
@@ -314,19 +325,21 @@ def break_check(knit, close, atr15, ts):
     return 0, line
 
 
-def wiggle_cancelled(knit, close, atr15, ts, fired_ts, direction, tf_min=15):
+def wiggle_cancelled(knit, close, atr15, ts, fired_ts, direction, tf_min=15,
+                     scale=1.0):
     """The fake-out rule: after a fired LONG, a close back BELOW the line by
-    >WIGGLE_ATR·ATR within WIGGLE_BARS bars cancels (mirror for SHORT).
-    tf_min = the pair's bar minutes (the 1m pair's wiggle is 4 minutes).
+    >WIGGLE_ATR*ATR*scale within WIGGLE_BARS*scale bars cancels (mirror for
+    SHORT). tf_min = the pair's bar minutes; scale = the timeframe's noise
+    multiplier (the 1m's window widens from 4 to 16 minutes).
     Returns True when the signal is cancelled (the caller logs + re-arms)."""
     if not knit or not fired_ts or not atr15:
         return False
-    if (ts - fired_ts) / 60.0 > WIGGLE_BARS * tf_min:
+    if (ts - fired_ts) / 60.0 > WIGGLE_BARS * scale * tf_min:
         return False
     line = line_value(knit, ts)
     if line is None:
         return False
-    w = WIGGLE_ATR * atr15
+    w = WIGGLE_ATR * scale * atr15
     if direction == 'long':
         return close < line - w
     return close > line + w
@@ -950,9 +963,14 @@ def live_knits(now_ts=None):
                         if g.get('parent') and (e.get('touches') or 0) < 3:
                             e['status'] = 'IMMATURE'
                         else:
+                            # the same noise-scaled band the break check
+                            # uses: a dash status BROKEN must mean the
+                            # signal would fire (no noise statuses on the 1m)
+                            _buf = (BREAK_BUF_ATR * noise_scale(g.get('tf') or '15m')
+                                    * (e.get('atr15') or 0))
                             e['status'] = ('BROKEN'
-                                           if (side == 'top' and gap > 0)
-                                           or (side == 'bottom' and gap < 0)
+                                           if (side == 'top' and gap > _buf)
+                                           or (side == 'bottom' and gap < -_buf)
                                            else 'ARMED')
             out['generations'].append(entry)
     except Exception as e:      # fail-open: the dashboard shows what it can
