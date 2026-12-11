@@ -2795,7 +2795,7 @@ def refresh_current_prices(server: str = SERVER_NAME):
     Previously only updated in-memory dict, so direct DB queries returned stale values.
 
     DB↔HL reconciliation (orphans/ghosts) is handled exclusively by
-    hl-sync-guardian.py (60s cycle). This function ONLY updates current_price
+    hl-sync-guardian.py (300s cycle). This function ONLY updates current_price
     and pnl_pct for positions already confirmed in the DB.
     """
 

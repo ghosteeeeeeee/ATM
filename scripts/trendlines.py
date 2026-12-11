@@ -441,7 +441,7 @@ def _line_entry(pts, atr15, side, now_ts, primary='touch'):
 # window's extrapolation was evaluated against today's price and
 # fabricated present-tense gaps/statuses). Colors = the generation slots.
 GEN_PATH = os.path.join(HERMES_DATA, 'trendline_generations.json')
-COLOR_SLOTS = ['#ffa726', '#42a5f5', '#ef5350', '#66bb6a']  # orange, blue, red, green
+COLOR_SLOTS = ['#ffa726', '#42a5f5', '#ef5350', '#66bb6a', '#ab47bc']  # orange, blue, red, green, purple
 
 
 def _bootstrap_generations():
@@ -611,6 +611,13 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
         # (The earlier primary-scoping protected against touch-max churn —
         # moot now the lines are FROZEN at fit time.)
         fit_end = end_ts + WIGGLE_BARS * TF_MIN.get(tf, 15) * 60
+        # the minimum fit window: the 5/5 pivots need 11 bars — a window
+        # truncated by an early close (the red's bottom ran on ~7 bars)
+        # extends its START back so the fit has data, instead of the legacy
+        # fallback drawing a line floating in air
+        min_bars = 2 * (AUTO_PIVOT_LEFT + AUTO_PIVOT_RIGHT + 1)
+        if (fit_end - t0) < min_bars * TF_MIN.get(tf, 15) * 60:
+            t0 = fit_end - min_bars * TF_MIN.get(tf, 15) * 60
     vocab = w.get('vocab') or 'swing2'
     if vocab == 'zigzag':
         # +4h of zigzag confirmation space, trimmed back to the window
@@ -700,12 +707,6 @@ def close_generation(gen_id, break_ts):
     iso = time.strftime('%Y-%m-%d %H:%M', time.gmtime(int(break_ts)))
     g['end'] = iso
     new_id = max(int(x.get('id', 0)) for x in gens) + 1
-    if new_id > 4:
-        # the four pairs (orange/blue/red/green) are the CEO's complete
-        # set — the break still closes the generation (the shadow event
-        # logs it) but no micro-successor spawns to clutter the chart
-        save_generations(gens)
-        return None
     succ = {'id': new_id, 'tf': g.get('tf'), 'parent': gen_id, 'end': None,
             'label': f'gen {new_id}',
             'top': {'t0': iso, 't1': None, 'primary': 'two_point',

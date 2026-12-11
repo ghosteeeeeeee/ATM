@@ -559,11 +559,10 @@ function drawTrendlines(ctx, x, y, c){
   const last = c[c.length-1].t;
   gens.forEach(g=>{
     const col = g.color||'#fff';
-    // the chart gate: a generation's span must be real (the micro-gens
-    // scribble the right edge; the table still tracks them)
-    const t0s = ['top','bottom'].map(s=>{ const e=g[s]; const f=e&&(e.two_point||e.touch||e.ols); return f&&f.t0; }).filter(Boolean);
-    const spanEnd = g.end || last;
-    if(!t0s.length || (spanEnd - Math.min(...t0s)) < 90*60) return;
+    // (the 90-minute span gate is gone: its purpose was suppressing the
+    // micro-generations from the continuation-side spawns — those are fixed
+    // (reversal-only closes), and the gate was hiding the legitimate
+    // new-trend pair from birth)
     ['top','bottom'].forEach(side=>{
       const e = g[side]; if(!e) return;
       // the SAME fit the table's knit is computed from (method_primary)

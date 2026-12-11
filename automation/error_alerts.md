@@ -8479,3 +8479,14 @@
 
 ## Error Alerts — 2026-12-11 19:42 UTC
 - **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-11 19:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)
+
+## Error Alerts — 2026-12-11 20:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)
+
+## Error Alerts — 2026-12-11 21:42 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ← mark_signal_executed returned: N (N=failed/already-claimed, N=success)`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BEAR+TOK, allowing despite TOK filter`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum +N.N% — blocking TOK entries`
