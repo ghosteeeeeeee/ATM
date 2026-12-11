@@ -3805,7 +3805,7 @@
       "id": "eval-long-slope4h-chase-block",
       "kind": "eval",
       "proposal_type": "entry-quality gate CANDIDATE — LONG blocked when trades.entry_slope_4h >= 0.3 (steep coin 4h uptrend = chase). NOT time-based, NOT a blanket direction kill, NOT a BTC-level bias gate (those are dead: #320 x4 / #269 / #354).",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-12-08T16:55:00Z",
       "created_by": "brain_auditor #356",
       "deadline": "2026-12-12T00:00:00Z",
@@ -3866,7 +3866,63 @@
         "bar_v": "winners-bar 68/182=37.4% > 20% VIOLATED (was 38.6%, still fails) — CEO waiver required",
         "bar_vi": "prior art: chase-block doctrine [calwndar 2026-10-31] supports, no prior art for this exact spec",
         "verdict": "DEFAULT NO-SHIP stands (winners-bar). CEO may waive on net expectancy: 30d net-of-fee -7.82 is 67%+ of book bleed."
-      }
+      },
+      "done_at": "2026-12-11T16:49:58Z",
+      "served_by": "brain_auditor #370",
+      "disposition": "NO-SHIP (default fires) at registered threshold 0.3 — limb (v) winners-bar VIOLATED: blocks 34.6% of 14d / 38.0% of 30d LONG winners vs <=20% bar. THRESHOLD SWEEP (brain_auditor #370, one variable = slope cutoff, everything else held): thr 0.3 n=157 net -5.95 win_blk 38.0% 7d-fisher p=0.0036 | 0.5 n=105 -5.40 25.7% p=0.0502 | 0.6 n=86 -5.01 20.1% p=0.1202 | 0.7 n=74 -4.57 17.3% p=0.1015 (14d fisher 0.0028) | 0.8 n=61 -3.93 14.5% p=0.1548. STRUCTURAL IMPOSSIBILITY: no threshold satisfies BOTH pre-registered limbs — winners-bar needs thr>=0.6, limb (i) 7d-Fisher p<0.05 needs thr<=0.5. All other limbs PASS at every thr (halves same-sign, 5/5 weeks negative, LOTO worst -3.87 <= -3.00, ex-pump-chain+ still -4.52, 42 tokens at 0.7, orthogonal to CHASE_GAP_MAX). Candidate CLOSED — do not re-read; reopening requires CEO waiver of ONE limb, with the Pareto table above as the waiver packet. Cit [calwndar 2026-10-31] 'the filters changed which entries it takes' + [calwndar 2026-10-31] 'we have 50+ signals, a dozen gates' = filter-mining caution.",
+      "sweep_2026_12_11": {
+        "0.3": {
+          "n30": 157,
+          "net30": -5.95,
+          "win_blk_30": 38.0,
+          "win_blk_14": 34.6,
+          "net7": -1.77,
+          "fisher7": 0.0036,
+          "winners_bar": "FAIL"
+        },
+        "0.5": {
+          "n30": 105,
+          "net30": -5.4,
+          "win_blk_30": 25.7,
+          "win_blk_14": 21.2,
+          "net7": -1.64,
+          "fisher7": 0.0502,
+          "winners_bar": "FAIL"
+        },
+        "0.6": {
+          "n30": 86,
+          "net30": -5.01,
+          "win_blk_30": 20.1,
+          "win_blk_14": 18.3,
+          "net7": -1.24,
+          "fisher7": 0.1202,
+          "winners_bar": "PASS-borderline",
+          "fisher7_limb": "FAIL"
+        },
+        "0.7": {
+          "n30": 74,
+          "net30": -4.57,
+          "win_blk_30": 17.3,
+          "win_blk_14": 13.5,
+          "net7": -1.06,
+          "fisher7": 0.1015,
+          "fisher14": 0.0028,
+          "winners_bar": "PASS",
+          "fisher7_limb": "FAIL"
+        },
+        "0.8": {
+          "n30": 61,
+          "net30": -3.93,
+          "win_blk_30": 14.5,
+          "win_blk_14": 12.5,
+          "net7": -1.04,
+          "fisher7": 0.1548,
+          "fisher14": 0.025,
+          "winners_bar": "PASS",
+          "fisher7_limb": "FAIL"
+        }
+      },
+      "verdict": "NO-SHIP / CLOSED — no threshold passes both limbs"
     },
     {
       "id": "amplify-long-maker-scoped-fill-walk",
@@ -4043,6 +4099,6 @@
       "risk": "low (watch only, no behavior)"
     }
   ],
-  "updated_at": "2026-12-11T12:48:53Z",
-  "updated_by": "brain_auditor #369"
+  "updated_at": "2026-12-11T16:49:58Z",
+  "updated_by": "brain_auditor #370"
 }

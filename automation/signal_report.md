@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-11 13:44 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-11 19:44 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,257 | **WR:** 51.9% | **PnL:** -130.97%
+- **Total trades (all time):** 4,259 | **WR:** 51.9% | **PnL:** -130.38%
 - **Date range:** 2026-07-29 → 2026-12-11
 
 ---
@@ -50,6 +50,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-11 | bb58899 | logs: hourly analysis 2026-12-11 14:58 — storm packet (windo... |
 | 2026-12-11 | c6cb19e | trendline: the active-refit / closed-freeze split (the CEO: ... |
 | 2026-12-10 | 7b74c37 | auto_1hr: storm packet (window-min -1.57%) + hourly log 2026... |
 | 2026-12-10 | cfa782b | automation: hourly analysis 2026-12-10 10:58 — no config cha... |
@@ -59,6 +60,5 @@ None found. Top performers are already enabled.
 | 2026-12-08 | e1eea82 | logs: hourly analysis 2026-12-08 16:58 — no config change, c... |
 | 2026-12-08 | 595304f | scripts+automation: pump-chain+ KILL EXECUTED + maker short-... |
 | 2026-12-08 | c699cb9 | Auto-1hr: 2026-12-08 13:00 hourly analysis — no config chang... |
-| 2026-12-06 | 3077b36 | Daily trading system update (2026-12-06) |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

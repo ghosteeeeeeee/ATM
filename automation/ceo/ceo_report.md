@@ -2549,3 +2549,15 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 6T +0.27 66.7% | 7d 115T -0.49 49.6%
 ### Findings: disk 97% (repeated WARN); rotating Q "accumulation coins?" = non-discriminating — 87/117 coin_tracker tables report wyckoff_phase='accumulation' (fresh, 0 stale), so phase carries no signal today.
 ### Recommendation: disk cleanup before it trips the 85% gate deeper; treat wyckoff_phase as default-noise until a phase-distribution audit runs in the deep session.
+
+## CEO Status — 20261211T153915Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 6T +0.52 83.3% | 7d 111T -0.52 48.6%
+### Findings: disk 97% used (repeated WARN, log compressor freed 0MB) — only alert; services clean. Proactive Q (day 11/14 rows = "new signals this week?"): 0 new trading signals this week (AMPLIFY 0 NEW all week; only new artifact is long-bias-above shadow gate shipped 12-10).
+### Recommendation: clean up disk now (retention on opencode.db 13G / coin_tracker 3.2G — 97% is past the ~95% answer-by point); signal_analyst owes >=1 new signal this week.
+
+## CEO Status — 20261211T193917Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 8T +0.63 75.0% | 7d 113T -0.41 48.7%
+### Findings: disk 97% WARN repeated (only alert; services clean). Proactive Q (day 11 mod 14 = "coins in accumulation?"): coin_tracker latest rows = 87/88 coins ACCUMULATION with identical fresh ts — zero cross-coin discrimination, likely a default write, not 87 real setups.
+### Recommendation: deep run should check the wyckoff_phase write path for a constant/default value; disk cleanup still owed (carried from 15:39Z status).

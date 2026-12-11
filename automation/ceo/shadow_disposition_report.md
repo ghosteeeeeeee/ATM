@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-11T12:48:53.697437+00:00
-registry: 197 entries (open=34)
+# Shadow disposition report — 2026-12-11T16:49:58.374046+00:00
+registry: 197 entries (open=33)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -191,7 +191,7 @@ registry: 197 entries (open=34)
 - OPEN amplify-jup-normal-long-cell-remeasure: deadline=2026-12-23T00:00:00Z | (no parseable source)
 - OPEN pc-rsi-override-leak: deadline=2027-01-31T00:00:00Z | (no parseable source)
 - OPEN long-mix-recheck: deadline=2026-12-15T00:00:00Z | (no parseable source)
-- OPEN eval-long-slope4h-chase-block: deadline=2026-12-12T00:00:00Z | (no parseable source)
+- DONE eval-long-slope4h-chase-block: NO-SHIP (default fires) at registered threshold 0.3 — limb (v) winners-bar VIOLATED: blocks 34.6% of 14d / 38.0% of 30d LONG winners vs <=20% bar. THRESHOLD SWEEP (brain_auditor #370, one variable = slope cutoff, everything else held): thr 0.3 n=157 net -5.95 win_blk 38.0% 7d-fisher p=0.0036 | 0.5 n=105 -5.40 25.7% p=0.0502 | 0.6 n=86 -5.01 20.1% p=0.1202 | 0.7 n=74 -4.57 17.3% p=0.1015 (14d fisher 0.0028) | 0.8 n=61 -3.93 14.5% p=0.1548. STRUCTURAL IMPOSSIBILITY: no threshold satisfies BOTH pre-registered limbs — winners-bar needs thr>=0.6, limb (i) 7d-Fisher p<0.05 needs thr<=0.5. All other limbs PASS at every thr (halves same-sign, 5/5 weeks negative, LOTO worst -3.87 <= -3.00, ex-pump-chain+ still -4.52, 42 tokens at 0.7, orthogonal to CHASE_GAP_MAX). Candidate CLOSED — do not re-read; reopening requires CEO waiver of ONE limb, with the Pareto table above as the waiver packet. Cit [calwndar 2026-10-31] 'the filters changed which entries it takes' + [calwndar 2026-10-31] 'we have 50+ signals, a dozen gates' = filter-mining caution. (2026-12-11T16:49:58Z)
 - OPEN amplify-long-maker-scoped-fill-walk: deadline=2026-12-19T00:00:00Z | (no parseable source)
 - DONE amplify-rider-high-widen-counterfactual: REJECTED same-run 2026-12-09 #361 — every bar fails: net<0, all 4 weeks negative, no same-sign. Widen EXTREME->HIGH would have ADDED a losing regime to a validated cell. Logged so the counterfactual is not re-run. (2026-12-09T16:46:08Z)
 - OPEN amplify-bbsqueeze-high-long-cell-watch: deadline=2026-12-16T00:00:00Z | (no parseable source)
