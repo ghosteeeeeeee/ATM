@@ -1361,16 +1361,17 @@ def mirror_open(token: str, direction: str, entry_price: float, leverage: int = 
             # to log the REQUESTED value; read the position back so brain
             # records the FACT (the venue can silently use its own — the
             # 12-10 share card: 40x vs the recorded 10).
+            # bug_hunter 2026-12-11: the first version asked get_open_hype_positions()
+            # for a {'positions': [...]} LIST with leverage dicts — that fn returns a
+            # dict KEYED BY COIN with a bare float 'leverage' (brain.py:907 documents
+            # the shape), so _pos.get('positions') was always None and conf_lev was
+            # ALWAYS None: the readback + MISMATCH warn never fired. Use the _curl
+            # variant (coin-keyed AND carries 'leverage'), look the coin up directly.
             conf_lev = None
             try:
-                _pos = get_open_hype_positions() or {}
-                _plist = (_pos.get('positions')
-                          if isinstance(_pos, dict) else _pos)
-                for _p in _plist or []:
-                    if str(_p.get('coin', '')).upper() == token.upper():
-                        _lv = _p.get('leverage') or {}
-                        conf_lev = int(_lv.get('value') or 0) or None
-                        break
+                _pos = get_open_hype_positions_curl() or {}
+                _lv = (_pos.get(str(token).upper()) or {}).get('leverage')
+                conf_lev = int(_lv) if _lv else None
             except Exception as _rb_e:
                 print(f"[mirror_open] leverage readback failed {token}: "
                       f"{_rb_e}")

@@ -44970,3 +44970,12 @@ BY: auto_1hr
 - btc-pump-rider+ boost inert at 1.5 (combo_weights precedence); revert KEEP this hour (WR limb 57.1% > 55)
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 BY: auto_1hr
+
+### [2026-12-11] — bug_hunter audit of dd153ad3 (record-accuracy fixes): BUG-138 fixed
+- **Symptom:** The dd153ad3 post-fill leverage readback never read anything — `mirror_open` asked `get_open_hype_positions()` (coin-keyed dict, no `leverage` field) for a `{'positions': [...]}` list, so `leverage_confirmed` was always None, the LEVERAGE MISMATCH warn never fired, and brain still recorded the requested leverage (the 40x-vs-10 class could not have been caught).
+- **Root cause:** Shape mismatch against the wrong function contract (brain.py:907 documents the coin-keyed shape; the `_curl` variant is the one carrying `leverage`).
+- **Fix:** readback now uses `get_open_hype_positions_curl()` with a direct coin lookup (hyperliquid_exchange.py, fail-open preserved).
+- **Files:** scripts/hyperliquid_exchange.py, analysis/test_mirror_leverage_readback.py (new, 4 tests), automation/bugs.json (BUG-138 FIXED, BUG-139 OPEN), brain/verdicts/2026-12-11T03-03-05Z-bug-hunter-accuracy.md
+- **Verification:** 4/4 new tests (status:err WARN + fill proceeds + conf=40 + MISMATCH; agree path; empty readback fail-open; exception fail-open); battery 7/7; py_compile clean; drift check since 10-01 = 0 rows; #17372/#17375 + ab_results match the backfill claims.
+- **Also flagged:** BUG-139 (OPEN) — `calc_notional = amount_usdt * lev` fallback (brain.py:1223) contradicts BUG-099; mixed pnl/pct on hl-NULL closes; one-line fix proposed pending one venue cross-check. Verdict: close-pnl priority fix1 is a provable no-op (BUG-028 contract itself preserved); mixed-basis residue 92 rows since 10-01 / 1,543 all-time (magnitude KPIs only).
+- **Tracker:** BUG-138

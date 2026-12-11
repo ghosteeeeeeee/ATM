@@ -8345,3 +8345,25 @@
 
 ## Error Alerts — 2026-12-11 00:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)
+
+## Error Alerts — 2026-12-11 01:42 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ← mark_signal_executed returned: N (N=failed/already-claimed, N=success)`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Price must be divisible by tick size. asset=N`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   [brain.py] ❌ TOK rc=N: stderr_tail=[TOK-TOK] info_rate: waited N.1s total, retrying (throttled: N line/60s)`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: None, total_sz=None, notional_usdt=None, entry_price=None`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_not_filled: no TOK fill in 20s (order cancelled, no position opened) | [TOK-TOK] info_rate: waited N.1s total, retrying (thro`
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: =None, notional_usdt=None, entry_price=None`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_not_filled: no TOK fill in 20s (order cancelled, no position opened) | [TOK-TOK] info_rate: waited N.1s total, retrying (thro`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Pos`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Post only order would have immediately matched, bbo was N.N@N.N. asset=N; claim released for retry`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: , entry_price=None`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Post only order would have immediately matched, bbo was N.N@N.N. asset=N`
+
+## Error Alerts — 2026-12-11 01:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)
+
+## Error Alerts — 2026-12-11 02:57 UTC
+- **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)
+
+## Error Alerts — 2026-12-11 03:00 UTC
+- **[WARN]** (freq_deviation_shadow): `jup_yolo_mirrored`: FREQ DEVIATION UNDER source=jup_yolo_mirrored baseline=0.104/h current=0.042/h ratio=0.40 n_base=35 n_cur=1
