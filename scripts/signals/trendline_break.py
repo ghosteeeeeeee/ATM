@@ -158,13 +158,23 @@ def run(prices_dict=None):
             # bar minutes) — a hardcoded 15 swallowed the 5m pair's re-breaks
             # 3x and the 1m pair's 15x longer than their window (BUG-128)
             if st and (ts - int(st.get('fired_ts', 0))) / 60.0 > TL.WIGGLE_BARS * tf_min:
-                # the break SURVIVED its wiggle window = CONFIRMED: the
-                # generation closes at its break and its successor spawns
-                # (the new-trend detection — the CEO's directive: "as soon
-                # as a new trend is detected ... they show up and are
-                # actively tracked"). Idempotent: a re-confirmed state finds
-                # the generation already closed.
-                TL.close_generation(gen_id, int(st.get('fired_ts', 0)))
+                # the break SURVIVED its wiggle window = CONFIRMED. Only the
+                # REVERSAL side ends the generation: a declining pair (the
+                # top line sloping down) ends on its TOP breaking up; a
+                # rising pair ends on its BOTTOM breaking down. The
+                # continuation side (a decline's fresh lows) is the trend
+                # ACCELERATING — the event logged above stands, but the pair
+                # stays open tracking the trend (the red/green wrongly
+                # closed this way before this fix).
+                top_entry = TL._gen_side(g, 'top', ts)
+                top_slope = top_entry.get('slope_pts_h')
+                reversal = ('long' if (top_slope is not None and top_slope < 0)
+                            else 'short')
+                if direction == reversal:
+                    # the new-trend detection (the CEO's directive: "as soon
+                    # as a new trend is detected ... they show up and are
+                    # actively tracked"). Idempotent on re-confirmation.
+                    TL.close_generation(gen_id, int(st.get('fired_ts', 0)))
                 state.pop(state_key, None)
                 _save_state(state)
                 st = None
@@ -185,6 +195,12 @@ def run(prices_dict=None):
                 continue
             fired = False
             for fit in fits:
+                # the pine's projection: a line lives to last-touch +
+                # PROJECT_BARS — beyond it the line is expired (a steep
+                # line's plunge below the price makes any 'break' trivial)
+                lt = fit.get('last_touch')
+                if lt and ts > lt + TL.PROJECT_BARS * tf_min * 60:
+                    continue
                 sign, line = TL.break_check(fit, close, atr, ts)
                 if sign != side or line is None:
                     continue

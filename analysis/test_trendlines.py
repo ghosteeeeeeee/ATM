@@ -159,27 +159,19 @@ def main():
         gens0 = TL.load_generations()          # bootstraps into the temp file
         assert len(gens0) == 4, len(gens0)     # orange/blue/red/green
         succ = TL.close_generation(3, TL._parse_ts('2026-12-10 01:00'))
-        assert succ and succ['parent'] == 3 and not succ['end'], succ
-        # the successor takes the next id + its color slot (the palette cycles)
-        assert succ['tf'] == '15m' and succ['id'] == 5, succ
-        assert TL._gen_color(succ) == TL.COLOR_SLOTS[(succ['id'] - 1) % 4]
+        # the FOUR-PAIR CAP (the CEO's complete set): the close happens but
+        # no micro-successor spawns (the endless 1m spawns were the chart
+        # clutter) — a re-confirmed close stays idempotent
+        assert succ is None, succ
         again = TL.close_generation(3, TL._parse_ts('2026-12-10 01:00'))
         assert again is None, "close_generation must be idempotent"
         g3b = next(x for x in TL.load_generations() if x['id'] == 3)
         assert g3b['end'] == '2026-12-10 01:00', g3b['end']
-        # the successor's windows roll from the break (the new trend)
-        assert succ['top']['t0'] == '2026-12-10 01:00' and succ['top']['t1'] is None, succ
         # the closed generation's evaluation: CLOSED + no live gap
         live2 = TL.live_knits()
         g3c = next(x for x in live2['generations'] if x['id'] == 3)
         assert g3c['top']['status'] == 'CLOSED', g3c['top']
         assert g3c['top'].get('gap_pts') is None, g3c['top']
-        # the successor is ACTIVE; its lines may not have formed yet (a
-        # brand-new generation is the "perhaps doesn't even have 3 touches
-        # yet" case — n<2 swings = no line until the structure carves)
-        s_ev = next(x for x in live2['generations'] if x['id'] == 5)
-        assert s_ev['active'], s_ev
-        assert s_ev['top'].get('n', 0) >= 1, s_ev['top']
     finally:
         TL.GEN_PATH = old_path
         shutil.rmtree(tmpd, ignore_errors=True)

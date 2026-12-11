@@ -218,7 +218,8 @@ def fit_two_point(pts, side='high'):
         return None
     b = (y2 - y1) / ((x2 - x1) / 3600.0)
     return {'method': 'two_point', 'a': y1, 'b': b, 'n': len(pts), 't0': x1,
-            'anchors': (pts[i1], pts[i2])}
+            'anchors': (pts[i1], pts[i2]),
+            'last_touch': max(pts[i1][0], pts[i2][0])}
 
 
 def fit_deep2(pts, side='low'):
@@ -508,6 +509,7 @@ def _fit_side_once(g, side, now_ts):
     line = {'a': prim['a'], 'b': prim['b'], 't0': prim['t0'],
             'method': prim['method'],
             'touches': prim.get('touches'),
+            'last_touch': prim.get('last_touch'),
             'win': [w.get('t0'), w.get('t1')]}
     lines[side] = line
     g['lines'] = lines
@@ -683,6 +685,12 @@ def close_generation(gen_id, break_ts):
     iso = time.strftime('%Y-%m-%d %H:%M', time.gmtime(int(break_ts)))
     g['end'] = iso
     new_id = max(int(x.get('id', 0)) for x in gens) + 1
+    if new_id > 4:
+        # the four pairs (orange/blue/red/green) are the CEO's complete
+        # set — the break still closes the generation (the shadow event
+        # logs it) but no micro-successor spawns to clutter the chart
+        save_generations(gens)
+        return None
     succ = {'id': new_id, 'tf': g.get('tf'), 'parent': gen_id, 'end': None,
             'label': f'gen {new_id}',
             'top': {'t0': iso, 't1': None, 'primary': 'two_point',
@@ -707,8 +715,12 @@ AUTO_MIN_TOUCHES = 3
 AUTO_TOL_MULT = 1.0          # x ATR — the pine's default
 AUTO_MIN_SPAN_BARS = 15
 AUTO_MAX_VIOL_PCT = 20.0
-AUTO_RELEVANCE_ATR = 5.0
 AUTO_MAX_PIVOTS = 30
+PROJECT_BARS = 30            # bars past the last touch a line lives (the
+                             # pine's projectBars) — beyond it the line is
+                             # expired: no break check, no draw (the steep
+                             # micro-lines otherwise 'break' trivially the
+                             # moment price is above their plunge)
 AUTO_PIVOT_LEFT = 5
 AUTO_PIVOT_RIGHT = 5
 
@@ -824,12 +836,6 @@ def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15,
                 if directional and viol_pct > AUTO_MAX_VIOL_PCT:
                     continue
 
-                # the relevance filter: the line at the current bar must be
-                # near the price (the pine's relevanceATR = 5x ATR)
-                line_now = slope0 * last_idx + intercept
-                if abs(line_now - closes[last_idx]) > atr * AUTO_RELEVANCE_ATR:
-                    continue
-
                 # the composite score: touches * span * extreme * recency *
                 # fit * violation (the pine's formula)
                 extreme_touches = 0
@@ -870,6 +876,7 @@ def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15,
                 'touches': best['touches'],
                 'violations': best['violations'],
                 'pierces': best['violations'],
+                'last_touch': rows[int(best['new_b'])][0],
                 'score': round(best['score'], 1), 'n': n}
     except Exception:
         return None      # fail-open: the legacy fits stay as the fallback
