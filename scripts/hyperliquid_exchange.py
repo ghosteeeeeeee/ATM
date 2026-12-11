@@ -1240,7 +1240,16 @@ def mirror_open(token: str, direction: str, entry_price: float, leverage: int = 
 
     def _do():
         exchange = get_exchange()
-        exchange.update_leverage(leverage, token, is_cross=True)
+        _lev_resp = exchange.update_leverage(leverage, token, is_cross=True)
+        # 2026-12-11 accuracy fix: the response body was never checked — an
+        # API-level rejection is SILENT (HTTP-200 {"status":"err"}) and the
+        # position then opens at the venue's default (the 12-10 card: 40x vs
+        # the recorded 10). Loud here; the readback below records the FACT.
+        if isinstance(_lev_resp, dict) and \
+                str(_lev_resp.get('status', '')).lower() not in ('ok', ''):
+            print(f"[mirror_open] ⚠️ updateLeverage REJECTED {token}: "
+                  f"{_lev_resp} — the position may open at the venue's "
+                  f"default leverage")
         return place_order(
             name=token,
             side="BUY" if is_buy else "SELL",
@@ -1348,7 +1357,28 @@ def mirror_open(token: str, direction: str, entry_price: float, leverage: int = 
                 print(f"[HYPE Mirror] OPEN {direction} {sz} {token} @ ${live_price:.6f} "
                       f"(no HL fill data, estimated ${fill_price:.6f})")
 
+            # CONFIRMED leverage (2026-12-11 accuracy fix): the record used
+            # to log the REQUESTED value; read the position back so brain
+            # records the FACT (the venue can silently use its own — the
+            # 12-10 share card: 40x vs the recorded 10).
+            conf_lev = None
+            try:
+                _pos = get_open_hype_positions() or {}
+                _plist = (_pos.get('positions')
+                          if isinstance(_pos, dict) else _pos)
+                for _p in _plist or []:
+                    if str(_p.get('coin', '')).upper() == token.upper():
+                        _lv = _p.get('leverage') or {}
+                        conf_lev = int(_lv.get('value') or 0) or None
+                        break
+            except Exception as _rb_e:
+                print(f"[mirror_open] leverage readback failed {token}: "
+                      f"{_rb_e}")
+            if conf_lev and int(conf_lev) != int(leverage or 0):
+                print(f"[mirror_open] ⚠️ LEVERAGE MISMATCH {token}: requested "
+                      f"{leverage}x, venue {conf_lev}x — recording {conf_lev}")
             return {"success": True, "message": f"Opened {direction} {sz} {token}",
+                    "leverage_confirmed": conf_lev,
                     "size": sz,
                     "total_sz": entry_info.get("total_sz"),   # actual coin units from HL fills
                     "entry_price": fill_price,                 # actual HL fill price for PnL

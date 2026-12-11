@@ -886,6 +886,16 @@ def add_trade(token: str, side_type: str, amount_usdt: float, entry_price: float
     print(f"[brain.py] ← mirror_open returned: success={result.get('success')}, "
           f"size={result.get('size')}, total_sz={result.get('total_sz')}, "
           f"notional_usdt={result.get('notional_usdt')}, entry_price={result.get('entry_price')}")
+    # 2026-12-11 accuracy fix: record the CONFIRMED venue leverage, not the
+    # request (the unchecked updateLeverage let BTC positions sit at the
+    # venue's 40 while the record said 10 — the risk gates then read 4× the
+    # real liquidation room). Falls back to the request when the readback
+    # is unavailable.
+    _conf_lev = result.get("leverage_confirmed")
+    if _conf_lev and int(_conf_lev) != int(leverage or 0):
+        print(f"[brain.py] ⚠️ {hype_token} leverage: requested {leverage}x, "
+              f"venue CONFIRMED {_conf_lev}x — recording {_conf_lev}")
+        leverage = int(_conf_lev)
     if not result.get("success"):
         print(f"[brain.py] ❌ mirror_open FAILED for {hype_token}: {result.get('message')}")
         return None   # ← NO DB write, signal stays alive for retry
@@ -1256,11 +1266,13 @@ def _close_trade_impl(trade_id, exit_price, pnl_usdt, notes, close_reason, skip_
             print(f"[close_trade] HL sync failed (non-fatal): {e}")
 
     # ── Fallback: signal-based PnL ─────────────────────────────────────────────
-    if pnl_usdt is not None:
-        # Manual override (BUG-028): honor explicit --pnl, skip price/HL math
+    if pnl_usdt is not None and hype_pnl_usdt is None:
+        # Caller estimate fills the gap ONLY when the venue had no data
+        # (2026-12-11 accuracy fix: the HL ground truth at 1246 was being
+        # overwritten here — the 74-row drift: the record's wish, not the
+        # venue's fact. Manual --pnl still wins when the venue is silent.)
         hype_pnl_usdt = float(pnl_usdt)
-        hype_pnl_pct = (hype_pnl_usdt / calc_notional * 100) if calc_notional else 0
-        print(f"[close_trade] manual PnL override — {token} pnl={hype_pnl_usdt:+.4f} ({hype_pnl_pct:+.2f}%)")
+        print(f"[close_trade] caller PnL (no venue data) — {token} pnl={hype_pnl_usdt:+.4f}")
     elif hype_pnl_usdt is None:
         # Use actual HL notional (calc_notional) when available for accurate sizing.
         # When hl_notional_usdt is set, it reflects what was actually sent to HL
@@ -1269,10 +1281,14 @@ def _close_trade_impl(trade_id, exit_price, pnl_usdt, notes, close_reason, skip_
         pnl_pct, hype_pnl_usdt, _ = compute_close_pnl(
             float(entry_price or 1), float(exit_price), direction, calc_notional, lev
         )
-        # pnl_pct from compute_close_pnl is leveraged (raw move × leverage).
-        # signed (positive for profit, negative for loss). For brain.py we store
-        # hype_pnl_usdt and derive hype_pnl_pct from it to stay consistent.
-        hype_pnl_pct = (hype_pnl_usdt / calc_notional * 100) if calc_notional else 0
+
+    # ONE pct definition for every branch (2026-12-11): the MARGIN return
+    # at the recorded leverage = venue pnl × lev / notional — matches the
+    # ab_results historical basis (the old per-branch lines wrote the
+    # unleveraged notional %, making the column mixed-basis).
+    if calc_notional:
+        hype_pnl_pct = (hype_pnl_usdt * float(lev or 0) / calc_notional * 100) \
+            if lev else (hype_pnl_usdt / calc_notional * 100)
 
     # Use HL exit price if available and > 0, else signal-provided exit price
     final_exit = hl_exit_price if hl_exit_price and hl_exit_price > 0 else exit_price
