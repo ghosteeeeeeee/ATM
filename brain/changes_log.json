@@ -6046,5 +6046,27 @@
     "after": "ship confirmed working; record gap flagged",
     "rationale": "Last-run change tracking mandate; #367 partial run detection",
     "impact": "Shadow telemetry confirmed live; orphan-run sentinel added as creative practice"
+  },
+  {
+    "timestamp": "2026-12-11T16:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Served eval-long-slope4h-chase-block NO-SHIP/CLOSED with 5-point threshold sweep (0.3/0.5/0.6/0.7/0.8) proving structural impossibility: winners-bar needs thr>=0.6, 7d-Fisher limb needs thr<=0.5",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "open, deadline 2026-12-12, default NO-SHIP at registered thr=0.3",
+    "after": "done, verdict NO-SHIP/CLOSED, sweep table attached, reopen only on CEO waiver of one limb",
+    "rationale": "No threshold satisfies both pre-registered limbs; shipping at any thr would violate one bar. Zero trading-constant change.",
+    "impact": "closes the largest identified 30d loss-bucket question (-5.95/30d) without shipping an uncertifiable gate"
+  },
+  {
+    "timestamp": "2026-12-11T16:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Refreshed contrarian_outcome_join (16:30:56Z) and floor_admit_outcome_join (16:41Z) per mandate; shadow_trader --report re-run (16:31-16:38Z)",
+    "type": "creative",
+    "file": "data/contrarian_outcome_join.json + data/floor_admit_outcome_join.json",
+    "before": "floor join 8h stale (08:35Z), both have NO systemd producer",
+    "after": "both fresh; contrarian flip 47.7% n=5351 DO-NOT; floor 30d same-sign FAIL, route closed",
+    "rationale": "join mandate - stale join silently poisons flip numbers",
+    "impact": "shadow evidence base current; producer-timer gap re-flagged as missing implementation"
   }
 ]

@@ -14015,5 +14015,35 @@
     "category": "shadow ops",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-11T16:50:00Z",
+    "idea": "TWO-LIMB IMPOSSIBILITY SWEEP — before scheduling any re-read for a gate candidate whose pre-registered bars include BOTH a winners-bar AND a significance bar, sweep the tunable threshold once; if NO value satisfies all limbs, CLOSE the candidate instead of re-reading at the registered threshold.",
+    "rationale": "slope4h chase block would have re-read at 0.3 on 12-12, failed the winners-bar again, and sat open another cycle. One sweep found the structural conflict: winners-bar needs thr>=0.6, 7d-Fisher needs thr<=0.5.",
+    "expected_impact": "kills the re-read treadmill on 1-2 candidates/cycle; gives the CEO a Pareto table instead of a binary fail",
+    "category": "process",
+    "status": "shipped-inline",
+    "risk": "low",
+    "run": 370
+  },
+  {
+    "date": "2026-12-11T16:50:00Z",
+    "idea": "HL-FLOOR INERTNESS LIMB — before proposing ANY size_mult change, measure the share of the target cohort's fills already floored at HL_MIN notional; >50% = the size lever is structurally inert, proposal is a no-op.",
+    "rationale": "Killed my own 0.5x size-cut idea on the slope4h chase bucket this run: default size $11.10 vs HL_MIN $11.00 floors essentially every fill. #234 measured the same floor eating the winner-cell 1.25x at 69.5% floor-hit.",
+    "expected_impact": "prevents inert size proposals; forces proof that base size exceeds 2x HL_MIN first",
+    "category": "process",
+    "status": "suggested",
+    "risk": "low",
+    "run": 370
+  },
+  {
+    "date": "2026-12-11T16:50:00Z",
+    "idea": "GATE-VALUE SCREEN — report avg_pnl of blocked trades per gate alongside would_win; CONFLUENCE blocks 54% would-win at avg_pnl -0.11, would_win alone would falsely flag it as killing winners.",
+    "rationale": "shadow_trader --report already emits both columns; no standing KPI consumes avg_pnl. This run all 10 top gates are avg-negative = earning keep.",
+    "expected_impact": "stops false gate-blame alarms",
+    "category": "kpi",
+    "status": "suggested",
+    "risk": "low",
+    "run": 370
   }
 ]
