@@ -1256,8 +1256,17 @@ def _ladder_keeper(decision, summary):
                 return (((float(t) - price) if _s == 'long'
                          else (price - float(t))) / price * 100.0)
 
+            # the NEAREST rung is the near tier's claimant even when it
+            # drifts past 2% (the §17 re-level pulls it back when the
+            # spike freeze clears) — it must not masquerade as the
+            # medium (the 12-11 boundary case: the 47,750 long at
+            # +2.04% as the price slipped made the fill see coverage
+            # that didn't exist → no medium derive)
+            _near_id = (min(_cand, key=lambda o: _pct_of(
+                o['trigger_price'])) or {}).get('id') if _cand else None
+
             if any(_med_min <= _pct_of(o['trigger_price']) <= _med_max
-                   for o in _cand):
+                   and o.get('id') != _near_id for o in _cand):
                 continue   # the medium tier already covered this side
             _sgn = 1 if _side == 'long' else -1
             _lv = float((sd.get('4h') or {}).get(

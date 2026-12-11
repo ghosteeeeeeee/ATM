@@ -142,6 +142,35 @@ def main():
     print("D out-of-band / missing-4h: no arm ✓")
     ok += 1
 
+    # F) the boundary case (the live 12-11 find): the NEAR long drifts
+    #    past 2% as the price slips (+2.04%) — it is still the near
+    #    claimant and must NOT masquerade as the medium coverage
+    d4 = json.loads(json.dumps(DECISION))
+    d4["price"] = 46887.0                      # the live price that day
+    d4["structure_detail"]["4h"]["sh"] = 48824  # the live 4h ceiling
+    longs = [dict(o) for o in LONGS]
+    longs[0]["trigger_price"] = round(46887.0 * 1.0204)   # 47843 = +2.04%
+    _run_src = json.dumps({"orders": longs + SHORTS})
+    import tempfile as _tf, json as _json
+    hd = _tf.mkdtemp(prefix="medtier-f-")
+    _json.dump(_json.loads(_run_src), open(os.path.join(hd, "pending_orders.json"), "w"))
+    _json.dump({}, open(os.path.join(hd, "pending_orders_state.json"), "w"))
+    paths.HERMES_DATA = hd; auto_trader.HERMES_DATA = hd
+    auto_trader.DB.log_event = lambda lvl, msg: None
+    _orig = spike_state.spike_state
+    spike_state.spike_state = lambda coin: (None, "test")
+    try:
+        auto_trader._ladder_keeper(dict(d4), {})
+        cfg = _json.load(open(os.path.join(hd, "pending_orders.json")))
+    finally:
+        paths.HERMES_DATA = REAL_HD; auto_trader.HERMES_DATA = REAL_HD
+        spike_state.spike_state = _orig
+    meds_f = [o for o in cfg["orders"] if o["id"].startswith("btc-auto-ladder-med-long")]
+    assert len(meds_f) == 1, f"the drifted near must not count as medium: {meds_f}"
+    assert meds_f[0]["trigger_price"] == 48884, meds_f[0]["trigger_price"]
+    print(f"F drifted-near boundary: the medium still derives at {meds_f[0]['trigger_price']} ✓")
+    ok += 1
+
     # E) the real config untouched (the patch-leak guard)
     after = os.stat(real_cfg)
     assert (before.st_mtime, before.st_size) == (after.st_mtime, after.st_size), \
@@ -149,7 +178,7 @@ def main():
     print("E real config untouched ✓")
     ok += 1
 
-    print(f"MEDIUM-TIER FILL: ALL PASS ({ok}/5)")
+    print(f"MEDIUM-TIER FILL: ALL PASS ({ok}/6)")
 
 
 if __name__ == "__main__":
