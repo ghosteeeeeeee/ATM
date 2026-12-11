@@ -573,10 +573,14 @@ function drawTrendlines(ctx, x, y, c){
       // against today's price and fabricated present-tense gaps)
       // a CLOSED line ends at its break; an ACTIVE line ends at its
       // projection (last touch + 30 bars — the pine's projectBars) so a
-      // steep line's plunge never draws into the void
+      // steep line's plunge never draws into the void. g.end is an ISO
+      // string — Math.min(string, number) is NaN and made every closed
+      // line draw to the chart's right edge (the red lower 'floating in
+      // air'); parse it to epoch seconds first.
       const projEnd = fit.last_touch ? fit.last_touch + 30*((g.tf==='1m')?60:(g.tf==='5m')?300:900) : last;
-      const tEnd = g.end ? Math.min(g.end, last) : Math.min(last, projEnd);
-      if(tEnd <= fit.t0) return;
+      const endTs = g.end ? Date.parse(String(g.end).replace(' ','T')+'Z')/1000 : null;
+      const tEnd = endTs ? Math.min(endTs, last) : Math.min(last, projEnd);
+      if(!(tEnd > fit.t0)) return;
       let i0 = c.findIndex(b=>b.t>=fit.t0);
       // a t0 beyond the chart's last candle: the line starts outside the
       // visible window — draw NOTHING (i0<0 used to fall back to 0 = the
