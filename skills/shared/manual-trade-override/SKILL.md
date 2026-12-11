@@ -522,6 +522,40 @@ On the 64,500 replay the gates defer BOTH adds (the full loss
 avoided) where half-size would have kept half the loss plus the
 fees.
 
+### THE BREAK-RIDE RECIPE (the #17372 class — codified 2026-12-11)
+
+The fab short (48,362 → 47,303, +21.9% margin, +$0.50 net, 22.8h, the
+structure trail captured **66.3% of a 3.30% MFE**) and its same-level add
+(#17375) decompose into a replicable shape — read the `fc_*` fill stamps
+(B3) against it:
+
+1. **The structure break:** `fc_swing_lo < 0` — the entry sits BELOW the
+   prior 15m swing low (the fresh break; #17372: −1.06%). The break is
+   the entry's reason to exist.
+2. **Off the extreme, not AT it:** `fc_extreme` small-but-POSITIVE
+   (#17372: +0.53% — a shallow bounce off the low, the momentum still
+   live). `fc_extreme ≈ 0` (the entry AT the exact low) belongs to the
+   range-bottom class (#17344 — the 4h49m loser: MFE 0.57 vs MAE 1.77).
+3. **Mid-band RSI at entry** (the leg's START): #17372 rsi_14 = 52.7 —
+   neither the §16 suppressed wall nor the stretched top. The knife/floor
+   gates stay skipped on rung fills (`--prearmed`) — the rung's own
+   structure + trail govern.
+4. **The lifecycle discriminator (the range-vs-trend test):** the
+   executing-TF ADX(14) AT ENTRY — the winner **20.3**, its confirmed
+   add **41.6**, the range-loser **16.7**. Working hypothesis: the
+   break-ride pays when ADX15m ≥ ~20 (a trend with room) and wicks
+   below ~17 (the chop). n=3 — validate against the weekly `fc_*`
+   review before hard-coding any threshold.
+5. **The exit: the structure trail — unchanged, and here is why.** On
+   #17372 it captured 66.3% of the MFE (exit 47,303 off the 46,764.5
+   peak): **+260pts better than the 50%-giveback would have been**
+   (47,563), and it SURVIVED a 1.71% MAE (the bounce to 49,188) that
+   would have stopped out any BE-ratchet at entry — the round-2
+   retro-sim's exact kill, now confirmed live. No exit tuning needed.
+6. **The add:** same-direction, in-trend (the ADX 41.6 confirmation),
+   the same level — the add-to-winners doctrine riding the trend's own
+   confirmation, not the price's first poke.
+
 ## Related Skills
 
 - `signal-lab` — for testing signal logic
