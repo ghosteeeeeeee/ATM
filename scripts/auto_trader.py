@@ -1231,6 +1231,67 @@ def _ladder_keeper(decision, summary):
                              f"dynamic_sl:false. Trend-is-your-friend ride leg.")})
                 appended.append(('ladder_keeper_long', oid, f"long @ {trig} (1h major ceiling {sh1h:.0f}, SL {sl}, TP {tp})"))
 
+        # ── MEDIUM TIER FILL (CEO 2026-12-11: "there should always be
+        # at least 3 orders in each direction (near, medium, far)"): the
+        # reach rule above covers the NEAR (≤3·ATR1h), the down-leg
+        # chains and the November stack cover the FAR (>10%) — but a side
+        # can sit with a hole in the middle (the 12-11 audit: longs had
+        # near=1, medium=0, far=16 after the slide to 46.8k; the shorts
+        # filled organically because each leg down pushed the previous
+        # short out of reach). When a side's unfired rungs have NONE in
+        # the medium band, derive ONE at the 4h structure level when it
+        # sits in that band (no structure → no arm — the F-2 class).
+        try:
+            import hermes_constants as _hc19
+            _med_min = float(getattr(_hc19, 'BRACKET_MED_MIN_PCT', 2.0))
+            _med_max = float(getattr(_hc19, 'BRACKET_MED_MAX_PCT', 10.0))
+        except Exception:
+            _med_min, _med_max = 2.0, 10.0
+        for _side in ('long', 'short'):
+            _cand = [o for o in orders if o.get('coin') == 'BTC'
+                     and o.get('direction') == _side
+                     and o.get('trigger_price') and _unfired(o)]
+
+            def _pct_of(t, _s=_side):
+                return (((float(t) - price) if _s == 'long'
+                         else (price - float(t))) / price * 100.0)
+
+            if any(_med_min <= _pct_of(o['trigger_price']) <= _med_max
+                   for o in _cand):
+                continue   # the medium tier already covered this side
+            _sgn = 1 if _side == 'long' else -1
+            _lv = float((sd.get('4h') or {}).get(
+                'sh' if _side == 'long' else 'sl') or 0)
+            if not _lv or not atr1 or not atr15:
+                continue   # no 4h structure → no medium arm
+            trig = round(_lv + _sgn * 60)
+            if not (_med_min <= _pct_of(trig) <= _med_max):
+                continue   # the 4h level isn't a medium-tier level now
+            sl = round(_lv - _sgn * 0.60 * atr15)   # the reclaim (mirror
+            tp = round(trig + _sgn * 3.0 * atr1)    # of the near derives)
+            oid = f"btc-auto-ladder-med-{_side}-{int(time.time())}"
+            orders.append({
+                'id': oid, 'coin': 'BTC', 'direction': _side,
+                'trigger': ('above' if _side == 'long' else 'below'),
+                'trigger_price': trig,
+                'amount_usdt': round(11.1 * _side_mult(_side.upper()), 2),
+                'leverage': 10,
+                'sl': sl, 'target': tp, 'confidence': 60,
+                'serial': True, 'dynamic_sl': False,
+                'entry_style': 'retest',
+                'note': (f"Rule-13 MEDIUM-TIER fill ({time.strftime('%Y-%m-%d %H:%M')} "
+                         f"UTC): the {_side} side had no unfired rung in the "
+                         f"{_med_min:g}-{_med_max:g}% band (the CEO's ≥3-per-direction "
+                         f"tiers, 2026-12-11) — derived at the 4h major level "
+                         f"{_lv:.0f} ({'sh' if _side == 'long' else 'sl'}4h±60 → {trig}), "
+                         f"SL {sl} = the reclaim, TP {tp} = 3·ATR1h disaster depth "
+                         f"AT ARM TIME (structure-break-only exits — never moved). "
+                         f"serial + dynamic_sl:false.")
+                })
+            appended.append(('ladder_keeper_medium', oid,
+                             f"{_side} @ {trig} (4h level {_lv:.0f}, "
+                             f"SL {sl}, TP {tp})"))
+
         # TWIN SWEEP — exact-trigger duplicates removed before write
         # (see _twin_sweep_ids docstring; audit #298 root-cause fix).
         _rm = _twin_sweep_ids(orders, pstate, price)
