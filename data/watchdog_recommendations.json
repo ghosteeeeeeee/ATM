@@ -1,29 +1,41 @@
 {
-  "timestamp": "2026-12-11T21:43:36.135304+00:00",
-  "steers": [
-    {
-      "severity": "info",
-      "category": "regime",
-      "title": "BTC timeframes disagree \u2014 chop protocol",
-      "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
-      "auto_executable": false,
-      "id": "steer-001"
-    }
-  ],
+  "timestamp": "2026-12-11T23:43:37.631716+00:00",
+  "steers": [],
   "portfolio_health": "good",
   "regime": {
     "btc_15m": "LONG_BIAS",
-    "btc_4h": "SHORT_BIAS",
-    "continuum": "AT",
+    "btc_4h": "LONG_BIAS",
+    "continuum": "ABOVE",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "POS",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
+    "acceleration_state": "POSITIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.5,
-    "wyckoff_phase": "UNKNOWN",
-    "market_phase": "RECOVERY",
-    "trend_quality": "UP"
+    "linreg_alignment": 0.75,
+    "wyckoff_phase": "MARKUP",
+    "market_phase": "DECLINING",
+    "trend_quality": "STRONG_UP"
   },
-  "open_count": 0
+  "open_count": 1,
+  "deep_analysis": "1 open trade: BTC LONG 17385 (jup_yolo_mirrored), entry 46926 @ 23:34Z, now ~46943 (+0.04%), SL 46574 (-0.75%), TP 47864 (+1.98%, planned R:R 2.6). Entry meta_rsi 58.0 = center of LONG band. Thesis intact: BTC 1m above continuum EMA300 (46778) for 151+ min, 15m AND 4h both LONG_BIAS, wyckoff MARKUP, trend_quality STRONG_UP, linreg LEAN_BULL. Post-entry dip to 46861 (-0.14%) recovered within 7 min \u2014 no stress. If opening fresh today: yes, this trade is on the right side. SL distance = ~4.1x hourly ATR (0.18%) \u2014 appropriately loose for 5x, not a chop-tight stop. No BE/trail action yet (well under +2%).\n\nRegime conflict worth watching: the scanner says LONG_BIAS/STRONG_UP but the auto_trader scores (long +25 / short -45) read CHOP -> MANAGE_ONLY, market_phase=DECLINING, volume LOW, velocity SLOW. BTC 15m regime flipped 33x in 24h (p95 = unusually unstable); aggregate flipped 20x = normal standing state (p50). Treat all direction calls as condition-based, source-stated.\n\nPortfolio: 1 long / 0 short, unrealized ~0.00, 24h exposure 18.9%. Directional exposure correctly matches LONG_BIAS regime. No correlation cluster risk with a single position. 24h closes 7T 71% WR +$0.55 \u2014 healthy tape. 7d 110T 49% WR -$0.47 \u2014 flat.\n\nChop-bleed KPI (dollar share, measure = sum_loss(mfe<0.40)/sum_all_loss): 7d 90.3% (52 losers, NULL-mfe losers = 0 companions), 14d 90.6% (102 losers, 0 NULL), 30d 86.5% (218 losers, 0 NULL). All three windows sit ABOVE the 2026-10-25 baselines (84.1 / 85.6 / 80.6) but BELOW the >=92% entry-quality tripwire. Same-day arm rate 71.4% (7 closes) \u2014 companion reading only, not a forecast. Interpretation: entry quality is drifting worse; still an entry-owned problem, not exit-owned, but not yet at breach.\n\n14d exit cohorts reconfirm the doctrine: trail family 151T 86% WR +$11.35 (this is how we win) vs hard_max_loss 30T 0% -$4.11, atr_sl_hit 30T 0% -$4.85, manual_sl_hit 10T 0% -$1.12 (this is how we lose \u2014 chop entries that never armed).",
+  "regime_context": "Source-stated regime read (2026-12-11 23:45Z):\n- 15m scanner: BTC LONG_BIAS, aggregate LONG_BIAS (74 long / 5 short / 128 tokens). Flip rate: aggregate 20/24h (normal, p50), BTC 33/24h (>=26 = p95 unusually unstable).\n- 4h scanner: BTC LONG_BIAS.\n- Continuum 1m: price 46913 ABOVE EMA300 46778 (duration 151 min), zscore POS, velocity SLOW, acceleration POSITIVE, linreg LEAN_BULL, wyckoff MARKUP, trend_quality STRONG_UP \u2014 but market_phase DECLINING and volume_regime LOW.\n- Auto-trader state: regime CHOP, score long +25 / short -45, decision MANAGE_ONLY.\n\nNet: tape is a slow-grind LONG above EMA300 inside a choppy, low-volume session. Our lone BTC LONG is aligned with every long-horizon source. The CHOP/MANAGE_ONLY reading argues against adding positions aggressively, not against holding an aligned one. Condition for the LONG thesis: 1m holds above continuum EMA300; if 1m closes hold below EMA300 for 15-30m, the reclaim is broken and the thesis should be re-evaluated (do not restate as urgent if the condition reverses before execution).",
+  "pattern_alerts": "VERIFIED from PostgreSQL this cycle (all families checked for dead-signal status first \u2014 every one below still has live 7d traffic):\n\n1. pump-chain+ (LONG leg) \u2014 7d 21T 24% WR, -$0.89. Longest bleeding emitter in the book. V4/V5 LONG flags are False but the bare pump-chain+ leg still trades (V6 comments: bare pc+ trades EXTREME unaided; V6_PLUS=False, V5_SHORT=True). Winning side: the families' own EXTREME-regime shorts and the trail cohort \u2014 not longs chasing pumps at extended RSI. Action: brain-auditor referral to close the remaining bare pc+ LONG path or gate it; NOT watchdog-removable.\n\n2. r2v2-long3 \u2014 7d 7T 14% WR, -$0.70; 14d losers 8 rows, 7 of 8 at meta_rsi >= 58: PURR 74.3 (-0.22), GMT 75.0 (-0.13), XTEN 73.5 (-0.13), ENA 70.0 (-0.09), ACE 66.7 (-0.14), APE 58.8 (-0.03). We are buying blow-offs \u2014 LONG entries at RSI 70-75 in a LOW-volume tape. WINNING SIDE: longs at meta_rsi 45-60 (where our trail winners cluster) or SHORT the overbought blow-off. Why weren't we on it: the signal's entry path does not appear to be bounded by SIGNAL_FILTER_RSI_MAX=72 in practice (73-75 fills landed). Action: brain-auditor \u2014 verify the RSI ceiling wiring on r2v2-long3.\n\n3. warrior-sr-confirm+ \u2014 7d 4T 0% WR -$0.47; 14d 7T 1W (only GRASS +0.04) -$1.77. meta_rsi on all rows sits 42-55 (mid-band, not an RSI-extreme problem) \u2014 the S/R confirm itself is not confirming anything. Winning side: the break of those S/R levels (momentum continuation), not the confirm-candle fade. Action: brain-auditor \u2014 candidate disable review; still enabled with live traffic so flagged normally.\n\n4. POSITIVE: ai-trader-auto 7d 8T 63% WR +$1.33 \u2014 best family in the window. jup_yolo_mirrored 7d mixed (34T lifetime 64.7% but -$0.38 lifetime total \u2014 high WR, negative sum: payoff<1.0, the known hit-rate trap).\n\n5. Single 24h loser: IMX SHORT atr-trend- (-0.10, hard_max_loss, mfe 0.09 = never armed, entry meta_rsi 72.7). Correct-side short by RSI band but entered mid-chop with zero follow-through \u2014 same chop-entry failure mode as the hard_max_loss cohort. No new pattern; reinforces the trail-vs-chop doctrine.\n\nMeasured-refuted steer check: no mid-band/EMA300 compound steer re-issued this cycle (the 2026-10-25 refutation stands \u2014 blanket mid-band LONG block stays advisory-only).",
+  "agent_steers": [
+    {
+      "severity": "info",
+      "category": "regime",
+      "text": "BTC LONG 17385 aligned with all long-horizon sources (15m/4h LONG_BIAS, continuum ABOVE EMA300 151min, MARKUP/STRONG_UP). Hold. Re-test condition: if 1m closes hold BELOW continuum EMA300 (46778) for 15-30m, the reclaim broke \u2014 re-evaluate the thesis then; until that fires this steer is not urgent."
+    },
+    {
+      "severity": "warning",
+      "category": "health",
+      "text": "Chop-bleed dollar share elevated above baseline in every window but under tripwire: 7d 90.3% (52 losers, 0 NULL-mfe), 14d 90.6%, 30d 86.5% vs baselines 84.1/85.6/80.6; >=92% is the entry-quality breach line. Same-day arm 71.4% (7 closes, companion only). Stay on trail-family entries; no new chop entries while BTC 15m flip rate is 33/24h (p95 unstable) and auto_trader reads CHOP/MANAGE_ONLY."
+    },
+    {
+      "severity": "warning",
+      "category": "opportunity",
+      "text": "Brain-auditor referrals (live traffic, NOT dead signals): pump-chain+ bare LONG 7d 21T 24%WR -$0.89; r2v2-long3 7d 7T 14%WR -$0.70 with 7/8 losers at meta_rsi>=58 (verify SIGNAL_FILTER_RSI_MAX wiring \u2014 fills at 73-75); warrior-sr-confirm+ 7d 4T 0%WR 14d 7T -$1.77. Do not re-disable families already checked \u2014 all three verified still emitting."
+    }
+  ],
+  "agent_timestamp": "2026-12-11T23:49:16.190904+00:00"
 }
