@@ -348,6 +348,18 @@ function yRange(){
   if(rangeMode==='full'){
     rs.forEach(r=>{ [r.trig,r.sl,r.tp].forEach(v=>{ if(v){ lo=Math.min(lo,v); hi=Math.max(hi,v);} }); });
     if(DATA.price){ lo=Math.min(lo,DATA.price); hi=Math.max(hi,DATA.price); }
+  } else {
+    // auto (2026-12-11): the price-centric view PLUS the near/medium rung
+    // tiers (within 10% of the live price) — the old fit used only the
+    // candles and clipped the near short 77pts below the floor (the CEO
+    // saw "only fars"). Far rungs (>10%) stay out so the chart doesn't
+    // squash — the full-mode toggle still shows everything.
+    const px = DATA.price;
+    if (px) rs.forEach(r=>{
+      if (Math.abs(r.trig - px) / px <= 0.10) {
+        lo=Math.min(lo,r.trig); hi=Math.max(hi,r.trig);
+      }
+    });
   }
   const pad=(hi-lo)*0.08||100;
   return [lo-pad, hi+pad];
