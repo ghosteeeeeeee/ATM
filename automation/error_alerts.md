@@ -8411,3 +8411,6 @@
 
 ## Error Alerts — 2026-12-11 08:57 UTC
 - **[WARN]** (health_monitor): `disk`: disk 97% used (>= 85%)
+
+## Error Alerts — 2026-12-11 09:42 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum +N.N% — blocking TOK entries`
