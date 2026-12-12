@@ -8543,3 +8543,6 @@
 
 ## Error Alerts — 2026-12-12 06:58 UTC
 - **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 07:43 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: None, total_sz=None, notional_usdt=None, entry_price=None`
