@@ -8526,3 +8526,17 @@
 
 ## Error Alerts — 2026-12-12 04:58 UTC
 - **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 05:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 06:43 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   [brain.py] ❌ TOK rc=N: stderr_tail=[TOK-TOK] info_rate: waited N.1s total, retrying (throttled: N line/60s)`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Price must be divisible by tick size. asset=N | [TOK-TOK] info_rate: waited N.1s total, retrying (throttled: N line`
+- **REPEATED** (15x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: e, total_sz=None, notional_usdt=None, entry_price=None`
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Price must be divisible by tick size. asset=N | [TOK-TOK] info_rate: waited N.1s total, retrying (throttled: N line`
+- **REPEATED** (18x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Price must be divisible by tick size. asset=N`
+- **REPEATED** (11x): `Dec N N:N:N python3[TOK]: TS   TS   [brain.py] ❌ TOK rc=N: stderr_tail=(empty)`
+- **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS [TOK]   ⚠️ maker-miss release failed for N: TOK constraint failed: signals.combo_key`
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Price must be divisible by tick size. asset=N; claim released for retry`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): TOK TOK — TOK hard ceiling: N.N > N`
