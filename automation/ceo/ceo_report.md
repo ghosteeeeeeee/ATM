@@ -2585,3 +2585,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 12T +0.02 58.3% | 7d 117T -0.43 50.4%
 ### Findings: 0 open = flat correct (chop protocol, 15m/4h disagree). disk 92% WARN every hour; atr-trend- freq deviation 0/h (starvation, known). Rotation Q (day 12 mod 14 = accumulation): 86/88 fresh coins report Wyckoff accumulation — 3rd run flagging this saturation; classifier likely near-default. Control tower: 1 due ≤24h (amplify-prearm-deadline-20m-shadow, 12-13).
 ### Recommendation: disk cleanup before critical; deep run to sanity-check wyckoff phase classifier (saturation now confirmed 3 runs).
+
+## CEO Status — 20261212T153921Z
+### Health: pipeline=inactive (timer, last run exit 0 at 15:39Z — normal between ticks) guardian=active open_pos=3
+### Numbers: 24h 12T -0.11 50.0% | 7d 115T -1.86 48.7%
+### Findings: disk 92% (WARN repeated 4x/2h); pending_order_monitor SyntaxError logged 12:43Z; 1 decision item due ≤24h (amplify-prearm-20m, due 12-13). Proactive Q (day 12 mod 14 = accumulation coins): 15 coins in Wyckoff accumulation, fresh 15:40Z — top predictive: STX 57.6 / POL 57.5 / GMT 57.2, setups LONG on STX/POL/GMT/SUSHI/TRX/FIL/ENS/PONS.
+### Recommendation: investigate pending_order_monitor SyntaxError + reclaim disk (92%) before it trips the pipeline.
