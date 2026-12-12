@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-11T08:44:16Z",
+  "updated": "2026-12-12T00:40:56Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -3102,13 +3102,13 @@
       "created_at": "2026-11-26T21:05:00Z",
       "started": "2026-11-22",
       "owner": "brain_auditor #306 (gap-fill: registry had zero entries mentioning BE_ARM_PEAK_PCT)",
-      "deadline": "2026-12-13T00:00:00Z",
+      "deadline": "2026-12-26T00:00:00Z",
       "evidence": "Ship: commit 1de08caf 2026-11-22 23:45Z 'major-break redesign ... structure-only exits (CEO ruling 20261122T220223Z)'; auto_trader.py:92 _be_armed now needs peak >= BE_ARM_PEAK_PCT (0.025), code comment states REVERT = 0.004. MECHANISM (verified 2026-11-26): ALL 83 armed pending orders carry dynamic_sl:False, so manual_exit_manager.update_trail:197 early-returns and the mxm BE-lock+tiered trail is OFF on every structural leg (CEO-directed per live order note 'CEO 2026-11-12: mxm giveback-trail stands down for these structural legs' — NOT a bug); auto_trader._lag_stop (30-min) is the sole stop authority and its BE-cap is the ONLY profit-lock left. MEASURED: ai-trader 30d peak buckets => <0.40: 26 LOSS -2.21 / 2 WIN +0.06 | 0.40-2.5 (the BE gap): 18 LOSS -1.90 + 16 WIN +2.17 (gross +0.27, net -0.41) | >=2.5: 3 WIN +1.08. CF bracket if BE armed at 0.40 on the gap cohort ONLY: save 14/18 losers that crossed entry = +$1.70 ; cost 7/16 winners that dipped past entry (mae>0.10) = -$1.05 => NET ~ +$0.65/30d, peak-before-dip ordering NOT verified. POST-SHIP (open_time > 2026-11-22 23:45, 4 days): gap cohort n=6 = 4 LOSS -0.90 (all crossed entry, avg mae 1.49) + 2 WIN +0.16 (avg mae 0.02, would SURVIVE a 0.40 BE) => CF ~ +$0.75.",
       "threshold": "READ at day-7 (2026-11-29) and day-14 (2026-12-06). TRIGGER a revert review (BE_ARM_PEAK_PCT 0.025 -> 0.004, the code's own registered REVERT path) only if ALL: (i) gap-cohort n>=20 decided; (ii) CF net >= +$1.50 pnl_usdt (units guard, no fees in the CF, fees reported separately); (iii) 7d/14d same sign; (iv) fk<20% of gap-cohort winners (winners killed by the 0.40 BE). MONITOR-ONLY until n>=20 — today n=6 post-ship / n=34 all-window, both below the 20-trade bar.",
       "default_action": "NO CHANGE — monitor. Reverting a CEO 4-day-old ruling on n=6 would repeat the small-n pattern this prompt bans.",
       "created_by": "brain_auditor #306",
       "due": "2026-12-13T00:00:00Z",
-      "updated": "2026-12-05T17:02:26Z",
+      "updated": "2026-12-12T00:40:56Z",
       "day7_read_314": {
         "read_at": "2026-11-28T16:45:01Z",
         "read_by": "brain_auditor #314",
@@ -3118,7 +3118,7 @@
         "bar_i_n_ge_20": "FAIL (8<20) -> MONITOR-ONLY, no revert review",
         "verdict": "NO CHANGE — extend to day-14 (2026-12-06). n=8 < 20 gap-cohort bar; reverting a CEO 6-day-old ruling on n=8 repeats the small-n pattern."
       },
-      "notes": " | #314 day-7 early read 2026-11-28T16:45:01Z: n=8<20 -> MONITOR, deadline moved to day-14 12-06.",
+      "notes": " | #314 day-7 early read 2026-11-28T16:45:01Z: n=8<20 -> MONITOR, deadline moved to day-14 12-06. | #372 2026-12-12T00:40:56Z: n=14<20 MONITOR, next read 12-26.",
       "day14_read_346": {
         "read_at": "2026-12-05T17:02:26Z",
         "read_by": "brain_auditor #346",
@@ -3128,6 +3128,16 @@
         "bar_i_n_ge_20": "FAIL (11<20) -> MONITOR-ONLY, no revert review",
         "verdict": "NO CHANGE — extend. Gap cohort grew 8 (#314 day-7) -> 11 in 7d (~0.43/day); n=20 projected ~12-24. Next read 12-13.",
         "note": "trailing-11: 8 LOSS -0.90? breakdown: 9 LOSS -1.05 + 2 WIN +0.16 (mfe-grep rows) — all crossed-entry losers dominate; CF bracket still unverifiable at n=11."
+      },
+      "read_372": {
+        "read_at": "2026-12-12T00:40:56Z",
+        "read_by": "brain_auditor #372",
+        "post_ship_gap_n": 14,
+        "post_ship_gap_wins": 4,
+        "post_ship_gap_net": -0.79,
+        "method": "ai-trader-scoped (signal LIKE ai-trader%): mfe_pct in [0.40,2.5) and open_time > 2026-11-22 23:45Z. peak_price column still 0-populated; mfe_pct is the favorable-peak measure.",
+        "bar_i_n_ge_20": "FAIL (14<20) -> MONITOR-ONLY, no revert review",
+        "verdict": "NO CHANGE — extend. Cohort 11 (#346 day-14, 12-05) -> 14 (#372, 12-12) = +3 in 7d (~0.43/day); n=20 projected ~12-26. 10 LOSS -1.01 / 4 WIN +0.22 = crossed-entry losers still dominate; CF bracket (peak-before-dip ordering) still unverifiable at n=14."
       }
     },
     {
@@ -3804,13 +3814,35 @@
     {
       "id": "atr-trend-exit-flip-review",
       "kind": "eval",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-12-05T17:02:26Z",
       "created_by": "brain_auditor #346",
       "deadline": "2026-12-13T00:00:00Z",
       "desc": "ATR_TREND_EXIT_TRIAL_ENABLED False->True pre-auth follow-up (CEO checkpoint 20261119T225832Z). 12-06 reckoning shipped SCOPED KEEP (HIGH/EXTREME blocked) — exit flip deferred (one-variable rule).",
       "threshold": "Flip only if ALL: (a) ride_it-vs-pm_trail edge holds on post-11-19 rows RE-SCOPED to NORMAL/FLAT-admitted cohort (tonight: full-pop n=1583 +0.080pp t=2.00 HOLDS, halves +0.040/+0.120 — but scoped cohort not yet isolated); (b) bug_hunter ON-path verification PASS; (c) T notified (kanban #346 packet = notification). Default: NO FLIP.",
-      "evidence": "constants:4875 pre-auth text; tonight condition (a) full-pop verified; scoped-cohort re-measure + bug_hunter owed."
+      "evidence": "constants:4875 pre-auth text; tonight condition (a) full-pop verified; scoped-cohort re-measure + bug_hunter owed.",
+      "adjudicated_at": "2026-12-12T00:40:56Z",
+      "adjudicated_by": "brain_auditor #372",
+      "verdict": "NO FLIP — condition (a) REFUTED on the scoped cohort",
+      "read_372": {
+        "read_at": "2026-12-12T00:40:56Z",
+        "method": "shadow_trades.db complete-case paired exit-engine diff (exit_ride_it_json - exit_pm_trail_json), source LIKE atr-trend%, created_at > 2026-11-19, scoped to context.vol_regime in (NORMAL,FLAT) = the 12-06 SCOPED-KEEP admitted cohort. GROSS pct basis, same units both sides (units guard).",
+        "scoped_n": 758,
+        "pm_trail_mean_pp": -0.0385,
+        "pm_trail_wr": 74.3,
+        "ride_it_mean_pp": -0.125,
+        "ride_it_wr": 50.8,
+        "paired_diff_pp": -0.0866,
+        "paired_t": -1.91,
+        "halves": "half1 -0.0952 / half2 -0.0779 = SAME-SIGN NEGATIVE",
+        "condition_a": "FAIL — ride_it is WORSE than live pm_trail in the surviving NORMAL/FLAT cohort",
+        "condition_b": "bug_hunter ON-path verification not run (moot given (a) FAIL)",
+        "condition_c": "T notified via kanban #346 packet",
+        "by_regime_note": "diff is POSITIVE only where we do NOT trade: HIGH +0.0821 (n=979, t=1.81) and EXTREME +0.0316 (n=437); NORMAL -0.0651 (n=692), FLAT -0.3120 (n=66, t=-3.47). The 12-06 entry scope (HIGH/EXTREME blocked) leaves exactly the cohort where ride_it underperforms.",
+        "reference_full_pop": "+0.0131pp t=+0.39 n=2174 — the recorded +0.080pp t=2.00 (n=1583) does NOT reproduce at n=2174; disclosed, not used as a pass.",
+        "default_action_honored": "NO CHANGE — ATR_TREND_EXIT_TRIAL_ENABLED stays False"
+      },
+      "notes": " | #372 2026-12-12T00:40:56Z: NO FLIP adjudicated at 12-13 deadline — scoped NORMAL/FLAT paired diff -0.0866pp t=-1.91 same-sign negative (n=758)."
     },
     {
       "id": "amplify-jup-normal-long-cell-remeasure",
@@ -4152,6 +4184,6 @@
       "risk": "low (watch only, no behavior)"
     }
   ],
-  "updated_at": "2026-12-11T16:49:58Z",
-  "updated_by": "brain_auditor #370"
+  "updated_at": "2026-12-12T00:40:56Z",
+  "updated_by": "brain_auditor #372"
 }

@@ -14075,5 +14075,32 @@
     "status": "suggested",
     "risk": "low",
     "run": 371
+  },
+  {
+    "date": "2026-12-12T00:43:27Z",
+    "idea": "vol_regime-split paired engine diff as a mandatory limb on every exit-engine flip disposition",
+    "rationale": "atr-trend-exit-flip condition (a) passed pooled (+0.080pp t=2.00 recorded, n=1583) but REFUTES on the scoped NORMAL/FLAT cohort that actually trades: paired ride_it-pm_trail -0.0866pp t=-1.91, halves same-sign negative, n=758. Pooled is positive only because HIGH/EXTREME (blocked by the 12-06 entry scope) carry the edge.",
+    "expected_impact": "prevents wrong-cohort exit-engine ships",
+    "category": "measurement hygiene",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-12T00:43:27Z",
+    "idea": "Ledger note: atr-trend- ride_it has a POSITIVE prior in exactly the regimes the entry scope blocks (HIGH +0.0821pp n=979 t=1.81, EXTREME +0.0316pp n=437)",
+    "rationale": "entry scope and exit engine are coupled — we killed the regimes where ride_it wins and kept the ones where it loses. Recorded so a future scope relaxation does not inherit a stale 'ride_it loses' label.",
+    "expected_impact": "avoids a stale-label error",
+    "category": "ledger",
+    "status": "recorded",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-12T00:43:27Z",
+    "idea": "Measure same-signal concurrent-cluster outcomes before proposing a per-signal position cap",
+    "rationale": "3 btc-pump-rider+ LONGs opened within 13 min tonight (GOAT/INJ/NEO) = watchdog steer-001. No MAX_CONCURRENT_PER_SIGNAL exists (only global DailyFillCap=15/24h). Prior art [Spec and backtest ATR-60 momentum signal 2026-11-06] on event-window overlap. n>=20 cluster events needed before any config change.",
+    "expected_impact": "unknown until measured",
+    "category": "risk",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

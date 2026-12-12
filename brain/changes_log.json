@@ -6068,5 +6068,27 @@
     "after": "both fresh; contrarian flip 47.7% n=5351 DO-NOT; floor 30d same-sign FAIL, route closed",
     "rationale": "join mandate - stale join silently poisons flip numbers",
     "impact": "shadow evidence base current; producer-timer gap re-flagged as missing implementation"
+  },
+  {
+    "timestamp": "2026-12-12T00:43:27Z",
+    "agent": "brain_auditor",
+    "change": "ADJUDICATED atr-trend-exit-flip-review NO FLIP at 12-13 deadline — scoped NORMAL/FLAT paired ride_it-pm_trail = -0.0866pp t=-1.91, halves same-sign negative (n=758, shadow_trades.db, gross pct, same-units)",
+    "type": "disposition",
+    "file": "data/shadow_disposition.json",
+    "before": "open, condition (a) owed a scoped-cohort re-measure",
+    "after": "done, verdict NO FLIP, ATR_TREND_EXIT_TRIAL_ENABLED stays False",
+    "rationale": "ride_it underperforms live pm_trail in exactly the cohort the 12-06 entry scope admits; pooled +0.0131pp t=0.39 does not reproduce the recorded +0.080 t=2.00 either",
+    "impact": "no live behavior change; one flip candidate closed with measurement"
+  },
+  {
+    "timestamp": "2026-12-12T00:43:27Z",
+    "agent": "brain_auditor",
+    "change": "EXTENDED be-arm-peak-structural-read to 12-26 — post-ship ai-trader gap cohort n=14 < 20 bar (was 11 at #346), 10 LOSS -1.01 / 4 WIN +0.22, MONITOR-ONLY",
+    "type": "disposition",
+    "file": "data/shadow_disposition.json",
+    "before": "deadline 12-13, n=11",
+    "after": "deadline 12-26, n=14, next read projected at n=20 ~12-26",
+    "rationale": "bar (i) n>=20 unmet; reverting a CEO ruling on n=14 repeats the banned small-n pattern",
+    "impact": "no live behavior change"
   }
 ]
