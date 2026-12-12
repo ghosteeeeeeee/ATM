@@ -441,7 +441,7 @@ def _line_entry(pts, atr15, side, now_ts, primary='touch'):
 # window's extrapolation was evaluated against today's price and
 # fabricated present-tense gaps/statuses). Colors = the generation slots.
 GEN_PATH = os.path.join(HERMES_DATA, 'trendline_generations.json')
-COLOR_SLOTS = ['#ffa726', '#42a5f5', '#ef5350', '#66bb6a', '#ab47bc']  # orange, blue, red, green, purple
+COLOR_SLOTS = ['#ffa726', '#42a5f5', '#ef5350', '#66bb6a', '#ab47bc', '#26c6da']  # orange, blue, red, green, purple, cyan
 
 
 def _bootstrap_generations():
@@ -707,6 +707,12 @@ def close_generation(gen_id, break_ts):
     iso = time.strftime('%Y-%m-%d %H:%M', time.gmtime(int(break_ts)))
     g['end'] = iso
     new_id = max(int(x.get('id', 0)) for x in gens) + 1
+    if TF_MIN.get(g.get('tf') or '15m', 15) < 5:
+        # a MICRO pair (the 1m) closes WITHOUT spawning: its successor
+        # would be another micro trend (the endless gen6+ spam the CEO
+        # saw); the >=5m chains are the 'bigger ones' we keep tracking
+        save_generations(gens)
+        return None
     succ = {'id': new_id, 'tf': g.get('tf'), 'parent': gen_id, 'end': None,
             'label': f'gen {new_id}',
             'top': {'t0': iso, 't1': None, 'primary': 'two_point',
