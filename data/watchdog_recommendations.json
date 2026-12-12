@@ -1,29 +1,21 @@
 {
-  "timestamp": "2026-12-12T14:46:14.375312+00:00",
+  "timestamp": "2026-12-12T15:16:14.397952+00:00",
   "steers": [
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: NEAR + DOGE",
-      "detail": "Both opened within 2 minutes. Correlation risk.",
-      "auto_executable": false,
-      "id": "steer-001"
-    },
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: NEAR + WLD",
-      "detail": "Both opened within 8 minutes. Correlation risk.",
-      "auto_executable": false,
-      "id": "steer-002"
-    },
     {
       "severity": "warning",
       "category": "cluster",
       "title": "Trade cluster: DOGE + WLD",
       "detail": "Both opened within 6 minutes. Correlation risk.",
       "auto_executable": false,
-      "id": "steer-003"
+      "id": "steer-001"
+    },
+    {
+      "severity": "warning",
+      "category": "cluster",
+      "title": "Trade cluster: WLD + SOL",
+      "detail": "Both opened within 24 minutes. Correlation risk.",
+      "auto_executable": false,
+      "id": "steer-002"
     },
     {
       "severity": "warning",
@@ -31,15 +23,15 @@
       "title": "Portfolio heavily long (3 trades)",
       "detail": "3 long positions. One BTC dump hits all of them.",
       "auto_executable": false,
-      "id": "steer-004"
+      "id": "steer-003"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Signal 'btc-pump-rider+' losing streak: 3 consecutive losses",
-      "detail": "Net -0.08 USDT over last 20 trades (window losses: -0.22). MONITOR, not disable \u2014 windows green: 7d +0.13 (n=41, WR 63%), 14d +0.52 (n=64). Last-N window absorbed an old losing cluster.",
+      "title": "Signal 'btc-pump-rider+' losing streak: 4 consecutive losses",
+      "detail": "Net -0.18 USDT over last 20 trades (window losses: -0.32). MONITOR, not disable \u2014 windows green: 7d +0.03 (n=42, WR 62%), 14d +0.42 (n=65). Last-N window absorbed an old losing cluster.",
       "auto_executable": false,
-      "id": "steer-005"
+      "id": "steer-004"
     }
   ],
   "portfolio_health": "warning",
@@ -48,33 +40,46 @@
     "btc_4h": "LONG_BIAS",
     "continuum": "ABOVE",
     "volatility": "LOW",
-    "zscore_tier": "STRONG_POS",
+    "zscore_tier": "POS",
     "velocity_state": "SLOW",
     "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 1.0,
+    "linreg_alignment": 0.5,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "CALM",
+    "market_phase": "DECLINING",
     "trend_quality": "STRONG_UP"
   },
   "open_count": 3,
-  "deep_analysis": "BTC at 48053 holds ABOVE EMA300 (47793) for 228m, trend_quality STRONG_UP, aggregate 63L/6S/60N LONG_BIAS \u2014 the 3 open LONGs (NEAR/DOGE/WLD, all btc-pump-rider+, opened 14:25-14:33Z, meta_rsi 52-60 center band) are on the right side of the tape. None is up 2% (no BE action yet), none open 8h+. NEAR is the laggard: its own 15m regime is NEUTRAL/ranging (-0.24%/16c) while DOGE/WLD are LONG_BIAS; entry thesis intact (meta_rsi 56.3), no action, age=0 cycles. Conflicting sources to note: regime_5m says LONG_BIAS, auto_trader says CHOP (BRACKET, long 45/short -25) with volume LOW + acceleration NEGATIVE \u2014 mixed tape, direction steers must re-test conditions next cycle.\n\nThe real problem is entry quality, not exits. Last 24h: 4 closes, ALL longs, ALL never armed (mfe <= 0.40: PONS -0.03, ME 0.21, NEO 0.23, GOAT 0.40 borderline) \u2014 the chop-bleed class. Chop-bleed dollar share (gross loss from never-armed entries): 7d 90.6% (54 losers, 0 NULL mfe_pct), 14d 90.5% (102), 30d 86.9% (219) vs 2026-10-25 baseline 84.1/85.6/80.6 \u2014 rising toward the >=92% entry-quality tripwire but not over it; today's arm rate 55.6% (5/9) is the companion reading. At 90.6% the bleed is nearly all never-armed entries \u2192 ownership is entry gates, not trail/exit tweaks.\n\nRecent winners show the correct side: ENA +5.15% (bb-squeeze+, meta_rsi 64.3), XPL +2.96%, SOL +2.58% (entered meta_rsi 24.1 oversold), BTC ai-trader-auto SHORTs +0.24 each at 40x. The pattern: we win catching oversold LONGs and shorting strength; we lose longing mid/upper-band dips that never arm.",
-  "regime_context": "Sources disagree \u2014 quote both: regime_5m (14:45Z) aggregate LONG_BIAS 63L/6S/60N, BTC 15m LONG_BIAS, BTC 4h LONG_BIAS; continuum BTC ema300_position ABOVE (228 consecutive minutes), linreg BULL, zscore STRONG_POS, trend_quality STRONG_UP; but volume_regime LOW, velocity SLOW, acceleration NEGATIVE, market_phase CALM; auto_trader labels regime CHOP (BRACKET). Flip rates last 24h: aggregate 15 flips, BTC 15m 22 flips (n=96; p50~19-20, p95=26 \u2014 both normal, not unusual; last dump both LONG_BIAS at 14:45Z). Direction-flavored steers: LONG alignment holds while 1m closes hold above EMA300 47793; re-test next cycle, retract if 1m closes hold below it 15-30m.",
-  "pattern_alerts": "VERIFIED in PostgreSQL at write time (meta_rsi from _signal_metadata, never entry_rsi_14):\n\n1) LONG meta_rsi 70+ is the wrong side \u2014 7d 10T -$0.63 WR 30.0%, 14d 14T -$0.57 WR 35.7%. Winning side: SHORT at 70+ is 14d 18T +$1.03 WR 77.8% (7d 5T +$0.26 WR 80%). We keep longing overbought while the profitable side is shorting it. WARNING-class for brain_auditor: entry-direction rule at the top RSI band, NOT a blanket block (mid-band 45-64 block is measured-refuted \u2014 do not re-issue).\n\n2) Oversold LONG works, oversold SHORT does not \u2014 LONG meta_rsi <35: 14d 18T +$0.35 WR 66.7% (7d 8T +$0.13 WR 75%). SHORT <35: 14d 2T -$0.48 WR 0%. Philosophy confirmed by data: every dump is a LONG opportunity; never short into oversold.\n\n3) warrior-sr-confirm+ (ENABLED=True, live traffic \u2014 last fill today 10:49Z): 7d 5T -$0.61 WR 0%, 14d 8T -$1.91 WR 12.5%, 30d 12T -$2.01 WR 25%. Both windows net <=0, all losses never-armed LONGs (mfe <=0.19) at meta_rsi 43-55. Guard #374 satisfied (7d+14d both <=0) \u2192 brain_auditor disable evaluation warranted. Small n \u2014 quote it.\n\n4) pump-chain+ long path (pump_flow_signal.py, PUMP_FLOW_ENABLED=True): 7d 21T -$0.89 WR 23.8% (n>=15, WR<50%), 14d 44T -$0.83, 30d 60T -$0.68 \u2014 all windows <=0. Last fill 2026-12-08 (no fills 4d \u2014 traffic lapsed, flag still live). Guard #374 satisfied \u2192 brain_auditor disable/regime-gate evaluation. Note V4/V5 are already False; the live emitter is PUMP_FLOW.\n\n5) Already-dead / no-action (dead-signal + dead-flag checks): volume-buildup 0 trades in 7d (last 2026-12-04, PLUS already False 2026-10-14) \u2014 stale window, NO action. ai-trader-auto-hedge 0 trades in 7d, HEDGE_MODE='off' since spec \u2014 disabled by design, NO action. jup-liq 14d 2T n too small. atr-trend- 14d 14T -$0.11 WR 64.3% \u2014 marginal, monitor only. btc-pump-rider+ windows green (7d 41T +$0.13 WR 63.4%, 14d 64T +$0.52 WR 65.6%) \u2014 steer-005 MONITOR stands, no disable.",
-  "recommendations": [
-    "brain_auditor: evaluate disabling warrior-sr-confirm+ (7d 5T -$0.61 0%WR, 14d 8T -$1.91 12.5%WR, both <=0, live traffic today, all never-armed LONGs)",
-    "brain_auditor: evaluate disabling or regime-gating pump-chain+ long (7d 21T -$0.89 23.8%WR, 14d 44T -$0.83, 30d 60T -$0.68; PUMP_FLOW_ENABLED is the live flag; last fill Dec 8)",
-    "Entry-quality push, not exit tweaks: chop-bleed dollar share 7d 90.6% (54 losers, 0 NULL) approaching >=92% tripwire; 30d 86.9% vs 80.6% baseline \u2014 filter entries that never reach +0.40% arm",
-    "Keep LONG meta_rsi >=70 entries out of the book (7d -$0.63 30%WR) \u2014 the profitable cell is SHORT 70+ (+$1.03 14d, 77.8%WR); do NOT block mid-band 45-64 (measured-refuted)",
-    "No action on the 3 open longs: regime-aligned, center-band RSI, none at 2%/8h thresholds; NEAR is the laggard (15m NEUTRAL) \u2014 re-check if 1m closes hold below BTC EMA300 47793 for 15-30m",
-    "AI trader pick LDO LONG written watchlist-only (AI_TRADER_ENABLED=False \u2014 will NOT execute)"
+  "deep_analysis": "Portfolio is directionally correct but entering in chop. 3 open LONGs (SOL/WLD/DOGE) sit in a confirmed LONG_BIAS tape (BTC 15m+4h LONG_BIAS, continuum ABOVE, BTC above EMA300 for ~288m), so the side is right \u2014 but all 3 coins trade ATR ~0.20-0.21%/1h with volume LOW and velocity SLOW. That is the never-arm profile: 7d hard_max_loss exits are 17/17 (100%) never reached +0.40% MFE, and chop-bleed dollar share is 90.7% 7d / 90.6% 14d (0/55 and 0/103 NULL mfe) vs the 84-86% baseline \u2014 below the \u226592% entry-quality tripwire but elevated. Same-day arm rate 50% (n=12).\n\nNo open trade is up 2%+ (max +0.06%) so no breakeven/trail recommendations are due yet; none open >1h so no staleness flags. R:R at open is healthy (SOL 2.00, WLD 2.99, DOGE 3.15). SL distances 0.75-0.96% are consistent with current ATR.\n\nLast-24h closed: 5 LONG losses, all never-trailed (NEAR/PONS/GOAT/ME/NEO). No opposite-direction trade on the same coin within 4h \u2014 the winning side was simply not taking these chop entries. NEO entered LONG at meta_rsi 28.6 and ME at 36.1 (knife-catch oversold longs); GOAT exited UNIVERSAL_MAX_HOLD at mfe 0.395 \u2014 0.005 short of the trail arm, the arm-gap class again. 7d LONG by meta_rsi: <35 +$0.13/75%WR (8T), 35-45 -$0.31/40% (20T), 45-65 -$0.61/54% (57T), 65+ -$0.93/30% (20T) \u2014 the 65+ cell is the bleed, not the mid-band.\n\nCorrelation risk is real (3 longs, 1 BTC dump hits all) but acceptable while regime holds LONG_BIAS; aggregate flips 15/24h, BTC flips 22/24h \u2014 both normal band (p50 ~19-20), not a churn anomaly. Opportunity cost: DYM/TNSR/WLFI/ALT ripping with ATR 1.2-4.7% while we sit in 0.2% ATR chop names \u2014 capital is deployed but not in the movers.",
+  "agent_timestamp": "2026-12-12T15:22:55.051314+00:00",
+  "regime_context": "LONG_BIAS (aggregate 66L/8S/53N; BTC 15m LONG_BIAS, BTC 4h LONG_BIAS). Continuum ABOVE, zscore POS, trend_quality STRONG_UP, volatility LOW, volume LOW, velocity SLOW, acceleration NEGATIVE. BTC ~48100 holding above EMA300 ~47845 for ~288 consecutive 1m candles, linreg LEAN_BULL. Market phase labels conflict (regime_summary DECLINING vs continuum RECOVERY/CALM) \u2014 treat price structure (ABOVE EMA300, STRONG_UP) as truth over the phase label. Direction source stated explicitly: regime_summary.btc_15m LONG_BIAS and continuum ABOVE agree; auto_trader scorecard says CHOP (score long 25 / short -45, decision BRACKET) \u2014 mixed tape, trend up but not expanding. Alignment: our 3 LONGs match the regime; do not add SHORTs while BTC 1m holds above EMA300. Flip context: aggregate 15/24h, BTC 22/24h (normal, not p95\u226526).",
+  "pattern_alerts": "VERIFIED (PostgreSQL, queried this cycle):\n\n1. warrior-sr-confirm+ \u2014 STILL ENABLED (hermes_constants.py:6121 True). 7d: n=5 net=-$0.61 WR=0.0%. 14d: n=8 net=-$1.91 WR=12.5%. Both windows net \u22640 \u2192 qualifies for disable/tune consideration under #374. Worst signal in the book by avg PnL (-$0.24/trade). Winning side: not taking S/R-confirm entries in LOW-vol tape; the pattern needs volume expansion that isn't here. PONS loss yesterday was stale_exit at meta_rsi 45.6, mfe never positive.\n\n2. pump-chain family \u2014 still emitting traffic. 7d: n=21 net=-$0.89 WR=23.8%. 14d: n=44 net=-$0.83 WR=36.4%. Both windows net \u22640. V4/V5 LONG already killed (NEVER_REENABLE); residual traffic is V5_SHORT + V6 paths + combos. Winning side: these are chase entries after the move \u2014 the pump already happened. Route to brain-auditor for residual-leg review, not a new kill (V4/V5 kills already shipped \u2014 dead-signal check: do not re-propose).\n\n3. r2v2-long3 \u2014 7d: n=8 net=-$0.51 WR=25.0%. 14d: n=13 net=-$0.40 WR=38.5%. Both \u22640. Per constants line 1202, NORMAL cell already dropped 2026-11-28 (dead cell n=0); fires only in EXTREME now. EXTREME-only 15T -0.78/30d noted in code. Brain-auditor territory, not a new finding.\n\n4. btc-pump-rider+ \u2014 NOT a loss signal. 7d: n=42 net=+$0.03 WR=61.9%. 14d: n=65 net=+$0.42 WR=64.6%. Steer-004 (MONITOR, not disable) is correct \u2014 last-N window absorbed an old cluster. The 4-consecutive-loss streak is arm-gap class (mfe 0.21/0.23/0.40 never armed), not signal defect. Do NOT disable.\n\n5. arm-gap class (cross-cutting): GOAT #17387 closed at mfe 0.395 \u2014 0.005 under the +0.40 trail arm. 7d hard_max_loss 17/17 never trailed. The bleed is entries that never reach arm, not exits that give back. Chop-bleed dollar share 90.7% 7d (baseline 84.1%) \u2014 elevated but under \u226592% tripwire. Entry-quality ownership, not exit tweaks.\n\n6. oversold LONG knife-catch: NEO meta_rsi 28.6 and ME 36.1 both LONG losers in 24h. 7d <35 band is actually +$0.13/75%WR (n=8) \u2014 the two losses do not a pattern make; n too small. No steer. Monitor only.\n\nDead-signal checks done: volume-buildup+ LONG killed 2026-10-14 (7d n=0 \u2014 stale, NO action); ai-trader-auto-hedge 7d n=0 (no live traffic). Measured-refuted mid-band-EMA300 block steer NOT re-issued.",
+  "additional_steers": [
+    {
+      "severity": "warning",
+      "category": "cluster",
+      "title": "3 LONGs all in 0.2% ATR chop \u2014 never-arm profile",
+      "detail": "SOL/WLD/DOGE ATR%1h = 0.21/0.20/0.21 with volume LOW. 7d hard_max_loss 17/17 never trailed. Hold while BTC 1m holds above EMA300 (~47845); exit thesis if 1m closes hold below EMA300 for 15-30m. age=0 cycles",
+      "auto_executable": false
+    },
+    {
+      "severity": "info",
+      "category": "opportunity",
+      "title": "Hot ATR names not held: DYM 4.65%, TNSR 2.37%, WLFI 1.54%",
+      "detail": "1h ATR leaders while book sits in 0.2% ATR. 3/6 slots open. WLFI previously blocked RR Engine 0.65<0.7 \u2014 recheck precheck before any pick. No action required this cycle (last ai-trader pick 25min ago, within 45min cooldown).",
+      "auto_executable": false
+    },
+    {
+      "severity": "warning",
+      "category": "health",
+      "title": "warrior-sr-confirm+ 7d 0%WR / 14d 12.5%WR \u2014 both windows net \u22640",
+      "detail": "7d n=5 -$0.61, 14d n=8 -$1.91, still ENABLED. Qualifies for brain-auditor disable/tune review per #374. Not auto-executed.",
+      "auto_executable": false
+    }
   ],
   "ai_trader_pick": {
-    "coin": "LDO",
-    "direction": "LONG",
-    "rsi_at_pick": 43.1,
-    "note": "watchlist only \u2014 AI_TRADER_ENABLED=False, will NOT execute",
-    "precheck": "PASS all gates (ATR 0.68%, vol 0.31%, fresh 2min, lists clean, BTC gates clear, R:R 0.78 grade D penalty applied)"
-  },
-  "agent_timestamp": "2026-12-12T14:54:14.309612+00:00"
+    "fired": false,
+    "reason": "Cooldown \u2014 last pick LDO LONG at 14:54Z, age 25min < 45min. AI_TRADER_ENABLED=False (watchlist-only regardless). Next eligible cycle ~15:39Z.",
+    "note": "Slots open: 3/6. Candidates for next cycle if cooldown clears: run ai_trader_precheck on high-ATR regime-aligned names (MNT/SKY/POL LONG bias, conf>75 in regime_5m), avoid RSI 45-55 death zone and LOSERS/PENALTY lists."
+  }
 }
