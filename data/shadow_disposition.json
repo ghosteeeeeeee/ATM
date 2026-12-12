@@ -4182,8 +4182,45 @@
         ]
       ],
       "risk": "low (watch only, no behavior)"
+    },
+    {
+      "id": "amplify-atr-trend-plus-normal-long-early",
+      "kind": "amplify",
+      "proposal_type": "(b/c) EARLY winner-cell watch + blocked-clone-hunt seed — atr-trend+|NORMAL|LONG",
+      "status": "open",
+      "created_at": "2026-12-12T04:58:28Z",
+      "created_by": "brain_auditor #373 AMPLIFY emit",
+      "deadline": "2026-12-19T00:00:00Z",
+      "default": "NO CHANGE - EARLY label (n=9 < 10 cell bar / < 20 signal bar); measurement only, no size mult, no gate change",
+      "why_now": "Only 30d n>=5 net>0 cell with NO existing disposition and NO code-level adjudication. PG closed, pnl_usdt basis (already net of fees per auto_1hr): 30d 9T +$0.17, net/trade $0.0189 >= $0.0186 bar, WR 55.6%. ATR_TREND_ACCEL_PLUS_ENABLED=True (hermes_constants:4925) with live traffic. Contrast: every other n>=10 net>0 cell is owned (rider EXTREME LONG -> amplify-rider-extreme-clonehunt 12-14; atp NORMAL SHORT -> NO-SHIP hold; bb-squeeze HIGH LONG -> cell-watch 12-16; jup HIGH LONG/SHORT + atr-trend- NORMAL SHORT + jup NORMAL SHORT -> why-not, recent windows below bar / sign-flip).",
+      "evidence": {
+        "method": "PG trades, status=closed, close_time > NOW()-30d, exact signal+regime+direction cell. pnl_usdt = NET (fees already deducted; cross-checked vs auto_1hr NET vs gross/fees split).",
+        "cell_30d": "9T net +$0.17, net/trade $0.0189, WR 55.6%",
+        "early_label": "n=9 < 10 -> EARLY per AMPLIFY rule; decider_run.py:6732 already carries a log-only note 'LONG mirror (atr-trend+ vs SHORT_BIAS): n=8-9T < 20 bar' — never formally measured, hence this entry converts the log note into a tracked read",
+        "prior_art": "amplify-atr-trend-short-cell-watch (done 11-16), amplify-atr-trend-short-clonehunt (done 11-18), atr-trend-minus-extreme-cell-read (done 12-10), atr-trend-accel-shadow (done 12-06), atr-trend-exit-flip-review (NO FLIP 12-12) — ALL SHORT-side or exit-engine scope. NO prior art for the NORMAL|LONG cell.",
+        "session_citations": [
+          "[yolo dash, 2026-11-02] 'pm-trail is the only profitable one / ride alternative loses' — exit engine already adjudicated, this entry is ENTRY-cell only",
+          "[exit asymmetry, 2026-10-31] win/loss asymmetry by regime table — the same cell-reading discipline this entry follows"
+        ]
+      },
+      "bars": {
+        "i_n_ge_10": "re-read at 12-19 must show n>=10 (now 9); if n stays <10 -> AUTO-CLOSE EARLY-INSUFFICIENT",
+        "ii_halves_same_sign": "30d split into two 15d halves, both must be net>0",
+        "iii_net_per_trade_ge_bar": "net/trade >= $0.0186 on the 12-19 re-read (now $0.0189, 0.0003 margin = fragile)",
+        "iv_weekly_same_sign": ">=3 of last 4 ISO weeks net>0",
+        "v_fk_le_20pct": "fk <= 20% of atr-trend+ NORMAL LONG live winners in the same window",
+        "vi_single_variable": "any follow-on must change ONE thing (size mult OR one gate), never both",
+        "vii_collision": "must not touch ATR_TREND_WRONG_SIDE_BLOCK (ships atr-trend- SHORT scope, hermes_constants:4976) or the12-12 NO-FLIP exit ruling"
+      },
+      "kill_conditions": [
+        "12-19 re-read n<10",
+        "either 15d half net<=0",
+        "net/trade drops below $0.0186",
+        "any collision with ATR_TREND_WRONG_SIDE_BLOCK scope"
+      ],
+      "notes": "Formal weekly AMPLIFY due Mon 2026-12-14 — this is the light-run emit. 0 trading-constant changes shipped with it; session lock absent; hermes_constants.py EMPTY git diff vs HEAD; CEO_PROTECTED 16/16 untouched."
     }
   ],
-  "updated_at": "2026-12-12T00:40:56Z",
-  "updated_by": "brain_auditor #372"
+  "updated_at": "2026-12-12T04:58:28Z",
+  "updated_by": "brain_auditor #373"
 }

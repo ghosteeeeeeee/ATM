@@ -14102,5 +14102,23 @@
     "category": "risk",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-12T05:02:16Z",
+    "idea": "Deterministic SL-timeline breach check for the watchdog (replace agent prose)",
+    "rationale": "Run #373 proved the watchdog LLM back-applies the CURRENT trades.stop_loss to historical candles: GOAT #17387 was flagged 'stop pierced, treat all open stops as untrusted' for 5 straight cycles when the SL in effect at the 01:15-01:42Z dip was 0.009719 and the 5m low was 0.009781 (never breached). stop_loss is rewritten by [PERSIST] at open and SOFT TRIGGER 0.3% trail every ~15m, so 'low < stop_loss' is only meaningful against the level in effect at that candle.",
+    "expected_impact": "Eliminates the false-URGENT class; real stop failures become visible instead of drowned by 5-cycle noise.",
+    "category": "infra / alert integrity",
+    "status": "shipped-prompt (deterministic check deferred pending recurrence measurement)",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-12T05:02:16Z",
+    "idea": "jup_yolo_mirrored PAYOFF inversion is the unowned live bleed (monitor)",
+    "rationale": "14d 34T 64.7% WR but NET -$0.40: avg win +$0.061 vs avg loss -$0.145 = payoff 0.42 (break-even WR 70.4%). Exits split cleanly: 24 profit-monster-trail all-wins +1.54 vs 12 atr_sl_hit all-losses -1.74. Decaying not dead: 7d -0.35 / 14d -0.11 / 30d +$1.64 (74.7%). Uniform sl_distance=0.015 while losers print MAE to 0.99%.",
+    "expected_impact": "diagnostic - names PAYOFF (not exit) as the metric for jup-trail-atr-arm-shadow due 12-17",
+    "category": "exit quality / monitor",
+    "status": "monitor (one-variable rule: jup exit lever already owned)",
+    "risk": "low"
   }
 ]

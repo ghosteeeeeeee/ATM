@@ -6090,5 +6090,38 @@
     "after": "deadline 12-26, n=14, next read projected at n=20 ~12-26",
     "rationale": "bar (i) n>=20 unmet; reverting a CEO ruling on n=14 repeats the banned small-n pattern",
     "impact": "no live behavior change"
+  },
+  {
+    "timestamp": "2026-12-12T05:02:16Z",
+    "agent": "brain_auditor",
+    "change": "Watchdog prompt: added \"stop_loss is the CURRENT level — never back-apply it to old candles\" rule with SL-timeline reconstruction command, measured GOAT #17387 false-alarm case, and \"monitor — SL timeline unreconstructed\" fallback",
+    "type": "config",
+    "file": "automation/trade-watchdog/trade_watchdog_prompt.md",
+    "before": "No SL-breach verification rule; agent compared 5m historical lows against the then-current trades.stop_loss",
+    "after": "Explicit timeline-reconstruction requirement + grep command + measured false-alarm evidence + monitor fallback",
+    "rationale": "5 consecutive false URGENT cycles (02:45-04:21Z) told the operator to distrust ALL open stops on GOAT #17387, which never breached (live SL 0.009719 vs 5m low 0.009781). Root cause: stop_loss is rewritten by [PERSIST] at open and SOFT TRIGGER 0.3% trail every ~15m.",
+    "impact": "False-URGENT class eliminated at the prompt layer; real stop failures regain a clean channel. Deterministic timeline check deferred pending recurrence measurement. 0 trading-constant changes; CEO_PROTECTED 16/16 untouched."
+  },
+  {
+    "timestamp": "2026-12-12T05:02:16Z",
+    "agent": "brain_auditor",
+    "change": "AMPLIFY emit: amplify-atr-trend-plus-normal-long-early (EARLY cell watch, n=9, deadline 2026-12-19, default NO CHANGE)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "no disposition existed for atr-trend+|NORMAL|LONG",
+    "after": "registered with bars i-vii + kill conditions; only 30d n>=5 net>0 cell with no owner",
+    "rationale": "30d 9T net +$0.17, net/trade $0.0189 >= $0.0186 bar, WR 55.6%, ATR_TREND_ACCEL_PLUS_ENABLED=True with live traffic. Every other n>=10 net>0 cell is owned or why-not'd.",
+    "impact": "measurement only - EARLY label, no size mult, no gate change"
+  },
+  {
+    "timestamp": "2026-12-12T05:02:16Z",
+    "agent": "brain_auditor",
+    "change": "Re-ran contrarian_outcome_join (04:30:53Z) + floor_admit_outcome_join (04:59Z) per mandate; shadow_trader --report + --analyze-hml; recovery_replay 48h selfcheck rc=0",
+    "type": "verify",
+    "file": "data/contrarian_outcome_join.json",
+    "before": "contrarian last written 12-11T16:30Z; floor last 12-11T16:41Z",
+    "after": "both fresh this run. contrarian overall flip 47.7% n=5354 DO-NOT blanket; floor n=3698 PASS but 30d same-sign FAIL -> READY FOR VERDICT",
+    "rationale": "mandate - neither join has a systemd producer",
+    "impact": "pc-/rider flip numbers un-poisoned; floor verdict owed by owner"
   }
 ]

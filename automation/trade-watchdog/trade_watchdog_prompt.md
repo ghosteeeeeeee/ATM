@@ -91,6 +91,29 @@ Other frequently used columns: `pnl_usdt`, `pnl_pct`, `exit_reason`, `close_time
 `mfe_pct`, `mae_pct`, `trailing_activated`, `signal`. If a query fails on a missing
 column, check `information_schema.columns` before retrying — do not guess synonyms.
 
+### ⚠️ `stop_loss` is the CURRENT level — never back-apply it to old candles (brain_auditor #373, 2026-12-12)
+
+`trades.stop_loss` is **rewritten as the trade progresses**: ATR persist at open
+(`[PERSIST] trade_id=… SL_write=…`), then `SOFT TRIGGER … 0.3% trail` ratchets it
+tighter every ~15 min. A candle low below the **current** `stop_loss` is **not** a
+breach unless that level was in effect **at the time of the candle**. Reconstruct the
+timeline first:
+
+```bash
+grep -E "PERSIST.*trade_id=<id>|SOFT TRIGGER <TOKEN>" logs/*.log | tail -30
+```
+
+**Measured false alarm (GOAT #17387, flagged 🔴 for 5 straight cycles 02:45–04:21Z):**
+SL was **0.009719** during the 01:15–01:42Z dip (5m low 0.009781 — never breached);
+SOFT TRIGGER only tightened it to 0.009785 at 02:10, 0.009795 at 02:45, 0.009808 at
+04:27. The agent read the *then-current* 0.00979587/0.00980581 and back-applied it to
+candles two hours older, then escalated to "treat all open stops as untrusted" —
+pure noise that masks real infrastructure alerts and burned 5 cycles of URGENT airtime.
+
+**Rule:** if you cannot reconstruct the SL timeline for the window, do **not** write a
+breach steer. Write `monitor — SL timeline unreconstructed` instead. Same discipline
+applies to TP breaches and to any "level was crossed" claim.
+
 ## Step 2: Read Additional Market Context
 
 ```bash
