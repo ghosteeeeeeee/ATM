@@ -2567,3 +2567,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 7T +0.55 71.4% | 7d 111T -0.29 49.5%
 ### Findings: disk 91-97% WARN repeated in error_alerts; 7d gross near-flat (-0.29 after fees is worse — fee drag known). Proactive Q (day 11 mod 14 = "new signals this week?"): 0 new signals developed — week spent on deadline serves (prearm GO, clonehunt NO-SHIP, maker extend, exitstack).
 ### Recommendation: disk cleanup for 91% usage; delegate one NEUTRAL-regime volume signal build to signal_analyst (0 new signals this week).
+
+## CEO Status — 20261212T033917Z
+### Health: pipeline=inactive-between-runs(timer fired 03:39Z, exit 0/SUCCESS) guardian=active open_pos=3
+### Numbers: 24h 9T +0.06 66.7% | 7d 113T -0.46 50.4%
+### Findings: 3 open = correlated btc-pump-rider+ LONG cluster (GOAT/INJ/NEO, steer-001 watch — one BTC dump hits all three); disk 91% WARN every hour; 7d flat-negative. Proactive Q (day 12 mod 14 = accumulation coins): 87/117 coins report wyckoff=accumulation, all data <1h stale — classifier concentration, may be near-default.
+### Recommendation: disk cleanup before critical; deep run to sanity-check wyckoff phase distribution (87/117 accumulation looks degenerate).
