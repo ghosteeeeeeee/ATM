@@ -8540,3 +8540,6 @@
 - **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS [TOK]   ⚠️ maker-miss release failed for N: TOK constraint failed: signals.combo_key`
 - **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_rejected: Price must be divisible by tick size. asset=N; claim released for retry`
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): TOK TOK — TOK hard ceiling: N.N > N`
+
+## Error Alerts — 2026-12-12 06:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
