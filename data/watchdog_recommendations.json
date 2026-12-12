@@ -1,65 +1,33 @@
 {
-  "timestamp": "2026-12-12T16:16:15.191985+00:00",
+  "timestamp": "2026-12-12T16:46:15.392221+00:00",
   "steers": [
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: DOGE + WLD",
-      "detail": "Both opened within 6 minutes. Correlation risk.",
-      "auto_executable": false,
-      "id": "steer-001"
-    },
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: WLD + SOL",
-      "detail": "Both opened within 24 minutes. Correlation risk.",
-      "auto_executable": false,
-      "id": "steer-002"
-    },
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Portfolio heavily long (3 trades)",
-      "detail": "3 long positions. One BTC dump hits all of them.",
-      "auto_executable": false,
-      "id": "steer-003"
-    },
-    {
-      "severity": "warning",
-      "category": "health",
-      "title": "Signal 'btc-pump-rider+' losing streak: 4 consecutive losses",
-      "detail": "Net -0.18 USDT over last 20 trades (window losses: -0.32). MONITOR, not disable \u2014 windows green: 7d +0.03 (n=42, WR 62%), 14d +0.42 (n=65). Last-N window absorbed an old losing cluster.",
-      "auto_executable": false,
-      "id": "steer-004"
-    },
     {
       "severity": "info",
       "category": "regime",
       "title": "BTC timeframes disagree \u2014 chop protocol",
       "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
       "auto_executable": false,
-      "id": "steer-005"
+      "id": "steer-001"
     }
   ],
-  "portfolio_health": "warning",
+  "portfolio_health": "good",
   "regime": {
     "btc_15m": "LONG_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "ABOVE",
     "volatility": "LOW",
-    "zscore_tier": "STRONG_POS",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
+    "acceleration_state": "FLAT",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.5,
+    "linreg_alignment": 0.75,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "DECLINING",
-    "trend_quality": "STRONG_UP"
+    "market_phase": "RECOVERY",
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 3,
-  "deep_analysis": "```\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\nTRADE WATCHDOG \u2014 WARNING\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nOpen Trades: 3 (3 long, 0 short) \u2014 DOGE, WLD, SOL\nUnrealized PnL: \u00b10.00 USDT (best +0.43%)\nRegime: LONG_BIAS (aggregate) vs 4h SHORT_BIAS \u2014 sources disagree | Volatility LOW | Volume LOW\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udfe1 Hold 3 LONGs while BTC 1m holds above EMA300 (47955); exit thesis if 1m holds below 15-30m. age=2 cycles (re-tested: 48197 = +0.50%, 208m streak \u2014 still holds)\n\ud83d\udfe1 warrior-sr-confirm+ \u2192 brain-auditor: 7d n=5 \u2212$0.61/0%, 14d n=8 \u2212$1.91/12.5%, flags True, live \u2014 #374 met. age=2 cycles\n\ud83d\udfe1 Entry KPIs at tripwire: 7d LONG arm 49.5% (<50), chop-bleed 90.7% 7d / 90.6% 14d (0 NULLs) vs 84-86% baseline \u2014 entry-gate ownership\n\ud83d\udfe2 No new pick this cycle (last pick 27 min ago <45min guard; AI_TRADER_ENABLED=False anyway) \u2014 RENDER stays watchlist-only\n\ud83d\udfe2 btc-pump-rider+ MONITOR only \u2014 7d +$0.03/61.9%, 14d +$0.42/64.6% green; streak is arm-gap class\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nDirection right (continuum ABOVE, BTC 208m above EMA300) but tape is chop. 24h: 12 closed, 6 wins, net \u2212$0.11. All 5 losers LONG, all 5 never armed (mfe 0.05/\u22120.03/0.21/0.23/0.395 \u2014 GOAT missed arm by 0.005). Winners were armed trail trades (ENA +5.15%, SOL +2.58%) + ai-trader BTC shorts. No loser was a wrong-side move \u2014 flat tape paying spread. Flips 16 agg / 21 BTC per 24h = normal band.\n\n\u2500\u2500 Recommendations \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n1. Hold 3 LONGs under EMA300 condition; re-test next cycle\n2. Route warrior-sr-confirm+ to brain-auditor (#374 met)\n3. Entry-quality work (arm 49.5% + bleed 90.7%), not exit tuning\n4. Do NOT disable btc-pump-rider+\n5. No new pick; RENDER watchlist-only\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n```\nTLDR: Cycle complete \u2014 3 flat LONGs held under the re-tested BTC>EMA300 condition (+0.50%, 208m streak, age=2), warrior-sr-confirm+ re-flagged to brain-auditor (#374 met), entry-quality KPIs at tripwire (arm 49.5%, chop-bleed 90.7%). Analysis merged, memory stored, committed `54ec0045`, pushed.\n",
-  "agent_timestamp": "2026-12-12T16:21:26.389788+00:00",
-  "regime_context": "Sources stated explicitly (they disagree): regime_5m 2026-12-12T16:15Z aggregate LONG_BIAS (33L/16S/77N of 126 tokens); watchdog regime_summary btc_15m LONG_BIAS vs btc_4h SHORT_BIAS (re-read this cycle, do not copy prior); 15m_regime.log last dump: aggregate LONG_BIAS, regimes.BTC NEUTRAL; continuum ABOVE, trend_quality STRONG_UP, market_phase DECLINING, volatility LOW, volume LOW, velocity SLOW, acceleration NEGATIVE. BTC 48197.56 vs 1m EMA300 47955.4 = +0.50%, above for 208 consecutive 1m closes (re-measured this cycle from 400-candle window; last close \u2264 EMA300 was at ts 1797079680). Flip rate: aggregate 16/24h, BTC 21/24h (n=96 dumps) \u2014 normal band, not p95 \u226526, not the low tail <6. Alignment: our 3 LONGs match aggregate + continuum + the hold condition; the 4h SHORT_BIAS disagreement is why entries stay conditional (hold-with-exit-thesis, no fresh adds until one side sustains 15-30m WITH volume). Auto_trader: chop protocol, decision BRACKET, scores long 15 / short \u221235.",
-  "pattern_alerts": "VERIFIED (PostgreSQL, queried this cycle 2026-12-12 ~16:18Z):\n\n1. warrior-sr-confirm+ \u2014 STILL ENABLED (hermes_constants.py:6121-6123 all True), live traffic. 7d: n=5 net=\u2212$0.61 WR=0.0%. 14d: n=8 net=\u2212$1.91 WR=12.5%. Both windows net \u22640 \u2192 qualifies for disable/tune under #374. Worst avg PnL in the book (\u2212$0.24/trade). PONS loss today: stale_exit, meta_rsi 45.6, mfe \u22120.03 never positive. Winning side: not taking S/R-confirm entries in LOW-vol tape \u2014 the pattern needs volume expansion that isn't here. age=2 cycles unexecuted.\n\n2. pump-chain residual legs \u2014 7d: n=21 net=\u2212$0.89 WR=23.8%. 14d: n=44 net=\u2212$0.83 WR=36.4%. Both \u22640. Dead-signal check: V4/V5 LONG already killed (NEVER_REENABLE, 2026-09-22/10-08) \u2014 do NOT re-propose. Live legs: V5_SHORT True, V6 True (2026-11-23 veto), V6_MINUS True, V6_PLUS False. Route residual-leg review to brain-auditor, not a new kill.\n\n3. btc-pump-rider+ \u2014 NOT a loss signal. 7d n=42 +$0.03 WR=61.9%, 14d n=65 +$0.42 WR=64.6%. MONITOR correct; do NOT disable. Today's streak = arm-gap class (mfe 0.05/0.21/0.23/0.395, trailing_activated=False all).\n\n4. Chop-bleed dollar share (dollar measure, not count): 7d 90.7% (\u2212$5.69 of \u2212$6.27, n_losers=55, NULL mfe losers=0) / 14d 90.6% (\u2212$11.95 of \u2212$13.19, n=103, NULLs=0). Baseline 84-86% \u2192 elevated, under the \u226592% tripwire. Companions: same-day arm rate 50% (5/10), 7d LONG arm rate 49.5% (n=105, at/below the <50 tripwire). Ownership: entry quality.\n\n5. 24h loss anatomy: 5 losers, ALL LONG, ALL never armed (mfe 0.05/\u22120.03/0.21/0.23/0.395). GOAT #17387 arm-gap 0.395 = 0.005 short of arm. No loser shows a directional wrong-side move \u2014 each coin stayed flat in LOW-vol chop; winners today were the armed trail trades (ENA +5.15%, SOL +2.58%) and ai-trader BTC SHORTs.\n\nDead-signal checks: measured-refuted midband-EMA300 block steer NOT re-issued (on refuted list); HL_COPY_TRADING_ENABLED=False disabled-by-design (siblings HL_COPY_SIGNAL_* live) \u2014 not re-flagged; r2v2-long3 NORMAL cell already dropped 2026-11-28 \u2014 no re-proposal."
+  "open_count": 2,
+  "deep_analysis": "Open: 2 LONG (SOL #17397 -0.25% 1.8h, DOGE #17395 +0.06% 2.3h) \u2014 both flat, neither near BE/TP, none 8h+, no stale flags. Both aligned with aggregate LONG_BIAS + continuum ABOVE + BTC 1m above EMA300 (re-tested this cycle: 48118 vs 47997 = +0.25%, 236m streak). WLD closed +0.03 since last cycle.\n\n24h: 13 closed, 7 wins, net -$0.08. 5 losers, ALL LONG, ALL never armed (mfe 0.05/-0.03/0.21/0.23/0.395 \u2014 GOAT #17387 missed arm by 0.005). No loser shows a wrong-side directional move \u2014 each coin sat flat in LOW-vol chop and paid the spread/ATR stop. Today's winners were armed trail trades (ENA +5.15%, SOL +2.58%) and ai-trader BTC SHORTs (+0.24 each). The winning side today = armed trail entries; we weren't on the losing side of a move, we were in no move at all.\n\nSteers (conditions re-tested at write time):\n\ud83d\udfe1 Hold 2 LONGs while BTC 1m holds above EMA300 (47997); exit thesis if 1m closes hold below 15-30m. age=3 cycles unexecuted (re-tested: +0.25%, 236m streak \u2014 still holds).\n\ud83d\udfe1 warrior-sr-confirm+ \u2192 brain-auditor: 7d n=5 -$0.61/0%, 14d n=8 -$1.91/12.5%, 30d n=12 -$2.01/25%, flags True (hermes_constants.py:6121-6123), live traffic \u2014 #374 met. age=3 cycles unexecuted. Winning side: no S/R-confirm entries in LOW-vol tape \u2014 pattern needs volume expansion that isn't here.\n\ud83d\udfe2 Entry KPIs: chop-bleed dollar share 90.7% 7d (-$5.69 of -$6.27, n_losers=55, NULL mfe=0) / 90.6% 14d (-$11.95 of -$13.19, n=103, NULLs=0) vs 84-86% baseline \u2014 elevated but under the >=92% tripwire; 7d LONG arm 50.0% (n=106, at the <50 tripwire); same-day arm 54.5% (n=11). Ownership: entry quality, not exits.\n\ud83d\udfe2 btc-pump-rider+ MONITOR only \u2014 7d 43T +$0.06/62.8%, 14d 66T +$0.45/65.2%, 30d 96T +$1.35/65.6% all net positive. Do NOT disable. Today's 4 losses = arm-gap class (mfe 0.05/0.21/0.23/0.395, trailing_activated=False all).\n\ud83d\udfe1 pump-chain residual legs \u2192 brain-auditor: 7d 21T -$0.89/23.8%, 14d 44T -$0.83/36.4% both net <=0. Dead-signal check: V4 LONG NEVER_REENABLE (2026-09-22) \u2014 do NOT re-propose; live legs V5_SHORT/V6/V6_MINUS True, V6_PLUS False \u2014 residual-leg review, not a new kill.\n\ud83d\udfe2 PICK (watchlist only \u2014 AI_TRADER_ENABLED=False, will NOT execute): CRV LONG, precheck PASS all hard gates (RSI 55.4, ATR 0.79%, RR-REGIME-EXEMPT pass, fresh 4min), CRV 15m LONG_BIAS conf 75.4 aligned. AERO rejected (LONG blacklist).",
+  "agent_timestamp": "2026-12-12T16:50:18.493941+00:00",
+  "regime_context": "Sources stated explicitly (they disagree): regime_5m 2026-12-12T16:45Z aggregate LONG_BIAS (40L/9S/73N of 122 tokens); watchdog regime_summary btc_15m LONG_BIAS vs btc_4h SHORT_BIAS (re-read this cycle); 15m_regime.log last dump: aggregate LONG_BIAS, regimes.BTC NEUTRAL. Continuum ABOVE; watchdog trend_quality STRONG_DOWN vs prior-cycle read STRONG_UP \u2014 sources disagree, quoted as-is. Volatility LOW, volume LOW, velocity SLOW, acceleration FLAT, market_phase RECOVERY. BTC 1m: 48118 vs EMA300 47997 = +0.25%, above for 236 consecutive 1m closes (re-measured this cycle from 400-candle window). Flip rate: aggregate 16/24h, BTC 20/24h (n=96 dumps) \u2014 normal band (p50~19-20), not p95 >=26, not low tail <6. Auto_trader: chop protocol, decision BRACKET, scores long 25 / short -15. Alignment: our 2 LONGs match aggregate + continuum + the hold condition; the 4h SHORT_BIAS disagreement is why entries stay conditional (hold-with-exit-thesis, no fresh adds until one side sustains 15-30m WITH volume).",
+  "pattern_alerts": "VERIFIED (PostgreSQL, queried this cycle 2026-12-12 ~16:50Z):\n\n1. warrior-sr-confirm+ \u2014 STILL ENABLED (hermes_constants.py:6121-6123 all True), live traffic. 7d: n=5 net=-$0.61 WR=0.0%. 14d: n=8 net=-$1.91 WR=12.5%. 30d: n=12 net=-$2.01 WR=25.0%. All three windows net <=0 \u2192 qualifies for disable/tune under #374. Worst avg PnL in the book (-$0.24/trade). PONS loss today: stale_exit, meta_rsi 45.6, mfe -0.03 never positive. Winning side: not taking S/R-confirm entries in LOW-vol tape \u2014 needs volume expansion that isn't here. age=3 cycles unexecuted.\n\n2. pump-chain residual legs \u2014 7d: n=21 net=-$0.89 WR=23.8%. 14d: n=44 net=-$0.83 WR=36.4%. Both <=0. Dead-signal check: V4 LONG NEVER_REENABLE (2026-09-22) \u2014 do NOT re-propose. Live legs: V5_SHORT True, V6 True, V6_MINUS True, V6_PLUS False. Route residual-leg review to brain-auditor, not a new kill.\n\n3. btc-pump-rider+ \u2014 NOT a loss signal. 7d n=43 +$0.06 WR=62.8%, 14d n=66 +$0.45 WR=65.2%, 30d n=96 +$1.35 WR=65.6%. MONITOR correct; do NOT disable. Today's 4 losses = arm-gap class (mfe 0.05/0.21/0.23/0.395, trailing_activated=False all).\n\n4. Chop-bleed dollar share (dollar measure, not count): 7d 90.7% (-$5.69 of -$6.27, n_losers=55, NULL mfe losers=0) / 14d 90.6% (-$11.95 of -$13.19, n=103, NULLs=0). Baseline 84-86% -> elevated, under the >=92% tripwire. Companions: same-day arm rate 54.5% (n=11), 7d LONG arm rate 50.0% (n=106, at the <50 tripwire). Ownership: entry quality.\n\n5. 24h loss anatomy: 5 losers, ALL LONG, ALL never armed (mfe 0.05/-0.03/0.21/0.23/0.395). GOAT #17387 arm-gap 0.395 = 0.005 short of arm. No loser shows a directional wrong-side move \u2014 each coin stayed flat in LOW-vol chop; winners today were the armed trail trades (ENA +5.15%, SOL +2.58%) and ai-trader BTC SHORTs.\n\nDead-signal checks: measured-refuted midband-EMA300 block steer NOT re-issued (on refuted list); HL_COPY_TRADING_ENABLED=False disabled-by-design (siblings HL_COPY_SIGNAL_* live) \u2014 not re-flagged; PUMP_CATCHER_ENABLED=False NEVER_REENABLE (2026-08-27) \u2014 not re-flagged."
 }
