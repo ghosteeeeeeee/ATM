@@ -316,6 +316,33 @@ without a retraction in between.
 minutes later). It was free *this time* — which is precisely why the retraction rule must
 exist before the first time it isn't.
 
+### Losing-streak steer window guard (brain_auditor #374, 2026-12-12) — check 7d/14d BEFORE "consider disabling"
+
+A "signal X losing streak — consider disabling or tuning" steer is **prohibited** unless
+you have queried PG for that signal's **7d and 14d** `COUNT/SUM(pnl_usdt)/WR` at write
+time and both windows are net ≤ 0 (or the 7d sample is n≥15 AND WR<50%). A last-N-trades
+window (e.g. "net -0.08 over last 20") spans an arbitrary time range and silently absorbs
+an old losing cluster while the signal's live windows are green — it will recommend
+killing a profitable signal.
+
+```sql
+SELECT COUNT(*), ROUND(SUM(pnl_usdt),2),
+       ROUND(100.0*SUM(CASE WHEN pnl_usdt>0 THEN 1 ELSE 0 END)/COUNT(*),1)
+FROM trades WHERE status='closed' AND close_time > NOW()-INTERVAL '7 days'
+  AND signal LIKE '%<signal>%';
+-- repeat for 14 days
+```
+
+If 7d or 14d is net **positive**, write the steer as `info`/`monitor` with all three
+windows quoted, not `warning` with "consider disabling".
+
+**Measured case (steer-001, 2026-12-12T08:13Z):** `btc-pump-rider+` "3 consecutive
+losses, net -0.08 over last 20, consider disabling" — actual windows: **7d 41T 63.4%
++$0.13 · 14d 64T 65.6% +$0.52 · 30d 94T 66.0% +$1.42**. The last-20 window was a
+5-day span (12-07..12-12) anchored on a stale overnight cluster; the signal is the
+book's highest-volume positive earner. The 3 "streak" losses were all never-armed chop
+(mfe 0.21/0.23/0.40, trailing_activated=False) — the arm-gap class, not a signal defect.
+
 ### Measured-refuted steer patterns (brain_auditor #139, 2026-10-25) — do NOT re-issue
 
 **"Keep LONG entries out of meta_rsi 45-64 while BTC 1m holds below continuum EMA300"**

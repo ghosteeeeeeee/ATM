@@ -6123,5 +6123,38 @@
     "after": "both fresh this run. contrarian overall flip 47.7% n=5354 DO-NOT blanket; floor n=3698 PASS but 30d same-sign FAIL -> READY FOR VERDICT",
     "rationale": "mandate - neither join has a systemd producer",
     "impact": "pc-/rider flip numbers un-poisoned; floor verdict owed by owner"
+  },
+  {
+    "timestamp": "2026-12-12T08:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Watchdog prompt: added 'Losing-streak steer window guard' — 'consider disabling' steers require 7d AND 14d net<=0 at write time (else downgrade to monitor with windows quoted); measured steer-001 case (rider last-20 -0.08 vs 7d +0.13/14d +0.52/30d +1.42)",
+    "type": "config",
+    "file": "automation/trade-watchdog/trade_watchdog_prompt.md",
+    "before": "no window guard — last-N losing-streak steers could recommend disabling profitable signals",
+    "after": "window guard section inserted before Measured-refuted steer patterns",
+    "rationale": "steer-001 2026-12-12 false-kill risk on btc-pump-rider+ (book highest-volume positive signal)",
+    "impact": "eliminates false disable/tune recommendations off stale last-N windows"
+  },
+  {
+    "timestamp": "2026-12-12T08:45:00Z",
+    "agent": "brain_auditor",
+    "change": "AMPLIFY light screen: 0 NEW proposals — all 30d n>=10 net>0 cells owned/prior-adjudicated; formal weekly due 12-14; why-not logged in audit_recommendations",
+    "type": "creative",
+    "file": "brain/audit_recommendations.json",
+    "before": "",
+    "after": "",
+    "rationale": "amplify rule 3",
+    "impact": "n/a"
+  },
+  {
+    "timestamp": "2026-12-12T08:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Refreshed contrarian_outcome_join (08:31:02Z, flip 48.0% n=5405) + floor_admit_outcome_join (08:31:04Z, p=0.857) — mandate, no systemd producer",
+    "type": "config",
+    "file": "data/contrarian_outcome_join.json",
+    "before": "04:30Z / 04:59Z (run #373)",
+    "after": "08:31Z (run #374)",
+    "rationale": "mandate",
+    "impact": "fresh flip numbers"
   }
 ]

@@ -1,336 +1,237 @@
 {
-  "timestamp": "2026-12-12T05:01:39Z",
-  "run": 373,
+  "timestamp": "2026-12-12T08:45:00Z",
+  "run": 374,
   "session_brain_stats": {
-    "queries_run": 17,
-    "queries_with_hits": 11,
-    "queries_zero_hits": 6,
-    "approx_hits": 55,
-    "cited": 4,
-    "topic_index_health": "PARTIAL - 6/17 queries returned 0 hits on plainly-present topics (r2v2 cell, warrior monitor, pump-chain T-ack, arm-rate tripwire). Standing 'session_brain topic-index repair' item now 11th run."
+    "queries": 7,
+    "with_hits": 2,
+    "total_hits": 10,
+    "cited": 2,
+    "zero_hit": 5,
+    "note": "topic-index degraded 12th run; prior-art fell back to shadow_disposition greps"
   },
   "questions_asked": [
     {
-      "question": "what did we say about jup_yolo_mirrored negative net despite high win rate",
-      "results_found": 5,
-      "cited": true
+      "question": "what did we say about btc-pump-rider losing streak disable steer",
+      "results_found": 0,
+      "cited": false
     },
     {
-      "question": "have we tried RSI filter for long entries oversold before",
-      "results_found": 4,
-      "cited": true
+      "question": "UNIVERSAL_MAX_HOLD exit arm threshold near-miss mfe 0.40",
+      "results_found": 0,
+      "cited": false
     },
     {
-      "question": "jup_yolo_mirrored atr_sl_hit stop too tight losers",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "payoff ratio average win smaller than average loss fix",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "trail_arm_timeout unarmed trades exit",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "AMPLIFY clone hunt winner cell blocked setup",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "trail arm timeout extend to btc-pump-rider never armed cut early",
+      "question": "have we tried lowering trail arm threshold for near-miss arms",
       "results_found": 5,
       "cited": true,
-      "note": "PRIOR ART FOUND in shadow_disposition: amplify-prearm-deadline-20m-shadow already measured exactly this (630T/30d, T=20m pre-registered, rider +0.16). NOT re-proposed."
+      "citation": [
+        "yolo dash",
+        "2026-11-02",
+        "minimum arm threshold is essential... MFE-CUT universal version FAILED OOS (fk 40.2%)"
+      ]
     },
     {
-      "question": "have we tried shortening trail arm timeout before",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "stop pierced false alarm stop loss timeline watchdog",
-      "results_found": 5,
+      "question": "jup_yolo NORMAL LONG winner cell",
+      "results_found": 0,
       "cited": false,
-      "note": "no prior art for this specific false-alarm class"
+      "fallback_prior_art": "shadow_disposition amplify-jup-normal-long-cell-remeasure due 12-23 — CLAIMED"
     },
     {
-      "question": "atr-trend+ normal long winner cell measurement",
-      "results_found": 5,
+      "question": "ai-trader-auto EXTREME SHORT performance",
+      "results_found": 0,
       "cited": false,
-      "note": "no prior art - emitted as EARLY cell watch"
+      "fallback_prior_art": "shadow_disposition amplify-aitrader-extreme-short-early due 12-24 — CLAIMED"
     },
     {
-      "question": "atr_trend_accel long NORMAL cell amplify",
+      "question": "chop-bleed tripwire 92 entry quality",
+      "results_found": 0,
+      "cited": false
+    },
+    {
+      "question": "prearm band lower arm threshold shadow",
       "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "what did we say about never-armed chop entries and arm rate",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "r2v2-long3 RSI losers what did we decide",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "warrior-sr-confirm never armed losses",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "arm rate tripwire long never armed chop entries decision",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "r2v2 long RSI 58 losers cell measurement",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "pump-chain kill ratify T ack two key",
-      "results_found": 0,
-      "cited": false
-    }
-  ],
-  "session_citations": [
-    {
-      "title": "yolo dash",
-      "date": "2026-11-02",
-      "excerpt": "the armed variant now beats no-arm (+34.76 vs +31.26, WR 77%, holds 0.9h)"
-    },
-    {
-      "title": "exit asymmetry",
-      "date": "2026-10-31",
-      "excerpt": "win/loss asymmetry by regime table — avg win vs avg loss per band"
-    },
-    {
-      "title": "risk-budget decision",
-      "date": "2026-10-21",
-      "excerpt": "0 hotset entries — the new RSI filters are working, blocking oversold SHORT and overbought LONG signals"
-    },
-    {
-      "title": "calwndar",
-      "date": "2026-10-31",
-      "excerpt": "the biggest long source isn't our gates — it's borrowed conviction. jup_yolo_mirrored ..."
+      "cited": true,
+      "citation": [
+        "copy_trader yolo",
+        "2026-10-30",
+        "arm_act=0.40 vs arm_scd=1.266 asymmetry; prearm-band-lower-candle-oos done 12-01"
+      ]
     }
   ],
   "trade_summary_24h": {
-    "n": 11,
-    "wr": 63.6,
-    "net": 0.11,
-    "windows": {
-      "24h": "11T 63.6% +0.11",
-      "7d": "115T 50.4% -0.41",
-      "14d": "240T 54.6% -1.21",
-      "30d": "511T 54.2% +0.03"
+    "n": 12,
+    "wr": 58.3,
+    "net": 0.06,
+    "windows_0831Z": {
+      "24h": "12T 58.3% +0.06",
+      "7d": "115T 50.4% -0.32",
+      "14d": "240T 54.6% -1.17",
+      "30d": "512T 54.1% -0.02"
     },
-    "armed_vs_never_7d": "armed 60T 85.0% +4.86 vs never 55T 12.7% -5.27",
-    "losers": [
-      "ME LONG btc-pump-rider+ -0.07 atr_sl_hit mfe 0.21 meta_rsi 36.1 HIGH",
-      "NEO LONG btc-pump-rider+ -0.10 hard_max_loss mfe 0.23 meta_rsi 28.6 NORMAL",
-      "IMX SHORT atr-trend- -0.10 hard_max_loss mfe 0.09 meta_rsi 72.7 NORMAL"
-    ],
-    "loser_pattern": "3/3 never reached +0.40% arm (mfe 0.09-0.23) = chop class; RSI extremes BOTH ways (28.6 / 36.1 / 72.7) in the same dead LOW-volume tape",
-    "direction_14d": "LONG 196T 53.1% -2.23 vs SHORT 44T 61.4% +1.02",
-    "exit_14d": "profit-monster-trail 107T 95.3% +6.01 | atr_sl_hit 29T 0% -4.70 | hard_max_loss 30T 0% -4.11 | manual_sl_hit 10T 0% -1.12 | hard_sl 9T 0% -1.15 | cut-loser 7T 0% -1.22 | trail_arm_timeout 19T 26.3% -0.24 | atr_trail_hit 10T 80% +1.78 | manual_trail_hit 8T 100% +2.98 = TRAIL-OR-NOTHING"
+    "arm_7d": "armed 65T 86.2% +5.43 vs never 50T 4.0% -5.75",
+    "chop_bleed": "7d 90.4% / 14d 90.4% / 30d 86.5% (below 92 tripwire)",
+    "losers_24h": "4 closes: GOAT rider UMH -0.05 (mfe 0.395 never armed), ME rider atr_sl -0.07, NEO rider hard_max -0.10, IMX atr-trend- hard_max -0.10 — ALL never-armed chop class",
+    "winners_24h": "7/7 armed pm_trail (ENA +0.12, SOL +0.11, BTC/NEO/INJ/LTC/BTC short +0.02..0.04)"
   },
+  "watchdog_steers_dispositioned": [
+    {
+      "id": "steer-001",
+      "title": "btc-pump-rider+ losing streak 3 consecutive",
+      "verdict": "DISPOSITIONED MONITOR — windows all positive: 7d 41T 63.4% +0.13 / 14d 64T 65.6% +0.52 / 30d 94T 66.0% +1.42. Last-20 window (net -0.08) spans 12-07..12-12 and absorbs a stale overnight cluster. 3 'streak' losses = never-armed chop (mfe 0.21/0.23/0.40). NOT a disable candidate. Prompt guard shipped this run."
+    },
+    {
+      "id": "steer-002",
+      "title": "BTC timeframes disagree — chop protocol",
+      "verdict": "UPHELD — 0 open, flat is correct; no fresh directional entries while 15m SHORT_BIAS vs 4h LONG_BIAS disagree + vol LOW"
+    }
+  ],
   "shadow_analysis": {
-    "contrarian": "JOIN RE-RAN 04:30:53Z (mandate, RC=0). overall flip 47.7% n=5354 = DO-NOT blanket. rider|ABOVE 47.5% n=4549 / rider|BELOW 36.2% n=312 / pump-chain-|BELOW 69.0% n=113. rider token heterogeneity chi2 p=7.7e-55 = per-token only. pump-chain- chi2 p=0.013.",
-    "oscillator": "ARCHIVED 2026-10-27 (fossil) - not answerable, not cited.",
-    "wyckoff": "RETIRED - no outcome join, not cited.",
-    "floor_admit": "JOIN RE-RAN 04:59Z (standing no-producer item). n=3698 >=200 PASS but 30d same-sign FAIL (sign flipped) -> 'READY FOR VERDICT, mature window FAIL'. Owner must render the verdict; do not re-cite the 10-25 directional read.",
-    "rr_shadow": "ORPHANED (rr_shadow_audit_7d.json, no producer) - not cited.",
-    "shadow_trader": "report 04:32Z + analyze-hml 04:33Z. EXIT A/B: pm_trail n=91988 +35,979 vs hard_max n=51114 -48,733 vs rr_engine -15,548 vs cut_loser -2,621 = TRAIL-OR-NOTHING. All 10 top blocked gates avg-negative (COMBO-STALE -0.17, HOTSET-EXIT -0.12, EXEC-BLOCK -0.16, BTC-CRASH -0.19, CTX-GATE -0.11, CONFLUENCE -0.11, RR-HARD-BLOCK -0.12, VOL-GATE -0.18, EXEC-FAIL -0.13) = gates EARNING KEEP. HML threshold sweep: current -3% floor cuts all; -4/-5/-6% strictly worse -> current setting correct. Worst n>=10: rs-s105 10.0%, r2-trend-long7 8.3%, r2-trend-long6 12.1% (shadow-only, correctly not live).",
-    "overall": "3/6 shadow sources answerable (contrarian, floor, shadow_trader) - all refreshed this run. oscillator archived / wyckoff retired / rr orphaned. shadow_trader remains the highest-value collector."
+    "contrarian": "JOIN RE-RAN 08:31:02Z (mandate): overall flip 48.0% n=5405 decided (W2592/L2813/S18) = blanket DO-NOT. pump-chain- 60.2% (109/181) decaying from 69.0%; rider 47.5% (2483/5224).",
+    "floor_admit": "JOIN RE-RAN 08:31:04Z: floor 49.4% vs always 49.7% fisher p=0.857 (decayed 0.138→0.3655→0.857) = no edge. n=5050 episodes PASS n>=200 but 30d same-sign FAIL → READY-VERDICT stands, owner (CEO) owes the verdict.",
+    "shadow_trader": "08:32Z report: pm_trail n=92238 +36,061 vs hard_max n=51265 -48,874 vs rr -15,587 = TRAIL-OR-NOTHING; ALL top gates avg-negative (COMBO-STALE -0.17 … CONFLUENCE -0.11) = gates EARNING KEEP. HML analyze: worst n>=10 tl-bounce+2 22.2% / r2-trend-short5 31.6% (shadow-only).",
+    "wyckoff": "RETIRED — not answerable",
+    "rr_shadow": "ORPHANED — not answerable",
+    "oscillator": "ARCHIVED fossil — not answerable",
+    "win_capture": "MISSING producer — still not answerable (standing)",
+    "overall": "3/6 answerable, all refreshed by me this run (neither join has a systemd producer)"
   },
-  "headline_finding": {
-    "id": "GOAT-17387-FALSE-SL-BREACH",
-    "severity": "HIGH (infrastructure alert integrity, not money)",
-    "claim": "watchdog deep_analysis flagged 5 consecutive cycles (02:45-04:21Z) 'GOAT #17387 stop pierced without exit - age=5 ... treat all open stops as untrusted'",
-    "verdict": "FALSE POSITIVE - proven from logs",
-    "proof": "SL timeline for trade 17387: 00:09:40 [PERSIST] SL_write=0.009719 (old_sl=0.009702). 5m lows 01:15-01:42Z = 0.009781/0.009789/0.009798/0.009785 - ALL ABOVE 0.009719 = no breach ever occurred. SOFT TRIGGER tightened later: 02:10:42 -> 0.009785, 02:45:32 -> 0.009795, 03:34 -> 0.009804, 04:27:24 -> 0.009808. The agent read the then-current 0.00979488/0.00980581 and back-applied it to 2-hour-older candles.",
-    "root_cause": "trades.stop_loss is a LIVE ratcheting value (ATR persist + SOFT TRIGGER 0.3% trail). The watchdog LLM agent has no instruction to reconstruct the SL timeline before claiming a breach, and no deterministic guard emits one.",
-    "fix_applied": "automation/trade-watchdog/trade_watchdog_prompt.md - new 'stop_loss is the CURRENT level' rule with the grep command to reconstruct the timeline, the full measured false-alarm case, and a 'monitor - SL timeline unreconstructed' fallback when the timeline cannot be built.",
-    "impact": "5 cycles of URGENT airtime + an operator instruction to distrust ALL stops, on a position that never breached. Real stop failures now have a clean channel."
+  "losing_trade_autopsy": {
+    "method": "recovery_replay adverse-first, rc=0 (selfcheck PASS)",
+    "n_48h": 6,
+    "never_adverse": 0,
+    "recovered": 3,
+    "never": 3,
+    "never_rows": [
+      "NEO rider LONG -0.10 hard_max mfe 0.23",
+      "ME rider LONG -0.07 atr_sl mfe 0.21",
+      "GOAT rider LONG -0.05 UMH mfe 0.395"
+    ],
+    "verdict": "WRONG-SIDE REFUTED 166th consecutive run (#61 p=0.116, #84 t=-0.04). NEVER cohort = all rider overnight cluster 12-12 00:09-01:27Z, all never-armed chop, dollar-immaterial (-0.22 total). n=6, watch-only — not a pattern to act on.",
+    "winning_side": "Same-signal winners armed trails (INJ/SOL/LTC pm_trail). Winning side = entries that reached +0.40% MFE; losers never did."
   },
   "drift_findings": [
     {
-      "item": "watchdog SL-breach verification",
+      "finding": "Watchdog losing-streak steers key on last-N-trades windows that can span ~5 days and absorb stale clusters while 7d/14d/30d are green — steer-001 would have recommended disabling the book's highest-volume positive signal (rider 30d +1.42 on 94T)",
       "in_code": false,
-      "why": "never implemented - agent prose only",
-      "impact": "false URGENT x5 cycles; masks real infra alerts",
-      "action": "prompt rule shipped this run"
+      "impact": "false-kill risk",
+      "action": "FIXED this run — prompt window guard shipped"
     },
     {
-      "item": "session_brain topic index",
-      "in_code": "partially",
-      "why": "6/17 run-derived queries returned 0 hits",
-      "impact": "prior-art checks degraded - every recommendation this run had to fall back to shadow_disposition greps",
-      "action": "STANDING item, 11th run, escalate"
-    },
-    {
-      "item": "contrarian + floor + gate_shadow producer timers",
-      "in_code": false,
-      "why": "no systemd producer exists",
-      "impact": "both joins are agent-memory-dependent; contrarian sat 22h stale over #192/#193 historically",
-      "action": "re-ran both manually this run; STANDING"
+      "finding": "LONG ISO-week 12-07 arm rate 44.4% (n=54) net -2.12 — worst week of the month; rolling-7d LONG arm still 57.8% so tripwire NOT tripped",
+      "in_code": true,
+      "impact": "watch",
+      "action": "monitor — no config change (rolling window is the tripwire of record)"
     }
   ],
   "recurring_problems": [
-    "chop-bleed / never-armed: 7d armed 60T 85.0% +4.86 vs never 55T 12.7% -5.27. 3/3 24h losers never armed. Pre-registered fix (amplify-prearm-deadline-20m-shadow) is due 2026-12-13T00:00Z - producer still unwired as of this run.",
-    "trail-or-nothing: 14d stop families 0% WR combined -$12.30 vs trail family +$11.54. Unchanged for 6+ runs.",
-    "LONG-heavy book on the unprofitable side: 14d LONG 196T -2.23 vs SHORT 44T +1.02 (4.3:1). long-mix-recheck due 12-15, CEO-owned - NOT a flip signal while structure is LEAN_BULL."
+    "arm-gap owns the book (7d armed +5.43 vs never -5.75) — 12th+ consecutive run, unchanged root cause: never-armed chop entries",
+    "session_brain topic-index degraded (5/7 zero-hit) — standing repair owed, 12th run",
+    "neither contrarian nor floor join has a systemd producer — standing, re-ran both myself"
   ],
   "missing_implementations": [
-    "Deterministic SL/TP breach check in trade_watchdog.py (replay candles against the SL in effect at candle time). Prompt rule is the lazy fix; a deterministic steer would be the robust one. Deferred - prompt first, measure false-alarm recurrence.",
-    "Producer timers for contrarian_outcome_join.py, floor_admit_outcome_join.py, session_brain topic index repair, win_capture producer - all still STANDING."
+    "win_capture_shadow producer still missing (due 11-25, standing)",
+    "deterministic SL-timeline breach check (deferred pending recurrence — no recurrence this run)"
   ],
   "creative_improvements": [
     {
-      "date": "2026-12-12T05:01:39Z",
-      "idea": "Give the watchdog a deterministic SL-timeline breach check instead of trusting agent prose",
-      "rationale": "This run proved the agent back-applies the CURRENT stop_loss to historical candles (5 false URGENT cycles on GOAT #17387). trades.stop_loss is rewritten by [PERSIST] at open and by SOFT TRIGGER 0.3% trail every ~15m, so 'low < stop_loss' is only meaningful against the level in effect at that candle. A ~40-line deterministic pass over logs/*.log (PERSIST + SOFT TRIGGER lines per trade_id) plus candles.db would emit a correct breach/no-breach steer into the authoritative `steers` array.",
-      "expected_impact": "Eliminates the false-URGENT class entirely; real stop failures become visible instead of drowned.",
-      "category": "infra / alert integrity",
-      "status": "suggested",
+      "date": "2026-12-12T08:45:00Z",
+      "idea": "Watchdog losing-streak window guard (SHIPPED): 'consider disabling' steers require 7d AND 14d net<=0 at write time, else downgrade to monitor with all windows quoted",
+      "rationale": "steer-001 measured false: rider last-20 -0.08 vs 7d +0.13/14d +0.52/30d +1.42; last-N windows absorb stale clusters and can recommend killing profitable signals",
+      "expected_impact": "eliminates false-kill steers off stale windows",
+      "category": "steer quality",
+      "status": "shipped",
       "risk": "low"
     },
     {
-      "date": "2026-12-12T05:01:39Z",
-      "idea": "jup_yolo_mirrored payoff inversion is the live bleed nobody owns yet (monitor, not change)",
-      "rationale": "14d: 34T 64.7% WR but NET -$0.40 - avg win +$0.061 vs avg loss -$0.145 = payoff 0.42 (break-even WR 70.4%). Exits: 24 profit-monster-trail all-wins +1.54 vs 12 atr_sl_hit all-losses -1.74. 30d still +$1.64 (74.7%) so the cell is decaying, not dead: 7d -0.35 / 14d -0.11 / 30d +1.64. All jup trades carry a uniform sl_distance=0.015 while losers print MAE up to 0.99%.",
-      "expected_impact": "diagnostic only - jup exit work is already in flight (jup-trail-atr-arm-shadow due 12-17); this names the PAYOFF, not the exit, as the metric to read there.",
-      "category": "exit quality / monitor",
-      "status": "monitor",
-      "risk": "low",
-      "note": "NOT a proposal - one-variable rule: jup-trail-atr-arm-shadow owns the jup exit lever"
+      "date": "2026-12-12T08:45:00Z",
+      "idea": "Rider chase-gap entry filter (gap_at_entry) — MEASURED AND REJECTED",
+      "rationale": "30d losers avg gap 0.660 vs winners 0.472 looked promising but welch t=-0.91 p=0.36 (n=32/62) and fk at gap>0.5 blocks 48.4% of winners (bar 20%) — no discrimination at any threshold (0.5-1.0 all block ~equal winners/losers)",
+      "expected_impact": "none — rejected with data, do not re-propose",
+      "category": "entry sniper",
+      "status": "rejected-with-data",
+      "risk": "n/a"
+    },
+    {
+      "date": "2026-12-12T08:45:00Z",
+      "idea": "ISO-week LONG arm-rate degrade watch (W12-07 44.4% net -2.12 vs prior weeks 23-72% / -0.43..+0.45)",
+      "rationale": "rolling-7d LONG arm 57.8% not tripped so no action; but the current week is the worst of the month — if it persists into next rolling read the tripwire fires",
+      "expected_impact": "diagnostic only",
+      "category": "monitor",
+      "status": "suggested",
+      "risk": "low"
     }
   ],
   "config_changes_applied": [
     {
       "file": "automation/trade-watchdog/trade_watchdog_prompt.md",
-      "change": "Added 'stop_loss is the CURRENT level - never back-apply it to old candles' rule with timeline-reconstruction command, the measured GOAT #17387 false-alarm case, and a 'monitor - SL timeline unreconstructed' fallback.",
-      "type": "prompt / alert integrity",
-      "rationale": "5 consecutive false URGENT cycles told the operator to distrust all open stops on a position that never breached.",
-      "trading_constant": false,
-      "ceo_protected_untouched": true
+      "type": "prompt (non-trading)",
+      "change": "Added 'Losing-streak steer window guard' section: 7d/14d PG check required before any 'consider disabling' steer; measured steer-001 case documented; downgrade to monitor when windows positive",
+      "rationale": "steer-001 false-kill risk on rider (7d/14d/30d all positive)"
     }
   ],
   "changes_from_last_run": [
     {
-      "change": "atr-trend-exit-flip ADJUDICATED NO FLIP (#372)",
-      "verified": "ATR_TREND_EXIT_TRIAL_ENABLED still False, constants EMPTY diff - holding"
+      "change": "#373 watchdog SL-timeline prompt rule",
+      "check": "HOLDING — rule present at line 94; 0 new stop-pierce false alarms this run",
+      "status": "pass"
     },
     {
-      "change": "amplify-prearm-deadline-20m-shadow clock (#372)",
-      "verified": "producer STILL 0 lines / unwired; deadline 2026-12-13T00:00Z ~19h out; default NO CHANGE will fire if silent"
+      "change": "#373 amplify-atr-trend-plus-normal-long-early",
+      "check": "OPEN, deadline 12-19, default NO CHANGE",
+      "status": "pass"
     },
     {
-      "change": "amplify-jup-long-blocked-clonehunt-normal + exitstack-leg2 (#371)",
-      "verified": "both status=done in shadow_disposition - served"
+      "change": "#373 contrarian + floor joins re-ran",
+      "check": "re-ran again by me 08:31Z (mandate)",
+      "status": "pass"
     },
     {
-      "change": "watchdog dedupe working (#371)",
-      "verified": "tonight's steer-001 is a genuine 3-coin cluster, not a false stack dup - holding"
+      "change": "#373 atr-trend NO-FLIP / constants",
+      "check": "hermes_constants EMPTY git diff vs HEAD; ATR_TREND_EXIT_TRIAL intact",
+      "status": "pass"
     },
     {
-      "change": "contrarian join mandate (#371)",
-      "verified": "RE-RAN 04:30:53Z RC=0 this run"
+      "change": "#373 recovery selfcheck",
+      "check": "selfcheck PASS + 48h run rc=0",
+      "status": "pass"
     },
     {
-      "change": "chop_bleed_kpi (#372 HEALED, NO action)",
-      "verified": "watchdog 04:13Z re-reads 7d dollar 90.5% / 14d 90.5% / 30d 86.5% vs 92 tripwire - still below, watch not act"
+      "change": "#373 prearm producer clock",
+      "check": "STILL 0 lines in both signal logs — deadline 12-13T00:00Z (~15h), a later run owns the read",
+      "status": "pass-clock-running"
     },
     {
-      "change": "LONG-BIAS-ABOVE-SHADOW 0 fires (#372)",
-      "verified": "flag True, 0 fires - holding"
-    },
-    {
-      "change": "r2v2 RSI ceiling=75 wiring CONFIRMED (#365)",
-      "verified": "re-checked: CONTEXT_GATE_ENABLED / SIGNAL_FILTER_ENABLED True, 30d zero non-ai LONG with rsi_14>75 - holding"
+      "change": "standing: 0 Tracebacks / CEO_PROTECTED 16/16 / size-reduce 0.25x / checkpoint 0 pending",
+      "check": "all verified this run",
+      "status": "pass"
     }
   ],
-  "amplify_step": {
-    "formal_weekly_due": "2026-12-14",
-    "new_proposals": 1,
-    "emitted": [
-      "amplify-atr-trend-plus-normal-long-early (EARLY, n=9, deadline 12-19, default NO CHANGE)"
-    ],
-    "why_not_others": {
-      "btc-pump-rider+|EXTREME|LONG 53T +1.91": "OWNED - amplify-rider-extreme-clonehunt due 12-14 + WINNER_CELLS_VALIDATED",
-      "ai-trader-pending|NORMAL|SHORT 17T +1.39": "OWNED - NO-SHIP/HOLD (amplify-atp-short-normal-cell, same-sign limb fails)",
-      "jup_yolo_mirrored|HIGH|LONG 21T +0.58": "WHY-NOT - 30d $0.0276/trade clears bar but 7d $0.0038 / 14d $0.0082 BELOW bar; weekly W48 -0.29 / W49 -0.08 = decaying, sits entirely on W46+W47 (+0.92)",
-      "bb-squeeze+|HIGH|LONG 16T +0.43": "OWNED - amplify-bbsqueeze-high-long-cell-watch due 12-16",
-      "jup_yolo_mirrored|HIGH|SHORT 13T +0.40": "WHY-NOT - net/trade below bar (#372)",
-      "atr-trend-|NORMAL|SHORT 21T +0.26": "WHY-NOT - $0.0124/trade < $0.0186 bar + 7d sign-flip (#372)",
-      "jup_yolo_mirrored|NORMAL|SHORT 10T +0.21": "WHY-NOT - 14d sign-flip (#372)",
-      "clone-hunt jup x CONTINUUM-BLOCK (305 events, would_win 99.3%)": "PRIOR ART BARS RE-PROPOSAL - amplify-jup-long-blocked-clonehunt (11-23) bar (iv) 'only CONTINUUM-BLOCK n>=5 net>0 FAIL' + explicit 'Do NOT re-propose without gate_shadow would_win audit' + measured gate_shadow would_win INFLATED +14.5pp vs candle truth",
-      "clone-hunt OVERSOLD-KNIFE (470T, arm 67.4%, avg +0.0544)": "PROTECTED - other-gate-short-withhold-review (11-27) 'oversold-knife KEEP stands'; amplify-grindbreakout-short-knife-exempt REFUTED-CLOSED 12-11 (independent verification: knife-blocked SHORT population net-negative, gate working)",
-      "re-open open-skies long (only positive large-n shadow cohort, 1013T +13.6)": "FAILS MY OWN BARS TODAY - halves sign-flip (d1-15 -25.3 / d16-30 +38.8), weekly 3+/2- alternating, PONS alone +50.2 vs total +13.6 (profit fully concentrated), WR 23.3%, decision_reason literally 'NEVER_REENABLE'. Not emitted.",
-      "extend trail_arm_timeout to btc-pump-rider": "PRIOR ART - amplify-prearm-deadline-20m-shadow already measured this exact CF (630T/30d, T=15/20/30/45/60/90/120, OOS halves, pre-registered T=20m ONLY, rider +0.16). My independent rider-only price-based recompute at T=30 gave +$0.16 - matches. Do not duplicate; deadline 12-13T00:00Z."
-    },
-    "flip_kpi": "0 this week (last met #321). Formal weekly 12-14 owns the report."
-  },
-  "loser_autopsy_48h": {
-    "method": "brain/analysis/recovery_replay.py adverse-first, selfcheck rc=0",
-    "n": 7,
-    "never_adverse": 0,
-    "recovered_after_adverse": 5,
-    "never_traded_back": 2,
-    "never_list": [
-      "NEO #17389 LONG btc-pump-rider+ hard_max_loss -0.10",
-      "ME #17390 LONG btc-pump-rider+ atr_sl_hit -0.07"
-    ],
-    "verdict": "WRONG-SIDE REFUTED 165th consecutive run (#61 opposite-side p=0.116, #84 fwd_4h t=-0.04). Both NEVER cohort members immaterial (-0.10/-0.07) and 5/5 recovered trades + all 7 never armed = chop class, not wrong-side."
+  "amplify_light_screen": {
+    "new_proposals": 0,
+    "why_not": "ALL 30d n>=10 net>0 cells owned or prior-adjudicated: rider EXTREME LONG 53T +1.91 CLAIMED 12-14 · ai-trader-pending NORMAL SHORT prior NO-SHIP · bb-squeeze HIGH LONG CLAIMED 12-16 · jup HIGH LONG decaying (W48 -0.29/W49 -0.08) · jup HIGH SHORT + atr-trend- NORMAL SHORT below per-trade bar · jup NORMAL SHORT 14d sign-flip. Early n5-9: ai-trader-auto EXTREME SHORT CLAIMED 12-24 · jup NORMAL LONG CLAIMED 12-23 · atr-trend+ NORMAL LONG CLAIMED 12-19 (#373) · ai-trader-pending NORMAL LONG per-trade $0.0143 < $0.0186 bar · continuation+/hl_copy below bar. Formal weekly AMPLIFY due Mon 12-14. Flip-KPI 0 this week (last met #321)."
   },
   "kill_screen": {
-    "sub_50pct_n_ge_15_14d": [
-      "pump-chain+ 44T 36.4% -0.83 - KILL RATIFIED 12-08, T-ack (two-key) STILL OWED 11th run. 0 post-kill closes (max close_time 2026-12-08 14:46Z) = stale window, NO action."
-    ],
-    "new_candidates": 0,
-    "note": "jup_yolo_mirrored 14d 64.7% WR is NOT sub-50 - it is a payoff problem (see creative #2), routed to jup-trail-atr-arm-shadow (12-17), not a kill."
+    "candidates_14d": 0,
+    "note": "only sub-50 n>=15 row is pump-chain+ 44T 36.4% -0.83 = already killed 12-08, 0 post-kill closes"
   },
-  "watchdog_referrals_verified": [
-    "GOAT stop pierced - REFUTED (headline finding above)",
-    "r2v2-long3 7T 1W -$0.70 rsi>=58 - STALE steer: threshold is 75 not 72, wiring CONFIRMED live, 30d zero non-ai LONG rsi>75, >=72 cohort 6T 3W/3L no edge -> monitor-r2v2-extreme-cell 12-20 holds",
-    "warrior-sr-confirm+ 4T 0W -$0.70 - 30d 11T 27.3% -1.87, n<15 bar -> monitor-warrior-chop-neverarmed 12-24 holds",
-    "pump-chain+ bare LONG - kill ratified, T-ack owed"
-  ],
+  "readiness": {
+    "open": 0,
+    "verdict": "FLAT = CORRECT — GOAT #17387 exited 08:10Z UNIVERSAL_MAX_HOLD -0.05 (8h max hold; held per #373 conditions, arm missed at mfe 0.395 vs 0.40)",
+    "regime": "btc_15m SHORT_BIAS vs btc_4h LONG_BIAS DISAGREE = chop · continuum ABOVE EMA300 LEAN_BULL · vol LOW · velocity SLOW · accel NEGATIVE · volume LOW · BTC 15m flips at p95 unstable",
+    "orders": "no fresh directional entries while sources disagree; trail-family first; size 0.25x file truth; re-test flip each cycle"
+  },
   "next_actions": [
-    "2026-12-13T00:00Z: prearm-20m DEADLINE - CEO sign-off or default NO CHANGE (bars i-vi PASS, vii only blocker; producer unwired). A later 4h run owns the read.",
-    "2026-12-14: pg-netted reconcile + rider-clonehunt + FORMAL WEEKLY AMPLIFY",
-    "2026-12-15: long-mix + feevictim + pc-kill CF + maker pilot re-read",
-    "2026-12-16/17/18: bbsqueeze watch / jup-trail-atr-arm-shadow / long-bias-above FIRST READ / long-btc-trans FIRST READ",
-    "2026-12-19: amplify-atr-trend-plus-normal-long-early re-read (this run's emit)",
-    "2026-12-20/24/26: r2v2 monitor / warrior monitor / be-arm-peak next read (n=14->20)",
-    "STANDING (11th run): session_brain topic-index repair · floor_admit + contrarian join producer timers · PREARM-DEADLINE-SHADOW producer (or ratify offline CF) · win_capture producer",
-    "NEW: measure false-SL-breach recurrence after the prompt rule; if it fires again, ship the deterministic timeline check"
+    "12-13T00:00Z: prearm-20m DEADLINE — CEO sign-off or default NO CHANGE (producer still unwired, 0 lines)",
+    "12-14: pg-netted reconcile + rider-clonehunt + FORMAL WEEKLY AMPLIFY",
+    "12-15: long-mix + feevictim + pc-kill CF + maker pilot re-read",
+    "12-16/17/18: bbsqueeze watch · jup-arm-shadow · long-bias-above first read · long-btc-trans first read",
+    "12-19: atr-trend+ NORMAL LONG early re-read",
+    "STANDING: session_brain topic-index repair · join producer timers · win_capture producer · pump-chain+ T-ack (12th run)"
   ],
   "ceo_owed": [
-    "prearm-20m sign-off (clock to 2026-12-13T00:00Z)",
-    "pump-chain+ T-ack (two-key, since 12-08, 11th run)",
-    "atr-trend NO-FLIP receipt (scoped -0.0866pp, #372)",
-    "exitstack loss-size report (-0.125 vs -0.070, served)",
-    "#367/#369 orphan record gaps",
-    "static boost INERT (combo_weights precedence)",
-    "slippage BUILD #1",
-    "session_brain repair"
-  ],
-  "sanity_check": {
-    "session_lock": "ABSENT",
-    "hermes_constants_git_diff": "EMPTY",
-    "ceo_protected": "16/16 untouched",
-    "tracebacks_today": 0,
-    "trading_constant_changes": 0,
-    "checkpoint_registry_pending": 0,
-    "intraday_checkpoints_registered": 0,
-    "size_reduce_file_truth": "0.25x"
-  }
+    "prearm-20m sign-off (clock to 12-13T00:00Z)",
+    "pump-chain+ T-ack two-key (since 12-08, 12th run)",
+    "floor_admit verdict (READY-VERDICT, p=0.857, 30d same-sign FAIL)",
+    "atr-trend NO-FLIP receipt · exitstack loss-size report · slippage BUILD #1 · session_brain repair"
+  ]
 }

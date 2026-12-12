@@ -14120,5 +14120,32 @@
     "category": "exit quality / monitor",
     "status": "monitor (one-variable rule: jup exit lever already owned)",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-12T08:45:00Z",
+    "idea": "Watchdog losing-streak window guard (SHIPPED): 'consider disabling' steers require 7d AND 14d net<=0 at write time, else downgrade to monitor with all windows quoted",
+    "rationale": "steer-001 measured false: rider last-20 -0.08 vs 7d +0.13/14d +0.52/30d +1.42; last-N windows absorb stale clusters and can recommend killing profitable signals",
+    "expected_impact": "eliminates false-kill steers off stale windows",
+    "category": "steer quality",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-12T08:45:00Z",
+    "idea": "Rider chase-gap entry filter (gap_at_entry) — MEASURED AND REJECTED",
+    "rationale": "30d losers avg gap 0.660 vs winners 0.472 looked promising but welch t=-0.91 p=0.36 (n=32/62) and fk at gap>0.5 blocks 48.4% of winners (bar 20%) — no discrimination at any threshold (0.5-1.0 all block ~equal winners/losers)",
+    "expected_impact": "none — rejected with data, do not re-propose",
+    "category": "entry sniper",
+    "status": "rejected-with-data",
+    "risk": "n/a"
+  },
+  {
+    "date": "2026-12-12T08:45:00Z",
+    "idea": "ISO-week LONG arm-rate degrade watch (W12-07 44.4% net -2.12 vs prior weeks 23-72% / -0.43..+0.45)",
+    "rationale": "rolling-7d LONG arm 57.8% not tripped so no action; but the current week is the worst of the month — if it persists into next rolling read the tripwire fires",
+    "expected_impact": "diagnostic only",
+    "category": "monitor",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
