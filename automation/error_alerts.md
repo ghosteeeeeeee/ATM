@@ -8578,3 +8578,12 @@
 - **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   TOK pending_order_monitor: SyntaxError: unterminated string literal (detected at line N)`
 - **NEW** (2x): `Dec N N:N:N python3[TOK]: TS WARNING: N steps failed: pending_order_monitor`
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   pending_order_monitor: TOK in N.1s (rc=N)`
+
+## Error Alerts — 2026-12-12 12:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 13:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 14:43 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
