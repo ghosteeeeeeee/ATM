@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-12T00:40:56.270008+00:00
-registry: 197 entries (open=30)
+# Shadow disposition report — 2026-12-12T04:58:28.229445+00:00
+registry: 198 entries (open=31)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -172,7 +172,6 @@ registry: 197 entries (open=30)
 - OPEN amplify-maker-entry-short-only-pilot: deadline=2026-12-15T00:00:00Z | (no parseable source)
 - DONE zscore-long-gate-deadcode: NO CHANGE / CLOSED EARLY 2026-12-04T01:00Z (brain_auditor #340, deadline 12-05) via limb (a). Anchor2 (2026-12-04, fresh 30d PG): band z_score_tier=high AND LONG n=60 WR 48.3% net -$1.00 vs rest-LONG WR 56.1%, fisher p=0.30726 >=0.05. Anchor1 (2026-11-28 #312): p=0.13694. BOTH anchors >=0.05 -> cell is window-noise, entry closes, block NOT shipped. 14d p=0.24413 net -$0.39; 7d band net +$0.38 POSITIVE (kill_condition 'band net goes positive' also tripped). fk30d 29/156=18.6% (<20% bar, moot). Dead decider_run.py:4230 branches LEFT IN PLACE: inert since inception (0 [Z-SCORE] lines ever, vocabulary mismatch can never match) — limb (c) delete did not fire (a fired first); deleting live-decider code for zero-execution branches is not worth the money-path risk. Documented notice remains. (?)
 - OPEN amplify-prearm-deadline-20m-shadow: deadline=2026-12-13T00:00:00Z | (no parseable source)
-  -> DECISION DUE within 24h for amplify-prearm-deadline-20m-shadow
 - OPEN monitor-r2v2-extreme-cell: deadline=2026-12-20T00:00:00Z | (no parseable source)
 - DONE amplify-gatesearm-profile-clonehunt: NO SHIP (2026-12-05 brain_auditor #346, result_20261205; field backfilled 12-07 #349 — verdict was stranded in result key while disposition read "open"). run1 false SHIP (entry-candle ts> bug) caught+fixed; run2 n=189 arm 56.1% net +0.33 but bar (iv) FAIL (w7 -0.08 vs w14/w30 +) + half-split h1 +1.05 / h2 -0.72 decay -> CONFLUENCE/CTX gates earned keep. Script brain/analysis/gatesearm_clonehunt_2026-12-05.py selfcheck PASS. (?)
 - DONE eval-manualsl-giveback-census: ? (2026-12-04T20:55:00+00:00)
@@ -202,3 +201,4 @@ registry: 197 entries (open=30)
 - OPEN pg-netted-position-double-count: deadline=2026-12-14T00:00:00Z | (no parseable source)
 - OPEN long-btc-trans-shadow: deadline=2026-12-18T00:00:00Z | (no parseable source)
 - OPEN amplify-aitrader-extreme-short-early: deadline=2026-12-24T00:00:00Z | (no parseable source)
+- OPEN amplify-atr-trend-plus-normal-long-early: deadline=2026-12-19T00:00:00Z | (no parseable source)
