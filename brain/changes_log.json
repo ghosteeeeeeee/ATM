@@ -6167,5 +6167,16 @@
     "after": "window-gated advice via _signal_disable_windows(); selfcheck 17 fixtures (a-o) PASS; live probe rider->MONITOR",
     "rationale": "#374 shipped the guard to trade_watchdog_prompt.md but the steer is deterministic in trade_watchdog.py:1117 — re-fired 12:13Z on green-window rider (7d +0.13/14d +0.52)",
     "impact": "steer text only, zero trading behavior; prevents false 'consider disabling' on profitable signals"
+  },
+  {
+    "timestamp": "2026-12-12T16:43:24Z",
+    "agent": "brain_auditor",
+    "change": "Refreshed contrarian_outcome_join (16:30:54Z, flip 48.0% n=5414) + floor_admit_outcome_join (16:30:54Z, READY-VERDICT) per mandate — no systemd producer",
+    "type": "verify",
+    "file": "data/contrarian_outcome_join.json + data/floor_admit_outcome_join.json",
+    "before": "12:30Z / 12:32Z (#375)",
+    "after": "16:30:54Z both",
+    "rationale": "Mandate: join re-run every audit run (no timer exists)",
+    "impact": "flip numbers fresh; no config change"
   }
 ]

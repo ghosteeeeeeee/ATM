@@ -14166,5 +14166,15 @@
     "status": "monitor",
     "risk": "low",
     "note": "grind-breakout+ has 0 live 30d trades — dead until it fires live"
+  },
+  {
+    "date": "2026-12-12T16:40:00Z",
+    "idea": "REJECTED-WITH-DATA: entry 5m-momentum floor (|mom5|<0.10 dead-tape block) for LONG entries",
+    "rationale": "All 5 24h losers were never-armed chop entries; sought a non-time entry-quality lever",
+    "measurement": "14d LONG: losers |mom5|<0.10 = 20.9% (18/86) vs winners 23.7% (27/114) — NO separation; would kill 23/114 winners (20.7% fk) to save 18 losers. Chase limb (mom5>+0.20: 33.7% vs 20.2%) already rejected book-wide #296 (Fisher p=0.55, winner-kill 56.6%)",
+    "status": "rejected_with_data",
+    "prior_art": "[risk-budget decision, 2026-10-21] chop-detector momentum filter exists; [exit asymmetry, 2026-10-31] two chop systems noted",
+    "category": "entry sniper",
+    "risk": "n/a — not shipping"
   }
 ]
