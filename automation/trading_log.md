@@ -46291,3 +46291,37 @@ BY: auto_1hr
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-12 16:58 UTC] Hourly Analysis
+
+**Storm:** no storm (window-min -0.25% / at-run -0.25%)
+
+**Trades:** 1 closed last hour (WLD btc-pump-rider+ LONG profit-monster-trail +0.02 net, armed); 2 open (DOGE btc-pump-rider+, SOL jup_yolo_mirrored LONG)
+**PnL NET:** hour +$0.02; 24h **-$0.22** (n=13, WR 53.8%, gross -$0.08, fees $0.14, payoff 0.59); 7d -$3.10 (116T, WR 49.1%); 14d -$4.04 (243T, WR 54.3%)
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- **ARM RATE:** unarmed 6/13 = 46.2% < 70% → chop flag OFF; unarmed WR 16.7% net -$0.49 vs armed 7T 85.7% +$0.27
+- **SL behavior:** atr_sl_hit 1/13 = 7.7% < 40%; tpsl deployed → no alert (profit-monster-trail 7/13 top +$0.27)
+- **Entry quality:** winners SL-dist avg 0.52% / max 0.77% (healthy)
+- **Signal quality 24h net:** bb-squeeze+ 2T 100% +$0.12; combo btc-pump-rider+,jup_yolo_mirrored 1T 100% +$0.09; jup_yolo_mirrored 2T 100% +$0.05; btc-pump-rider+ 6T 33.3% -$0.32; warrior-sr-confirm+ 1T 0% -$0.15; r2v2-long6 1T 0% -$0.01 (1 win in hour → no 0%-WR-3+ kill trigger)
+- **Hour trigger:** 1T last hour (win); freq 1/hr << 20; 2 open
+- **Streak/regime:** 10 -0.15, 11-13 0T, 14 -0.11, 15 0T, 16 +0.02 → no 3 consecutive negative hours; regime 48h HIGH 8T 75.0% +$0.31 / EXTREME 5T 60.0% +$0.16 / NORMAL 6T 50.0% -$0.23 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **Boost:** 0 taken — only n>=5 candidate btc-pump-rider+ 6T 33.3% net -$0.32 fails bar
+- **Boost-revert eval:** btc-pump-rider+ post (open >= 12-06 04:03) n=32>=10 WR 56.3% **> 55 → WR limb FAILS** (net -$0.51) → **no revert, bar not met this hour** (WR recovered above 55 from 54.3 last hour). pump-chain+ already reverted 12-04
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ arm=65.5% n=87 armed_net=+4.35; bb-squeeze+ 92.3% n=26 +0.62; atr-trend+ 63.9% n=36 +1.00 — collect only, no boost
+- **Kill policy:** pump-chain+ **KILL RATIFIED by CEO 20261208T143846Z Q3** — still **pending T ack** (two-key; auto_1hr did not execute). 14d 44T 36.4% net -$1.28
+- **Direction mix 7d (report-only):** LONG 106 : SHORT 10 = 10.6:1 — LONG net -$2.85, SHORT net -$0.25
+
+**SIDE-FIND carried (MED-HIGH, ownership CEO-owed):** static boost/revert writes INERT for `btc-pump-rider+` — `combo_weights.json` precedence, 63/67 combos diverge; blast radius = live scoring for 67 combos.
+
+**Open Questions:**
+- 24h net **-$0.22** (n=13, WR 53.8%, payoff 0.59 — fees $0.14 vs gross -$0.08); 7d -$3.10, 14d -$4.04 — still negative
+- pump-chain+ kill RATIFIED, awaiting T ack to disable (14d 44T 36.4% net -$1.28)
+- btc-pump-rider+ boost inert at 1.5 (combo_weights precedence); revert bar unmet this hour (WR limb flipped back >55)
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+
+BY: auto_1hr
