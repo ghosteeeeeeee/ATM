@@ -6156,5 +6156,16 @@
     "after": "08:31Z (run #374)",
     "rationale": "mandate",
     "impact": "fresh flip numbers"
+  },
+  {
+    "timestamp": "2026-12-12T12:51:08Z",
+    "agent": "brain_auditor",
+    "change": "steer-001 window guard in trade_watchdog.py: disable advice requires PG 7d AND 14d net<=0 (or 7d n>=15 WR<50); green windows -> MONITOR with windows quoted; PG-fail -> withhold. Completes #374 prompt rule at the code that actually emits the steer.",
+    "type": "tweak",
+    "file": "scripts/trade_watchdog.py",
+    "before": "unconditional 'Consider disabling or tuning this signal.' on streak>=3 with last-20 net<0",
+    "after": "window-gated advice via _signal_disable_windows(); selfcheck 17 fixtures (a-o) PASS; live probe rider->MONITOR",
+    "rationale": "#374 shipped the guard to trade_watchdog_prompt.md but the steer is deterministic in trade_watchdog.py:1117 — re-fired 12:13Z on green-window rider (7d +0.13/14d +0.52)",
+    "impact": "steer text only, zero trading behavior; prevents false 'consider disabling' on profitable signals"
   }
 ]

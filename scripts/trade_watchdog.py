@@ -932,6 +932,49 @@ def analyze_trade_clusters(open_trades):
     return steers
 
 
+# brain_auditor #375: steer-001 window guard — CODE-level completion of #374's
+# prompt-level rule. The "consider disabling" streak steer is generated HERE
+# (deterministic), never read trade_watchdog_prompt.md, so the prompt guard
+# could not stop it (steer re-fired 2026-12-12 12:13Z after the 08:45 "fix").
+# Disable advice requires PG 7d AND 14d net <= 0 (or 7d n>=15 AND WR<50%);
+# green windows -> MONITOR with windows quoted. None = unverifiable -> withhold.
+# _WINDOWS_FN injects fixtures for selfcheck.
+_WINDOWS_FN = None
+
+
+def _signal_disable_windows(sig):
+    """(n7, net7, wr7, n14, net14) or None when the windows are unverifiable."""
+    if _WINDOWS_FN is not None:
+        return _WINDOWS_FN(sig)
+    conn = get_db()
+    if not conn:
+        return None
+    try:
+        cur = conn.cursor()
+        out = []
+        for iv in ("7 days", "14 days"):
+            cur.execute(
+                f"""
+                SELECT COUNT(*), COALESCE(SUM(pnl_usdt), 0)::float,
+                       CASE WHEN COUNT(*) = 0 THEN 0.0 ELSE
+                            100.0 * SUM(CASE WHEN pnl_usdt > 0 THEN 1 ELSE 0 END)
+                            / COUNT(*) END
+                FROM trades
+                WHERE status = 'closed'
+                  AND close_time > NOW() - INTERVAL '{iv}'
+                  AND signal LIKE %s""",
+                (f"%{sig}%",))
+            n, net, wr = cur.fetchone()
+            out.append((int(n), float(net), float(wr)))
+        (n7, net7, wr7), (n14, net14, _wr14) = out
+        return (n7, net7, wr7, n14, net14)
+    except Exception as e:
+        log(f"window query failed for {sig}: {e}", "ERROR")
+        return None
+    finally:
+        conn.close()
+
+
 def analyze_recent_losses(recent_trades):
     """Analyze recent closed trades for patterns.
 
@@ -1110,7 +1153,22 @@ def analyze_recent_losses(recent_trades):
                           f"breakeven caps (guard live 2026-11-20) — cap working, "
                           f"NOT a disable/tune candidate.")
             else:
-                advice = "Consider disabling or tuning this signal."
+                # #375 window guard: last-N window can absorb an old losing
+                # cluster while live windows are green (rider 12-12: last20
+                # -0.53 vs 7d +0.13 / 14d +0.52 / 30d +1.42).
+                w = _signal_disable_windows(sig)
+                if w is None:
+                    advice = ("MONITOR — 7d/14d windows unverifiable (PG query "
+                              "failed); disable advice withheld.")
+                else:
+                    n7, net7, wr7, n14, net14 = w
+                    if (net7 <= 0 and net14 <= 0) or (n7 >= 15 and wr7 < 50):
+                        advice = "Consider disabling or tuning this signal."
+                    else:
+                        advice = (f"MONITOR, not disable — windows green: "
+                                  f"7d {net7:+.2f} (n={n7}, WR {wr7:.0f}%), "
+                                  f"14d {net14:+.2f} (n={n14}). Last-N window "
+                                  f"absorbed an old losing cluster.")
             steers.append({
                 "severity": "warning",
                 "category": "health",
@@ -3391,6 +3449,10 @@ def _selfcheck_streak_advice():
     # #289: steer-001 composition needs mfe_pct or the chop/giveback branches
     # silently degrade to "Something is wrong"
     assert "mfe_pct" in inspect.getsource(collect_recent_closed)
+    # #375: live PG path must return the SAME 5-tuple shape the fixtures use —
+    # a 6-tuple (n7,net7,wr7,n14,net14,wr14) blows up the advice unpack at
+    # runtime while every stubbed fixture still passes.
+    assert "return (n7, net7, wr7, n14, net14)" in inspect.getsource(_signal_disable_windows)
 
     def _t(sig, pnl, reason, mfe=None, token=None, entry=None):
         d = {"signal_name": sig, "pnl_usdt": pnl, "pnl_pct": pnl, "exit_reason": reason,
@@ -3399,6 +3461,11 @@ def _selfcheck_streak_advice():
             d["token"] = token
             d["entry_price"] = entry
         return d
+
+    # #375: stub windows so fixtures (a)-(k2) are deterministic regardless of
+    # live PG — both nets <= 0 keeps the original disable advice allowed.
+    global _WINDOWS_FN
+    _WINDOWS_FN = lambda sig: (6, -0.74, 0.0, 12, -1.20)
 
     # (a) all-prearm streak -> guard note, no disable advice
     prearm = [_t("pump-chain+", -0.01, "prearm_lock") for _ in range(4)]
@@ -3537,7 +3604,48 @@ def _selfcheck_streak_advice():
     assert "hedge legs" in st[0]["detail"], st[0]["detail"]
     assert "chop cohort" in st[0]["detail"], st[0]["detail"]
 
-    print("SELFCHECK PASS: interval-merge 5 + streak-advice 13 fixtures (a-k2)")
+    # (l) #375: GREEN 7d/14d windows -> MONITOR, disable withheld (the rider
+    #     12-12 case: last20 -0.53 but 7d/14d positive). A deletion of the
+    #     window check must fail here.
+    _WINDOWS_FN = lambda sig: (41, 0.13, 63.4, 64, 0.52)
+    green = [_t("btc-pump-rider+", -0.11, "hard_max_loss") for _ in range(4)]
+    green.append(_t("other-sig", +0.05, "profit-monster-trail"))
+    steers = analyze_recent_losses(green)
+    sig = [s for s in steers if s["title"].startswith("Signal 'btc-pump-rider+'")]
+    assert len(sig) == 1, sig
+    assert "MONITOR, not disable" in sig[0]["detail"], sig[0]["detail"]
+    assert "Consider disabling" not in sig[0]["detail"], sig[0]["detail"]
+    assert "7d +0.13" in sig[0]["detail"] and "14d +0.52" in sig[0]["detail"], \
+        sig[0]["detail"]
+
+    # (m) #375: unverifiable windows (PG down) -> disable withheld
+    _WINDOWS_FN = lambda sig: None
+    steers = analyze_recent_losses(stops)
+    sig = [s for s in steers if s["title"].startswith("Signal 'r2v2-long3'")]
+    assert len(sig) == 1, sig
+    assert "MONITOR" in sig[0]["detail"] and "Consider disabling" not in sig[0]["detail"], \
+        sig[0]["detail"]
+
+    # (n) #375: both windows net <= 0 -> disable advice KEPT (bar is windows
+    #     green, not streak length)
+    _WINDOWS_FN = lambda sig: (6, -0.74, 0.0, 12, -1.20)
+    steers = analyze_recent_losses(stops)
+    sig = [s for s in steers if s["title"].startswith("Signal 'r2v2-long3'")]
+    assert len(sig) == 1, sig
+    assert "Consider disabling or tuning this signal." in sig[0]["detail"], \
+        sig[0]["detail"]
+
+    # (o) #375: 7d n>=15 AND WR<50 with positive 14d -> disable still allowed
+    #     (genuinely bad live sample overrides a stale-green 14d)
+    _WINDOWS_FN = lambda sig: (20, -1.20, 45.0, 64, 0.52)
+    steers = analyze_recent_losses(stops)
+    sig = [s for s in steers if s["title"].startswith("Signal 'r2v2-long3'")]
+    assert len(sig) == 1, sig
+    assert "Consider disabling or tuning this signal." in sig[0]["detail"], \
+        sig[0]["detail"]
+
+    _WINDOWS_FN = None
+    print("SELFCHECK PASS: interval-merge 5 + streak-advice 17 fixtures (a-o)")
 
 
 def _selfcheck_regime_alignment():

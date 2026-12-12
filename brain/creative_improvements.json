@@ -14147,5 +14147,24 @@
     "category": "monitor",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-12T12:51:08Z",
+    "idea": "Arm-composition on the per-signal streak steer: append 'N/M streak losses never armed (MFE<0.40) = chop cohort' to Signal 'X' losing streak detail, reusing #289's STEER_ARMED_MFE_PCT/STEER_NEVER_ARMED_SHARE constants (currently only the aggregate 'Losing streak: X/Y' steer gets this diagnosis).",
+    "rationale": "rider's 3-loss streak (mfe 0.21/0.23/0.40, all never-armed) would self-diagnose as chop instead of reading as a signal defect — the #289 composition already exists ~60 lines away in the same function",
+    "expected_impact": "steer-001 becomes self-explaining; zero trading behavior",
+    "category": "steer quality",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-12T12:51:08Z",
+    "idea": "Peak-buyer giveback exit study (shadow-only): grind-breakout+ MFE +1.778% giveback +2.102% n=31 — if any live signal shows this profile, a giveback-cap exit could harvest the peak",
+    "rationale": "shadow_trader peak-buyers table shows systematic full-roundtrip on high-MFE names",
+    "expected_impact": "TBD — requires a live signal with n>=20 same profile first",
+    "category": "exit engine",
+    "status": "monitor",
+    "risk": "low",
+    "note": "grind-breakout+ has 0 live 30d trades — dead until it fires live"
   }
 ]

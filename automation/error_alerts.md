@@ -8549,3 +8549,32 @@
 
 ## Error Alerts — 2026-12-12 07:58 UTC
 - **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 08:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 09:43 UTC
+- **REPEATED** (8x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (8x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-12 09:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 10:00 UTC
+- **[WARN]** (freq_deviation_shadow): `atr-trend-`: FREQ DEVIATION UNDER source=atr-trend- baseline=0.042/h current=0.000/h ratio=0.00 n_base=14 n_cur=0
+
+## Error Alerts — 2026-12-12 10:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 11:43 UTC
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-12 11:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 12:43 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   pending_order_monitor: TOK in N.2s (rc=N)`
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   TOK pending_order_monitor: TOK (most recent call last):`
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   TOK pending_order_monitor: SyntaxError: unterminated string literal (detected at line N)`
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: TS WARNING: N steps failed: pending_order_monitor`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   pending_order_monitor: TOK in N.1s (rc=N)`
