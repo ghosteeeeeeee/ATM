@@ -6266,5 +6266,27 @@
     "after": "CLOSED with evidence; CEO OWED updated",
     "rationale": "side-find: the item was stale for 18 hourly runs — auto_1hr derives the text from context, not from a file",
     "impact": "one false CEO-owed item removed; hourly should stop carrying it"
+  },
+  {
+    "timestamp": "2026-12-13T20:56:43Z",
+    "agent": "brain_auditor",
+    "change": "auto_1hr_prompt 3c: boost/revert now REQUIRE a matching PINNED_COMBO_WEIGHTS entry for combo-covered sources (static is fallback-only: 7/67 keys match); PHANTOM boosts skipped in revert clock; liveness verify one-liner added",
+    "type": "config",
+    "file": "automation/auto_1hr_prompt.md",
+    "before": "Boost by raising the confidence weight in signal_compactor.py (no pin requirement — inert for 60/67 combo keys)",
+    "after": "Boost must pin to PINNED_COMBO_WEIGHTS in self_learner.py for combo-covered sources; revert must clear the pin too",
+    "rationale": "Root-cause fix for standing MED-HIGH side-find static-boost-INERT: _get_source_weight checks combo_weights.json first (documented #348/#229); measured live rider 1.18 vs static 1.5, bb-squeeze 1.23 vs 1.3, warrior 0.5 vs 1.6. Boost/boost-revert loop was writing to a dead store.",
+    "impact": "Future boosts/reverts actually land; no immediate behavior change; closes side-find carried 10+ runs"
+  },
+  {
+    "timestamp": "2026-12-13T20:56:43Z",
+    "agent": "brain_auditor",
+    "change": "Marked btc-pump-rider+ static weight 1.5 as PHANTOM (never pinned 12-06, live=auto 1.18 verified 2026-12-13)",
+    "type": "tweak",
+    "file": "scripts/signal_compactor.py",
+    "before": "1.5, # BTC breakout ... BOOSTED 1.4→1.5 2026-12-06 (comment claimed a live boost)",
+    "after": "1.5, # PHANTOM since 2026-12-06 (never pinned -> never live; live=1.18) ...",
+    "rationale": "Comment-only honesty fix so hourly boost-revert skips the phantom clock instead of reporting NO REVERT 28h on a boost that never applied",
+    "impact": "Zero behavior change; removes standing hourly noise"
   }
 ]

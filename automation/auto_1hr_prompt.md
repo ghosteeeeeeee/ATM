@@ -155,9 +155,24 @@ kanban. Do NOT silently flip the trades.
 - Net PnL > $0.05
 - Consistent across multiple tokens (not one lucky coin)
 
-Boost by raising the confidence weight in `signal_compactor.py` or adding to
-hot-set priority. Log the change + numbers to `trading_log.md`. One boost max
+Boost by raising the confidence weight in `signal_compactor.py` **and — if the
+source key exists in `data/combo_weights.json` — adding the same value to
+`PINNED_COMBO_WEIGHTS` in `scripts/self_learner.py`** (update the pin if one
+exists), then log the change + numbers to `trading_log.md`. One boost max
 per hour (same stability rule as kills).
+
+**⚠️ PIN OR IT IS INERT (brain_auditor #382; the #348 trap, measured again
+2026-12-13).** `signal_compactor._get_source_weight` checks the auto-tuned
+combo file FIRST — static `SIGNAL_SOURCE_WEIGHTS` is fallback only: of the 67
+combo keys, only **7** match their static counterpart (43 diverge, 17 have no
+static entry at all). A static-only boost
+(or revert) on any combo-covered source has **zero live effect**: measured
+2026-12-13 live weights = btc-pump-rider+ **1.18** (static claims 1.5 — the
+2026-12-06 boost was never pinned = PHANTOM), bb-squeeze+ **1.23** (static
+1.3), warrior-sr-confirm+ **0.5** (static 1.6 — auto-tuner suppressing, which
+is correct). pump-chain+ 1.2 IS live because it is pinned. Verify before
+shipping: `python3 -c "from signal_compactor import _get_source_weight as g;
+print(g('<stype>','<source>'))"`.
 
 **Revert — the missing half (brain_auditor #342, 2026-12-04).** A boost is a
 licensed experiment, and the license lapses when its own bar inverts. Until now
@@ -167,8 +182,10 @@ mean *don't boost further* — nothing ever backed out (pump-chain+ 1.4→1.5 on
 
 Every boost records `REVERT: <prior value>` **plus a numeric trigger** in the
 same in-file comment. Each hour, for any weight boosted in the last 14 days,
-evaluate the POST-boost cohort (`open_time >=` the boost timestamp) against the
-pre-boost baseline. Revert to the recorded prior value when ALL hold:
+**skip any boost marked PHANTOM (never pinned = never live — no cohort to
+evaluate)**, then evaluate the POST-boost cohort (`open_time >=` the boost
+timestamp) against the pre-boost baseline. Revert to the recorded prior value
+when ALL hold:
 
 - post-boost WR <= 55% at n >= 10
 - post-boost net-of-fee <= $0.00
@@ -177,7 +194,9 @@ pre-boost baseline. Revert to the recorded prior value when ALL hold:
   revert, report it instead.
 
 On revert: log the before/after + fisher p to `trading_log.md` and
-`brain/changes_log.json`, and stamp `n=<n> (<20 = EARLY)` in the comment.
+`brain/changes_log.json`, stamp `n=<n> (<20 = EARLY)` in the comment, **and
+remove/update the matching `PINNED_COMBO_WEIGHTS` entry** — a pin left behind
+holds the dead value forever (same inertness trap as the boost side).
 Do not wait for a brain_auditor deadline to undo a failed boost — a 22h
 experiment that inverted its own admission bar is reverted on sight; the
 cell-kill question stays with the registered monitor.

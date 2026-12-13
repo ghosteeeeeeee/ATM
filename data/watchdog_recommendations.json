@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T19:46:34.164194+00:00",
+  "timestamp": "2026-12-13T20:46:34.733413+00:00",
   "steers": [
     {
       "severity": "warning",
@@ -8,34 +8,22 @@
       "detail": "12 trades, 25.0% WR, -2.02 USDT in last 14 days.",
       "auto_executable": false,
       "id": "steer-001"
-    },
-    {
-      "severity": "info",
-      "category": "regime",
-      "title": "BTC timeframes disagree \u2014 chop protocol",
-      "detail": "15m=SHORT_BIAS vs 4h=LONG_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
-      "auto_executable": false,
-      "id": "steer-002"
     }
   ],
   "portfolio_health": "good",
   "regime": {
-    "btc_15m": "SHORT_BIAS",
+    "btc_15m": "LONG_BIAS",
     "btc_4h": "LONG_BIAS",
     "continuum": "AT",
-    "volatility": "NORMAL",
+    "volatility": "LOW",
     "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
-    "volume_regime": "NORMAL",
-    "linreg_alignment": 0.0,
+    "acceleration_state": "NEGATIVE",
+    "volume_regime": "LOW",
+    "linreg_alignment": 0.5,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "DECLINING",
-    "trend_quality": "UP"
+    "market_phase": "CALM",
+    "trend_quality": "STRONG_UP"
   },
-  "open_count": 0,
-  "deep_analysis": "```\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\nTRADE WATCHDOG \u2014 WARNING\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nOpen Trades: 1 (1 long, 0 short)\nUnrealized PnL: -0.76% (FARTCOIN LONG, 0.5h)\nRegime: CHOP PIN at EMA300 (agg=LONG_BIAS, BTC15m=NEUTRAL, continuum=AT) | Vol: LOW\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udfe1 [warning] warrior-sr-confirm+ disable candidate \u2014 7d 9T \u2212$0.72 22.2% WR \u00b7 14d 12T \u2212$2.02 25.0% WR (both windows net \u22640, flag=True, live traffic; guard #374 satisfied). Route to brain_auditor.\n\ud83d\udfe1 [warning] Chop-bleed dollar share 7d = 95.0% (43 losers, 0 NULL mfe) vs 92% threshold; 14d 91.5% (101 losers). Entry-quality breach \u2014 wait-for-trend posture, not exit tweaks. Condition: while BTC 1m holds AT EMA300 (retest when it closes decisively above/below for 30m).\n\ud83d\udfe2 [info] FARTCOIN LONG hold \u2014 aligned LONG_BIAS, meta_rsi 57.75, SL/TP placed, thesis intact. No action.\n\ud83d\udfe2 [info] r2v2-long3 secondary candidate (7d 7T \u22120.70 14.3% \u00b7 14d 12T \u22120.27, both \u22640, enabled) \u2014 monitor, small n.\n\ud83d\udfe2 [info] volume-buildup-: 0 trades in 7d \u2014 stale window, NO action. pump-chain+: already heavily gated, monitor only.\n\ud83d\udfe2 [info] PICK (watchlist only \u2014 AI_TRADER_ENABLED=False, will NOT execute): LTC LONG @ 40.25, conf 72, rsi_at_pick 60.7. Precheck PASS all hard gates (R:R 0.76 grade D noted).\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nBTC sat AT EMA300 for 3.6h in LOW vol \u2014 zero-edge tape; the three regime sources disagree (agg LONG_BIAS / BTC NEUTRAL / continuum AT), flip rates 12 agg / 20 BTC per 24h = standing p50 state, no anomaly. The single open long is aligned and fresh; all 4 losers in the last 24h had mfe<0.40 with trailing never armed \u2014 mid-band chop entries (meta_rsi 51-57), not exit failures. The winning side on those was no-side: price never traveled. auto_trader scorecard still shows shorts as the historical paid side (+$3.38/52.2% vs longs \u2212$0.83/33.3%), but the current aggregate is LONG_BIAS \u2014 don't flip on a scorecard while the pin holds.\n\n\u2500\u2500 Recommendations \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n1. Escalate warrior-sr-confirm+ to brain_auditor with the quoted 7d/14d windows (disable or regime-restrict).\n2. Treat the book as entry-quality constrained: hold new mid-band entries until BTC resolves the EMA300 pin; chop-bleed is 95% (exit side is not the problem).\n3. Hold FARTCOIN LONG \u2014 no BE/trail due (\u22120.76%, 0.5h); no other open positions need intervention.\n4. LTC LONG pick is watchlist reference only; manually execute only if you want exposure before BTC resolves the pin.\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n```\n\nAnalysis merged into `watchdog_recommendations.json` (steers array untouched), pick written to `/root/.hermes/data/ai_trader_state.json`.\n",
-  "agent_timestamp": "2026-12-13T19:22:08.942619+00:00",
-  "regime_context": "CHOP PIN at EMA300. BTC 1m AT ema300 (47905) for 216 min, price 47937, zscore 0.04, velocity SLOW, acceleration FLAT, volume LOW. trend_quality=STRONG_DOWN (continuum 15m metric) vs market_phase=RECOVERY vs aggregate LONG_BIAS \u2014 mixed signals, zero edge tape. auto_trader agrees: regime=CHOP, decision=BRACKET, MANAGE_ONLY on the last negative-score cycles. Direction-flavored reads: aggregate source=LONG_BIAS (19:15Z), BTC 15m source=NEUTRAL (19:15Z), continuum=AT. Flip rate 12 agg / 20 BTC per 24h (standing p50 state, threshold for 'unusually unstable' is >=26). Implication for positions: 1 long is aligned with the aggregate but the pin means mean-reversion chop is the dominant mode \u2014 mid-band entries have no edge until BTC closes decisively above or below ema300 (precheck's own EMA300-pin advisory).",
-  "pattern_alerts": "VERIFIED from PostgreSQL at write time (meta_rsi / mfe_pct columns, not entry_rsi_14):\n\n1) warrior-sr-confirm+ IS COLD AND STILL FIRING \u2014 guard #374 windows both net <=0: 7d n=9 pnl=-0.72 WR=22.2% | 14d n=12 pnl=-2.02 WR=25.0%. Flag WARRIOR_SR_CONFIRM_PLUS_ENABLED=True with live 7d traffic (not a dead signal). WARNING: consider disable or regime-restrict to brain_auditor \u2014 this is the automated steers' steer-001 escalated with compliant windows. WINNING side: these were LONG confirmations at support during a chop pin \u2014 support held but never bounced far enough (GMX mfe 0.03, PONS mfe 0.21, both never armed). The right side was no-side / wait-for-trend; the signal fires on 'at support' which in chop = mid-band meat grinder.\n\n2) CHOP-BLEED SHARE = ENTRY-QUALITY BREACH: 7d dollar share 95.0% (43 losers, $ of loss from never-armed mfe<0.40 entries) vs 92% threshold; 14d 91.5% (101 losers). NULL mfe_pct losers: 0 in both windows (clean reading). Same-day arm rate companion: 46.2% (n=13) \u2014 informational only per #196, not a forecast. KPI verdict: push entry-quality filters / wait-for-trend posture, NOT exit tweaks \u2014 exits aren't owning the bleed, entries are.\n\n3) r2v2-long3: 7d n=7 -0.70 WR=14.3% | 14d n=12 -0.27 \u2014 both windows net <=0, enabled with live traffic. Secondary disable/tune candidate for brain_auditor (smaller n than warrior).\npump-chain+: 7d n=5 -0.41 WR=20% | 14d n=44 -0.83 \u2014 both <=0 but already heavily gated (V4 NEVER_REENABLE, HIGH blocks); monitor only, no new action.\nvolume-buildup-: 0 trades in 7d -> stale window, NO action (14d rows are pre-kill).\n\n4) Last 20 closes: 10W/9L/1T, winners avg small (+0.01 to +0.21), losses -0.02 to -0.20. Every loss is LONG except one guardian_orphan short. No RSI-extreme entry errors in the window (meta_rsi of losers 45-57). Failure mode = chop, not side-selection at extremes.\n\n5) auto_trader scorecard (82T): shorts +$3.38 / 52.2% WR vs longs -$0.83 / 33.3% WR \u2014 historical short-side edge, but current aggregate is LONG_BIAS; do NOT flip directional bias on a scorecard alone while the pin holds. Quote both."
+  "open_count": 0
 }
