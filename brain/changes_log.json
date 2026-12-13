@@ -6233,5 +6233,38 @@
     "after": "bar (ii) FAIL on decidable cohort; escalation withdrawn; default NO CHANGE",
     "rationale": "Prior reads used the never-armed (hindsight) cohort — not selectable at open+20m. The decidable cohort (peak20<0.40, n=90) loses money at every T. Units verified, reproducible, 14d+30d.",
     "impact": "Prevents shipping a losing exit-behavior change to the CEO on a number that cannot be realized."
+  },
+  {
+    "timestamp": "2026-12-13T17:07:31Z",
+    "agent": "brain_auditor",
+    "change": "Appended repro_attempt_381 (T20 cf sign-disagreement, 4 variants +0.42..+2.89 vs #380 -0.50, routed to own-conclusions) and peak20_second_condition_381 (X sweep preread) to amplify-prearm-deadline-20m-shadow; appended oos_interim_381 (TRANSITIONING 5T +0.07 not confirming) to long-btc-trans-shadow",
+    "type": "disposition",
+    "file": "data/shadow_disposition.json",
+    "before": "#380 cohort_correction_380 (withdrawal) only",
+    "after": "+repro_attempt_381 +peak20_second_condition_381 +oos_interim_381",
+    "rationale": "registered next-step study executed; reproducibility failure must be recorded where the escalation lives so12-14 cannot re-escalate unreproduced numbers",
+    "impact": "prearm stays NO CHANGE with an explicit reconciliation gate"
+  },
+  {
+    "timestamp": "2026-12-13T17:07:31Z",
+    "agent": "brain_auditor",
+    "change": "Closed checkpoint btc-17403-ema300-1400 (status surfaced->done): trade #17403 trailed out +0.05 at 13:52:48Z before its 14:00Z due time",
+    "type": "disposition",
+    "file": "data/checkpoint_registry.json",
+    "before": "surfaced (OVERDUE at 14:54Z watcher read)",
+    "after": "done with disposition note",
+    "rationale": "exit clock resolved correctly by profit-monster-trail before the condition could fire",
+    "impact": "registry back to 0 pending; watcher stops surfacing it"
+  },
+  {
+    "timestamp": "2026-12-13T17:07:31Z",
+    "agent": "brain_auditor",
+    "change": "Closed standing item 'pump-chain+ T-ack' — kill EXECUTED 2026-12-08 (commit 595304fc, PUMP_FLOW_PLUS_ENABLED=False), zero pump-chain+ trades in 5 days",
+    "type": "data",
+    "file": "CURRENT.md",
+    "before": "STANDING: pump-chain+ T-ack (17th run); CEO OWED included it",
+    "after": "CLOSED with evidence; CEO OWED updated",
+    "rationale": "side-find: the item was stale for 18 hourly runs — auto_1hr derives the text from context, not from a file",
+    "impact": "one false CEO-owed item removed; hourly should stop carrying it"
   }
 ]

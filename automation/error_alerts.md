@@ -8697,3 +8697,72 @@
 
 ## Error Alerts — 2026-12-13 09:58 UTC
 - **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-13 10:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-13 11:43 UTC
+- **REPEATED** (9x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BEAR+TOK, allowing despite TOK filter`
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BEAR+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-13 11:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-13 12:43 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: Command '['/usr/bin/python3', '/root/.hermes/scripts/brain.py', 'trade', 'add',`
+
+## Error Alerts — 2026-12-13 12:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-13 13:43 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: e, size=N, total_sz=N.N, notional_usdt=N.N, entry_price=N.N`
+
+## Error Alerts — 2026-12-13 13:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-13 14:09 UTC
+- **[WARN]** (checkpoint_watch): **DUE** `btc-17403-ema300-1400` (due 2026-12-13T14:00:00+00:00): BTC #17403 jup_yolo LONG (entry 47728, SL 47370, TP 48445): exit IF 1m stays BELOW continuum EMA300 through ~14:00Z (watchdog steer cycle 12:16Z, condition held 395min). Retract if 1m reclaims EMA300 and holds 15-30m. If neither, SL/TP stand.
+
+## Error Alerts — 2026-12-13 14:43 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+AT, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-13 14:54 UTC
+- **[WARN]** (checkpoint_watch): **OVERDUE** `btc-17403-ema300-1400` (due 2026-12-13T14:00:00+00:00): BTC #17403 jup_yolo LONG (entry 47728, SL 47370, TP 48445): exit IF 1m stays BELOW continuum EMA300 through ~14:00Z (watchdog steer cycle 12:16Z, condition held 395min). Retract if 1m reclaims EMA300 and holds 15-30m. If neither, SL/TP stand.
+
+## Error Alerts — 2026-12-13 14:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-13 15:00 UTC
+- **[WARN]** (freq_deviation_shadow): `btc-pump-rider+`: FREQ DEVIATION UNDER source=btc-pump-rider+ baseline=0.176/h current=0.000/h ratio=0.00 n_base=59 n_cur=0
+
+## Error Alerts — 2026-12-13 15:43 UTC
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK level: -N.N% from high, +N.N% from low — blocking TOK entries`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK WARNING: -N.N% | layers: TOK,TOK,BTC_LEVEL | vol=N.5x eth_div=-N.N% | BTC_LEVEL: TOK blocked (-N.N% from high)`
+
+## Error Alerts — 2026-12-13 15:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-13 16:43 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-13 16:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-13 17:00 UTC
+- **[WARN]** (freq_deviation_shadow): `warrior-sr-confirm+`: FREQ DEVIATION OVER source=warrior-sr-confirm+ baseline=0.030/h current=0.083/h ratio=2.80 n_base=10 n_cur=2
+
+## Error Alerts — 2026-12-13 17:43 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BEAR+TOK, allowing despite TOK filter`
+- **REPEATED** (14x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BEAR+AT, allowing despite TOK filter`
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+NEUTRAL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-13 17:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-13 18:43 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-13 18:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)

@@ -14260,5 +14260,25 @@
     "category": "entry sniper",
     "status": "shipped-shadow",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-13T17:07:31Z",
+    "run": 381,
+    "idea": "peak20 two-condition prearm + mandatory independent-reproduction limb for cohort-corrections",
+    "rationale": "#380 registered 'second condition at 20m that separates never-armed from slow-starters'; sweep: X=0.15/0.20/0.25 delta +0.48/+0.58/+0.98 all halves same-sign; hold cohort (peak20 0.15-0.40) 64% arm-later +0.21..+0.42 vs cut 34% arm -2.02. BUT the underlying T20 cf failed independent reproduction (sign disagreement with #380) — hence the meta-rule: no cohort-correction may withdraw OR escalate until two independent paths agree.",
+    "expected_impact": "+0.48..+0.98/14d if cf reconciles; prevents future selection-on-outcome escalations",
+    "category": "exit/arm lever",
+    "status": "preread-complete-blocked-on-reconciliation",
+    "risk": "medium"
+  },
+  {
+    "date": "2026-12-13T17:07:31Z",
+    "run": 381,
+    "idea": "STALE-ACK DETECTOR — cross-check CURRENT.md standing items against git flags/kill commits/last-trade-close each run",
+    "rationale": "pump-chain+ T-ack carried as pending for 18 hourly runs after the kill executed (commit 595304fc, 12-08; zero trades since). Standing lists drift from code; CEO wastes attention on closed items.",
+    "expected_impact": "removes false CEO-owed items; prevents re-opening closed decisions",
+    "category": "ops hygiene",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

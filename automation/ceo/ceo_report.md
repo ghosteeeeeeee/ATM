@@ -2617,3 +2617,23 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 11T -0.46 36.4% | 7d 104T -1.83 47.1%
 ### Findings: disk 92% used (repeated health WARN, 04:58-06:58Z); 7d net -1.83 with never-armed chop still owning bleed (chop-bleed 93.1%, 2nd day ≥92% gate); 7 items due ≤24h on control tower (all 12-14, none overdue-red). Proactive Q13 (coin_tracker updating): YES — coin_tracker.db + /var/www/html/coin_tracker_data.json written 07:40Z, hermes-coin-tracker.timer active (next 08:00Z).
 ### Recommendation: trim disk (92% → clear logs/old DB backups) before health_monitor escalates to critical; stall/arm stack due 12-12 owns the chop bleed — no new gates.
+
+## CEO Status — 20261213T113922Z
+### Health: pipeline=active (timer cycle, verified running 11:40Z) guardian=active open_pos=1
+### Numbers: 24h 9T -0.27 44.4% | 7d 93T -2.78 44.1%
+### Findings: disk 93% (WARN, repeated); 7 decision items due ≤24h on 12-14 (prearm bar-vii, rider-clonehunt, pg-netted, hotset-pin, arm-addon, weekly AMPLIFY, why-not)
+### Proactive Q (epoch-day%14=10: new signals this week?): 0 new signals — only shadow gates shipped (LONG-BIAS-ABOVE, LONG-BTC-TRANS); AMPLIFY/Flip-KPI 0 NEW all week; formal weekly 12-14 owns re-rank.
+### Recommendation: none — disk cleanup + 12-14 formal weekly packet (prearm sign-off first) belong to deep run.
+
+## CEO Status — 20261213T153923Z
+### Health: pipeline=active (timer-fired 15:40Z, cycle #322737 rc=0) guardian=active open_pos=0
+### Numbers: 24h 12T -0.13 50.0% | 7d 86T -2.90 41.9%
+### Findings: 7d WR 41.9% with LONG mix 7.8:1 and chop-bleed at 98.8% (4th run ≥92) — known arm-gap/chop cohort, no new signal defect. Disk 93% used (WARN). Overdue checkpoint btc-17403-ema300-1400 (trade since closed, open_pos=0).
+### Recommendation: Act on disk usage before it hits 95%; re-check overdue checkpoint disposition on next deep run.
+### Rotating Q (coin_tracker): scores FRESH (88 coins, 0 errors, 15:40Z) but coin_tracker signals this week = 0 — delegate a phase-transition signal build to signal_analyst.
+
+## CEO Status — 20261213T193923Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 14T +0.08 57.1% | 7d 83T -2.48 44.6%
+### Findings: disk 93% used (4x WARN today); rotating Q = coin_tracker scores updating: YES — timer fired 19:30Z exit 0, 88/113 agg_scores fresh <30min; 25 rows (APEX/FET/LINEA/MORPHO/MOVE…) frozen 2026-08-15 = delisted-symbol residue, not a stall.
+### Recommendation: prune logs/DB before disk hits 95%; leave the 25 frozen coin rows to the weekly run (confirm delist, then delete).

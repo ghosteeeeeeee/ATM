@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-13 07:44 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-13 19:44 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,276 | **WR:** 51.9% | **PnL:** -134.18%
+- **Total trades (all time):** 4,286 | **WR:** 51.9% | **PnL:** -133.79%
 - **Date range:** 2026-07-29 → 2026-12-13
 
 ---
@@ -23,7 +23,7 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| jup_yolo_mirrored | LONG | 4 | 50.0% | -0.52 | ❓ | Needs more data |
+| warrior-sr-confirm+ | LONG | 4 | 50.0% | -0.89 | ENABLED | Needs more data |
 
 ---
 
@@ -41,7 +41,7 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] jup_yolo_mirrored LONG** — WR=50.0%, PnL=-0.52% over 4 trades. Monitor next cycle.
+1. **[WATCH] warrior-sr-confirm+ LONG** — WR=50.0%, PnL=-0.89% over 4 trades. Monitor next cycle.
 
 ---
 
@@ -53,6 +53,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-13 | 32ce258 | brain_auditor #380: withdraw prearm-20m escalation (hindsigh... |
 | 2026-12-11 | bb58899 | logs: hourly analysis 2026-12-11 14:58 — storm packet (windo... |
 | 2026-12-11 | c6cb19e | trendline: the active-refit / closed-freeze split (the CEO: ... |
 | 2026-12-10 | 7b74c37 | auto_1hr: storm packet (window-min -1.57%) + hourly log 2026... |
@@ -62,6 +63,5 @@ None found. Top performers are already enabled.
 | 2026-12-08 | 30dff5c | ai-trader-chop: BTC chop-bounce signal (the 4-tap internal-b... |
 | 2026-12-08 | e1eea82 | logs: hourly analysis 2026-12-08 16:58 — no config change, c... |
 | 2026-12-08 | 595304f | scripts+automation: pump-chain+ KILL EXECUTED + maker short-... |
-| 2026-12-08 | c699cb9 | Auto-1hr: 2026-12-08 13:00 hourly analysis — no config chang... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

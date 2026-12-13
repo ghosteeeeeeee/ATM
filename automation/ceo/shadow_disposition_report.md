@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-13T08:46:51.806432+00:00
-registry: 199 entries (open=32)
+# Shadow disposition report — 2026-12-13T17:08:50.758165+00:00
+registry: 200 entries (open=33)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -203,3 +203,4 @@ registry: 199 entries (open=32)
 - OPEN amplify-aitrader-extreme-short-early: deadline=2026-12-24T00:00:00Z | (no parseable source)
 - OPEN amplify-atr-trend-plus-normal-long-early: deadline=2026-12-19T00:00:00Z | (no parseable source)
 - OPEN amplify-rider-extreme-clonehunt-preread-378: deadline=2026-12-14T00:00:00Z | (no parseable source)
+- OPEN rider-high-vol-shadow: deadline=2026-12-20T00:00:00Z | (no parseable source)

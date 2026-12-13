@@ -3562,7 +3562,71 @@
         "verdict": "BAR (ii) FAIL. DO NOT ESCALATE 'all bars clear' at the 12-14 formal weekly. Default stays NO CHANGE — which is also the correct trading outcome: the rule as specified loses money. chop-bleed remains real but THIS lever does not fix it.",
         "next": "If the lever is to be revived, it needs a SECOND condition at 20m that separates the 47 never-armed from the 43 slow-starters; that is a new pre-registered study, not a re-run of this one."
       },
-      "bar_vii_status_380": "WITHDRAWN from escalation — bar (ii) re-measured FAIL on the decidable cohort; escalating a hindsight number to the CEO would repeat the selection-on-outcome pattern (2026-10-08, 4 failed analyses)."
+      "bar_vii_status_380": "WITHDRAWN from escalation — bar (ii) re-measured FAIL on the decidable cohort; escalating a hindsight number to the CEO would repeat the selection-on-outcome pattern (2026-10-08, 4 failed analyses).",
+      "repro_attempt_381": {
+        "at": "2026-12-13T17:05:00Z",
+        "by": "brain_auditor #381",
+        "severity": "REPRODUCIBILITY DISAGREEMENT — do not escalate either number",
+        "what": "Independent re-implementation of the #380 decidable T20 counterfactual (brain/analysis/prearm_peak20_study.py, units-verified 5/5) does NOT reproduce cohort_correction_380 (n=90 / actual -1.88 / cf -2.38 / delta -0.50).",
+        "variants_tried": [
+          "named-set, high/low peak, alive@20m only: n=71 actual -1.81 cf -1.39 delta +0.42",
+          "named-set, high/low peak, incl closed-before-20m (cf=actual): n=89 actual -3.88 delta +0.42",
+          "named-set, close-basis peak, alive only: n=78 delta +0.47",
+          "all-signals ex-atr-trend-/pump-chain- (4 basis/mode combos): delta +0.92 .. +2.89"
+        ],
+        "sign_disagreement": "#380 says cutting at T20 is WORSE (-0.50); every independent variant says BETTER (+0.42 .. +2.89). #380's original script was inline/tmp (not in repo) so the two paths cannot be diffed directly.",
+        "action": "ROUTE TO own-conclusions reconciliation BEFORE any prearm revival. Neither the withdrawal nor a re-escalation stands on an unreproduced number. Default stays NO CHANGE (which #380 and this run agree on as the safe state)."
+      },
+      "peak20_second_condition_381": {
+        "at": "2026-12-13T17:05:00Z",
+        "by": "brain_auditor #381",
+        "study": "Pre-registered second condition per cohort_correction_380.next — does peak-favorable-within-20m (peak20) separate never-armed from slow-starters?",
+        "window": "14d, named signal set (excl atr-trend-, pump-chain-), alive@+20m n=103, closed-before-20m n=53 (unaffected by the rule), units-verified",
+        "sweep_cut_if_peak20_lt_X": {
+          "0.05": {
+            "n": 12,
+            "delta": -0.47,
+            "halves": "-0.40/-0.07 SAME"
+          },
+          "0.10": {
+            "n": 20,
+            "delta": -0.73,
+            "halves": "-0.67/-0.06 SAME"
+          },
+          "0.15": {
+            "n": 29,
+            "delta": 0.48,
+            "halves": "+0.44/+0.04 SAME",
+            "arm_later_cut": 10
+          },
+          "0.20": {
+            "n": 38,
+            "delta": 0.58,
+            "halves": "+0.26/+0.32 SAME",
+            "arm_later_cut": 16
+          },
+          "0.25": {
+            "n": 47,
+            "delta": 0.98,
+            "halves": "+0.25/+0.73 SAME",
+            "arm_later_cut": 20
+          },
+          "0.30": {
+            "n": 53,
+            "delta": 0.6,
+            "halves": "-0.04/+0.64 FLIP",
+            "arm_later_cut": 23
+          }
+        },
+        "separation_check": "X=0.15: cut cohort arm-later 34% actual -2.02 vs hold cohort (peak20 0.15-0.40) arm-later 64% actual +0.21 — the hold side DOES separate (64% vs 34% arm rate, positive vs negative net). X=0.20: hold 64% arm / +0.42.",
+        "verdict": "PRELIMINARY — positive deltas at X=0.15-0.25 with same-sign halves, but the underlying T20 cf is exactly what failed reproduction above (repro_attempt_381). DO NOT PRE-REGISTER A SHIP on numbers whose baseline does not reproduce. Next step = own-conclusions reconciliation of the T20 cf method; only then re-run this sweep on the agreed method and consider a shadow ship.",
+        "script": "brain/analysis/prearm_peak20_study.py (--selfcheck PASS: units 5/5, T=20m locked)",
+        "windows_7d_30d": {
+          "30d": "X=0.15 +1.29 / X=0.20 +1.42 / X=0.25 +2.05 / X=0.30 +1.80, ALL halves SAME-SIGN; separation holds: hold-cohort 58-59% arm-later vs cut 35-39%",
+          "7d": "deltas +0.04..+0.73 but halves FLIP at every X (n_cut 5-29 too small) — 7d does NOT confirm",
+          "verdict_amended": "pattern is 14d+30d same-sign with 7d underpowered — still PRELIMINARY and still gated on repro_attempt_381 (the cf method itself is disputed)"
+        }
+      }
     },
     {
       "id": "monitor-r2v2-extreme-cell",
@@ -4241,7 +4305,16 @@
         "fk re-measure on the read window exceeds 25%",
         "independent reproduction fails (own-conclusions agent)"
       ],
-      "notes": "Regime source = continuum_context.get_btc_trend_context() (same source signal_schema writes into metadata['btc_regime']). Metadata is written at signal creation, gate evaluates live at compaction - timing skew possible, same as BTC-REGIME-ALIGN precedent. Self-check: python3 scripts/test_long_btc_trans_shadow.py"
+      "notes": "Regime source = continuum_context.get_btc_trend_context() (same source signal_schema writes into metadata['btc_regime']). Metadata is written at signal creation, gate evaluates live at compaction - timing skew possible, same as BTC-REGIME-ALIGN precedent. Self-check: python3 scripts/test_long_btc_trans_shadow.py",
+      "oos_interim_381": {
+        "at": "2026-12-13T17:05:00Z",
+        "by": "brain_auditor #381",
+        "method": "PG trades opened since shadow ship (2026-12-11 04:47Z), direction LONG, grouped by metadata btc_regime (same continuum_context source the gate reads)",
+        "would_block_cohort": "TRANSITIONING n=5 WR 80.0% net +0.07 arm 60.0%",
+        "control_same_window": "BULL_TREND n=14 35.7% -0.64 | BEAR_TREND n=2 100% +0.26 | RANGING_BULL n=2 100% +0.12 | other-LONG n=18 +0.74",
+        "verdict": "OOS NOT CONFIRMING (n=5, sign POSITIVE vs 30d -3.87 premise) — shadow stays LOG-ONLY, no enforce trajectory change. Current bleed cell is BULL_TREND LONG (7d 34T 26.5% -2.39 arm 32.4%), which this gate does NOT cover — that cell is in LONG-BIAS-ABOVE's lane (due 12-17).",
+        "shadow_lines": "2795 [LONG-BTC-TRANS-SHADOW] lines in logs/signal-compactor.log since 12-11 (per-compaction emits, NOT trades — token-day dedupe still owed at 12-18 read)"
+      }
     },
     {
       "id": "amplify-aitrader-extreme-short-early",
