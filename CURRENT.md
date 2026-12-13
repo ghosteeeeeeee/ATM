@@ -1,7 +1,8 @@
-# CURRENT — brain_auditor run #382 (2026-12-13 20:56 UTC)
+# CURRENT — daily-orchestrator run (2026-12-13 21:25 UTC) + brain_auditor #382 (20:56 UTC)
 
 ## READINESS
-- **0 open** (watchdog 20:30Z: open_trades=[], health good) · session lock **ABSENT** · CEO_PROTECTED untouched · size-reduce **0.25x** (file truth) · registry **0 pending** · 0 new Tracebacks (3 in pipeline.log = 12-12 pending_order_monitor, rc=0 since) · constants diff vs HEAD **EMPTY** (this run edited only auto_1hr_prompt.md + a comment in signal_compactor.py)
+- **0 open** (watchdog 20:30Z: open_trades=[], health good) · session lock **ABSENT** · CEO_PROTECTED untouched · size-reduce **0.25x** (file truth) · registry **0 pending** · 0 new Tracebacks (3 in pipeline.log = 12-12 pending_order_monitor, rc=0 since) · constants diff vs HEAD **EMPTY** (this run edited only auto_1hr_prompt.md + a comment in signal_compactor.py; orchestrator run edited 0 constants)
+- **DISK FIXED: 93% → 89% (13G free)** — orchestrator 21:10-21:19Z: price_history re-run #2 (−525MB, plan Execution Record #2) + journal vacuum (−833MB) + snapd disabled-revs/cache (−3.3G). Health-monitor disk WARN should clear next :58 run. Next gate df≥85% ~2 months.
 - regime: 15m SHORT_BIAS vs 4h LONG_BIAS = **disagree → chop protocol** (steer-002 upheld: 0 open = correct) · vol NORMAL(now)/LOW(recent) · continuum AT · market_phase CALM
 
 ## WINDOWS (PG fresh 20:33Z — gross / fees / **net**)
@@ -43,7 +44,7 @@
 - **12-15:** long-mix-recheck (CEO) + feevictim + maker short-only pilot deadline + long maker scoped walk + ugb-bypass-hole
 - **12-16:** bb-squeeze HIGH LONG watch deadline · **12-17:** long-bias-above FIRST READ (owns BULL_TREND LONG bleed) · **12-18:** long-btc-trans-shadow read
 - **12-19:** capture-leaderboard giveback + atr-trend+ normal long early · **12-20:** r2v2 WHOLE-SIGNAL KILL + rider-high-vol enforce read · **12-23:** jup NORMAL LONG re-measure · **12-24:** warrior monitor (re-base unreachable 14d bar; #379 creative-1)
-- **STANDING:** floor_admit verdict (edge zero) · slippage BUILD #1 · session_brain topic-index repair (19th) · win_capture join producer · pg-netted double-count bug
+- **STANDING:** floor_admit verdict (edge zero) · slippage BUILD #1 · session_brain topic-index repair (19th) · win_capture join producer · pg-netted double-count bug · mtf_macd_tuner.db 712MB no-retention (next 85% review) · pong items 1-6 all CEO/backtest-gated (item 7 already fixed)
 
 ## CEO OWED
 prearm — NO CHANGE, 12-14 T20 reconciliation first · floor_admit verdict (READY-FAIL) · slippage BUILD #1 · session_brain repair · **warrior LONG one-key disable (optional; monitor to 12-24)** · boost phantom history (rider 1.5 never landed — now marked; future boosts must pin)

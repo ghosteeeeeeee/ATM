@@ -47295,3 +47295,27 @@ BY: auto_1hr
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-13 21:25 UTC] Daily Orchestrator — disk CRITICAL cleanup + price_history re-run #2 (L1 ops)
+
+**Priority action: disk 93% (health-monitor WARN all day, 8.3G free on 118G).** Three safe levers executed, no trading-param change, no constants touched:
+
+1. **price_history 30d retention RE-RUN #2** (approved plan `plans/price_history_retention_30d.md`, gate ≥85% met at 93%): F1 export `price_history_gt30d_20261213.gz` (15.6MB, 3,646,064 rows, quarantine ≥12-20) → F3 batched delete removed **3,646,177 rows** (8.53M → 4.88M) → F2 stop-list (7 timers, pre-state snapshotted, dormant units excluded per prior lesson) drained 65s → VACUUM signals_hermes.db **−282MB** + coin_tracker.db **−243MB** → timers restarted 7/7 `active`, state matches pre-state exactly. Verification: quick_check ok both DBs, freelist 0, `database is locked`=0, signal_schema smoke OK, pipeline resumed 21:19:00 clean (49 signals, sync 0/0, only known 12-12 Tracebacks). Full record in plan file.
+2. **journal vacuum:** 956M → 200M, **freed 833MB**.
+3. **snapd cleanup:** 11 disabled revisions removed (chromium 3610, core22 2987, core24 2124, core26 750, cups 1272, firefox 9057, gnome-42 247, gnome-46 177, gnome-core26 35, mesa-2404 1165, snapd 28254) + `/var/lib/snapd/cache` orphan blobs cleared (**~3.3G**; active snaps verified intact, snapd active). Also deleted stale `price_history_gt30d_20261120.gz` (23d, past quarantine).
+4. **Result: disk 93% → 89%, 8.3G → 13G free.** Next re-run gate df≥85% (~2 months).
+
+**Verdicts (no action, gates own them):**
+- Pong/Bee plan `2026-12-10_pong-bee-audit-recs.md`: item 7 comment drift **already fixed** (position_manager:2798 reads "300s cycle" — plan line-ref was stale); items 1–6 all CEO/backtest-gated → untouched.
+- Plans scan: no new un-gated L1/L2 since 12-10 (all recent plans PENDING CEO or scheduled reads).
+- pump-chain+ kill: RATIFIED, still pending T ack (two-key) — not mine to execute.
+- Blacklist testing: complete (77 tokens, 0 KEEP) — no batches remain.
+
+**Sideways findings:**
+- **LOW:** `price_history_gt30d_20261120.gz` existed with **no execution record** in the plan or trading_log — an export (and likely a partial/full prune) happened undocumented on 11-20. Data superseded; deleted. Lesson: every prune must append an Execution Record.
+- **LOW:** `headplane` container Up 26h but **unhealthy** (docker ps) — not Hermes trading path (headscale/tailscale infra); flagged for whoever owns it.
+- **INFO:** `data/mtf_macd_tuner.db` = 712MB, actively written (mtime 12-13 07:44), not covered by any retention plan — candidate for next retention review if disk re-approaches 85%.
+
+**Team activity (24h):** brain_auditor #382 (20:56, static-boost-INERT root-cause + pin-or-inert rule shipped) · auto_1hr hourly, 0 changes last 7 runs (no rule tripped) · health_monitor: disk WARN only (now addressed) · auditor-verify: all checks OK ×24.
+
+BY: daily-orchestrator

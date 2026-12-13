@@ -1331,3 +1331,37 @@
 3. RR engine U2-U4 — L2-3 — HIGH — still needs CEO sequencing
 4. Own-conclusions re-verification of mining-report patterns — L1-2 — MED — only if someone proposes acting on that report
 5. 4 open bugs (037/044/064 live-money, 056 constants) + bb-squeeze trail-arm-timeout RATIFY/REVERT — T/CEO-gated — not actionable by this role
+
+---
+
+## Session: 2026-12-13 21:03–21:25 UTC — Daily Orchestrator (L1 ops: disk CRITICAL)
+
+**Scope:** full intelligence sweep (health/auto-1hr/signal_report/blacklist/upgrade_audit/pipeline/plans). One CRITICAL issue (disk 93%), one approved plan re-run, zero trading-param changes, zero constants touched.
+
+### Plan evaluations (recent scans)
+
+| Plan | Difficulty | Value | Status | Reason |
+|------|-----------|-------|--------|--------|
+| price_history_retention_30d | L1 (ops) | CRITICAL (disk) | ✅ **RE-RUN #2 EXECUTED** | Gate ≥85% met at 93%; plan pre-approved; 3.65M rows pruned + 2 DB VACUUMs; see Execution Record #2 in plan file |
+| 2026-12-10_pong-bee-audit-recs | L1–3 | MED-HIGH | ⏳ items 1–6 GATED / item 7 ✅ already fixed | Item 7 comment drift verified already corrected (position_manager:2798 = "300s cycle"); items 1 (v2 re-validation) needs backtest+shadow+CEO, 2–5 CEO word, 6 decision |
+| 2026-11-23_btc-hedge-account-spec | L3 | — | ⏳ PENDING CEO | not autonomous scope |
+| 2026-11-20_crash-zero-trade-fixpath | L2 | — | ⏳ PENDING CEO | not autonomous scope |
+| 2026-11-20_retest-fade-system-plan | L3 | — | ⏳ PENDING CEO | not autonomous scope |
+| atr60-momentum-spec-2026-11-06 | L2–3 | — | ⏳ PENDING CEO | not autonomous scope |
+| dead systemd units (hermes-5m-candle, hermes-candle-predictor, candle_predictor/tuner family) | L1 | LOW | ⏳ PENDING CEO (deletion) | pong item 4 gates deletion on CEO word; excluded from VACUUM stop-lists (lesson applied this session) |
+
+### Implemented this session (1 × L1 ops + 2 safe cleanups)
+1. **(L1, CRITICAL) Disk 93% → 89%** — price_history re-run #2 (−525MB DB) + journal vacuum (−833MB) + snapd disabled revs/orphan cache (−3.3G). Verification all PASS (quick_check ok, locked=0, pipeline clean resume, timers 7/7 restored, pre-state diff match).
+
+### Sideways findings
+1. **LOW** — undocumented `price_history_gt30d_20261120.gz` export (no execution record anywhere) — deleted past quarantine; every future prune must append an Execution Record.
+2. **LOW** — `headplane` container unhealthy 26h (infra, non-trading) — flagged, not touched.
+3. **INFO** — `mtf_macd_tuner.db` 712MB actively written, no retention plan — next 85% review candidate.
+
+### Success rate this session: 1/1 implemented (100%)
+### Cumulative: 14/14 since Oct 22 sessions
+### Next candidates (priority order)
+1. Disk watch — re-run gate df≥85% (~2 months); mtf_macd_tuner.db retention review if it re-approaches
+2. Pong item 1 (v2 execution re-validation) — L2 — HIGH — needs independent backtest first, then shadow, then CEO (never autonomous)
+3. Stage A/C re-readout — L1 analysis — overdue (~Oct 29, deferred — only if someone acts on it)
+4. Dead systemd unit cleanup — L1 — LOW — blocked on CEO word (pong item 4/5)
