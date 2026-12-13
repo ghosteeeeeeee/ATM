@@ -14176,5 +14176,14 @@
     "prior_art": "[risk-budget decision, 2026-10-21] chop-detector momentum filter exists; [exit asymmetry, 2026-10-31] two chop systems noted",
     "category": "entry sniper",
     "risk": "n/a — not shipping"
+  },
+  {
+    "date": "2026-12-13T00:44:57Z",
+    "idea": "Joint tripwire: chop-bleed >=92% AND 7d arm rate <55% in the same read -> auto-emit a packaged CEO escalation (prearm-20m bar-vii packet) instead of a passive KPI line",
+    "rationale": "chop-bleed and arm rate are two views of the same never-armed class; each alone has been reported for weeks without moving the CEO-blocked lever. Jointly they fired for the first time this run (92.0% + 54.2%). Session prior art: [yolo dash 2026-11-02] armed variant beats no-arm (+34.76 vs +31.26, WR 77%); [risk-budget decision 2026-10-21] 'not blanket disabling signals, only the regime they are not performing well in'.",
+    "expected_impact": "converts a standing report number into a decision packet; zero behavior change",
+    "category": "process / escalation",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

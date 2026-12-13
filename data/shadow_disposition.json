@@ -3426,7 +3426,7 @@
       "status": "open",
       "created_at": "2026-11-28T09:05:00Z",
       "created_by": "brain_auditor #312 weekly AMPLIFY emit",
-      "deadline": "2026-12-13T00:00:00Z",
+      "deadline": "2026-12-14T00:00:00Z",
       "default": "NO CHANGE - shadow logging only until all bars clear + CEO sign-off on exit behavior",
       "why_now": "the armed/unarmed split is the whole book: 30d armed 337T +19.55 (87.8%) vs unarmed 293T -23.21 (13.3%); 7d reached+0.40 75T 85.3% +3.25 vs never 51T 13.7% -4.31. Unarmed bleed (-23.21) exceeds the entire 30d gross deficit (-3.66). Entry metadata cannot predict arming (8 features x n=630 all land 46-62% arm-rate, noise nets) -> the lever must be time, not entry quality.",
       "evidence": {
@@ -3490,7 +3490,24 @@
         "producer_status": "[PREARM-DEADLINE-SHADOW] still 0 log lines since 11-28 (never wired); offline PG+candle CF substitutes and is disclosed — measurement as written is NOT running",
         "verdict": "ALL NUMERIC BARS CLEAR -> ESCALATE CEO GO (exit-behavior change, bar vii is CEO-owned)"
       },
-      "escalation": "CEO GO requested 2026-12-11 #371; default stays NO CHANGE until sign-off"
+      "escalation": "CEO GO requested 2026-12-11 #371; default stays NO CHANGE until sign-off",
+      "deadline_read_12_13": {
+        "at": "2026-12-13T00:40:00Z",
+        "by": "brain_auditor #377",
+        "deadline_status": "PASSED (was 2026-12-13T00:00:00Z)",
+        "bar_i_n": "PASS — fresh 14d offline would-cut cohort n=53 (>=30); actual pnl -7.71",
+        "bar_ii_delta": "prior measured +4.25/14d (#371) — premise still live: named-signal never-armed 14d 58T -8.07",
+        "bar_iii_substitution": "PASS, STRENGTHENED — fresh re-measure 0/53 (0.0%) re-fire same token+direction within 30m of close (vs 97.5% do-NOT at #371)",
+        "bar_iv_halves": "PASS (older +2.40 / newer +1.85 same-sign, #369/#371)",
+        "bar_v_exclusions": "PASS (atr-trend-, pump-chain- excluded)",
+        "bar_vi_fees": "PASS (0 re-fires = zero substitution fee; CF delta gross disclosed)",
+        "bar_vii_ceo": "OUTSTANDING — sole remaining blocker; exit-behavior change = CEO-owned",
+        "producer_status": "[PREARM-DEADLINE-SHADOW] still 0 log lines (never wired since 11-28); offline PG+candle CF is the substitute, disclosed",
+        "context": "chop-bleed canonical 7d hit 92.0% dollar (>=92 escalate gate) same read; 7d arm rate 67.2%->54.2% WoW; 14d never-armed 95T -12.88 vs armed 147T +11.04",
+        "verdict": "ALL NUMERIC BARS CLEAR -> ESCALATE to CEO at formal weekly 12-14. Default stays NO CHANGE until sign-off."
+      },
+      "updated": "2026-12-13T00:40:00Z",
+      "disposition": " | DEADLINE READ 12-13 #377: passed at 00:00Z with all 6 numeric bars still clear (iii strengthened to 0% re-fire n=53); bar vii CEO sign-off outstanding; EXTENDED to 12-14 formal weekly, default NO CHANGE unchanged."
     },
     {
       "id": "monitor-r2v2-extreme-cell",
@@ -4076,7 +4093,18 @@
       "title": "LONG-BIAS-ABOVE shadow first read (log-only gate shipped 2026-12-10)",
       "desc": "signal_compactor shadow emits [LONG-BIAS-ABOVE-SHADOW] WOULD-BLOCK when token4h=LONG_BIAS AND BTC ema300=ABOVE (flag LONG_BIAS_ABOVE_SHADOW, log-only, zero deny). Pre-reg bars for ENFORCE: (a) >=30 shadow would-block lines collected, (b) counterfactual cohort same-sign negative on 7d AND 14d windows at read time, (c) blocked-would-win share of LONG winners <=20%, (d) crash-month confounder addressed — must hold in a non-crash sub-window or be labeled regime-specific and left shadow. FAIL any bar -> keep shadow or kill flag. Evidence base: 30d 60T net -2.33 WR 38.3% 5/5 neg ISO wks binom p=0.031, blocks 12.7% of 181 LONG winners; full LONG_BIAS LONG 107T -3.57 6/6 neg wks Fisher p=0.035.",
       "evidence": "PG trades 30d: LONG x entry_regime_4h=LONG_BIAS x metadata btc_ema300_position=ABOVE = 60T -2.33 WR 38.3% arm 36.7%; NEUTRAL+ABOVE control 147T -0.19 WR 55.1% (label-specific, not EMA-specific); BELOW cohort 29T -0.52 WR 51.7% won. Weekly -0.02/-0.05/-0.42/-0.74/-1.09.",
-      "not_a_duplicate_of": "BTC_REGIME_ALIGN (continuum-score allow for NEUTRAL longs, different direction) / LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK (SHORT_BIAS side, bypass path) / LONG_NEUTRAL_BLOCK (NEUTRAL, demoted to x0.7 2026-11-20)"
+      "not_a_duplicate_of": "BTC_REGIME_ALIGN (continuum-score allow for NEUTRAL longs, different direction) / LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK (SHORT_BIAS side, bypass path) / LONG_NEUTRAL_BLOCK (NEUTRAL, demoted to x0.7 2026-11-20)",
+      "corroboration_12_13": {
+        "at": "2026-12-13T00:40:00Z",
+        "by": "brain_auditor #377",
+        "independent": "Fresh PG read of the FULL token-4h LONG_BIAS LONG cell (no EMA300 condition) reproduces the shipped shadow base:",
+        "windows": "7d 36T -1.81 WR 33.3% arm 33.3% (fisher p=0.043) | 14d 56T -2.82 WR 37.5% arm 41.1% (p=0.012) | 30d 111T -5.20 WR 43.2% arm 44.1% (p=0.030) — same sign all three",
+        "weekly": "5 of 6 consecutive ISO weeks negative (11-02 +0.04 / -0.75 / -0.94 / -0.80 / -1.23 / -1.60)",
+        "spread": "not one signal: warrior 9T -1.79 · r2v2 12T -1.04 · rider 20T -0.82 · atr-trend+ 13T -0.47 · jup 12T -0.34 (bb-squeeze +0.05, pump-chain +0.47)",
+        "shadow_live": "862 [LONG-BIAS-ABOVE-SHADOW] WOULD-BLOCK lines in pipeline.log, latest 2026-12-12 23:02Z — collecting, bar (a) >=30 MET",
+        "note": "arm-split confounder recorded: 14d cell armed 23T +2.07 vs never 33T -4.89 — cell loss is never-armed-concentrated, consistent with the standing arm-gap story; does not change the pre-registered bars"
+      },
+      "updated": "2026-12-13T00:40:00Z"
     },
     {
       "id": "monitor-warrior-chop-neverarmed",
