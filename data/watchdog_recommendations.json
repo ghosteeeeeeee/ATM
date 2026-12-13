@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T08:46:23.800882+00:00",
+  "timestamp": "2026-12-13T09:46:26.137044+00:00",
   "steers": [
     {
       "severity": "warning",
@@ -14,20 +14,16 @@
   "regime": {
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "AT",
+    "continuum": "BELOW",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "NEG",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
+    "acceleration_state": "FLAT",
     "volume_regime": "LOW",
     "linreg_alignment": 0.5,
-    "wyckoff_phase": "DISTRIBUTION",
-    "market_phase": "RECOVERY",
+    "wyckoff_phase": "UNKNOWN",
+    "market_phase": "CALM",
     "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 0,
-  "deep_analysis": "TRADE WATCHDOG \u2014 WARNING\n\nOpen Trades: 1 (1 long, 0 short) | Unrealized: 0.00 USDT\nRegime: MIXED \u2014 aggregate 15m SHORT_BIAS, BTC 15m/4h SHORT_BIAS, continuum ABOVE EMA300/LEAN_BULL, volume LOW | Volatility LOW\n\nOPEN TRADE \u2014 W LONG #17402 (bb-squeeze+, opened 06:57Z, 0.8h, flat 0.0%):\nEntered at meta_rsi 75.0 = exact LONG ceiling, chasing a +1.4% pump. Squeeze thesis unproven: 0.8h flat, 1m RSI cooled 75\u2192~51, volume regime LOW. Price holding 0.00718-0.00719, above the 0.00714 pre-breakout base. SL 0.00709384 under base = correct placement; TP 0.00727755 = +1.5%. Coin-level regime LONG_BIAS conf 88.3 (+1.13%/16 candles) \u2014 aligned with the coin, against the scanner aggregate. Would I open this fresh today? No \u2014 entered at the RSI ceiling in LOW volume with scanners leaning short; but the base is holding, so hold-with-condition, not exit. Steer: exit if 5m closes < 0.00714 (condition re-read this cycle: last 5m close 0.00719 \u2192 still holds, age=1 cycle unexecuted).\n\nREGIME CONTEXT: Sources disagree and all are named \u2014 aggregate 15m = SHORT_BIAS (13L/26S/84N of 123), regimes.BTC 15m = SHORT_BIAS, 4h = SHORT_BIAS, continuum = ABOVE EMA300 (consecutive 106 min) with LEAN_BULL linreg. Flip rate: 7 aggregate flips / 30 dumps since the 00:30 log rotation \u2248 22/24h equivalent = normal p50 churn (baseline p50 19-20, p95 26) \u2014 NOT a trend tape (<6 has not occurred since Oct 2), NOT unstable. Direction states survive ~1h on average, so no snapshot directional steer; any direction-flavored line must name its source and be re-tested next cycle.\n\nPORTFOLIO: 1 position, 100% long. 7d closed book: LONG 94T $-1.85 WR 46.8% vs SHORT 9T +$0.02 WR 55.6%. Auto-trader lifetime: shorts +$3.38 (52.2% WR n=46) vs longs -$0.83 (33.3% WR n=36). We are long-only while 3 of 4 sources lean short \u2014 reported as observation only (continuum above EMA300 does favor longs; churn normal); re-test if aggregate holds SHORT_BIAS 15-30m with volume.\n\nLOSS PATTERN (last 24h, n=7, PostgreSQL + meta_rsi): ALL 7 were LONG, ALL never armed (mfe 0.05-0.40, trailing_activated=False), exits = atr_sl_hit x3 / hard_sl / hard_max_loss / stale_exit / UNIVERSAL_MAX_HOLD. Entry meta_rsi 45.6-59.5 = mid-band, NOT an RSI-extreme problem. 7d cohort: 43 armed winners vs 47 unarmed losers (armed losers only 4). THE WINNING SIDE: (a) the armed trail cohort \u2014 trades that prove themselves to +0.40% then ride; (b) shorts \u2014 the lone recent SHORT (#17382 BTC, meta_rsi 71.8) won. We keep buying mid-band LONGs that never prove; the market's winning side was either patience (wait for arm) or the short. This is the arm-gap class again, not entry-timing-at-extremes.",
-  "agent_timestamp": "2026-12-13T07:53:51.780624+00:00",
-  "regime_context": "MIXED / CHOP-leaning. Named sources: aggregate 15m scanner = SHORT_BIAS (13L/26S/84N, 123 tokens, 07:45Z); regimes.BTC 15m = SHORT_BIAS; 4h scanner = SHORT_BIAS; continuum = BTC ABOVE EMA300 (48270 vs 48236, 106 consecutive min) linreg LEAN_BULL, volume LOW, velocity SLOW, acceleration POSITIVE, trend_quality STRONG_UP, market_phase DECLINING, wyckoff UNKNOWN. Volatility LOW, zscore STRONG_POS. auto_trader: decision BRACKET, regime CHOP for 6 straight decisions, score long=25/short=-5 at 48611. Flip rate \u224822/24h equivalent (7 flips/30 dumps since 00:30 rotation) = normal p50 churn, not p95-unstable and not a <6 trend tape. Operational meaning: no fresh directional entries until one side sustains 15-30m with volume; existing positions run with condition-keyed exits; direction-flavored steers must name their source and be re-tested next cycle.",
-  "pattern_alerts": "VERIFIED (PostgreSQL, queried this cycle):\n\n1) ENTRY-QUALITY AT THE LINE \u2014 chop-bleed DOLLAR share 7d 92.9% (>=92% line), 14d 91.5%; NULL-mfe losers 0 of 51 (7d) / 0 of 101 (14d); same-day arm rate 100% but only 2 closes today (tiny n, companion reading only). 7d: 43 armed winners / 47 unarmed losers. Action: route to entry-quality filters (arm-gap proof) \u2014 brain-auditor territory, NOT exit/trail tuning.\n\n2) warrior-sr-confirm+ \u2014 COLD, all windows net <=0, flags ENABLED (hermes_constants.py:6121-6123) + live traffic (6T/7d) so NOT a dead-signal artifact: 7d 6T 0% -$0.72 | 14d 9T 11.1% -$2.02 | 30d 13T 23.1% -$2.12. Losing-streak guard satisfied (7d AND 14d net <=0). PONS 0-for-2. WINNING side: the armed breakout-trail cohort, not support bounces in chop. Route to brain-auditor/CEO disable review of the + variant. Standing age=1 cycle.\n\n3) pump-chain+ \u2014 ALREADY KILLED 2026-12-08 (PUMP_FLOW_PLUS_ENABLED=False, CEO 20261208T162241Z). 0 trades post-kill; all 12T in the 7d window closed 12-06..12-08 pre-kill. Stale window, NO action \u2014 do not re-propose.\n\n4) r2v2-long3 \u2014 all windows net <=0, live through 2026-12-10: 7d 7T 14.3% -$0.70 | 14d 10T 30% -$0.60 | 30d 19T 31.6% -$1.19. Losing-streak guard satisfied. brain_auditor #312 (2026-11-28) already dropped the NORMAL cell (dead, n=0) and left EXTREME-only live citing 15T -0.78/30d; since then the 30d has worsened to -$1.19. This is an UPDATE to the auditor (post-#312 state deteriorated), not a fresh kill proposal.\n\n5) DIRECTIONAL SKEW (observation, no steer) \u2014 7d LONG 94T -$1.85 WR 46.8% vs SHORT 9T +$0.02 WR 55.6%; auto-trader lifetime shorts +$3.38 vs longs -$0.83; book is 100% long (1/1) while aggregate/BTC 15m/4h all say SHORT_BIAS. Continuum ABOVE EMA300 disagrees (favors longs). Sources conflict + normal churn \u2192 named and re-tested next cycle, no direction change recommended."
+  "open_count": 0
 }
