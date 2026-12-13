@@ -8694,3 +8694,6 @@
 
 ## Error Alerts — 2026-12-13 09:43 UTC
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK WARNING: -N.N% | layers: TOK,TOK,MOMENTUM,BTC_LEVEL | vol=N.9x eth_div=-N.N% | MOMENTUM: -N.N% (TOK blocked)`
+
+## Error Alerts — 2026-12-13 09:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
