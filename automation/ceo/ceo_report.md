@@ -2611,3 +2611,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 12T -0.62 33.3% | 7d 109T -2.00 46.8%
 ### Findings: Proactive Q (row 13/14, coin_tracker scores updating): YES — agg_scores fresh 0.01h (n=113), per-coin events fresh; only disk WARN recurring (92% hourly since 23:58Z). Alerts otherwise quiet (momentum-block warnings normal).
 ### Recommendation: free disk / rotate logs before 95%; no trading change.
+
+## CEO Status — 20261213T073922Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 11T -0.46 36.4% | 7d 104T -1.83 47.1%
+### Findings: disk 92% used (repeated health WARN, 04:58-06:58Z); 7d net -1.83 with never-armed chop still owning bleed (chop-bleed 93.1%, 2nd day ≥92% gate); 7 items due ≤24h on control tower (all 12-14, none overdue-red). Proactive Q13 (coin_tracker updating): YES — coin_tracker.db + /var/www/html/coin_tracker_data.json written 07:40Z, hermes-coin-tracker.timer active (next 08:00Z).
+### Recommendation: trim disk (92% → clear logs/old DB backups) before health_monitor escalates to critical; stall/arm stack due 12-12 owns the chop bleed — no new gates.

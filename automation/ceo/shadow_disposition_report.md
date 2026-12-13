@@ -1,4 +1,4 @@
-# Shadow disposition report — 2026-12-13T04:46:40.735029+00:00
+# Shadow disposition report — 2026-12-13T08:46:51.806432+00:00
 registry: 199 entries (open=32)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
@@ -203,4 +203,3 @@ registry: 199 entries (open=32)
 - OPEN amplify-aitrader-extreme-short-early: deadline=2026-12-24T00:00:00Z | (no parseable source)
 - OPEN amplify-atr-trend-plus-normal-long-early: deadline=2026-12-19T00:00:00Z | (no parseable source)
 - OPEN amplify-rider-extreme-clonehunt-preread-378: deadline=2026-12-14T00:00:00Z | (no parseable source)
-  -> DECISION DUE within 24h for amplify-rider-extreme-clonehunt-preread-378

@@ -14212,5 +14212,23 @@
     "category": "detection",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-13T08:45:00Z",
+    "idea": "ARM-BIMODALITY CENSUS (rider LONG 14d: armed 40/40 win +2.58 / unarmed 21/21 lose -2.14, zero crossover)",
+    "rationale": "Zero-crossover signals decide fate at armability alone — exit-tuning walks are provably irrelevant for them; entry work must be scored on predicted arm-rate. Cleanest possible evidence for the 12-14 prearm-20m CEO packet.",
+    "expected_impact": "focuses lever selection on arm-rate levers for bimodal signals; prevents wasted exit walks",
+    "category": "diagnostic",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-13T08:45:00Z",
+    "idea": "fade-guard pre15<=0.10 rider entry block — REJECTED-WITH-DATA (14d candle-walk: blocks 26/40 armed winners +2.58 vs saves 14/21 unarmed losers +2.14 = net -0.44)",
+    "rationale": "Live-window pnl_usdt counterfactual on every rider LONG open last 14d using candles.db pre15 drift; confirms #281 NO-FLIP with same-units dollars. Logged so no run re-derives it.",
+    "expected_impact": "n/a — rejected; closes the loop on fade-guard with live-window units",
+    "category": "entry sniper",
+    "status": "rejected_with_data",
+    "risk": "high"
   }
 ]

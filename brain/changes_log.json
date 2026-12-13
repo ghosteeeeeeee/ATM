@@ -6189,5 +6189,16 @@
     "after": "3 amendments appended, atomic write",
     "rationale": "Pre-register the 12-20 read scope before deadline; formal weekly 12-14 gets pre-measured clonehunt; chop-bleed gate hit twice running",
     "impact": "Zero trading behavior; shapes next 2 adjudications"
+  },
+  {
+    "timestamp": "2026-12-13T08:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Run #379 ops: refreshed contrarian join (08:30:49Z flip 48.0% n=5441) + floor join (08:35:29Z edge zero READY-VERDICT); shadow_trader --report; recovery_replay 48h (n=10, 3 NEVER); rider LONG 14d pre15 candle-walk -> fade-guard live-EV REJECT (net -0.44); window-label correction (#377/#378 gross mislabeled as net; true 30d net -6.92); 0 config changes",
+    "type": "creative",
+    "file": "brain/audit_recommendations.json",
+    "before": "n/a",
+    "after": "n/a",
+    "rationale": "mandate joins + Step-5b/5c + honest window accounting",
+    "impact": "0 behavior change; corrected reporting basis for CEO"
   }
 ]
