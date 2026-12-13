@@ -1,61 +1,49 @@
-# CURRENT — brain_auditor run #381 (2026-12-13 17:10 UTC)
+# CURRENT — brain_auditor run #382 (2026-12-13 20:56 UTC)
 
 ## READINESS
-- **0 open** (watchdog 16:16Z: open_trades=[]) · session lock **ABSENT** · auditor_verify **all OK** · CEO_PROTECTED intact (WINNER_CELL_SIZE_MULT 1.0, PM_TRAIL_ACTIVATE_PCT 0.004, PREARM_LOCK_ENFORCE False) · size-reduce **0.25x** (file truth) · registry **0 pending** (the only pending checkpoint `btc-17403-ema300-1400` closed this run — trade trailed out +0.05 at 13:52Z, BEFORE its 14:00Z due) · 0 new Tracebacks (the 3 in pipeline.log are 12-12 pending_order_monitor, now rc=0 continuously) · constants/signal_compactor git diff **EMPTY**
-- regime: 15m SHORT_BIAS vs 4h LONG_BIAS = **disagree → chop protocol** (steer-002: no fresh directional entries until a side sustains 15-30m WITH volume) · vol LOW · continuum AT EMA300 · market_phase CALM · trend_quality UP
+- **0 open** (watchdog 20:30Z: open_trades=[], health good) · session lock **ABSENT** · CEO_PROTECTED untouched · size-reduce **0.25x** (file truth) · registry **0 pending** · 0 new Tracebacks (3 in pipeline.log = 12-12 pending_order_monitor, rc=0 since) · constants diff vs HEAD **EMPTY** (this run edited only auto_1hr_prompt.md + a comment in signal_compactor.py)
+- regime: 15m SHORT_BIAS vs 4h LONG_BIAS = **disagree → chop protocol** (steer-002 upheld: 0 open = correct) · vol NORMAL(now)/LOW(recent) · continuum AT · market_phase CALM
 
-## WINDOWS (PG fresh 17:00Z — gross / fees / **net**)
+## WINDOWS (PG fresh 20:33Z — gross / fees / **net**)
 | window | n | WR | gross | fees | **net** |
 |---|---|---|---|---|---|
-| 24h | 11 | 45.5% | −0.16 | 0.13 | **−0.29** |
-| 7d | 80 | 42.5% | −2.68 | 0.90 | **−3.58** |
-| 14d | 239 | 54.4% | −0.99 | 2.60 | **−3.59** |
-| 30d | 502 | 53.8% | −0.75 | 6.19 | **−6.94** |
+| 24h | 15 | 53.3% | +0.07 | 0.16 | **−0.09** |
+| 7d | 84 | 44.0% | −2.49 | 0.94 | **−3.43** |
+| 14d | 243 | 54.7% | −0.83 | 2.64 | **−3.47** |
+| 30d | 505 | 53.9% | −0.71 | 6.20 | **−6.91** |
 
-- **ARM 7d: armed 32T +1.92 vs never 49T −4.73** (arm rate 39.5%) — arm-gap owns the book
-- **chop-bleed 7d = 93.0% dollar / 91.4% at 14d — 5th consecutive ≥92% read** (#377 92.0 → #378 93.1 → #379 98.3 → #380 98.8 → #381 93.0)
-- 7d direction mix LONG 70T −2.81 : SHORT 11T 0.00 = 6.4:1 · 14d LONG 203T −2.28 : SHORT 36T +1.29
+- **ARM 7d gross: armed-ish 33T 93.9% +1.95 vs other 51T 11.8% −4.44** — arm-gap still owns the book
+- **14d exit families: ARMED-trail 106T 95.3% +6.23 · CHOP-hard_max 29T 0% −4.03 · armed-timeout 20T 35% −0.17** (mandate pattern reconfirmed)
+- chop-bleed 5th+ consecutive ≥92% (per #381 series)
 
-## RUN #381 HEADLINE — #380's PREARM T20 NUMBERS DO NOT REPRODUCE (sign disagreement)
-1. **REPRODUCIBILITY FAIL (severity: blocks the prearm lever both ways).** Independent re-implementation of the #380 decidable T20 counterfactual (`brain/analysis/prearm_peak20_study.py`, units guard 5/5 PASS, T locked at 20m) gives **delta POSITIVE in every variant** while #380 reported **−0.50**:
-   - named-set high/low peak, alive@20m: n=71 actual −1.81 cf −1.39 **delta +0.42**
-   - incl closed-before-20m (cf=actual): n=89 **delta +0.42** · close-basis peak: **+0.47**
-   - all-signals ex-atr-trend-/pump-chain- (4 basis×mode combos): **+0.92 … +2.89**
-   - #380's original script was inline/tmp (not in repo) → paths cannot be diffed. **Neither the withdrawal nor a re-escalation stands on an unreproduced number.** Routed to **own-conclusions reconciliation** (queued); default stays NO CHANGE, which both runs agree is the safe state.
-2. **peak20 second-condition preread RUN** (the exact next step #380 registered): cutting only when peak20 < X at open+20m — X=0.15 **+0.48** / X=0.20 **+0.58** / X=0.25 **+0.98**, all halves SAME-SIGN; hold cohort (peak20 0.15–0.40) **separates: 64% arm-later, +0.21…+0.42 net vs cut cohort 34% arm, −2.02**. X=0.30 flips halves. **PRELIMINARY ONLY** — gated on item 1.
-3. **0 CONFIG CHANGES — every candidate failed its bar** (bar-by-bar in audit_recommendations.json): warrior kill (14d n=9 <15), LONG 45–50 RSI block (confounded: warrior −1.55 of the −1.34 band + it's a HIGH-vol proxy — 45-50 by vol: HIGH −2.08 / EXTREME +0.26 / NORMAL +0.43), TRANSITIONING LONG (already shadowed #367; **OOS since ship: 5T 80% +0.07 = not confirming**), BULL_TREND LONG bleed (7d −2.39 = LONG-BIAS-ABOVE's lane, due 12-17).
-4. **SIDE-FIND (MED) — pump-chain+ T-ack standing item is STALE.** Kill **EXECUTED 2026-12-08** (commit 595304fc, `PUMP_FLOW_PLUS_ENABLED=False`, gates pump_chain_long:148 + pump_flow_signal:276); **zero pump-chain+ trades in 5 days** (last close 12-08 14:46). auto_1hr has printed "PENDING T ack" every hour since (18th run) and CURRENT carried it as standing. Closed here; hourly should stop carrying it (its status text is agent-derived, not read from a file).
-5. **Watchdog steer-001 (warrior-sr-confirm+) evaluated:** all-time 36T 47.2% −2.01 · Dec 0/8 −2.06 · 7d 6T 0% −0.72 arm 0% · all-time by vol HIGH 12T −1.65 + EXTREME 16T −0.55 vs NORMAL 7T +0.29 · the entire LONG 45–50 RSI band bleed is warrior (−1.55 of −1.34). **14d kill bar FAILS (n=9); all-time bar PASSES (36T sub-50 net<0).** Default = monitor to 12-24 re-based bar; **CEO one-key `WARRIOR_SR_CONFIRM_PLUS_ENABLED=False` is on the table** (SHORT side stays — it's +0.06 all-time).
-6. **AMPLIFY light screen: 0 NEW** — all 30d n≥10 net>0 cells claimed/CEO/sub-fee-bar (formal why-not owed 12-14).
+## RUN #382 HEADLINE — STATIC-BOOST-INERT SIDE-FIND ROOT-CAUSED AND PROCESS-FIXED
+1. **Root cause (was carried MED-HIGH "CEO-owed" 10+ runs):** `signal_compactor._get_source_weight` checks `data/combo_weights.json` (self_learner auto-tune, 67 keys) FIRST; static `SIGNAL_SOURCE_WEIGHTS` is fallback only — of 67 combo keys just **7** match static (43 diverge, 17 have no static entry). Measured live 20:51Z: **rider 1.18** (static claims 1.5 = PHANTOM since the unpinned 12-06 boost) · **bb-squeeze 1.23** (static 1.3) · **warrior 0.5** (static 1.6 — auto correctly suppressing the loser) · **pump-chain 1.2 LIVE** (pinned, #348). The boost/boost-revert loop has been writing boosts and reverts to a dead store for combo-covered sources.
+2. **SHIPPED (2 edits, zero trading-param change):** (a) `auto_1hr_prompt.md` 3c now REQUIRES a matching `PINNED_COMBO_WEIGHTS` entry on every boost AND every revert (clears the pin too), skips PHANTOM boosts in the revert clock, carries the liveness-verify one-liner; (b) rider static comment marked PHANTOM so hourly stops burning its NO-REVERT clock on a boost that never applied. Side-find closes.
+3. **steer-001 warrior LONG — NO SHIP (bars fail, monitor owns):** fresh LONG all-time 39T 48.7% gross −2.01/net −2.30 · 30d 16T 31.3% −2.12 · 14d 12T 25% −2.02 · 7d 9T 22.2% −0.72. 14d kill bar n≥15 **FAIL (n=12)**; registered monitor `monitor-warrior-chop-neverarmed` (#365) threshold 14d n≥20 → **default NO CHANGE to 12-24**; all-time bar passes (sub-50, net<0) → **CEO one-key `WARRIOR_SR_CONFIRM_PLUS_ENABLED=False` stays on the table** (SHORT `warrior-sr-confirm-` 5T +0.27 untouched; if shipped: +2.28 net/30d recovered, 5 tiny winners +0.27 blocked). Wins cap +0.09 (all trail, tiny); losses avg −0.22 incl. two 12-01 HIGH-vol −0.69/−0.65.
+4. **AMPLIFY: 0 NEW (saying why).** 30d n≥10 net>0 cells: rider EXTREME LONG (VALIDATED, clonehunt open) · atp NORMAL SHORT (CEO hold) · jup NORMAL LONG (remeasure open 12-23) · bb-squeeze HIGH LONG (watch open 12-16) · jup HIGH LONG (net-of-fee −0.11 = fee-victim, covered) · atr-trend− NORMAL SHORT (15T +0.41 gross BUT AVNT 88% of dollars + last-2-weeks negative + 7d −0.11 = fails same-sign/concentration). Type-(a) widen paths rejected/closed. Formal why-not owed **12-14**; Flip-KPI 0 this week.
+5. **Last-run verify:** #380 rider shadow present (constants:3103 + compactor:3624), 0 lines = vol LOW (branch healthy) ✓ · #381 0-config run n/a ✓ · contrarian join re-ran 20:30:58Z (mandate) ✓ · floor join 12:32Z ✓ · recovery 48h n=13 = 2/7/4 NEVER, selfcheck PASS rc=0 ✓ · 14d selfcheck 101 losers = 6/79/16 = 15.8% structural never-recover ✓
 
-## LOSING AUTOPSY
-- 48h recovery_replay adverse-first, selfcheck PASS rc=0: n=10 = 2 never-adverse / 5 recovered / 3 NEVER (NEO, ME, GOAT — all btc-pump-rider+ LONG never-armed chop) → **WRONG-SIDE REFUTED 173rd consecutive** (#61 p=0.116, #84 t=−0.04)
-- 24h 5 losers: ALL LONG, 4/5 never-armed (mfe 0.03–0.35), exits atr_sl 3 / hard_sl 1 / guardian_orphan 1; warrior PONS entered EXTREME vol LONG at 22:07 and stopped in 10m
+## LOSING AUTOPSY (48h, adverse-first)
+- n=13 = 2 never-adverse / 7 recovered / **4 NEVER** (GMX warrior LONG atr_sl, NEO/ME/GOAT rider never-armed chop) → wrong-side refuted **174th consecutive** (#61 p=0.116, #84 t=−0.04)
+- 13 losers: 11 LONG (warrior 4, rider 4, jup 2, continuation 1) + guardian_orphan SHORT micro-exits ×2; 14d hard_max_loss 29T 0% = chop-never-armed class dominates
+
+## SHADOW (3/6)
+- **contrarian** 20:30:58Z: overall flip **48.0% n=5443** = blanket DO-NOT; per-signal only (rider chi2 p=6e-56)
+- **floor** 12:32Z: floor_only 49.3% n=3736 vs always_admit 49.8% n=977 = **edge ZERO** → READY-VERDICT (CEO owes)
+- **shadow_trader** 20:31Z: pm_trail +36,744 (100%) vs hard_max −49,913 (0%) = TRAIL-OR-NOTHING; all gates avg-neg = earning keep; trail_arm_timeout shadow n=2315 WR 52.7% avg −0.13
+- oscillator ARCHIVED / wyckoff RETIRED / rr ORPHANED
 
 ## KILL SCREEN
-- 14d sub-50 n≥15 net<0: **pump-chain+ 44T 36.4% −0.83 — KILLED, no longer pending** (see side-find 4)
-- 30d adds **r2v2-long3 19T 31.6% −1.19 — n=19, 1 short of bar**, held for 12-20 WHOLE-SIGNAL KILL eval
-- warrior: 14d n=9 fails bar · all-time 36T passes sub-50/net<0 → CEO-override option only
-
-## SHADOW (3/6, contrarian join re-ran 16:30:46Z unconditionally this run)
-- **contrarian:** overall flip **48.0% n=5443** (WINNER 2604 / LOSER 2821) = blanket DO-NOT · rider token-level chi2 p=6e-56 = per-signal only
-- **floor:** 12:32:17Z floor_only 49.3% n=3736 vs always_admit 49.8% n=977 = **edge ZERO** → READY-VERDICT (CEO owes)
-- **shadow_trader:** pm_trail +36,664 (100%) vs hard_max −49,808 (0%) = TRAIL-OR-NOTHING; all gates avg-neg = earning keep
-- **LONG-BTC-TRANS-SHADOW:** 2,795 WOULD-BLOCK lines since 12-11 (per-compaction, dedupe owed at 12-18) · **OOS interim n=5 +0.07 NOT confirming**
-- **RIDER-HIGH-SHADOW:** 0 lines in 4h — **expected** (vol regime LOW, no HIGH-vol rider fire; branch+flag verified present)
-- oscillator ARCHIVED / wyckoff RETIRED / rr ORPHANED = 3/6
-
-## LAST-RUN VERIFY (#380) — ALL PASS
-rider flag `RIDER_HIGH_VOL_SHADOW=True` (constants:3103) + branch (signal_compactor:3622) present, 0 lines explained by LOW vol ✓ · prearm WITHDRAWN recorded in disposition ✓ · contrarian join re-ran 16:30Z ✓ · floor join 12:32Z ✓ · recovery rc=0 ✓ · constants diff EMPTY ✓ · size 0.25x ✓ · 0 new Tracebacks ✓ · checkpoint #17403 resolved correct (trailed +0.05 before due) ✓
+- 14d sub-50 n≥15 net<0: **pump-chain+ 44T 36.4% −0.83 (killed 12-08, executed)** — only qualifier
+- 30d: **r2v2-long3 19T 31.6% −1.19** — n=1 short of bar, whole-signal kill eval **12-20**
+- warrior: 14d n=12 fails · all-time 39T passes → monitor 12-24 / CEO one-key
 
 ## QUEUE
-- **12-14 FORMAL WEEKLY:** own-conclusions **T20 cf reconciliation** (blocks prearm both ways) + rider-clonehunt preread (bar (i) FAIL expected) + hotset-pin + arm-addon + pg-netted reconcile + why-not + flip-KPI + amplify screen (0 NEW this run, preread logged)
-- **12-15:** long-mix-recheck (CEO) + feevictim + maker pilot + ugb-bypass-hole
-- **12-17:** long-bias-above FIRST READ (owns the BULL_TREND LONG bleed) · **12-19:** be-arm-peak next read
-- **12-18:** long-btc-trans-shadow read (re-measure fk + token-day dedupe; OOS caveat attached)
-- **12-20:** r2v2 WHOLE-SIGNAL KILL eval + rider-high-vol enforce read
-- **12-24:** warrior monitor — **RE-BASE the 14d n≥20 bar (structurally unreachable at 0.43 T/day)** · CEO may one-key disable LONG side sooner
-- **STANDING:** floor_admit verdict (edge zero) · static boost INERT · slippage BUILD #1 · session_brain topic-index repair (18th) · win_capture join producer
+- **12-14 FORMAL WEEKLY:** own-conclusions **T20 cf reconciliation** (blocks prearm both ways) + rider-clonehunt formal read (bar (i) FAIL expected: tok_n max 39<50) + prearm-20m shadow deadline + hotset-pin + arm-addon + pg-netted reconcile + **why-not + amplify screen + flip-KPI**
+- **12-15:** long-mix-recheck (CEO) + feevictim + maker short-only pilot deadline + long maker scoped walk + ugb-bypass-hole
+- **12-16:** bb-squeeze HIGH LONG watch deadline · **12-17:** long-bias-above FIRST READ (owns BULL_TREND LONG bleed) · **12-18:** long-btc-trans-shadow read
+- **12-19:** capture-leaderboard giveback + atr-trend+ normal long early · **12-20:** r2v2 WHOLE-SIGNAL KILL + rider-high-vol enforce read · **12-23:** jup NORMAL LONG re-measure · **12-24:** warrior monitor (re-base unreachable 14d bar; #379 creative-1)
+- **STANDING:** floor_admit verdict (edge zero) · slippage BUILD #1 · session_brain topic-index repair (19th) · win_capture join producer · pg-netted double-count bug
 
 ## CEO OWED
-prearm-20m **NO CHANGE + T20 numbers need reconciliation before any revival** · **pump-chain+ T-ack CLOSED (kill executed 12-08)** · floor_admit verdict (READY-FAIL) · static boost INERT · slippage BUILD #1 · session_brain repair · **warrior LONG disable decision (optional one-key; bars split 14d-fail/all-time-pass)**
+prearm — NO CHANGE, 12-14 T20 reconciliation first · floor_admit verdict (READY-FAIL) · slippage BUILD #1 · session_brain repair · **warrior LONG one-key disable (optional; monitor to 12-24)** · boost phantom history (rider 1.5 never landed — now marked; future boosts must pin)
