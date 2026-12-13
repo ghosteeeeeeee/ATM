@@ -8599,3 +8599,50 @@
 
 ## Error Alerts — 2026-12-12 16:58 UTC
 - **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 17:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 18:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-12 19:43 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   📉 hotset failure recorded: TOK TOK (count=N)`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: v2 recheck: velocity -N.N% < -N.N%`
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BEAR+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-12 19:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-12 20:43 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK level: +N.N% from high, +N.N% from low — blocking TOK entries`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_not_filled: no TOK fill in 180s (order cancelled, no position opened) | .1s total, retrying (throttled: N line/60s)`
+
+## Error Alerts — 2026-12-12 20:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB (disk 93%)
+
+## Error Alerts — 2026-12-12 21:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-12 22:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-12 23:43 UTC
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-12 23:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 93% used (>= 85%)
+
+## Error Alerts — 2026-12-13 00:43 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] GRIFFAIN TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-13 00:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-13 01:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-13 02:43 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`

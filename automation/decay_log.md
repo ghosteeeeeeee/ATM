@@ -2681,3 +2681,11 @@
 [2026-12-12 07:44 UTC] No signals with sufficient trades in 24h window
 [2026-12-12 13:44 UTC] === Signal Decay Detector (rapid-response) ===
 [2026-12-12 13:44 UTC] No signals with sufficient trades in 24h window
+[2026-12-12 19:44 UTC] === Signal Decay Detector (rapid-response) ===
+[2026-12-12 19:44 UTC]   🟢 OK: btc-pump-rider+: 7 trades, 28.6% WR, PnL=-3.19
+[2026-12-12 19:44 UTC] Done. Rapid-disabled 0 signals.
+[2026-12-12 19:44 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)
+[2026-12-13 01:44 UTC] === Signal Decay Detector (rapid-response) ===
+[2026-12-13 01:44 UTC]   🟡 WARNING: btc-pump-rider+: 6 trades, 16.7% WR, PnL=-3.51
+[2026-12-13 01:44 UTC] Done. Rapid-disabled 0 signals.
+[2026-12-13 01:44 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)

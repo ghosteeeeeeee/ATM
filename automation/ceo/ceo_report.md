@@ -2591,3 +2591,17 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 12T -0.11 50.0% | 7d 115T -1.86 48.7%
 ### Findings: disk 92% (WARN repeated 4x/2h); pending_order_monitor SyntaxError logged 12:43Z; 1 decision item due ≤24h (amplify-prearm-20m, due 12-13). Proactive Q (day 12 mod 14 = accumulation coins): 15 coins in Wyckoff accumulation, fresh 15:40Z — top predictive: STX 57.6 / POL 57.5 / GMT 57.2, setups LONG on STX/POL/GMT/SUSHI/TRX/FIL/ENS/PONS.
 ### Recommendation: investigate pending_order_monitor SyntaxError + reclaim disk (92%) before it trips the pipeline.
+
+## CEO Status — 20261212T193921Z
+### Health: pipeline=active (1-min timer firing, oneshot inactive between runs) guardian=active open_pos=0
+### Numbers: 24h 13T -0.47 46.2% | 7d 118T -2.11 48.3%
+### Findings: Proactive Q (row 12/14, accumulation): 94/113 coins in Wyckoff accumulation, scores fresh 0h — top JUP 64.6, XTEN/BLUR 62.9, MNT 62.7, POL 62.6; only 2 markup; 8 coin_tracker rows stale 1-4mo (ENA 2113h, AVNT 2281h, ASTER 2420h, HEMI 1959h, NOT 1973h, W 1523h, HYPE 950h, BCH 1826h). Disk WARN 92% hourly since 14:58Z. Alerts otherwise quiet.
+### Recommendation: Weekly deep run — refresh/retire the 8 stale coin_tracker agg_scores rows and free disk (92% used); no trading change.
+
+## CEO Status — 20261212T233921Z
+### Health: pipeline=inactive (timer active, next run in flight) guardian=active open_pos=0
+### Numbers: 24h 15T -0.67 40.0% | 7d 118T -2.09 48.3%
+### Findings: disk 93% (WARN x4 today, health_monitor); 24h WR 40% soft but n=15, all-loss exits definitional per metric rule — no action. Control tower: 1 decision due ≤24h (prearm-20m sign-off, clock to 12-13T00:00Z).
+### Recommendation: run disk cleanup/log rotation before disk hits 95%; CEO to clear the prearm-20m sign-off before 00:00Z or default NO CHANGE.
+
+**Proactive Q (accumulation):** 94/113 tracked coins in `accumulation` phase; top LONG setups MERL (62.9), BCH (58.2), HEMI (46.5), COMP (46.3); only 2 in markup.

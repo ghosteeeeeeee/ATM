@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-12 13:44 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-13 01:44 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,268 | **WR:** 51.9% | **PnL:** -131.38%
+- **Total trades (all time):** 4,274 | **WR:** 51.8% | **PnL:** -135.46%
 - **Date range:** 2026-07-29 → 2026-12-12
 
 ---
@@ -15,13 +15,17 @@ None found.
 
 ## LOSERS (WR < 30%, PnL < -2%)
 
-None found.
+| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status | Rec |
+|--------|-----|------|-------|--------|-------|--------|---------|--------|-----|
+| btc-pump-rider+ | LONG | — | —% | — | 6 | 16.7% | -3.51 | ❓ | **DISABLE** |
 
 ---
 
 ## MARGINAL (30-50% WR)
 
-None found.
+| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
+|--------|-----|-------|--------|---------|--------|------|
+| jup_yolo_mirrored | LONG | 3 | 33.3% | -1.45 | ❓ | Needs more data |
 
 ---
 
@@ -39,6 +43,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
+1. **[DISABLE] btc-pump-rider+ LONG** — WR=16.7%, PnL=-3.51% over 6 trades (24h).
+2. **[WATCH] jup_yolo_mirrored LONG** — WR=33.3%, PnL=-1.45% over 3 trades. Monitor next cycle.
 
 ---
 
