@@ -8646,3 +8646,10 @@
 
 ## Error Alerts — 2026-12-13 02:43 UTC
 - **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-13 02:58 UTC
+- **[WARN]** (health_monitor): `disk`: disk 92% used (>= 85%)
+
+## Error Alerts — 2026-12-13 03:43 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
