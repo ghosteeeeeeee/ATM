@@ -46844,3 +46844,40 @@ BY: auto_1hr
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-13 09:01 UTC] Hourly Analysis
+
+**Storm:** 🌪️ [STORM-READINESS] window-min **-1.52%** / at-run **-0.52%** (DUMP: window-min <= -1.5 limb fires) | blocked 93 in 2h (combo_key-stale 18, confluence single-type 18, compaction_stale_10min 18, hotset-out 12, vol-gate-override 7, short-rsi-floor(+knife) 4, rr-engine 4, oversold-knife 3, short-regime-gate 2, long-midband 2, pump-chain-short-high 2, long-high-70 1, long-rsi-ceiling 1, spike-filter 1) | true-starvation 25 RSI>=35 (first-fire-per-token, walked 25) | counterfactual **$+0.48 POSITIVE** (touch 13/25) — LONG $+0.23/17 vs SHORT $+0.25/8 | waiver: SHADOW=True ENFORCE=False (constants); storm-confl-waiver CLOSED 11-26 #301 — audit-only, no streak bookkeeping, no auto action
+
+**Trades:** 1 closed last hour (W bb-squeeze+ LONG trail_arm_timeout +0.03 gross / +0.02 net, armed); 0 open
+**PnL NET:** hour +$0.02; 24h **-$0.51** (n=11, WR 45.5%, gross -$0.38, fees $0.13, payoff 0.57); 7d -$2.95 (104T, WR 48.1%); 14d -$3.61 (238T, WR 54.6%)
+
+**Changes:**
+1. None this hour — no rule tripped.
+
+**No Change Needed:**
+- **CHOP FLAG CLEARED (9th check):** unarmed 7/11 = 63.6% < 70% bar → no flag this hour (was 8 consecutive flagged hours). unarmed WR 14.3% net -$0.77 vs armed 4T 100% +$0.26
+- **SL behavior:** atr_sl_hit 3/11 = 27.3% < 40%; tpsl deployed → no alert (top profit-monster-trail 3/11 +$0.24)
+- **Entry quality:** winners SL-dist avg 0.75% / max 0.92% (n=5) — NOT <0.5%, but flat vs prior hours (0.71%), no deterioration signal
+- **Signal quality 24h net:** jup_yolo_mirrored 4T 50% -$0.11; btc-pump-rider+ 3T 33.3% -$0.18; warrior-sr-confirm+ 2T 0% -$0.27 (n<3 — no 0%-WR-3+ trigger); bb-squeeze+ 2T 100% +$0.05
+- **Hour:** 1T, freq 1/hr << 20; 0 open
+- **Streak/regime:** hour02 +0.03, hour03-04 0T, hour05 +0.19, hour06 0T, hour07 +0.02 = not 3 consecutive negative hours; regime 48h NORMAL 12T 50.0% -$0.40 / HIGH 7T 71.4% +$0.08 / EXTREME 4T 25.0% -$0.26 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **Boost:** 0 taken — max n=4 < 5, no candidate this hour
+- **Boost-revert eval:** btc-pump-rider+ post (open >= 12-06 04:03) n=33>=10 WR 54.5% <=55 AND net -$0.60 <=0 = both bar limbs PASS, but control other-LONG post 68T 42.6% -$2.50 vs pre (7d) 77T 50.6% -$2.13 also fell = tape → **no revert (control sole blocker, 17th hour)**. pump-chain+ already reverted 12-04
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ arm=64.8% n=88 armed_net=+4.35; atr-trend- 60.3%/58/+1.88; bb-squeeze+ 92.9%/28/+0.69; atr-trend+ 63.9%/36/+1.00 — collect only, no boost
+- **Kill policy:** pump-chain+ **KILL RATIFIED by CEO 20261208T143846Z Q3** — still **pending T ack** (two-key; auto_1hr did not execute). 14d 44T 36.4% net -$1.28 (re-verified this run)
+- **Direction mix 7d (report-only):** LONG 95 : SHORT 9 = 10.6:1 — LONG net -$2.88, SHORT net -$0.07
+
+**SIDE-FIND carried (MED-HIGH, ownership CEO-owed):** static boost/revert writes INERT for `btc-pump-rider+` — `combo_weights.json` precedence, 63/67 combos diverge; blast radius = live scoring for 67 combos.
+
+**SIDE-FIND (LOW):** kanban TEAM UPDATES missed 04:57–07:57 runs (last entry 03:56) while trading_log/recent_changes were written — backfill not attempted, current entry resumes the section.
+
+**Open Questions:**
+- 24h net **-$0.51** (n=11, WR 45.5%, payoff 0.57 — fees $0.13 vs gross -$0.38); 7d -$2.95, 14d -$3.61 — still negative
+- Storm packet counterfactual **+$0.48 positive** but waiver closed 11-26 #301 = audit-only (no streak/convert path)
+- pump-chain+ kill RATIFIED, awaiting T ack to disable (14d 44T 36.4% net -$1.28)
+- btc-pump-rider+ boost inert at 1.5 (combo_weights precedence); revert both limbs pass but blocked by control (tape) 17th hour
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+
+BY: auto_1hr
