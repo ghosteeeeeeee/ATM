@@ -3605,6 +3605,27 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                             log(f"  📊 [LONG-BTC-TRANS-SHADOW] {token} LONG WOULD-BLOCK — BTC regime TRANSITIONING (|momentum|>0.6; 30d 82T gross -$3.87 WR 42.7% vs other LONG +$2.30/58.1%, p=0.0206, fk 20.0%) — counterfactual only, no deny")
                 except Exception:
                     pass
+            # ── rider HIGH-vol SHADOW (brain_auditor #380 2026-12-13) ─────────
+            # LOG-ONLY. Zero behavior. 30d closed btc-pump-rider+ while ATR regime
+            # == HIGH: n=27 across 25 tokens, WR 44.4%, NET -1.21 (gross -0.93,
+            # fees 0.28) vs rider other-regimes NET +1.06 -> blocking flips rider
+            # overall from NET -0.15 (fee victim) to NET +1.06. Same-sign 7d/14d/
+            # 30d (-0.70/-0.92/-1.21), split-half same-sign (-0.30 n=6 / -0.91
+            # n=21), 4/4 ISO weeks negative, Fisher p=0.0145. Arm bimodality
+            # matches the book: armed 12T 100% +0.58 vs unarmed 15T 0% -1.51;
+            # 11/15 losers exit hard_max_loss = chop. fk 12/57 = 21.1% MARGINALLY
+            # over the 20% bar and the ~64-cell scan does not survive Bonferroni
+            # -> shadow-first, never an auto-block. Validated cell EXTREME|LONG
+            # (53T 77.4% +1.25) is a different regime and untouched.
+            # Registry: shadow_disposition entry rider-high-vol-shadow (due
+            # 2026-12-20). Revert: flag False.
+            if 'btc-pump-rider' in bare_source and _vol_regime == 'HIGH':
+                try:
+                    from hermes_constants import RIDER_HIGH_VOL_SHADOW as _rhv
+                    if _rhv:
+                        log(f"  📊 [RIDER-HIGH-SHADOW] {token} LONG WOULD-BLOCK — btc-pump-rider+ in ATR HIGH (30d n=27 25tok WR 44.4% NET -1.21 vs other-regime +1.06; p=0.0145, fk 21.1%) — counterfactual only, no deny")
+                except Exception:
+                    pass
             # ── EXTREME/FLAT regime blocks for v3 signals ──────────────────────
             # v3 SHORT: EXTREME 42% WR, FLAT 33% WR — no edge
             # v3 LONG: EXTREME 42% WR, FLAT 33% WR — no edge

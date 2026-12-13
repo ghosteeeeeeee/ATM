@@ -6200,5 +6200,38 @@
     "after": "n/a",
     "rationale": "mandate joins + Step-5b/5c + honest window accounting",
     "impact": "0 behavior change; corrected reporting basis for CEO"
+  },
+  {
+    "timestamp": "2026-12-13T12:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Added RIDER_HIGH_VOL_SHADOW=True (log-only shadow) for btc-pump-rider+ in ATR-HIGH vol regime",
+    "type": "config",
+    "file": "hermes_constants.py",
+    "before": "(absent)",
+    "after": "RIDER_HIGH_VOL_SHADOW = True",
+    "rationale": "30d rider|HIGH n=27 25tok WR 44.4% NET -1.21 vs other-regime +1.06 (p=0.0145, 4/4 neg weeks, split-half same-sign); flips rider overall NET -0.15 -> +1.06. fk 21.1% + ~64-cell scan does not survive Bonferroni -> SHADOW FIRST, never auto-block. Prior art: widen counterfactual REJECTED 12-09 = opposite lever.",
+    "impact": "Zero behavior. Starts live WOULD-BLOCK collection for the 12-20 enforce read."
+  },
+  {
+    "timestamp": "2026-12-13T12:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Added [RIDER-HIGH-SHADOW] WOULD-BLOCK log branch in run_compaction (btc-pump-rider + _vol_regime==HIGH)",
+    "type": "config",
+    "file": "signal_compactor.py",
+    "before": "(absent)",
+    "after": "flag-guarded log-only branch, fail-open try/except",
+    "rationale": "Companion to RIDER_HIGH_VOL_SHADOW; mirrors LONG-BIAS-ABOVE-SHADOW / LONG-BTC-TRANS-SHADOW pattern exactly.",
+    "impact": "Log line only; zero deny. Revert = flag False."
+  },
+  {
+    "timestamp": "2026-12-13T12:55:00Z",
+    "agent": "brain_auditor",
+    "change": "WITHDREW prearm-20m escalation: bar (ii) re-measured FAIL on the decidable cohort (T20 delta -0.50; T-sweep 10-60m all negative; 30d -2.74 both halves)",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "#377 \"ALL NUMERIC BARS CLEAR -> ESCALATE CEO GO\" (n=53, delta +4.25)",
+    "after": "bar (ii) FAIL on decidable cohort; escalation withdrawn; default NO CHANGE",
+    "rationale": "Prior reads used the never-armed (hindsight) cohort — not selectable at open+20m. The decidable cohort (peak20<0.40, n=90) loses money at every T. Units verified, reproducible, 14d+30d.",
+    "impact": "Prevents shipping a losing exit-behavior change to the CEO on a number that cannot be realized."
   }
 ]

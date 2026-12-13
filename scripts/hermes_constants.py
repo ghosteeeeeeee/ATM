@@ -3074,6 +3074,33 @@ LONG_BIAS_ABOVE_SHADOW = True
 #   fail-open try/except. Flip to enforce ONLY via CEO after a 7d shadow review
 #   with same-sign hold + fk re-measure. Revert: set False (log line disappears).
 LONG_BTC_TRANSITIONING_SHADOW = True
+# ── rider HIGH-vol SHADOW (brain_auditor #380, 2026-12-13) ───────────────────
+# LOG-ONLY counterfactual: btc-pump-rider+ fires while ATR regime == HIGH.
+# Evidence (PG, pnl_usdt GROSS; net-of-fee = gross - fees JSON fee_total):
+#   30d rider|HIGH  n=27 25 tokens WR 44.4% gross -0.93 fees 0.28 NET -1.21
+#     arm 12/27=44.4% -> armed 12T 100% +0.58 / unarmed 15T 0% -1.51 (bimodal,
+#     same arm-fate signature as rider overall)
+#     losers: hard_max_loss 11 (-1.06) / cut-loser 2 / stale 1 / atr_sl 1 = chop exits
+#   vs rider other-regimes 30d 61T NET +1.06  -> blocking flips rider overall
+#     from NET -0.15 (fee victim: gross +0.87 / fees 1.02) to NET +1.06
+#   windows all same-sign: 7d -0.70 (9T 22.2%) / 14d -0.92 (20T 45.0%) / 30d -1.21
+#   split-half same-sign: older-15d -0.30 (6T) / newer-15d -0.91 (21T)
+#   4/4 consecutive ISO weeks negative: -0.18 / -0.12 / -0.22 / -0.70
+#   Fisher vs other-rider: 12W15L vs 45W16L, p=0.0145
+#   fk (rider 30d winners blocked): 12/57 = 21.1% -> MARGINALLY OVER the 20% bar
+#   NO impact on the validated cell: ('btc-pump-rider+','EXTREME','LONG') is a
+#     different regime; EXTREME rider 30d 53T 77.4% NET +1.25 untouched.
+# CAVEAT recorded honestly: selected from a ~64-cell signal x regime x direction
+#   scan, so unadjusted p=0.0145 would NOT survive Bonferroni. Older split-half
+#   is only n=6. Absolute materiality +1.21/30d is modest.
+# Prior art: amplify-rider-high-widen-counterfactual REJECTED 2026-12-09 #361 —
+#   that was the OPPOSITE lever (add HIGH to the validated EXTREME cell); this is
+#   the block direction, no prior art found (session brain 0 hits, constants grep
+#   0 hits for a rider HIGH gate).
+# True = log [RIDER-HIGH-SHADOW] WOULD-BLOCK in signal_compactor, ZERO deny,
+#   fail-open try/except. Flip to enforce ONLY via CEO after a 7d shadow review
+#   with same-sign hold + fk re-measure <=20%. Revert: set False (log disappears).
+RIDER_HIGH_VOL_SHADOW = True
 ACCEL_300_V3_SHORT_EXTREME_BLOCK = True  # 2026-09-07 — block v3 SHORT in EXTREME (42% WR, -$0.34). No SHORT edge in extreme volatility.
 ACCEL_300_V3_SHORT_FLAT_BLOCK = True     # 2026-09-07 — block v3 SHORT in FLAT (33% WR). No SHORT edge in flat market.
 ACCEL_300_V3_LONG_EXTREME_BLOCK = True   # 2026-09-07 — block v3 LONG in EXTREME (42% WR, -$0.96). No LONG edge in extreme volatility.

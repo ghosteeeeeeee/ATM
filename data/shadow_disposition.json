@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-12T00:40:56Z",
+  "updated": "2026-12-13T12:55:00Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -3107,8 +3107,8 @@
       "threshold": "READ at day-7 (2026-11-29) and day-14 (2026-12-06). TRIGGER a revert review (BE_ARM_PEAK_PCT 0.025 -> 0.004, the code's own registered REVERT path) only if ALL: (i) gap-cohort n>=20 decided; (ii) CF net >= +$1.50 pnl_usdt (units guard, no fees in the CF, fees reported separately); (iii) 7d/14d same sign; (iv) fk<20% of gap-cohort winners (winners killed by the 0.40 BE). MONITOR-ONLY until n>=20 — today n=6 post-ship / n=34 all-window, both below the 20-trade bar.",
       "default_action": "NO CHANGE — monitor. Reverting a CEO 4-day-old ruling on n=6 would repeat the small-n pattern this prompt bans.",
       "created_by": "brain_auditor #306",
-      "due": "2026-12-13T00:00:00Z",
-      "updated": "2026-12-12T00:40:56Z",
+      "due": "2026-12-19T00:00:00Z",
+      "updated": "2026-12-13T12:55:00Z",
       "day7_read_314": {
         "read_at": "2026-11-28T16:45:01Z",
         "read_by": "brain_auditor #314",
@@ -3138,6 +3138,16 @@
         "method": "ai-trader-scoped (signal LIKE ai-trader%): mfe_pct in [0.40,2.5) and open_time > 2026-11-22 23:45Z. peak_price column still 0-populated; mfe_pct is the favorable-peak measure.",
         "bar_i_n_ge_20": "FAIL (14<20) -> MONITOR-ONLY, no revert review",
         "verdict": "NO CHANGE — extend. Cohort 11 (#346 day-14, 12-05) -> 14 (#372, 12-12) = +3 in 7d (~0.43/day); n=20 projected ~12-26. 10 LOSS -1.01 / 4 WIN +0.22 = crossed-entry losers still dominate; CF bracket (peak-before-dip ordering) still unverifiable at n=14."
+      },
+      "read_380": {
+        "read_at": "2026-12-13T12:55:00Z",
+        "read_by": "brain_auditor #380",
+        "post_ship_gap_n": 14,
+        "post_ship_gap_wins": 4,
+        "post_ship_gap_net": -0.79,
+        "method": "ai-trader-scoped (signal LIKE 'ai-trader%'): mfe_pct in [0.40,2.5) and open_time > 2026-11-22 23:45Z",
+        "bar_i_n_ge_20": "FAIL (14<20) -> MONITOR-ONLY, no revert review",
+        "verdict": "NO CHANGE — extend. Cohort flat at 14 since #372 (12-12), +0 in 24h (~0.36/day over the window). n=20 projected ~12-19. CF bracket still unverifiable: 10 LOSS -1.01 / 4 WIN +0.22, all crossed-entry losers dominate."
       }
     },
     {
@@ -3506,9 +3516,53 @@
         "context": "chop-bleed canonical 7d hit 92.0% dollar (>=92 escalate gate) same read; 7d arm rate 67.2%->54.2% WoW; 14d never-armed 95T -12.88 vs armed 147T +11.04",
         "verdict": "ALL NUMERIC BARS CLEAR -> ESCALATE to CEO at formal weekly 12-14. Default stays NO CHANGE until sign-off."
       },
-      "updated": "2026-12-13T00:40:00Z",
-      "disposition": " | DEADLINE READ 12-13 #377: passed at 00:00Z with all 6 numeric bars still clear (iii strengthened to 0% re-fire n=53); bar vii CEO sign-off outstanding; EXTENDED to 12-14 formal weekly, default NO CHANGE unchanged.",
-      "chop_bleed_378": "chop-bleed 7d 93.1% dollar / 92.6% count (2026-12-13T04:42Z PG) = 2nd consecutive read >=92% gate (#377 was 92.0%). 7d arm 47.7% (armed +3.44 / never -5.44). CHOP FLAG fired 4 consecutive hours (unarmed 75-83%, auto_1hr 00:58-03:56Z). Remedy = this disposition (bar vii CEO sign-off sole blocker). No new lever; escalating with formal weekly 12-14."
+      "updated": "2026-12-13T12:55:00Z",
+      "disposition": " | DEADLINE READ 12-13 #377: passed at 00:00Z with all 6 numeric bars still clear (iii strengthened to 0% re-fire n=53); bar vii CEO sign-off outstanding; EXTENDED to 12-14 formal weekly, default NO CHANGE unchanged. | #380 2026-12-13: COHORT CORRECTION — bar (ii) FAIL on decidable cohort (T20 delta -0.50; T-sweep all negative; 30d -2.74 both halves). Prior +4.25 was the never-armed hindsight cohort. ESCALATION WITHDRAWN; default NO CHANGE unchanged (and now evidence-backed as the correct outcome).",
+      "chop_bleed_378": "chop-bleed 7d 93.1% dollar / 92.6% count (2026-12-13T04:42Z PG) = 2nd consecutive read >=92% gate (#377 was 92.0%). 7d arm 47.7% (armed +3.44 / never -5.44). CHOP FLAG fired 4 consecutive hours (unarmed 75-83%, auto_1hr 00:58-03:56Z). Remedy = this disposition (bar vii CEO sign-off sole blocker). No new lever; escalating with formal weekly 12-14.",
+      "cohort_correction_380": {
+        "at": "2026-12-13T12:55:00Z",
+        "by": "brain_auditor #380",
+        "severity": "FATAL — bar (ii) headline is hindsight-selected",
+        "finding": "Prior reads (#369 n=50 actual -5.69 / #371 +4.25 / #377 'all 6 bars clear' n=53) measured the NEVER-ARMED cohort — trades identifiable as never-armed ONLY after the fact. The registered rule ('exit if never touched +0.40% by open+20m') is decided at open+20m from peak-within-20m, which selects a DIFFERENT and larger cohort that includes slow-starters who arm later.",
+        "method": "PG named 14d (excl atr-trend-, pump-chain-) x candles_1m; cf = (close@open+T - entry)/entry * amount_usdt (UNITS VERIFIED: pnl_usdt = price_move/100 * amount_usdt, pnl_pct = price_move * leverage)",
+        "decidable_cohort_T20": {
+          "n": 90,
+          "actual": -1.88,
+          "cf": -2.38,
+          "delta": -0.5,
+          "halves": "older-7d -1.35 (n=42) / newer-7d +0.86 (n=48) = NOT same-sign"
+        },
+        "decidable_T_sweep": {
+          "10m": -1.05,
+          "15m": -1.01,
+          "20m": -0.5,
+          "30m": -1.42,
+          "45m": -1.6,
+          "60m": -1.76,
+          "note": "NEGATIVE at EVERY T 10-60m; no post-hoc T rescues it"
+        },
+        "decidable_30d": {
+          "n": 192,
+          "actual": -3.1,
+          "cf": -5.84,
+          "delta": -2.74,
+          "halves": "older -2.57 (n=98) / newer -0.17 (n=94) = same-sign NEGATIVE both halves"
+        },
+        "hindsight_cohort_T20": {
+          "n": 63,
+          "actual": -8.05,
+          "cf": -1.22,
+          "delta": 6.83,
+          "note": "THIS is the number the packet cites. Not implementable — requires knowing the trade will never arm."
+        },
+        "decomposition": "A(never-armed)=63, B(peak20<0.40)=90, A subset of B for 47 with candle data; B\\A = 43 slow-starters that arm later, actual +4.17 — cutting them at 20m forfeits those wins. Net = save 6.83 on never-armed MINUS forfeit 7.33 on slow-starters = -0.50.",
+        "units_check": "PASS — 12/12 sample trades reproduce pnl_usdt = move/100*amount to rounding",
+        "reproducibility": "PASS — two independent code paths (inline + /tmp script), 14d and 30d, T-sweep",
+        "prior_art": "session brain 0 hits on this cohort-definition question (2 queries)",
+        "verdict": "BAR (ii) FAIL. DO NOT ESCALATE 'all bars clear' at the 12-14 formal weekly. Default stays NO CHANGE — which is also the correct trading outcome: the rule as specified loses money. chop-bleed remains real but THIS lever does not fix it.",
+        "next": "If the lever is to be revived, it needs a SECOND condition at 20m that separates the 47 never-armed from the 43 slow-starters; that is a new pre-registered study, not a re-run of this one."
+      },
+      "bar_vii_status_380": "WITHDRAWN from escalation — bar (ii) re-measured FAIL on the decidable cohort; escalating a hindsight number to the CEO would repeat the selection-on-outcome pattern (2026-10-08, 4 failed analyses)."
     },
     {
       "id": "monitor-r2v2-extreme-cell",
@@ -3522,7 +3576,9 @@
       "default": "NO CHANGE",
       "not_a_duplicate_of": "its validated NORMAL cell was dropped this run (dead cell) - this is the EXTREME cell, a different lever",
       "mid_flight_378": "MID-FLIGHT #378 2026-12-13T04:45Z: 30d n=19 (bar n>=20 not yet met, 1 short). All three windows same-sign negative: 7d -0.70 (7T 14.3% arm 0%) / 14d -0.60 (10T 30% arm 20%) / 30d -1.19 (19T 31.6% arm 26%). STRUCTURAL BAR CONCERN for the 12-20 read: winner-kill limb as written is likely unsatisfiable for a regime-block — 5 of 6 (83%) of 30d winners sit in EXTREME (signal fires 15/19=79% EXTREME), so blocking EXTREME always fails <=20%. Sub-cohort nets: EXTREME 15T -0.78 / non-EXTREME 4T -0.41 = BOTH lose. RECOMMENDATION for deadline read: evaluate WHOLE-SIGNAL kill (30d save -1.19, 30d kill-screen bar n>=15 sub50 net<0 ALREADY MET) vs regime-block (save only -0.78, fails winner-kill). Default still NO CHANGE until 12-20. Prior art: amplify-r2v2-long3-clonehunt NO-SHIP 11-28; WINNER_CELLS drop note 11-28 ('fires ONLY in EXTREME = LOSING regime'); session [exit asymmetry 2026-10-31] exit-system framing (weak cite).",
-      "mid_flight_378_at": "2026-12-13T04:46:40Z"
+      "mid_flight_378_at": "2026-12-13T04:46:40Z",
+      "mid_flight_380": "MID-FLIGHT #380 2026-12-13T12:50Z: 30d whole-signal n=19 (bar n>=20 still 1 short) 31.6% net -1.19 gross / -1.37 net-of-fee; EXTREME cell n=15 33.3% -0.93. Winner-kill concern unchanged: 5 of 6 (83%) of 30d winners sit in EXTREME -> regime-block limb unsatisfiable, WHOLE-SIGNAL KILL remains the only viable lever at the 12-20 read. 7d 7T 14.3% -0.70 / 14d 10T 30.0% -0.60 = all same-sign. Default NO CHANGE.",
+      "updated": "2026-12-13T12:55:00Z"
     },
     {
       "id": "amplify-gatesearm-profile-clonehunt",
@@ -4263,8 +4319,41 @@
       "evidence": "Best tok_n: CONFLUENCE-GATE-BLOCK 39 (avg_fwd -0.055 = blocking correctly, decayed from -0.692 at 11-30 first read) | RR-ENGINE 25 (+0.730) | SPIKE-FILTER 23 (+0.368) | LONG-RSI-CEILING 22 (+0.687, SIGN-FLIPPED from -0.322) | VOL-GATE-BYPASS 20 (+0.108) | LONG-RSI-BLOCK 18 (+0.048) | PUMP-CHAIN-RSI-MAX 16 (+0.843) | BTC-CRASH 16 (+1.572) | LONG-BYPASS-SHORT-BIAS-BLOCK 11 (+0.797) | PUMP-CHAIN-HIGH 10 (-0.964). Bar (i) tok_n>=50: FAIL — max 39 (CONFLUENCE), all <50. Bar (ii) halves same-sign: UNVERIFIED this run (date(blocked_at) split query returned NULL older-half — blocked_at text format; re-run with proper TS split at formal). rider EXTREME LONG 30d fk base: 41W/53T live. Pace: CONFLUENCE 21tok (11-30) -> 39tok (12-13) = +18 tok / 13d; would need +11 more by 12-14 = WILL NOT clear by deadline. Prior art: amplify-rider-high-widen-counterfactual REJECTED 12-09; first read 11-30 all tok_n<50.",
       "threshold": "Parent bars unchanged: tok_n>=50 PRIMARY + same-sign + walk >= +$1.00/30d pnl_usdt + fk<20%. Default NO SHIP.",
       "default_action": "NO SHIP — formal read 12-14 expected FAIL on bar (i); close parent as INSUFFICIENT-tok_n or extend if CEO wants pace-based extension."
+    },
+    {
+      "id": "rider-high-vol-shadow",
+      "stream": "btc-pump-rider+ LONG in ATR-HIGH vol regime — [RIDER-HIGH-SHADOW] WOULD-BLOCK log line",
+      "kind": "amplify",
+      "proposal_type": "(a) regime-scoped gate counterfactual, SHADOW FIRST (automatic-implementation)",
+      "status": "open",
+      "created_at": "2026-12-13T12:55:00Z",
+      "created_by": "brain_auditor #380",
+      "deadline": "2026-12-20T00:00:00Z",
+      "default": "NO CHANGE — log-only; flip to enforce ONLY via CEO after 7d shadow review",
+      "evidence": {
+        "cell": "30d rider|HIGH n=27 25tok WR 44.4% gross -0.93 fees 0.28 NET -1.21",
+        "control": "rider other-regimes 30d 61T NET +1.06 -> block flips rider overall NET -0.15 (fee victim) -> +1.06",
+        "windows": "7d -0.70 (9T 22.2%) / 14d -0.92 (20T 45.0%) / 30d -1.21 — all same-sign",
+        "split_half": "older-15d -0.30 (n=6) / newer-15d -0.91 (n=21) same-sign (older half thin)",
+        "weeks": "4/4 ISO weeks negative: -0.18 / -0.12 / -0.22 / -0.70",
+        "significance": "Fisher 12W15L vs 45W16L p=0.0145",
+        "mechanism": "arm bimodality armed 12T 100% +0.58 vs unarmed 15T 0% -1.51; 11/15 losers hard_max_loss = chop",
+        "units_guard": "pnl_usdt vs pnl_usdt; net-of-fee = gross - fees JSON fee_total"
+      },
+      "bars": {
+        "i_n_ge_20": "PASS (27)",
+        "ii_same_sign": "PASS (7/14/30d + both split-halves)",
+        "iii_materiality": "MARGINAL — +1.21/30d vs +$1.00/30d bar",
+        "iv_fk": "MARGINAL — 12/57 = 21.1% of rider 30d winners vs 20% bar (0% against the validated EXTREME|LONG cell)",
+        "v_multiple_comparison": "FAIL-unadjusted — ~64-cell signal x regime x direction scan, p=0.0145 would not survive Bonferroni; same caveat class as long-btc-trans-shadow",
+        "vi_collision": "NONE — validated cell ('btc-pump-rider+','EXTREME','LONG') is a different regime and untouched (53T 77.4% +1.25)"
+      },
+      "threshold": "ENFORCE only if ALL at 12-20 read: >=30 decided shadow WOULD-BLOCK lines; joined delta pnl_usdt > +$1.00/14d on the FIRE-LEVEL cohort (not the closed-trade cell); fk <=20%; 7d/14d/30d same-sign; multiple-comparison caveat addressed by a non-scan (a-priori) confirmation window. Default NO CHANGE.",
+      "measurement": "grep -a RIDER-HIGH-SHADOW logs/pipeline.log; join would-block fires to PG by token+window",
+      "not_a_duplicate_of": "amplify-rider-high-widen-counterfactual REJECTED 2026-12-09 #361 = the OPPOSITE lever (add HIGH to the validated EXTREME cell); this is the block direction. Session brain 0 hits; constants grep 0 hits.",
+      "code": "hermes_constants.RIDER_HIGH_VOL_SHADOW=True + signal_compactor [RIDER-HIGH-SHADOW] branch (log-only, fail-open)"
     }
   ],
   "updated_at": "2026-12-12T04:58:28Z",
-  "updated_by": "brain_auditor #373"
+  "updated_by": "brain_auditor #380"
 }

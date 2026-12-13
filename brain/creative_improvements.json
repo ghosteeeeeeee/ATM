@@ -14230,5 +14230,35 @@
     "category": "entry sniper",
     "status": "rejected_with_data",
     "risk": "high"
+  },
+  {
+    "date": "2026-12-13T12:55:00Z",
+    "run": 380,
+    "idea": "Re-base kill/monitor n-bars on 30d for signals firing <1 trade/day",
+    "rationale": "warrior-sr-confirm+ (0.43 T/day) can never reach a 14d n>=20 monitor bar or the 30d n>=15 kill bar, yet posts the worst 30d net in the book (-2.25, 23.1% WR). Every screen reports 'insufficient' forever.",
+    "expected_impact": "stops slow bleeders from dodging adjudication; catches warrior at 30d n>=15",
+    "category": "governance",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-13T12:55:00Z",
+    "run": 380,
+    "idea": "Cohort-decidability test as a mandatory limb on every exit-behavior counterfactual",
+    "rationale": "prearm-20m reached 'all 6 bars clear' on a never-armed cohort that is only identifiable after the trade ends. A one-line limb — 'is the counterfactual cohort a subset of what is knowable at the trigger timestamp?' — would have caught it before CEO escalation. This is the 5th selection-on-outcome failure class since 2026-10-08.",
+    "expected_impact": "kills the recurring fatal-flaw class at the source",
+    "category": "process",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-13T12:55:00Z",
+    "run": 380,
+    "idea": "rider HIGH-vol block (shadow first) — measured losing cell, no prior art",
+    "rationale": "30d rider|HIGH 27T 44.4% NET -1.21 across 25 tokens, 4/4 neg weeks, Fisher p=0.0145; control (other regimes) +1.06. Mechanism: 11/15 losers exit hard_max_loss, arm bimodality armed 12/12 vs unarmed 15/15. Blocking flips rider overall from fee-victim NET -0.15 to +1.06 without touching the validated EXTREME|LONG cell.",
+    "expected_impact": "+1.21/30d net-of-fee, rider signal flips net-positive",
+    "category": "entry sniper",
+    "status": "shipped-shadow",
+    "risk": "low"
   }
 ]
