@@ -6178,5 +6178,16 @@
     "after": "16:30:54Z both",
     "rationale": "Mandate: join re-run every audit run (no timer exists)",
     "impact": "flip numbers fresh; no config change"
+  },
+  {
+    "timestamp": "2026-12-13T04:47:04Z",
+    "agent": "brain_auditor",
+    "change": "#378 disposition bookkeeping: monitor-r2v2-extreme-cell mid-flight (n=19, winner-kill structural fail note, recommend whole-signal kill eval at 12-20) + rider-clonehunt prread-378 (bar (i) FAIL tok_n 39<50) + prearm chop-bleed 2nd consecutive >=92% annotation. 0 trading-constant changes.",
+    "type": "disposition",
+    "file": "data/shadow_disposition.json",
+    "before": "monitor-r2v2-extreme-cell without mid-flight note; no rider prread; prearm without 93.1% note",
+    "after": "3 amendments appended, atomic write",
+    "rationale": "Pre-register the 12-20 read scope before deadline; formal weekly 12-14 gets pre-measured clonehunt; chop-bleed gate hit twice running",
+    "impact": "Zero trading behavior; shapes next 2 adjudications"
   }
 ]

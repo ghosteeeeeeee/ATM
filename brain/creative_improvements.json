@@ -14185,5 +14185,32 @@
     "category": "process / escalation",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-13T04:46:57Z",
+    "idea": "Pre-register token-concentration bar (tok_n>=5 distinct tokens) for ALL AMPLIFY winner-cell proposals",
+    "rationale": "This run's light screen: jup HIGH LONG 30d +0.58 sits above the $0.25 net bar but has only 2 distinct tokens; jup HIGH SHORT +0.35 has 3 tokens. #363 rejected both on $ bar alone; ai-trader EXTREME SHORT was separately killed for 100% BTC concentration. Concentration kills are ad-hoc — make the bar standing so cells fail for the same reason every time.",
+    "expected_impact": "Prevents sizing-amplify on 1-3 token books; zero behavior (process bar only)",
+    "category": "amplify process",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-13T04:46:57Z",
+    "idea": "r2v2-long3 12-20 read: evaluate WHOLE-SIGNAL kill, not just EXTREME regime-block",
+    "rationale": "monitor-r2v2-extreme-cell winner-kill limb (<=20% of 30d winners in blocked cell) is structurally unsatisfiable for EXTREME-block: 5/6 (83%) of winners sit in EXTREME because the signal fires 79% there. Sub-cohorts BOTH lose (EXTREME -0.78 / non-EXTREME -0.41 over 30d). Whole-signal kill clears the 30d kill screen (19T 31.6% -1.19) and the 7d arm rate is 0%. Pre-registered monitor deadline 12-20 stands — this shapes WHAT the read evaluates.",
+    "expected_impact": "Removes -1.19/30d bleed if killed; avoids a confused regime-block verdict that fails winner-kill for structural reasons",
+    "category": "kill screen",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-13T04:46:57Z",
+    "idea": "Signal-level arm-death early warning: 7d n>=5 AND arm-rate 0% -> watchdog info-steer",
+    "rationale": "Book-level chop-bleed (>=92%) and trade-level never-armed diagnosis (steer-001) exist, but nothing fires when a SINGLE signal's arm rate collapses to 0% while still under n=15 kill threshold. r2v2-long3 (7d 7T 0% arm) and warrior-sr-confirm+ (7d 6T 0% arm) both hit this this run; both only caught by losing-streak steers or standing monitors after the bleed started. Would have fired ~1 week earlier on r2v2 (0% arm since at least 12-07 week).",
+    "expected_impact": "Earlier discovery of death-spiral signals; report-only steer, zero trading behavior",
+    "category": "detection",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
