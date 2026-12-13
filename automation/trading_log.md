@@ -47389,3 +47389,38 @@ BY: auto_1hr
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-13 23:57 UTC] Hourly Analysis
+
+**Trades:** 1 closed (1 win, 0 losses), 2 open (SOL jup_yolo_mirrored LONG 23:11, BTC continuum-osc+ LONG 23:10)
+**PnL NET:** hour $-0.01 (gross $0.00) | 24h: $+0.10 (gross $+0.26, fees $0.16, payoff 1.23, WR 53.3%, n=15) | 7d $-3.46 (86T, 43.0%) | 14d $-3.67 (242T, 53.7%)
+
+**Changes:** None.
+
+**No Change Needed:**
+- **Storm:** no storm (window-min -0.40% / at-run -0.39%, both inside ±1.5) — packet skipped
+- **Arm rate:** unarmed 6/15 = 40.0% < 70% → CHOP FLAG CLEARED 16th consecutive hour (report-only, stall stack owns fix); unarmed WR 0.0% net -$0.33 vs armed 9T 88.9% +$0.43
+- **SL behavior:** atr_sl_hit 1/15 = 6.7% < 40%, tpsl deployed → no alert (top profit-monster-trail 7/15 +$0.41)
+- **Entry quality:** winners entry→SL avg 0.63% / max 0.92% (n=8) — fine
+- **Signal quality 24h net:** jup_yolo_mirrored 3T 100% +$0.28; bb-squeeze+ 3T 100% +$0.05; warrior-sr-confirm+ 4T 50% -$0.04; guardian_orphan 4T 0% -$0.08; continuation+ 1T 0% -$0.11 — hour had 1T (warrior win) so no 0%-WR n>=3-in-hour trigger; guardian_orphan 14d n=4 all NORMAL <20 = watch only
+- **Streak/regime:** 18 +0.02, 19 -0.13, 22 -0.02, 23 -0.01 (20-21 0T) = 2 consecutive negative traded hours, not 3; regime 48h NORMAL 19T 47.4% -$0.37 / HIGH 8T 62.5% -$0.08 / EXTREME 3T 0% -$0.28 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **Trade frequency:** 1/hr (bar 20)
+- **Boost:** 0 taken — no n>=5 WR>55 net>$0.05 candidate (best jup_yolo_mirrored 3T)
+- **Boost-revert eval:** btc-pump-rider+ post (open >= 12-06 04:03) n=33>=10 WR 54.5% <=55 AND net -$0.60 <=0 = both bar limbs PASS, but control other-LONG post 76T 44.7% -$2.56 vs pre 30d 200T 50.5% -$3.81 also fell = tape → **no revert (control sole blocker, 32nd hour)**. pump-chain+ already reverted 12-04
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ arm=65.5% n=87 armed_net=+4.35; atr-trend- 60.3%/58/+1.88; bb-squeeze+ 93.1%/29/+0.70; atr-trend+ 61.8%/34/+0.82 — collect only, no boost
+- **Kill policy:** pump-chain+ **KILL RATIFIED by CEO 20261208T143846Z Q3** — still **pending T ack** (two-key; auto_1hr did not execute). 14d re-verified 43T 34.9% net -$1.28
+- **Direction mix 7d (report-only):** LONG 73 : SHORT 13 = 5.6:1 — LONG net -$3.31, SHORT net -$0.15
+
+**SIDE-FIND carried (watch):** warrior-sr-confirm+ 14d 13T 23.1% net -$2.15 — regime-gate candidate if hourly 0%-WR n>=3 fires (1T this hour was a win, not tripped)
+
+**SIDE-FIND carried (MED-HIGH, ownership CEO-owed):** static boost/revert writes INERT for `btc-pump-rider+` — `combo_weights.json` precedence; live weight btc-pump-rider+ 1.18 re-verified this hour.
+
+**Open Questions:**
+- 24h net **+$0.10** (n=15, WR 53.3%, payoff 1.23 — fees $0.16 vs gross +$0.26); 7d -$3.46, 14d -$3.67 — still negative
+- pump-chain+ kill RATIFIED, awaiting T ack to disable (14d 43T 34.9% net -$1.28)
+- btc-pump-rider+ boost inert at 1.18 live (combo_weights precedence); revert both limbs pass but blocked by control (tape) 32nd hour
+- warrior-sr-confirm+ 14d 23.1% WR — watch for regime-gate candidate
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+
+BY: auto_1hr
