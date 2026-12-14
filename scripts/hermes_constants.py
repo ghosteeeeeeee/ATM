@@ -532,6 +532,11 @@ SIGNAL_SOURCE_BLACKLIST = {
     # Added 2026-09-28: accel-300-v4-short- 20% WR, -$0.26 (30d), slipped through exact match.
     'accel-300',
     'accel-300-breakout',
+    # r2v2-long3 added 2026-12-14 (CEO 20261214T171942Z Q2 kill line): 7d 14T 14.3% WR net -$0.77, all
+    # 12-08->12-10; dead NORMAL cell by own registry (#312) + clonehunt CLOSED, yet still passing
+    # confluence 12-13 (SYRUP). Soft kill line (not ENABLED=False — CEO chose 'can re-fire').
+    # Revert = remove this entry.
+    'r2v2-long3',
     'accel-300-v4-short-',
     # 2026-08-12: BLOCK hzscore+ standalone — 13T -$0.20 38.5% WR (7d), 6T -$0.09 33% WR (24h).
     # Combos unaffected: hzscore+,return_exhaustion_long 58.3%, hzscore+,mover+ 80%,
@@ -4894,7 +4899,7 @@ LINREG_FADE_MAKER_WINDOW_S = 20        # seconds to wait for the ALO fill
 # LONG-only variant was rejected: fill 59.4%, fk 46%).
 # Defers to the LINREG_FADE maker path above (its own 0.10% offset) when the
 # source is linreg-fade. Revert: set MAKER_SHORT_ENTRY_ENABLED = False.
-MAKER_SHORT_ENTRY_ENABLED = True
+MAKER_SHORT_ENTRY_ENABLED = False      # REVERTED 2026-12-14 (CEO 20261214T171942Z Q3: shipped BROKEN — 0/65 filled: ~90% maker_rejected AT PLACEMENT (tick-size rejects: HYPE x81, BTC x40, PROVE x20; post-only-would-cross; insufficient-margin), + fresh-fill race lost real positions (brain position-check rollback -> ghost HL positions -> 5 guardian_orphans in 2d, all matched to maker attempts), + miss-log NULL fields (decider:3688 logs _msg fragment not result['message']). Shadow 93.6% was candle-touch sim = blind to tick/post-only/margin rejections. RE-GO ONLY AFTER: (a) miss log prints actual message, (b) tick rounding uses HL pxDecimals from meta not 6-szDecimals, (c) post-fill verify retries with backoff before rollback, (d) live canary n>=10 placements >=80% REST AND RECORDED, then live-fill read. REVERT to GO = True.
 # Offset from live price: 0.05%, NOT 0.10% — #348 measured adverse selection
 # at 0.10: filled cohort -$3.27 vs missed +$3.39 (the 0.10 offset selects
 # against us); 0.05% is half the harm.
@@ -6148,7 +6153,7 @@ RESISTANCE_BREAK_CONF_CAP       = 90    # max confidence
 # Family: PriceAction (pairs with ANY other family for 2-type confluence)
 # NEW 2026-09-12 — Warrior Trading book strategy conversion
 WARRIOR_SR_CONFIRM_ENABLED = True
-WARRIOR_SR_CONFIRM_PLUS_ENABLED = True     # LONG (bullish pattern at support)
+WARRIOR_SR_CONFIRM_PLUS_ENABLED = False  # KILL EXECUTED 2026-12-14 (CEO 20261214T171942Z Q2): 14d 14T 21.4% WR net -$2.26 (HIGH 6T16.7%-1.68 / EXTREME 6T16.7%-0.49), 7d -0.80, steer-001 bar failed twice (#382 n=12<15 — n=15 bar was 1 trade away, waiting costs ~-$0.10 expected); not CEO_PROTECTED. Was ramping from 12-07 (11 fills -0.93) — one of the two bleeders the 12-08 ex-pc+ baseline missed. REVERT = True.
 WARRIOR_SR_CONFIRM_MINUS_ENABLED = True    # SHORT (bearish pattern at resistance)
 
 # Detection

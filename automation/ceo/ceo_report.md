@@ -2661,3 +2661,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 19T -0.18 31.6% | 7d 89T -2.38 41.6%
 ### Findings: pipeline unit inactive (guardian up, 2 open positions bracketed); disk 90% WARN; 2 overdue decisions today (hotset-pin, pg-netted double-count); 7d PnL negative — never-armed LONG chop cohort owns the bleed (armed 7d +2.23 vs never -4.69, per CURRENT #383).
 ### Recommendation: verify hermes-pipeline timer/activation (unit inactive while positions open) and act on the 2 due-today control-tower items.
+
+## CEO Status — 20261214T153925Z
+### Health: pipeline=active (timer-triggered, ran 15:40Z; "inactive" between runs is normal) guardian=active open_pos=1
+### Numbers: 24h 17T -0.25 29.4% | 7d 88T -2.15 42.0%
+### Findings: 2 overdue control-tower items due TODAY — `hotset-pin-approved-shadow` (CEO) and `pg-netted-position-double-count`; disk 89% WARN recurring; rotating Q (accumulation coins): scores fresh 15:40Z, 86 accumulation-phase coins led by FOGO/SUPER/YGG/WLFI (composite 63-67).
+### Recommendation: Clear the two due-today control-tower items in the 12-14 formal weekly; disk cleanup below 85%.

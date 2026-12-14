@@ -76,7 +76,7 @@ WIGGLE_BARS = 4              # ...within this many bars cancels the signal
 # the per-timeframe noise scale: the 1m pair's break buffer of 0.10xATR is
 # ~2pts (any tick crosses it); the green (1m) gets a wider band + window so
 # its breaks mean something — the CEO's "a little bit more wiggle room"
-TF_NOISE_SCALE = {'1m': 4.0, '5m': 2.0, '15m': 1.0}
+TF_NOISE_SCALE = {'1m': 4.0, '5m': 2.0, '15m': 1.0, '1h': 1.0}
 
 
 def noise_scale(tf):
@@ -85,8 +85,8 @@ def noise_scale(tf):
 # the pair → timeframe map (the CEO, 2026-12-09: "keep looking for trendlines
 # on the 15min (orange), 5min (blue), and 1min (green)") — each pair knits on
 # ITS timeframe so the lines translate forward correctly.
-TF_TABLE = {'1m': 'candles_1m', '5m': 'candles_5m', '15m': 'candles_15m'}
-TF_MIN = {'1m': 1, '5m': 5, '15m': 15}
+TF_TABLE = {'1m': 'candles_1m', '5m': 'candles_5m', '15m': 'candles_15m', '1h': 'candles_1h'}
+TF_MIN = {'1m': 1, '5m': 5, '15m': 15, '1h': 60}
 
 
 def _db():
@@ -494,6 +494,16 @@ def _bootstrap_generations():
                  'primary': 'two_point', 'vocab': 'swing2'},
          'bottom': {'t0': TRENDLINE_G_T0, 't1': None,
                     'primary': 'two_point', 'vocab': 'swing2'}},
+        # the MACRO pair (the CEO: 'the bigger tf trends seem to be missing
+        # ... from 13th Dec 0300 UTC-5 to present, all the tops line up, and
+        # the bottoms'): the 1h channel over that window — the scale above
+        # the 15m chains that were covering only the inner breaks
+        {'id': 25, 'tf': '1h', 'parent': None, 'end': None,
+         'label': 'M \u00b7 macro', 'color': '#ffca28',
+         'top': {'t0': '2026-12-13 08:00', 't1': None,
+                 'primary': 'two_point', 'vocab': 'swing2'},
+         'bottom': {'t0': '2026-12-13 08:00', 't1': None,
+                    'primary': 'two_point', 'vocab': 'swing2'}},
         # NO bootstrapped green: per the CEO's model the green pair SPAWNS
         # from the red's break ("still to happen") — the lifecycle creates
         # it (gen4 = green by the color slot) and the micro-gen4/5/6 history
@@ -542,7 +552,7 @@ def load_generations():
         if gens:
             boot = {g['id']: g for g in _bootstrap_generations()}
             changed = False
-            have = {g.get('id') for g in gens}
+            have = {g.get('id') for g in gens}   # (the macro joins here)
             for gid, bg in boot.items():
                 if gid not in have:
                     gens.append(dict(bg))
@@ -585,6 +595,8 @@ def save_generations(gens):
 
 
 def _gen_color(g):
+    if g.get('color'):
+        return g['color']       # the bootstraps may carry an explicit color
     return COLOR_SLOTS[(int(g.get('id', 1)) - 1) % len(COLOR_SLOTS)]
 
 
@@ -643,10 +655,12 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
         try:
             piv_hi, piv_lo, prows = pivots_tf(tf, t0, fit_end)
             pivs = piv_hi if side == 'top' else piv_lo
+            _pivot_sparse = len(pivs) < AUTO_MIN_TOUCHES
             auto = find_auto_lines(pivs, prows, atr, side == 'top',
                                    tf_min=TF_MIN.get(tf, 15))
         except Exception:
             auto = None
+            _pivot_sparse = True
         if auto:
             entry['auto'] = auto
             entry['method_primary'] = 'auto'
@@ -655,8 +669,13 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
             entry['slope_pts_h'] = auto['b']
             entry['touches'] = auto['touches']
             entry['pierces'] = auto.get('pierces')
+        elif side == 'bottom' and auto is None and _pivot_sparse:
+            # the scan could not even START (fewer than 3 confirmed pivots —
+            # the macro's 1h window: only 2) — the legacy swing-based fit is
+            # a legitimate rail here (keep the entry's ols/touch/two_point)
+            pass
         elif side == 'bottom':
-            # no rail found on this side: no line at all (the channel's
+            # the scan ran and found no rail: no line at all (the channel's
             # other rail cannot be invented)
             for k in ('ols', 'touch', 'two_point'):
                 entry.pop(k, None)
