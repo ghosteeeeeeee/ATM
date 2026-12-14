@@ -391,7 +391,7 @@ def main():
             'due7': bucket(NOW + timedelta(hours=24), NOW + timedelta(days=7)),
             'due14': bucket(NOW + timedelta(days=7), NOW + timedelta(days=14)),
             'later': [_entry(e, dt) for dt, e in dated if dt > NOW + timedelta(days=14)],
-            'undated': [_entry(e, None) for e in undated],
+            'undated': [_entry(e, None) for _dt, e in undated],
         }
 
         trials = []
