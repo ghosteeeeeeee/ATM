@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """The trendline shadow replay — 'were the signals profitable?' (the CEO,
 2026-12-14). Parses every TRENDLINE-SHADOW would-fire event from the signal
-log, reconstructs each event's timestamp from the candles (the logged close
-+ the logged knit value must both match a bar of the generation's timeframe),
-and computes the hypothetical PnL net of fees two ways:
+log, reconstructs each event's timestamp from the candles — a monotone
+CLOSE-MATCH walk (the logged knit cannot validate a historical bar: even a
+frozen line was fit after its events) — groups the re-fire episodes (one
+persistent break re-logs at every wiggle expiry: that is ONE trade, not n),
+and computes the hypothetical PnL net of fees:
 
-  * the fixed horizons (+1h / +4h / +12h / +24h close-to-close)
-  * the line re-cross exit (the close invalidating the line — the natural
-    trendline-trade exit; only for generations whose lines still exist)
+  * the fixed horizons (+1h / +4h / +12h / +24h close-to-close); events
+    younger than the horizon are EXCLUDED per horizon (counted as pending)
+  * the line re-cross exit — the close invalidating the line, capped at +24h
+    (the uncapped scan mixed 10-minute and 4-day holds); only generations
+    whose lines are frozen at their close (the active pairs re-fit with data
+    through now and would be judged against a line that didn't exist yet);
+    events with no re-cross inside the cap are counted as censored
 
 Fees: the hyperliquid taker 0.045% per side = 9bps round trip (the pts fee
 = the price x 0.0009). Events whose timestamp cannot be reconstructed are
 counted and excluded (reported honestly).
 """
-import json
 import os
 import re
 import sqlite3
@@ -25,12 +30,15 @@ import trendlines as TL
 from paths import HERMES_DATA
 
 LOG = '/var/www/hermes/logs/signals.log'
-FEE_RT = 0.0009          # the round-trip taker fee (4.5bps x 2)
+FEE_RT = 0.0009            # the round-trip taker fee (4.5bps x 2)
 HORIZONS = (1, 4, 12, 24)  # hours
+RE_CROSS_CAP_H = 24        # the re-cross scan cap (comparable to the horizons)
 
-PAT = re.compile(
+FIRE_PAT = re.compile(
     r"TRENDLINE-SHADOW gen(\d+) (LONG|SHORT) would-fire \[\w+\] "
     r"close ([\d,.]+) vs knit ([\d,.]+)")
+CANCEL_PAT = re.compile(
+    r"TRENDLINE-SHADOW gen(\d+) (LONG|SHORT) would-CANCEL")
 
 
 def candles(tf):
@@ -46,67 +54,72 @@ def candles(tf):
 
 def main():
     # the generation -> tf map (the current state + the removed micro chain
-    # = 1m: before the spawn rule the 1m chain produced gen6..gen19)
+    # = 1m: before the spawn rule the 1m chain produced gen6..gen20)
     gens = {g['id']: g for g in TL.load_generations()}
     tf_of = {gid: g['tf'] for gid, g in gens.items()}
-    for gid in range(6, 20):
+    for gid in range(6, 21):
         tf_of.setdefault(gid, '1m')
-    # the surviving generations' lines (for the re-cross exit)
-    live = {g['id']: g for g in TL.load_generations()}
+
+    # the frozen lines of CLOSED generations (for the re-cross exit)
     live_lines = {}
-    for gid, g in live.items():
+    for gid, g in gens.items():
+        if not g.get('end'):
+            continue                      # the active pairs re-fit through now
         for side in ('top', 'bottom'):
-            e = None
             try:
                 e = TL._gen_side(g, side, int(time.time()))
             except Exception:
-                pass
+                continue
             if e and e.get('line_now') is not None:
                 m = e.get('method_primary')
                 fit = e.get(m) if m else None
                 if fit and fit.get('a') is not None:
                     live_lines[(gid, side)] = fit
 
-    # parse the events
-    events = []
+    # the log in order: the fires + the wiggle-cancels (the cancels segment
+    # the episodes — the log is chronological)
+    fires, log_order = [], []          # log_order: ('f', i) / ('c', gen, dir)
     with open(LOG, errors='replace') as f:
         for line in f:
-            m = PAT.search(line)
+            m = FIRE_PAT.search(line)
             if m:
-                events.append({'gen': int(m.group(1)), 'dir': m.group(2),
-                               'close': float(m.group(3).replace(',', '')),
-                               'knit': float(m.group(4).replace(',', ''))})
+                fires.append({'gen': int(m.group(1)), 'dir': m.group(2),
+                              'close': float(m.group(3).replace(',', ''))})
+                log_order.append(('f', len(fires) - 1))
+                continue
+            m = CANCEL_PAT.search(line)
+            if m:
+                log_order.append(('c', int(m.group(1)), m.group(2)))
     # dedup: the fits loop logs the SAME break once per fit — the (gen,
     # dir, close) twins are one event
-    seen, uniq = set(), []
-    for ev in events:
+    seen, keep = set(), set()
+    for i, ev in enumerate(fires):
         key = (ev['gen'], ev['dir'], ev['close'])
-        if key not in seen:
-            seen.add(key)
-            uniq.append(ev)
-    print(f"the events: {len(events)} logged -> {len(uniq)} unique")
-    events = uniq
+        if key in seen:
+            continue
+        seen.add(key)
+        keep.add(i)
+    log_order = [x for x in log_order
+                 if x[0] == 'c' or (x[1] in keep)]
+    fires = [ev for i, ev in enumerate(fires) if i in keep]
+    # the surviving fires' indices in the deduped list
+    old_to_new = {old: new for new, old in enumerate(sorted(keep))}
+    log_order = [('f', old_to_new[x[1]]) if x[0] == 'f' else x
+                 for x in log_order]
+    print(f"the fires: {len(keep)} unique (the fits-loop twins collapsed)")
 
-    # the timestamp reconstruction: a monotone walk over each tf's candles —
-    # the entry must satisfy BOTH the logged close and (where the line still
-    # exists) the logged knit value at that bar
+    # the timestamp reconstruction: a monotone close-match walk per tf
     cache = {tf: candles(tf) for tf in set(tf_of.values())}
     cursors = {tf: 0 for tf in cache}
-    matched, failed = [], 0
-    for k, ev in enumerate(events):
+    matched, failed = 0, 0
+    for k, ev in enumerate(fires):
+        ev['matched'] = False
         tf = tf_of.get(ev['gen'], '1m')
         rows = cache.get(tf) or []
         ci = cursors.get(tf, 0)
         hit = None
         while ci < len(rows):
-            ts, close = rows[ci]
-            if abs(close - ev['close']) < 0.51:
-                # the close-only sequential match: the lines evolve (even a
-                # frozen line was fit after its events), so the logged knit
-                # cannot validate a historical bar — the monotone walk over
-                # the log's chronological order carries the reconstruction
-                # (the caveat: a revisited close may land a bar early/late;
-                # the aggregate over 156 events tolerates that noise)
+            if abs(rows[ci][1] - ev['close']) < 0.51:
                 hit = ci
                 break
             ci += 1
@@ -117,7 +130,7 @@ def main():
             continue
         # same-minute twins (two generations firing on the SAME bar): hold
         # the cursor so the twin can match the same bar too
-        nxt = events[k + 1] if k + 1 < len(events) else None
+        nxt = fires[k + 1] if k + 1 < len(fires) else None
         same_twin = (nxt is not None and nxt['gen'] != ev['gen']
                      and tf_of.get(nxt['gen'], '1m') == tf
                      and abs(nxt['close'] - ev['close']) < 0.51)
@@ -125,32 +138,84 @@ def main():
         ev['tf'] = tf
         ev['ts'] = rows[hit][0]
         ev['idx'] = hit
-        matched.append(ev)
-    print(f"the timestamped: {len(matched)} | unmatched: {failed}")
+        ev['matched'] = True
+        matched += 1
+    print(f"the timestamped: {matched} | unmatched: {failed}")
 
-    # the hypothetical PnL
-    rows_by_tf = cache
+    # ── the episodes: one persistent break re-logs at every wiggle expiry —
+    # that is ONE trade. A fire continues the open episode of its (gen, dir)
+    # until a wiggle-CANCEL line or a gap > 3x that pair's wiggle window.
+    # Caveat: a genuine re-break right after a CONFIRMATION (no cancel line
+    # in the log) may merge into the previous episode — the direction
+    # understates n, never inflates it.
+    episodes, open_ep = [], {}
+    wiggle_min = {}
+    for ev in fires:
+        tf = tf_of.get(ev['gen'], '1m')
+        wiggle_min.setdefault(tf, TL.WIGGLE_BARS * TL.noise_scale(tf)
+                              * TL.TF_MIN.get(tf, 15))
+    for item in log_order:
+        if item[0] == 'c':
+            open_ep.pop((item[1], item[2]), None)
+            continue
+        ev = fires[item[1]]
+        key = (ev['gen'], ev['dir'])
+        ep = open_ep.get(key)
+        gap_ok = (ep is None or ev.get('ts') is None
+                  or ep.get('last_ts') is None
+                  or (ev['ts'] - ep['last_ts']) / 60.0
+                  <= 3 * wiggle_min.get(ev.get('tf', '1m'), 60))
+        if ep is None or not gap_ok:
+            ep = {'gen': ev['gen'], 'dir': ev['dir'], 'fires': []}
+            episodes.append(ep)
+            open_ep[key] = ep
+        ep['fires'].append(ev)
+        if ev.get('ts') is not None:
+            ep['last_ts'] = ev['ts']
+    # the episode's entry = its FIRST MATCHED fire (the conservative entry —
+    # a real trader is in from the first fire, not the best re-fire)
+    trades = []
+    for ep in episodes:
+        first = next((e for e in ep['fires'] if e.get('matched')), None)
+        if first is None:
+            continue
+        trades.append({'gen': ep['gen'], 'dir': ep['dir'], 'ev': first,
+                       'n_fires': len(ep['fires'])})
+    print(f"the episodes: {len(trades)} independent trades "
+          f"(from {matched} matched fires)")
+
+    if not trades:
+        print("no reconstructable trades — nothing to replay")
+        return
+
+    # the hypothetical PnL (per episode; the horizons skip the events that
+    # haven't elapsed yet)
     results = []
-    for ev in matched:
-        rows = rows_by_tf[ev['tf']]
+    pending = {h: 0 for h in HORIZONS}
+    censored = 0
+    for tr in trades:
+        ev = tr['ev']
+        rows = cache[ev['tf']]
         i0 = ev['idx']
         dirn = 1 if ev['dir'] == 'LONG' else -1
         entry = ev['close']
         fee_pts = entry * FEE_RT
-        # the fixed horizons
+        bars_per_h = 60 // TL.TF_MIN.get(ev['tf'], 15)
         horiz = {}
         for h in HORIZONS:
-            j = min(len(rows) - 1, i0 + h)   # the tf's bars: 1m=60/h etc.
-            bars_per_h = 60 // TL.TF_MIN.get(ev['tf'], 15)
-            j = min(len(rows) - 1, i0 + h * bars_per_h)
-            exit_px = rows[j][1]
-            horiz[h] = (exit_px - entry) * dirn - fee_pts
-        # the line re-cross exit
+            j = i0 + h * bars_per_h
+            if j >= len(rows):
+                pending[h] += 1
+                continue
+            horiz[h] = (rows[j][1] - entry) * dirn - fee_pts
+        # the line re-cross exit (the frozen lines only, capped at +24h)
         reexit = None
-        fit = live_lines.get((ev['gen'], 'top' if ev['dir'] == 'LONG' else 'bottom'))
+        fit = live_lines.get((ev['gen'],
+                              'top' if ev['dir'] == 'LONG' else 'bottom'))
         if fit:
             buf = TL.BREAK_BUF_ATR * TL.noise_scale(ev['tf']) * (TL.atr_tf(ev['tf']) or 0)
-            for j in range(i0 + 1, len(rows)):
+            cap = min(len(rows) - 1, i0 + RE_CROSS_CAP_H * bars_per_h)
+            for j in range(i0 + 1, cap + 1):
                 ts, close = rows[j]
                 lv = TL.line_value(fit, ts)
                 if lv is None:
@@ -159,56 +224,81 @@ def main():
                 if invalidated:
                     reexit = (close - entry) * dirn - fee_pts
                     break
+            if reexit is None:
+                censored += 1
         results.append({'gen': ev['gen'], 'dir': ev['dir'], 'tf': ev['tf'],
                         'ts': ev['ts'], 'entry': entry, 'horiz': horiz,
-                        'reexit': reexit})
+                        'reexit': reexit, 'n_fires': tr['n_fires']})
 
-    # the report
-    print(f"\n{'='*72}\nTHE SHADOW REPLAY — {len(results)} timestamped events, fees {FEE_RT:.2%} RT\n{'='*72}")
+    # ── the report ────────────────────────────────────────────────────────
+    print(f"\n{'='*72}\nTHE SHADOW REPLAY — {len(results)} episodes "
+          f"({matched} fires), fees {FEE_RT:.2%} RT\n{'='*72}")
     for h in HORIZONS:
-        wins = [r['horiz'][h] for r in results if r['horiz'][h] > 0]
-        nets = [r['horiz'][h] for r in results]
-        total = sum(nets)
-        print(f"  +{h:>2}h horizon: win rate {len(wins)}/{len(nets)} = {100*len(wins)/max(1,len(nets)):.0f}% | "
-              f"median {sorted(nets)[len(nets)//2]:+,.0f}pts | mean {total/len(nets):+,.0f}pts | TOTAL {total:+,.0f}pts")
+        nets = [r['horiz'][h] for r in results if h in r['horiz']]
+        if not nets:
+            continue
+        wins = sum(1 for x in nets if x > 0)
+        pend = pending[h]
+        print(f"  +{h:>2}h horizon: n={len(nets)}{f' ({pend} pending)' if pend else ''} | "
+              f"win {wins}/{len(nets)} = {100*wins/len(nets):.0f}% | "
+              f"median {sorted(nets)[len(nets)//2]:+,.0f}pts | "
+              f"mean {sum(nets)/len(nets):+,.0f}pts | TOTAL {sum(nets):+,.0f}pts")
     rex = [r['reexit'] for r in results if r['reexit'] is not None]
     if rex:
-        wins = [x for x in rex if x > 0]
-        print(f"  re-cross exit: {len(rex)} events with a live line | win rate {len(wins)}/{len(rex)} = "
-              f"{100*len(wins)/max(1,len(rex)):.0f}% | median {sorted(rex)[len(rex)//2]:+,.0f}pts | TOTAL {sum(rex):+,.0f}pts")
+        wins = sum(1 for x in rex if x > 0)
+        print(f"  re-cross exit (<=24h): n={len(rex)}{f' ({censored} censored)' if censored else ''} | "
+              f"win {wins}/{len(rex)} = {100*wins/len(rex):.0f}% | "
+              f"median {sorted(rex)[len(rex)//2]:+,.0f}pts | TOTAL {sum(rex):+,.0f}pts")
     # the breakdown by generation + direction (the +4h horizon as the lens)
-    print(f"\n  by generation (+4h):")
+    print("\n  by generation (+4h):")
     by_gen = {}
     for r in results:
-        by_gen.setdefault(r['gen'], []).append(r['horiz'][4])
+        if 4 in r['horiz']:
+            by_gen.setdefault(r['gen'], []).append(r['horiz'][4])
     for gid in sorted(by_gen):
         nets = by_gen[gid]
         wins = sum(1 for x in nets if x > 0)
         print(f"    gen{gid:>3} ({tf_of.get(gid,'?'):3}): n={len(nets):>3} win {wins:>3}/{len(nets):<3} "
               f"total {sum(nets):+9,.0f}pts  median {sorted(nets)[len(nets)//2]:+7,.0f}pts")
-    print(f"\n  by direction (+4h):")
+    print("\n  by direction (+4h):")
     for d in ('LONG', 'SHORT'):
-        nets = [r['horiz'][4] for r in results if r['dir'] == d]
-        if not nets: continue
+        nets = [r['horiz'][4] for r in results if r['dir'] == d and 4 in r['horiz']]
+        if not nets:
+            continue
         wins = sum(1 for x in nets if x > 0)
-        print(f"    {d:5}: n={len(nets):>3} win {wins:>3}/{len(nets):<3} total {sum(nets):+9,.0f}pts median {sorted(nets)[len(nets)//2]:+7,.0f}pts")
+        print(f"    {d:5}: n={len(nets):>3} win {wins:>3}/{len(nets):<3} total {sum(nets):+9,.0f}pts "
+              f"median {sorted(nets)[len(nets)//2]:+7,.0f}pts")
+
     # save the report
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'brain',
                        f'{time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())}-trendline-shadow-replay.md')
     with open(out, 'w') as f:
         f.write(f"# The trendline shadow replay ({time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())})\n\n")
-        f.write(f"{len(results)} timestamped events of {len(events)} logged, fees {FEE_RT:.2%} RT\n\n")
-        f.write("| horizon | win rate | median | mean | total |\n|---|---|---|---|---|\n")
+        f.write(f"{len(results)} episodes from {matched} matched fires "
+                f"({failed} unmatched excluded), fees {FEE_RT:.2%} RT; "
+                f"the re-fire episodes grouped (one persistent break = one trade)\n\n")
+        f.write("| horizon | n | win rate | median | mean | total |\n|---|---|---|---|---|---|\n")
         for h in HORIZONS:
-            nets = [r['horiz'][h] for r in results]
+            nets = [r['horiz'][h] for r in results if h in r['horiz']]
+            if not nets:
+                continue
             wins = sum(1 for x in nets if x > 0)
-            f.write(f"| +{h}h | {wins}/{len(nets)} ({100*wins/max(1,len(nets)):.0f}%) | "
+            f.write(f"| +{h}h | {len(nets)}{f' (+{pending[h]} pending)' if pending[h] else ''} | "
+                    f"{wins}/{len(nets)} ({100*wins/len(nets):.0f}%) | "
                     f"{sorted(nets)[len(nets)//2]:+,.0f} | {sum(nets)/len(nets):+,.0f} | {sum(nets):+,.0f} pts |\n")
         if rex:
             wins = sum(1 for x in rex if x > 0)
-            f.write(f"| re-cross | {wins}/{len(rex)} ({100*wins/max(1,len(rex)):.0f}%) | "
+            f.write(f"| re-cross <=24h | {len(rex)}{f' (+{censored} censored)' if censored else ''} | "
+                    f"{wins}/{len(rex)} ({100*wins/len(rex):.0f}%) | "
                     f"{sorted(rex)[len(rex)//2]:+,.0f} | {sum(rex)/len(rex):+,.0f} | {sum(rex):+,.0f} pts |\n")
-        f.write(f"\nUnmatched events (no timestamp reconstruction): {failed}\n")
+        f.write("\nUnmatched events (no timestamp reconstruction): "
+                f"{failed}\n\n")
+        f.write("Caveats: the timestamps come from a sequential close-match "
+                "walk (a revisited close may land a bar early/late); a "
+                "genuine re-break right after a confirmation may merge into "
+                "the previous episode (understating n, never inflating it); "
+                "the re-cross exit uses only FROZEN lines (the active pairs "
+                "re-fit through now) and is capped at +24h.\n")
         f.write("\n## By generation (+4h)\n\n")
         for gid in sorted(by_gen):
             nets = by_gen[gid]

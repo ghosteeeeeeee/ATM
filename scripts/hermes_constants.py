@@ -424,6 +424,16 @@ LOSERS_HARD_BLOCK_WR = 40.0       # Below this WR = no trading at all
 
 # Signal source blocklist — block ENTIRE signal sources that are broken/baselined
 # Blocked sources will be filtered out at the signal_schema.py level before hotset
+# Deliberate PREFIX blacklist — NOT substring (the exact-match discipline
+# below stays: 'vel-hermes' must not block 'vel-hermes+'). For signals whose
+# name is family-stamped with a numeric suffix.
+# 'r2v2-long' added 2026-12-14 (CEO 20261214T171942Z Q2 kill line, COMPLETED):
+# the signal emits f'r2v2-long{bars_since}' for ANY bars_since >= 3
+# (r2_trend_v2_long.py:183), so the exact entry 'r2v2-long3' blocked only ONE
+# suffix — r2v2-long6 traded 12-11 straight through the "killed" family. The
+# CEO's kill targets the signal family; this prefix completes it.
+# Revert = remove the prefix entry.
+SIGNAL_SOURCE_BLACKLIST_PREFIX = ('r2v2-long',)
 SIGNAL_SOURCE_BLACKLIST = {
     # COMMENTED OUT 2026-05-05 — Redundant with Layer 2 kill-switches in signal_schema.py add_signal().
     # Kept for reference during testing.

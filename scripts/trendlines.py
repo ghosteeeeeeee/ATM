@@ -560,7 +560,7 @@ def load_generations():
             for g in gens:
                 b = boot.get(g.get('id'))
                 if b and not g.get('parent'):
-                    for k in ('tf', 'label', 'auto'):
+                    for k in ('tf', 'label', 'auto', 'color'):
                         if k in b:
                             g[k] = b[k]
                     for side in ('top', 'bottom'):
@@ -644,11 +644,13 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
     # the CEO's trusted pinescript (the casoon port): the auto line is the
     # displayed + break-checked primary when the scan finds one; the legacy
     # fits (ols/touch/two_point) stay as the signal's candidates and the
-    # fallback for TOPS too young to yield 3 confirmed pivots. Sides that
-    # EXPECT the auto but find none (the pine-invalid direction — e.g. a
-    # falling support in a decline: the pine only draws falling resistance
-    # and rising support) carry NO line — the legacy fits are stripped so
-    # the signal cannot fire on a line the pine would never draw.
+    # fallback for TOPS too young to yield 3 confirmed pivots. The BOTTOM
+    # that EXPECTS the auto but finds none (the scan ran, no rail — the
+    # pine-invalid direction, e.g. a falling support in a decline: the pine
+    # only draws falling resistance and rising support) carries NO line —
+    # its legacy fits are stripped so the signal cannot fire on a line the
+    # pine would never draw. The TOP never strips (its legacy fits are the
+    # documented candidates/fallback).
     if g.get('auto', True):
         cp = g.get('channel_primary')
         other = 'bottom' if side == 'top' else 'top'
@@ -660,7 +662,10 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
                                    tf_min=TF_MIN.get(tf, 15))
         except Exception:
             auto = None
-            _pivot_sparse = True
+            # a failure is NOT sparsity: the strip (no line) is the safe
+            # direction — a possibly pine-invalid legacy rail must not slip
+            # through because a read failed
+            _pivot_sparse = False
         if auto:
             entry['auto'] = auto
             entry['method_primary'] = 'auto'

@@ -26,7 +26,7 @@ def extract_signal(change_text, file_name):
         r'\b(pump-chain[-_]?v?[0-9]*[+-]?|bb-squeeze\+?|bb-bounce-v[23]-long\+?|'
         r'volume-breakout-long\+?|volume-buildup[+-]?|volume-breakout-short-|'
         r'ai-trader\+?|oversold-bounce\+?|doji-bottom-long|hmacd_mtf[-+]*|'
-        r'r2v2-long[0-9]|r2-trend-long[0-9]|trend-ride\+?|accel-300-?|'
+        r'r2v2-long[0-9]+|r2-trend-long[0-9]+|trend-ride\+?|accel-300-?|'
         r'continuum[-a-z]*[+-]?)\b', text.lower())
     if known:
         return known[0]

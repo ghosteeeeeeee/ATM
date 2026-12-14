@@ -147,6 +147,14 @@ def main():
             if e['status'] != 'no-line':
                 assert e.get('line_now') is not None, f"gen{gid}.{side}: {e}"
 
+    # the sparse-keep branch (the macro's bottom: only 2 confirmed 1h
+    # pivots — the legacy rail must exist, not 'no-line') + the explicit
+    # color path (the macro's #ffca28 must survive the id-cycle)
+    assert by_id[25]['bottom'].get('line_now') is not None, \
+        f"gen25.bottom must keep its legacy rail: {by_id[25]['bottom']}"
+    assert TL._gen_color({'id': 25, 'color': '#ffca28'}) == '#ffca28'
+    assert TL._gen_color({'id': 2}) == TL.COLOR_SLOTS[1]   # the id-cycle path
+
     # ── 7: the lifecycle — a CONFIRMED break closes the generation and
     # spawns its successor (the new-trend detection), idempotently; the
     # closed generation then evaluates at its end (no projection) ──

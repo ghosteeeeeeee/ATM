@@ -771,7 +771,7 @@ def add_signal(token, direction, signal_type, source, confidence, value=None, pr
     # exemption here would create zombie signals (approved then blocked
     # at execution). Import lazily to avoid circular deps (unchanged).
     try:
-        from hermes_constants import SIGNAL_SOURCE_BLACKLIST
+        from hermes_constants import SIGNAL_SOURCE_BLACKLIST, SIGNAL_SOURCE_BLACKLIST_PREFIX
         from directional_block import is_directional_blocked, directional_block_reason
         if is_directional_blocked(token, direction, source):
             _db_reason = directional_block_reason(token, direction)
@@ -779,13 +779,15 @@ def add_signal(token, direction, signal_type, source, confidence, value=None, pr
             return None  # Silently skip blocklisted tokens (unless source-exempt)
         # Check source field (e.g. 'hzscore,pct-hermes+') not signal_type (e.g. 'percentile_rank')
         # Use exact match to avoid substring blocking (e.g. 'vel-hermes' must NOT block 'vel-hermes+')
-        if source in SIGNAL_SOURCE_BLACKLIST:
-            print(f'  DEBUG add_signal BLOCKED: {token} {direction} source="{source}" BLACKLIST (exact)', flush=True)
+        if (source in SIGNAL_SOURCE_BLACKLIST
+                or any(source.startswith(p) for p in SIGNAL_SOURCE_BLACKLIST_PREFIX)):
+            print(f'  DEBUG add_signal BLOCKED: {token} {direction} source="{source}" BLACKLIST (exact/prefix)', flush=True)
             return None  # Silently skip blocklisted signal sources
         # Also check individual components in comma-separated source lists
         # (e.g. 'hzscore,pct-hermes+' contains blocklisted 'hzscore')
         for component in source.split(','):
-            if component in SIGNAL_SOURCE_BLACKLIST:
+            if (component in SIGNAL_SOURCE_BLACKLIST
+                    or any(component.startswith(p) for p in SIGNAL_SOURCE_BLACKLIST_PREFIX)):
                 print(f'  DEBUG add_signal BLOCKED: {token} {direction} source="{source}" component="{component}" BLACKLIST', flush=True)
                 return None  # Silently skip blocklisted signal sources
     except ImportError:
@@ -3359,12 +3361,14 @@ def validate_source(source: str) -> str:
       But 'pct-hermes+' is NOT blocked by 'pct-hermes' because pct-hermes+ is a valid
       directional variant (only pct-hermes- is blacklisted).
     """
-    from hermes_constants import SIGNAL_SOURCE_BLACKLIST
+    from hermes_constants import SIGNAL_SOURCE_BLACKLIST, SIGNAL_SOURCE_BLACKLIST_PREFIX
     if not source:
         return 'unknown'
 
     # ── Exact match (handles combo entries like 'hzscore+,pct-hermes-') ──
-    if source in SIGNAL_SOURCE_BLACKLIST:
+    # ── + the deliberate family prefixes (r2v2-long3/6/34...) ─────────────
+    if (source in SIGNAL_SOURCE_BLACKLIST
+            or any(source.startswith(p) for p in SIGNAL_SOURCE_BLACKLIST_PREFIX)):
         return 'unknown'
 
     # ── Sentinel bases: suffix-agnostic, blocked as bare only (no directional variants).
