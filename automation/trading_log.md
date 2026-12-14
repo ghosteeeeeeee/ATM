@@ -47740,3 +47740,34 @@ BY: auto_1hr
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-14 09:58 UTC] Hourly Analysis
+
+**Trades:** 0 closed (0 wins, 0 losses)
+**PnL NET:** hour $0.00 | 24h: $-0.39 (gross -$0.18, fees $0.21, payoff 1.11, WR 31.6%, n=19) | 7d $-3.39 (89T) | 14d $-3.85 (243T)
+
+**Changes:** None.
+
+**No Change Needed:**
+- **Storm:** no storm (window-min -0.95% / at-run -0.49%, both inside gates) — packet skipped
+- **Arm rate:** unarmed 10/19 = 52.6% < 70% → CHOP FLAG CLEARED 26th consecutive hour (report-only); unarmed WR 0.0% net -$0.63 vs armed 9T 66.7% +$0.24
+- **SL behavior:** atr_sl_hit 2/19 = 10.5% < 40%, tpsl deployed → no alert (top profit-monster-trail 7/19 +$0.25)
+- **Entry quality:** 0 trades this hour
+- **Signal quality 24h net:** guardian_orphan 5T 0% -$0.10 (14d n=5 all NORMAL <20 = watch only); continuation+ 1T 0% -$0.11; continuum-osc+ 1T 0% -$0.10; bb-squeeze+ 3T 33.3% -$0.11; warrior-sr-confirm+ 4T 50% -$0.04; jup_yolo_mirrored 4T 75% +$0.15 — no in-hour 0%-WR n>=3 trigger (0T)
+- **Streak/regime:** 06h +$0.09 broke 7-neg streak, 07-09 0T; regime 48h NORMAL 21T 38.1% -$0.37 / HIGH 5T 40.0% -$0.26 / EXTREME 3T 0% -$0.28 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **Trade frequency:** 0/hr (bar 20)
+- **Boost:** 0 taken — no n>=5 WR>55 net>$0.05 candidate
+- **Boost-revert eval:** btc-pump-rider+ post (open >= 12-06 04:03) n=37>=10 WR 54.1% <=55 AND net -0.76 <=0 = both bar limbs PASS, but control other-LONG post 78T 42.3% vs pre 196T 50.0% also fell = tape → **no revert (control sole blocker, 42nd hour)**. pump-chain+ already reverted 12-04
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ arm=65.5% n=87 armed_net=+4.35; bb-squeeze+ 90.3%/31/+0.70; atr-trend+ 61.8%/34/+0.82 — collect only, no boost
+- **Kill policy:** pump-chain+ **KILL RATIFIED by CEO 20261208T143846Z Q3** — still **pending T ack** (two-key; auto_1hr did not execute)
+- **Direction mix 7d (report-only):** LONG 76 : SHORT 13 = 5.8:1 — LONG net -$3.35, SHORT net -$0.04
+
+**Open Questions:**
+- 24h net **-$0.39** (n=19, WR 31.6%, payoff 1.11 — fees $0.21 vs gross -$0.18); 7d -$3.39, 14d -$3.85 — still negative
+- pump-chain+ kill RATIFIED, awaiting T ack to disable
+- btc-pump-rider+ boost inert at 1.18 live (combo_weights precedence); revert both limbs pass but blocked by control (tape) 42nd hour
+- warrior-sr-confirm+ HIGH+EXTREME 16-20% WR — regime-gate candidate if hourly 0%-WR n>=3 fires
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+
+BY: auto_1hr
