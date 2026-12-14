@@ -2202,8 +2202,10 @@
       "default_action": "stay pinned-off",
       "evidence": "CEO 20261116T153048Z: single highest-quality layer —55 longs died post-approval (42 fell-out+13 EXEC-BLOCK) in24h; zero gates touched by the fix",
       "notes": "pin ships INERT: HOTSET_PIN_APPROVED=False (default) = fell-out UPDATE SQL byte-identical + hotset_final untouched (probe: rotation identical with flag off). HOTSET_PIN_SHADOW=True logs the fell-out cohort (dedup token|direction,site,hour).",
-      "disposition": "EARLY SERVE at 12-08 read (brain_auditor #352): bar is POST-ENABLE (fell-out longs <10/24h AND APPROVED->EXECUTED >=8/day) and PIN NEVER ENABLED — HOTSET_PIN_APPROVED=False default held all cycle, so the bar is structurally unmeasurable until the CEO trial flip (owed since 11-24, 2 weeks). Shadow healthy: 1,255 HOTSET-PIN-SHADOW WOULD-PIN lines in pipeline.log, still firing (latest 20:21Z today). DEFAULT: stay pinned-off. EXTEND to 12-14; CEO owed decision = run the trial enable or formally close the stream. Prior art: CEO 20261116T153048Z \"single highest-quality layer\"; lead D2 readout 2026-11-21 result-3 \"FLIP NOW + 7-day watch\" = T DECISION #1 still unanswered.",
-      "updated": "2026-12-07T20:50:00Z"
+      "disposition": "EARLY SERVE at 12-08 read (brain_auditor #352): bar is POST-ENABLE (fell-out longs <10/24h AND APPROVED->EXECUTED >=8/day) and PIN NEVER ENABLED — HOTSET_PIN_APPROVED=False default held all cycle, so the bar is structurally unmeasurable until the CEO trial flip (owed since 11-24, 2 weeks). Shadow healthy: 1,255 HOTSET-PIN-SHADOW WOULD-PIN lines in pipeline.log, still firing (latest 20:21Z today). DEFAULT: stay pinned-off. EXTEND to 12-14; CEO owed decision = run the trial enable or formally close the stream. Prior art: CEO 20261116T153048Z \"single highest-quality layer\"; lead D2 readout 2026-11-21 result-3 \"FLIP NOW + 7-day watch\" = T DECISION #1 still unanswered. | DEADLINE READ 12-14 brain_auditor #384: bar remains STRUCTURALLY UNMEASURABLE — HOTSET_PIN_APPROVED=False all cycle (pin never enabled), so post-enable limbs (fell-out <10/24h, APPROVED->EXECUTED >=8/day) cannot fire. Shadow healthy: 306 [HOTSET-PIN-SHADOW] WOULD-PIN lines in pipeline.log today, latest 08:20Z. DEFAULT: stay pinned-off. **EXTEND to 12-21** — CEO owed decision (trial enable or formal close) has been outstanding since 11-24 (20 days, 3rd extension). Escalated in kanban.",
+      "updated": "2026-12-07T20:50:00Z",
+      "disposition_at": "2026-12-14T09:05:54Z",
+      "disposition_by": "brain_auditor #384"
     },
     {
       "id": "amplify-pumpchain-normal-short-early",
@@ -3433,7 +3435,7 @@
       "id": "amplify-prearm-deadline-20m-shadow",
       "kind": "amplify",
       "proposal_type": "(a) exit-side counterfactual - per-signal pre-arm deadline (exit if never touched +0.40% by open+20m), SHADOW FIRST. Tightens the existing trail_arm_timeout family (45-90m -> 20m) and fills its coverage gap.",
-      "status": "open",
+      "status": "closed",
       "created_at": "2026-11-28T09:05:00Z",
       "created_by": "brain_auditor #312 weekly AMPLIFY emit",
       "deadline": "2026-12-14T00:00:00Z",
@@ -3517,7 +3519,7 @@
         "verdict": "ALL NUMERIC BARS CLEAR -> ESCALATE to CEO at formal weekly 12-14. Default stays NO CHANGE until sign-off."
       },
       "updated": "2026-12-13T12:55:00Z",
-      "disposition": " | DEADLINE READ 12-13 #377: passed at 00:00Z with all 6 numeric bars still clear (iii strengthened to 0% re-fire n=53); bar vii CEO sign-off outstanding; EXTENDED to 12-14 formal weekly, default NO CHANGE unchanged. | #380 2026-12-13: COHORT CORRECTION — bar (ii) FAIL on decidable cohort (T20 delta -0.50; T-sweep all negative; 30d -2.74 both halves). Prior +4.25 was the never-armed hindsight cohort. ESCALATION WITHDRAWN; default NO CHANGE unchanged (and now evidence-backed as the correct outcome).",
+      "disposition": "| DEADLINE READ 12-13 #377: passed at 00:00Z with all 6 numeric bars still clear (iii strengthened to 0% re-fire n=53); bar vii CEO sign-off outstanding; EXTENDED to 12-14 formal weekly, default NO CHANGE unchanged. | #380 2026-12-13: COHORT CORRECTION — bar (ii) FAIL on decidable cohort (T20 delta -0.50; T-sweep all negative; 30d -2.74 both halves). Prior +4.25 was the never-armed hindsight cohort. ESCALATION WITHDRAWN; default NO CHANGE unchanged (and now evidence-backed as the correct outcome). | DEADLINE CLOSE 12-14 brain_auditor #384: bar (ii) FAIL already established #380 (T20 delta -$0.50 on the decidable cohort; T-sweep 10-60m all negative; 30d -$2.74 both halves) — escalation WITHDRAWN #383. All other limbs cannot rescue a failed (ii). **NO-SHIP — CLOSE (default NO CHANGE, now evidence-backed).** Cross-read: the never-armed bleed is unchanged (7d NEVER 49T 4.1% -$4.94 vs ARMED 40T 87.5% +$2.56) so the problem is real — the 20m deadline is simply the wrong instrument. Levers left after this close: entry-side (refuted #261: 8 entry features all 46-62% arm-rate noise) and fee-side (maker LONG walk due 12-19).",
       "chop_bleed_378": "chop-bleed 7d 93.1% dollar / 92.6% count (2026-12-13T04:42Z PG) = 2nd consecutive read >=92% gate (#377 was 92.0%). 7d arm 47.7% (armed +3.44 / never -5.44). CHOP FLAG fired 4 consecutive hours (unarmed 75-83%, auto_1hr 00:58-03:56Z). Remedy = this disposition (bar vii CEO sign-off sole blocker). No new lever; escalating with formal weekly 12-14.",
       "cohort_correction_380": {
         "at": "2026-12-13T12:55:00Z",
@@ -3626,7 +3628,9 @@
           "7d": "deltas +0.04..+0.73 but halves FLIP at every X (n_cut 5-29 too small) — 7d does NOT confirm",
           "verdict_amended": "pattern is 14d+30d same-sign with 7d underpowered — still PRELIMINARY and still gated on repro_attempt_381 (the cf method itself is disputed)"
         }
-      }
+      },
+      "disposition_at": "2026-12-14T09:05:54Z",
+      "disposition_by": "brain_auditor #384"
     },
     {
       "id": "monitor-r2v2-extreme-cell",
@@ -3745,7 +3749,7 @@
       "stream": "rider EXTREME LONG winner-cell offense coverage (newly validated member; after #321 closes amplify-rider-extreme-long-cell it would have ZERO open amplify entries)",
       "kind": "amplify",
       "proposal_type": "(c) clone-hunt: mine gate_shadow blocked-LONG cohorts scoped to outcome_signal LIKE '%btc-pump-rider%' on PRIMARY fwd_4h basis",
-      "status": "open",
+      "status": "closed",
       "created_at": "2026-11-30T00:55:00Z",
       "deadline": "2026-12-14T00:00:00Z",
       "owner": "brain_auditor #321 AMPLIFY (weekly emit)",
@@ -3754,21 +3758,27 @@
       "default_action": "NO SHIP — collection only; re-measure at deadline 12-14",
       "measurement": "brain/gate_shadow.db PRIMARY basis fwd_4h + dedup gate|token|direction|UTC-day; PG rider EXTREME LONG cell for fk",
       "not_a_duplicate_of": "amplify-rider-extreme-long-cell (done #321, cell-add axis) / amplify-r2v2-long3-clonehunt (different signal) / amplify-gatesearm-profile-clonehunt (arm-test, CONFLUENCE+CTX gates, not rider-scoped) / short-relax-shadow-study (done, SHORT-gate per-gate bars)",
-      "notes": "AMPLIFY weekly emit #321. Why-not for OTHER proposals this run: ranked 30d n>=10 net>0 cells = atp NORMAL SHORT (NO-SHIP'd this run, decay), rider EXTREME LONG (shipped), jup HIGH SHORT (owned amplify-jup-short-walk 12-05), jup NORMAL LONG 42T +0.25 (below materiality + never-armed-owned), pc- NORMAL LONG (contrarian-owned), bb-squeeze+ NORMAL (owned module-rsi-reband 12-05), jup EXTREME SHORT 10T +0.01 (noise). Early cells n<10 labeled only: atr-trend+ NORMAL LONG 5T +0.36. Gate-relax territory refuted (short-relax 0/25 + OOS kills). Flip-KPI: rider cell-add = this week's shadow->live-adjacent conversion (validation, inert), reported in kanban."
+      "notes": "AMPLIFY weekly emit #321. Why-not for OTHER proposals this run: ranked 30d n>=10 net>0 cells = atp NORMAL SHORT (NO-SHIP'd this run, decay), rider EXTREME LONG (shipped), jup HIGH SHORT (owned amplify-jup-short-walk 12-05), jup NORMAL LONG 42T +0.25 (below materiality + never-armed-owned), pc- NORMAL LONG (contrarian-owned), bb-squeeze+ NORMAL (owned module-rsi-reband 12-05), jup EXTREME SHORT 10T +0.01 (noise). Early cells n<10 labeled only: atr-trend+ NORMAL LONG 5T +0.36. Gate-relax territory refuted (short-relax 0/25 + OOS kills). Flip-KPI: rider cell-add = this week's shadow->live-adjacent conversion (validation, inert), reported in kanban.",
+      "disposition": "DEADLINE RE-MEASURE 12-14 brain_auditor #384: gate_shadow PRIMARY fwd_4h, gate|token|direction|UTC-day dedup, rider-scoped blocked-LONG, 30d. Bar (i) **FAIL**: max tok_n = CONFLUENCE-GATE-BLOCK **39 < 50** (RR-ENGINE 26, SPIKE 23, LONG-RSI-CEILING 22, VOL-GATE-BYPASS 19); CONFLUENCE halves sign-FLIP (pre -0.549 / post +0.401). Pace cannot clear 50 same-day. Preread already closed NO-SHIP by #383 (same numbers). **NO-SHIP — CLOSE.** Recorded for any future re-open: RR-ENGINE (tok 26, +0.725, halves same-sign) and SPIKE-FILTER (tok 23, +0.997, same-sign) are the only two cohorts with both legs positive — they are the re-open candidates if tok_n ever clears 50. CONFLUENCE-GATE-BLOCK stays CEO_PROTECTED regardless. Flip-KPI: 0 conversions this run (stated).",
+      "disposition_at": "2026-12-14T09:05:54Z",
+      "disposition_by": "brain_auditor #384"
     },
     {
       "id": "arm-addon-pyramid-shadow",
       "stream": "ARM-CONDITIONAL TOP-UP CF-walk producer (operationalizes creative 2026-10-22 pre-registered add-at-arm + #313 2026-11-28 ARM-CONDITIONAL TOP-UP which are BLOCKED on an offline 1m-candle CF walk — this entry is that walk's work order, not a new idea)",
       "kind": "shadow",
       "proposal_type": "DUPLICATE-ADJACENT: NOT a new idea. Prior art: creative_improvements 2026-10-22 'Pre-committed add-at-arm' (full CF already: exact +0.40% fill 14d +$10.66 / 30d +$21.18, SIGN FLIPS to -$3.22/14d at +0.60% fill = resting-stop-limit mandatory) + #313 2026-11-28 'ARM-CONDITIONAL TOP-UP 0.25x' (pending 1m-candle CF walk, pnl_usdt units). Session-brain-only prior-art check at #324 initially missed both (queries return session chunks, not creative_improvements.json) — process miss logged.",
-      "status": "open",
+      "status": "closed",
       "created_at": "2026-11-30T16:45:00Z",
       "deadline": "2026-12-14T00:00:00Z",
       "owner": "brain_auditor #324 (correcting own duplicate; producer owed by #313)",
       "evidence": "CORRECTED 2026-11-30 #324: this entry EXISTS ONLY to produce the missing artifact both priors require. 10-22 CF used fill-at-arm assumption; fragility documented (fill +0.60% flips sign). #313 lesson from #311: no disposition until CF producer exists — so threshold step (i) authors the producer. Fresh inputs #324: 30d ARMED 232T +13.67 vs NEVER 321T -18.18; 7d armed 94.5% +2.49 vs never 25% -3.31; armed avg +0.0589/trade. Units guard: pnl_usdt only (#193). Size interaction: base is 0.25x r2_tier $11.10 floor — add-on must scale with base and respect HL_MIN.",
       "threshold": "STEP 0 (producer, due 2026-12-07): author brain/analysis/arm_addon_cf.py — 1m candle walk from each pm_armed_at (or MFE-first-touch +0.40% where stamp missing) to actual exit, add-on = 0.25x base notional, pnl_usdt units, --selfcheck. STEP 1 bars (due 2026-12-14): (i) n>=100 armed trades decided; (ii) counterfactual net add-on pnl >= +$2.00/30d AND same-sign at 7d/14d/30d; (iii) fill-sensitivity limb inherited from 10-22: report at +0.40/+0.50/+0.60 fills — if sign flips before +0.50, NO-SHIP unless resting-stop-limit path is confirmed feasible on HL; (iv) add-side worst-single-trade giveback reported; (v) CEO sign-off before any live sizing change. DEFAULT at deadline without producer = CLOSE. NOTE: 10-22 already computed +$21.18/30d at exact fill — this walk re-derives on CURRENT book with OOS split, not a from-scratch idea.",
       "measurement": "brain/analysis/arm_addon_cf.py --days 30 (report in audit_recommendations #353)",
-      "step0_done": "2026-12-08T00:47Z brain_auditor #353 — producer brain/analysis/arm_addon_cf.py shipped (--selfcheck PASS); first read 30d: +0.40 fill n=243 net +$0.94 / +0.50 n=220 +$0.47 / +0.60 n=194 +$0.15, same-sign 7d +0.71 / 14d +0.67 / 30d +0.94 at +0.40, worst single -$0.03, no sign flip before +0.50. Bar (i) PASS n=266; bar (ii) CURRENT FAIL (+0.94 < +2.00). Note: trades.trailing_activation = 0.004 threshold NOT a price (arm-stamp variant produced absurd +6.9e8 before removal). Read at deadline 12-14."
+      "step0_done": "2026-12-08T00:47Z brain_auditor #353 — producer brain/analysis/arm_addon_cf.py shipped (--selfcheck PASS); first read 30d: +0.40 fill n=243 net +$0.94 / +0.50 n=220 +$0.47 / +0.60 n=194 +$0.15, same-sign 7d +0.71 / 14d +0.67 / 30d +0.94 at +0.40, worst single -$0.03, no sign flip before +0.50. Bar (i) PASS n=266; bar (ii) CURRENT FAIL (+0.94 < +2.00). Note: trades.trailing_activation = 0.004 threshold NOT a price (arm-stamp variant produced absurd +6.9e8 before removal). Read at deadline 12-14.",
+      "disposition": "DEADLINE READ 12-14 brain_auditor #384: STEP 1 bars re-run fresh (`brain/analysis/arm_addon_cf.py`, 271 armed 30d). (i) PASS n=271>=100 | (ii) FAIL — +0.40 fill 30d net +$1.08 < +$2.00 bar (7d +0.12 / 14d +0.85 same-sign, magnitude short); second consecutive FAIL (12-08 read +0.94) | (iii) PASS — no sign flip before +0.50 (+0.40 +1.08 / +0.50 +0.56 / +0.60 +0.22; 7d flips only at +0.60) | (iv) worst single-trade giveback -$0.03 | (v) CEO sign-off N/A (bar ii failed). Net-of-fee per trade $0.0043 << $0.0186 fee bar. **NO-SHIP — CLOSE.** Prior art: 10-22 fill-at-arm CF (+$21.18/30d) used a different cohort/fill assumption; this walk (first-touch +0.40 -> actual exit, armed-only, pnl_usdt) is the governing artifact. Consequence recorded: arm-side counterfactuals are now 0-for-2 (prearm-20m bar(ii) FAIL #380 + this) and exitstack leg2 served NO-SHIP #345 — the never-armed bleed has NO registered counterfactual remedy left; new approach required.",
+      "disposition_at": "2026-12-14T09:05:54Z",
+      "disposition_by": "brain_auditor #384"
     },
     {
       "id": "amplify-atp-normal-long-cell-watch",
@@ -4016,7 +4026,7 @@
     {
       "id": "long-mix-recheck",
       "kind": "eval",
-      "disposition": "RECHECK",
+      "disposition": "RECHECK | EVIDENCE 12-14 brain_auditor #384 (feeds 12-15 read): exec-rsi LONG band x btc_ema300_position, 30d, rsi from rsi_exec/rsi_14/rsi_detect. UNCONDITIONED rsi[65,74): 7d 12T -$0.81 p=0.545 · 14d 30T -$0.97 p=0.171 · 30d 53T -$1.72 p=0.053 = FAILS Step-5c p>0.05, and #359 already REJECTED-WITH-DATA the exec-time 65-75 LONG gate (13/30 pc+ contamination + prior art #265 detect->65 z=-0.17 p~0.87 + decider_run:6433 rsi_exec is not the gate's view) -> do NOT ship. CONDITIONED split is the new bit: ema300=ABOVE 30d 38T 28.9% -$1.67 fisher p=0.007 fk 9.6% (halves -$0.66/-$1.01 same-sign, 5/5 ISO weeks negative, ex-pump-chain+ -$1.04/24T) BUT ema300=BELOW 30d 6T +$0.22 (blocking would LOSE) and 7d ABOVE n=8 p=0.689 underpowered; wider ABOVE bands show it is not a 65-74 phenomenon (ABOVE 55-65 -$1.42/68T, 45-55 +$1.11/61T) -> post-hoc subgroup + #359 prior rejection + LONG|ABOVE already rejected ex-pc+ FLAT (#359) = **MONITOR, routed here, no new gate**.",
       "status": "open",
       "started": "2026-12-08",
       "deadline": "2026-12-15T00:00:00Z",
@@ -4024,7 +4034,9 @@
       "stream": "direction-mix post-pc+-kill recheck (pre-registered so the question closes either way)",
       "threshold": "At 12-15 (7d post-kill): IF LONG:SHORT fills still >=3:1 AND long-ex-pc+ net < -$0.50/7d -> open a scoped EXTREME-long dampen (shadow-first, per that bar's own terms); OTHERWISE close the direction question permanently (direction mix = downstream of expectancy).",
       "default_action": "no direction gate change before then (CEO 20261208T162241Z: a fill-ratio gate does not exist and will not be built on a symptom)",
-      "evidence": "CEO 20261208T162241Z decision table row4; baseline at kill: ratio 4.07:1 -> expected 2.67:1, long ex-pc+ -$0.15/7d"
+      "evidence": "CEO 20261208T162241Z decision table row4; baseline at kill: ratio 4.07:1 -> expected 2.67:1, long ex-pc+ -$0.15/7d",
+      "disposition_at": "2026-12-14T09:05:54Z",
+      "disposition_by": "brain_auditor #384"
     },
     {
       "id": "eval-long-slope4h-chase-block",
@@ -4270,7 +4282,10 @@
         }
       ],
       "reconcile_20261214": "RECONCILE DONE 2026-12-14 04:45Z — SCOPE IS 3x LARGER THAN REGISTERED. BTC ai-trader-auto SHORT duplicate pairs with IDENTICAL entry_price to 8dp, identical amount 11.20 / lev 10, closes within seconds of each other (PeakReanchor netted-signature): (a) ids 17274+17276 entry 45760.00 open 12-04 23:27/23:40 (13min apart) close 12-05 14:10:29/14:10:20 (9s apart) each +0.66 -> excess +0.66 (b) ids 17372+17375 entry 48361.80 open 12-10 02:07/09:23 close 12-11 00:53:04/00:52:58 (6s apart) each +0.24 -> excess +0.24 (the originally registered pair) (c) ids 17081+17083 entry 59866.50 open 11-24 03:24:48/03:25:48 (60s apart) close 11-24 11:44:33/11:44:26 (7s apart) each -0.04 -> excess -0.04 TOTAL EXCESS = +0.86 USDT overstated profit in PG over 30d. Reported 30d gross -1.00 -> TRUE gross approx -1.86. FOGO 17236/17247 same entry_price is NOT a double (different pnl 0.01/0.20, hours apart, atr_trail_hit) = genuine re-entry. Both BTC pairs closed -> no open-exposure risk; issue is historical aggregate inflation only. HOT-PATH RULE STANDS: no position_manager edit while class is live — root cause (ladder double-fire + PeakReanchor rewriting both rows) still needs the one-row-per-netted-position guard, owner = position_manager. Watchdog dedupe already shows exchange truth.",
-      "updated_at": "2026-12-14T04:55:00Z"
+      "updated_at": "2026-12-14T04:55:00Z",
+      "disposition": "RECONCILE 12-14 brain_auditor #384: re-scanned 30d same-price pairs within 12h — 7 pairs, 3 confirmed PeakReanchor double-counts (same pnl both rows): #17274+#17276 @45760 (+0.66) · #17372+#17375 @48361.80 (+0.24) · #17081+#17083 @59866.50 (-0.04) = **excess +0.86** (unchanged from #383). FOGO @0.001533 pair = genuine re-entry (different signal+7h apart, +0.01/+0.20) NOT double-count. #17014/#17015 (0.50/0.09) and #17026/#17027 (-0.02/-0.02) and #17066/#17067 (-0.20/-0.20) = ai-trader re-entries at same price — SAME-SIGNATURE candidates, NOT yet attributed; owner to adjudicate (adds up to -$0.22 if counted). All rows closed = no open exposure. **FIX OWED by position_manager owner** (PeakReanchor position_manager.py:3015-3038 rewrites entry+hl_unrealized onto every matched open row; ladder double-fire at insert is the upstream cause). brain_auditor did NOT patch the money path blind (needs owner + bug_hunter). EXTEND to 12-17 with owner escalation.",
+      "disposition_at": "2026-12-14T09:05:54Z",
+      "disposition_by": "brain_auditor #384"
     },
     {
       "id": "long-btc-trans-shadow",
@@ -4432,8 +4447,36 @@
       "measurement": "grep -a RIDER-HIGH-SHADOW logs/pipeline.log; join would-block fires to PG by token+window",
       "not_a_duplicate_of": "amplify-rider-high-widen-counterfactual REJECTED 2026-12-09 #361 = the OPPOSITE lever (add HIGH to the validated EXTREME cell); this is the block direction. Session brain 0 hits; constants grep 0 hits.",
       "code": "hermes_constants.RIDER_HIGH_VOL_SHADOW=True + signal_compactor [RIDER-HIGH-SHADOW] branch (log-only, fail-open)"
+    },
+    {
+      "id": "exec-reconcile-orphan-closes",
+      "stream": "HL position opened with no PG row -> guardian market-closes OUR OWN just-filled trade (5x in 24h)",
+      "kind": "bug",
+      "status": "open",
+      "created_at": "2026-12-14T09:05:54Z",
+      "created_by": "brain_auditor #384",
+      "deadline": "2026-12-17T00:00:00Z",
+      "owner": "decider_run/brain.py execution path + hl-sync-guardian owner (joint)",
+      "proposal_type": "ROOT-CAUSE FIX (not shipped this run — money path, needs owner + bug_hunter): after `brain.py trade add` fails/times out, RECONCILE HL before declaring no-trade-opened — if an open HL position exists for token+direction, ADOPT it (write the PG row with the real signal) instead of leaving it for the guardian to discover and market-close.",
+      "evidence": "2026-12-14 ATOM SHORT: 02:22:48 mark_signal_executed(1788963) -> 02:22:51 brain.py trade add -> 02:23:06 mirror_open FAILED maker_rejected (post-only would-cross) -> 02:24:35 2nd trade add EXEC -> 02:28:35 decider reports FAILED at exactly +4:00 (subprocess timeout) with stdout_tail ending at the '-> mirror_open(...)' echo (NO maker_ string, so the benign maker-miss release branch decider_run.py:6889 did NOT match) -> signal marked FAILED, no PG row -> 02:28:25 guardian census 'HL: 0 positions' (same window has repeated [hl_info] HTTP 429) -> 02:31:26 guardian sees ATOM HL SHORT sz=11.3 @0.9832 with no DB record -> creates guardian_orphan #17418 -> market-closes it 11s later, net -$0.017. Same pattern 5x/24h: ALT, NXPC, BLUR, ARB, ATOM — all SHORT, all ~$11 notional, all ~14s holds, 0% WR, 14d n=5 net -$0.05 gross / -$0.10 net-of-fee. Upstream: guardian_recently_opened.json marker (brain.py:795) has a fixed 60s TTL stamped BEFORE an order attempt that can take minutes under 429 rate-limiting, so it cannot cover a late fill. steer-001 'guardian_orphan losing streak' is this artifact, NOT a signal (watchdog already withdrew steer-002 on the same grounds).",
+      "threshold": "SHIP only if: (i) 7d orphan-closes == 0 after fix; (ii) 0 false-adopts (adopted rows must carry a real signal, not guardian_orphan); (iii) 0 regression in the 2026-09-08 no-retry-loop ruling (phantom trade loops must stay impossible); (iv) bug_hunter sign-off. Default: NO CHANGE until owner ships.",
+      "default_action": "NO CHANGE — monitor orphan count daily; escalate if >5/24h again",
+      "not_a_duplicate_of": "guardian mfe/mae stamping gap (data-quality, watchdog side-find) / pg-netted double-count (opposite failure: TWO rows for ONE position)"
+    },
+    {
+      "id": "amplify-why-not-2026-12-14",
+      "stream": "AMPLIFY rule-3 why-not (weekly run #384)",
+      "kind": "amplify",
+      "status": "done",
+      "created_at": "2026-12-14T09:07:11Z",
+      "created_by": "brain_auditor #384",
+      "deadline": "2026-12-14T09:07:11Z",
+      "proposal_type": "NONE — no cell cleared the bar this run",
+      "evidence": "Ranked 30d cells (PG, gross AND net-of-fee at $0.0186/trade): n>=10 net>0 = 6 cells, ALL claimed/in-flight/validated — btc-pump-rider+|EXTREME|LONG 52T +2.04 (VALIDATED in WINNER_CELLS_VALIDATED, mult re-raise CEO-gated and below +$1.00 materiality) · jup_yolo_mirrored|NORMAL|LONG 17T +0.93 (amplify-jup-normal-long-cell-remeasure due 12-23) · atr-trend-|NORMAL|SHORT 14T +0.40 (cell-watch #262 + clonehunt #298 + extreme-cell-read #366 all done; whole-signal 57T -$0.76) · bb-squeeze+|HIGH|LONG 18T +0.35 (amplify-bbsqueeze-high-long-cell-watch due 12-16) · jup_yolo_mirrored|HIGH|LONG 20T +0.29 (net-of-fee $0.0045/trade FAILS $0.0186 bar) · bb-squeeze+|NORMAL|LONG 13T +0.05 (net-of-fee -$0.08 <=0). Early n=5..9 cells: ai-trader-auto|EXTREME|SHORT 8T +1.18 (claimed 12-24) · ai-trader-pending|NORMAL|SHORT 9T +0.89 (done) · jup|HIGH|SHORT 9T +0.38 (done 11-19) · atr-trend+|NORMAL|LONG 9T +0.17 (claimed 12-19) · jup|NORMAL|SHORT 9T +0.17 (below materiality). Type (a) param-widen: only 2 validated members, rider EXTREME LONG below materiality + CEO-gated, volume-buildup-|HIGH|SHORT n=7 <10. Type (c) clone-hunt: rider-scoped FAILED bar (i) tok_n 39<50 (closed this run); SHORT-gate territory CLOSED by CEO 11-21 (short-relax 0/25 + OOS kills) — do not re-open. Flip-KPI: 0 shadow->live conversions this week (stated; last met #321).",
+      "default_action": "NO NEW PROPOSAL — next formal weekly 12-21",
+      "not_a_duplicate_of": "amplify-weekly-why-not-2026-12-02 / -2026-12-10"
     }
   ],
-  "updated_at": "2026-12-14T04:55:00Z",
-  "updated_by": "brain_auditor #383"
+  "updated_at": "2026-12-14T09:07:11Z",
+  "updated_by": "brain_auditor #384"
 }

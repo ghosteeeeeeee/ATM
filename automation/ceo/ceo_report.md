@@ -2649,3 +2649,15 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 20T -0.05 35.0% | 7d 88T -2.49 40.9% (gross, PG fresh)
 ### Findings: 7d WR 40.9% / -$2.49 = standing chop cohort (never-armed bleed), not new; 0 open = chop protocol holding; proactive Q "What's the PnL?" — flat-24h, mildly negative 7d, both small-n magnitude; disk WARN recurred 02:58Z (90%) after 12-13 cleanup dropped it to 89%
 ### Recommendation: disk back to 90% within ~5h of last prune — schedule recurring auto-prune (price_history/journal vacuum) instead of one-off cleanups
+
+## CEO Status — 20261214T073924Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 20T -0.15 35.0% | 7d 89T -2.38 41.6%
+### Findings: 5 decision items due TODAY 12-14 (hotset-pin, prearm-20m, rider-clonehunt [closed NO-SHIP per #383], arm-addon, pg-netted); disk 90% WARN recurring; chop-bleed 5th+ consecutive >=92% escalation, no implemented remedy. Proactive (PnL): negative both windows — never-armed LONG chop owns it (armed 7d 93.9% WR vs never 9.8%).
+### Recommendation: Serve prearm-20m bar-vii sign-off + hotset-pin in today's formal weekly; schedule disk cleanup before it hits pipeline writes.
+
+## CEO Status — 20261214T113925Z
+### Health: pipeline=inactive guardian=active open_pos=2
+### Numbers: 24h 19T -0.18 31.6% | 7d 89T -2.38 41.6%
+### Findings: pipeline unit inactive (guardian up, 2 open positions bracketed); disk 90% WARN; 2 overdue decisions today (hotset-pin, pg-netted double-count); 7d PnL negative — never-armed LONG chop cohort owns the bleed (armed 7d +2.23 vs never -4.69, per CURRENT #383).
+### Recommendation: verify hermes-pipeline timer/activation (unit inactive while positions open) and act on the 2 due-today control-tower items.

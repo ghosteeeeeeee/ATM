@@ -2697,3 +2697,11 @@
 [2026-12-13 19:44 UTC] No signals with sufficient trades in 24h window
 [2026-12-14 01:44 UTC] === Signal Decay Detector (rapid-response) ===
 [2026-12-14 01:44 UTC] No signals with sufficient trades in 24h window
+[2026-12-14 07:44 UTC] === Signal Decay Detector (rapid-response) ===
+[2026-12-14 07:44 UTC]   🔴 RAPID DISABLE: guardian_orphan: 5 trades, 0.0% WR, PnL=-0.44
+[2026-12-14 07:44 UTC] Done. Rapid-disabled 0 signals.
+[2026-12-14 07:44 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)
+[2026-12-14 13:44 UTC] === Signal Decay Detector (rapid-response) ===
+[2026-12-14 13:44 UTC]   🟢 OK: warrior-sr-confirm+: 5 trades, 60.0% WR, PnL=-0.76
+[2026-12-14 13:44 UTC] Done. Rapid-disabled 0 signals.
+[2026-12-14 13:44 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)
