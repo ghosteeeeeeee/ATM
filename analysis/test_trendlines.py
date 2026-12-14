@@ -157,13 +157,13 @@ def main():
     TL.GEN_PATH = os.path.join(tmpd, 'gens.json')
     try:
         gens0 = TL.load_generations()          # bootstraps into the temp file
-        assert len(gens0) == 4, len(gens0)     # orange/blue/red/green
+        # orange/blue/red/green + the macro (the 1h pair) = five bootstraps
+        assert len(gens0) == 5, len(gens0)
         succ = TL.close_generation(3, TL._parse_ts('2026-12-10 01:00'))
-        # a REVERSAL close spawns the successor (the new-trend detection —
-        # the cap was lifted: the clutter's root was the continuation-side
-        # closes, fixed separately); a re-confirmed close stays idempotent
+        # a REVERSAL close spawns the successor (the new-trend detection);
+        # a re-confirmed close stays idempotent
         assert succ and succ['parent'] == 3 and not succ['end'], succ
-        assert succ['id'] == 5 and TL._gen_color(succ) == '#ab47bc', succ
+        assert succ['id'] == max(g['id'] for g in gens0) + 1, succ
         assert succ['top']['t0'] == '2026-12-10 01:00', succ
         again = TL.close_generation(3, TL._parse_ts('2026-12-10 01:00'))
         assert again is None, "close_generation must be idempotent"

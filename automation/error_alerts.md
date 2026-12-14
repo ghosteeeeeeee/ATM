@@ -8907,3 +8907,12 @@
 
 ## Error Alerts — 2026-12-14 16:58 UTC
 - **[WARN]** (health_monitor): `disk`: disk 89% used (>= 85%)
+
+## Error Alerts — 2026-12-14 17:43 UTC
+- **REPEATED** (9x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: TOK TOK — signal TOK rolled back (prevents retry loop)`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🏷️ signal N marked TOK (executed=N, no trade opened) — analytics-safe terminal state`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for I`
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_not_filled: no TOK fill in 180s (order cancelled, no position opened) | [TOK-TOK] info_rate: waited N.1s total, retrying (thr`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: None, notional_usdt=None, entry_price=None`
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: maker_not_filled: no TOK fill in 180s (order cancelled, no position opened) | [TOK-TOK] info_rate: waited N.1s total, retrying (thr`

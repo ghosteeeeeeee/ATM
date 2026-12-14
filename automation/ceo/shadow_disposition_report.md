@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-14T17:01:05.363736+00:00
-registry: 202 entries (open=29)
+# Shadow disposition report — 2026-12-14T17:44:10.762324+00:00
+registry: 203 entries (open=29)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -169,7 +169,7 @@ registry: 202 entries (open=29)
 - DONE amplify-grindbreakout-short-knife-exempt: ? (?)
 - DONE eval-long-z-midband-1-2: NO SHIP / CLOSED — served EARLY 2026-12-01T17:10Z (brain_auditor #328, deadline 12-04). THIRD consecutive re-measure, significance fully collapsed: fisher p = 0.3461 (30d, band 69T 46.4% net -2.42 vs rest 274T 53.3% net -5.38) / 0.4453 (14d, band 35T 48.6% vs rest 57.1%) / 0.4371 (7d, band 20T 55.0% vs rest 65.8%) — original p=0.033 -> #312 re-measure 0.137 -> today 0.346. Trajectory is monotonic decay, not noise bounce. Directional same-sign still holds on all 3 windows (band WR 6-9pt below rest) and winners-killed 18.0% clears the <20% bar, but ship bar (a) own-conclusions independent re-derivation NEVER ran and (c) CEO sign-off absent; with p>0.30 on every window the kill cannot clear any reasonable evidence bar either. Default NO CHANGE (band keeps trading) = the safe close. REOPEN: p<0.05 on a fresh 30d re-derivation AND independent own-conclusions pass. (?)
 - DONE peak-source-divergence-neverarmed: RE-BASELINE REQUIRED (partial pass) — served EARLY 2026-12-01T17:10Z (brain_auditor #328, deadline 12-04). (1) FORWARD limb REPRODUCES: fresh 30d n=537 closed, DB-never-armed (mfe_pct<0.40) n=241, of which 35 (14.5%) DID reach +0.40% on 1m CLOSE during hold — vs original 44/293=15.0% = stable (<30% move). ~14.5% false-never rate stands: never-armed cohort label carries ~1 in 7 false negatives. (2) REVERSE limb UNSTABLE: DB-armed n=288, of which 114 (39.6%) did NOT reach +0.40% on 1m close (110 = 38.2% on 1m high) vs original 30 — count moved 30->114 (+280%) >> 30% bar -> per threshold, RE-BASELINE the cohort label; the two sources now disagree ~40% on the armed side (was ~9%). mfe_pct coverage is NOT the cause (weekly non-zero coverage 84-95%, armed rate 50-57% stable all 5 weeks). (3) z[1,2) decomposition p=0.0091 does NOT survive: DB arm label band 33/69=47.8% vs rest 133/254=52.4% fisher p=0.587; CANDLE arm label band 40/69=58.0% vs rest 157/246=63.8% p=0.400 — both far above 0.05. #309's z-midband arm-gap evidence is DEAD under either label. (4) GUARD limb: not drafted — ENFORCE already live (prearm_lock), CEO re-GO not in play this run; guard draft stays owed only if CEO reopens. NO CODE SHIPS. Downstream consequence: chop-bleed KPI and any never-armed attribution must quote the 14.5% false-never rate as error bars. (?)
-- OPEN amplify-maker-entry-short-only-pilot: deadline=2026-12-15T00:00:00Z | (no parseable source)
+- OPEN amplify-maker-entry-short-only-pilot: deadline=2026-12-24T00:00:00Z | (no parseable source)
 - DONE zscore-long-gate-deadcode: NO CHANGE / CLOSED EARLY 2026-12-04T01:00Z (brain_auditor #340, deadline 12-05) via limb (a). Anchor2 (2026-12-04, fresh 30d PG): band z_score_tier=high AND LONG n=60 WR 48.3% net -$1.00 vs rest-LONG WR 56.1%, fisher p=0.30726 >=0.05. Anchor1 (2026-11-28 #312): p=0.13694. BOTH anchors >=0.05 -> cell is window-noise, entry closes, block NOT shipped. 14d p=0.24413 net -$0.39; 7d band net +$0.38 POSITIVE (kill_condition 'band net goes positive' also tripped). fk30d 29/156=18.6% (<20% bar, moot). Dead decider_run.py:4230 branches LEFT IN PLACE: inert since inception (0 [Z-SCORE] lines ever, vocabulary mismatch can never match) — limb (c) delete did not fire (a fired first); deleting live-decider code for zero-execution branches is not worth the money-path risk. Documented notice remains. (?)
 - OPEN amplify-prearm-deadline-20m-shadow: deadline=2026-12-14T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for amplify-prearm-deadline-20m-shadow
@@ -201,7 +201,7 @@ registry: 202 entries (open=29)
 - OPEN amplify-weekly-why-not-2026-12-10: deadline=2026-12-14T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for amplify-weekly-why-not-2026-12-10
 - OPEN long-bias-above-shadow: deadline=? | (no parseable source)
-- OPEN monitor-warrior-chop-neverarmed: deadline=2026-12-24T00:00:00Z | (no parseable source)
+- OPEN monitor-warrior-chop-neverarmed: deadline=2026-12-17T00:00:00Z | (no parseable source)
 - OPEN pg-netted-position-double-count: deadline=2026-12-14T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for pg-netted-position-double-count
 - OPEN long-btc-trans-shadow: deadline=2026-12-18T00:00:00Z | (no parseable source)
@@ -212,3 +212,4 @@ registry: 202 entries (open=29)
 - OPEN rider-high-vol-shadow: deadline=2026-12-20T00:00:00Z | (no parseable source)
 - OPEN exec-reconcile-orphan-closes: deadline=2026-12-17T00:00:00Z | (no parseable source)
 - DONE amplify-why-not-2026-12-14: ? (?)
+- DONE postkill-kill-batch-2026-12-14: SHIPPED (2026-12-14)
