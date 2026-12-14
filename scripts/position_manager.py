@@ -2891,6 +2891,25 @@ def refresh_current_prices(server: str = SERVER_NAME):
     db_cur = db_conn.cursor() if db_conn else None
 
     updated = 0
+    # ── PG-NETTED detection (brain_auditor #386) — LOG-ONLY, zero behavior ──
+    # hl_positions is keyed BY COIN (one netted HL position per coin) but PG can
+    # hold N same-direction rows for it (btc-auto-ladder legs). Every row then
+    # receives the SAME hl_entry and the SAME hl_unrealized -> entry_price
+    # rewrite + pnl_usdt double-count, both unrealized (portfolio heat) and
+    # realized (close recomputes from the rewritten entry). Census 30d: 8
+    # overlapping same-token pairs, 2 confirmed identical-pnl double-counts
+    # (#17274/17276 +0.66, #17372/17375 +0.24). The hedge-twin case below
+    # already skips for exactly this reason; same-direction ladder legs do not.
+    # Makes the class visible same-hour instead of at the next audit.
+    # Accounting fix = separate change (shadow_disposition
+    # pg-netted-position-double-count, bug_hunter required).
+    _pg_tok_rows = {}
+    for _p in positions:
+        _pk = (str(_p.get('token') or '').upper(),
+               str(_p.get('direction') or '').upper())
+        if _pk[0]:
+            _pg_tok_rows[_pk] = _pg_tok_rows.get(_pk, 0) + 1
+    _pg_netted_logged = set()
     for pos in positions:
             token = str(pos.get('token') or '').upper()
             trade_id = pos.get('id')
@@ -2964,6 +2983,21 @@ def refresh_current_prices(server: str = SERVER_NAME):
                 hl_entry = float(hl_data.get('entry_px', 0))
                 hl_unrealized = float(hl_data.get('unrealized_pnl', 0))
                 hl_size = float(hl_data.get('size', 0))
+
+                # PG-NETTED warn (brain_auditor #386, log-only): >1 open row on
+                # this coin+direction shares the ONE netted HL position, so the
+                # entry rewrite + hl_unrealized below stamp every row = double-count.
+                _pg_n = _pg_tok_rows.get((token, direction), 0)
+                if _pg_n > 1 and (token, direction) not in _pg_netted_logged:
+                    _pg_netted_logged.add((token, direction))
+                    _pg_ids = ",".join(
+                        str(p.get('id')) for p in positions
+                        if str(p.get('token') or '').upper() == token
+                        and str(p.get('direction') or '').upper() == direction)
+                    log(f"  [PG-NETTED] {token} {direction} {_pg_n} open PG rows (ids {_pg_ids}) "
+                        f"share ONE HL position — about to stamp hl_entry={hl_entry} "
+                        f"hl_unrealized={hl_unrealized} onto every row (double-count). "
+                        f"see shadow_disposition pg-netted-position-double-count")
 
                 # If entry is 0 but HL has it, backfill from HL
                 if entry <= 0 and hl_entry > 0:

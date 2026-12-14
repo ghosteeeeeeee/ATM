@@ -6310,5 +6310,27 @@
     "after": "deadline 2026-12-21T00:00:00Z; 3 evidence appends",
     "rationale": "text/field drift made the watcher re-report an already-adjudicated item as due; other three appends carry this run reads",
     "impact": "watcher noise removed; next reads have this run numbers"
+  },
+  {
+    "timestamp": "2026-12-14T20:52:51Z",
+    "agent": "brain_auditor",
+    "change": "[PG-NETTED] log-only guard at PeakReanchor HL ground-truth choke point: counts open rows per (token,direction), logs once when >1 row shares the single netted HL position",
+    "type": "audit",
+    "file": "scripts/position_manager.py",
+    "before": "no detection — the double-count was only found at the next audit (3 days this instance)",
+    "after": "logs '[PG-NETTED] <TOK> <DIR> N open PG rows (ids ...) share ONE HL position — about to stamp hl_entry=... hl_unrealized=... onto every row (double-count)'",
+    "rationale": "30d census: 8 overlapping same-token+direction pairs, 2 confirmed identical-pnl double-counts (+0.66, +0.24); the hedge-twin block already guards this exact class, same-direction ladder legs do not. Log-only = zero trading behavior (34 insertions, 0 deletions, single-row path untouched).",
+    "impact": "same-hour visibility for a recurring unrealized+realized double-count; py_compile PASS + counter selfcheck PASS (hedge leg correctly excluded from count). Accounting fix scheduled 12-16 with bug_hunter."
+  },
+  {
+    "timestamp": "2026-12-14T20:52:51Z",
+    "agent": "brain_auditor",
+    "change": "auto_1hr prompt: NON-SIGNAL MARKERS rule excluding signal='guardian_orphan' from every signal watch, source of truth = trade_watchdog._NON_SIGNAL_MARKERS",
+    "type": "config",
+    "file": "automation/auto_1hr_prompt.md",
+    "before": "prompt had zero mention of guardian_orphan; the hourly agent reported it in the 0%-WR n>=3 frequency watch as late as 17:57Z today",
+    "after": "explicit exclusion block added under the 0%-WR rule, pointing at the code-level frozenset #385 created",
+    "rationale": "#385 fixed both trade_watchdog steer emitters but auto_1hr is a third emitter; completing the fix at the missed site",
+    "impact": "a non-signal HL-sync marker stops being reported as a cold-signal candidate; zero trading behavior"
   }
 ]

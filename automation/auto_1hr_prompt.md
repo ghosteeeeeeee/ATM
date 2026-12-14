@@ -217,6 +217,7 @@ SELECT signal, COUNT(*) AS n,
        ROUND(SUM(CASE WHEN trailing_activated THEN pnl_usdt ELSE 0 END),2) AS armed_net
 FROM trades
 WHERE status='closed' AND close_time > NOW() - INTERVAL '30 days'
+  AND signal <> 'guardian_orphan'
 GROUP BY signal
 HAVING COUNT(*) >= 15
    AND 100.0*SUM(CASE WHEN trailing_activated THEN 1 ELSE 0 END)/COUNT(*) >= 60
@@ -235,6 +236,16 @@ the hourly agent.
 Check if `tpsl_utils.py` fix is deployed. If not, alert CEO.
 
 ### If a signal has 0% WR with 3+ trades in last hour:
+
+**NON-SIGNAL MARKERS — EXCLUDE FROM EVERY SIGNAL WATCH (brain_auditor #386).**
+`signal='guardian_orphan'` is an HL-sync orphan MARKER written by
+`hl_sync_guardian.py`, not a signal. It must not appear in the 0%-WR n>=3
+frequency watch, the per-signal WR/PnL tables, the arm-rate split, or any
+"signal is cold" line. Source of truth:
+`scripts/trade_watchdog.py:_NON_SIGNAL_MARKERS` (extended to both steer
+emitters by #385) — if that frozenset grows, mirror it here. Treat such rows
+as bookkeeping noise: report the count once if >0, never as a signal candidate.
+
 **DO NOT blanket-kill (`SIGNAL_ENABLED = False` is banned without CEO approval).** Mandatory regime-based kill policy:
 1. Query regime performance first:
 ```sql
@@ -242,7 +253,8 @@ SELECT volatility_regime, COUNT(*),
        ROUND(100.0*SUM(CASE WHEN pnl_usdt>0 THEN 1 ELSE 0 END)/NULLIF(COUNT(*),0),1) wr,
        ROUND(SUM(pnl_usdt),2) gross,
        ROUND(COALESCE(SUM(pnl_usdt) - SUM(CASE WHEN fees LIKE '{%' THEN (fees::json->>'fee_total')::numeric ELSE 0 END),0),2) net
-FROM trades WHERE signal LIKE '%X%' AND close_time > NOW() - INTERVAL '14 days'
+FROM trades WHERE signal LIKE '%X%' AND signal <> 'guardian_orphan'
+  AND close_time > NOW() - INTERVAL '14 days'
 GROUP BY volatility_regime;
 ```
 2. Signal wins in ANY regime → keep it alive; block only the losing regime(s) via `scripts/volatility_gate_v2.py` (0.0x multiplier for that regime) + `scripts/market_phase_gate.py` FAMILY_MAP entry.

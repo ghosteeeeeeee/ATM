@@ -14331,5 +14331,32 @@
     "category": "governance",
     "status": "shipped",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-14T20:52:51Z",
+    "idea": "KILL-VACUUM KPI — after every signal kill, measure whether a different signal ramps to refill the same bleed within 7d",
+    "rationale": "CEO 20261214T171942Z projection-miss diagnosis named the mechanism: 'bleeder re-assignment (warrior ramped 12-07, r2v2 resurrected 12-08->10 = ~-$1.7 of post-kill -$2.35)'. pump-chain+ killed 12-08, warrior+r2v2 killed today — if the vacuum refills, the kill moved the bleed instead of removing it.",
+    "expected_impact": "turns a one-off CEO observation into a standing KPI; if vacuum refill >=$0.50/7d after 3 consecutive kills, root cause is upstream (entry volume / arm rate), not signal identity",
+    "category": "systemic diagnosis",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-14T20:52:51Z",
+    "idea": "PER-SIGNAL ARM-RATE TRIPWIRE (<35% with n>=10, report-only) as a LEADING indicator ahead of the 14d WR kill bar",
+    "rationale": "warrior-sr-confirm+ ran 28.6% arm rate / avg MFE 0.23 for days before its 14d WR crossed the kill bar; arm rate degrades before WR does and is computed from the same mfe_pct the trail uses",
+    "expected_impact": "flags ramping bleeders ~a week earlier; zero behavior (report-only), reuses existing PG data",
+    "category": "early warning",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-14T20:52:51Z",
+    "idea": "wire the new [PG-NETTED] pipeline.log line into auto_1hr's hourly report",
+    "rationale": "the detection guard only helps if someone reads it; auto_1hr already parses pipeline.log patterns every hour",
+    "expected_impact": "same-hour visibility for a class that took an audit 3 days to find this instance",
+    "category": "detection",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
