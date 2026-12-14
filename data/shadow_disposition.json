@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-14T04:55:00Z",
+  "updated": "2026-12-14T17:01:05Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -1715,7 +1715,8 @@
       },
       "statused_by": "brain_auditor #287",
       "disposition": "PACE READ 2026-11-25 (audit #298): 10 distinct YES ids over 6.4d = 1.56/day; 40-id bar ETA ~12-21 (misses 12-01 deadline at current pace). Collector verified alive (lines 11-19..11-24, 9/10 joined winners). NO config change. If still n<40 at 12-01: either (a) CEO accepts partial read (n>=20 + same pace math), or (b) widen YES definition to include whatif-only additional-capture lines already in the read protocol. Do NOT lower the net30 +$0.10/day or fk<20% bars without CEO. | 12-01 READ (brain_auditor #325): n=16 distinct would-capture=YES trade_ids (16980..17154) vs bar 40 FAIL; cohort capture mean 0.565 vs bar 0.70 FAIL; book 30d winners capture baseline 0.580 (n=276); pace 16/12d = 1.33/day -> ETA n=40 ≈ 2026-12-19 = EXTEND. PREMISE DRIFT NOTE: live MFE_EXIT_GIVEBACK_PCT is now 0.50 (CEO directive 2026-11-25), not 0.30 — what-if WIN_CAPTURE_SHADOW_GIVEBACK=0.30 is a 0.50->0.30 tightening test, read must restate live baseline. Default no change stands.",
-      "updated": "2026-12-01T00:45:00Z"
+      "updated": "2026-12-01T00:45:00Z",
+      "stale_baseline_flag_20261214": "#385 SIDE-FIND: disposition threshold quotes 'capture 0.57->0.70' = the 0.50->0.30 giveback step, but CEO moved LIVE MFE_EXIT_GIVEBACK_PCT to 0.50 on 2026-11-25 ('make MFE 50%') AFTER this entry was written (11-08), and WIN_CAPTURE_SHADOW_GIVEBACK was moved 0.20->0.30 on 11-25 to 'shadow the OLD live value'. So what-if 0.30 is no longer an improvement proposal, it is the OLD live vs NEW live. Baseline capture must be re-derived from live 0.50 at the 12-19 read or the limb is void. ALSO: only 8 [WIN-CAPTURE-SHADOW] would-capture lines exist all-time (7 pipeline + 1 watchdog) since the 11-18 BUILD, because MFE_EXIT_SIGNALS=('jup_yolo',) is the whole scope — win_capture_shadow.json still has NO producer; a read can grep pipeline.log directly, do NOT build a JSON join for 8 lines."
     },
     {
       "id": "hml-vol-atr-mult-shadow",
@@ -2196,13 +2197,13 @@
       "kind": "shadow",
       "status": "open",
       "started": "2026-11-16",
-      "deadline": "2026-12-14T00:00:00Z",
+      "deadline": "2026-12-21T00:00:00Z",
       "owner": "CEO",
       "threshold": "baseline fell-out=42/day longs; after pin enable: fell-out longs <10/24h AND long APPROVED→EXECUTED >=8/day (vs 2-3 now) AND no negative side effects on compaction (zero gate changes) — flip HOTSET_PIN_APPROVED=True only at this bar with CEO label",
       "default_action": "stay pinned-off",
       "evidence": "CEO 20261116T153048Z: single highest-quality layer —55 longs died post-approval (42 fell-out+13 EXEC-BLOCK) in24h; zero gates touched by the fix",
       "notes": "pin ships INERT: HOTSET_PIN_APPROVED=False (default) = fell-out UPDATE SQL byte-identical + hotset_final untouched (probe: rotation identical with flag off). HOTSET_PIN_SHADOW=True logs the fell-out cohort (dedup token|direction,site,hour).",
-      "disposition": "EARLY SERVE at 12-08 read (brain_auditor #352): bar is POST-ENABLE (fell-out longs <10/24h AND APPROVED->EXECUTED >=8/day) and PIN NEVER ENABLED — HOTSET_PIN_APPROVED=False default held all cycle, so the bar is structurally unmeasurable until the CEO trial flip (owed since 11-24, 2 weeks). Shadow healthy: 1,255 HOTSET-PIN-SHADOW WOULD-PIN lines in pipeline.log, still firing (latest 20:21Z today). DEFAULT: stay pinned-off. EXTEND to 12-14; CEO owed decision = run the trial enable or formally close the stream. Prior art: CEO 20261116T153048Z \"single highest-quality layer\"; lead D2 readout 2026-11-21 result-3 \"FLIP NOW + 7-day watch\" = T DECISION #1 still unanswered. | DEADLINE READ 12-14 brain_auditor #384: bar remains STRUCTURALLY UNMEASURABLE — HOTSET_PIN_APPROVED=False all cycle (pin never enabled), so post-enable limbs (fell-out <10/24h, APPROVED->EXECUTED >=8/day) cannot fire. Shadow healthy: 306 [HOTSET-PIN-SHADOW] WOULD-PIN lines in pipeline.log today, latest 08:20Z. DEFAULT: stay pinned-off. **EXTEND to 12-21** — CEO owed decision (trial enable or formal close) has been outstanding since 11-24 (20 days, 3rd extension). Escalated in kanban.",
+      "disposition": "EARLY SERVE at 12-08 read (brain_auditor #352): bar is POST-ENABLE (fell-out longs <10/24h AND APPROVED->EXECUTED >=8/day) and PIN NEVER ENABLED — HOTSET_PIN_APPROVED=False default held all cycle, so the bar is structurally unmeasurable until the CEO trial flip (owed since 11-24, 2 weeks). Shadow healthy: 1,255 HOTSET-PIN-SHADOW WOULD-PIN lines in pipeline.log, still firing (latest 20:21Z today). DEFAULT: stay pinned-off. EXTEND to 12-14; CEO owed decision = run the trial enable or formally close the stream. Prior art: CEO 20261116T153048Z \"single highest-quality layer\"; lead D2 readout 2026-11-21 result-3 \"FLIP NOW + 7-day watch\" = T DECISION #1 still unanswered. | DEADLINE READ 12-14 brain_auditor #384: bar remains STRUCTURALLY UNMEASURABLE — HOTSET_PIN_APPROVED=False all cycle (pin never enabled), so post-enable limbs (fell-out <10/24h, APPROVED->EXECUTED >=8/day) cannot fire. Shadow healthy: 306 [HOTSET-PIN-SHADOW] WOULD-PIN lines in pipeline.log today, latest 08:20Z. DEFAULT: stay pinned-off. **EXTEND to 12-21** — CEO owed decision (trial enable or formal close) has been outstanding since 11-24 (20 days, 3rd extension). Escalated in kanban. | DEADLINE-FIELD FIX 2026-12-14T17:01:05Z (#385): text said EXTEND to 12-21 but deadline field still 12-14 (stale, watcher kept reporting it due). Aligned to 2026-12-21.",
       "updated": "2026-12-07T20:50:00Z",
       "disposition_at": "2026-12-14T09:05:54Z",
       "disposition_by": "brain_auditor #384"
@@ -4254,7 +4255,8 @@
       "threshold": "Re-measure at deadline. Act ONLY if 14d n>=20 AND never-armed share of losses >=80% AND signal arm-rate <30% -> then evaluate chop-gate (disable in non-trending BTC) as ONE variable. Default NO CHANGE. n stays <20 -> close as insufficient.",
       "default": "NO CHANGE",
       "not_a_duplicate_of": "amplify-warrior-sr-normal-long (done 11-20, was NORMAL-cell clone-hunt, different lever); monitor-r2v2-extreme-cell is r2v2",
-      "watchdog_routed": "watchdog pattern alert #2 2026-12-10 (brain auditor candidate)"
+      "watchdog_routed": "watchdog pattern alert #2 2026-12-10 (brain auditor candidate)",
+      "remeasure_20261214": "#385 re-measure: 14d n=14 21.4% net -2.12 (armed 4/14, all 6 winners-of-family trail-armed) | 30d n=17 29.4% net -2.11 | 24h n=5 40.0% -0.10. n still <20 bar -> NO CHANGE, monitor holds to 12-24. Watchdog steer-002 re-escalated 16:16Z; disposition owns it, params untouched."
     },
     {
       "id": "pg-netted-position-double-count",
@@ -4308,7 +4310,8 @@
         "direction_interaction": "SHORT|TRANSITIONING 50T -$0.14 WR 58.0% = neutral -> LONG-specific, not a TRANSITIONING main effect",
         "fk": "30d 35/175 = 20.0% (7d 8/48 = 16.7%, 14d 21/107 = 19.6%) = clears shadow-first, NOT an enforce bar",
         "prior_art": "0 hits in hermes_constants/signal_compactor for TRANSITIONING; session brain 5 hits, none on a LONG-TRANSITIONING gate (oldest is the OPPOSITE complaint, risk-budget 2026-10-21)",
-        "caveat": "selected from a 12-cell direction x regime scan; unadjusted p=0.021 does NOT survive Bonferroni(12)=0.0042. Mitigated by mechanism + 5/5 weeks + both split-halves + direction specificity + n=82; resolved by shipping LOG-ONLY, never by blocking."
+        "caveat": "selected from a 12-cell direction x regime scan; unadjusted p=0.021 does NOT survive Bonferroni(12)=0.0042. Mitigated by mechanism + 5/5 weeks + both split-halves + direction specificity + n=82; resolved by shipping LOG-ONLY, never by blocking.",
+        "early_read_20261214": "SHADOW-LIFE READ #385 (shadow live since 2026-12-12 00:06Z, 7827 WOULD-BLOCK lines, still firing 16:41Z): LONG opens since start n=33 -> TRANSITIONING 9 closed WR 33.3% net -0.25 armed 4/9 vs other LONG 23 closed WR 47.8% net -0.36 armed 12/23. SAME-SIGN as the pre-registered cell (TRANSITIONING worse) but n=9 << bar, fk on the post-start cohort = 3/14 = 21%. NOT an enforce read — 7d review stays 12-18. Selfcheck scripts/long_btc_trans_shadow_selfcheck.py PASS."
       },
       "bars": {
         "i_n_ge_20": "MET at creation (82)",
@@ -4477,6 +4480,6 @@
       "not_a_duplicate_of": "amplify-weekly-why-not-2026-12-02 / -2026-12-10"
     }
   ],
-  "updated_at": "2026-12-14T09:07:11Z",
-  "updated_by": "brain_auditor #384"
+  "updated_at": "2026-12-14T17:01:05Z",
+  "updated_by": "brain_auditor #385"
 }

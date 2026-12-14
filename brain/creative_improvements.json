@@ -14291,5 +14291,45 @@
     "risk": "medium — BTC-CHOP-GATE and CONFLUENCE are safety/protected; first targets = SHORT-BB-DEAD-ZONE2, PUMP-CHAIN-SHORT-HIGH",
     "prior_art": "1 relevant session-brain hit (old); 0 implementations found",
     "run": "brain_auditor #383"
+  },
+  {
+    "date": "2026-12-14T17:03:30Z",
+    "run": "#385",
+    "idea": "NON-SIGNAL MARKER CLASS in the watchdog (SHIPPED)",
+    "rationale": "trades.signal carries markers that are not signal families (guardian_orphan = hl-sync-guardian.py:1416). A generic _NON_SIGNAL_MARKERS set + _is_actionable_signal() is the single choke point for every future marker — same shape as DRIFT-W1 killed-signal map and the #346 hedge exclusion.",
+    "expected_impact": "steer-001 class false positives eliminated; ~1 analyst cycle/run saved",
+    "category": "observability",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-14T17:03:30Z",
+    "run": "#385",
+    "idea": "PREARM-LOCK shadow counterfactual as a standing weekly number",
+    "rationale": "PREARM_LOCK_ENFORCE was turned OFF by CEO on structural grounds but the shadow still logs would-fires and nobody was reading them. This run read them (7 trades, enforce-at-BE delta +0.24, n=7). A standing weekly line gives the CEO fresh evidence if they re-open the question.",
+    "expected_impact": "decision-quality only",
+    "category": "governance",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-14T17:03:30Z",
+    "run": "#385",
+    "idea": "REJECT-WITH-SWEEP for entry filters (extends #370's two-limb sweep)",
+    "rationale": "7 entry-filter candidates measured this run, every one failed on fk or split-half sign-flip. A standing rule that any entry filter is reported as a (threshold x fk x split-half x OOS-window) table turns 'no pass' into a waiver packet instead of a dead end — and stops the 6-run chop-bleed re-proposal loop.",
+    "expected_impact": "process only",
+    "category": "process",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-14T17:03:30Z",
+    "run": "#385",
+    "idea": "win-capture stale-baseline flag (SHIPPED into registry)",
+    "rationale": "the 12-19 read would adjudicate 'capture 0.57->0.70' against a live giveback CEO already moved to 0.50 on 11-25.",
+    "expected_impact": "avoids a void verdict",
+    "category": "governance",
+    "status": "shipped",
+    "risk": "low"
   }
 ]

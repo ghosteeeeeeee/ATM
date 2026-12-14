@@ -111,6 +111,32 @@ _SIGNAL_FLAG_MAP = (
     ('trend_purity', 'TREND_PURITY_ENABLED'),
 )
 
+# ponytail: non-signal markers that land in trades.signal but are NOT a signal
+# family, so "consider disabling / is cold" steers on them are meaningless.
+# guardian_orphan = hl-sync-guardian.py:1416 orphan paper-trade created when an
+# Hyperliquid position has no DB record (micro-shorts, ~$0.01 each, 5 trades in
+# 30d). Watchdog steer-001 kept misfiring on it (#365/#383/#385). Same class as
+# the -hedge exclusion below. Extend here when another marker is found.
+_NON_SIGNAL_MARKERS = frozenset({'guardian_orphan'})
+
+
+def _is_actionable_signal(sig: str) -> bool:
+    """False for killed-signal names, hedge twins, and non-signal markers.
+
+    Hedge twins (#346) are insurance legs — they LOSE when their hedge_of parent
+    wins (24h: parents +1.64, hedges -0.14), so pair-level PnL is the only
+    valid reading of them.
+    """
+    if not sig:
+        return False
+    if _signal_is_disabled(sig):
+        return False
+    if sig.lower() in _NON_SIGNAL_MARKERS:
+        return False
+    if sig.endswith('-hedge'):
+        return False
+    return True
+
 
 def _signal_is_disabled(sig: str) -> bool:
     """True when trade signal name maps to a False *_ENABLED flag in constants."""
@@ -1132,13 +1158,8 @@ def analyze_recent_losses(recent_trades):
         sig_losses[sig]["total_loss"] += t.get("pnl_usdt", 0) or 0
 
     for sig, data in sig_losses.items():
-        if _signal_is_disabled(sig):
-            continue  # DRIFT-W1: historical losses from killed signals — not actionable
-        if sig and sig.endswith('-hedge'):
-            # brain_auditor #346: hedge twins are insurance legs — they LOSE when
-            # their hedge_of parent wins (24h: parents +1.64, hedges -0.14).
-            # Standalone "losing streak, consider disabling" on a hedge is a
-            # false positive; pair-level PnL is the only valid reading.
+        # DRIFT-W1 killed signals · #346 hedge twins · #385 non-signal markers
+        if not _is_actionable_signal(sig):
             continue
         streak = sig_tail_streak.get(sig, 0)
         if streak >= 3 and sig_pnl.get(sig, 0) < 0:
@@ -1189,10 +1210,9 @@ def analyze_signal_quality(signal_perf, btc_regime):
     btc_trend = btc_regime.get("continuum") or btc_regime.get("btc_4h", "unknown")
 
     for sig, perf in signal_perf.items():
-        if _signal_is_disabled(sig):
-            continue  # DRIFT-W1: skip steers for currently-disabled signals
-        if sig and sig.endswith('-hedge'):
-            continue  # #346: hedge twins are insurance legs — pair-level PnL only
+        # DRIFT-W1 killed signals · #346 hedge twins · #385 non-signal markers
+        if not _is_actionable_signal(sig):
+            continue
         # Cold signal: lots of trades, negative PnL
         if perf["total"] >= 5 and perf["total_pnl"] < -2:
             steers.append({
@@ -3644,8 +3664,21 @@ def _selfcheck_streak_advice():
     assert "Consider disabling or tuning this signal." in sig[0]["detail"], \
         sig[0]["detail"]
 
+    # (p) #385: guardian_orphan is an HL-sync ORPHAN MARKER (hl-sync-guardian.py:1416),
+    #     not a signal family — a 4-loss streak on it must emit NO steer (steer-001
+    #     misfired on it in #365/#383/#385; windows are micro -$0.01 closes).
+    _WINDOWS_FN = lambda sig: (6, -0.74, 0.0, 12, -1.20)
+    orphan = [_t("guardian_orphan", -0.01, "guardian_orphan") for _ in range(4)]
+    orphan.append(_t("other-sig", +0.05, "profit-monster-trail"))
+    steers = analyze_recent_losses(orphan)
+    assert not [s for s in steers if "guardian_orphan" in s["title"]], steers
+    # mutation guards: both emission loops must route through the helper
+    assert "_is_actionable_signal(sig)" in inspect.getsource(analyze_recent_losses)
+    assert "_is_actionable_signal(sig)" in inspect.getsource(analyze_signal_quality)
+    assert "guardian_orphan" in _NON_SIGNAL_MARKERS
+
     _WINDOWS_FN = None
-    print("SELFCHECK PASS: interval-merge 5 + streak-advice 17 fixtures (a-o)")
+    print("SELFCHECK PASS: interval-merge 5 + streak-advice 18 fixtures (a-p)")
 
 
 def _selfcheck_regime_alignment():

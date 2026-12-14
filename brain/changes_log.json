@@ -6288,5 +6288,27 @@
     "after": "1.5, # PHANTOM since 2026-12-06 (never pinned -> never live; live=1.18) ...",
     "rationale": "Comment-only honesty fix so hourly boost-revert skips the phantom clock instead of reporting NO REVERT 28h on a boost that never applied",
     "impact": "Zero behavior change; removes standing hourly noise"
+  },
+  {
+    "timestamp": "2026-12-14T17:03:30Z",
+    "agent": "brain_auditor",
+    "change": "watchdog non-signal marker class: _NON_SIGNAL_MARKERS={guardian_orphan} + _is_actionable_signal(); both steer emitters route through it; selfcheck 17->18 fixtures (p) + 3 mutation guards",
+    "type": "tweak",
+    "file": "scripts/trade_watchdog.py",
+    "before": "_signal_is_disabled() + separate -hedge check at each of the 2 emission loops; guardian_orphan emitted losing-streak + cold-signal steers (steer-001 at 16:16Z)",
+    "after": "single _is_actionable_signal() choke point covering killed signals, hedge twins, non-signal markers; guardian_orphan produces 0 steers (live probe verified)",
+    "rationale": "guardian_orphan is an HL-sync orphan MARKER (hl-sync-guardian.py:1416), not a signal family — \"consider disabling\" on it is meaningless and has recurred as steer-001 across #365/#383/#385. Zero trading behavior.",
+    "impact": "false steers eliminated; no trade/param effect; next marker is a one-line addition"
+  },
+  {
+    "timestamp": "2026-12-14T17:03:30Z",
+    "agent": "brain_auditor",
+    "change": "shadow_disposition: hotset-pin deadline field 12-14 -> 12-21 (align with #384 served text); long-btc-trans early-read evidence; warrior 12-14 re-measure; win-capture stale-baseline flag",
+    "type": "data",
+    "file": "data/shadow_disposition.json",
+    "before": "hotset-pin deadline 2026-12-14T00:00:00Z while served text said EXTEND to 12-21",
+    "after": "deadline 2026-12-21T00:00:00Z; 3 evidence appends",
+    "rationale": "text/field drift made the watcher re-report an already-adjudicated item as due; other three appends carry this run reads",
+    "impact": "watcher noise removed; next reads have this run numbers"
   }
 ]
