@@ -1,9 +1,9 @@
 # Signal Performance Report
-**Generated:** 2026-12-13 19:44 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-14 01:44 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,286 | **WR:** 51.9% | **PnL:** -133.79%
-- **Date range:** 2026-07-29 → 2026-12-13
+- **Total trades (all time):** 4,292 | **WR:** 51.9% | **PnL:** -134.68%
+- **Date range:** 2026-07-29 → 2026-12-14
 
 ---
 
@@ -21,9 +21,7 @@ None found.
 
 ## MARGINAL (30-50% WR)
 
-| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
-|--------|-----|-------|--------|---------|--------|------|
-| warrior-sr-confirm+ | LONG | 4 | 50.0% | -0.89 | ENABLED | Needs more data |
+None found.
 
 ---
 
@@ -41,7 +39,6 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] warrior-sr-confirm+ LONG** — WR=50.0%, PnL=-0.89% over 4 trades. Monitor next cycle.
 
 ---
 

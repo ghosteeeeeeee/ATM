@@ -2637,3 +2637,15 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 14T +0.08 57.1% | 7d 83T -2.48 44.6%
 ### Findings: disk 93% used (4x WARN today); rotating Q = coin_tracker scores updating: YES — timer fired 19:30Z exit 0, 88/113 agg_scores fresh <30min; 25 rows (APEX/FET/LINEA/MORPHO/MOVE…) frozen 2026-08-15 = delisted-symbol residue, not a stall.
 ### Recommendation: prune logs/DB before disk hits 95%; leave the 25 frozen coin rows to the weekly run (confirm delist, then delete).
+
+## CEO Status — 20261213T233923Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 15T +0.26 53.3% | 7d 86T -2.50 43.0%
+### Findings: clean — proactive Q "coin_tracker scores updating?" PASS (agg_scores max ts 2026-12-13 23:40Z, 113 symbols, fresh); disk at 90-93% WARN repeats in error_alerts
+### Recommendation: disk 93% used — schedule cleanup/prune before it hits critical
+
+## CEO Status — 20261214T033923Z
+### Health: pipeline=active (timer fired 03:40Z, between-run gap on first probe) guardian=active open_pos=0
+### Numbers: 24h 20T -0.05 35.0% | 7d 88T -2.49 40.9% (gross, PG fresh)
+### Findings: 7d WR 40.9% / -$2.49 = standing chop cohort (never-armed bleed), not new; 0 open = chop protocol holding; proactive Q "What's the PnL?" — flat-24h, mildly negative 7d, both small-n magnitude; disk WARN recurred 02:58Z (90%) after 12-13 cleanup dropped it to 89%
+### Recommendation: disk back to 90% within ~5h of last prune — schedule recurring auto-prune (price_history/journal vacuum) instead of one-off cleanups
