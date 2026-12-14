@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-13T12:55:00Z",
+  "updated": "2026-12-14T04:55:00Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -4200,12 +4200,14 @@
       "id": "amplify-weekly-why-not-2026-12-10",
       "stream": "AMPLIFY rule-3 why-not (non-weekly run #363)",
       "kind": "amplify",
-      "status": "open",
+      "status": "closed",
       "created_at": "2026-12-10T04:52:21Z",
       "created_by": "brain_auditor #363",
-      "disposition": "0 NEW proposals. Ranked 30d n>=10 net>0 = rider EXTREME LONG +1.34 (claimed 12-14) · atp NORMAL SHORT +1.02 (CEO, NO-SHIP 11-21) · jup NORMAL LONG +0.95 (claimed 12-12/12-23) · bb-squeeze HIGH LONG +0.42 (claimed 12-16) · jup HIGH LONG +0.16 / HIGH SHORT +0.13 / NORMAL SHORT +0.10 below +0.25 bar. n>=5 early: ai-trader-auto EXTREME SHORT n=7 +1.08 = 100% BTC token-concentration FAIL + CEO-manual excluded 12-09 + ai-trader-extreme-shadow already KILL; atr-trend+ NORMAL LONG n=9 +0.17 = CLAIMED (amplify-atp-normal-long-cell-watch 12-01) + weekly sign-flip (+0.20/-0.03) same-sign FAIL. Type-(a): no widen candidate survives (#361 rider HIGH widen REJECTED). Type-(b): WINNER_CELL_SIZE_MULT=1.0 re-raise CEO-gated, #234 showed 69.5% fills floor at HL_MIN. Flip-KPI 0 this week; next candidate maker pilot 12-12.",
+      "disposition": "FORMAL RE-RANK 2026-12-14 04:40Z (PG, pnl_usdt, 30d, signal x volatility_regime x direction, n>=10 net>0) — 8 cells, 0 unclaimed: (1) btc-pump-rider+|EXTREME|LONG n=52 +2.04 halves +0.89/+1.15 SAME = CLAIMED (clonehunt read due today, now closed NO-SHIP bar i) (2) ai-trader-pending|NORMAL|SHORT n=10 +0.99 halves FLIP(0.99/0.00) tok=1 = FORBIDDEN (2 prior NO-SHIP + CEO) (3) jup_yolo_mirrored|NORMAL|LONG n=16 +0.82 halves SAME = CLAIMED 12-23 (4) atr-trend-|NORMAL|SHORT n=15 +0.41 halves FLIP(-0.11/+0.52) = CEO hold + concentration (prior adjudication stands) (5) bb-squeeze+|HIGH|LONG n=18 +0.35 halves FLIP(-0.02/+0.37) = CLAIMED 12-16 (watch, not validate) (6) jup|HIGH|LONG n=20 +0.29 halves SAME = fee bar FAIL (net/trade 0.0095 < 0.0186) (7) jup|HIGH|SHORT n=10 +0.23 halves SAME = fee bar FAIL (0.0169 < 0.0186) (8) bb-squeeze+|NORMAL|LONG n=13 +0.05 = below +0.25 bar. Early n5-9: ai-trader-auto|EXTREME|SHORT n=8 +1.18 CEO-domain all-BTC · atr-trend+|NORMAL|LONG n=9 +0.17 CLAIMED+sign-flip · jup|NORMAL|SHORT n=9 +0.17 tok=2 · ai-trader-pending|NORMAL|LONG n=7 +0.10 tok=1 · others tok=1. Type-(a): no widen candidate survives (#361 rider HIGH widen REJECTED; 70-75 RSI gap measured this run REJECTED: split-half flip +0.15/-0.58, fk 33%>20%, confounded pump-chain+/r2v2). Type-(b): WINNER_CELL_SIZE_MULT=1.0 re-raise CEO-gated. Type-(c): rider clonehunt closed today bar(i) FAIL. Flip-KPI 0 this week (stated).",
       "default": "NO CHANGE",
-      "deadline": "2026-12-14T00:00:00Z"
+      "deadline": "2026-12-14T00:00:00Z",
+      "closed_at": "2026-12-14T04:55:00Z",
+      "verdict": "0 NEW — every n>=10 net>0 30d cell claimed/forbidden/sub-bar"
     },
     {
       "id": "long-bias-above-shadow",
@@ -4266,7 +4268,9 @@
           "by": "brain_auditor #368",
           "note": "BOTH rows CLOSED 2026-12-11 00:52-00:53Z manual_trail_hit, +0.24/+0.24 PG (pnl_pct 84.5/86.0 each, same netted entry 48361.8). auto_1hr 00:56Z logged hour +0.98 net for the pair — PG sum 0.48 vs auto_1hr 0.98 vs likely single-HL truth: reconciliation still owed at 12-14 deadline. No live exposure (watchdog 0 open). No hot-path edit made."
         }
-      ]
+      ],
+      "reconcile_20261214": "RECONCILE DONE 2026-12-14 04:45Z — SCOPE IS 3x LARGER THAN REGISTERED. BTC ai-trader-auto SHORT duplicate pairs with IDENTICAL entry_price to 8dp, identical amount 11.20 / lev 10, closes within seconds of each other (PeakReanchor netted-signature): (a) ids 17274+17276 entry 45760.00 open 12-04 23:27/23:40 (13min apart) close 12-05 14:10:29/14:10:20 (9s apart) each +0.66 -> excess +0.66 (b) ids 17372+17375 entry 48361.80 open 12-10 02:07/09:23 close 12-11 00:53:04/00:52:58 (6s apart) each +0.24 -> excess +0.24 (the originally registered pair) (c) ids 17081+17083 entry 59866.50 open 11-24 03:24:48/03:25:48 (60s apart) close 11-24 11:44:33/11:44:26 (7s apart) each -0.04 -> excess -0.04 TOTAL EXCESS = +0.86 USDT overstated profit in PG over 30d. Reported 30d gross -1.00 -> TRUE gross approx -1.86. FOGO 17236/17247 same entry_price is NOT a double (different pnl 0.01/0.20, hours apart, atr_trail_hit) = genuine re-entry. Both BTC pairs closed -> no open-exposure risk; issue is historical aggregate inflation only. HOT-PATH RULE STANDS: no position_manager edit while class is live — root cause (ladder double-fire + PeakReanchor rewriting both rows) still needs the one-row-per-netted-position guard, owner = position_manager. Watchdog dedupe already shows exchange truth.",
+      "updated_at": "2026-12-14T04:55:00Z"
     },
     {
       "id": "long-btc-trans-shadow",
@@ -4383,7 +4387,7 @@
     {
       "id": "amplify-rider-extreme-clonehunt-preread-378",
       "kind": "amplify",
-      "status": "open",
+      "status": "closed",
       "created_at": "2026-12-13T04:46:40Z",
       "created_by": "brain_auditor #378",
       "deadline": "2026-12-14T00:00:00Z",
@@ -4391,7 +4395,10 @@
       "stream": "PRE-READ for 12-14 formal: gate_shadow rider-LONG blocked cohorts, PRIMARY fwd_4h, gate|token|direction|UTC-day dedup, 30d",
       "evidence": "Best tok_n: CONFLUENCE-GATE-BLOCK 39 (avg_fwd -0.055 = blocking correctly, decayed from -0.692 at 11-30 first read) | RR-ENGINE 25 (+0.730) | SPIKE-FILTER 23 (+0.368) | LONG-RSI-CEILING 22 (+0.687, SIGN-FLIPPED from -0.322) | VOL-GATE-BYPASS 20 (+0.108) | LONG-RSI-BLOCK 18 (+0.048) | PUMP-CHAIN-RSI-MAX 16 (+0.843) | BTC-CRASH 16 (+1.572) | LONG-BYPASS-SHORT-BIAS-BLOCK 11 (+0.797) | PUMP-CHAIN-HIGH 10 (-0.964). Bar (i) tok_n>=50: FAIL — max 39 (CONFLUENCE), all <50. Bar (ii) halves same-sign: UNVERIFIED this run (date(blocked_at) split query returned NULL older-half — blocked_at text format; re-run with proper TS split at formal). rider EXTREME LONG 30d fk base: 41W/53T live. Pace: CONFLUENCE 21tok (11-30) -> 39tok (12-13) = +18 tok / 13d; would need +11 more by 12-14 = WILL NOT clear by deadline. Prior art: amplify-rider-high-widen-counterfactual REJECTED 12-09; first read 11-30 all tok_n<50.",
       "threshold": "Parent bars unchanged: tok_n>=50 PRIMARY + same-sign + walk >= +$1.00/30d pnl_usdt + fk<20%. Default NO SHIP.",
-      "default_action": "NO SHIP — formal read 12-14 expected FAIL on bar (i); close parent as INSUFFICIENT-tok_n or extend if CEO wants pace-based extension."
+      "default_action": "NO SHIP (closed at deadline)",
+      "closed_at": "2026-12-14T04:55:00Z",
+      "verdict": "NO SHIP — bar (i) FAIL at deadline",
+      "formal_read_20261214": "30d gate_shadow, PRIMARY fwd_4h, dedup gate|token|direction|UTC-day (fresh query 2026-12-14 04:45Z): max tok_n = CONFLUENCE-GATE-BLOCK 39 (73 rows, 23 days, avg_fwd +0.141) — bar (i) tok_n>=50 FAILS, unchanged from 12-13 preread; pace +18tok/13d cannot clear +11 in 0 days = structurally unreachable at deadline. Bar (ii) split-half on dedup: CONFLUENCE -0.567/+0.427 = SIGN FLIP; RR-ENGINE +0.969/+0.607 SAME+; SPIKE-FILTER +1.027/+0.987 SAME+; BTC-CRASH +1.576/+1.632 SAME+ (n_old=3, thin); LONG-RSI-CEILING +0.197/+0.692 SAME+ but SIGN-FLIPPED vs 11-30 read (-0.322) = unstable. Net: no cohort clears tok_n>=50, so parent bars (same-sign + walk>=+$1.00 + fk<20%) are unreachable this read. RECORDED for future: RR-ENGINE/SPIKE-FILTER/BTC-CRASH/RSI-CEILING show consistent positive fwd on blocked rider-LONG = over-blocking signal worth a fresh-window re-open, not a ship today."
     },
     {
       "id": "rider-high-vol-shadow",
@@ -4427,6 +4434,6 @@
       "code": "hermes_constants.RIDER_HIGH_VOL_SHADOW=True + signal_compactor [RIDER-HIGH-SHADOW] branch (log-only, fail-open)"
     }
   ],
-  "updated_at": "2026-12-12T04:58:28Z",
-  "updated_by": "brain_auditor #380"
+  "updated_at": "2026-12-14T04:55:00Z",
+  "updated_by": "brain_auditor #383"
 }

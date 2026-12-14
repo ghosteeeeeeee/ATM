@@ -1,261 +1,383 @@
 {
-  "timestamp": "2026-12-13T20:56:26Z",
-  "run": 382,
+  "timestamp": "2026-12-14T04:57:58Z",
+  "run": "brain_auditor #383",
+  "session_lock": "ABSENT (may modify config; 0 changes made anyway)",
   "session_brain_stats": {
-    "queries_run": 9,
-    "hits_total": 36,
-    "note": "scores ~0.95-1.13 (L2, lower=better); most hits weak — pin/inert knowledge lives in code comments (#229/#258/#348), not sessions"
+    "queries": 11,
+    "hits": 28,
+    "usable_citations": 4,
+    "zero_hit": 4,
+    "note": "topic-index degraded (standing, 20th run) - 4 run-derived questions returned 0 hits"
   },
   "questions_asked": [
     {
-      "question": "what did we say about warrior-sr-confirm+ losses",
+      "question": "what did we say about warrior-sr-confirm+ LONG disable",
       "results_found": 5,
       "cited": true,
       "citation": [
-        "ugb_pt exit",
+        "exit asymmetry",
         "2026-10-31",
-        "why are the losses not getting caught with the regular 1.2% SL ... PONS cut-loser"
+        "remember we had that chat about not blanket disabling signals, about only disabling them in the volatility regime they are not performing well in"
       ]
     },
     {
-      "question": "have we tried disabling warrior LONG side before",
+      "question": "have we tried blocking LONG entries when BTC below EMA300",
+      "results_found": 5,
+      "cited": true,
+      "citation": [
+        "exit asymmetry",
+        "2026-10-31",
+        "Independent Audit - REJECT the proposed BTC ema300_position filter"
+      ]
+    },
+    {
+      "question": "have we tried lowering long rsi ceiling below 75",
+      "results_found": 5,
+      "cited": true,
+      "citation": [
+        "risk-budget decision",
+        "2026-10-21",
+        "LONG sweet spot RSI 55-65 ($1.40 profit)... Current thresholds are blocking the BEST"
+      ]
+    },
+    {
+      "question": "short continuum filter blocking all short signals",
+      "results_found": 4,
+      "cited": true,
+      "citation": [
+        "exit asymmetry",
+        "2026-10-31",
+        "SHORT-CONTINUUM filter is the single blocker for all SHORT signals"
+      ]
+    },
+    {
+      "question": "strong down trend quality long block shadow",
+      "results_found": 4,
+      "cited": false,
+      "note": "no usable hit - generic shadow-mode content"
+    },
+    {
+      "question": "chop bleed 92 percent breach long arm rate tripwire gate",
+      "results_found": 0,
+      "cited": false
+    },
+    {
+      "question": "r2v2-long3 kill evaluation whole signal",
+      "results_found": 0,
+      "cited": false
+    },
+    {
+      "question": "never armed longs entry quality fix",
       "results_found": 5,
       "cited": false,
-      "note": "no relevant prior art — closest are generic weight/kill discussions; the registered prior art is disposition monitor-warrior-chop-neverarmed (#365, 2026-12-10)"
+      "note": "hits were unrelated (yolo dash / calwndar)"
     },
     {
-      "question": "combo weights pin boost inert precedence",
+      "question": "warrior sr confirm losing signal disable candidate",
+      "results_found": 5,
+      "cited": true,
+      "citation": [
+        "exit asymmetry",
+        "2026-10-31",
+        "accel_300_v3 ... do not touch for 48 hours"
+      ]
+    },
+    {
+      "question": "direction mix long short imbalance too many longs",
       "results_found": 5,
       "cited": true,
       "citation": [
         "risk-budget decision",
         "2026-10-21",
-        "Source Weight Changes (signal_compactor.py) ... Boost table — boost mechanism predates the combo-file precedence"
+        "Boost LONG scoring when BTC 4h is LONG_BIAS"
       ]
     },
     {
-      "question": "have we tried pinning combo weights to make static boost live",
-      "results_found": 5,
-      "cited": true,
-      "citation": [
-        "risk-budget decision",
-        "2026-10-21",
-        "Continuum Signal Boosts Applied / Source Weight Changes — prior weight ships all landed in static store"
-      ]
-    },
-    {
-      "question": "arm rate unarmed trades chop bleed",
-      "results_found": 5,
-      "cited": true,
-      "citation": [
-        "yolo dash",
-        "2026-11-02",
-        "Armed config verified ... armed variant beats no-arm (+34.76 vs +31.26) — arm-gap was already the whole book"
-      ]
-    },
-    {
-      "question": "jup_yolo_mirrored winner cell amplify notional",
-      "results_found": 5,
-      "cited": true,
-      "citation": [
-        "yolo dash",
-        "2026-11-02",
-        "jup_yolo_mirrored signal keeps accumulating big losses hard_max_loss — prior jup caution"
-      ]
+      "question": "short starvation too few short entries regime",
+      "results_found": 4,
+      "cited": false
     }
   ],
+  "watchdog": {
+    "read_at": "2026-12-14T04:16:38Z",
+    "portfolio_health": "good",
+    "open_trades": 0,
+    "mode": "autopilot",
+    "steers": [
+      {
+        "id": "steer-001",
+        "title": "guardian_orphan 4-loss streak",
+        "disposition": "INVALID AS WRITTEN - hl-sync-guardian orphan-reconciliation micro-closes (5T -$0.10, 12-15s holds), not a signal; nothing to disable. Prior runs already reframed to info."
+      },
+      {
+        "id": "steer-002",
+        "title": "warrior-sr-confirm+ cold -2.02 (14d 13T 23.1%)",
+        "disposition": "LEGITIMATE CANDIDATE, NO CHANGE THIS RUN - 14d kill bar n>=15 FAIL (n=13); monitor #365 threshold 14d n>=20 due 2026-12-24 owns it. 30d n=16 31.3% -2.01 clears sub-50/net<0 but n<20 minimum + T standing preference (regime-scoped disables only, not blanket) + monitor already registered = do not preempt. CEO one-key WARRIOR_SR_CONFIRM_PLUS_ENABLED=False stays on the table (SHORT side 5T +0.27 untouched)."
+      }
+    ],
+    "regime_summary": "btc_15m SHORT_BIAS / btc_4h SHORT_BIAS / continuum BELOW / vol LOW / zscore NEG / velocity SLOW / trend_quality STRONG_DOWN / market_phase RECOVERY"
+  },
   "trade_summary_24h": {
+    "n": 20,
+    "wr": 35.0,
+    "gross": -0.05,
+    "fees": 0.22,
+    "net": -0.27,
+    "by_signal": "jup_yolo_mirrored LONG +0.31 (4T 75%) / warrior-sr-confirm+ LONG 0.00 (4T 50%) / bb-squeeze+ LONG -0.05 (4T 50%) / guardian_orphan SHORT -0.05 (5T micro) / continuation+ -0.10 / continuum-osc+ -0.09 / grind-breakout-v2+ -0.07"
+  },
+  "windows_net_of_fee": {
     "24h": {
-      "n": 15,
-      "wr_pct": 53.3,
-      "gross": 0.07,
-      "fees": 0.16,
-      "net": -0.09
+      "n": 20,
+      "wr": 35.0,
+      "gross": -0.05,
+      "fees": 0.22,
+      "net": -0.27
     },
     "7d": {
-      "n": 84,
-      "wr_pct": 44.0,
+      "n": 88,
+      "wr": 40.9,
       "gross": -2.49,
-      "fees": 0.94,
-      "net": -3.43
+      "fees": 0.99,
+      "net": -3.48
     },
     "14d": {
       "n": 243,
-      "wr_pct": 54.7,
-      "gross": -0.83,
+      "wr": 52.3,
+      "gross": -1.42,
       "fees": 2.64,
-      "net": -3.47
+      "net": -4.06
     },
     "30d": {
-      "n": 505,
-      "wr_pct": 53.9,
-      "gross": -0.71,
-      "fees": 6.2,
-      "net": -6.91
-    },
-    "arm_split_7d_gross": {
-      "armed_trail_family": "33T 93.9% +1.95",
-      "never_trailing": "51T 11.8% -4.44"
-    },
-    "exit_families_14d": {
-      "ARMED-trail": "106T 95.3% +6.23",
-      "CHOP-hard_max": "29T 0% -4.03",
-      "armed-timeout": "20T 35% -0.17"
-    },
-    "regime_7d": {
-      "EXTREME": "27T 33.3% -1.35",
-      "HIGH": "36T 47.2% -1.04",
-      "NORMAL": "21T 52.4% -0.10"
-    },
-    "by_signal_24h": {
-      "warrior-sr-confirm+ LONG": "4T 50% -0.11",
-      "continuation+ LONG": "1T 0% -0.10",
-      "guardian_orphan SHORT": "3T 0% -0.03",
-      "bb-squeeze+ LONG": "3T 100% +0.08",
-      "jup_yolo_mirrored LONG": "4T 75% +0.23"
-    },
-    "size_reduce": "0.25x (file truth)",
-    "open_trades": 0
+      "n": 511,
+      "wr": 53.0,
+      "gross": -1.0,
+      "fees": 6.26,
+      "net": -7.26
+    }
+  },
+  "arm_gap": {
+    "7d": "ARMED 33T 93.9% +2.23 vs NEVER 51T 9.8% -4.69",
+    "14d": "ARMED 139T 84.2% +10.19 vs NEVER 100T 10.0% -11.58",
+    "7d_LONG_arm_rate": "36.0% (27/75) < 50 tripwire",
+    "7d_SHORT_arm_rate": "66.7% (6/9)"
+  },
+  "chop_bleed": {
+    "7d_dollar": 95.3,
+    "7d_count": 89.6,
+    "null_mfe": 3,
+    "gate": ">=92% ESCALATE (consecutive read #5+)",
+    "action": "escalated in formal weekly packet; designated remedy prearm-20m still CEO-blocked + T20 cf numbers do not reproduce (#381)"
+  },
+  "direction_mix_7d": "LONG 75T 41.3% -2.58 : SHORT 13T 38.5% +0.09 = 5.8:1 against dual-SHORT_BIAS tape",
+  "losing_trade_autopsy": {
+    "method": "brain/analysis/recovery_replay.py 48h adverse-first (corrected anchor, NOT the vacuous open-anchored replay)",
+    "n": 17,
+    "never_adverse": 2,
+    "recovered_after_adverse": 12,
+    "never_traded_back": 3,
+    "never_list": [
+      "17409 GMX warrior-sr-confirm+ LONG atr_sl -0.13",
+      "17387 GOAT btc-pump-rider+ LONG UNIVERSAL_MAX_HOLD -0.05",
+      "17418 ATOM guardian_orphan SHORT -0.01"
+    ],
+    "structural_never_rate": "17.6% (3/17) = at the 17.5% #85 baseline, NOT elevated",
+    "wrong_side_refuted_consecutive": 175,
+    "citation": [
+      "#61 opposite-side-signal test losers 15.4% vs winners 6.9% p=0.116",
+      "#84 forward-return census fwd_4h mean -0.012% t=-0.04"
+    ],
+    "pattern": "11 of 17 48h losers are LONG never-armed chop (mfe<0.40); winners are all trail-armed. Same chop-vs-trend signature as every prior run."
   },
   "shadow_analysis": {
-    "contrarian": "join re-ran 2026-12-13T20:30:58Z (mandate, unconditional). Overall flip 48.0% n=5443 (W 2606 / L 2821) = blanket DO-NOT. Per-signal only: pump-chain- 113W/73L, btc-pump-rider+ 2493W/2748L. chi2 HETEROGENEOUS on pump-chain- (p=0.013).",
-    "floor_admit": "join fresh 2026-12-13T12:32Z: floor_only 49.3% n=3736 vs always_admit 49.8% n=977 = edge ZERO, blocked n=0. READY-VERDICT still owed by CEO.",
-    "oscillator": "ARCHIVED 2026-10-27 (fossil) — not usable, by design.",
-    "wyckoff": "RETIRED per prior runs.",
-    "rr_shadow": "ORPHANED (rr_shadow_audit_7d.json, no producer) — not cited.",
-    "shadow_trader": "report re-run 20:31Z. EXIT ENGINE: pm_trail n=94167 100% WR +36744 vs hard_max n=52367 0% -49913 = TRAIL-OR-NOTHING (mandate pattern reconfirmed). Gates all avg-neg = earning keep (COMBO-STALE -0.18, BTC-CRASH -0.19, VOL-GATE -0.18). trail_arm_timeout shadow n=2315 WR 52.7% avg -0.13. Peak-buyers: grind-breakout+ giveback +2.10 (covered by capture-leaderboard entry).",
-    "overall": "3/6 live sources (contrarian, floor, shadow_trader); oscillator/wyckoff/rr dead by design or orphaned. contrarian + shadow_trader are the useful ones; floor edge has gone to zero."
+    "contrarian": "join RE-RAN 2026-12-14T04:30:51Z (mandate, unconditional): overall flip 48.4% n=5497 (2650W/2829L/18SHALLOW) = blanket DO-NOT; per-signal only (pump-chain- chi2 p=0.00015 HETEROGENEOUS). jsonl classification remains a static 30d label - not read as outcome.",
+    "floor_admit": "join RE-RAN 2026-12-14: bar check n=3790 PASS but 30d same-sign FAIL -> READY-VERDICT (edge zero) STANDS, CEO owes the verdict.",
+    "oscillator": "ARCHIVED 2026-10-27 (fossil) - not a live source, not cited.",
+    "wyckoff": "RETIRED / pending join - not a live source.",
+    "rr_shadow": "ORPHANED (no producer, 24d+ stale) - not cited.",
+    "log_shadows": "ALL THREE LIVE AND FIRING: [RIDER-HIGH-SHADOW] 40 lines latest 02:57Z (WLD HIGH) · [LONG-BIAS-ABOVE-SHADOW] 1146 lines latest 02:54Z · [LONG-BTC-TRANS-SHADOW] 2591 lines latest 03:51Z. #382's '0 lines = LOW vol' has resolved - HIGH vol arrived, rider branch now collecting.",
+    "shadow_trader": "04:32Z: pm_trail n=94626 WR 100% avg +0.39 total +36908 vs hard_max n=52633 WR 0% avg -0.95 total -50162 = TRAIL-OR-NOTHING; every gate cohort avg-negative = gates earning keep; trail_arm_timeout n=2315 WR 52.7% avg -0.13; WRONG-SIDE table EMPTY.",
+    "overall": "3/6 usable (contrarian, floor, shadow_trader) + 3 live log-shadows = 6 collectors producing signal. oscillator/wyckoff/rr dead as documented."
   },
   "drift_findings": [
     {
-      "finding": "static boost INERT (side-find carried MED-HIGH 10+ runs) — ROOT-CAUSED AND PROCESS-FIXED this run",
-      "detail": "_get_source_weight checks combo_weights.json FIRST; only 7/67 combo keys match static. Boosts/reverts written only to SIGNAL_SOURCE_WEIGHTS are no-ops for combo-covered sources. Measured live: rider 1.18 (static claims 1.5 = PHANTOM since 12-06), bb-squeeze 1.23 (static 1.3), warrior 0.5 (static 1.6), pump-chain 1.2 LIVE (pinned).",
-      "resolution": "auto_1hr_prompt 3c now REQUIRES a matching PINNED_COMBO_WEIGHTS entry on every boost/revert (the #348 mechanism); rider static comment marked PHANTOM so the revert clock skips it.",
-      "status": "fixed (process); side-find closes"
+      "finding": "chop-bleed >=92% has held 5+ consecutive reads with NO implemented remedy",
+      "code_state": "chop_bleed_kpi.py is measurement-only; no gate reads it (grep scripts/*.py = 0 hits); prearm-20m CEO-blocked; T20 cf numbers disagree across paths (#381)",
+      "impact": "7d LONG 75T -2.58, 100% of the bleed is never-armed entries",
+      "severity": "HIGH",
+      "action": "escalated in formal weekly; no new gate shipped this run (blanket LONG block would have killed 31/75 7d winners = fk 41% >> 20% bar)"
     },
     {
-      "finding": "watchdog steer-001 warrior-sr-confirm+ cold (14d 12T 25% -2.02)",
-      "detail": "Verified fresh: LONG all-time 39T 48.7% gross -2.01 / net -2.30; 30d 16T 31.3% -2.12; 14d 12T 25% -2.02; 7d 9T 22.2% -0.72. Wins capped +0.09 max (all trail, tiny); losses avg -0.22 incl. two 12-01 HIGH-vol -0.69/-0.65. SHORT side warrior-sr-confirm- 5T +0.27 untouched.",
-      "bars": "14d kill bar n>=15 FAIL (n=12); registered monitor monitor-warrior-chop-neverarmed (#365) threshold 14d n>=20 FAIL -> default NO CHANGE; all-time bar passes (39T sub-50 net<0).",
-      "decision": "NO SHIP this run — pre-registered monitor owns it to 12-24; CEO one-key WARRIOR_SR_CONFIRM_PLUS_ENABLED=False remains available (direction-scoped, SHORT unaffected). Impact if shipped: +2.28 net/30d recovered, 5 small winners (+0.27) blocked."
+      "finding": "watchdog prose prescribes 'no NEW longs while chop-bleed>=92% AND LONG arm<50%' but no code implements it",
+      "code_state": "absent from scripts/",
+      "impact": "prose-only safety rule, unenforced",
+      "severity": "MED",
+      "action": "recorded; would need rolling PG aggregate in compactor hot path = non-trivial build, and fk bar fails on a full-window block - needs a scoped design before any shadow"
     },
     {
-      "finding": "steer-002 chop protocol (15m SHORT_BIAS vs 4h LONG_BIAS disagree)",
-      "detail": "Report-only per steer; no fresh directional entries until a side sustains 15-30m with volume. Aligns with chop-bleed 93% and arm-gap."
+      "finding": "LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK covers ONLY bypass-admitted LONGs; normal confluence LONGs still fill in SHORT_BIAS",
+      "code_state": "by design (comment hermes_constants:3914-3917, explicit SCOPE note)",
+      "impact": "7d LONG:SHORT 5.8:1 in a dual-SHORT_BIAS tape",
+      "severity": "MED",
+      "action": "#378 already REJECTED-WITH-DATA a blanket extension (LONG|SHORT_BIAS token 30d +1.03) - do not re-propose"
+    },
+    {
+      "finding": "STATIC boost store inert (combo_weights precedence) - side-find root-caused #382",
+      "code_state": "SHIPPED #382: auto_1hr_prompt 3c pin-or-inert rule + PHANTOM marker at signal_compactor.py:470",
+      "impact": "verified PRESENT this run; rider PHANTOM comment live",
+      "severity": "CLOSED",
+      "action": "none"
     }
   ],
   "recurring_problems": [
     {
-      "problem": "ARM GAP owns the book (7d armed 33T +1.95 vs never 51T -4.44 gross; 14d ARMED-trail 106T +6.23 vs CHOP-hard_max 29T -4.03)",
-      "status": "levers in-flight: amplify-prearm-deadline-20m-shadow (deadline 12-14), T20 cf reconciliation (12-14 formal, own-conclusions), structure-flip early-exit (open), arm-addon-pyramid-shadow (open). NO new ship this run — prearm escalation stays withdrawn pending reconciliation."
+      "topic": "chop-never-armed LONG bleed",
+      "occurrences": "every run #377-#383 (7+)",
+      "status": "open, remedy CEO-blocked"
     },
     {
-      "problem": "chop-bleed >=92% for 5+ consecutive runs (#377-#381)",
-      "status": "symptom of arm gap; no separate lever"
+      "topic": "arm-gap owns the book",
+      "occurrences": "every run since #305",
+      "status": "open"
     },
     {
-      "problem": "fees 8.7x gross over 30d (fees 6.20 vs gross -0.71)",
-      "status": "fee-axis entries open: maker short-only pilot + long scoped fill walk (deadlines 12-15/12-19), feevictim rescore (open)"
+      "topic": "fees are a large share of the gross loss (30d fees 6.26 vs gross -1.00 = 626%)",
+      "occurrences": "#305/#310/#313/#366 etc",
+      "status": "maker/ALO SHORT-only pilot pending CEO"
+    },
+    {
+      "topic": "topic-index degraded in session_brain (4 zero-hit queries this run)",
+      "occurrences": "19+ runs",
+      "status": "standing repair owed"
     }
   ],
   "missing_implementations": [
     {
-      "item": "boost/revert writes to the pinned store",
-      "status": "SHIPPED THIS RUN (prompt 3c pin rule + PHANTOM markers)",
-      "prior_art": [
-        "self_learner.py:1095-1135 documents the trap with measurements (#229/#258/#348)",
-        "risk-budget decision 2026-10-21 (session brain) — weight ships historically landed in static only"
-      ]
+      "idea": "rolling arm-rate / chop-bleed circuit breaker on LONG entries",
+      "prior_art": "NO implementation found (grep 0 hits); prose prescription exists in watchdog deep_analysis since ~#366",
+      "blocker": "fk bar fails on full-window block; needs scoped design + shadow-first"
+    },
+    {
+      "idea": "one-row-per-netted-position guard in position_manager PeakReanchor",
+      "prior_art": "registered disposition pg-netted-position-double-count (reconciled today, excess +0.86)",
+      "blocker": "no hot-path edit while class is live (standing rule)"
     }
   ],
-  "creative_improvements": [
+  "formal_due_2026_12_14": [
     {
-      "date": "2026-12-13T20:56:26Z",
-      "idea": "Phantom-boost census: replay every SIGNAL_SOURCE_WEIGHTS boost/revert since the combo file took precedence (self_learner auto-tune era) and classify each as landed / phantom; re-land still-evidenced boosts as pins",
-      "rationale": "Measured today: 43/67 combo keys diverge from static; rider 1.5, bb-squeeze 1.3, warrior 1.6 all phantom. The boost lever has been partially dead for weeks — history may contain ships that never happened (and reverts that never happened).",
-      "expected_impact": "Restores integrity of the boost/boost-revert loop; surfaces any boost that should be re-pinned with fresh evidence",
-      "category": "systems integrity",
-      "status": "suggested",
-      "risk": "low",
-      "session_citation": [
-        "risk-budget decision",
-        "2026-10-21",
-        "Source Weight Changes (signal_compactor.py) Boost table — the pre-precedence era baseline"
-      ]
+      "item": "amplify-rider-extreme-clonehunt-preread-378",
+      "result": "CLOSED NO SHIP - bar (i) tok_n>=50 FAIL (max CONFLUENCE 39, dedup gate|token|dir|day, fresh 04:45Z). Bar (ii): CONFLUENCE flips, RR-ENGINE/SPIKE/BTC-CRASH same-sign positive = over-blocking noted for a future re-open, not a ship."
     },
     {
-      "date": "2026-12-13T20:56:26Z",
-      "idea": "Winner-size asymmetry watch: warrior LONG wins max +0.09 vs loss avg -0.22 — audit whether trail exits on small-cap/low-MFE entries cap winners structurally (profit-monster-trail fires but price never runs)",
-      "rationale": "14d ARMED-trail avg is +0.059/trade (6.23/106) while shadow pm_trail avg is +0.39 — live trail winners are an order of magnitude smaller than shadow's. Something caps live winners (size-reduce 0.25x explains part: 0.39*0.25≈0.10).",
-      "expected_impact": "If caps are structural (not just size-reduce), identify per-signal MFE ceilings for earlier/better exits",
-      "category": "exit quality",
-      "status": "suggested",
-      "risk": "low",
-      "note": "size-reduce 0.25x is the obvious confounder — verify before building"
+      "item": "amplify-weekly-why-not-2026-12-10",
+      "result": "CLOSED 0 NEW - full re-rank of all 8 n>=10 net>0 30d cells recorded in disposition (all claimed/forbidden/fee-bar/sub-bar). Flip-KPI 0 this week, stated."
+    },
+    {
+      "item": "pg-netted-position-double-count",
+      "result": "RECONCILED, SCOPE EXPANDED 3x - 3 BTC ai-trader-auto SHORT dup pairs in 30d, total excess +0.86 USDT (not +0.24). True 30d gross approx -1.86 vs reported -1.00. No open exposure; root-cause guard still owed by position_manager owner."
+    },
+    {
+      "item": "own-conclusions T20 cf reconciliation",
+      "result": "BLOCKED - subagent dispatch rejected by permission. Remains OWED; prearm lever stays frozen BOTH ways (default NO CHANGE = also the correct trading state)."
+    },
+    {
+      "item": "prearm-20m shadow deadline",
+      "result": "rides the T20 reconciliation; default NO CHANGE unchanged"
+    },
+    {
+      "item": "hotset-pin / arm-addon",
+      "result": "not brain_auditor-owned this run; carried in queue"
     }
   ],
-  "config_changes_applied": [
+  "candidates_measured_and_rejected": [
     {
-      "file": "automation/auto_1hr_prompt.md",
-      "change": "3c boost section: REQUIRE PINNED_COMBO_WEIGHTS entry on every boost/revert for combo-covered sources; skip PHANTOM boosts in revert clock; liveness verification one-liner",
-      "type": "process",
-      "behavior_change": "none immediate — future boosts/reverts become live (previously inert for 60/67 combo keys)"
+      "candidate": "block LONG rsi_14 in [70,75) (the NORMAL-vol gap between midband and ceiling)",
+      "evidence": "30d n=21 wr 33.3% net -0.43; 14d n=13 net -0.58; 7d n=5 net -0.45",
+      "bars": "split-half FLIP (+0.15 / -0.58) FAIL · fk 7/21=33.3% > 20% FAIL · confounded: pump-chain+ 6T + r2v2-long3 4T = 10/21 · n=21 marginal",
+      "prior_art": "hermes_constants:1334 explicitly records 'NOT 70: would block the positive 70-75 band'; session brain [risk-budget 2026-10-21] LONG sweet spot 55-65",
+      "verdict": "REJECTED-WITH-DATA"
     },
     {
-      "file": "scripts/signal_compactor.py",
-      "change": "btc-pump-rider+ static 1.5 comment marked PHANTOM (never pinned, live=1.18 verified 2026-12-13)",
-      "type": "comment",
-      "behavior_change": "none — comment only"
-    }
-  ],
-  "changes_from_last_run": [
-    {
-      "run": 380,
-      "change": "RIDER_HIGH_VOL_SHADOW=True + WOULD-BLOCK branch",
-      "verified": "constants:3103 + compactor:3624 present; 0 RIDER-HIGH-SHADOW lines = explained by vol LOW (branch healthy)",
-      "result": "working as designed"
+      "candidate": "LONG x btc_trend_quality=STRONG_DOWN shadow",
+      "evidence": "30d n=60 wr 51.7% net -0.73",
+      "bars": "split-half FLIP (-0.74 / +0.01) FAIL · fk 31/60=51.7% FAIL",
+      "prior_art": "no prior art found (session brain 4 hits, none about this gate)",
+      "verdict": "REJECTED-WITH-DATA"
     },
     {
-      "run": 380,
-      "change": "prearm-20m escalation WITHDRAWN",
-      "verified": "disposition recorded; default NO CHANGE stands pending 12-14 T20 reconciliation",
-      "result": "holding"
+      "candidate": "blanket LONG block in SHORT_BIAS",
+      "verdict": "ALREADY REJECTED #378 (LONG|SHORT_BIAS token 30d +1.03) - not re-proposed"
     },
     {
-      "run": 381,
-      "change": "0 config changes; closed pump-chain T-ack side-find; closed checkpoint btc-17403",
-      "verified": "kanban/CURRENT consistent; pump-chain+ still 0 trades since 12-08",
-      "result": "n/a — no changes to verify"
-    },
-    {
-      "run": 381,
-      "change": "contrarian join re-run (mandate)",
-      "verified": "re-ran this run 20:30:58Z unconditionally",
-      "result": "fresh"
+      "candidate": "BTC ema300_position LONG filter",
+      "verdict": "ALREADY REJECTED own-conclusions 2026-10-10 verdict - not re-proposed"
     }
   ],
   "kill_screen": {
-    "14d_sub50_n15": "pump-chain+ 44T 36.4% -0.83 (KILLED 12-08, executed) — only qualifier",
-    "30d_watch": "r2v2-long3 19T 31.6% -1.19 (n=1 short of bar, whole-signal kill eval queued 12-20)",
-    "warrior": "14d n=12 FAIL bar; all-time 39T passes; monitor #365 owns to 12-24; CEO one-key available"
+    "14d": "only pump-chain+ 42T 33.3% -0.89 (killed 2026-12-08, executed, zero traffic)",
+    "30d": "r2v2-long3 19T 31.6% -1.19 (n=1 short of n>=20 bar, whole-signal kill eval 12-20) · pump-chain+ 58T (already killed) · warrior-sr-confirm+ 16T 31.3% -2.01 (30d passes sub-50/net<0 but n=16 <20 minimum; 14d n=13 <15 bar; monitor owns to 12-24)",
+    "new": 0
   },
-  "amplify": {
-    "screen": "30d n>=10 net>0 cells: rider EXTREME LONG (VALIDATED, clonehunt open), atp NORMAL SHORT (CEO hold), jup NORMAL LONG (remeasure open 12-23), bb-squeeze HIGH LONG (watch open 12-16), jup HIGH LONG (net-of-fee -0.11 = fee-victim, covered), atr-trend- NORMAL SHORT (15T +0.41 gross but AVNT 88% concentration + last-2-weeks negative + 7d -0.11 = fails same-sign/concentration)",
-    "new_proposals": 0,
-    "why_not": "every n>=10 net>0 cell is claimed by an open disposition, CEO-held, fee-victim, or fails same-sign/concentration bars; type-(a) widen paths rejected/closed (#361 rider HIGH, #234 mult). Formal why-not owed 12-14 per #381/#363.",
-    "flip_kpi": "0 conversions this week; candidates due: maker pilot 12-15, prearm shadow adjudication 12-14"
-  },
-  "next_actions": [
-    "12-14 FORMAL WEEKLY: own-conclusions T20 cf reconciliation (blocks prearm both ways) + rider-clonehunt formal read (bar (i) FAIL expected, tok_n max 39<50) + prearm-20m shadow deadline + hotset-pin + arm-addon + pg-netted reconcile + why-not + amplify screen + flip-KPI",
-    "12-15: maker short-only pilot deadline + long scoped fill walk + feevictim",
-    "12-16: bb-squeeze HIGH LONG watch deadline",
-    "12-17: long-bias-above first read (owns BULL_TREND LONG bleed)",
-    "12-18: long-btc-trans-shadow read",
-    "12-19: capture-leaderboard giveback deadline + atr-trend+ normal long early deadline",
-    "12-20: r2v2 WHOLE-SIGNAL KILL eval + rider-high-vol enforce read",
-    "12-23: jup NORMAL LONG cell re-measure deadline",
-    "12-24: warrior monitor deadline (re-base unreachable 14d n>=20 bar; CEO one-key still optional)",
-    "STANDING: floor_admit verdict (edge zero — CEO), slippage BUILD #1, session_brain topic-index repair (19th), win_capture join producer, pg-netted double-count bug"
+  "creative_improvements": [
+    {
+      "date": "2026-12-14T04:57:58Z",
+      "idea": "SHORT-side over-block release study: BTC-CHOP-GATE / SHORT-BB-DEAD-ZONE2 / PUMP-CHAIN-SHORT-HIGH are blocking SHORTs that would have won",
+      "rationale": "gate_shadow 30d, direction-signed fwd_4h (positive = blocked short would have won), dedup gate|token|day: BTC-CHOP-GATE 516 tok avg +0.329 halves +0.235/+0.429 SAME+ · PUMP-CHAIN-SHORT-HIGH 466 tok +0.336 +0.317/+0.359 SAME+ · SHORT-BB-DEAD-ZONE2 397 tok +0.217 +0.150/+0.276 SAME+ · HOT-SET 49 tok +0.470 SAME+ · CONFLUENCE-GATE-BLOCK 574 tok +0.134 SAME+ (CEO-protected, reference only). System is 5.8:1 LONG:SHORT against a dual-SHORT_BIAS BELOW-EMA300 tape while SHORT arm-rate (66.7%) beats LONG (36.0%) - the paying direction is starved. Session brain [exit asymmetry 2026-10-31, 44d old]: SHORT-CONTINUUM filter is the single blocker for all SHORT signals.",
+      "expected_impact": "unknown until candle-walk; gate_shadow fwd windows overlap (documented) so tok_n overstates independence - a counterfactual walk on 1m candles with pnl_usdt units guard is mandatory before any shadow ships",
+      "category": "entry sniper / offense",
+      "status": "suggested",
+      "risk": "medium - BTC-CHOP-GATE and CONFLUENCE are safety/protected, only SHORT-BB-DEAD-ZONE2 and PUMP-CHAIN-SHORT-HIGH are plausible first targets",
+      "prior_art": "session brain 1 relevant hit (old, 44d); no implementation found"
+    }
   ],
-  "notes": "Session lock ABSENT at run start. CEO_PROTECTED untouched. size-reduce 0.25x file truth. 0 pending checkpoints. 0 new Tracebacks (3 in pipeline.log are 12-12 pending_order_monitor, rc=0 since). Wrong-side refutation: recovery_replay 48h n=13 = 2 never-adverse / 7 recovered / 4 NEVER; 14d selfcheck PASS (101 losers: 6/79/16 = 15.8% structural never-recover); standing refutations #61 p=0.116 + #84 t=-0.04 = 174th consecutive no-refutation."
+  "config_changes_applied": [],
+  "changes_from_last_run": [
+    {
+      "run": "#382",
+      "change": "auto_1hr_prompt 3c pin-or-inert rule",
+      "verified": "PRESENT (PINNED_COMBO_WEIGHTS refs at lines 160/198)"
+    },
+    {
+      "run": "#382",
+      "change": "rider static weight marked PHANTOM",
+      "verified": "PRESENT (signal_compactor.py:470)"
+    },
+    {
+      "run": "#380",
+      "change": "RIDER_HIGH_VOL_SHADOW=True + WOULD-BLOCK branch",
+      "verified": "PRESENT (constants:3103, compactor:3624) AND NOW FIRING - 40 lines, latest 02:57Z WLD; #382's '0 lines' was LOW-vol, HIGH vol arrived"
+    },
+    {
+      "run": "#381",
+      "change": "T20 reproducibility fail routed to own-conclusions",
+      "verified": "STILL OWED - dispatch blocked this run"
+    },
+    {
+      "run": "#377-#382",
+      "change": "chop-bleed escalate gate",
+      "verified": "STILL BREACHED 95.3% - no remedy shipped"
+    },
+    {
+      "run": "#365",
+      "change": "monitor-warrior-chop-neverarmed",
+      "verified": "OPEN, deadline 12-24, 14d n=13 <20 threshold - correctly not yet actuable"
+    }
+  ],
+  "next_actions": [
+    "12-14 formal weekly remainder: hotset-pin, arm-addon (why-not + amplify screen + flip-KPI DONE this run; T20 own-conclusions BLOCKED - needs permission retry)",
+    "12-15 long-mix-recheck (CEO owns) + feevictim + maker short-only pilot deadline + long maker scoped walk + ugb-bypass-hole",
+    "12-16 bb-squeeze HIGH LONG watch deadline",
+    "12-17 long-bias-above FIRST READ (owns BULL_TREND LONG bleed)",
+    "12-19 capture-leaderboard giveback + atr-trend+ normal long early",
+    "12-20 r2v2 WHOLE-SIGNAL KILL + rider-high-vol enforce read",
+    "12-23 jup NORMAL LONG re-measure",
+    "12-24 warrior monitor re-base (14d n>=20 bar)",
+    "STANDING: floor_admit verdict (edge zero, CEO) · slippage BUILD #1 · session_brain topic-index repair · pg-netted one-row guard (position_manager owner, excess +0.86 quantified) · SHORT over-block candle-walk (creative #383)"
+  ],
+  "ceo_owed": [
+    "prearm-20m / PREARM_LOCK_ENFORCE - NO CHANGE, T20 reconciliation first (blocked this run)",
+    "floor_admit verdict (READY-FAIL, edge zero)",
+    "warrior LONG one-key disable (optional; monitor to 12-24)",
+    "maker/ALO SHORT-only pilot sign-off",
+    "static boost pin policy already shipped #382 - verify hourly stops burning revert clock on phantom boosts"
+  ]
 }

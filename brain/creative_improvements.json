@@ -14280,5 +14280,16 @@
     "category": "ops hygiene",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-14T04:58:12Z",
+    "idea": "SHORT-side over-block release study — BTC-CHOP-GATE / SHORT-BB-DEAD-ZONE2 / PUMP-CHAIN-SHORT-HIGH are blocking SHORTs that would have won",
+    "rationale": "gate_shadow 30d, direction-signed fwd_4h (positive = blocked short would have won), dedup gate|token|direction|UTC-day: BTC-CHOP-GATE 516 tok avg +0.329 halves +0.235/+0.429 SAME+ · PUMP-CHAIN-SHORT-HIGH 466 tok +0.336 +0.317/+0.359 SAME+ · SHORT-BB-DEAD-ZONE2 397 tok +0.217 +0.150/+0.276 SAME+ · HOT-SET 49 tok +0.470 SAME+. System runs 5.8:1 LONG:SHORT against a dual-SHORT_BIAS BELOW-EMA300 tape while SHORT arm-rate 66.7% beats LONG 36.0% — the paying direction is starved. Prior art: session brain [exit asymmetry 2026-10-31] (44d old, labeled old) 'SHORT-CONTINUUM filter is the single blocker for all SHORT signals'.",
+    "expected_impact": "unknown until candle-walk; gate_shadow fwd windows overlap (documented in gate_shadow.py) so tok_n overstates independence — 1m-candle counterfactual with pnl_usdt units guard is mandatory before any shadow ships",
+    "category": "entry sniper / offense",
+    "status": "suggested",
+    "risk": "medium — BTC-CHOP-GATE and CONFLUENCE are safety/protected; first targets = SHORT-BB-DEAD-ZONE2, PUMP-CHAIN-SHORT-HIGH",
+    "prior_art": "1 relevant session-brain hit (old); 0 implementations found",
+    "run": "brain_auditor #383"
   }
 ]
