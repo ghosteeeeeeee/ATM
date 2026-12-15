@@ -14385,5 +14385,23 @@
     "category": "methodology",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-15T16:51:07Z",
+    "idea": "DEAD-SIGNAL CONTAMINATION CHECK validated a 2nd time — promote from #387 habit to a standing pre-ship gate: every cell/bucket proposal must report net WITH and WITHOUT signals killed in the last 14d",
+    "rationale": "LONG|STRONG_LONG (btc_trend_bias>=0.7) 30d 138T -1.55 / 27.4% WR looked like a shippable 'do not buy into strong bullish BTC' gate. pump-chain+ alone = 26T -1.54 = 100% of the bleed; ex-pump-chain the cell is 112T -0.01 = FLAT. Trap #2 after mfe-giveback (11/17 dead), ugb (26->9), atp (11->9), pc+ (n=58 pre-kill) — all caught by the same check.",
+    "expected_impact": "prevents shipping a direction gate with zero future samples",
+    "category": "methodology",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-15T16:51:07Z",
+    "idea": "Make ARM-RATE the primary input to watchdog portfolio_health (report-only recommendation, no code this run)",
+    "rationale": "arm rate is the only variable that predicts PnL in EVERY bucket cut we tried — direction, regime, btc_trend_bias, signal. Book-wide 30d armed 268T +18.40 vs unarmed 227T -20.91; within-cell 30d LONG|STRONG_LONG armed 82T +4.42 vs unarmed 56T -5.97. Yet portfolio_health reads 'good' while 7d net is -2.63 and 7d arm rate is 48.2%.",
+    "expected_impact": "health flips to degraded while arm rate <70%, so chop-bleed breaches surface without waiting for the hourly auto_1hr line",
+    "category": "observability",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

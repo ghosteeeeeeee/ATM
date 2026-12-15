@@ -6344,5 +6344,16 @@
     "rationale": "#386 creative #3; the guard proved itself live on 17426+17428 (06:20Z) and that pair still double-counted +0.03 at 09:32Z — detection without a reader is inert",
     "impact": "zero trading behavior (prompt/reporting only); CEO now sees netted-double-count catches within 1h",
     "bug_hunter": "PASS-WITH-NOTES (MEDIUM: no state anchor for \"since the last read\" -> FIXED by the signature dedupe rule; 4 NITs, 3 taken)"
+  },
+  {
+    "timestamp": "2026-12-15T16:51:07Z",
+    "agent": "brain_auditor",
+    "change": "shadow_disposition: closed amplify-bbsqueeze-high-long-cell-watch NO-SHIP early (due 12-16) — n=18<20, 30d net +0.15<+0.25, split-half sign-flip; 3/4 limbs fail",
+    "type": "audit",
+    "file": "data/shadow_disposition.json",
+    "before": "open, deadline 2026-12-16",
+    "after": "closed NO-SHIP, default honored, do-not-repropose note written",
+    "rationale": "bar cannot be met; serving early clears the 12-16 queue and prevents a stale open amplify",
+    "impact": "zero trading behavior; 22 open dispositions remain"
   }
 ]

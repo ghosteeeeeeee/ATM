@@ -4216,7 +4216,7 @@
       "id": "amplify-bbsqueeze-high-long-cell-watch",
       "kind": "amplify",
       "stream": "bb-squeeze+ | HIGH vol LONG winner-cell watch — 30d 16T 43.8% net +0.32, 7d +0.33 / 14d +0.36 same-sign, 14 tokens, arm 56.3% avg MFE 0.898; split-half older -0.04 / newer +0.36 = edge is recent",
-      "status": "open",
+      "status": "closed",
       "started": "2026-12-09",
       "deadline": "2026-12-16T00:00:00Z",
       "owner": "brain_auditor #362",
@@ -4224,7 +4224,11 @@
       "threshold": "VALIDATE to WINNER_CELLS_VALIDATED only if: n>=20 closed 30d AND 30d net>=+0.25 AND split-half SAME-SIGN (both halves >0) AND 7d/14d/30d all positive. Else CLOSE no-ship at deadline. Units: pnl_usdt. Default NO-SHIP.",
       "evidence": "PG 2026-12-09: n=16 wr=43.8% net=+0.32 net7=+0.33 net14=+0.36 tokens=14 arm=56.3% avg_mfe=0.898; weekly -0.10/+0.14/-0.05/+0.29/+0.04 (last 2 positive); split-half older=-0.04 newer=+0.36 (SIGN FLIP — reason this is a watch, not a validate). 14d cell traffic: LONG HIGH 8T +0.36, LONG NORMAL 5T +0.03. Signal live (last fill 2026-12-09 14:57Z).",
       "prior_art": "session brain: no prior bb-squeeze HIGH LONG cell proposal found (2 queries, generic hits only); monitor-bbsqueeze-long-after-reband (12-19) owns the overall-LONG reband question, NOT this HIGH-scoped cell; WINNER_CELLS_VALIDATED does not contain bb-squeeze+ (NORMAL LONG dropped #312).",
-      "why_new": "Only unclaimed n>=10 net>=+0.25 30d winner cell on the board this run (7 cells: rider claimed/clonehunt, jup NORMAL LONG claimed x2, ai-trader-pending NORMAL SHORT n7=0 dead, jup HIGH/normal SHORT below +0.25 bar)."
+      "why_new": "Only unclaimed n>=10 net>=+0.25 30d winner cell on the board this run (7 cells: rider claimed/clonehunt, jup NORMAL LONG claimed x2, ai-trader-pending NORMAL SHORT n7=0 dead, jup HIGH/normal SHORT below +0.25 bar).",
+      "closed_at": "2026-12-15T16:43:58Z",
+      "closed_by": "brain_auditor #388 (early, due 2026-12-16)",
+      "result": "NO-SHIP — 3 of 4 validate limbs FAIL: (i) n=18 <20 FAIL · (ii) 30d net +0.15 < +0.25 FAIL · (iii) split-half older -0.12 / newer +0.27 SIGN-FLIP FAIL · (iv) 7d/14d/30d +0.06/+0.27/+0.15 all positive PASS. All-time 72T net -0.71 = entire edge is a 30d window. Default NO-SHIP honored. Do NOT re-propose without n>=20 AND net>=+0.25 AND same-sign halves.",
+      "measurement_final": "PG 2026-12-15T16:45Z: 30d n=18 gross +0.35 fees +0.20 net +0.15 wr 50.0%; 14d 10T net +0.27; 7d 4T net +0.06; split-half older(15d) 8T -0.12 / newer 10T +0.27; weekly -0.04/-0.08/+0.24/+0.13/-0.10."
     },
     {
       "id": "amplify-weekly-why-not-2026-12-10",
@@ -4607,6 +4611,6 @@
       "first_read": "2026-12-15 #387 (see evidence field) — status stays open until the 12-22 read"
     }
   ],
-  "updated_at": "2026-12-15T13:03:30Z",
-  "updated_by": "brain_auditor #387"
+  "updated_at": "2026-12-15T16:43:58Z",
+  "updated_by": "brain_auditor #388"
 }
