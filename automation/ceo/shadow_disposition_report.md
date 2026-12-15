@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-15T16:43:58.445729+00:00
-registry: 204 entries (open=22)
+# Shadow disposition report — 2026-12-15T20:46:16.038214+00:00
+registry: 205 entries (open=23)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -213,3 +213,4 @@ registry: 204 entries (open=22)
 - DONE amplify-why-not-2026-12-14: ? (?)
 - DONE postkill-kill-batch-2026-12-14: SHIPPED (2026-12-14)
 - OPEN kill-vacuum-kpi: deadline=2026-12-22T00:00:00Z | (no parseable source)
+- OPEN shadow-confirmation-entry-deferral: deadline=? | (no parseable source)

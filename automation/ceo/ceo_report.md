@@ -2721,3 +2721,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 10T -0.17 60.0% | 7d 83T -1.95 43.4%
 ### Findings: clean — PnL question (15%14=1): both windows negative, cause = never-armed chop cohort (7d armed +2.46 vs unarmed -4.15 per CURRENT.md #388); 1 due≤24h item (`pg-netted-position-double-count`, due 12-16, no-action-if-silent honored); error alerts = routine SHORT_BIAS gate blocks + 10x signal-rollback loop (exec-policy refusals, analytics-safe)
 ### Recommendation: investigate the 10x mark_signal_executed-failed/rollback retry loop in the weekly run — it may be masking real entry attempts under SHORT_BIAS
+
+## CEO Status — 20261215T224614Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 13T -0.17 53.8% | 7d 84T -1.68 44.0%
+### Findings: clean — no tracebacks; alerts are momentum/block/rollback noise only; 1 item due ≤24h (pg-netted double-count, 12-16, owner-assigned, no action today); rotating Q "coin_tracker scores updating?" = YES, agg_scores max age 8s (113 rows fresh)
+### Recommendation: none

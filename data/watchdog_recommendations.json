@@ -1,41 +1,20 @@
 {
-  "timestamp": "2026-12-15T20:16:26.397983+00:00",
-  "steers": [
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: BTC + ETH",
-      "detail": "Both opened within 10 minutes. Correlation risk.",
-      "auto_executable": false,
-      "id": "steer-001"
-    },
-    {
-      "severity": "info",
-      "category": "regime",
-      "title": "BTC timeframes disagree \u2014 chop protocol",
-      "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
-      "auto_executable": false,
-      "id": "steer-002"
-    }
-  ],
+  "timestamp": "2026-12-15T22:46:27.588566+00:00",
+  "steers": [],
   "portfolio_health": "good",
   "regime": {
-    "btc_15m": "LONG_BIAS",
-    "btc_4h": "SHORT_BIAS",
-    "continuum": "AT",
-    "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "btc_15m": "NEUTRAL",
+    "btc_4h": "LONG_BIAS",
+    "continuum": "BELOW",
+    "volatility": "NORMAL",
+    "zscore_tier": "STRONG_NEG",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
-    "volume_regime": "LOW",
-    "linreg_alignment": 0.5,
+    "acceleration_state": "NEGATIVE",
+    "volume_regime": "NORMAL",
+    "linreg_alignment": 0.75,
     "wyckoff_phase": "UNKNOWN",
     "market_phase": "RECOVERY",
     "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 2,
-  "deep_analysis": "```\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\nTRADE WATCHDOG \u2014 WARNING\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nOpen Trades: 2 (2 long, 0 short)\nUnrealized PnL: -0.04 USDT\nRegime: SPLIT (15m LONG_BIAS vs 4h SHORT_BIAS) | Volatility: LOW\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udfe1 [warning] BTC #17437 + ETH #17438 both LONG, opened <10min apart \u2014 correlated cluster. Exit condition: if 15m aggregate holds SHORT_BIAS 2+ dumps (15-30m) OR 1m closes below EMA300 (45320) for 15-30m, exit both. Re-test next cycle.\n\ud83d\udfe1 [warning] Chop-bleed KPI 7d = 99.1% dollar share (42 losers, 3 NULL mfe) vs 84.1% baseline \u2014 \u226592% breach. Nearly all loss = entries that never armed. Fix class = entry-quality filters (brain-auditor), NOT exit tweaks.\n\ud83d\udfe2 [info] BTC 15m flips/24h = 26 (hits p95 unstable threshold); aggregate = 14 (normal). Direction states survive ~1h \u2014 no snapshot-directional conviction.\n\ud83d\udfe2 [info] Dead-signal check: warrior-sr-confirm+ (killed 12-14), r2v2-long3 (killed 12-14), pump-chain+, volume-buildup-, ai-trader-auto-hedge (0 trades/7d) \u2014 all stale windows, NO action. ZERO live signals with both 7d+14d net \u22640. No disable recommendations.\n\ud83d\udfe2 [info] Enforced checks N/A: no trade up 2%+ (no BE due), none up 5%+ (no trail due), none open 8h+.\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nAll 4 losses in 24h never reached +0.40% MFE \u2014 all chop entries, zero trail-family losses. BTC lost BOTH directions in 7h (short -12.3% pnl_pct, longs -5.2%/-4.4%) \u2014 the winning side on BTC today was no-trade until trail confirmation; chop took the money, not direction. POL LONG @ meta_rsi 48.6 into STRONG_DOWN tape \u2014 winning side was short/no-trade. No RSI pathology (48.6/51.2/37.3/66.0) \u2014 no RSI steer warranted. Auto-trader itself: MANAGE_ONLY, score long=10/short=0, regime CHOP \u2014 system agrees: no fresh directional risk.\n\n\u2500\u2500 AI Trader Pick \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nPICK (watchlist only \u2014 AI_TRADER_ENABLED=False, will NOT execute): SOL LONG conf=72 @ 56.09, RSI 58.1, precheck PASS all gates.\n\n\u2500\u2500 Recommendations \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n1. Hold both open longs with the stated exit condition (15m SHORT_BIAS sustained OR 1m below EMA300 15-30m) \u2014 do not add correlated longs while 4h says SHORT_BIAS.\n2. Route the 99.1% 7d chop-bleed breach to brain-auditor as entry-quality work \u2014 entry gates, not exits.\n3. No signal disables this cycle \u2014 every losing family is already killed or has 0 trades/7d.\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n```\n",
-  "regime_context": "Split tape, name-your-source: alt aggregate LONG_BIAS (44L/2S/80N, regime_5m 20:15Z), btc_15m LONG_BIAS, btc_4h SHORT_BIAS, continuum AT EMA300 (1m, 262min duration, LEAN_BULL), trend_quality STRONG_DOWN, market_phase RECOVERY, volatility LOW, volume LOW, velocity SLOW, acceleration POSITIVE. BTC flips/24h=26 (p95 = unstable threshold hit); aggregate flips/24h=14 (normal). Auto-trader scores long=10 short=0, regime CHOP, decision MANAGE_ONLY \u2014 system itself is not taking fresh directional risk. For our 2 open LONGs: aligned with 15m/1m recovery leg, misaligned with 4h SHORT_BIAS and STRONG_DOWN trend quality \u2014 that conflict is why they are flat, and why the exit condition above matters more than any profit target.",
-  "pattern_alerts": "VERIFIED (PostgreSQL, run this cycle):\n\n1) CHOP-BLEED KPI (dollar share, sum_loss mfe<0.40 / sum_all_loss): 7d 99.1% (42 losers, 3 NULL mfe) / 14d 90.2% (101 losers, 3 NULL). Baseline 84.1/85.6. 7d is >=92% breach: nearly ALL gross loss comes from entries that never reached trail-arm. Same-day arm rate companion: 63.6% (7 of 11 today armed \u2014 state reading only, not a forecast). Action class = ENTRY QUALITY filters (brain-auditor), NOT exit tweaks. Route: entry gates, not UGB-PT/trail distance.\n\n2) Dead-signal check performed BEFORE flagging (all re-report = NO action):\n- warrior-sr-confirm+ : WARRIOR_SR_CONFIRM_PLUS_ENABLED=False, KILLED 2026-12-14. 7d 9T -$0.59 all pre-kill. Already killed \u2014 stale window, NO action.\n- r2v2-long3 : added to kill/block list 2026-12-14 (hermes_constants:545). Last close 2026-12-10. Already killed \u2014 stale window, NO action.\n- pump-chain+ 14d -$1.01 but 0 trades in 7d -> pre-kill rows, NO action.\n- volume-buildup- 14d -$0.51 but 0 trades in 7d -> NO action.\n- ai-trader-auto-hedge 14d -$0.11 but 0 trades in 7d -> NO action.\nAfter filtering: ZERO live signals with both 7d and 14d net <=0 and live 7d traffic. No disable recommendations this cycle. jup_yolo_mirrored 7d +0.08 (22T 63.6%) is green.\n\n3) BTC both-sides whipsaw (last 48h, verified): BTC lost LONG -5.17%/-4.38%/-4.11% and SHORT -12.27% pnl_pct inside 7h \u2014 the winning side on BTC today was NO TRADE until trail confirmation; chop, not direction, took the money. Consistent with 99.1% chop-bleed reading.\n\n4) meta_rsi quality on 24h losses: 48.6 / 51.2 / 37.3 / 66.0 \u2014 no oversold-short or overbought-long RSI pathology; entries sat mid-to-upper band and lost anyway. Do NOT build an RSI steer off this (DRIFT-E: entry_rsi_14 unusable; meta_rsi shown).",
-  "agent_timestamp": "2026-12-15T20:21:03.028328+00:00"
+  "open_count": 0
 }
