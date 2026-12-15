@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-15T06:35:10.718036+00:00",
+  "timestamp": "2026-12-15T06:46:13.711889+00:00",
   "steers": [
     {
       "severity": "urgent",
@@ -16,6 +16,21 @@
       "detail": "13 trades, 15.4% WR, -2.16 USDT in last 14 days.",
       "auto_executable": false,
       "id": "steer-002"
+    },
+    {
+      "severity": "info",
+      "category": "profit_lock",
+      "title": "Move BTC stop to breakeven \u2014 up 2.3%",
+      "detail": "Trade is +2.3%. Lock breakeven at 44864.6000.",
+      "trade_id": 17426,
+      "action": {
+        "type": "move_stop",
+        "symbol": "BTC",
+        "direction": "short",
+        "new_stop": 44864.6
+      },
+      "auto_executable": true,
+      "id": "steer-003"
     }
   ],
   "portfolio_health": "critical",
@@ -23,11 +38,11 @@
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "BELOW",
-    "volatility": "LOW",
+    "volatility": "NORMAL",
     "zscore_tier": "STRONG_NEG",
-    "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
-    "volume_regime": "LOW",
+    "velocity_state": "FALLING",
+    "acceleration_state": "NEGATIVE",
+    "volume_regime": "NORMAL",
     "linreg_alignment": 1.0,
     "wyckoff_phase": "MARKDOWN",
     "market_phase": "RECOVERY",

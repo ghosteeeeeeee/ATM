@@ -9004,3 +9004,9 @@
 
 ## Error Alerts — 2026-12-15 06:35 UTC
 - **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   [TS] [shadow_signals_runner] TOK: N recorded, N skipped, N empty, N filtered, N errors`
+
+## Error Alerts — 2026-12-15 06:46 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+TOK+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-15 07:01 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
