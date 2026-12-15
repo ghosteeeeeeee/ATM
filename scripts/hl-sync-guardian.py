@@ -1825,9 +1825,20 @@ def sync_pnl_from_hype(prices):
             WHERE status='open' AND exchange='Hyperliquid'
             AND (signal IS NULL OR signal NOT LIKE '%-hedge')
         """)
+        _open_rows = cur.fetchall()
+        # Stacked ladder rungs share ONE netted HL position — split its uPnL
+        # by notional share, else every row carries the full value and
+        # Portfolio's SUM(open pnl_usdt) double-counts.
+        cur.execute("""
+            SELECT token, COALESCE(SUM(amount_usdt),0) FROM trades
+            WHERE status='open' AND exchange='Hyperliquid'
+            AND (signal IS NULL OR signal NOT LIKE '%-hedge')
+            GROUP BY token
+        """)
+        _amt_tot = {t: float(s or 0) for t, s in cur.fetchall()}
 
         updated = 0
-        for row in cur.fetchall():
+        for row in _open_rows:
             trade_id, token, amount, lev, entry, direction, _sig_str, _sig_meta = row
             # T1 EXACT MIRROR: rotation + guardian cut-loser are OUR exits —
             # the pro's exit (check_trader_exits) or the catastrophic floor
@@ -1839,10 +1850,12 @@ def sync_pnl_from_hype(prices):
                 _t1_xm = False  # fail-safe: old behavior
             if token in hl_pos:
                 pos_data = hl_pos[token]
-                # FIX (2026-06-13): Defensive float extraction for unrealizedPnl.
-                # HL can return numeric strings, NaN, or malformed values that crash
-                # float() or cause "float - str" arithmetic errors downstream.
-                _raw_upnl = pos_data.get('unrealizedPnl', 0)
+                # FIX (2026-12-15): snake_case FIRST — get_open_hype_positions_curl()
+                # (and hype_cache, which stores its output) normalize to
+                # entry_px/unrealized_pnl; reading camelCase here silently
+                # zeroed pnl_usdt on every open trade. camelCase kept as fallback.
+                _raw_upnl = pos_data.get('unrealized_pnl',
+                                         pos_data.get('unrealizedPnl', 0))
                 try:
                     unrealized_pnl = float(_raw_upnl) if _raw_upnl is not None else 0.0
                     if math.isnan(unrealized_pnl):
@@ -1852,14 +1865,16 @@ def sync_pnl_from_hype(prices):
                 # Safe float extraction for currentPrice AND entryPrice.
                 # HL can return NaN, null, or non-numeric strings which crash float().
                 # Guard both values before any arithmetic.
-                _raw_ep = pos_data.get('entryPrice')
+                _raw_ep = pos_data.get('entry_px',
+                                       pos_data.get('entryPrice'))
                 try:
                     entry_price_hl = float(_raw_ep) if _raw_ep is not None else float(entry)
                     if math.isnan(entry_price_hl) or entry_price_hl <= 0:
                         entry_price_hl = float(entry)
                 except (TypeError, ValueError):
                     entry_price_hl = float(entry)
-                _raw_cp = pos_data.get('currentPrice')
+                _raw_cp = pos_data.get('current_price',
+                                       pos_data.get('currentPrice'))
                 try:
                     curr_price_hl = float(_raw_cp) if _raw_cp is not None else float(prices.get(token, entry) or entry)
                     if math.isnan(curr_price_hl) or curr_price_hl <= 0:
@@ -1872,7 +1887,9 @@ def sync_pnl_from_hype(prices):
                 # the entire update when pnl was zero, leaving current_price stale.
                 # We use unrealized_pnl for pnl_usdt (HL's authoritative USDT value)
                 # and compute_live_pnl for pnl_pct (unleveraged, entry-based %).
-                pnl_usdt = round(unrealized_pnl, 4)  # HL unrealized PnL in USDT
+                _tot = _amt_tot.get(token, 0.0)
+                _share = (float(amount or 0) / _tot) if _tot > 0 else 1.0
+                pnl_usdt = round(unrealized_pnl * _share, 4)  # per-rung share of HL uPnL
                 # Defensive: ensure prices are float before arithmetic
                 entry_price_hl = float(entry_price_hl)
                 curr_price_hl = float(curr_price_hl)

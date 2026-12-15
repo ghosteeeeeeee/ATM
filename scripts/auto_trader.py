@@ -1210,7 +1210,11 @@ def _ladder_keeper(decision, summary):
             # ITM guard + F-6 reach guard: the derived rung must itself
             # be within reach (else every cycle would duplicate it)
             if price < trig <= reach_hi:
-                sl = round(sh1h - 0.60 * atr15)
+                # Anchor SL to the POST-clamp trigger: _band_clamp can pull
+                # trig below sh1h−0.6·ATR15, inverting the shape (validator
+                # then rejects the rung every cycle — 1797288407). Unclamped
+                # trig = sh1h+60 → identical value to the old formula.
+                sl = round(trig - 60 - 0.60 * atr15)
                 # ponytail: TP gap fixed at arm time (3·ATR1h then, never
                 # moved — F-2): top up by hand if ATR1h outgrows ~3.5×
                 tp = round(trig + 3.0 * atr1)
