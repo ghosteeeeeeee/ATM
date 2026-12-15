@@ -9001,3 +9001,6 @@
 
 ## Error Alerts — 2026-12-15 06:13 UTC
 - **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-15 06:35 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   [TS] [shadow_signals_runner] TOK: N recorded, N skipped, N empty, N filtered, N errors`
