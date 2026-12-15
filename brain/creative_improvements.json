@@ -14403,5 +14403,25 @@
     "category": "observability",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-15T20:46:15Z",
+    "run": "#389",
+    "idea": "Confirmation-entry deferral shadow (defer/skip until +0.25% confirmation within 15m)",
+    "rationale": "Armed 97.1% WR vs unarmed 9.1% (7d); 4/4 24h losers never moved in favor; POL never rose post-entry. Entry-time observable targeting never-armed bleed. No systematic prior art.",
+    "expected_impact": "If bars pass: convert -4.12/7d unarmed bleed class; bars pre-registered in disposition shadow-confirmation-entry-deferral (due 12-22)",
+    "category": "entry sniper",
+    "status": "proposed",
+    "risk": "medium"
+  },
+  {
+    "date": "2026-12-15T20:46:15Z",
+    "run": "#389",
+    "idea": "CARRY: arm-rate as primary watchdog portfolio_health input",
+    "rationale": "portfolio_health still 'good' at 7d -2.63 / arm 48.2%; arm rate only consistent predictor across bucket cuts",
+    "expected_impact": "earlier CEO attention during chop bleed",
+    "category": "observability",
+    "status": "carried",
+    "risk": "none"
   }
 ]

@@ -4609,6 +4609,14 @@
       "evidence": "FIRST READ 12-15 #387: pump-chain+ kill 20261208T143846Z -> next 7d refill CONFIRMED (r2v2-long3 -$0.74, warrior-sr-confirm+ -$0.72, btc-pump-rider+ -$0.63, jup_yolo_mirrored -$0.81 all <= -$0.50; total refill -$2.90 vs post-kill book). warrior+r2v2 kills 20261214T171942Z -> only ~19h elapsed, 0 refill measured = TOO EARLY, not a pass. Count = 1 of 3 consecutive.",
       "notes": "CEO's own diagnosis named the mechanism ('bleeder re-assignment ... ~-$1.7 of post-kill -$2.35'). If this hits 3 consecutive, the fix moves to arm-rate/chop (the stall stack) rather than more kills.",
       "first_read": "2026-12-15 #387 (see evidence field) — status stays open until the 12-22 read"
+    },
+    {
+      "id": "shadow-confirmation-entry-deferral",
+      "kind": "shadow",
+      "status": "open",
+      "due": "2026-12-22T00:00:00Z",
+      "created_by": "brain_auditor #389",
+      "desc": "PROPOSED BUILD (no producer yet): confirmation-entry deferral shadow. Log-only counterfactual: for each signal, record whether price reached +0.25% (LONG) / -0.25% (SHORT) vs signal price within 15m; if yes, hypothetical entry at trigger (else skip), join to trade outcomes on pnl_usdt basis. Motivation: 7d armed 34T 97.1% +2.45 vs unarmed 44T 9.1% -4.12, never-armed = 99.8% of 7d gross loss; 4/4 24h losers never moved in favor post-entry. PRE-REGISTERED BARS (all four must pass to ship): (i) confirmed-cohort arm rate >= immediate cohort +15pp; (ii) net-of-fee counterfactual (pnl_usdt units, fee $0.0185/trade) >= actual by >= +$1.00 over n>=50; (iii) split-half same sign; (iv) confirmed-winners lost <= 20%. KILL: n<50 at deadline OR confirmed WR <= immediate WR. Prior art: none systematic (manual pending-order practice exists; BTC-tape entry gates REJECT verdict 2026-10-10)."
     }
   ],
   "updated_at": "2026-12-15T16:43:58Z",

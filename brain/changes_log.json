@@ -6355,5 +6355,16 @@
     "after": "closed NO-SHIP, default honored, do-not-repropose note written",
     "rationale": "bar cannot be met; serving early clears the 12-16 queue and prevents a stale open amplify",
     "impact": "zero trading behavior; 22 open dispositions remain"
+  },
+  {
+    "timestamp": "2026-12-15T20:46:15Z",
+    "agent": "brain_auditor",
+    "change": "Registered disposition shadow-confirmation-entry-deferral (kind=shadow, due 12-22, 4 pre-registered bars); re-ran contrarian + floor_admit outcome joins (mandate refresh)",
+    "type": "data",
+    "file": "data/shadow_disposition.json",
+    "before": "no confirmation-entry entry",
+    "after": "open disposition with kill/ship bars",
+    "rationale": "chop-bleed steer: entry-quality work — no gate cleared pre-ship bar, so ship a shadow with pre-registered bars instead of a blind gate",
+    "impact": "0 trading config changes; shadow collector build-or-kill due 12-22"
   }
 ]
