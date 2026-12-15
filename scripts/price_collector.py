@@ -31,7 +31,13 @@ from candles_lock import acquire as _candles_lock_acquire, release as _candles_l
 # the old union definition silently gated every legal entry on 40 one-sided
 # coins (15-98d stale; PENDLE traded today on a 98d-old row). Per-side
 # blacklists stay enforced at compactor/decider block level, not by price feed.
-SKIP_TOKENS = (SHORT_BLACKLIST & LONG_BLACKLIST) - BROAD_MARKET_TOKENS
+# HYPE exempt 2026-12-15: both-sides blacklisted 2026-11-03 (T directive) BUT the jup_yolo mirror
+# keeps emitting display-only HYPE signals -> signals.html showed Price/RSI/MACD as '--' for every HYPE
+# row (price_history/latest_prices writes stopped exactly on the blacklist date: HYPE stuck at 83.48/Nov-3
+# while all other 113 signal tokens rendered). Root-caused: SKIP_TOKENS dropped its feed. Extend the PENDLE
+# one-sided principle (:931) — a coin WITH live signal flow keeps its price feed even when both-sides
+# blacklisted (tradability and display are different concerns). Revert = remove the - {'HYPE'} term.
+SKIP_TOKENS = (SHORT_BLACKLIST & LONG_BLACKLIST) - BROAD_MARKET_TOKENS - {'HYPE'}
 
 STATIC = STATIC_DB
 init_db()  # Ensure tables exist
@@ -931,6 +937,9 @@ if __name__ == '__main__':
         assert 'PENDLE' not in SKIP_TOKENS, 'one-sided coin must keep price feed'
         assert 'SUI' in SHORT_BLACKLIST and 'SUI' in LONG_BLACKLIST and 'SUI' in SKIP_TOKENS
         assert 'BTC' not in SKIP_TOKENS
+        # HYPE: both-sides blacklisted yet keeps its feed (signal-flow principle, 2026-12-15)
+        assert 'HYPE' in SHORT_BLACKLIST and 'HYPE' in LONG_BLACKLIST
+        assert 'HYPE' not in SKIP_TOKENS, 'signal-flow coin must keep price feed'
         print(f'selfcheck PASS (skip={len(SKIP_TOKENS)})')
         sys.exit(0)
     main()
