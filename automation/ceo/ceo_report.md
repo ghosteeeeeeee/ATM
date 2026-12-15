@@ -2709,3 +2709,15 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 8T -0.16 62.5% | 7d 82T -1.59 46.3%
 ### Findings: Worst signal 7d (rotating Q: 15%14=1): r2v2-long3 LONG 7T -0.70 14.3% and warrior-sr-confirm+ LONG 9T -0.59 22.2% — both already pre-registered (r2v2 whole-signal kill eval 12-20; warrior monitor), no new kill candidate. NEW alert: strategy_optimizer sqlite3.OperationalError "unable to open database file" 6x at 09:46Z (rc=fail, 3 steps failed). Disk 79% OK. 7 control-tower items due today, all with "if silent" defaults.
 ### Recommendation: investigate strategy_optimizer DB path/permissions (recurring 6x); no trade/param action.
+
+## CEO Status — 20261215T144613Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 9T -0.29 55.6% | 7d 83T -1.69 45.8%
+### Findings: 7d bleed = r2v2-long3 (-0.70, 14.3% WR, monitor due 12-20) + warrior-sr-confirm+ (-0.59, monitor 12-17), both already on watch — no new kill-screen rows. Alerts are known repeats + BTC-level gates blocking (working). Rotation Q (accum phase): scores fresh, 95/113 coins labeled accumulation — top fresh setups HYPER/BANANA/TRX/ARB/FIL; near-universal label = Wyckoff phase low-separation.
+### Recommendation: none — pending monitors own the bleed; consider a Wyckoff-phase threshold sanity check in the weekly deep run.
+
+## CEO Status — 20261215T184614Z
+### Health: pipeline=active guardian=active open_pos=1 (#17433 BTC SHORT @44813, bracketed, unrealized ~-0.03)
+### Numbers: 24h 10T -0.17 60.0% | 7d 83T -1.95 43.4%
+### Findings: clean — PnL question (15%14=1): both windows negative, cause = never-armed chop cohort (7d armed +2.46 vs unarmed -4.15 per CURRENT.md #388); 1 due≤24h item (`pg-netted-position-double-count`, due 12-16, no-action-if-silent honored); error alerts = routine SHORT_BIAS gate blocks + 10x signal-rollback loop (exec-policy refusals, analytics-safe)
+### Recommendation: investigate the 10x mark_signal_executed-failed/rollback retry loop in the weekly run — it may be masking real entry attempts under SHORT_BIAS

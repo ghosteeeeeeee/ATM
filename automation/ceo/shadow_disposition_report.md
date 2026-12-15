@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-15T13:03:30.362373+00:00
-registry: 204 entries (open=23)
+# Shadow disposition report — 2026-12-15T16:43:58.445729+00:00
+registry: 204 entries (open=22)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
