@@ -141,8 +141,16 @@ def run(prices_dict=None):
             # the >=3-touch gate applies to SPAWNED generations only (the
             # auto-detected lines); the bootstraps are the CEO's lines by
             # dictation — their breaks are real events
-            if g.get('parent') and (entry.get('touches') or 0) < 3:
-                continue
+            if g.get('parent'):
+                # finding 2: count only the POST-break touches when the fit
+                # carries them (a fresh pair's extended window includes the
+                # previous generation's structure — gen26 must not arm on
+                # pre-break swings)
+                _gate = entry.get('touches_post')
+                if _gate is None:
+                    _gate = entry.get('touches') or 0
+                if _gate < 3:
+                    continue
             mp = entry.get('method_primary')
             fits = []
             for f in (entry.get(mp), entry.get('touch'), entry.get('ols'),

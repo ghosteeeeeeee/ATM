@@ -255,6 +255,11 @@ def fit_deep2(pts, side='low'):
 
 
 def fit_touch(pts, atr15, side='high'):
+    # O(n^3) scan: cap the input (the audit measured n=1013 -> 167s per
+    # side on the test's bootstrap; a long-window active pair would too) —
+    # past 150 swings the swing-pair draw adds nothing over two_point
+    if len(pts) > 150:
+        return None
     """The chartist line: the swing-pair whose extended line carries the MOST
     swings within ±TOUCH_BAND_ATR·ATR15, gated by the own-conclusions r1
     PIERCE rule — a line price keeps crossing is not a line: swings on the
@@ -623,14 +628,26 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
         # (The earlier primary-scoping protected against touch-max churn —
         # moot now the lines are FROZEN at fit time.)
         fit_end = end_ts + WIGGLE_BARS * TF_MIN.get(tf, 15) * 60
-    # the minimum fit window (BOTH branches): the 5/5 pivots need 11 bars —
-    # a window truncated by an early close (the red's bottom ran on ~7
-    # bars) OR a FRESH pair younger than the pivot confirmation (gen26 had
-    # 9 bars: no pivots, 'no-data', no rails at all) extends its START back
-    # so the fit has data, instead of 'no-data' / a line floating in air
+    # the minimum fit window (BOTH branches), LOOPED until the data exists:
+    # the 5/5 pivots need 11 bars and the ±2-bar legacy needs 2 swings — a
+    # fixed 22-bar window still yielded gen26.bottom 1 low / 0 pivots
+    # ('no-data' flicker -> the signal silently stops break-checking that
+    # side). Step the START back until both vocabularies have data (capped
+    # at 8 steps) — a window truncated by an early close OR a FRESH pair
+    # younger than the pivot confirmation both extend instead of vanishing.
     min_bars = 2 * (AUTO_PIVOT_LEFT + AUTO_PIVOT_RIGHT + 1)
-    if (fit_end - t0) < min_bars * TF_MIN.get(tf, 15) * 60:
-        t0 = fit_end - min_bars * TF_MIN.get(tf, 15) * 60
+    for _step in range(8):
+        if (fit_end - t0) < min_bars * TF_MIN.get(tf, 15) * 60:
+            t0 = fit_end - min_bars * TF_MIN.get(tf, 15) * 60
+        try:
+            _hi, _lo, _prows = pivots_tf(tf, t0, fit_end)
+            _n_sw = len(swings_tf(tf, t0, fit_end)[0])
+            _n_pv = len(_hi if side == 'top' else _lo)
+        except Exception:
+            break
+        if _n_sw >= 2 and _n_pv >= AUTO_MIN_TOUCHES:
+            break
+        t0 -= min_bars * TF_MIN.get(tf, 15) * 60
     vocab = w.get('vocab') or 'swing2'
     if vocab == 'zigzag':
         # +4h of zigzag confirmation space, trimmed back to the window
@@ -667,12 +684,15 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
             # direction — a possibly pine-invalid legacy rail must not slip
             # through because a read failed
             _pivot_sparse = False
+        auto_expired = False
         if auto:
-            entry['auto'] = auto     # the candidate stays (the signal's fits
-                                     # loop skips it once past its projection)
+            entry['auto'] = auto     # kept for the record; the signal's
+                                     # fits loop selects by method_primary,
+                                     # so an expired auto is never iterated
             auto_live = (not auto.get('last_touch')
                          or auto['last_touch'] + PROJECT_BARS * TF_MIN.get(tf, 15) * 60
                          >= fit_end)
+            auto_expired = not auto_live
             if auto_live:
                 entry['method_primary'] = 'auto'
                 entry['line_now'] = line_value(
@@ -691,7 +711,7 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
             # the macro's 1h window: only 2) — the legacy swing-based fit is
             # a legitimate rail here (keep the entry's ols/touch/two_point)
             pass
-        elif side == 'bottom':
+        elif side == 'bottom' and (auto is None or auto_expired):
             # the scan ran and found no rail: no line at all (the channel's
             # other rail cannot be invented)
             for k in ('ols', 'touch', 'two_point'):
@@ -727,6 +747,33 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
         entry['closed_at'] = g['end']
         entry['gap_pts'] = None
         entry['price_now'] = None
+    # finding 2: the maturity gate must count only the POST-break touches —
+    # a fresh pair's window was extended back (finding 1) and would
+    # otherwise include the PREVIOUS generation's swings (gen26 anchored at
+    # 07:30 for an 08:30 break): a spawned pair could arm on the old
+    # trend's structure for its first <=22 bars
+    since = _parse_ts(w.get('t0')) if w.get('t0') else None
+    if since and entry.get('touches') is not None:
+        try:
+            _fit_for_gate = (entry['auto']
+                             if entry.get('method_primary') == 'auto'
+                             else entry.get(entry.get('method_primary')))
+            if _fit_for_gate and _fit_for_gate.get('a') is not None:
+                _a = _fit_for_gate['a']
+                _b = _fit_for_gate['b']
+                _t0f = _fit_for_gate['t0']
+                if entry.get('method_primary') == 'auto':
+                    _pool = [(t, v) for _, t, v in
+                             (piv_hi if side == 'top' else piv_lo) if t >= since]
+                    _tol = (atr or 0) * AUTO_TOL_MULT
+                else:
+                    _pool = [(t, v) for t, v in pts if t >= since]
+                    _tol = (atr or 0) * TOUCH_BAND_ATR
+                entry['touches_post'] = sum(
+                    1 for t, v in _pool
+                    if abs(v - (_a + _b * ((t - _t0f) / 3600.0))) <= _tol)
+        except Exception:
+            entry.pop('touches_post', None)
     return entry
 
 
@@ -1018,6 +1065,13 @@ def live_knits(now_ts=None):
             out['generations'].append(entry)
     except Exception as e:      # fail-open: the dashboard shows what it can
         out['_error'] = str(e)
+    # every fit carries last_touch (the newest swing): the signal's
+    # projection skip and the chart's draw cap both test it — 'ols'/'touch'
+    # had none, so an expired side sat on an uncapped line drawn to the
+    # chart's right edge (bug-hunter finding 3b)
+    for _k, _v in list(out.items()):
+        if isinstance(_v, dict) and 'a' in _v and 'last_touch' not in _v and pts:
+            _v['last_touch'] = pts[-1][0]
     return out
 
 

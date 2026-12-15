@@ -9034,3 +9034,9 @@
 
 ## Error Alerts — 2026-12-15 11:00 UTC
 - **[WARN]** (freq_deviation_shadow): `warrior-sr-confirm+`: FREQ DEVIATION UNDER source=warrior-sr-confirm+ baseline=0.039/h current=0.000/h ratio=0.00 n_base=13 n_cur=0
+
+## Error Alerts — 2026-12-15 11:46 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   strategy_optimizer: TOK in N.2s (rc=N)`
+
+## Error Alerts — 2026-12-15 12:00 UTC
+- **[WARN]** (freq_deviation_shadow): `ai-trader-auto`: FREQ DEVIATION OVER source=ai-trader-auto baseline=0.045/h current=0.125/h ratio=2.80 n_base=15 n_cur=3
