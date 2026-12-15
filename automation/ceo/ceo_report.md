@@ -2667,3 +2667,21 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 17T -0.25 29.4% | 7d 88T -2.15 42.0%
 ### Findings: 2 overdue control-tower items due TODAY — `hotset-pin-approved-shadow` (CEO) and `pg-netted-position-double-count`; disk 89% WARN recurring; rotating Q (accumulation coins): scores fresh 15:40Z, 86 accumulation-phase coins led by FOGO/SUPER/YGG/WLFI (composite 63-67).
 ### Recommendation: Clear the two due-today control-tower items in the 12-14 formal weekly; disk cleanup below 85%.
+
+## CEO Status — 20261214T193926Z
+### Health: pipeline=inactive(oneshot-timer, last run exit 0 19:39Z, next 19:40Z = healthy) guardian=active open_pos=0
+### Numbers: 24h 14T -0.46 14.3% | 7d 87T -2.22 41.4%
+### Findings: PnL question (rotating) — 7d loss is stop-family bleed (hard_max_loss 16T -1.66, atr_sl 13T -1.50, all 0% WR = loss-only exits by construction, not a signal-quality finding); disk 89% used (WARN, >=85%); pg-netted-double-count decision DUE TODAY (default: no code change)
+### Recommendation: disk cleanup before it hits 90%; pg-netted fix waits for open-position close per its own bar
+
+## CEO Status — 20261214T233926Z
+### Health: pipeline=ok(timer, exit 0, next 23:40) guardian=active open_pos=2
+### Numbers: 24h 11T -0.44 18.2% | 7d 83T -2.07 42.2%
+### Findings: 24h bleed = LONG never-armed chop (hard_max_loss 4x -0.38 + atr_sl 2x -0.22) vs 3 trail winners +0.17 — same armed-gap pattern, not a new anomaly; disk 89% WARN recurring (health_monitor)
+### Recommendation: disk hygiene pass on logs/data (89%, repeated WARNs) — no trade/param action
+
+## CEO Status — 20261215T033926Z
+### Health: pipeline=ok (timer fired 03:39Z, exit 0; inactive=normal between runs) guardian=active open_pos=1
+### Numbers: 24h 6T -0.13 50.0% | 7d 80T -1.87 43.8%
+### Findings: Worst signal 7d (rotating Q): r2v2-long3 7T -0.70 14.3% — already under monitor-r2v2 due 12-20 whole-signal kill eval, no new action; disk 89% (WARN threshold) recurring in error_alerts.
+### Recommendation: Check disk growth before it trips 90%; 7 due≤24h decision items in control tower (owners: CEO/auditor) — no overdue reds.

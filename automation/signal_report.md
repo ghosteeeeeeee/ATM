@@ -1,9 +1,9 @@
 # Signal Performance Report
-**Generated:** 2026-12-14 13:44 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-15 01:44 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,297 | **WR:** 51.8% | **PnL:** -136.62%
-- **Date range:** 2026-07-29 → 2026-12-14
+- **Total trades (all time):** 4,301 | **WR:** 51.8% | **PnL:** -137.60%
+- **Date range:** 2026-07-29 → 2026-12-15
 
 ---
 
@@ -21,9 +21,7 @@ None found.
 
 ## MARGINAL (30-50% WR)
 
-| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
-|--------|-----|-------|--------|---------|--------|------|
-| bb-squeeze+ | LONG | 3 | 33.3% | -0.77 | ENABLED | Needs more data |
+None found.
 
 ---
 
@@ -41,7 +39,6 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] bb-squeeze+ LONG** — WR=33.3%, PnL=-0.77% over 3 trades. Monitor next cycle.
 
 ---
 
@@ -53,6 +50,9 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-14 | bf225ad | bug-hunter round: FIX-FIRST findings all resolved — (1) SHIP... |
+| 2026-12-14 | 0500926 | trendline: the MACRO pair (the CEO: 'the bigger tf trends se... |
+| 2026-12-14 | 31435f4 | logs: hourly analysis 2026-12-14 14:57 UTC — no config chang... |
 | 2026-12-13 | 32ce258 | brain_auditor #380: withdraw prearm-20m escalation (hindsigh... |
 | 2026-12-11 | bb58899 | logs: hourly analysis 2026-12-11 14:58 — storm packet (windo... |
 | 2026-12-11 | c6cb19e | trendline: the active-refit / closed-freeze split (the CEO: ... |
@@ -60,8 +60,5 @@ None found. Top performers are already enabled.
 | 2026-12-10 | cfa782b | automation: hourly analysis 2026-12-10 10:58 — no config cha... |
 | 2026-12-09 | f901d6f | trendline: the own-conclusions r1 recipe applied — the pierc... |
 | 2026-12-09 | 6d41510 | trendline module in SHADOW: the peak/bottom knit (OLS + the ... |
-| 2026-12-08 | 30dff5c | ai-trader-chop: BTC chop-bounce signal (the 4-tap internal-b... |
-| 2026-12-08 | e1eea82 | logs: hourly analysis 2026-12-08 16:58 — no config change, c... |
-| 2026-12-08 | 595304f | scripts+automation: pump-chain+ KILL EXECUTED + maker short-... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*
