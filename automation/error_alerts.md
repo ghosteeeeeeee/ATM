@@ -8995,3 +8995,9 @@
 
 ## Error Alerts — 2026-12-15 04:58 UTC
 - **[WARN]** (health_monitor): `disk`: disk 89% used (>= 85%)
+
+## Error Alerts — 2026-12-15 05:58 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [TS] [TOK] pending order btc-auto-ladder-N: momentum confirm data missing — fill deferred (TOK-safe)`
+
+## Error Alerts — 2026-12-15 06:13 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)

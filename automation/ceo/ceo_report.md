@@ -2685,3 +2685,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 6T -0.13 50.0% | 7d 80T -1.87 43.8%
 ### Findings: Worst signal 7d (rotating Q): r2v2-long3 7T -0.70 14.3% — already under monitor-r2v2 due 12-20 whole-signal kill eval, no new action; disk 89% (WARN threshold) recurring in error_alerts.
 ### Recommendation: Check disk growth before it trips 90%; 7 due≤24h decision items in control tower (owners: CEO/auditor) — no overdue reds.
+
+## CEO Status — 20261215T055807Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 6T -0.13 50.0% | 7d 79T -1.67 44.3%
+### Findings: clean (both services active; alerts only disk 89% + known TOK momentum/deferred-fill warns). Worst-signal read (rotating Q): r2v2-long3 LONG 7T -0.70 14.3% and warrior-sr-confirm+ LONG 9T -0.59 22.2% — both already under pre-registered monitors (12-20 whole-signal kill, 12-24 warrior); no new kill candidate. Control tower has 7 items due ≤24h, all with "if silent" defaults owned by brain_auditor/CEO.
+### Recommendation: disk at 89% — schedule a log/DB cleanup before it trips the 90% alert.
