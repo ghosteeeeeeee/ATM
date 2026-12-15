@@ -9020,3 +9020,17 @@
 - **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🏷️ signal N marked TOK (executed=N, no trade opened) — analytics-safe terminal state`
 - **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: CC TOK — signal TOK rolled back (prevents retry loop)`
 - **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): CC TOK — TOK bypass blocked in SHORT_BIAS (LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK_ENABLED)`
+
+## Error Alerts — 2026-12-15 09:46 UTC
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   strategy_optimizer: TOK in N.1s (rc=N)`
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TOK strategy_optimizer: sqlite3.OperationalError: unable to open database file`
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS WARNING: N steps failed: strategy_optimizer`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   strategy_optimizer: TOK in N.2s (rc=N)`
+
+## Error Alerts — 2026-12-15 10:46 UTC
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: TOK TOK — signal TOK rolled back (prevents retry loop)`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): TOK TOK — TOK bypass blocked in SHORT_BIAS (LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK_ENABLED)`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: TOK bypass blocked in SHORT_BIAS (LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK_ENABLED)`
+
+## Error Alerts — 2026-12-15 11:00 UTC
+- **[WARN]** (freq_deviation_shadow): `warrior-sr-confirm+`: FREQ DEVIATION UNDER source=warrior-sr-confirm+ baseline=0.039/h current=0.000/h ratio=0.00 n_base=13 n_cur=0

@@ -623,13 +623,14 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
         # (The earlier primary-scoping protected against touch-max churn —
         # moot now the lines are FROZEN at fit time.)
         fit_end = end_ts + WIGGLE_BARS * TF_MIN.get(tf, 15) * 60
-        # the minimum fit window: the 5/5 pivots need 11 bars — a window
-        # truncated by an early close (the red's bottom ran on ~7 bars)
-        # extends its START back so the fit has data, instead of the legacy
-        # fallback drawing a line floating in air
-        min_bars = 2 * (AUTO_PIVOT_LEFT + AUTO_PIVOT_RIGHT + 1)
-        if (fit_end - t0) < min_bars * TF_MIN.get(tf, 15) * 60:
-            t0 = fit_end - min_bars * TF_MIN.get(tf, 15) * 60
+    # the minimum fit window (BOTH branches): the 5/5 pivots need 11 bars —
+    # a window truncated by an early close (the red's bottom ran on ~7
+    # bars) OR a FRESH pair younger than the pivot confirmation (gen26 had
+    # 9 bars: no pivots, 'no-data', no rails at all) extends its START back
+    # so the fit has data, instead of 'no-data' / a line floating in air
+    min_bars = 2 * (AUTO_PIVOT_LEFT + AUTO_PIVOT_RIGHT + 1)
+    if (fit_end - t0) < min_bars * TF_MIN.get(tf, 15) * 60:
+        t0 = fit_end - min_bars * TF_MIN.get(tf, 15) * 60
     vocab = w.get('vocab') or 'swing2'
     if vocab == 'zigzag':
         # +4h of zigzag confirmation space, trimmed back to the window
@@ -667,13 +668,24 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
             # through because a read failed
             _pivot_sparse = False
         if auto:
-            entry['auto'] = auto
-            entry['method_primary'] = 'auto'
-            entry['line_now'] = line_value(
-                auto, (end_ts if g.get('end') and not t1 else now_ts))
-            entry['slope_pts_h'] = auto['b']
-            entry['touches'] = auto['touches']
-            entry['pierces'] = auto.get('pierces')
+            entry['auto'] = auto     # the candidate stays (the signal's fits
+                                     # loop skips it once past its projection)
+            auto_live = (not auto.get('last_touch')
+                         or auto['last_touch'] + PROJECT_BARS * TF_MIN.get(tf, 15) * 60
+                         >= fit_end)
+            if auto_live:
+                entry['method_primary'] = 'auto'
+                entry['line_now'] = line_value(
+                    auto, (end_ts if g.get('end') and not t1 else now_ts))
+                entry['slope_pts_h'] = auto['b']
+                entry['touches'] = auto['touches']
+                entry['pierces'] = auto.get('pierces')
+            # else: the auto EXPIRED (its last touch is more than
+            # PROJECT_BARS before the window's end) — the legacy primary
+            # (the config's, e.g. the max->last two_point) carries the side:
+            # for a falling top that is the descending line through the
+            # extremes, not the flat early-cluster fit that died with the
+            # price
         elif side == 'bottom' and auto is None and _pivot_sparse:
             # the scan could not even START (fewer than 3 confirmed pivots —
             # the macro's 1h window: only 2) — the legacy swing-based fit is

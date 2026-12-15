@@ -2703,3 +2703,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 6T -0.22 50.0% | 7d 80T -1.65 45.0%
 ### Findings: Worst signal 7d (rotating Q: 15%14=1): r2v2-long3 LONG 7T -0.70 14.3% and warrior-sr-confirm+ LONG 9T -0.59 22.2% — both already killed/monitored (r2v2 blacklist + monitor 12-20; warrior disabled 12-14, monitor 12-17), no new kill candidate. Alerts: disk 85-89% WARN recurring + known TOK deferred-fill/shadow-runner warns. 7 control-tower items due ≤24h, all with "if silent" defaults.
 ### Recommendation: disk hygiene pass before 90% trip; no trade/param action.
+
+## CEO Status — 20261215T104613Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 8T -0.16 62.5% | 7d 82T -1.59 46.3%
+### Findings: Worst signal 7d (rotating Q: 15%14=1): r2v2-long3 LONG 7T -0.70 14.3% and warrior-sr-confirm+ LONG 9T -0.59 22.2% — both already pre-registered (r2v2 whole-signal kill eval 12-20; warrior monitor), no new kill candidate. NEW alert: strategy_optimizer sqlite3.OperationalError "unable to open database file" 6x at 09:46Z (rc=fail, 3 steps failed). Disk 79% OK. 7 control-tower items due today, all with "if silent" defaults.
+### Recommendation: investigate strategy_optimizer DB path/permissions (recurring 6x); no trade/param action.
