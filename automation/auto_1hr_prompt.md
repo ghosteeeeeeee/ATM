@@ -246,6 +246,30 @@ frequency watch, the per-signal WR/PnL tables, the arm-rate split, or any
 emitters by #385) — if that frozenset grows, mirror it here. Treat such rows
 as bookkeeping noise: report the count once if >0, never as a signal candidate.
 
+**[PG-NETTED] DOUBLE-COUNT WATCH (brain_auditor #387 — completes #386 creative #3).**
+`position_manager.py` logs `[PG-NETTED] <TOKEN> <DIR> N open PG rows (ids ...) share ONE HL
+position` when PeakReanchor is about to stamp `hl_entry`/`hl_unrealized` onto every row of a
+same-coin ladder — the mechanism that double-books pnl. **Detection is live and proven (it
+caught 17426+17428 on 2026-12-15 06:20Z, which then closed double-counting +0.03), so the
+hourly read is the only thing that surfaces it.** Every run:
+```bash
+grep -a "PG-NETTED" /root/.hermes/logs/pipeline.log | tail -5
+```
+**DEDUPE RULE (mandatory — `logs/pipeline.log` keeps ~200 persistent lines for one pair until
+rotation, so "since the last read" is NOT self-deciding):** the unit of reporting is the
+`(token, ids)` **signature**, not the line. Report a signature **at most once, ever**:
+1. Extract every distinct signature from the grep output (e.g. `BTC SHORT 17426,17428`).
+2. Search `automation/ceo/ceo_kanban.md` for that signature (grep the ids).
+3. Not found → report **once** to the kanban with the token, ids, row count and the stamp being
+   applied, plus the line timestamp of the **newest** matching line; link
+   `data/shadow_disposition.json` `pg-netted-position-double-count` (accounting fix deadline **12-16**).
+4. Already mentioned in the kanban → **say nothing**, even if new lines for the same signature
+   keep appearing. Only a signature whose ids do NOT appear anywhere in the kanban is new.
+- Never treat it as a signal, never add it to a WR/PnL or 0%-WR table (same class as
+  `guardian_orphan`), never "fix" it here — the accounting fix is a money-path change owned
+  by that disposition.
+- No *new signature* → say nothing (do not pad the report with a zero, do not re-report a known pair).
+
 **DO NOT blanket-kill (`SIGNAL_ENABLED = False` is banned without CEO approval).** Mandatory regime-based kill policy:
 1. Query regime performance first:
 ```sql

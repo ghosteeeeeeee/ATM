@@ -6332,5 +6332,17 @@
     "after": "explicit exclusion block added under the 0%-WR rule, pointing at the code-level frozenset #385 created",
     "rationale": "#385 fixed both trade_watchdog steer emitters but auto_1hr is a third emitter; completing the fix at the missed site",
     "impact": "a non-signal HL-sync marker stops being reported as a cold-signal candidate; zero trading behavior"
+  },
+  {
+    "timestamp": "2026-12-15T12:51:27Z",
+    "agent": "brain_auditor",
+    "change": "auto_1hr prompt: added [PG-NETTED] double-count watch rule (grep pipeline.log, report-once to kanban, never treat as signal, accounting fix stays owned by disposition)",
+    "type": "config",
+    "file": "automation/auto_1hr_prompt.md",
+    "before": "no PG-NETTED mention — the #386 guard logged 198 lines nobody read hourly",
+    "after": "standing rule pointing at logs/pipeline.log + shadow_disposition pg-netted-position-double-count, deadline 12-16; + signature-level DEDUPE RULE (report each (token,ids) signature at most once, ever — decided by grepping the ids in ceo_kanban.md), added after bug_hunter PASS-WITH-NOTES MEDIUM",
+    "rationale": "#386 creative #3; the guard proved itself live on 17426+17428 (06:20Z) and that pair still double-counted +0.03 at 09:32Z — detection without a reader is inert",
+    "impact": "zero trading behavior (prompt/reporting only); CEO now sees netted-double-count catches within 1h",
+    "bug_hunter": "PASS-WITH-NOTES (MEDIUM: no state anchor for \"since the last read\" -> FIXED by the signature dedupe rule; 4 NITs, 3 taken)"
   }
 ]

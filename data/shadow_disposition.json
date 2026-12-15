@@ -456,7 +456,7 @@
       "id": "linreg-fade-storm-admission-shadow",
       "stream": "linreg-fade- SHORT storm-admission counterfactual — [LINREG-FADE-STORM-SHADOW] lines at the short-rsi-hard-floor approval site (scripts/signal_compactor.py, logs/pipeline.log)",
       "kind": "shadow",
-      "status": "open",
+      "status": "done",
       "started": "2026-11-08",
       "deadline": "2026-12-15T00:00:00Z",
       "owner": "CEO",
@@ -465,12 +465,14 @@
       "evidence": "CEO 20261108T230547Z Q3: the waiver is single-type confluence scope and CANNOT rescue linreg-fade- (it died at a DIFFERENT blocker = the floor); 16.6:1 floor-pass-vs-rescue math; BANANA floor logic holds; this is the real storm-short spring for the 489-block class",
       "notes": "log-only shadow; floor stays 45 for everyone else; waiver's RSI>=35 clause being corrected to >=45 to remove the dead-text contradiction | COUNTING RULE (review 2026-11-09): rows with rsi<35 are knife-dead (BANANA, global) — their line says 'can NEVER admit', exclude them from the n>=20 bar; [35,45) = hard-floor-stage admission only (soft-floor/1m knife downstream not evaluated by the shadow). | DEADLINE READ 2026-11-12 #250: EXTEND to 12-01, n=3/20 countable.",
       "revert": "LINREG_FADE_STORM_SHADOW = False (kills lines only; floor unchanged)",
-      "disposition": "EXTEND 2026-12-15 (brain_auditor #325 deadline read): DATA-STARVED not refuted. Countable token-days (rsi in [35,45), knife rsi<35 excluded, token-day dedup) = 5 (HYPE 11-20, IO/MERL/MON/NXPC 11-21) vs bar 20; 0 lines in current pipeline.log, 0 storms since 11-21 (calm tape). ~2.5 countable/storm => n=20 needs ~8 storms = structurally storm-clock-bound (creative #325: reframe bar to storm-counted or close if still <10 by 12-15). Floor 45 unchanged; default stay blocked.",
+      "disposition": "CLOSED — DATA-STARVED at the entry's own close-trigger (<10 countable by 12-15); floor 45 unchanged, default 'stay blocked' stands. Countable token-days cumulative = 7 vs bar 20 and vs the 12-01 #325 close-trigger of 10: prior 5 (HYPE 11-20, IO/MERL/MON/NXPC 11-21) + 2 new in the current log rotation (IO 12-14 rsi 35.56, HYPE 12-14 rsi 39.93; IO's two lines are the same token-day = 1). Current pipeline.log has 9 raw [LINREG-FADE-STORM-SHADOW] lines of which 6 are knife-dead (rsi<35, excluded by the 11-09 counting rule) = 3 raw / 2 token-days. The shadow IS alive (fires in storms, 9 lines 12-14) — this is storm-clock starvation, not a dead collector, so the close is on N not on mechanism. Mechanism verdict therefore stays NOT-REFUTED; the floor-45 admission question can be re-opened only with a fresh entry and a storm-counted bar (CEO owns any bar reframe), not by extending this one. Prior-art note: amplify-linregfade-volgate-admit already closed NO-SHIP 12-01 with a +8h cf of -$4.18 on the approval-kill population = the NORMAL-vol admission side is separately dead; do not re-propose either side without new data.",
       "evidence_note_320": {
         "type": "collector sweep",
         "note": "[LINREG-FADE-STORM-SHADOW] ZERO in current pipeline.log rotation (since 11-27) but present in all 3 archives (7/25/11 per window) — storm-conditional emitter, consistent with calm tape; re-check at the 12-01 read, do not assume dead."
       },
-      "updated": "2026-12-01T00:45:00Z"
+      "updated": "2026-12-01T00:45:00Z",
+      "disposition_at": "2026-12-15T12:49:32Z",
+      "disposition_by": "brain_auditor #387"
     },
     {
       "id": "storm-readiness-packet",
@@ -1262,7 +1264,7 @@
       "id": "amplify-ugb-bypass-hole",
       "stream": "UGB-PT enforce skip for PROFIT_MONSTER_BYPASS_SIGNALS (position_manager.py `_is_bypassed`, commit c384a2d5 2026-10-31) — the list conflates 'another engine trails it' (pump-chain -> pump_exit) with 'nobody trails it' (hl_copy_trader)",
       "kind": "amplify",
-      "status": "open",
+      "status": "done",
       "created": "2026-11-05T00:45:00Z",
       "deadline": "2026-12-15T00:00:00Z",
       "owner": "brain_auditor weekly AMPLIFY run #222",
@@ -1270,7 +1272,10 @@
       "evidence": "Audit #222. Real hole, mechanism proven: hl_copy_trader XPL #16731 MFE=3.68% trail=FALSE exit=hard_max_loss pg_pnl_pct=-2.90 (peakTrail@0.45%=+3.21%); FARTCOIN #16739 MFE=3.64% -> -3.71 (CF +3.17%). Both 17h holds. UGB-PT [SHADOW] would-fire lines DO log these (PONS #16754 repeated) but the ENFORCE branch skips because `_is_bypassed` is True for hl_copy_trader -> no PM trail (bypass by design) AND no UGB-PT (skipped) = zero giveback protection. 30d measured cohort (bypassed families, mfe>=0.40, stop-family exit): n=8 actual -0.43 vs counterfactual peak-0.45 +1.10 = delta +1.53 GROSS (hl_copy_trader 6T +1.15, r2-trend-long4 1T +0.34). Units guard: cf = amount_usdt * (mfe_pct - 0.45)/100, pnl_usdt vs pnl_usdt only, never vs stored pnl_pct.",
       "threshold": "SHIP only if DISTINCT trade ids >=20 in the widened cohort AND cf net delta >= +$0.15/30d AND killed-winners = 0 AND 7d/14d/30d same sign. Units guard mandatory (pnl_usdt vs pnl_usdt; raw price-move vs stored pnl_pct = #193 landmine).",
       "default_action": "NO SHIP — keep the 2026-10-31 bypass skip; monitor only",
-      "notes": "POPULATION CAP: all PROFIT_MONSTER_BYPASS families combined = 26 closed trades/30d, of which 15 reached arm and 8 stopped out. n=20 may be unreachable by 2026-12-15 unless r2-trend-long*/hzscore/confluence volume rises. If deadline hits with n<20, disposition = NO SHIP with the population cap recorded (do NOT lower the bar). Fix spec if it ever ships: split the skip into an 'alternate trail exists' sub-list (pump-catcher*, pump-chain via pump_exit, hzscore ATR) vs 'no trail exists' (hl_copy_trader) — do not re-enable UGB-PT wholesale for bypassed signals, that re-opens the c384a2d5 bug it fixed."
+      "notes": "POPULATION CAP: all PROFIT_MONSTER_BYPASS families combined = 26 closed trades/30d, of which 15 reached arm and 8 stopped out. n=20 may be unreachable by 2026-12-15 unless r2-trend-long*/hzscore/confluence volume rises. If deadline hits with n<20, disposition = NO SHIP with the population cap recorded (do NOT lower the bar). Fix spec if it ever ships: split the skip into an 'alternate trail exists' sub-list (pump-catcher*, pump-chain via pump_exit, hzscore ATR) vs 'no trail exists' (hl_copy_trader) — do not re-enable UGB-PT wholesale for bypassed signals, that re-opens the c384a2d5 bug it fixed.",
+      "disposition": "NO SHIP — population cap hit, bar NOT lowered (per the entry's own instruction). Fresh 12-15: PROFIT_MONSTER_BYPASS families with any 30d closes = hl_copy_trader only, 9T net -$0.02 (r2-trend-long4/long3, hzscore, confluence = 0 closes). Cohort n=9 << bar (i) n>=20 — and 9 < even the 12-15 creation estimate of 26 combined. The measured hole remains real (hl_copy MFE>=0.40 stop-family exits with no trail manager) but the population cannot support a ship. Fix spec unchanged for a future re-open: split the skip into 'alternate trail exists' (pump-catcher*, pump-chain via pump_exit, hzscore ATR) vs 'no trail exists' (hl_copy_trader) — never re-enable UGB-PT wholesale (c384a2d5). Re-open ONLY on a fresh 30d read with n>=20 distinct ids.",
+      "disposition_at": "2026-12-15T12:49:32Z",
+      "disposition_by": "brain_auditor #387"
     },
     {
       "id": "amplify-vb-high-short-clonehunt",
@@ -2868,7 +2873,7 @@
       "stream": "MFE_EXIT_SIGNALS scope extension: non-CEO non-jup armed losers (mfe>=0.40) exiting via atr_sl/hard_max/cut-loser get 30% giveback",
       "kind": "amplify",
       "proposal_type": "(a) param/counterfactual on validated cohort (MFE_EXIT_SIGNALS += non-managed armed signals; units guard: pnl_usdt unleveraged)",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-11-24T20:45:00Z",
       "created_by": "brain_auditor #296 AMPLIFY (weekly emit — #295 emitted same-day stale-block-bleed5; this is the second, non-duplicate)",
       "deadline": "2026-12-15T00:00:00Z",
@@ -2879,7 +2884,9 @@
       "default_action": "NO-SHIP until bars met (n=10 < 15)",
       "prior_art": "position_manager.py:4906-4924 MFE exit scope = MFE_EXIT_SIGNALS=('jup_yolo',) mirror book; CEO 2026-11-21 four-trade night ledger ruling reverts the 2026-11-20 governed gate for CEO trades; session brain prior-art query 'have we tried extending MFE_EXIT to ai-trader' = no scope-extension item exists for non-CEO signals; win-side-capture/capture-leaderboard are THRESHOLD (0.30->0.20) items inside existing scope, not scope items. NOT a duplicate.",
       "updated": "2026-12-07T20:50:00Z",
-      "disposition": "EARLY SERVE at 12-08 read (brain_auditor #352, 2026-12-07 20:50Z): bar (i) FAIL — loss-engine scope (atr_sl/hard_max/cut-loser/hard_sl/atr_trail, non-jup non-CEO, mfe>=0.40) = n=10 @30d net -0.71 / n=8 @14d net -0.61, still below the n>=15 bar and NOT GROWING (same n=10 at 11-24 creation read). any-exit armed-loser scope would pass (n=20 @30d net -0.95) but that is not the registered scope. NO-SHIP this cycle per own default. EXTEND to 12-15 with re-measure: if loss-engine n still <15 at 12-15, re-derive the bar (either formally widen scope to any-exit armed losers with a fresh cf walk, or CLOSE as n-starved). Bars (ii)-(v) not evaluated (bar (i) gates them); jup mfe_exit cohort regression check stays moot until (i) passes."
+      "disposition": "CLOSED AS N-STARVED (population cap recorded, bar NOT lowered) — the registered loss-engine scope cannot reach n>=15 and the any-exit alternative is contaminated by a dead signal. Fresh cf walk 12-15 12:35Z (units guard: pnl_usdt vs pnl_usdt, cf = amount_usdt x (0.70*mfe_pct - price_move)/100, 100% path-check would-fire): LOSS-ENGINE scope (atr_sl/hard_max/cut-loser/hard_sl/atr_trail, non-jup non-CEO, mfe>=0.40, 30d) = n=8 net -$0.53, cf_delta +1.27 -> cf_net +$0.56 — bar (i) n>=15 FAIL, and n SHRANK from 10 (11-24) to 8 (12-15) = not growing. ANY-EXIT scope = n=17 (>=15) net -$0.88 cf_delta +1.75 -> cf_net +$0.87 (14d n=10 net -$0.58 cf_net +$0.57) BUT 11 of the 17 are pump-chain+ (cf_net +$0.62 of the +$0.87) and pump-chain+ was KILLED by CEO 20261208T143846Z — the only scope that clears n is 65% composed of a signal that no longer fires, so the cohort structurally decays toward zero. By-signal remainder is 1 trade each (rider/atr-trend-/bb-squeeze+/atr-trend+/continuum-osc-/r2-trend-long3) = no cell. cf_net +$0.87 < bar (ii) +$1.00 anyway. Per the entry's own instruction ('if loss-engine n still <15 at 12-15 ... or CLOSE as n-starved') -> CLOSED. Bars (ii)-(v) moot. NOT re-proposed: MFE_EXIT scope = money path and the population cap is structural, not a timing miss.",
+      "disposition_at": "2026-12-15T12:49:32Z",
+      "disposition_by": "brain_auditor #387"
     },
     {
       "id": "regime-conf-extreme-revert-read",
@@ -3087,7 +3094,7 @@
       "stream": "FEE-VICTIM cells (30d gross>0 AND net<0) re-scored at the maker-entry fee basis — the pre-registered TARGET SET for the maker/ALO rollout",
       "kind": "amplify",
       "proposal_type": "(a) param-widen counterfactual on measured cells — widen (confidence/weight, NOT notional: 69.5% floor census) ONLY cells that compute net>0 at maker rate",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-11-26T21:05:00Z",
       "owner": "brain_auditor #306 AMPLIFY (weekly-adjacent emit; formal weekly Mon 11-30)",
       "deadline": "2026-12-15T00:00:00Z",
@@ -3096,7 +3103,10 @@
       "default_action": "NO CHANGE — today's best maker-basis cell is +$0.09 (below the +$0.25 bar), so this entry exists to make the re-run mechanical when amplify-maker-entry-fill-walk (deadline 11-28) lands, not to widen anything now.",
       "created_by": "brain_auditor #306",
       "notes": "FRESH RE-SCORE 2026-12-01T17:10Z (brain_auditor #328): jup_yolo_mirrored|NORMAL|LONG improved — 30d 42T WR71.4% gross +0.60 / taker-net -0.15 (fees 0.75) -> MAKER-BASIS NET = +0.60 - 0.75*0.283 = +$0.39 >= +$0.25 bar (ii) for the FIRST time (was +0.09 at the 11-26 creation read when gross was +0.14). Same-sign maker-basis all three windows: 7d 5T +0.28 / 14d 8T +0.75 / 30d +0.39 (bar iv limb). n=42 >= 20 (bar iii). STILL BLOCKED on bar (i): maker/ALO fill last measured 79.2% vs 80% bar (#305 2026-11-26 directional post-only proxy) — 0.8pp short; re-measure fill at 12-15 deadline. Other 3 victim cells unchanged (best prior +0.09). NO widen shipped this run.",
-      "net_of_fee_screen_note_20261206": "brain_auditor #348: independent re-derivation confirms #309 — 8 n>=10 gross-positive 30d cells, only 4 net-of-fee positive (rider|EXTREME|LONG +0.82, ai-trader-pending|NORMAL|SHORT +0.56, jup|NORMAL|LONG +0.55, atr-trend+|NORMAL|LONG +0.10); other 5 flip negative. Use net-of-fee as the ranking basis at the 12-07 formal weekly AMPLIFY."
+      "net_of_fee_screen_note_20261206": "brain_auditor #348: independent re-derivation confirms #309 — 8 n>=10 gross-positive 30d cells, only 4 net-of-fee positive (rider|EXTREME|LONG +0.82, ai-trader-pending|NORMAL|SHORT +0.56, jup|NORMAL|LONG +0.55, atr-trend+|NORMAL|LONG +0.10); other 5 flip negative. Use net-of-fee as the ranking basis at the 12-07 formal weekly AMPLIFY.",
+      "disposition": "NO SHIP — bars (i)/(iii)/(iv) all FAIL at the 12-15 read; route CLOSED for this cell. Fresh PG 12-15 12:35Z jup_yolo_mirrored|NORMAL|LONG: 30d n=19 gross +0.85 fees +0.29 net-of-fee +0.56 (bar ii PASS >= +0.25) BUT 7d n=10 net-of-fee -$0.07 and 14d n=11 net-of-fee -$0.02 = bar (iv) 7d/14d/30d SAME-SIGN FAILS (only the 30d aggregate is positive, driven by older fills); n=19 < bar (iii) n>=20 (and n collapsed 42 -> 19 over 14d = traffic drying up, not window drift); bar (i) maker/ALO fill>=80% never re-measured because (iii)+(iv) already fail. The12-01 #328 read that first cleared bar (ii) (+$0.39 maker-basis) is superseded: actual paid fee_total has fallen to $0.29/30d (maker fills landing) yet 7d/14d are still net-negative, so the cell's problem is GROSS not fees. Sibling victim cells unchanged (best prior +0.09). Default NO CHANGE stands; do not re-open without a fresh 30d read where 7d AND 14d are both net-of-fee positive.",
+      "disposition_at": "2026-12-15T12:49:32Z",
+      "disposition_by": "brain_auditor #387"
     },
     {
       "id": "be-arm-peak-structural-read",
@@ -3787,7 +3797,7 @@
       "stream": "atr-trend+ NORMAL LONG winner-cell early watch",
       "kind": "amplify",
       "proposal_type": "(b) winner-cell notional mult candidate — EARLY WATCH only, zero behavior while WINNER_CELL_SIZE_MULT=1.0",
-      "status": "open",
+      "status": "done",
       "created": "2026-12-01T17:10:00Z",
       "deadline": "2026-12-15T00:00:00Z",
       "owner": "brain_auditor #328 weekly AMPLIFY emit",
@@ -3800,21 +3810,27 @@
         "n never reaches 20 by 12-15",
         "net-of-fee/trade stays < $0.0186"
       ],
-      "notes": "AMPLIFY weekly emit #328 — why-not for the OTHER two ranked cells documented in evidence (both owned/forbidden). Flip-KPI note: no shadow->live conversion shipped this run; in-flight conversion candidates remain amplify-grindbreakout-short-knife-exempt (due 12-11) and amplify-prearm-deadline-20m-shadow (due 12-12)."
+      "notes": "AMPLIFY weekly emit #328 — why-not for the OTHER two ranked cells documented in evidence (both owned/forbidden). Flip-KPI note: no shadow->live conversion shipped this run; in-flight conversion candidates remain amplify-grindbreakout-short-knife-exempt (due 12-11) and amplify-prearm-deadline-20m-shadow (due 12-12).",
+      "disposition": "CLOSE — all three kill_conditions met at the 12-15 re-read; cell never matured. Fresh PG: 30d n=9 gross +0.17 fees +0.09 net-of-fee +$0.08 (bar ii net>= +$0.50 FAIL; net/trade = $0.0089 < $0.0186 materiality bar FAIL); weekly buckets only two non-empty: 11-23 +0.18 / 11-30 -$0.10 = kill_condition 'any negative weekly bucket' MET; bar (i) n>=20 FAIL (n=9, and n FELL from 11 at the 12-01 creation read = cell is drying up, not growing); bar (v) 7d/14d same-sign moot. No promotion into WINNER_CELLS_VALIDATED. atr-trend+ 30d overall is 33T -$0.07 (60.6% WR) = the signal itself is flat-negative, so this cell was never a standalone edge. Do not re-open without a fresh 30d read where n>=20 AND net-of-fee>= +$0.50 AND no negative weekly bucket.",
+      "disposition_at": "2026-12-15T12:49:32Z",
+      "disposition_by": "brain_auditor #387"
     },
     {
       "id": "watch-pcplus-extreme-long-readd",
       "stream": "pump-chain+ EXTREME LONG re-add watch (WINNER_CELLS drop #259 RE-ADD bar)",
       "kind": "amplify",
       "proposal_type": "(b) winner-cell re-add candidate — ZERO behavior until RE-ADD bar met AND CEO/validated-list update",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-12-01T20:47:24Z",
       "owner": "brain_auditor #329",
       "deadline": "2026-12-15T00:00:00Z",
       "default_action": "NO RE-ADD until bar met — current 30d n=23 net -0.01 (bar: 30d >= +0.50 AND n>=40 AND 2 consecutive positive weeks)",
       "evidence": "PG 2026-12-01T20:30Z: 7d 11T 72.7% +0.56 arm 72.7% / 14d 19T 52.6% +0.51 arm 63.2% / 30d 23T 43.5% -0.01 arm 52.2%. Recovering after #259 drop (was 49T -0.18) but n=23 < 40 and 30d < +0.50. Prior art: RE-ADD bar written at drop #259 in hermes_constants WINNER_CELLS_VALIDATED comments. Session brain: no separate prior art beyond the drop itself.",
       "threshold": "RE-ADD only if ALL: (i) 30d gross >= +0.50, (ii) n>=40, (iii) 2 consecutive positive ISO weeks, (iv) fk of any size-mult change stays CEO-gated",
-      "measurement": "Re-run exact-cell windows at deadline; if bar unmet, close NO-RE-ADD and do not re-open without a fresh 30d read"
+      "measurement": "Re-run exact-cell windows at deadline; if bar unmet, close NO-RE-ADD and do not re-open without a fresh 30d read",
+      "disposition": "NO RE-ADD — bar fails on 2 of 3 limbs AND the signal itself is killed, so the cell is moot. Fresh PG 12-15: pump-chain+|EXTREME|LONG 30d n=58 gross -$0.60 net-of-fee -$1.19 WR 36.2% -> bar (i) 30d gross >= +0.50 FAIL (sign is negative, not marginal); weekly 11-16 -0.30 / 11-23 +0.39 / 11-30 -0.82 / 12-07 -0.46 = bar (iii) 2 consecutive positive ISO weeks FAIL (only one positive week in four); bar (ii) n>=40 PASS (58) but that just means we have enough data to say no. OVERRIDE CONTEXT: pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 (still pending T ack, two-key) — re-adding a WINNER_CELLS entry for a killed signal would put a size multiplier on a signal that cannot fire. n=58 is almost entirely pre-kill traffic. Route CLOSED; the RE-ADD clause in hermes_constants:1223-1224 stays satisfied only by a post-revival 30d read. Do not re-open without (a) the kill being reversed by T and (b) a fresh 30d read meeting all three limbs.",
+      "disposition_at": "2026-12-15T12:49:32Z",
+      "disposition_by": "brain_auditor #387"
     },
     {
       "id": "amplify-why-not-2026-12-02",
@@ -4028,8 +4044,8 @@
     {
       "id": "long-mix-recheck",
       "kind": "eval",
-      "disposition": "RECHECK | EVIDENCE 12-14 brain_auditor #384 (feeds 12-15 read): exec-rsi LONG band x btc_ema300_position, 30d, rsi from rsi_exec/rsi_14/rsi_detect. UNCONDITIONED rsi[65,74): 7d 12T -$0.81 p=0.545 · 14d 30T -$0.97 p=0.171 · 30d 53T -$1.72 p=0.053 = FAILS Step-5c p>0.05, and #359 already REJECTED-WITH-DATA the exec-time 65-75 LONG gate (13/30 pc+ contamination + prior art #265 detect->65 z=-0.17 p~0.87 + decider_run:6433 rsi_exec is not the gate's view) -> do NOT ship. CONDITIONED split is the new bit: ema300=ABOVE 30d 38T 28.9% -$1.67 fisher p=0.007 fk 9.6% (halves -$0.66/-$1.01 same-sign, 5/5 ISO weeks negative, ex-pump-chain+ -$1.04/24T) BUT ema300=BELOW 30d 6T +$0.22 (blocking would LOSE) and 7d ABOVE n=8 p=0.689 underpowered; wider ABOVE bands show it is not a 65-74 phenomenon (ABOVE 55-65 -$1.42/68T, 45-55 +$1.11/61T) -> post-hoc subgroup + #359 prior rejection + LONG|ABOVE already rejected ex-pc+ FLAT (#359) = **MONITOR, routed here, no new gate**.",
-      "status": "open",
+      "disposition": "CLOSED — DIRECTION QUESTION CLOSED PERMANENTLY; the bar's IF branch fired numerically but its PRESCRIBED REMEDY (EXTREME-long dampen) IS REFUTED-WITH-DATA, so no dampen was opened. TRIGGER READ 12-15 12:30Z: LONG:SHORT 7d = 68:15 = 4.53:1 >= 3:1 FIRED · long-ex-pc+ 7d net = -$1.87 < -$0.50 FIRED (both limbs met). REMEDIY SCOPING FAILS Step-5c on 3 counts: (1) LONG|EXTREME 30d = 174T +0.31 WR53.4% arm 60.9% = SECOND-BEST LONG regime, sign REVERSES vs 7d (-1.03/16T); (2) n=16 @7d < the 20-trade minimum for a signal-level suggestion; (3) winner-kill 93/174 = 53.4% of the cell are winners (+7.80 gross from winners alone) = would have hurt winners. THE ACTUAL BLEED IS LONG|HIGH AND IT IS ALREADY OWNED: 30d 119T -$3.80 arm 43.7%, 6/6 consecutive negative ISO weeks (-0.11/-0.41/-0.78/-1.26/-1.04/-0.20), BUT decomposes to btc-pump-rider+ 27T -0.93 (OWNED by [RIDER-HIGH-LONG-SHADOW] #364, enforce review 12-20) + warrior 8T -1.52 + r2v2-long3 3T -0.33 (BOTH KILLED by CEO 20261214T171942Z) = residual ex-owned/ex-killed 108T... corrected: ex-warrior+ex-r2v2+ex-rider 81T -$1.02 = -$0.0126/trade = FEE-NOISE SCALE. LONG|NORMAL 30d 74T +0.65 and LONG|EXTREME 174T +0.31 are both POSITIVE. CONCLUSION: direction mix IS downstream of expectancy (the bar's own ELSE-branch framing, CEO 20261208T162241Z 'a fill-ratio gate does not exist and will not be built on a symptom'); the LONG bleed is being fixed by signal-level kills + the rider HIGH shadow, not by a direction gate. NO new gate, NO shadow opened, question closed — do not re-open without a fresh 30d read showing LONG|HIGH residual still <= -$1.00/30d after rider+warrior+r2v2 are excluded.",
+      "status": "done",
       "started": "2026-12-08",
       "deadline": "2026-12-15T00:00:00Z",
       "owner": "CEO",
@@ -4037,8 +4053,8 @@
       "threshold": "At 12-15 (7d post-kill): IF LONG:SHORT fills still >=3:1 AND long-ex-pc+ net < -$0.50/7d -> open a scoped EXTREME-long dampen (shadow-first, per that bar's own terms); OTHERWISE close the direction question permanently (direction mix = downstream of expectancy).",
       "default_action": "no direction gate change before then (CEO 20261208T162241Z: a fill-ratio gate does not exist and will not be built on a symptom)",
       "evidence": "CEO 20261208T162241Z decision table row4; baseline at kill: ratio 4.07:1 -> expected 2.67:1, long ex-pc+ -$0.15/7d",
-      "disposition_at": "2026-12-14T09:05:54Z",
-      "disposition_by": "brain_auditor #384"
+      "disposition_at": "2026-12-15T12:49:32Z",
+      "disposition_by": "brain_auditor #387"
     },
     {
       "id": "eval-long-slope4h-chase-block",
@@ -4287,9 +4303,9 @@
       ],
       "reconcile_20261214": "RECONCILE DONE 2026-12-14 04:45Z — SCOPE IS 3x LARGER THAN REGISTERED. BTC ai-trader-auto SHORT duplicate pairs with IDENTICAL entry_price to 8dp, identical amount 11.20 / lev 10, closes within seconds of each other (PeakReanchor netted-signature): (a) ids 17274+17276 entry 45760.00 open 12-04 23:27/23:40 (13min apart) close 12-05 14:10:29/14:10:20 (9s apart) each +0.66 -> excess +0.66 (b) ids 17372+17375 entry 48361.80 open 12-10 02:07/09:23 close 12-11 00:53:04/00:52:58 (6s apart) each +0.24 -> excess +0.24 (the originally registered pair) (c) ids 17081+17083 entry 59866.50 open 11-24 03:24:48/03:25:48 (60s apart) close 11-24 11:44:33/11:44:26 (7s apart) each -0.04 -> excess -0.04 TOTAL EXCESS = +0.86 USDT overstated profit in PG over 30d. Reported 30d gross -1.00 -> TRUE gross approx -1.86. FOGO 17236/17247 same entry_price is NOT a double (different pnl 0.01/0.20, hours apart, atr_trail_hit) = genuine re-entry. Both BTC pairs closed -> no open-exposure risk; issue is historical aggregate inflation only. HOT-PATH RULE STANDS: no position_manager edit while class is live — root cause (ladder double-fire + PeakReanchor rewriting both rows) still needs the one-row-per-netted-position guard, owner = position_manager. Watchdog dedupe already shows exchange truth.",
       "updated_at": "2026-12-14T04:55:00Z",
-      "disposition": "ADJUDICATED 2026-12-14T20:55Z brain_auditor #386 (was due 12-14). BUILDING ON #383's 04:58Z reconciliation (3 pairs, +0.86 profit overstatement) — this run re-derived the class with a tighter signature (identical entry_price AND identical pnl_usdt AND close_time within 15s) and found **7 pairs in 60d / 5 in 30d, i.e. #383 missed 2 in-window pairs**: 17066+17067 (11-23 BTC LONG, -0.20, closes 1.2s apart, hl_entry 63604 vs 64248 = the #293 entry/hl-invariant case) and 17026+17027 (11-21 BTC LONG, -0.02, closes 0.2s apart, ai-trader-pending). CORRECTED MATH: the two #383 missed are LOSS doubles, so the net PROFIT overstatement for 30d is **+0.64, not +0.86** (0.66+0.24-0.04-0.20-0.02), while gross double-counted dollars are **$1.16/30d** ($2.32 over 60d, 7 pairs). **SCOPING FACT (new): 7/7 pairs are ai-trader-auto or ai-trader-pending** — the class is confined to the CEO ai-trader auto-ladder path, NOT a general PeakReanchor failure. A fix scoped to ai-trader ladder rows is far narrower than a general one-row-per-position rewrite. MECHANISM: hl_positions is keyed BY COIN (one netted HL position) while PG holds N same-direction ladder legs; PeakReanchor stamps hl_entry + hl_unrealized onto EVERY row, and the close path recomputes price move from the REWRITTEN entry, so both legs book the same pnl. The codebase ALREADY guards this exact class for hedge twins (position_manager.py HEDGE block: 'hl_data is keyed BY COIN'); same-direction ladder legs take the full path. Open-exposure premise STALE (all pairs closed 11-09..12-11). SHIPPED THIS RUN: log-only [PG-NETTED] guard at the choke point (34 insertions, 0 deletions, single-row path untouched, py_compile PASS + counter selfcheck PASS) — this is DETECTION only and does NOT touch the hot path #383 declined to edit. NOT SHIPPED: the accounting fix. Needs a design decision (per-leg entry_price retention for secondary rows vs row merge) touching F-1b TP reposition, PRICE_SANITY, _reanchor_seed_peak and the #297 entry/hl invariant, plus hl_sync_guardian coordination = money path, threshold (iii) bug_hunter applies. NEW DEADLINE 2026-12-16, owner brain_auditor + position_manager owner; scope the fix to the ai-trader ladder path first (7/7 pairs). Default at deadline without fix: keep guard + report; do NOT lower the bar.",
-      "disposition_at": "2026-12-14T09:05:54Z",
-      "disposition_by": "brain_auditor #384",
+      "disposition": "ADJUDICATED 2026-12-14T20:55Z brain_auditor #386 (was due 12-14). BUILDING ON #383's 04:58Z reconciliation (3 pairs, +0.86 profit overstatement) — this run re-derived the class with a tighter signature (identical entry_price AND identical pnl_usdt AND close_time within 15s) and found **7 pairs in 60d / 5 in 30d, i.e. #383 missed 2 in-window pairs**: 17066+17067 (11-23 BTC LONG, -0.20, closes 1.2s apart, hl_entry 63604 vs 64248 = the #293 entry/hl-invariant case) and 17026+17027 (11-21 BTC LONG, -0.02, closes 0.2s apart, ai-trader-pending). CORRECTED MATH: the two #383 missed are LOSS doubles, so the net PROFIT overstatement for 30d is **+0.64, not +0.86** (0.66+0.24-0.04-0.20-0.02), while gross double-counted dollars are **$1.16/30d** ($2.32 over 60d, 7 pairs). **SCOPING FACT (new): 7/7 pairs are ai-trader-auto or ai-trader-pending** — the class is confined to the CEO ai-trader auto-ladder path, NOT a general PeakReanchor failure. A fix scoped to ai-trader ladder rows is far narrower than a general one-row-per-position rewrite. MECHANISM: hl_positions is keyed BY COIN (one netted HL position) while PG holds N same-direction ladder legs; PeakReanchor stamps hl_entry + hl_unrealized onto EVERY row, and the close path recomputes price move from the REWRITTEN entry, so both legs book the same pnl. The codebase ALREADY guards this exact class for hedge twins (position_manager.py HEDGE block: 'hl_data is keyed BY COIN'); same-direction ladder legs take the full path. Open-exposure premise STALE (all pairs closed 11-09..12-11). SHIPPED THIS RUN: log-only [PG-NETTED] guard at the choke point (34 insertions, 0 deletions, single-row path untouched, py_compile PASS + counter selfcheck PASS) — this is DETECTION only and does NOT touch the hot path #383 declined to edit. NOT SHIPPED: the accounting fix. Needs a design decision (per-leg entry_price retention for secondary rows vs row merge) touching F-1b TP reposition, PRICE_SANITY, _reanchor_seed_peak and the #297 entry/hl invariant, plus hl_sync_guardian coordination = money path, threshold (iii) bug_hunter applies. NEW DEADLINE 2026-12-16, owner brain_auditor + position_manager owner; scope the fix to the ai-trader ladder path first (7/7 pairs). Default at deadline without fix: keep guard + report; do NOT lower the bar. | #387 UPDATE 12-15 12:40Z: **[PG-NETTED] GUARD CAUGHT A LIVE PAIR AND THE DOUBLE-COUNT STILL LANDED.** 8th pair in 60d = **17426+17428** (BTC ai-trader-auto SHORT, entry 44864.60 identical, amount 11.20 both, pnl_pct 1.1501 both, closes 0.08s apart at 09:32:39/47Z, both booked +0.03 -> excess +0.03). Guard logged it three times at 06:20:23 / 06:22:07 ('2 open PG rows share ONE HL position — about to stamp hl_entry onto every row') = DETECTION PROVEN WORKING IN PRODUCTION, accounting still double-books. Re-derived signature count now 8 pairs/60d (was 7 at #386) / 6 in 30d. All 8 are ai-trader-auto or ai-trader-pending. Accounting fix deadline 12-16 UNCHANGED and now evidence-backed by a live catch.",
+      "disposition_at": "2026-12-15T12:49:32Z",
+      "disposition_by": "brain_auditor #387",
       "updated": "2026-12-14T20:55:17Z",
       "evidence_386": {
         "signature": "identical entry_price AND identical pnl_usdt AND |close_time diff| <= 15s",
@@ -4575,8 +4591,22 @@
       "threshold": "5 ships: maker REVERT (flag False) · warrior KILL (flag False) · r2v2-long3 kill line (SIGNAL_SOURCE_BLACKLIST entry, solo+combo blocked, soft=remove to refire) · stall-stack deadline forced 12-24->12-17 · guardian_orphan excluded from bleed queries (already _NON_SIGNAL_MARKERS #385)",
       "default_action": "n/a — executed per decide-and-implement mandate",
       "evidence": "Projection-miss diagnosis (CEO 20261214T171942Z): +$0.25/day projected, -$0.39/day actual — (1) ex-pc+ baseline didn't generalize (pre-kill longs 61.2% WR were one good tape from negative; post 45.3%), (2) bleeder re-assignment (warrior ramped 12-07, r2v2 resurrected 12-08->10 = ~-$1.7 of post-kill -$2.35), (3) fees $0.14/d, (4) NOT hotset flooding (fills/day 23.0->12.5, hotset 2 SHORT/0 LONG), (5) maker saved $0. pc+ kill VERIFIED holding (0 fills since 12-08 16:45). Kills: warrior 14d 14T 21.4% -$2.26; r2v2-long3 7d 14.3% -$0.77. Guardian_orphan = maker ghost artifact (paper=true, 12s lifespan), NOT a signal — exclude from bleed tables."
+    },
+    {
+      "id": "kill-vacuum-kpi",
+      "kind": "eval",
+      "stream": "KILL-VACUUM KPI (brain_auditor creative #386, pre-registered at #387) — does killing a bleeder just re-route the bleed to another signal?",
+      "status": "open",
+      "started": "2026-12-15",
+      "deadline": "2026-12-22T00:00:00Z",
+      "owner": "brain_auditor",
+      "threshold": "After each signal kill, measure whether ANY other signal's 7d net refill >= -$0.50 in the 7 days post-kill (ex the killed signal). ESCALATE to CEO if refill>=-$0.50 happens for 3 consecutive kills -> root cause is upstream of signal identity (regime/tape/arm-rate), and signal-level kills are the wrong lever. Otherwise close as 'kills are surgical'. Units: pnl_usdt, 7d window anchored at kill timestamp.",
+      "default_action": "report-only KPI, no behavior",
+      "evidence": "FIRST READ 12-15 #387: pump-chain+ kill 20261208T143846Z -> next 7d refill CONFIRMED (r2v2-long3 -$0.74, warrior-sr-confirm+ -$0.72, btc-pump-rider+ -$0.63, jup_yolo_mirrored -$0.81 all <= -$0.50; total refill -$2.90 vs post-kill book). warrior+r2v2 kills 20261214T171942Z -> only ~19h elapsed, 0 refill measured = TOO EARLY, not a pass. Count = 1 of 3 consecutive.",
+      "notes": "CEO's own diagnosis named the mechanism ('bleeder re-assignment ... ~-$1.7 of post-kill -$2.35'). If this hits 3 consecutive, the fix moves to arm-rate/chop (the stall stack) rather than more kills.",
+      "first_read": "2026-12-15 #387 (see evidence field) — status stays open until the 12-22 read"
     }
   ],
-  "updated_at": "2026-12-14T20:55:17Z",
-  "updated_by": "brain_auditor #386"
+  "updated_at": "2026-12-15T13:03:30Z",
+  "updated_by": "brain_auditor #387"
 }

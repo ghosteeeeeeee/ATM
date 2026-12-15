@@ -14358,5 +14358,32 @@
     "category": "detection",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-15T12:51:27Z",
+    "idea": "KILL-VACUUM KPI — first read measured: killing pump-chain+ on 12-08 refilled -$2.90 across 4 other signals within 7d",
+    "rationale": "CEO diagnosis named the mechanism (bleeder re-assignment). If 3 consecutive kills each refill >=$0.50/7d, signal-level kills are the wrong lever and the root cause is upstream (arm-rate/chop).",
+    "expected_impact": "redirects kill pressure to the stall stack before we burn the remaining kill list",
+    "category": "system diagnosis",
+    "status": "pre-registered (data/shadow_disposition kill-vacuum-kpi, due 12-22)",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-15T12:51:27Z",
+    "idea": "LONG-regime decomposition before any direction gate — LONG|EXTREME 30d +0.31 / LONG|NORMAL +0.65 are POSITIVE; the whole LONG bleed sits in LONG|HIGH (-3.80) and is already owned (rider shadow + warrior/r2v2 killed); residual ex-owned 81T -$1.02 = fee-noise",
+    "rationale": "the pre-registered long-mix bar fired on ratio but prescribed dampening the one LONG regime that makes money; measuring the regime split first stopped a winner-killing shadow (93/174 winners in the target cell)",
+    "expected_impact": "avoided a shadow that would have collected counterfactual against a profitable cell for weeks",
+    "category": "entry sniper / guard against self-inflicted wound",
+    "status": "applied (long-mix-recheck CLOSED)",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-15T12:51:27Z",
+    "idea": "DEAD-SIGNAL CONTAMINATION CHECK on every scope-widening proposal — mfe-giveback any-exit cleared n=17 but 11/17 were pump-chain+ (killed 12-08); ugb-bypass population fell 26->9; atp NORMAL LONG fell 11->9; pc+ EXTREME LONG n=58 is pre-kill traffic",
+    "rationale": "rolling-30d windows keep counting trades from signals that can never fire again, so a widening proposal can clear its n-bar on a dead population and ship a lever with no future samples",
+    "expected_impact": "prevents shipping levers whose cohort structurally decays to zero",
+    "category": "methodology",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
