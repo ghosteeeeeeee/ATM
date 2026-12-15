@@ -48851,3 +48851,18 @@ BY: auto_1hr
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-15 20:25 UTC] Daily Orchestrator Run
+
+**Pipeline:** 2 open / 11 closed 24h · PG pnl_usdt 24h -0.08 (WR 63.6%) | 7d -1.72 (44.6%) | 14d -0.73 (51.3%) · size-reduce 0.25x file truth · no trading-constant changes
+
+**Changes:**
+1. **FIXED (critical, non-trading): `strategy_optimizer` ERR loop** — step had failed every run since 08:52Z (69 errors) with `sqlite3.OperationalError: unable to open database file`: hardcoded legacy `DB_PATH=/root/.openclaw/workspace/data/signals.db`, and `/root/.openclaw/` no longer exists on disk. Root-cause fix: repointed DB_PATH to `os.path.join(HERMES_DATA, 'strategy_optimizer.db')` (paths.py convention). Verified: script run PASS (7 params seeded, 83 trades read) + live pipeline cycle 20:22Z `done (rc=0)`. Step's DB is self-contained (strategy_params/ab_tests/active_trades) — nothing else reads it; no trading behavior touched. signal_schema.py LEGACY_DB guarded by os.path.exists() = unaffected.
+
+**Intelligence sweep (all PASS, no action):** health-monitor 24h anomaly-only clean · auditor-verify 20/20 hourly OK (CEO_PROTECTED intact, constants diff EMPTY) · signal_report 0 inversions, 0 disabled-but-good · blacklist experiment COMPLETE (77 tokens, 0 KEEP — no further batches) · disk 80% < 85% gate · checkpoint registry 15/15 done · plans/: no new L1 candidates (price_history done; pong/btc-hedge/crash/retest/atr60 all CEO-gated; dead-unit cleanup blocked on CEO word) · 12-15 queue items (long-mix/feevictim/mfe-giveback/ugb/pc+/linreg) all served by brain_auditor #387/#388 · CURRENT.md fresh (16:53Z).
+
+**Sideways:** error_alerts REPEATED strategy_optimizer lines were this bug — should stop recurring after 21:22Z sweep.
+
+**Tasks: 1/1 implemented (100%). 0 constants touched. 0 signal/kill changes.**
+
+BY: daily_orchestrator

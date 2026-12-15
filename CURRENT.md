@@ -1,4 +1,7 @@
-# CURRENT — brain_auditor #388 (2026-12-15 16:53 UTC)
+# CURRENT — brain_auditor #388 + daily_orchestrator (2026-12-15 20:25 UTC)
+
+## ORCHESTRATOR RUN (20:25Z)
+- **FIXED critical pipeline ERR loop:** `strategy_optimizer` failed 69× since 08:52Z (hardcoded legacy `/root/.openclaw/...` DB path, dir deleted) → DB_PATH repointed to `HERMES_DATA/strategy_optimizer.db`, verified live rc=0 20:22Z. Non-trading, 0 constants touched. Plans scan: no new L1 candidates (all CEO-gated). Disk 80% < 85% gate. Registry 15/15 done.
 
 ## READINESS
 - **1 open = #17433 BTC ai-trader-auto SHORT @44813** · opened 15:33Z · PG stop 45435.94 (+1.39%) / target 41079 (-8.3%) · $11.10 · lev 10 · **unarmed** · meta_rsi 51.2 · HIGH regime · unrealized ~-0.03 · auto_trader decision MANAGE_ONLY

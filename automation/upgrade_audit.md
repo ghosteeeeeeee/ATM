@@ -1365,3 +1365,31 @@
 2. Pong item 1 (v2 execution re-validation) — L2 — HIGH — needs independent backtest first, then shadow, then CEO (never autonomous)
 3. Stage A/C re-readout — L1 analysis — overdue (~Oct 29, deferred — only if someone acts on it)
 4. Dead systemd unit cleanup — L1 — LOW — blocked on CEO word (pong item 4/5)
+
+## Session: 2026-12-15 20:11–20:25 UTC — Daily Orchestrator (L1 bugfix: pipeline ERR loop)
+
+**Scope:** full intelligence sweep (CURRENT.md, health, auto-1hr, signal_report, blacklist, upgrade_audit, pipeline, auditor-verify, plans/, checkpoint registry). One critical pipeline error fixed, zero trading-param changes, zero constants touched.
+
+### Plan evaluations (recent scans)
+
+| Plan | Difficulty | Value | Status | Reason |
+|------|-----------|-------|--------|--------|
+| (no new plan files since 2026-12-13) | — | — | — | nothing new to evaluate |
+| price_history_retention_30d | L1 (ops) | CRITICAL (disk) | ✅ executed 12-13 (re-run #2) | disk now 80% < 85% gate — no action |
+| 2026-12-10_pong-bee-audit-recs | L1–3 | MED-HIGH | ⏳ items 1–6 GATED / item 7 done | same as 12-13 session |
+| 2026-11-23 / 11-20 x2 / atr60 / dead-units | L2–L3 | — | ⏳ PENDING CEO | not autonomous scope |
+
+### Implemented this session (1 × L1 bugfix)
+1. **(L1, CRITICAL) strategy_optimizer ERR loop FIXED** — step failed every run since 08:52Z (69× `sqlite3.OperationalError: unable to open database file`) because hardcoded legacy `DB_PATH=/root/.openclaw/workspace/data/signals.db` and `/root/.openclaw/` is gone from disk. Fix: DB_PATH → `os.path.join(HERMES_DATA, 'strategy_optimizer.db')` (scripts/strategy_optimizer.py, +`os` import). Verified: direct run PASS + live pipeline cycle 20:22Z rc=0. Self-contained step (nobody reads its DB); signal_schema LEGACY_DB already exists()-guarded.
+
+### Sideways findings
+1. **LOW** — 50 Tracebacks in 24h journal are auto_1hr agent exploration noise (known pattern, auditor-verify still OK hourly) — not acted on.
+2. **INFO** — `/root/.openclaw/` deletion cause unknown (first ERR 08:52Z, same morning as disk-cleanup session); no openclaw processes remain, nothing else opens the path.
+
+### Success rate this session: 1/1 implemented (100%)
+### Cumulative: 15/15 since Oct 22 sessions
+### Next candidates (priority order)
+1. Disk watch — re-run gate df≥85% (now 80%); mtf_macd_tuner.db retention review if it re-approaches
+2. Pong item 1 (v2 execution re-validation) — L2 — HIGH — needs independent backtest first, then shadow, then CEO (never autonomous)
+3. Dead systemd unit cleanup — L1 — LOW — blocked on CEO word (pong item 4/5)
+4. pg-netted ACCOUNTING FIX — due 12-16 — money path, bug_hunter (registered by brain_auditor, not this session)

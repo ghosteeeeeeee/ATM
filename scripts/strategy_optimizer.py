@@ -3,7 +3,7 @@
 strategy_optimizer.py — A/B testing and self-improvement for Hermes trading.
 Tracks parameter variants, evaluates win rates, evolves strategy over time.
 """
-import sys, json, sqlite3, time
+import sys, json, os, sqlite3, time
 from datetime import datetime
 from collections import defaultdict
 
@@ -11,7 +11,7 @@ sys.path.insert(0, '/root/.hermes/scripts')
 
 from paths import *
 BRAIN_DB = "host=/var/run/postgresql dbname=brain user=postgres password=postgres"
-DB_PATH = '/root/.openclaw/workspace/data/signals.db'
+DB_PATH = os.path.join(HERMES_DATA, 'strategy_optimizer.db')  # was legacy /root/.openclaw path (dir deleted 2026-12-15)
 
 # Default tracked parameters and their variants
 DEFAULT_PARAMS = {
