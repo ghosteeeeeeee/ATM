@@ -1121,10 +1121,19 @@ def _ladder_keeper(decision, summary):
                 # high + 0.1·ATR1h (the lag's line convention), never an
                 # arbitrary percentage: 'have some conviction to hold
                 # till (major) resistance is broken'.
+                # F-1 MIRROR (long-side twin fixed 2026-12-15): the §17
+                # clamp pulls trig UP toward price while these branches
+                # anchored sl to the deep structure low → sl < trig =
+                # invalid SHORT shape (validator: target < trig < sl;
+                # fired 14× live on 1795442993/1796310713). Post-clamp
+                # anchor: unclamped trig = slX−60 → trig+60+0.6·ATR15 is
+                # the OLD value, so only clamped arms change. fresh-air
+                # untouched (stop = swing HIGH above price, valid by
+                # construction; #17004 major-structure doctrine).
                 sl = (_spk_sl if _spk else
-                      (round(sl1h + 0.60 * atr15) if _src1h
+                      (trig + 60 + round(0.60 * atr15) if _src1h
                        else (round(sh1h + 0.10 * atr1) if fresh_air
-                             else round(sl15 + 0.60 * atr15))))
+                             else trig + 60 + round(0.60 * atr15))))
                 # ponytail: TP gap fixed at arm time (3·ATR1h THEN, never
                 # moved — F-2 restated doctrine) — if ATR1h later grows
                 # past ~3.5× the gap the disaster floor erodes; top up by
