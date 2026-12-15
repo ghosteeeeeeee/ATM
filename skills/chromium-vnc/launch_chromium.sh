@@ -27,17 +27,13 @@ for pid in $(pgrep -f "user-data-dir=${PROFILE_DIR}" 2>/dev/null); do
     fi
 done
 
-# Resolve newest snap revision. The /usr/bin and /snap/bin shims are broken
-# (gpu-2404 wrapper), always invoke the inner snap binary directly.
-REV=$(ls /snap/chromium/ | grep -E '^[0-9]+$' | sort -n | tail -1)
-CHROME="/snap/chromium/${REV}/usr/lib/chromium-browser/chrome"
-if [ ! -x "$CHROME" ]; then
-    echo "FATAL: chrome binary not found at $CHROME" >&2
-    exit 1
-fi
-
-echo "Launching Chromium rev ${REV} on ${DISPLAY_NUM} with profile ${PROFILE_DIR}"
-exec env DISPLAY="${DISPLAY_NUM}" "${CHROME}" \
+# Launch via `snap run` — NOT the raw inner binary. Since rev 3614 (Dec 2026)
+# the inner binary needs GLIBC 2.43 while the host has 2.39; `snap run` sets
+# up the snap's own library environment so it works regardless of host glibc.
+# (The old direct-binary workaround for the broken gpu-2404 wrapper is obsolete:
+# `snap run chromium` is the supported entry point and works.)
+echo "Launching Chromium via snap run on ${DISPLAY_NUM} with profile ${PROFILE_DIR}"
+exec env DISPLAY="${DISPLAY_NUM}" snap run chromium \
     --no-sandbox --disable-gpu --disable-software-rasterizer \
     --no-first-run \
     --user-data-dir="${PROFILE_DIR}"

@@ -21,7 +21,7 @@ systemctl status chromium-vnc.service
 journalctl -u chromium-vnc.service -n 20
 ```
 
-It runs `launch_chromium.sh` (same dir as this SKILL.md), which waits for the X display, resolves the current snap revision, and launches with the real profile.
+It runs `launch_chromium.sh` (same dir as this SKILL.md), which waits for the X display and launches via `snap run chromium` with the real profile.
 
 ## Usage (manual): one-off launch
 **Always launch with the existing snap user profile** to keep saved passwords, bookmarks, and history. A fresh `/tmp` profile is empty and loses everything on close.
@@ -29,8 +29,7 @@ It runs `launch_chromium.sh` (same dir as this SKILL.md), which waits for the X 
 ```bash
 /root/.hermes/skills/chromium-vnc/launch_chromium.sh
 # or fully manual:
-REV=$(ls /snap/chromium/ | grep -E '^[0-9]+$' | sort -n | tail -1)
-DISPLAY=:1 /snap/chromium/$REV/usr/lib/chromium-browser/chrome \
+DISPLAY=:1 snap run chromium \
   --no-sandbox --disable-gpu --disable-software-rasterizer \
   --no-first-run \
   --user-data-dir=/root/snap/chromium/common/chromium
@@ -59,16 +58,18 @@ Fixes in place:
 
 If the display dies anyway: `systemctl status xvfb.service x11vnc.service`.
 
+**All three units must be `enabled` for boot auto-start** (xvfb was missed in the original 2026-10-15 setup and came up `disabled` after the 2026-12-15 reboot — fixed same day). Check: `systemctl is-enabled xvfb.service x11vnc.service chromium-vnc.service`.
+
 ## Notes
 - `--no-sandbox` required when running as root.
 - `--disable-gpu` avoids GPU hardware acceleration issues in a headless VNC environment.
 - Chromium attaches to the existing VNC session on that display.
-- **Snap gpu-2404 wrapper is broken (as of 2026-07):** the `/usr/bin/chromium-browser` and `/snap/bin/chromium` shims call a `gpu-2404/bin/gpu-2404-provider-wrapper` that fails with `ensure slot is connected`, even though GPU is disabled. Workaround: invoke the inner snap chrome binary directly at `/snap/chromium/<rev>/usr/lib/chromium-browser/chrome`. Use `ls /snap/chromium/` to find current revision if 3464 changes.
+- **Always launch via `snap run chromium`, never the raw inner binary (since rev 3614, Dec 2026):** the inner `/snap/chromium/<rev>/usr/lib/chromium-browser/chrome` links against host glibc and fails with ``GLIBC_2.43' not found`` (host has 2.39 on Ubuntu 24.04). `snap run` supplies the snap's own library environment. This replaces the old gpu-2404-wrapper workaround (2026-07), which is obsolete — the gpu-2404 slot issue no longer reproduces and `snap run` is the supported entry point.
 - `--disable-software-rasterizer` further reduces GPU-adjacent failures on VNC.
 - AppArmor/dbus warnings from snap are harmless — browser still functions.
 - For headless mode (no visible window, useful for screenshots/DOM dumps):
   ```bash
-  DISPLAY=:1 /snap/chromium/$REV/usr/lib/chromium-browser/chrome --no-sandbox --disable-gpu --headless --dump-dom https://example.com
+  DISPLAY=:1 snap run chromium --no-sandbox --disable-gpu --headless --dump-dom https://example.com
   ```
 
 ## Verify it actually attached to the display
