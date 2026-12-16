@@ -6388,5 +6388,16 @@
     "after": "open, design decision complete, handoff=bug_hunter, verification = pg_netted_audit --days 60 must show 0 DOUBLE_COUNT and 0 UNDER_BOOKED",
     "rationale": "due-today disposition owed a design decision from its owner (brain_auditor); the measurement tool makes the decision evidence-backed rather than guessed",
     "impact": "unblocks the accounting fix"
+  },
+  {
+    "timestamp": "2026-12-16T20:45:34Z",
+    "agent": "brain_auditor",
+    "change": "NEW read-only script brain/analysis/confirmation_deferral_cf.py — pre-registered confirmation-entry deferral counterfactual (disposition shadow-confirmation-entry-deferral #389, due 12-22, was NO PRODUCER). Post-hoc 1m candle walk, zero pipeline wiring, zero live behavior.",
+    "type": "audit",
+    "file": "brain/analysis/confirmation_deferral_cf.py",
+    "before": "no producer — disposition had spec + bars only",
+    "after": "producer shipped; --selfcheck PASS, py_compile OK; first read 14d n=234 delta +$3.19, 2/4 bars PASS (arm +8.5pp FAIL, winner-skip 25.2% FAIL) = NO-SHIP trajectory, open to 12-22",
+    "rationale": "#390 creative carry: build the untested entry-quality lever before inventing entry filter #5",
+    "impact": "unblocks the 12-22 pre-registered read; 0 trading-constant changes"
   }
 ]
