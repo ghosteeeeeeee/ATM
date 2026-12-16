@@ -2727,3 +2727,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 13T -0.17 53.8% | 7d 84T -1.68 44.0%
 ### Findings: clean — no tracebacks; alerts are momentum/block/rollback noise only; 1 item due ≤24h (pg-netted double-count, 12-16, owner-assigned, no action today); rotating Q "coin_tracker scores updating?" = YES, agg_scores max age 8s (113 rows fresh)
 ### Recommendation: none
+
+## CEO Status — 20261216T024614Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 15T -0.27 53.3% | 7d 83T -1.22 47.0%
+### Findings: 1 overdue (pg-netted double-count, due today) + 3 due ≤24h (jup-trail eval, warrior monitor, orphan-closes reconcile); alerts only freq-deviation WARN + momentum blocks; worst 7d signal (Q: which is worst) = warrior-sr-confirm+ LONG 8T -0.46 25% — already on monitor #365 to 12-24, CEO one-key on table.
+### Recommendation: Serve the overdue pg-netted item (default NO CODE CHANGE stands) and decide the warrior LONG one-key at the 12-24 monitor deadline.
