@@ -1,4 +1,4 @@
-# Shadow disposition report — 2026-12-16T00:45:32.880385+00:00
+# Shadow disposition report — 2026-12-16T08:15:00.167168+00:00
 registry: 205 entries (open=23)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
@@ -162,7 +162,6 @@ registry: 205 entries (open=23)
 - DONE atr-trend-minus-extreme-cell-read: ? (?)
 - DONE pc-plus-weight-monitor-2: ? (?)
 - OPEN jup-trail-atr-arm-shadow: deadline=2026-12-17T00:00:00Z | (no parseable source)
-  -> DECISION DUE within 24h for jup-trail-atr-arm-shadow
 - DONE high-long-displacement-read: NO-SHIP (early read #314, due 11-29): bar (c) Fisher FAILS on independent re-measure — 7d p=0.1682 / 14d p=0.0817 / 30d p=0.1957 (none <0.05), reproducing #311 pre_read (0.177/0.079/0.108). Bar (a) n PASS (29/50/124), bar (b) net same-sign PASS (-1.79/-2.30/-5.06), bar (d) weekly 5/5 negative PASS, bar (f) save +$5.06/30d PASS — but threshold requires ALL six on re-measure; Fisher fail alone = NO-SHIP. Partner regime-conf-high-first-read already DONE #311 (KEEP 0.50, post-ship n=20 net -0.39). One-HIGH-instrument rule: mult stays 0.50; block does not ship. Prior art: [calwndar 2026-10-31] 'LONG in HIGH = regime routing + chop mechanics' (same direction, independent); [mtf macd 2026-10-02] don't blanket disable — armed HIGH-LONG cohort still wins. Re-open only with a method disclosure from #304 that reproduces Fisher p<0.05 on the same cohorts. (2026-11-28T16:45:01Z)
 - DONE amplify-feevictim-maker-rescore: NO SHIP — bars (i)/(iii)/(iv) all FAIL at the 12-15 read; route CLOSED for this cell. Fresh PG 12-15 12:35Z jup_yolo_mirrored|NORMAL|LONG: 30d n=19 gross +0.85 fees +0.29 net-of-fee +0.56 (bar ii PASS >= +0.25) BUT 7d n=10 net-of-fee -$0.07 and 14d n=11 net-of-fee -$0.02 = bar (iv) 7d/14d/30d SAME-SIGN FAILS (only the 30d aggregate is positive, driven by older fills); n=19 < bar (iii) n>=20 (and n collapsed 42 -> 19 over 14d = traffic drying up, not window drift); bar (i) maker/ALO fill>=80% never re-measured because (iii)+(iv) already fail. The12-01 #328 read that first cleared bar (ii) (+$0.39 maker-basis) is superseded: actual paid fee_total has fallen to $0.29/30d (maker fills landing) yet 7d/14d are still net-negative, so the cell's problem is GROSS not fees. Sibling victim cells unchanged (best prior +0.09). Default NO CHANGE stands; do not re-open without a fresh 30d read where 7d AND 14d are both net-of-fee positive. (?)
 - OPEN be-arm-peak-structural-read: deadline=2026-12-26T00:00:00Z | (no parseable source)
@@ -199,14 +198,13 @@ registry: 205 entries (open=23)
 - OPEN amplify-long-maker-scoped-fill-walk: deadline=2026-12-19T00:00:00Z | (no parseable source)
 - DONE amplify-rider-high-widen-counterfactual: REJECTED same-run 2026-12-09 #361 — every bar fails: net<0, all 4 weeks negative, no same-sign. Widen EXTREME->HIGH would have ADDED a losing regime to a validated cell. Logged so the counterfactual is not re-run. (2026-12-09T16:46:08Z)
 - OPEN amplify-bbsqueeze-high-long-cell-watch: deadline=2026-12-16T00:00:00Z | (no parseable source)
-  -> DEADLINE PASSED for amplify-bbsqueeze-high-long-cell-watch (default packet queued)
+  -> deadline passed (packet already issued) for amplify-bbsqueeze-high-long-cell-watch
 - OPEN amplify-weekly-why-not-2026-12-10: deadline=2026-12-14T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for amplify-weekly-why-not-2026-12-10
 - OPEN long-bias-above-shadow: deadline=? | (no parseable source)
 - OPEN monitor-warrior-chop-neverarmed: deadline=2026-12-17T00:00:00Z | (no parseable source)
-  -> DECISION DUE within 24h for monitor-warrior-chop-neverarmed
 - OPEN pg-netted-position-double-count: deadline=2026-12-16T00:00:00Z | (no parseable source)
-  -> DEADLINE PASSED for pg-netted-position-double-count (default packet queued)
+  -> deadline passed (packet already issued) for pg-netted-position-double-count
 - OPEN long-btc-trans-shadow: deadline=2026-12-18T00:00:00Z | (no parseable source)
 - OPEN amplify-aitrader-extreme-short-early: deadline=2026-12-24T00:00:00Z | (no parseable source)
 - OPEN amplify-atr-trend-plus-normal-long-early: deadline=2026-12-19T00:00:00Z | (no parseable source)
@@ -214,7 +212,6 @@ registry: 205 entries (open=23)
   -> deadline passed (packet already issued) for amplify-rider-extreme-clonehunt-preread-378
 - OPEN rider-high-vol-shadow: deadline=2026-12-20T00:00:00Z | (no parseable source)
 - OPEN exec-reconcile-orphan-closes: deadline=2026-12-17T00:00:00Z | (no parseable source)
-  -> DECISION DUE within 24h for exec-reconcile-orphan-closes
 - DONE amplify-why-not-2026-12-14: ? (?)
 - DONE postkill-kill-batch-2026-12-14: SHIPPED (2026-12-14)
 - OPEN kill-vacuum-kpi: deadline=2026-12-22T00:00:00Z | (no parseable source)
