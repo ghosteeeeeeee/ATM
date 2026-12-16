@@ -2103,4 +2103,5 @@ BY: auto_1hr
 
 ## TEAM UPDATES
 - [2026-12-16 09:48] auto_1hr: NO CONFIG CHANGE — 0T last hour, 0 open | hour $0.00 | 24h 15T 46.7% NET -$0.45 (gross -$0.30, fees $0.15, payoff 0.65), 7d -$2.07 (82T 46.3%), 14d -$4.09 (232T 50.4%) — size-reduce 0.25x file truth | 🌪️ STORM FIRED (window-min -1.95% / at-run -1.20%): counterfactual NEGATIVE -$0.42 | ai-trader-auto 0% n=3 = all CEO manual_sl_hit BTC trades (not a signal defect) | chop flag cleared 74th hour | pump-chain+ kill ratified pending T ack | rider boost declined (wider cohort net-negative), revert blocked by WR limb + control tape
+- [2026-12-16 10:48] auto_1hr: NO CONFIG CHANGE — 0T last hour, 0 open | hour $0.00 | 24h 15T 46.7% NET -$0.45 (gross -$0.30, fees $0.15, payoff 0.65), 7d -$2.07 (82T 46.3%), 14d -$4.09 (232T 50.4%) — size-reduce 0.25x file truth | no storm (window-min -1.09% / at-run -0.58%) | chop flag cleared 75th hour (unarmed 53.3% share, WR 0.0%) | rider boost declined again (wider cohort n=44 net -$0.77, static-only inert), revert blocked by WR limb + control tape | pump-chain+ kill ratified pending T ack | warrior-sr-confirm+ HIGH+EXTREME watch (0T last hour, no trigger)
 BY: auto_1hr
