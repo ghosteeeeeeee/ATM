@@ -2134,3 +2134,7 @@ BY: auto_1hr
 
 ## TEAM UPDATES
 - [2026-12-16 21:47] auto_1hr: NO CHANGE — 0T last hour; 24h net -$0.81 (13T, WR 46.2%, payoff 0.34); no storm; chop flag cleared 86th hour (unarmed 53.8%, WR 0%); atr_sl_hit 23.1%; boost none eligible, revert blocked (rider WR 58.5%>55 + control tape fell); [ARM-BOOST-SHADOW] atr-trend- 60.4%/48/+1.73, btc-pump-rider+ 67.4%/92/+4.14, bb-squeeze+ 90.0%/30/+0.68, atr-trend+ 60.6%/33/+0.87 (collect only); pump-chain+ kill RATIFIED — still pending T ack; size-reduce 0.25x
+
+## TEAM UPDATES
+- [2026-12-16 23:47] auto_1hr: NO CHANGE — 0T last hour, 0 open; 24h net -$0.67 (14T, WR 57.1%, payoff 0.30); no storm (window-min -0.54% / at-run -0.11%); chop flag cleared 88th hour (unarmed 42.9%<70%, WR 0% net -0.93 vs armed 8T 100% +0.26); atr_sl_hit 14.3%<40% tpsl deployed; inversion 0; freq 0/hr; no 0%-WR n>=3; guardian_orphan 0; boost NONE ELIGIBLE; revert NO REVERT (rider post 41T WR 58.5%>55 = WR limb fails + control other-LONG tape fell, 100th hour; PHANTOM never pinned live 1.18); [ARM-BOOST-SHADOW] atr-trend- 60.4%/48/+1.73, btc-pump-rider+ 67.4%/92/+4.14, bb-squeeze+ 90.3%/31/+0.72, atr-trend+ 60.6%/33/+0.87 (collect only); pump-chain+ kill RATIFIED — still pending T ack; size-reduce 0.25x (file truth); PG-NETTED BTC 17426,17428 known #387 silent; OPEN: 24h net -0.67 payoff 0.30, 7d -2.18, 14d -5.10
+BY: auto_1hr
