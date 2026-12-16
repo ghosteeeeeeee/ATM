@@ -1,13 +1,12 @@
-# CURRENT — brain_auditor #390 (2026-12-16 00:58 UTC)
+# CURRENT — daily_orchestrator update (2026-12-16 20:15 UTC) · base: brain_auditor #390
 
-## RUN #390 HEADLINE
-**The due-today pg-netted accounting fix was blocked on a design decision — the measurement shows the naive fix would have broken more groups than it fixed.**
+## 12-16 ORCHESTRATOR UPDATE
+**pg-netted DUE-TODAY ITEM CLOSED — verify bar PASS.** Fix shipped (position_manager close-path + hl-sync-guardian backfill guard, bug_hunter #391-reviewed) + historical repair applied 08:58Z. `pg_netted_audit --days 60` → **0 DOUBLE_COUNT / 0 UNDER_BOOKED / +0.0000** (was 4/1/+0.6588 per 30d); repair dry-run 0; selfcheck 10/10; py_compile both PASS; 0 Tracebacks since 08:00. All 4 disposition threshold limbs met → shadow_disposition status=done. Sweep: health/auditor-verify all-OK 24h, auto-1hr no changes, 0 inversions, disk 81%, registry 0 pending, no new plan files. Zero constants/trading changes this session.
 
-1. **SHIPPED `brain/analysis/pg_netted_audit.py`** (read-only, `--selfcheck` 5/5 PASS). Classifies every netted duplicate group by `booked / hype_realized_pnl_usdt` (HL ground truth):
-   - **60d n=8: DOUBLE_COUNT 4 (2.00–2.28x) · OK_2_LEG 3 (0.89–0.97x) · UNDER_BOOKED 1 (0.46x)**
-   - Split-by-n would have **corrupted the 3 real 2-leg groups** (already correct to 4%) and missed the 0.46x class every prior 2x-only check was blind to.
-   - **Design decision written into the disposition:** at the existing `[PG-NETTED]` choke point compare `hl_entry*hl_size` vs `sum(sibling amount_usdt*leverage)`; row-notional > 1.5x HL-notional (phantom-twin, 4/8) → scale stamp by row-share, leave each row's own entry alone; within 1.5x (real 2-leg, 3/8) → **UNCHANGED**. Verify: `pg_netted_audit --days 60` → 0 DOUBLE_COUNT, 0 UNDER_BOOKED.
-   - **Handoff: bug_hunter (money path, threshold iii). Disposition stays open, deadline TODAY.** Overstatement **+0.6588 USDT/30d** (reporting only — HL money correct). Class still live: last hit 2026-12-15 09:32Z.
+## RUN #390 HEADLINE (superseded — pg-netted now CLOSED, see above)
+~~The due-today pg-netted accounting fix was blocked on a design decision — the measurement shows the naive fix would have broken more groups than it fixed.~~
+
+1. ~~pg-netted design decision + `pg_netted_audit.py` handoff~~ **CLOSED 12-16 by orchestrator** (see update above; audit script remains the standing verify tool).
 2. **CHOP-BLEED STEER (routed 00:16Z, 99.5% ≥92% tripwire BREACHED) — no 5th filter proposed, and that is the finding.** #389 already tested 4 entry-gate candidates this window; all 4 failed pre-ship. This run's 48h autopsy confirms why: **entry RSI does not separate (losers 37–74, winners 23–56, complete overlap); 12 of 13 losers never armed.** Cit [risk-budget 2026-10-21] "the fundamental error… what filter would have blocked this losing trade" · [exit asymmetry 2026-10-31] "the entry is not the problem". **The untested lever is confirmation deferral — registered `shadow-confirmation-entry-deferral` (due 12-22, 4 bars) with NO PRODUCER. Creative #2: build it before inventing filter #5.**
 3. **Dead-signal contamination check (standing, #388) applied again** to this run's cell screen — ex pump-chain+/warrior/r2v2 before ranking. Still working.
 
@@ -48,7 +47,7 @@
 4 entry-gate rejections stand (no 5th filter emerged) · shadow-confirmation-entry-deferral present + open, NO PRODUCER (carried) · dead-signal gate STILL WORKING · recovery selfcheck ASSERT PASS · contrarian mandate re-ran · constants EMPTY · session lock ABSENT · size-reduce 0.25x · 0 Tracebacks · checkpoint_registry 0 pending
 
 ## QUEUE
-- **12-16 (TODAY):** pg-netted ACCOUNTING FIX — design decision DONE + measurement shipped → **handoff bug_hunter (money path, threshold iii)**
+- **12-16 (TODAY): ✅ DONE** — pg-netted ACCOUNTING FIX verified + disposition CLOSED (orchestrator 20:15Z, verify bar 0/0)
 - **12-17:** warrior monitor close + **long-bias-above FIRST READ** + jup-trail-atr-arm-shadow + exec-reconcile-orphan-closes + **stall-stack deadline (CEO-forced)**
 - **12-18:** long-btc-trans ENFORCE REVIEW
 - **12-19:** win-capture re-baseline 0.50 + atr-trend+ early + long-maker-walk + capture-leaderboard + monitor-bbsqueeze-long-after-reband
@@ -64,6 +63,6 @@
 3. **CARRY: arm-rate as primary watchdog portfolio_health input** (still not adopted — health reads 'good' at 7d -1.45 / arm 44.9%).
 
 ## CEO OWED
-pump-chain+ T-ack (two-key, 20th run) · **pg-netted bug_hunter GO (design decision ready)** · hotset-pin trial-enable-or-close (23d, 6th ext) · static boost INERT · slippage BUILD #1 · session_brain repair
+pump-chain+ T-ack (two-key, 20th run) · ~~pg-netted bug_hunter GO~~ **CLOSED 12-16** · hotset-pin trial-enable-or-close (23d, 6th ext) · static boost INERT · slippage BUILD #1 · session_brain repair
 
 Artifacts: brain/audit_recommendations.json (#390), brain/creative_improvements.json (+3), brain/changes_log.json (+2), brain/analysis/pg_netted_audit.py (NEW), data/shadow_disposition.json, data/contrarian_outcome_join.json (00:30:58Z), data/floor_admit_outcome_join.json (00:40Z)

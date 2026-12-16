@@ -630,20 +630,62 @@ def _backfill_hl_pnl_recent_closes():
             lev = float(leverage) if leverage else 10
             hl_pnl_pct = round(hl_raw_move * lev, 4)
 
+            # PG-NETTED sibling rule (bug_hunter #391 finding 2): netted-group
+            # rows all map to ONE HL close — only the group leader (lower id)
+            # books pnl_usdt; the sibling stamps hype/exit (ground truth) but
+            # books 0. Without this the backfill re-writes full truth onto
+            # EVERY sibling row ~60s after close-path reconcile and re-doubles
+            # the group (log-proven 2026-12-15: #17426/#17428 rewritten at
+            # 09:34/09:35/09:36/09:37). Overlap guard = same netted signature
+            # as position_manager (sequential re-entries are NOT siblings).
+            _pg_zero_pnl = False
+            try:
+                cur.execute('''
+                    SELECT s.id
+                    FROM trades t
+                    JOIN trades s ON s.token = t.token AND s.direction = t.direction
+                                 AND s.id <> t.id AND s.status = 'closed'
+                                 AND s.open_time < t.close_time
+                                 AND t.open_time < s.close_time
+                    WHERE t.id = %s
+                      AND ABS(EXTRACT(EPOCH FROM (s.close_time - t.close_time))) < 15
+                    ORDER BY s.id
+                    LIMIT 1
+                ''', (trade_id,))
+                _pg_sib_row = cur.fetchone()
+                if _pg_sib_row and trade_id > _pg_sib_row[0]:
+                    _pg_zero_pnl = True
+            except Exception:
+                _pg_zero_pnl = False
+
             # Update trade with HL ground truth
-            cur.execute('''
-                UPDATE trades
-                SET pnl_usdt = %s, pnl_pct = %s,
-                    hype_realized_pnl_usdt = %s, hype_realized_pnl_pct = %s,
-                    exit_price = %s
-                WHERE id = %s AND is_guardian_close = FALSE
-            ''', (round(total_pnl, 4), hl_pnl_pct,
-                  round(total_pnl, 6), hl_pnl_pct,
-                  wavg_exit, trade_id))
+            if _pg_zero_pnl:
+                cur.execute('''
+                    UPDATE trades
+                    SET pnl_usdt = 0, pnl_pct = 0,
+                        hype_realized_pnl_usdt = %s, hype_realized_pnl_pct = %s,
+                        exit_price = %s
+                    WHERE id = %s AND is_guardian_close = FALSE
+                ''', (round(total_pnl, 6), hl_pnl_pct,
+                      wavg_exit, trade_id))
+            else:
+                cur.execute('''
+                    UPDATE trades
+                    SET pnl_usdt = %s, pnl_pct = %s,
+                        hype_realized_pnl_usdt = %s, hype_realized_pnl_pct = %s,
+                        exit_price = %s
+                    WHERE id = %s AND is_guardian_close = FALSE
+                ''', (round(total_pnl, 4), hl_pnl_pct,
+                      round(total_pnl, 6), hl_pnl_pct,
+                      wavg_exit, trade_id))
             conn.commit()
             updated += 1
-            log(f'  {token}#{trade_id} HL PNL backfill: pnl_usdt {total_pnl:+.4f} (was computed) '
-                f'exit={wavg_exit:.4f}', 'PASS')
+            if _pg_zero_pnl:
+                log(f'  {token}#{trade_id} HL PNL backfill: PG-NETTED sibling -> pnl_usdt 0 '
+                    f'(leader books truth), hype={total_pnl:+.4f} exit={wavg_exit:.4f}', 'PASS')
+            else:
+                log(f'  {token}#{trade_id} HL PNL backfill: pnl_usdt {total_pnl:+.4f} (was computed) '
+                    f'exit={wavg_exit:.4f}', 'PASS')
 
         if updated:
             log(f'HL PNL backfill complete: {updated}/{len(recent)} updated', 'INFO')

@@ -49671,3 +49671,20 @@ no storm (window-min +0.00% / at-run +1.00%)
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-16 20:15 UTC] Daily Orchestrator
+
+**Task:** Due-today item `pg-netted-position-double-count` — verify the shipped accounting fix against the disposition threshold and close it. Plus full intelligence sweep.
+
+**Validation (all PASS):**
+- `pg_netted_audit.py --days 60` → **0 DOUBLE_COUNT, 0 UNDER_BOOKED, overstatement +0.0000** (was 4 DC / 1 UB, +0.6588/30d) — the disposition's own verify bar.
+- `pg_netted_repair.py` dry-run → 0 mis-booked groups remain (historical repair applied 08:58Z, backup present).
+- `pg_netted_audit.py --selfcheck` → 10/10 ASSERT PASS.
+- `py_compile` position_manager.py + hl-sync-guardian.py → PASS.
+- 0 Tracebacks in pipeline journal since 08:00; Portfolio lines clean at 20:09; checkpoint_registry 0 pending; disk 81% < 85% gate.
+
+**Outcome:** Disposition status → **done** (threshold limbs i–iv all met; bug_hunter #391 findings embedded in shipped code). The due-today money-path item is CLOSED with evidence.
+
+**Sweep results:** health-monitor all-OK (anomaly-only, no WARN 24h) · auditor-verify all-OK hourly · auto-1hr 24h "Changes: None" all runs · signal_report 0 inversions · blacklist experiment COMPLETE (77 tokens 0 KEEP, no batches planned) · plans/ no new files since 12-13 (remaining candidates CEO-gated) · hl-sync-guardian daemon healthy (log fresh, LOCK-WAIT throttle lines benign).
+
+**No trading/constant changes made.** Commit: pg-netted fix (position_manager, hl-sync-guardian, repair+audit scripts) + this session's docs.

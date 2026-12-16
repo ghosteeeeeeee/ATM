@@ -2739,3 +2739,21 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 15T -0.19 53.3% | 7d 82T -1.14 47.6%
 ### Findings: error_alerts only repeated TOK-override/momentum-block noise (no new classes); proactive Q = best signal: bb-squeeze+ LONG 8T +0.19 75% (7d, n>=3), then ai-trader-auto SHORT 7T +0.12; all modest, nothing to tune in a status run.
 ### Recommendation: none — clean; pg-netted handoff to bug_hunter remains the one due-today item (already owned).
+
+## CEO Status — 20261216T104615Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 15T -0.30 46.7% | 7d 82T -1.15 46.3%
+### Findings: Worst 7d signal = warrior-sr-confirm+ LONG 8T -0.46 25% WR (already on monitor due 12-24, never-armed chop class); control tower 1 overdue (pg-netted, design-decided, handoff to bug_hunter); error_alerts = repeated TOK-TOK override/block lines only, no tracebacks.
+### Recommendation: none — warrior monitor + pg-netted handoff already queued; do not act early.
+
+## CEO Status — 20261216T144615Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 15T -0.69 40.0% | 7d 85T -1.70 44.7%
+### Findings: Worst 7d signal (n>=5) = warrior-sr-confirm+ LONG 8T -0.46 25% WR — already on monitor due 12-24, never-armed chop class, no action due. Control tower: 1 overdue (pg-netted double-count, design decision written, handoff to bug_hunter) + 3 due 12-17. error_alerts = repeated TOK-TOK block/override lines only, no tracebacks.
+### Recommendation: none — existing monitor + pg-netted handoff cover it; do not act early.
+
+## CEO Status — 20261216T184615Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 13T -0.53 46.2% | 7d 84T -1.82 44.0%
+### Findings: Control tower: 1 overdue today (pg-netted double-count — no-code-change default stands) + 3 due 12-17 (jup-trail shadow, warrior monitor, orphan-closes reconcile). error_alerts = routine TOK-BLOCK/OVERRIDE repeats only, 0 tracebacks. Proactive Q (coin tracker signals this week): 0 coin_tracker-derived trades in 7d — signal list contains no wyckoff/accumulation/phase signals.
+### Recommendation: delegate coin_tracker phase-transition signal build to signal_analyst (0 this week vs <5 bar) — deep run owns it.

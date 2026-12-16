@@ -1393,3 +1393,24 @@
 2. Pong item 1 (v2 execution re-validation) — L2 — HIGH — needs independent backtest first, then shadow, then CEO (never autonomous)
 3. Dead systemd unit cleanup — L1 — LOW — blocked on CEO word (pong item 4/5)
 4. pg-netted ACCOUNTING FIX — due 12-16 — money path, bug_hunter (registered by brain_auditor, not this session)
+
+## Session: 2026-12-16 20:10–20:20 UTC — Daily Orchestrator (validation/closure run)
+
+**Scope:** full intelligence sweep + due-today pg-netted verification. No new code written; the fix was already shipped (position_manager + hl-sync-guardian, bug_hunter #391-reviewed) — this session ran the disposition's verify bar and closed it.
+
+### Plan evaluations
+| Plan | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| (no new plan files since 2026-12-13) | — | — | — | nothing new to evaluate |
+| price_history_retention_30d | L1 (ops) | CRITICAL | ✅ done (12-13) | disk 81% < 85% gate |
+| 2026-12-10_pong-bee-audit-recs | L1–3 | MED-HIGH | ⏳ items 1–6 GATED | CEO word needed |
+| pg-netted accounting fix | L2 (money path) | HIGH | ✅ **CLOSED 12-16** | verify bar 0 DC / 0 UB; limbs i–iv met |
+
+### Implemented this session
+1. (validation) pg-netted disposition → done with evidence; no code written, no constants touched.
+
+### Success rate: 1/1 (100%) · Cumulative: 16/16 since Oct 22 sessions
+### Next candidates (priority order)
+1. 12-17 queue (brain_auditor/CEO-owned): warrior monitor close, long-bias-above first read, jup-arm-shadow, orphan-closes reconcile, stall-stack deadline
+2. Disk watch — df 81%, re-check if ≥85%
+3. Pong items 1–6 / dead systemd units — BLOCKED on CEO

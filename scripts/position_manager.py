@@ -1710,6 +1710,85 @@ def close_paper_position(trade_id: int, reason: str, exit_detail: str = None) ->
             except Exception as e:
                 log(f"[Position Manager] HL backfill failed (non-fatal): {e}")
 
+        # ── PG-NETTED sibling reconciliation (brain_auditor #391) ──────────────
+        # One HL position = ONE realized pnl. When a same token+direction
+        # sibling closed within 15s, both PG rows map to the SAME HL close:
+        # leader (lower id) books ground truth, the other row books 0.
+        # Without this the group sum lands at N x truth (pg_netted_audit
+        # measured 5/8 historical groups wrong, +0.65 USDT/30d overstatement).
+        # Runs regardless of mirror_close success — truth is read from
+        # whichever sibling already carries hype_realized_pnl_usdt.
+        # Known limit: signal_outcomes/ab_results keep their pre-reconcile
+        # values (trades table is the source of truth); paper groups with no
+        # hype on either row are left untouched (audit can still see them).
+        try:
+            # Aliased columns: cur is RealDictCursor (position_manager.py:405) —
+            # duplicate bare column names collapse and tuple-unpack silently
+            # fails (bug_hunter #391 finding 1).
+            # Open-window overlap in the JOIN: sequential re-entries that close
+            # within 15s but never co-exist are NOT one netted position
+            # (finding 3, AAVE #12472/#12473 repro).
+            cur.execute("""
+                SELECT s.id AS s_id,
+                       s.hype_realized_pnl_usdt AS s_hype,
+                       t.hype_realized_pnl_usdt AS t_hype,
+                       COALESCE(s.hl_notional_usdt, s.amount_usdt * s.leverage) AS s_not,
+                       COALESCE(t.hl_notional_usdt, t.amount_usdt * t.leverage) AS t_not,
+                       s.leverage AS s_lev,
+                       t.leverage AS t_lev
+                FROM trades t
+                JOIN trades s ON s.token = t.token AND s.direction = t.direction
+                             AND s.id <> t.id AND s.status = 'closed'
+                             AND s.open_time < t.close_time
+                             AND t.open_time < s.close_time
+                WHERE t.id = %s AND t.status = 'closed'
+                  AND ABS(EXTRACT(EPOCH FROM (s.close_time - t.close_time))) < 15
+                ORDER BY s.id
+                LIMIT 1
+            """, (trade_id,))
+            _pg_sib = cur.fetchone()
+            if _pg_sib:
+                _s_id = _pg_sib['s_id']
+                _s_hype = _pg_sib['s_hype']
+                _t_hype = _pg_sib['t_hype']
+                _s_not = _pg_sib['s_not']
+                _t_not = _pg_sib['t_not']
+                _s_lev = _pg_sib['s_lev']
+                _t_lev = _pg_sib['t_lev']
+                # Both stamped with DIFFERENT truth = two distinct HL positions
+                # (netted groups carry identical hype on every row) -> leave alone.
+                _distinct = (_t_hype is not None and _s_hype is not None
+                             and abs(float(_t_hype) - float(_s_hype)) > 1e-9)
+                _pg_truth = None if _distinct else (
+                    _t_hype if _t_hype is not None else _s_hype)
+                if _pg_truth is not None:
+                    _pg_self_is_leader = (trade_id < _s_id)
+                    _leader_id = trade_id if _pg_self_is_leader else _s_id
+                    _zero_id = _s_id if _pg_self_is_leader else trade_id
+                    _lead_not = _t_not if _pg_self_is_leader else _s_not
+                    _lead_lev = _t_lev if _pg_self_is_leader else _s_lev
+                    # pnl_pct = truth / notional * 100 * leverage (leveraged %,
+                    # matches hype close convention verified vs 10 normal closes).
+                    # Notional fallback = amount_usdt * leverage (margin -> notional),
+                    # NOT bare amount_usdt (finding 5: bare margin + *lev = 5-10x pct).
+                    _lead_pct = (round(float(_pg_truth) / float(_lead_not)
+                                       * 100 * int(_lead_lev or 1), 4)
+                                 if _lead_not else 0)
+                    cur.execute(
+                        "UPDATE trades SET pnl_usdt=%s, pnl_pct=%s "
+                        "WHERE id=%s AND status='closed'",
+                        (round(float(_pg_truth), 4), _lead_pct, _leader_id))
+                    cur.execute(
+                        "UPDATE trades SET pnl_usdt=0, pnl_pct=0 "
+                        "WHERE id=%s AND status='closed'",
+                        (_zero_id,))
+                    conn.commit()
+                    log(f"[Position Manager] [PG-NETTED] reconciled #{_leader_id}+#{_zero_id} "
+                        f"{token} {direction}: leader books truth={float(_pg_truth):+.4f}, "
+                        f"sibling books 0 (one HL position = one pnl, #391)")
+        except Exception as e:
+            log(f"[Position Manager] [PG-NETTED] sibling reconcile skipped (non-fatal): {e}")
+
         # Record to ab_results on close — wrap with verbose logging so failures are never silent
         ab_errors = []
         if experiment and sl_dist:
@@ -2910,6 +2989,7 @@ def refresh_current_prices(server: str = SERVER_NAME):
         if _pk[0]:
             _pg_tok_rows[_pk] = _pg_tok_rows.get(_pk, 0) + 1
     _pg_netted_logged = set()
+    _pg_share_fb_logged = set()
     for pos in positions:
             token = str(pos.get('token') or '').upper()
             trade_id = pos.get('id')
@@ -2988,16 +3068,56 @@ def refresh_current_prices(server: str = SERVER_NAME):
                 # this coin+direction shares the ONE netted HL position, so the
                 # entry rewrite + hl_unrealized below stamp every row = double-count.
                 _pg_n = _pg_tok_rows.get((token, direction), 0)
-                if _pg_n > 1 and (token, direction) not in _pg_netted_logged:
-                    _pg_netted_logged.add((token, direction))
-                    _pg_ids = ",".join(
-                        str(p.get('id')) for p in positions
-                        if str(p.get('token') or '').upper() == token
-                        and str(p.get('direction') or '').upper() == direction)
-                    log(f"  [PG-NETTED] {token} {direction} {_pg_n} open PG rows (ids {_pg_ids}) "
-                        f"share ONE HL position — about to stamp hl_entry={hl_entry} "
-                        f"hl_unrealized={hl_unrealized} onto every row (double-count). "
-                        f"see shadow_disposition pg-netted-position-double-count")
+                _pg_share = 1.0
+                if _pg_n > 1:
+                    # PG-NETTED accounting fix (brain_auditor #391, disposition
+                    # pg-netted-position-double-count): ONE HL position = ONE
+                    # unrealized pnl. Each sibling row stamps hl_unrealized ×
+                    # row_share (own notional / sum of sibling notionals) so the
+                    # group SUM equals HL truth for BOTH classes (phantom-twin
+                    # and real 2-leg) — no 1.5x discriminator needed (that
+                    # design was measured to miss 4/5 historical double-counts,
+                    # see evidence_391 in the disposition).
+                    if (token, direction) not in _pg_netted_logged:
+                        _pg_netted_logged.add((token, direction))
+                        _pg_ids = ",".join(
+                            str(p.get('id')) for p in positions
+                            if str(p.get('token') or '').upper() == token
+                            and str(p.get('direction') or '').upper() == direction)
+                        log(f"  [PG-NETTED] {token} {direction} {_pg_n} open PG rows (ids {_pg_ids}) "
+                            f"share ONE HL position — stamping hl_unrealized={hl_unrealized} "
+                            f"split by row notional share. "
+                            f"see shadow_disposition pg-netted-position-double-count")
+                    try:
+                        _pg_share_ok = False
+                        if db_cur:
+                            db_cur.execute(
+                                "SELECT id, amount_usdt, leverage FROM trades "
+                                "WHERE status='open' AND server='Hermes' "
+                                "AND token=%s AND direction=%s",
+                                (token, direction))
+                            _pg_sib = db_cur.fetchall()
+                            _pg_tot = sum(float(r[1] or 0) * float(r[2] or 1) for r in _pg_sib)
+                            _pg_own = sum(float(r[1] or 0) * float(r[2] or 1)
+                                          for r in _pg_sib if r[0] == trade_id)
+                            if _pg_tot > 0 and _pg_own > 0:
+                                _pg_share = _pg_own / _pg_tot
+                                _pg_share_ok = True
+                        if not _pg_share_ok:
+                            # Silent 1.0 fallback = full stamp = the original
+                            # double-count (bug_hunter #391 finding 6) — log it.
+                            if (token, direction) not in _pg_share_fb_logged:
+                                _pg_share_fb_logged.add((token, direction))
+                                log(f"  [PG-NETTED] {token} {direction} share query "
+                                    f"unavailable (db_cur={bool(db_cur)}) — stamping "
+                                    f"FULL hl_unrealized (double-count risk, #391)")
+                    except Exception as e:
+                        _pg_share = 1.0
+                        if (token, direction) not in _pg_share_fb_logged:
+                            _pg_share_fb_logged.add((token, direction))
+                            log(f"  [PG-NETTED] {token} {direction} share query failed "
+                                f"({e}) — stamping FULL hl_unrealized "
+                                f"(double-count risk, #391)")
 
                 # If entry is 0 but HL has it, backfill from HL
                 if entry <= 0 and hl_entry > 0:
@@ -3050,7 +3170,10 @@ def refresh_current_prices(server: str = SERVER_NAME):
                                  if _seed_pk else None)
                     pnl_pct = compute_live_pnl(_ep, cur_price, direction)   # pnl_utils
                     pos['pnl_pct'] = pnl_pct
-                    pos['pnl_usdt'] = hl_unrealized if hl_unrealized else 0
+                    # _pg_share < 1 only when >1 open row shares the ONE HL
+                    # position (#391): group sum of pnl_usdt must equal HL truth.
+                    # pnl_pct stays a per-row rate (not additive) — untouched.
+                    pos['pnl_usdt'] = (hl_unrealized if hl_unrealized else 0) * _pg_share
                     pos['entry_price'] = _ep  # fix in-memory entry to match HL
                     if _seed_new:
                         log(f"  [PeakReanchor] {token} {direction} trade={trade_id} "
@@ -3146,7 +3269,11 @@ def refresh_current_prices(server: str = SERVER_NAME):
                     cur_price = 0
 
             # pnl_usdt = unrealized_pnl directly (already in USDT)
-            pnl_usdt = round(hl_unrealized, 2)
+            # _pg_share: netted-group split (#391) — this block persists LAST,
+            # so the share MUST be applied here or it would overwrite the
+            # scaled stamp from the PeakReanchor block above with the full
+            # hl_unrealized on every sibling row (the original double-count).
+            pnl_usdt = round(hl_unrealized * _pg_share, 2)
 
             if cur_price > 0:
                 # ── Peak price tracking for trailing SL ────────────────────────
