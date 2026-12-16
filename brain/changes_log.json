@@ -6366,5 +6366,27 @@
     "after": "open disposition with kill/ship bars",
     "rationale": "chop-bleed steer: entry-quality work — no gate cleared pre-ship bar, so ship a shadow with pre-registered bars instead of a blind gate",
     "impact": "0 trading config changes; shadow collector build-or-kill due 12-22"
+  },
+  {
+    "timestamp": "2026-12-16T00:58:00Z",
+    "agent": "brain_auditor",
+    "change": "New read-only audit script brain/analysis/pg_netted_audit.py — booked-vs-HL-truth ratio census for netted duplicate groups (4 DOUBLE_COUNT / 3 OK_2_LEG / 1 UNDER_BOOKED over 60d); --selfcheck 5/5 PASS. Zero trading behavior.",
+    "type": "audit",
+    "file": "brain/analysis/pg_netted_audit.py",
+    "before": "n/a (new file)",
+    "after": "ratio classifier: booked / hype_realized_pnl_usdt; verdicts OK_2_LEG / DOUBLE_COUNT / UNDER_BOOKED / NO_GROUND_TRUTH",
+    "rationale": "pg-netted accounting fix (due 12-16) was blocked on a design decision: a blanket split-by-n would have CORRUPTED the 3 real 2-leg groups. The ratio census is the evidence that makes the correct fix obvious and gives bug_hunter a pass/fail test.",
+    "impact": "enables the money-path fix; overstatement measured at +0.6588 USDT/30d"
+  },
+  {
+    "timestamp": "2026-12-16T00:58:00Z",
+    "agent": "brain_auditor",
+    "change": "shadow_disposition pg-netted-position-double-count: appended design decision + recommended fix spec + verification command; handoff set to bug_hunter (money path, threshold iii). Status stays open.",
+    "type": "data",
+    "file": "data/shadow_disposition.json",
+    "before": "open, blocked on design decision",
+    "after": "open, design decision complete, handoff=bug_hunter, verification = pg_netted_audit --days 60 must show 0 DOUBLE_COUNT and 0 UNDER_BOOKED",
+    "rationale": "due-today disposition owed a design decision from its owner (brain_auditor); the measurement tool makes the decision evidence-backed rather than guessed",
+    "impact": "unblocks the accounting fix"
   }
 ]

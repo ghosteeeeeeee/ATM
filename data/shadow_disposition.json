@@ -4390,7 +4390,9 @@
         "net_profit_overstatement_30d": 0.64,
         "gross_double_counted_30d": 1.16,
         "scoping": "7/7 pairs ai-trader-auto | ai-trader-pending = CEO ai-trader auto-ladder only"
-      }
+      },
+      "evidence_append_20261216": "brain_auditor #390 MEASUREMENT SHIPPED: brain/analysis/pg_netted_audit.py ('--selfcheck 5/5 PASS'; reads hype_realized_pnl_usdt = HL ground truth, stamped identically on every row of a netted group). 60d census n=8 groups: DOUBLE_COUNT 4 (ratio 2.00-2.28x) / OK_2_LEG 3 (ratio 0.89-0.97x) / UNDER_BOOKED 1 (ratio 0.46x). 30d overstatement +0.6588 USDT. DESIGN DECISION (the thing that was blocking the fix): the remedy is NOT 'split hl_unrealized by n rows' — 3 of 8 groups are REAL 2-leg positions where each row already books its own leg correctly (sum ~= truth to 4%); a blanket split would CORRUPT them into under-booking. The discriminator is only knowable by comparing the group's booked sum against hype_realized_pnl_usdt (post-close) or, at open, comparing hl_entry*hl_size against sum(sibling amount_usdt*leverage). RECOMMENDED FIX for bug_hunter (money path, threshold iii): at the existing [PG-NETTED] choke point in position_manager.py, compute _pg_row_notionals = sum(amount_usdt*leverage) over sibling open rows and _hl_notional = hl_entry*hl_size; when _pg_row_notionals > 1.5*_hl_notional the group over-claims (phantom-twin class, 4/8) -> stamp hl_unrealized scaled by row_share = row_notional/_pg_row_notionals onto each row and leave each row's own entry_price alone. When the two are within 1.5x (real 2-leg, 3/8) leave behaviour UNCHANGED. Verify with: python3 brain/analysis/pg_netted_audit.py --days 60 must show 0 DOUBLE_COUNT and 0 UNDER_BOOKED after the fix. Scope stays the ai-trader ladder path (7/7 historical pairs).",
+      "handoff": "bug_hunter (money path, threshold iii) — design decision complete, measurement tool shipped"
     },
     {
       "id": "long-btc-trans-shadow",

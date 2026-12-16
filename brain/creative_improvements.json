@@ -14423,5 +14423,35 @@
     "category": "observability",
     "status": "carried",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-16T00:55:00Z",
+    "run": "#390",
+    "idea": "PHANTOM-ROW ratio census — validate every group-stamped telemetry column against its single ground-truth source, and hunt the UNDER-booked class too",
+    "rationale": "pg_netted_audit.py classified 8 netted groups by booked/truth ratio: 4 DOUBLE_COUNT (2.00-2.28x), 3 OK_2_LEG (0.89-0.97x), 1 UNDER_BOOKED (0.46x). Every prior check hunted only the 2x class, so the 0.46x group was invisible — and a naive 'split by n rows' fix would have corrupted the 3 correct groups. The ratio framing (booked / single truth source) is what made the design decision obvious in one query.",
+    "expected_impact": "prevents a money-path fix that would have broken 3 of 8 correct groups; surfaces a previously invisible under-booking error class",
+    "category": "accounting/observability",
+    "status": "shipped",
+    "risk": "none (read-only script, selfcheck 5/5)"
+  },
+  {
+    "date": "2026-12-16T00:55:00Z",
+    "run": "#390",
+    "idea": "CARRY: build the confirmation-entry-deferral producer BEFORE inventing entry filter #5",
+    "rationale": "#389 tested 4 entry-gate candidates against the routed chop-bleed steer and ALL 4 failed pre-ship (dead-signal contamination / prior-art p=0.073 / winner-kill 26% / ex-dead flat). #386/#270 both concluded the discriminator is post-entry momentum (arm), not entry conditions. The one untested entry-quality lever is deferral-to-confirmation, already pre-registered as shadow-confirmation-entry-deferral (due 12-22, 4 bars) with NO producer built. Building a5th filter on the same failed premise is the definition of insanity.",
+    "expected_impact": "answers the only open entry-quality question with data instead of another rejected filter",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low (log-only shadow, pre-registered bars, default NO-SHIP)"
+  },
+  {
+    "date": "2026-12-16T00:55:00Z",
+    "run": "#390",
+    "idea": "CARRY: arm-rate as primary watchdog portfolio_health input",
+    "rationale": "watchdog still reads portfolio_health='good' while 7d net is negative and 7d arm rate is ~48%; arm rate is the only variable that predicts PnL in every bucket cut (direction, regime, btc_trend_bias, signal) — #388 creative #1",
+    "expected_impact": "earlier CEO attention during chop bleed",
+    "category": "observability",
+    "status": "carried",
+    "risk": "none"
   }
 ]
