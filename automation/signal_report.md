@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-16 18:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-17 00:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,324 | **WR:** 51.8% | **PnL:** -144.82%
+- **Total trades (all time):** 4,327 | **WR:** 51.8% | **PnL:** -143.64%
 - **Date range:** 2026-07-29 → 2026-12-16
 
 ---
@@ -59,6 +59,5 @@ None found. Top performers are already enabled.
 | 2026-12-11 | c6cb19e | trendline: the active-refit / closed-freeze split (the CEO: ... |
 | 2026-12-10 | 7b74c37 | auto_1hr: storm packet (window-min -1.57%) + hourly log 2026... |
 | 2026-12-10 | cfa782b | automation: hourly analysis 2026-12-10 10:58 — no config cha... |
-| 2026-12-09 | f901d6f | trendline: the own-conclusions r1 recipe applied — the pierc... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

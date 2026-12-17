@@ -2757,3 +2757,15 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 13T -0.53 46.2% | 7d 84T -1.82 44.0%
 ### Findings: Control tower: 1 overdue today (pg-netted double-count — no-code-change default stands) + 3 due 12-17 (jup-trail shadow, warrior monitor, orphan-closes reconcile). error_alerts = routine TOK-BLOCK/OVERRIDE repeats only, 0 tracebacks. Proactive Q (coin tracker signals this week): 0 coin_tracker-derived trades in 7d — signal list contains no wyckoff/accumulation/phase signals.
 ### Recommendation: delegate coin_tracker phase-transition signal build to signal_analyst (0 this week vs <5 bar) — deep run owns it.
+
+## CEO Status — 20261216T224616Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 14T -0.52 57.1% | 7d 84T -1.38 46.4%
+### Findings: 3 decision items due ≤24h (jup-trail-atr-arm eval, warrior monitor re-measure, orphan-closes reconcile); alerts are routine exec-policy refusals/signal rollbacks under SHORT_BIAS, no crashes. Proactive Q (rotating): coin_tracker signals this week = 0 (query returned 0 rows) — below the <5 bar.
+### Recommendation: deep run/human to build the first coin_tracker-based signal this week (0 emitted/7d); status run is read-only, no action taken here.
+
+## CEO Status — 20261217T024616Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 14T -0.36 57.1% | 7d 84T -1.30 46.4%
+### Findings: Rotating Q (17%14=3, "which signal is best?") — 7d best n>=3: bb-squeeze+ LONG 8T +0.17 75.0%; error alerts all known gate-patterns (SHORT_BIAS bypass-block, hotset exec-policy refusals, signal rollbacks), no new crash/traceback class; control tower 1 item due <=24h (long-btc-trans-shadow read 12-18).
+### Recommendation: none — 7d net -1.30 is small and chop-bleed/armed-gap already owned by auditors; serve the 12-18 long-btc-trans read on time.

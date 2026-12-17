@@ -4462,7 +4462,19 @@
         "control_same_window": "BULL_TREND n=14 35.7% -0.64 | BEAR_TREND n=2 100% +0.26 | RANGING_BULL n=2 100% +0.12 | other-LONG n=18 +0.74",
         "verdict": "OOS NOT CONFIRMING (n=5, sign POSITIVE vs 30d -3.87 premise) — shadow stays LOG-ONLY, no enforce trajectory change. Current bleed cell is BULL_TREND LONG (7d 34T 26.5% -2.39 arm 32.4%), which this gate does NOT cover — that cell is in LONG-BIAS-ABOVE's lane (due 12-17).",
         "shadow_lines": "2795 [LONG-BTC-TRANS-SHADOW] lines in logs/signal-compactor.log since 12-11 (per-compaction emits, NOT trades — token-day dedupe still owed at 12-18 read)"
-      }
+      },
+      "early_read_20261217": {
+        "at": "2026-12-17T04:55:00Z",
+        "by": "brain_auditor #393 (EARLY — formal read still due 2026-12-18T00:00Z)",
+        "shadow_life": "live since 2026-12-12 00:06Z (5.2d); 5273 [LONG-BTC-TRANS-SHADOW] WOULD-BLOCK lines, 372 token-day dedup, latest 2026-12-17 04:52Z — bar (v) >=30 MET with wide margin; per-day 1048/1150/1419/762/812/82 (12-12..12-17); selfcheck PASS",
+        "bar_ii_same_sign": "7d 14T +0.11 wr57.1 vs other LONG 53T -1.11 wr49.1 = **FLIPPED POSITIVE** (kill-condition limb 2 TRIGGERED on 7d, n=14 noise-level) | 14d 47T -1.41 wr46.8 vs 142T -1.28 = still negative | 30d 91T -3.44 wr45.1 vs 282T -0.01 = still negative",
+        "bar_iv_fk": "7d blocked-would-win 8/34 = 23.5% (creation 16.7%; kill bar 25%) — rising, not yet over",
+        "post_shadow_actual_cohort": "LONG opens since 12-12 00:06Z: TRANSITIONING 12T +0.04 wr50 arm7/12 vs BULL_TREND 26T -1.04 wr42.3 arm11/26 vs BEAR_TREND 10T +0.29 wr70 — non-transitioning regimes bleeding more in the live window",
+        "verdict": "DO NOT FLIP. Kill limb (ii) is triggered ONLY on the 7d window (n=14, +0.11 = noise); 14d/30d remain strongly same-sign negative. Per pre-reg, adjudicate at the 12-18T00:00Z deadline read, not on an early noisy window. Intraday checkpoint registered so the last pre-deadline run (20:30Z 12-17) owns the call.",
+        "decision_rule_at_deadline": "KILL if 7d still positive at read OR fk >25%; EXTEND-labeled if 7d negative again but n<50 post-shadow; ENFORCE only via CEO (shadow-first, flip requires CEO GO per entry default)"
+      },
+      "updated": "2026-12-17T05:00:00Z",
+      "updated_by": "brain_auditor #393"
     },
     {
       "id": "amplify-aitrader-extreme-short-early",
@@ -4708,8 +4720,32 @@
       "default_action": "NO SHIP — parent stays open for its 12-22 fresh-window read regardless; sweep outcome does not block it",
       "why_now": "Type-(c)-adjacent offense for the stall-stack adjudication run: entry-quality is the only unexhausted axis (all entry-filter/time/exit levers failed), and the first read proved the mechanism separates — only the trigger price was wrong. Creative #391 proposed it; registered here so it is not re-derived.",
       "collision": "NOT a duplicate of shadow-confirmation-entry-deferral (parent owns 0.25% fresh-window read); not of prearm/TAT/MFE-cut (different mechanism: wait-for-favorable-move before entry, not exit-side)"
+    },
+    {
+      "id": "amplify-rider-long-clonehunt-reopen",
+      "kind": "amplify",
+      "proposal_type": "c (clone-hunt: mine gate_shadow for BLOCKED rider-LONG setups, counterfactual walk)",
+      "status": "open",
+      "created": "2026-12-17",
+      "created_by": "brain_auditor #393",
+      "deadline": "2026-12-24T00:00:00Z",
+      "owner": "brain_auditor",
+      "stream": "rider-LONG blocked-cohort clonehunt, FRESH WINDOW re-open (pre-registered follow-up of amplify-rider-extreme-clonehunt-preread-378 verdict: 'RECORDED for future: RR-ENGINE/SPIKE-FILTER/BTC-CRASH/RSI-CEILING show consistent positive fwd on blocked rider-LONG = over-blocking signal worth a fresh-window re-open, not a ship today')",
+      "threshold": "Parent bars UNCHANGED: (i) tok_n>=50 on PRIMARY fwd_4h dedup gate|token|direction|UTC-day; (ii) split-half SAME-SIGN; (iii) 1m candle walk >= +$1.00/30d in pnl_usdt units (NOT price-move — #193 units rule); (iv) fk<20%. Default NO SHIP.",
+      "evidence": {
+        "read_at": "2026-12-17T04:55Z (fresh sqlite query, brain/gate_shadow.db mtime 04:00Z, 170,984 events)",
+        "cohorts_30d_dedup": "CONFLUENCE-GATE-BLOCK tok_n=77 avg_fwd +0.561 ww 0.74 | RR-ENGINE tok_n=43 avg_fwd +1.69 ww 0.605 | SPIKE-FILTER tok_n=40 avg_fwd +1.11 ww 0.65 | LONG-RSI-CEILING tok_n=30 +2.31 ww 0.733 | PUMP-CHAIN-RSI-MAX tok_n=30 +3.05 ww 0.60",
+        "bar_i_status": "CONFLUENCE-GATE-BLOCK CLEARS tok_n>=50 for the first time (39 at 12-13 -> 39 at 12-14 formal -> 77 today). RR-ENGINE 43 and SPIKE-FILTER 40 will clear at current pace (+18 tok/4d) by ~12-19.",
+        "bar_ii_halves_max_basis": "CONFLUENCE older 30T fwd +0.395 wp +1.29 / newer 47T fwd +0.667 wp +0.22 = SAME-SIGN POSITIVE (first time — prior reads had it sign-flipping: -0.567/+0.427 at 12-14 formal) | RR-ENGINE older 14T +1.116 wp +0.06 / newer 29T +1.966 wp -0.07 = fwd same-sign+, would_pnl NOT same-sign | SPIKE-FILTER older 11T +0.72 wp +0.25 / newer 29T +1.258 wp +0.06 = same-sign+",
+        "money_proxy_caveat": "would_pnl is PRICE-MOVE-derived, not pnl_usdt (units rule). Sum would_pnl: CONFLUENCE +1.51 / SPIKE-FILTER +0.31 / RR-ENGINE -0.01 / LONG-RSI-CEILING +0.42 / PUMP-CHAIN-RSI-MAX -0.43. The candle walk (bar iii) is the only money bar.",
+        "instability_label": "CONFLUENCE avg_fwd went -0.692 (11-30) -> -0.567/+0.427 halves (12-14) -> +0.395/+0.667 halves (today). Sign has flipped POSITIVE and held across both halves of the fresh window — but it is an unstable cohort; a flip-back at the deadline read = NO SHIP."
+      },
+      "not_a_duplicate_of": "amplify-rider-extreme-clonehunt (CLOSED 12-14, bar i unreachable at that deadline) / amplify-rider-extreme-clonehunt-preread-378 (CLOSED, source of this pre-reg) / amplify-rider-high-widen-counterfactual (REJECTED 12-09, entry-side not gate-side) / rider-high-vol-shadow (REGIME block, different axis, due 12-20) / pc-rsi-override-leak (pump-chain scope, due 2027-01-31)",
+      "why_new": "Only unclaimed offense slot this run: the parent explicitly pre-registered a fresh-window re-open and no open entry covers it. All n>=10 30d winner cells are claimed/forbidden/dead/sub-bar (see audit_recommendations.json cell screen) — this is the type-(c) path the AMPLIFY rule allows when no cell clears.",
+      "prior_art": "session brain (4 queries, 2026-12-17): no direct prior on a rider-LONG blocked-cohort re-open; nearest hits are gate/CHOP-filter wiring sessions [Spec and backtest ATR-60 momentum signal, 2026-11-06] and [yolo dash, 2026-11-02] — neither proposes this. Disposition prior art = the two closed parent entries above.",
+      "next_action": "At deadline (or earlier if tok_n>=50 + walk runnable): run the 1m candle walk on the CONFLUENCE/RR-ENGINE/SPIKE-FILTER cohorts in pnl_usdt units, measure fk, adjudicate. Ship only if all four parent bars pass."
     }
   ],
-  "updated_at": "2026-12-17T00:46:05Z",
-  "updated_by": "brain_auditor #392"
+  "updated_at": "2026-12-17T05:00:00Z",
+  "updated_by": "brain_auditor #393"
 }
