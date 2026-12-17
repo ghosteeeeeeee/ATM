@@ -6399,5 +6399,16 @@
     "after": "producer shipped; --selfcheck PASS, py_compile OK; first read 14d n=234 delta +$3.19, 2/4 bars PASS (arm +8.5pp FAIL, winner-skip 25.2% FAIL) = NO-SHIP trajectory, open to 12-22",
     "rationale": "#390 creative carry: build the untested entry-quality lever before inventing entry filter #5",
     "impact": "unblocks the 12-22 pre-registered read; 0 trading-constant changes"
+  },
+  {
+    "timestamp": "2026-12-17T00:45:42Z",
+    "agent": "brain_auditor",
+    "change": "5 disposition adjudications: long-bias-above FIRST READ all-4-bars-PASS (enforce escalated to CEO) + warrior monitor CLOSED insufficient + jup-arm CLOSED no-change + orphan-closes EXTENDED 12-24 w/ owner escalation + stall-stack deadline ADJUDICATED no-ship; +1 NEW amplify (confirmation-deferral trigger sweep)",
+    "type": "tweak",
+    "file": "data/shadow_disposition.json",
+    "before": "4 open due-12-17 items + no stall-stack entry",
+    "after": "4 adjudicated (3 done, 1 extended) + stall-stack-deadline-adjudication done + amplify-confirmation-deferral-trigger-sweep open",
+    "rationale": "CEO-forced 12-17 deadline queue cleared; zero trading-constants touched (enforce is CEO-gated per constants:3061)",
+    "impact": "CEO owes the long-bias-above enforce call; stall-stack formally served; orphan bug escalated"
   }
 ]

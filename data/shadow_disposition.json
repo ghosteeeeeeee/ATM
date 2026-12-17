@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-14T18:00:00Z",
+  "updated": "2026-12-17T00:46:05Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -3028,7 +3028,7 @@
       "id": "jup-trail-atr-arm-shadow",
       "stream": "[JUP-SHADOW-TRAIL] jup_yolo ATR-scaled trail arm/distance counterfactual (position_manager.py:4468)",
       "kind": "shadow",
-      "status": "open",
+      "status": "done",
       "started": "2026-10-31",
       "deadline": "2026-12-17T00:00:00Z",
       "owner": "brain_auditor",
@@ -3044,7 +3044,10 @@
         "verdict_arm": "Among tested levels 0.40 (live, CEO_PROTECTED) is optimal; ATR-scaled 1.0x is dead. NO CHANGE.",
         "side_find": "LOG ROTATION LOSE: count was 22 ids at 11-26 read, current log (first line 12-04) only holds 17 — rotation erased ~8d of lines. Future shadow evals must persist distinct-id counts to a state file, not grep a rotating log.",
         "cadence": "17 ids / 5.8d log window ~2.9/day -> 40-id bar reachable ~12-17 if collection holds"
-      }
+      },
+      "done_at": "2026-12-17T00:45:00Z",
+      "final_20261217": "CLOSED NO CHANGE (default honored) #392: (i) bar 40 distinct ids UNREACHABLE — current log holds 18 ids, rotation erases ~8d each cycle (22 at 11-26 -> 17 at 12-09 -> 18 today); the #303 state-file persistence side-find was never shipped; (ii) design question already answered by #362 interim multi-level read: arm@1.0xATR 0/17 known-bad, 0.40>0.60>0.75 in captured winner-pnl + PG cross-check same order; (iii) STRUCTURAL MOOT: PM_TRAIL_ACTIVATE_PCT is CEO_PROTECTED (\"MUST BE 0.40%\") — no eval outcome could ship regardless. Log lines continue passively; eval closed. 0/18 armed_scd=y at 1.0xATR today.",
+      "updated": "2026-12-17T00:45:00Z"
     },
     {
       "id": "high-long-displacement-read",
@@ -4246,7 +4249,7 @@
     {
       "id": "long-bias-above-shadow",
       "kind": "eval",
-      "status": "open",
+      "status": "done",
       "due_at": "2026-12-17T00:00:00Z",
       "created_by": "brain_auditor #364",
       "title": "LONG-BIAS-ABOVE shadow first read (log-only gate shipped 2026-12-10)",
@@ -4263,12 +4266,25 @@
         "shadow_live": "862 [LONG-BIAS-ABOVE-SHADOW] WOULD-BLOCK lines in pipeline.log, latest 2026-12-12 23:02Z — collecting, bar (a) >=30 MET",
         "note": "arm-split confounder recorded: 14d cell armed 23T +2.07 vs never 33T -4.89 — cell loss is never-armed-concentrated, consistent with the standing arm-gap story; does not change the pre-registered bars"
       },
-      "updated": "2026-12-13T00:40:00Z"
+      "updated": "2026-12-17T00:45:00Z",
+      "done_at": "2026-12-17T00:45:00Z",
+      "first_read_20261217": {
+        "by": "brain_auditor #392",
+        "verdict": "ALL 4 PRE-REG BARS PASS -> ENFORCE DECISION ESCALATED TO CEO (not flipped: constants:3061 says flip ONLY via CEO; hermes_constants values untouched)",
+        "bar_a_lines": "1385 [LONG-BIAS-ABOVE-SHADOW] WOULD-BLOCK lines in pipeline.log (862 at #377 -> 1385) >=30 MET",
+        "bar_b_same_sign": "entry_regime_4h=LONG_BIAS x btc_ema300_position=ABOVE: 7d n=7 net -0.32 wr 28.6 | 14d n=31 net -1.75 wr 32.3 | 30d n=61 net -3.13 wr 36.1 — ALL NEGATIVE MET (reproduces registered 60T base)",
+        "bar_c_winner_kill": "blocked-would-win share of LONG winners: 7d 6.7% (2/30) | 14d 10.6% (10/94) | 30d 11.3% (22/195) all <=20% MET",
+        "bar_d_crash": "5/5 consecutive ISO weeks negative (11-09 -0.51 / 11-16 -0.05 / 11-23 -0.42 / 11-30 -1.22 / 12-07 -1.41); non-crash sub-windows 10d n=18 -1.41, 21d n=46 -2.83 — HOLDS MET",
+        "ex_dead_gate": "ex warrior-sr-confirm+/r2v2-long3/pump-chain+: 30d n=39 net -1.39, 14d n=16 -0.78, 7d n=4 -0.15 = still negative (dead-signal contamination gate applied)",
+        "collisions": "rider EXTREME LONG validated cell in cohort 9T -0.17 (cell overall 53T +2.27 — cohort slice LOSES, would-trim 5/43=11.6% of cell winners, within bar); jup NORMAL LONG claimed cell in cohort 3T -0.02 = negligible; control LONG_BIAS non-ABOVE 14d 13T -0.38 = label+position specific, NOT blanket long block",
+        "significance": "registered evidence Fisher p=0.035 (full cell) / binom p=0.031 (weekly); n=61 (30d) >=20",
+        "ceo_packet": "One-line enforce = LONG_BIAS_ABOVE_SHADOW semantics log->deny in signal_compactor:3564-3586 + constants comment update; revert = keep shadow True. Citations: [risk-budget decision 2026-10-21] \"trend filter blocks LONG in bullish\" (guard: gate must stay scoped — BELOW subset won) · [calwndar 2026-10-31] \"system seems long biased in what looks like a short biased market\" · [risk-budget 2026-10-21] 11 LONGs 0 SHORTs vs SHORT_BIAS tape."
+      }
     },
     {
       "id": "monitor-warrior-chop-neverarmed",
       "kind": "eval",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-12-10T20:45:08Z",
       "created_by": "brain_auditor #365",
       "deadline": "2026-12-17T00:00:00Z",
@@ -4278,7 +4294,10 @@
       "not_a_duplicate_of": "amplify-warrior-sr-normal-long (done 11-20, was NORMAL-cell clone-hunt, different lever); monitor-r2v2-extreme-cell is r2v2",
       "watchdog_routed": "watchdog pattern alert #2 2026-12-10 (brain auditor candidate)",
       "remeasure_20261214": "#385 re-measure: 14d n=14 21.4% net -2.12 (armed 4/14, all 6 winners-of-family trail-armed) | 30d n=17 29.4% net -2.11 | 24h n=5 40.0% -0.10. n still <20 bar -> NO CHANGE, monitor holds to 12-24. Watchdog steer-002 re-escalated 16:16Z; disposition owns it, params untouched.",
-      "disposition": " | DEADLINE FORCED 12-24 -> 12-17 (CEO 20261214T171942Z item4: chop-bleed 95.3% escalated 5x with no forcing function — force the deadline, do not add gates). Limb1 RESOLVED: warrior KILLED 12-14 (WARRIOR_SR_CONFIRM_PLUS_ENABLED=False). Remaining: unarmed 24h 0%WR -0.81 vs armed +0.26 (stall/arm-rate stack owns it); NS1 >=0 by 12-17 is the paired goal."
+      "disposition": " | DEADLINE FORCED 12-24 -> 12-17 (CEO 20261214T171942Z item4: chop-bleed 95.3% escalated 5x with no forcing function — force the deadline, do not add gates). Limb1 RESOLVED: warrior KILLED 12-14 (WARRIOR_SR_CONFIRM_PLUS_ENABLED=False). Remaining: unarmed 24h 0%WR -0.81 vs armed +0.26 (stall/arm-rate stack owns it); NS1 >=0 by 12-17 is the paired goal.",
+      "done_at": "2026-12-17T00:45:00Z",
+      "final_20261217": "CLOSED INSUFFICIENT per threshold (n stays <20 -> close as insufficient): fresh 14d n=11 18.2% net -0.82 (window rolled post-kill; warrior KILLED 12-14 so n only decays), 30d n=17 -2.11. NS1 (unarmed 24h >=0) FAIL: 24h unarmed 6T net -0.86 book-wide. Limb1 RESOLVED 12-14 (kill). NS1 remedy owned by stall-stack-deadline-adjudication (this run). No params touched, default NO CHANGE honored.",
+      "updated": "2026-12-17T00:45:00Z"
     },
     {
       "id": "pg-netted-position-double-count",
@@ -4565,13 +4584,15 @@
       "status": "open",
       "created_at": "2026-12-14T09:05:54Z",
       "created_by": "brain_auditor #384",
-      "deadline": "2026-12-17T00:00:00Z",
+      "deadline": "2026-12-24T00:00:00Z",
       "owner": "decider_run/brain.py execution path + hl-sync-guardian owner (joint)",
       "proposal_type": "ROOT-CAUSE FIX (not shipped this run — money path, needs owner + bug_hunter): after `brain.py trade add` fails/times out, RECONCILE HL before declaring no-trade-opened — if an open HL position exists for token+direction, ADOPT it (write the PG row with the real signal) instead of leaving it for the guardian to discover and market-close.",
       "evidence": "2026-12-14 ATOM SHORT: 02:22:48 mark_signal_executed(1788963) -> 02:22:51 brain.py trade add -> 02:23:06 mirror_open FAILED maker_rejected (post-only would-cross) -> 02:24:35 2nd trade add EXEC -> 02:28:35 decider reports FAILED at exactly +4:00 (subprocess timeout) with stdout_tail ending at the '-> mirror_open(...)' echo (NO maker_ string, so the benign maker-miss release branch decider_run.py:6889 did NOT match) -> signal marked FAILED, no PG row -> 02:28:25 guardian census 'HL: 0 positions' (same window has repeated [hl_info] HTTP 429) -> 02:31:26 guardian sees ATOM HL SHORT sz=11.3 @0.9832 with no DB record -> creates guardian_orphan #17418 -> market-closes it 11s later, net -$0.017. Same pattern 5x/24h: ALT, NXPC, BLUR, ARB, ATOM — all SHORT, all ~$11 notional, all ~14s holds, 0% WR, 14d n=5 net -$0.05 gross / -$0.10 net-of-fee. Upstream: guardian_recently_opened.json marker (brain.py:795) has a fixed 60s TTL stamped BEFORE an order attempt that can take minutes under 429 rate-limiting, so it cannot cover a late fill. steer-001 'guardian_orphan losing streak' is this artifact, NOT a signal (watchdog already withdrew steer-002 on the same grounds).",
       "threshold": "SHIP only if: (i) 7d orphan-closes == 0 after fix; (ii) 0 false-adopts (adopted rows must carry a real signal, not guardian_orphan); (iii) 0 regression in the 2026-09-08 no-retry-loop ruling (phantom trade loops must stay impossible); (iv) bug_hunter sign-off. Default: NO CHANGE until owner ships.",
       "default_action": "NO CHANGE — monitor orphan count daily; escalate if >5/24h again",
-      "not_a_duplicate_of": "guardian mfe/mae stamping gap (data-quality, watchdog side-find) / pg-netted double-count (opposite failure: TWO rows for ONE position)"
+      "not_a_duplicate_of": "guardian mfe/mae stamping gap (data-quality, watchdog side-find) / pg-netted double-count (opposite failure: TWO rows for ONE position)",
+      "extend_20261217": "EXTENDED 12-17 -> 12-24 (#392): bar (i) \"7d orphan-closes == 0 AFTER fix\" NOT EVALUABLE — fix still unshipped (no reconcile code in execution path). Status: 5 orphans in 7d ALL 12-13/12-14, ZERO since 12-14 02:31Z (3d clean) = trigger conditions (HTTP 429 + mirror_open fails) quiet, NOT fix-verified. Default NO CHANGE holds. ESCALATED: owner (decider_run/brain.py + hl-sync-guardian) + bug_hunter sign-off owed — 3 days no action on a money-path bug. Re-escalate CEO if >5/24h again.",
+      "updated": "2026-12-17T00:45:00Z"
     },
     {
       "id": "amplify-why-not-2026-12-14",
@@ -4659,8 +4680,36 @@
         "note": "bars NOT moved post-data; a smaller-trigger (0.10/0.15%) variant would be a NEW pre-registered experiment, not a bar edit"
       },
       "updated": "2026-12-16T20:45:00Z"
+    },
+    {
+      "id": "stall-stack-deadline-adjudication",
+      "kind": "eval",
+      "status": "done",
+      "started": "2026-12-17",
+      "done_at": "2026-12-17T00:45:00Z",
+      "deadline": "2026-12-17T00:00:00Z",
+      "owner": "brain_auditor #392 (CEO-forced deadline: kill batch 20261214T171942Z item4 moved 12-24 -> 12-17)",
+      "stream": "stall-stack (arm-rate / never-armed chop bleed) forced-deadline adjudication",
+      "threshold": "Ship ONE working arm-rate/stall lever OR formally serve why every lever is exhausted, name the remaining pre-registered probes, and set the backstop.",
+      "disposition": "VERDICT: NO SHIP TODAY — every entry/exit/time lever has been measured and failed with data: 11 entry-gate candidates rejected (#385 x7, #389 x4) · prearm-20m T-sweep 10-60m all negative + cohort-correction withdrawal (#380/#384) · prearm-band-lower NO SHIP fk 57.1% (#325) · TAT age-widen 52->90m net30 -0.51 (#258) · MFE-CUT fk 40.2% (#259) · stop-family-entry-filter collector never existed, offline cf NO-SHIP (#320) · structure-flip early read -0.05/fk 100% extended 2027-01-20. Fresh numbers: 7d chop-bleed 99.7% of loss dollars never-armed (38/39 losers), armed 40T +2.32 vs book gross -1.40; 14d 96.7% (97/108) — tripwire >=92% breached ~20 consecutive runs. REMAINING PRE-REGISTERED PROBES: (1) long-bias-above FIRST READ SERVED this run = 4/4 bars PASS -> CEO enforce decision (largest scoped cohort lever, 30d -3.13 / ex-dead -1.39); (2) long-btc-trans ENFORCE read 12-18; (3) confirmation-deferral fresh-window read 12-22 (first read 2/4) + NEW trigger-sweep registration this run; (4) kill-vacuum 12-22 (currently 1 of 3 consecutive refills). BACKSTOP (pre-registered): kill-vacuum at 3 consecutive refills => root cause upstream of signal identity (arm-rate/tape) => signal-level kills stop being the lever. 5th entry gate stays REJECTED. CEO decision owed TODAY: enforce long-bias-above or keep shadow.",
+      "default_action": "NO CHANGE — chop-bleed remains report-only until a pre-registered probe clears its bars"
+    },
+    {
+      "id": "amplify-confirmation-deferral-trigger-sweep",
+      "kind": "amplify",
+      "proposal_type": "(a) param counterfactual on the confirmation-deferral mechanism (trigger level sweep) — NEW experiment, not a re-run of the 0.25% read",
+      "status": "open",
+      "created_at": "2026-12-17T00:45:00Z",
+      "created_by": "brain_auditor #392 AMPLIFY emit",
+      "deadline": "2026-12-22T00:00:00Z",
+      "owner": "brain_auditor",
+      "desc": "Confirmation-entry deferral at SMALLER triggers 0.10% / 0.15% (vs the 0.25% first read: quality separates — confirmed WR 60.6% vs skip 31.5% — but +0.25% worse entry cost ~$0.0278/trade wiped the edge; 2/4 bars PASS, arm delta FAIL, winner-skip 25-34% FAIL). Retrocomputable from candles + signal prices (same producer brain/analysis/confirmation_deferral_cf.py, parameterized trigger), so no new collection needed.",
+      "threshold": "Same 4 pre-registered bars as parent shadow-confirmation-entry-deferral, NEVER edited post-data: (i) arm delta >= +15pp; (ii) net-of-fee delta >= +$1.00/14d (pnl_usdt UNITS); (iii) split-half same-sign; (iv) winner-skip <=20%. Report which trigger level (0.10/0.15/0.25) first clears ALL four. KILL if n>=50 and arm_conf <= arm_imm at every level.",
+      "default_action": "NO SHIP — parent stays open for its 12-22 fresh-window read regardless; sweep outcome does not block it",
+      "why_now": "Type-(c)-adjacent offense for the stall-stack adjudication run: entry-quality is the only unexhausted axis (all entry-filter/time/exit levers failed), and the first read proved the mechanism separates — only the trigger price was wrong. Creative #391 proposed it; registered here so it is not re-derived.",
+      "collision": "NOT a duplicate of shadow-confirmation-entry-deferral (parent owns 0.25% fresh-window read); not of prearm/TAT/MFE-cut (different mechanism: wait-for-favorable-move before entry, not exit-side)"
     }
   ],
-  "updated_at": "2026-12-15T16:43:58Z",
-  "updated_by": "brain_auditor #388"
+  "updated_at": "2026-12-17T00:46:05Z",
+  "updated_by": "brain_auditor #392"
 }

@@ -14471,5 +14471,32 @@
     "category": "kill-prevention",
     "status": "rejected-with-data",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-17T00:45:42Z",
+    "idea": "Long-bias-above enforce packet — all 4 pre-reg bars PASS; CEO one-line decision is the largest scoped cohort lever on the board (30d -3.13, ex-dead -1.39, winner-kill 11.3%)",
+    "rationale": "First read served; constants reserve enforce for CEO",
+    "expected_impact": "removes ~$3.13/30d gross bleed from the worst LONG cell while trimming only 11.3% of LONG winners",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-17T00:45:42Z",
+    "idea": "META-RULE: never register an eval whose outcome cannot change anything — jup-arm eval was doomed by PM_TRAIL_ACTIVATE_PCT being CEO_PROTECTED (closed structurally-moot today after 7 weeks of collection)",
+    "rationale": "40-id bar unreachable AND flag unchangeable = the eval could never ship",
+    "expected_impact": "stops wasted collection cycles",
+    "category": "process",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-17T00:45:42Z",
+    "idea": "CARRY: arm-rate as primary watchdog portfolio_health input (health reads 'good' at 7d -1.40 / chop-bleed 99.7%)",
+    "rationale": "recurring #388/#390 creative, still not adopted",
+    "expected_impact": "watchdog health matches reality",
+    "category": "telemetry",
+    "status": "carried",
+    "risk": "low"
   }
 ]

@@ -1,155 +1,205 @@
 {
-  "timestamp": "2026-12-16T20:45:13Z",
-  "run": 391,
+  "timestamp": "2026-12-17T00:45:42Z",
+  "run": 392,
   "session_brain_stats": {
     "queries": 7,
     "with_hits": 4,
+    "hits": 18,
     "cited": 3,
     "zero_hit": 3,
-    "status": "DEGRADED ~18th run (topic-index repair standing)"
+    "note": "degraded ~19th run, topic-index repair standing; disposition greps covered prior-art fallback"
   },
   "questions_asked": [
     {
-      "question": "re-entry cooldown same coin same side after stop out",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "confirmation deferral entry shadow producer",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "LONG arm rate tripwire entry quality chop",
-      "results_found": 0,
-      "cited": false
-    },
-    {
-      "question": "pump-chain SHORT losing re-shelve wrong side",
+      "question": "have we tried blocking LONG in LONG_BIAS regime when BTC above EMA300",
       "results_found": 5,
       "cited": true
     },
     {
-      "question": "repeat after stop same side re-entry",
-      "results_found": 4,
-      "cited": true,
-      "citation": [
-        "prior art in-repo: brain/analysis/repeat_after_stop_2026-10-26.py — re-ran FRESH this run, REJECT-WITH-DATA both gap cells"
-      ]
+      "question": "what did we say about confirmation deferral entry trigger cost",
+      "results_found": 0,
+      "cited": false
     },
     {
-      "question": "loss cooldown extension after stop loss",
-      "results_found": 4,
-      "cited": true,
-      "citation": [
-        "[calwndar 2026-10-31] cooldown poisoning context; LOSS_COOLDOWN_BASE=20min exponential-to-90min already live"
-      ]
+      "question": "stall stack arm rate never-armed remedies exhausted",
+      "results_found": 0,
+      "cited": false
     },
     {
-      "question": "wait for confirmation before entry pending order delay entry",
+      "question": "jup trail ATR arm threshold 0.40 protected",
       "results_found": 5,
-      "cited": true,
-      "citation": [
-        "[Build New Linear Regression Signal 2026-10-29] 'Delayed-entry path is dormant (no producer)' — confirmation deferral = dormant-path revival, disposition #389 prior-art note 'none systematic'"
-      ]
+      "cited": true
+    },
+    {
+      "question": "long btc transitioning shadow enforce review",
+      "results_found": 0,
+      "cited": false
+    },
+    {
+      "question": "risk budget trend filter blocks LONG in bullish regime",
+      "results_found": 4,
+      "cited": true
+    },
+    {
+      "question": "system long biased short biased market direction mix",
+      "results_found": 4,
+      "cited": true
     }
   ],
   "trade_summary_24h": {
-    "n": 13,
-    "wins": 5,
-    "wr": 38.5,
-    "net_usdt": -0.72,
-    "open": 1,
-    "losers": [
-      "#17449 BTC ai-trader-auto SHORT manual_sl -0.10 (CEO)",
-      "#17446 SOL rider LONG hard_max -0.17 never-armed",
-      "#17447 CFX pc- SHORT hard_sl -0.09 (2nd CFX short)",
-      "#17445 CFX pc- SHORT atr_sl -0.29 (1st CFX short)",
-      "#17443 BTC jup LONG atr_sl -0.09 never-armed",
-      "#17439 BTC ai-trader-auto SHORT manual_sl -0.12 (CEO)",
-      "#17438 ETH liq-hunt+ LONG atr_sl -0.08 never-armed",
-      "#17437 BTC continuum+jup LONG ugb_pt -0.01"
-    ],
-    "winners": "all 5 exited profit-monster-trail (MFE 0.40-1.04) = TRAIL-OR-NOTHING"
+    "n": 14,
+    "wr": 57.1,
+    "gross": -0.52,
+    "fees_approx": 0.15,
+    "net_approx": -0.67,
+    "7d": {
+      "n": 81,
+      "wr": 45.7,
+      "gross": -1.4,
+      "armed_n": 40,
+      "armed_pnl": 2.32,
+      "never_armed_losers": "38/39",
+      "chop_bleed_share": 99.7
+    },
+    "14d": {
+      "n": 231,
+      "wr": 48.9,
+      "gross": -3.25,
+      "chop_bleed_share": 96.7
+    },
+    "30d": {
+      "n": 493,
+      "wr": 53.1,
+      "gross": -3.61
+    },
+    "7d_exits": "profit-monster-trail +1.77 (33T) || every stop family negative (atr_sl -1.51, hard_max -1.06, hard_sl -0.51, manual_sl -0.41) = TRAIL-OR-NOTHING unchanged",
+    "7d_regime": "HIGH 34T -0.55 / NORMAL 31T -0.44 / EXTREME 16T -0.41 — all negative",
+    "7d_direction": "LONG 62T -1.14 (arm 33/62=53.2%) : SHORT 19T -0.26 (arm 7/19=36.8%)"
   },
-  "windows_7d": {
-    "n": 82,
-    "wr": 45.1,
-    "net": -1.45,
-    "long_arm_rate": 0.429,
-    "regimes": {
-      "HIGH": "32T 46.9% -0.58",
-      "NORMAL": "31T 41.9% -0.44",
-      "EXTREME": "19T 47.4% -0.43"
-    }
+  "watchdog": {
+    "steers": 2,
+    "steer_001": "ai-trader-auto 3-loss streak -0.36 = MONITOR (windows green 7d +0.10/14d +0.82; losses are CEO manual BTC)",
+    "steer_002": "BTC 15m LONG_BIAS vs 4h SHORT_BIAS disagree = chop protocol, no fresh directional adds, trail-family first, size 0.25x",
+    "portfolio_health": "good",
+    "open_trades": 0
   },
   "shadow_analysis": {
-    "contrarian": "JOIN RE-RAN 20:31Z (mandate): overall flip 49.4% n=5660 blanket DO-NOT; rider chi2 p=5.9e-66 / pump-chain- p=5.1e-05 HETEROGENEOUS -> per-signal only; pc-|BELOW 73.0% n=141 vs AT 42.0%",
-    "floor_admit": "RE-RAN 20:33Z: n>=200 PASS (3953) but 30d same-sign FAIL -> READY-VERDICT-FAIL, NO-SHIP FINAL stands",
-    "shadow_trader_hml": "ran 20:31Z: hard_max_loss family all negative (0% WR), wrong-side/peak-buyer tables refreshed; trail-or-nothing unchanged",
-    "oscillator": "ARCHIVED (fossil) — none",
-    "wyckoff": "MISSING (inventory drift, LOW, standing)",
-    "rr_shadow": "ORPHANED — none",
-    "confirmation_deferral": "NEW PRODUCER + first read this run: 14d n=234 delta +$3.19 (bar ii PASS) but arm +8.5pp (bar i FAIL) and winner-skip 25.2% (bar iv FAIL) = 2/4 NO-SHIP trajectory, open to 12-22",
-    "overall": "4/6 usable (contrarian, floor, shadow_trader, new deferral CF); oscillator/wyckoff/rr dead; win_capture producer still missing"
+    "contrarian": "JOIN RE-RAN 00:30:44Z (mandate): overall flip 49.5% n=5848 = blanket DO-NOT; pump-chain- 64.9% WINNER share per-signal only; rider chi2 heterogeneous",
+    "oscillator": "ARCHIVED 2026-10-27 (fossil) — none",
+    "wyckoff": "MISSING (inventory drift, retired) — none",
+    "floor_admit": "NO-SHIP FINAL stands (last read fisher p=0.7216, route CLOSED) — not re-run this run (not due)",
+    "rr_shadow": "ORPHANED (no producer) — none",
+    "shadow_trader": "report + analyze-hml ran 00:37-00:39Z: exit A/B pm_trail +38,743 (n=99,113 100% WR) vs hard_max -52,565 (n=55,178 0%) = TRAIL-OR-NOTHING; all 10 gates avg-negative-EV = earning keep; cut_loser -2,662 / trail_arm_timeout -299 = no alternate exit lever",
+    "confirmation_deferral_cf": "producer shipped #391, py_compile OK — first read 2/4 bars at 0.25%; trigger sweep registered this run",
+    "overall": "Usable: contrarian join, shadow_trader, floor (closed verdict), confirmation-deferral CF. Dead: oscillator/wyckoff/rr/win_capture-producer."
   },
-  "drift_findings": [
-    "auto_1hr attributes today's CFX losers to the 'pump-chain+ KILL' — misattribution: CFX trades were pump-chain- SHORT (PUMP_FLOW_MINUS_ENABLED=True, live by design); the pc+ kill is the LONG leg (PUMP_FLOW_PLUS_ENABLED=False since 12-08). Reporting drift, not a config bug.",
-    "session_brain topic-index: 3/7 queries zero-hit, distances ~1.0 (noise) — DEGRADED ~18th run, repair still standing"
+  "due_today_items": [
+    {
+      "item": "long-bias-above FIRST READ",
+      "verdict": "ALL 4 BARS PASS -> enforce decision escalated to CEO (not flipped; constants say via CEO)"
+    },
+    {
+      "item": "monitor-warrior-chop-neverarmed",
+      "verdict": "CLOSED INSUFFICIENT (14d n=11<20, post-kill decay); NS1 FAIL -0.86 owned by stall-stack"
+    },
+    {
+      "item": "jup-trail-atr-arm-shadow",
+      "verdict": "CLOSED NO CHANGE (18/40 ids unreachable under rotation; interim read answers design; flag CEO_PROTECTED = structurally moot)"
+    },
+    {
+      "item": "exec-reconcile-orphan-closes",
+      "verdict": "EXTENDED to 12-24, owner+bug_hunter escalated; 0 orphans in 3d but fix unshipped = quiet-not-fixed"
+    },
+    {
+      "item": "stall-stack deadline (CEO-forced)",
+      "verdict": "ADJUDICATED NO SHIP — all levers exhausted with data; remaining probes named; kill-vacuum backstop stands; CEO owes long-bias-above enforce call"
+    }
   ],
+  "losing_trade_autopsy_48h": {
+    "method": "recovery_replay adverse-first (selfcheck PASS rc=0)",
+    "n": 12,
+    "never_adverse": 3,
+    "recovered": 9,
+    "never": 0,
+    "verdict": "WRONG-SIDE REFUTED 183rd consecutive run (#61 p=0.116, #84 t=-0.04)",
+    "losers_24h": [
+      "BTC ai-trader-auto SHORT -0.10/-0.12 manual_sl_hit x2 = CEO manual (MFE 0.81/0.39)",
+      "SOL btc-pump-rider+ LONG -0.17 hard_max_loss never-armed MFE~0 = chop, IN long-bias-above cohort (LONG_BIAS x ABOVE)",
+      "CFX pump-chain- SHORT -0.29 atr_sl_hit MFE 1.14 = giveback of a winner (trailing_activated=False despite MFE>0.40 — side-find)",
+      "CFX pump-chain- SHORT -0.09 hard_sl (2nd of pair, #391 double-SS steer stands, NO GATE)",
+      "BTC jup LONG -0.09 atr_sl_hit MFE -0.01 never moved (coin SHORT_BIAS, gap -0.95)"
+    ]
+  },
+  "drift_findings": [],
   "recurring_problems": [
-    "chop/never-armed bleed: 7d LONG arm 42.9% <50 tripwire; 8/12 24h losses never armed — owner = stall-stack deadline 12-17 (CEO-forced), NO 5th entry gate",
-    "TRAIL-OR-NOTHING: all 5 24h winners pm_trail, every stop family 0% WR — unchanged 5+ weeks",
-    "long-book vs tape: 7d LONG 68:SHORT mix against 4h SHORT_BIAS — owned by long-bias-above (12-17) + long-btc-trans (12-18)"
+    "chop-bleed >=92% for ~20 consecutive runs — stall-stack deadline served this run, no lever clears bars",
+    "TRAIL-OR-NOTHING exit structure unchanged 5+ weeks (shadow_trader: pm_trail +38.7k vs hard_max -52.6k)",
+    "session_brain topic-index degraded ~19th run (3/7 zero-hit this run)"
   ],
   "missing_implementations": [
-    "shadow-confirmation-entry-deferral producer — BUILT THIS RUN (was missing, due 12-22)",
-    "win_capture producer — still missing (standing, owner elsewhere)",
-    "session_brain topic-index repair — still owed"
+    "win_capture producer STILL MISSING",
+    "session_brain topic-index repair (standing)",
+    "orphan-close reconcile fix (money path, owner+bug_hunter, extended 12-24)"
   ],
   "creative_improvements": [
     {
-      "date": "2026-12-16T20:45:13Z",
-      "idea": "Confirmation-deferral first read: quality DOES separate (confirmed actual-WR 60.6% vs skip 31.5%) but the 0.25% trigger cost ($0.0278/trade) exceeds the confirmed edge — pre-register a trigger SWEEP at 0.10/0.15% as a NEW experiment (same 4 bars), do NOT edit the 0.25% bars post-data",
-      "rationale": "14d: skips save -$5.54 + $1.70 fees, confirms give back $3.94 at deferred entry = net +$3.19; two bars fail on trigger economics, not on the deferral concept",
-      "expected_impact": "if a smaller trigger passes all 4 bars, entry-quality lever finally opens without a 5th filter",
+      "date": "2026-12-17T00:45:42Z",
+      "idea": "Long-bias-above enforce packet — all 4 pre-reg bars PASS; CEO one-line decision is the largest scoped cohort lever on the board (30d -3.13, ex-dead -1.39, winner-kill 11.3%)",
+      "rationale": "First read served; constants reserve enforce for CEO",
+      "expected_impact": "removes ~$3.13/30d gross bleed from the worst LONG cell while trimming only 11.3% of LONG winners",
       "category": "entry sniper",
       "status": "suggested",
       "risk": "low"
     },
     {
-      "date": "2026-12-16T20:45:13Z",
-      "idea": "CFX-style same-side re-shelve = prior art REJECTED-WITH-DATA (repeat_after_stop re-ran FRESH today: same_after_loss now POSITIVE 30d +0.32/14d +0.57, Fisher p=0.55/0.89, fk 59.5% — hypothesis INVERTED since 10-26). Behavior steer only, no gate.",
-      "rationale": "watchdog n=2 CFX double-short steer tested against the standing instrument; blocking re-entries would now block winners",
-      "expected_impact": "0 (documents why no gate)",
-      "category": "kill-prevention",
-      "status": "rejected-with-data",
-      "risk": "none"
+      "date": "2026-12-17T00:45:42Z",
+      "idea": "META-RULE: never register an eval whose outcome cannot change anything — jup-arm eval was doomed by PM_TRAIL_ACTIVATE_PCT being CEO_PROTECTED (closed structurally-moot today after 7 weeks of collection)",
+      "rationale": "40-id bar unreachable AND flag unchangeable = the eval could never ship",
+      "expected_impact": "stops wasted collection cycles",
+      "category": "process",
+      "status": "suggested",
+      "risk": "low"
+    },
+    {
+      "date": "2026-12-17T00:45:42Z",
+      "idea": "CARRY: arm-rate as primary watchdog portfolio_health input (health reads 'good' at 7d -1.40 / chop-bleed 99.7%)",
+      "rationale": "recurring #388/#390 creative, still not adopted",
+      "expected_impact": "watchdog health matches reality",
+      "category": "telemetry",
+      "status": "carried",
+      "risk": "low"
     }
   ],
   "config_changes_applied": [],
   "changes_from_last_run": [
-    "#390 pg-netted design decision -> CLOSED by orchestrator 20:15Z, verify bar 0/0/0 PASS (confirmed in CURRENT.md)",
-    "#390 creative carry 'build confirmation-deferral producer' -> SHIPPED THIS RUN",
-    "#390 dead-signal contamination gate -> applied again to this run's cell screen, still working",
-    "#389 4 entry-gate rejections stand — no 5th filter emerged (arm-rate steer re-checked, still no gate)"
+    {
+      "change": "#391 confirmation_deferral_cf.py producer",
+      "check": "py_compile OK, exists, first read 2/4 bars recorded — WORKING as designed (stays open for 12-22)"
+    },
+    {
+      "change": "#391 CFX double-SS prior-art re-run",
+      "check": "stand: no gate; today CFX pair lost -0.38 combined — steer remains dispositioned, hypothesis inverted data stands"
+    },
+    {
+      "change": "#391 arm-rate steer = no 5th gate",
+      "check": "holds — 11+4 entry-gate rejections stand; stall-stack adjudicated this run"
+    }
+  ],
+  "next_actions": [
+    "12-18: long-btc-trans ENFORCE review (OOS caveat attached)",
+    "12-19: win-capture re-baseline 0.50 + atr-trend+ early + long-maker-walk + capture-leaderboard + monitor-bbsqueeze-long-after-reband",
+    "12-20: r2v2 whole-signal kill read + rider-high-vol enforce + atrws + r2v2-extreme",
+    "12-21: hotset-pin + FORMAL WEEKLY AMPLIFY",
+    "12-22: kill-vacuum read (1 of 3) + confirmation-deferral FRESH-WINDOW READ + trigger-sweep",
+    "12-23: jup NORMAL LONG re-measure",
+    "12-24: orphan-closes re-read (extended)",
+    "CEO OWED: long-bias-above ENFORCE decision (4/4 bars PASS packet) · pump-chain+ T-ack (22nd run) · hotset-pin trial-enable-or-close (25d) · static boost INERT · slippage BUILD #1 · session_brain repair · orphan-closes owner+bug_hunter"
   ],
   "amplify": {
-    "new_proposals": 0,
-    "why": "every 30d n>=10 net>0 ex-dead cell with per-trade > $0.0186 fee is CLAIMED/FORBIDDEN/CLOSED (rider EXTREME LONG 51T +2.22 CLAIMED · jup NORMAL LONG 19T +0.85 CLAIMED 12-23 · atr-trend- NORMAL SHORT 13T +0.39 FORBIDDEN/CEO-hold · bb-squeeze HIGH LONG 18T +0.35 CLOSED #388); unclaimed n>=10 fail fee bar (atr-trend- HIGH SHORT 0.0064 · bb-squeeze NORMAL LONG 0.0038); early n5-9 all CEO/claimed/stalled. Type-(c) offense this run = the confirmation-deferral producer build (registered #389). Flip-KPI 0 this week (stated; last met #321). Formal weekly next 12-21."
-  },
-  "next_actions": [
-    "12-17: warrior monitor close + long-bias-above FIRST READ (bar a >=30 MET, 862+ lines) + jup-trail-atr-arm-shadow + exec-reconcile-orphan-closes + stall-stack deadline (CEO-forced)",
-    "12-18: long-btc-trans ENFORCE review",
-    "12-22: confirmation-deferral deadline read (fresh window; current 2/4 NO-SHIP) + kill-vacuum read",
-    "monitor: PENGU LONG #17450 — watchdog HOLD condition (BTC 5m < EMA300 43327 for 15-30m = bounce dead)",
-    "CEO owed unchanged: pump-chain+ T-ack (21st run) · hotset-pin trial flip · static boost INERT · slippage BUILD #1 · session_brain repair"
-  ],
-  "autopsy_48h": {
-    "n": 12,
-    "never_adverse": 3,
-    "recovered": 9,
-    "never": 0,
-    "verdict": "WRONG-SIDE REFUTED 182nd consecutive run (#61 p=0.116, #84 t=-0.04)"
+    "new_proposals": [
+      "amplify-confirmation-deferral-trigger-sweep (type a, due 12-22)"
+    ],
+    "why_not_more": "every 30d n>=5 ex-dead PASS-FEE cell claimed/forbidden/closed/sub-bar: rider EXTREME LONG CLAIMED · jup NORMAL LONG CLAIMED 12-23 · ai-trader EXTREME SHORT CEO early open · atr-trend- NORMAL SHORT FORBIDDEN · bb-squeeze HIGH LONG CLOSED #388 · jup HIGH SHORT prior FAIL tok_n/sign-flip · atr-trend+ NORMAL LONG early open 12-19 · jup NORMAL SHORT stalled 7d n=0 · ai-trader-pending NORMAL LONG = amplify-atp-normal-long-cell-watch already DONE · fail-fee cells below $0.0186/trade",
+    "flip_kpi": "0 this week (stated; last met #321); formal weekly 12-21"
   }
 }
