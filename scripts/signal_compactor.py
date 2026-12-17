@@ -3582,6 +3582,20 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                             pass
                         if _lba_ema == 'ABOVE':
                             log(f"  📊 [LONG-BIAS-ABOVE-SHADOW] {token} LONG WOULD-BLOCK — token4h LONG_BIAS + BTC ABOVE EMA300 (30d 60T net -2.33 WR 38.3%, 5/5 neg wks) — counterfactual only, no deny")
+                            # ── ENFORCE (CEO GO consult 20261217T232917Z, packet #392 4/4 bars) ──
+                            # Deny mirrors the sibling blocked@approval gates at this
+                            # layer (pump-chain-long-high / v3-extreme / ...): 🚫 log +
+                            # _tombstone_pending + continue. Shadow line above still
+                            # logs in BOTH modes; enforce OFF = this branch dead =
+                            # byte-identical to pre-enforce behavior. Nested under the
+                            # shadow flag: SHADOW=False disables log AND deny.
+                            # Fail-open: import/query errors land in the outer
+                            # except -> signal passes (already logged).
+                            from hermes_constants import LONG_BIAS_ABOVE_ENFORCE as _lbe
+                            if _lbe:
+                                log(f"  🚫 [LONG-BIAS-ABOVE] {token} LONG blocked — token4h LONG_BIAS + BTC ABOVE EMA300 (30d 60T net -2.33 WR 38.3%, 5/5 neg wks, winner-kill 11.3% <=20%, packet #392)")
+                                _tombstone_pending(token, direction, 'long-bias-above', dry)
+                                continue
                 except Exception:
                     pass
             # ── LONG in BTC-TRANSITIONING SHADOW (brain_auditor #367 2026-12-11) ──

@@ -3061,6 +3061,24 @@ LONG_NEUTRAL_BLOCK_ENABLED  = True    # CEO 2026-09-02 — block LONG in NEUTRAL
 # lines in signal_compactor, ZERO deny. Flip to enforce ONLY via CEO after 7d
 # shadow review with same-sign hold. Revert: set False (log line disappears).
 LONG_BIAS_ABOVE_SHADOW = True
+# ── LONG-BIAS-ABOVE ENFORCE (CEO GO, consult 20261217T232917Z, 2026-12-17) ────
+# DENY (block the LONG at signal_compactor's approval layer) when token 4h
+# regime = LONG_BIAS AND BTC continuum ema300_position = ABOVE. Same shape as
+# the sibling blocked@approval gates at that layer: 🚫 log + tombstone
+# ('long-bias-above') + continue. LONG only — SHORT untouched.
+# CEO decision-table row 1 (P&L status verdict 20261217T232917Z): "CEO:
+# LONG-BIAS-ABOVE ENFORCE (4/4 bars), biggest lever ~=+$0.32/day, ships with
+# one decision." Bars = brain_auditor packet #392 (2026-12-17 00:46Z), 4/4
+# PRE-REG PASS: (a) 1385 WOULD-BLOCK lines >=30; (b) same-sign negative 7d n=7
+# -0.32 / 14d n=31 -1.75 / 30d n=61 -3.13; (c) winner-kill 7d 6.7% / 14d 10.6%
+# / 30d 11.3% all <=20%; (d) crash-month 5/5 neg ISO weeks + 10d/21d
+# sub-windows negative. Ex-dead gate 30d n=39 -1.39 still negative. Expected
+# ~+$0.32/day while winner-kill <=20%. NOT a blanket long block (BELOW subset
+# won 51.7% WR) — condition is label + mean-position specific.
+# Nested UNDER LONG_BIAS_ABOVE_SHADOW: shadow flag False disables log AND
+# deny (one-switch fail-safe). Shadow line still logs in both modes.
+# REVERT: set this False -> shadow-only WOULD-BLOCK log resumes, zero deny.
+LONG_BIAS_ABOVE_ENFORCE = True
 # ── LONG in BTC-TRANSITIONING SHADOW (brain_auditor #367, 2026-12-11) ────────
 # LOG-ONLY counterfactual: LONG while BTC continuum regime == TRANSITIONING
 # (continuum_context.get_btc_regime: |momentum| > 0.6 = BTC score moving fast,
