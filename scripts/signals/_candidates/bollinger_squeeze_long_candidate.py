@@ -4,10 +4,10 @@ bollinger_squeeze (LONG) — Auto-generated candidate signal.
 
 Pattern: bollinger_squeeze
 Direction: LONG
-Backtest WR: 62.8%
-Backtest PnL: +0.5676%
-Backtest trades: 454
-Generated: 2026-12-16 19:26 UTC
+Backtest WR: 62.7%
+Backtest PnL: +0.5652%
+Backtest trades: 453
+Generated: 2026-12-17 07:26 UTC
 
 STATUS: CANDIDATE — requires human review before enabling.
 """
