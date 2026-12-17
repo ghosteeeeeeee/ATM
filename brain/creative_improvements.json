@@ -14498,5 +14498,32 @@
     "category": "telemetry",
     "status": "carried",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-17T13:05:20Z",
+    "idea": "NET-OF-FEE LIMB for every param-widen/clone-hunt walk bar — gross-vs-net pnl_usdt is a units landmine DISTINCT from #193",
+    "rationale": "reband r2 passed all 5 pre-registered gross limbs (walk verdict SHIP, +9.19/899) while independent audit showed round-trip fees ~9.04 = 99% of the edge (net +0.11/26.5d; 7d net -0.77, 14d net -0.21). #193 fixed price-move-vs-pnl_pct; this is the net-of-fee failure mode.",
+    "expected_impact": "stops fee-noise ships; every walk prints net alongside gross",
+    "category": "meta/measurement",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-17T13:05:20Z",
+    "idea": "fk-by-construction flag: walk bars passing fk=0.0 hardcoded must print ASSERTED-NOT-MEASURED",
+    "rationale": "reband walk asserts fk 0 'by construction' but RSI gate precedes 30m cooldown — admitting 65-70 can suppress a following 60-65 same token (independent audit)",
+    "expected_impact": "no false fk passes",
+    "category": "meta/measurement",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-17T13:05:20Z",
+    "idea": "CARRY: arm-rate as primary watchdog portfolio_health input",
+    "rationale": "health reads good at 7d -0.94 with 86% of loss dollars never-armed; carried #388/#390/#392",
+    "expected_impact": "watchdog surfaces real risk state",
+    "category": "watchdog",
+    "status": "carried",
+    "risk": "low"
   }
 ]

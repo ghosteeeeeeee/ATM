@@ -6410,5 +6410,27 @@
     "after": "4 adjudicated (3 done, 1 extended) + stall-stack-deadline-adjudication done + amplify-confirmation-deferral-trigger-sweep open",
     "rationale": "CEO-forced 12-17 deadline queue cleared; zero trading-constants touched (enforce is CEO-gated per constants:3061)",
     "impact": "CEO owes the long-bias-above enforce call; stall-stack formally served; orphan bug escalated"
+  },
+  {
+    "timestamp": "2026-12-17T13:05:20Z",
+    "agent": "brain_auditor",
+    "change": "Audit #393: analysis/gate_ev_dedup.py '30d' screen queried hardcoded since='2026-10-08' (70d stale, all-time under a 30d label) — replaced with dynamic _days_ago(30/14); documented TEXT-ISO blocked_at epoch-compare hazard",
+    "type": "audit",
+    "file": "analysis/gate_ev_dedup.py",
+    "before": "ranked('2026-10-08') / ranked('2026-10-24') hardcoded, halves default since='2026-10-08'",
+    "after": "dynamic _days_ago(30)/_days_ago(14); halves(since=None) defaults to 30d; output prints actual since date",
+    "rationale": "screen labeled '30d' was 70d stale — CONFLUENCE sum read +0.44 all-time vs -0.44 true-30d (sign flip); corrupts AMPLIFY candidate ranking",
+    "impact": "AMPLIFY gate-EV screen now shows true rolling windows; selfcheck PASS; verified since=2026-11-17 output"
+  },
+  {
+    "timestamp": "2026-12-17T13:05:20Z",
+    "agent": "brain_auditor",
+    "change": "Audit #393 disposition: amplify-bbsqueeze-rsi-reband-r2 registered + adjudicated NO SHIP same-run (re-open condition met, walk 5/5 gross, independent net-of-fee audit failed); 0 trading-constant changes",
+    "type": "audit",
+    "file": "data/shadow_disposition.json",
+    "before": "BB_SQUEEZE_LONG_RSI_MAX=65",
+    "after": "unchanged 65",
+    "rationale": "gross +9.19 vs fees ~9.04 = net +0.11/26.5d fee noise; 7d/14d net negative; independent auditor NO-SHIP high confidence",
+    "impact": "no live behavior change; prevents a fee-noise ship"
   }
 ]

@@ -4744,6 +4744,29 @@
       "why_new": "Only unclaimed offense slot this run: the parent explicitly pre-registered a fresh-window re-open and no open entry covers it. All n>=10 30d winner cells are claimed/forbidden/dead/sub-bar (see audit_recommendations.json cell screen) — this is the type-(c) path the AMPLIFY rule allows when no cell clears.",
       "prior_art": "session brain (4 queries, 2026-12-17): no direct prior on a rider-LONG blocked-cohort re-open; nearest hits are gate/CHOP-filter wiring sessions [Spec and backtest ATR-60 momentum signal, 2026-11-06] and [yolo dash, 2026-11-02] — neither proposes this. Disposition prior art = the two closed parent entries above.",
       "next_action": "At deadline (or earlier if tok_n>=50 + walk runnable): run the 1m candle walk on the CONFLUENCE/RR-ENGINE/SPIKE-FILTER cohorts in pnl_usdt units, measure fk, adjudicate. Ship only if all four parent bars pass."
+    },
+    {
+      "id": "amplify-bbsqueeze-rsi-reband-r2",
+      "kind": "amplify",
+      "status": "done",
+      "started": "2026-12-17",
+      "deadline": "2026-12-17T00:00:00Z",
+      "owner": "brain_auditor",
+      "created_by": "brain_auditor #393",
+      "proposal_type": "type (a) param-widen counterfactual — BB_SQUEEZE_LONG_RSI_MAX 65->70",
+      "desc": "Re-open of amplify-bbsqueeze-module-rsi-reband under ITS OWN pre-registered re-open condition: 're-open only via a NEW pre-registered entry if w7 turns positive with n7>=100'. Fresh walk 2026-12-17T12:43Z: w7 +1.08 n7=179 (condition MET), all 5 limbs PASS on the gross bar (n_decided 899, net +$9.19, halves h1 +4.94 / h2 +4.25 same-sign, fk 0, w7/w14/w30 all positive).",
+      "threshold": "Prior entry's 5 limbs (gross pnl_usdt basis) PLUS mandatory independent net-of-fee verification before any constants edit (post-change / independent-auditor doctrine). Units: pnl_usdt vs pnl_usdt; fees from round-trip taker ~$0.01004 on $11.10 notional.",
+      "measurement": "python3 brain/analysis/bbsqueeze_reband_walk_2026-11-24.py --all-logs (+ --selfcheck); independent re-derivation by separate agent (own parser, own walk); BB_SQUEEZE_LONG_RSI_MAX in hermes_constants.py:3704",
+      "evidence": "Walk verdict SHIP (all 5 bars): span 11-21..12-17 26.4d, raw 2183 -> dedup 944 -> decided 899/900, WR 66.0%, gross net +$9.19, fk 0, exits trail 582 / hard_sl 276 / timeout 41. Script --selfcheck PASS. Independent auditor reproduced EXACTLY (2183/944/899/+9.15/w7 +1.04 n7=180) then found the decisive flaw:",
+      "disposition": "NO SHIP — net-of-cost fails. Independent verification 2026-12-17 (separate agent, own parser): round-trip taker fee ~$0.01004 x 900 decided = ~$9.04 vs gross +$9.15 -> NET ~+$0.11 / 26.5d (~$0.0001/trade = fee noise). Last-7d net -$0.77, 14d net -$0.21 (both NEGATIVE net-of-fee). Additional independent findings: fk_pct hardcoded 0.0 'by construction' (real mechanism: RSI gate runs before 30m _in_cooldown — admitting 65-70 can suppress a following 60-65); downstream gates unmodeled (BLOCKED line proves only the RSI gate failed); 44/944 skips are a K* venue cluster (survivorship); real-trade prior on this band negative (constants comment: 65-70 enrichment-basis 11T -0.42). Under the system doctrine 'net-of-cost positive per trade is the only win that counts' this is not an edge. BB_SQUEEZE_LONG_RSI_MAX stays 65. Zero constants changed this run.",
+      "not_a_duplicate_of": "amplify-bbsqueeze-module-rsi-reband (done 12-05, NO SHIP on limbs iii/v — this is its pre-registered re-open, executed and closed same-run); monitor-bbsqueeze-long-after-reband (open 12-19) is the kill-screen monitor, different lever",
+      "risk": "low (no change shipped)",
+      "side_finds": [
+        "walk script regex hardcodes '> 65' — after any future MAX change it silently stops matching (script rot)",
+        "fk_pct=0.0 asserted not measured in every bar-(iv) pass of this walk family"
+      ],
+      "done_at": "2026-12-17T12:50:00Z",
+      "updated": "2026-12-17T12:50:00Z"
     }
   ],
   "updated_at": "2026-12-17T05:00:00Z",
