@@ -50239,3 +50239,36 @@ no storm (window-min -0.12% / at-run -0.11%)
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-17 13:53 UTC] Hourly Analysis
+
+**Trades:** 0 closed (0 wins, 0 losses), 1 open (BTC jup_yolo_mirrored LONG 12:07Z, unrealized -0.08)
+**PnL NET:** hour $0.00 | 24h **+$0.15** (gross +$0.26, fees $0.11, payoff 0.53, WR 75.0%, n=12) | 7d -$1.85 (84T, WR 48.8%) | 14d -$4.92 (227T, WR 49.3%)
+
+no storm (window-min -0.48% / at-run -0.44%)
+
+**Changes:**
+1. **BOOST: btc-pump-rider+ source weight 1.18 → 1.5, PINNED** — all four 24h boost limbs pass: WR 83.3% > 55 (n=6 ≥ 5), net +$0.13 > $0.05, multi-token (CRV/FIL/KAS/PENGU/SAND/WLD, 5W/1L, no single-coin luck). Prior boosts (1.3→1.4→1.5 on 11-21/12-03/12-06) were all PHANTOM — static-only, combo file takes precedence, never pinned = never live. This time: `PINNED_COMBO_WEIGHTS['btc-pump-rider+'] = 1.5` in `scripts/self_learner.py`, immediate write to `data/combo_weights.json`, static comment in `signal_compactor.py` updated PHANTOM→PINNED. **Verified live: `_get_source_weight('btc_pump_rider_long','btc-pump-rider+')` = 1.5.** signal_versions btc-pump-rider+ v6. REVERT trigger recorded in both files: un-pin + restore combo 1.18 when post-pin (open≥2026-12-17 13:55Z) WR≤55% at n≥10 AND net≤$0.00 AND other-LONG control flat-to-better.
+
+**No Change Needed:**
+- **Last hour:** 0T closed
+- **SL behavior:** atr_sl_hit 0/12 = 0% < 40%; tpsl deployed → no alert (24h exits: profit-monster-trail 9T net +$0.37, manual_sl_hit 2T -$0.12, hard_max_loss 1T -$0.10)
+- **Arm rate:** unarmed 3/12 = 25.0% < 70% → CHOP FLAG CLEARED 102nd consecutive hour (report-only); unarmed WR 0.0% net -$0.22 vs armed 9T 100% net +$0.37
+- **Entry quality:** 9 winners 24h avg pnl_pct 2.27, max 4.69
+- **Signal quality 24h net:** btc-pump-rider+ 6T 83% +$0.13 (now boosted); bb-squeeze+ 2T 100% +$0.10; continuum-trend+,jup_yolo_mirrored 1T +$0.02; jup_yolo_mirrored 1T +$0.02; ai-trader-auto 2T 0% -$0.12 (CEO manual) — guardian_orphan 0 markers
+- **Streak/regime:** 01 +0.09, 02 +0.08, 03 +0.01, 04 +0.02, 08 +0.06 = NOT 3 consecutive negative; regime 48h EXTREME 6T 50.0% -$0.31 / HIGH 21T 52.4% -$0.55 / NORMAL 1T 100% +$0.03 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **Trade frequency:** 0/hr (bar 20); no 0%-WR n>=3 (24h or last hour)
+- **Boost-revert eval:** phantom cohort retired by the pin — post-pin clock starts at 2026-12-17 13:55Z (n=0 today); historical post-12-06 cohort n=46 WR 60.9% > 55 = WR limb would block a revert anyway, control other-LONG also fell = tape. pump-chain+ already reverted 12-04
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 68.0%/97/+4.37; bb-squeeze+ 90.0%/30/+0.64; atr-trend- 61.4%/44/+1.60; atr-trend+ 60.6%/33/+0.87 — collect only, no boost
+- **Kill policy:** pump-chain+ **KILL RATIFIED by CEO 20261208T143846Z Q3** — still **pending T ack** (two-key); warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 65 : SHORT 19 = 3.4:1 — LONG net -$1.40, SHORT net -$0.45
+- **PG-NETTED:** signature BTC 17426,17428 already in kanban → not re-reported
+
+**Open Questions:**
+- 24h net **+$0.15** (n=12, WR 75.0%, payoff 0.53 < 1 — first positive 24h net in days, payoff still inverted)
+- rider boost now LIVE at 1.5 — revert clock running, first eval possible at n≥10 post-pin
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+
+BY: auto_1hr

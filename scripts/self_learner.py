@@ -1132,6 +1132,13 @@ def _is_signal_disabled(signal_type):
 # aggressive than 1.2, but 7d-reactive and it flips back on any green week).
 PINNED_COMBO_WEIGHTS = {
     'pump-chain+': 1.2,  # brain_auditor #348 DECAY 1.16 -> 1.2 (see block above)
+    # auto_1hr boost 2026-12-17 13:55Z: 1.18 -> 1.5 (executes the never-live
+    # 12-06 static boost; prior 3 boosts were PHANTOM = never pinned). 24h bar
+    # passed: 6T 83.3% net +$0.13 across 6 tokens (CRV/FIL/KAS/PENGU/SAND/WLD).
+    # REVERT: remove this entry + restore combo file to 1.18 (prior live) when
+    # post-pin (open>=2026-12-17 13:55Z) WR<=55% at n>=10 AND net<=0 AND
+    # other-LONG control flat-to-better.
+    'btc-pump-rider+': 1.5,
 }
 
 
