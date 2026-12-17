@@ -3088,7 +3088,12 @@ LONG_BIAS_ABOVE_SHADOW = True
 # True = log [LONG-BTC-TRANS-SHADOW] WOULD-BLOCK in signal_compactor, ZERO deny,
 #   fail-open try/except. Flip to enforce ONLY via CEO after a 7d shadow review
 #   with same-sign hold + fk re-measure. Revert: set False (log line disappears).
-LONG_BTC_TRANSITIONING_SHADOW = True
+# KILLED at FORMAL deadline read brain_auditor #394 2026-12-17: pre-reg rule
+#   "KILL if 7d still positive OR fk>25%" — 7d TRANS 13T +0.07 vs OTHER 56T
+#   -0.59 (2nd consecutive positive read), fk 7d 19.4% (under bar), post-shadow
+#   cohort TRANS 12T +0.04 while BULL_TREND 29T -1.02 bleeds (wrong cell).
+#   Log-only ever, zero deny. Reopen = NEW pre-reg entry, not this flag.
+LONG_BTC_TRANSITIONING_SHADOW = False
 # ── rider HIGH-vol SHADOW (brain_auditor #380, 2026-12-13) ───────────────────
 # LOG-ONLY counterfactual: btc-pump-rider+ fires while ATR regime == HIGH.
 # Evidence (PG, pnl_usdt GROSS; net-of-fee = gross - fees JSON fee_total):

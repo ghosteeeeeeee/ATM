@@ -6432,5 +6432,27 @@
     "after": "unchanged 65",
     "rationale": "gross +9.19 vs fees ~9.04 = net +0.11/26.5d fee noise; 7d/14d net negative; independent auditor NO-SHIP high confidence",
     "impact": "no live behavior change; prevents a fee-noise ship"
+  },
+  {
+    "timestamp": "2026-12-17T20:45:00Z",
+    "agent": "brain_auditor",
+    "change": "LONG_BTC_TRANSITIONING_SHADOW True->False (formal deadline KILL: 7d TRANS +0.07 2nd consecutive positive, fk 19.4%, post-shadow cohort not confirming)",
+    "type": "config",
+    "file": "hermes_constants.py",
+    "before": "True",
+    "after": "False",
+    "rationale": "Pre-reg decision rule at shadow_disposition long-btc-trans-shadow: KILL if 7d still positive at read OR fk>25%. Limb (ii) triggered on both #393 early read (+0.11) and #394 formal read (+0.07). Log-only flag, zero deny ever.",
+    "impact": "Stops ~1000 [LONG-BTC-TRANS-SHADOW] WOULD-BLOCK log lines/day; zero trading behavior change. Live bleeding cell is BULL_TREND LONG (LONG-BIAS-ABOVE lane, CEO enforce decision still owed)."
+  },
+  {
+    "timestamp": "2026-12-17T20:45:00Z",
+    "agent": "brain_auditor",
+    "change": "New PG view trades_net (trades + net_usdt = pnl_usdt - fees.fee_total) with selfcheck",
+    "type": "data",
+    "file": "brain DB (CREATE OR REPLACE VIEW trades_net)",
+    "before": "no net column — cell rankings ran on gross pnl_usdt (reband gross-SHIP/net-NO-SHIP landmine #393, second strike of the gross/net class after #193)",
+    "after": "trades_net.net_usdt available; selfcheck: net<=gross all 7d rows, #17462 -0.04->-0.0504 matches fees JSON",
+    "rationale": "Makes the correct (net) query the easy query. 24h currently gross +0.09 / net -0.05 — gross-only reporting hides the bleed.",
+    "impact": "Read-only view, zero behavior. Future amplify/kill screens should rank on net_usdt."
   }
 ]

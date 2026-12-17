@@ -4419,7 +4419,7 @@
       "id": "long-btc-trans-shadow",
       "kind": "shadow",
       "type": "log-only counterfactual (BTC regime x LONG)",
-      "status": "open",
+      "status": "done",
       "deadline": "2026-12-18T00:00:00Z",
       "created_by": "brain_auditor #367",
       "created_at": "2026-12-11T04:56:50Z",
@@ -4473,8 +4473,24 @@
         "verdict": "DO NOT FLIP. Kill limb (ii) is triggered ONLY on the 7d window (n=14, +0.11 = noise); 14d/30d remain strongly same-sign negative. Per pre-reg, adjudicate at the 12-18T00:00Z deadline read, not on an early noisy window. Intraday checkpoint registered so the last pre-deadline run (20:30Z 12-17) owns the call.",
         "decision_rule_at_deadline": "KILL if 7d still positive at read OR fk >25%; EXTEND-labeled if 7d negative again but n<50 post-shadow; ENFORCE only via CEO (shadow-first, flip requires CEO GO per entry default)"
       },
-      "updated": "2026-12-17T05:00:00Z",
-      "updated_by": "brain_auditor #393"
+      "updated": "2026-12-17T20:41:39Z",
+      "updated_by": "brain_auditor #394",
+      "disposition": "KILL / NO-SHIP at FORMAL deadline read",
+      "dispositioned_at": "2026-12-17T20:41:39Z",
+      "dispositioned_by": "brain_auditor #394",
+      "formal_read_20261217": {
+        "at": "2026-12-17T20:41:39Z",
+        "by": "brain_auditor #394 (checkpoint long-btc-trans-deadline-2030, due 20:30Z — last pre-deadline slot)",
+        "method": "PG trades closed, direction=LONG, (_signal_metadata->btc_regime)=TRANSITIONING vs OTHER; close_time and open_time bases IDENTICAL; fk = blocked winners / ALL LONG winners (creation definition, reproduces #393 8/34=23.5%)",
+        "bar_ii_7d": "TRANS 13T +0.07 WR53.8% arm46.2 vs OTHER 56T -0.59 WR51.8% arm55.4 = POSITIVE (2nd consecutive positive read: #393 early +0.11) -> KILL LIMB (ii) TRIGGERED",
+        "bar_iv_fk": "7d 7/36 = 19.4% | 14d 20/93 = 21.5% | 30d 41/197 = 20.8% — all <=25% kill bar (limb iii NOT triggered)",
+        "windows": "14d TRANS 43T -1.25 vs OTHER 144T -1.38 (still negative but converged) | 30d TRANS 90T -3.42 vs OTHER 280T +0.14 (premise holds on 30d only)",
+        "post_shadow_cohort": "LONG opens since 12-12 00:06Z: TRANS 12T +0.04 WR50 vs BULL_TREND 29T -1.02 WR44.8 vs BEAR_TREND 10T +0.29 — the live bleeding cell is BULL_TREND (LONG-BIAS-ABOVE lane), NOT TRANSITIONING",
+        "bar_v_shadow_lines": "MET (372 token-day dedup at #393 early read; log still firing 20:29Z)",
+        "decision_rule_applied": "KILL if 7d still positive at read OR fk>25% -> 7d POSITIVE -> KILL. EXTEND branch not applicable (requires 7d negative). ENFORCE never reached (CEO-only).",
+        "action_taken": "status=done; LONG_BTC_TRANSITIONING_SHADOW set False in hermes_constants (log-only flag, zero deny ever; stops ~1000 WOULD-BLOCK lines/day for a dead proposal). Reopen only via new pre-reg entry with fresh evidence.",
+        "caveat_carried": "7d n=13 is noise-level and 14d/30d remain negative — KILL is rule-discipline (pre-registration), not a claim the 30d cell turned healthy. If TRANS|LONG turns negative again on a fresh 7d with n>=30, a NEW entry may re-open; this one does not auto-revive."
+      }
     },
     {
       "id": "amplify-aitrader-extreme-short-early",

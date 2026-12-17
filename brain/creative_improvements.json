@@ -14525,5 +14525,23 @@
     "category": "watchdog",
     "status": "carried",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-17T20:45:00Z",
+    "idea": "Rank every amplify/kill screen on trades_net.net_usdt by default (view shipped this run) + gross-vs-net diff alert in auto_1hr when |gross-net| > $0.30/24h",
+    "rationale": "Gross/net landmine has now struck twice (#193 units, #393 reband SHIP-gross/NO-SHIP-net). This run: 24h gross +0.09 vs net -0.05 — gross-only reads flip the sign of the book. The view makes net the path of least resistance; the alert catches report drift.",
+    "expected_impact": "Prevents one class of false-SHIP per quarter (estimate); zero trading behavior",
+    "category": "measurement integrity",
+    "status": "shipped-view-alert-suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-17T20:45:00Z",
+    "idea": "CARRY: arm-rate (7d 8.1% never-armed vs 83.3% armed) as a first-class portfolio_health input to the watchdog — health currently reads \"good\" while 7d net is -0.92 and 86% of loss dollars never arm",
+    "rationale": "Watchdog portfolio_health ignores the single strongest predictor of trade outcome (reach-arm). #393 raised it; still unowned.",
+    "expected_impact": "Health flips to \"degraded\" during chop so CEO sees the real state without reading exit tables",
+    "category": "observability",
+    "status": "carried",
+    "risk": "low"
   }
 ]
