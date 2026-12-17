@@ -2482,6 +2482,19 @@
       "found_by": "bug_hunter (dd153ad3 accuracy audit)",
       "git_commit": null,
       "related_bugs": []
+    },
+    {
+      "id": "BUG-140",
+      "title": "filter_safe_prev_hotset preserves entries without re-running regime gates (one-cycle gate bypass at flips)",
+      "severity": "LOW",
+      "status": "OPEN",
+      "files": [
+        "scripts/signal_compactor.py"
+      ],
+      "symptom": "_filter_safe_prev_hotset (:6956) re-runs only age / loss-cooldown / confluence-confidence \u2014 not regime gates \u2014 so a preserved prev-hotset entry can carry a token past ANY approval-layer regime gate for one cycle at a regime or flag flip (affects pump-chain-long-high, V3-*, ACCEL300-*, long-bias-above equally). Window = one cycle (prev_hotset = last cycle's output which already excluded blocked rows).",
+      "root_cause": "preserve path filters freshness only, trusts prior cycle's gate state.",
+      "found_by": "agent-13 LONG-BIAS-ABOVE build review 2026-12-17 (pre-existing side-find)",
+      "fix": "add regime-recheck (the same predicates as the approval layer) to the preserve filter, or document one-cycle tolerance; autopsy hook: any first-cycle-after-flip fill with a gate reason."
     }
   ],
   "schema": {

@@ -7,7 +7,7 @@
   "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
   "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
  ],
- "updated": "2026-12-17T23:55:00Z",
+ "updated": "2026-12-18T00:10:00Z",
  "entries": [
   {
    "id": "flip-contrarian-pc",
@@ -4279,7 +4279,8 @@
     "collisions": "rider EXTREME LONG validated cell in cohort 9T -0.17 (cell overall 53T +2.27 \u2014 cohort slice LOSES, would-trim 5/43=11.6% of cell winners, within bar); jup NORMAL LONG claimed cell in cohort 3T -0.02 = negligible; control LONG_BIAS non-ABOVE 14d 13T -0.38 = label+position specific, NOT blanket long block",
     "significance": "registered evidence Fisher p=0.035 (full cell) / binom p=0.031 (weekly); n=61 (30d) >=20",
     "ceo_packet": "One-line enforce = LONG_BIAS_ABOVE_SHADOW semantics log->deny in signal_compactor:3564-3586 + constants comment update; revert = keep shadow True. Citations: [risk-budget decision 2026-10-21] \"trend filter blocks LONG in bullish\" (guard: gate must stay scoped \u2014 BELOW subset won) \u00b7 [calwndar 2026-10-31] \"system seems long biased in what looks like a short biased market\" \u00b7 [risk-budget 2026-10-21] 11 LONGs 0 SHORTs vs SHORT_BIAS tape."
-   }
+   },
+   "disposition": " | ENFORCE SHIPPED 2026-12-17 (CEO 20261217T232917Z decision row1, 4/4 bars packet #392): LONG_BIAS_ABOVE_ENFORCE=True (constants:3081) + deny branch at signal_compactor:3594-3598 (tombstone 'blocked@approval: long-bias-above' + continue, mirrors sibling approval gates); probe 25/25 incl enforce-OFF byte-identical to HEAD, exact == regime match (near-miss probes pass), ema300 fail-OPEN, TRANSITIONING-killed interaction = one reason one write, blocked-row path followed downstream (EXPIRED sweep, no hotset, shadow_trader would-win bucket = intended). No restart (compactor = fresh process/minute, cycle10096 clean). First block NONE YET: BTC ema300 BELOW at 23:46Z (condition unmet \u2014 armed). Commit e578b809. Expected ~+$0.32/day when condition active (BULL_TREND cell 29T -1.02). Side-find LOW (pre-existing): _filter_safe_prev_hotset (:6956) re-runs age/cooldown/confluence but NOT regime gates \u2014 prev-hotset preserve can carry a token past any approval-layer regime gate for ONE cycle at a flip; affects pump-chain-long-high/V3/ACCEL300 equally; watch for it in autopsies."
   },
   {
    "id": "monitor-warrior-chop-neverarmed",
