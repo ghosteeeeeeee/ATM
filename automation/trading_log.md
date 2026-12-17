@@ -50488,3 +50488,37 @@ BY: auto_1hr
 **Not fixed (reported only):** gates that `continue` WITHOUT tombstone still fall to `compaction_stale_10min` (bb-bounce-short, volume-breakout, coil-spring, SHORT-CONTINUUM hysteresis, pump-chain-vel-SHORT, rise1m-short) — pre-existing class, signal owner. `short-regime-gate` unscoped but exempt family `mover-` has 0 rows (latent).
 
 BY: daily_orchestrator
+
+## [2026-12-17 20:50 UTC] Hourly Analysis
+
+**Trades:** 1 closed (0 wins, 1 loss) — MERL bb-squeeze+ LONG trail_arm_timeout net -$0.04 pnl_pct -0.82 (opened 19:10Z, closed 20:12Z, armed); 1 open (SOL jup_yolo_mirrored LONG -0.03)
+**PnL NET:** hour -$0.04 | 24h **-$0.05** (gross +$0.09, fees $0.14, payoff 0.68, WR 60.0%, n=15) | 7d -$1.87 (89T, WR 48.3%) | 14d -$5.72 (222T, WR 48.2%)
+
+no storm (window-min -0.87% / at-run +0.43% — both inside gate)
+
+**Changes:**
+1. None — no config change this hour.
+
+**No Change Needed:**
+- **Boost:** only n>=5 candidate btc-pump-rider+ (6T 83.3% net +$0.16 across 6 tokens) — already boosted to 1.5 PINNED at 13:53Z today; no second boost (stability, max 1/hour). Post-pin cohort n=1 (100%, +$0.06) <10 → revert not evaluable.
+- **Revert:** NO REVERT — post-pin (open>=12-17 13:55Z) n=1 <10 not evaluable; historical 12-06 boost is PHANTOM (never pinned = no live cohort, skipped per rule).
+- **SL behavior:** atr_sl_hit 1/15 = 6.7% < 40%; tpsl deployed → no alert (24h exits: profit-monster-trail 9T +$0.41, manual_sl_hit 2T -$0.06, atr_sl_hit 1T -$0.11, hard_max_loss 1T -$0.10, hard_sl 1T -$0.15, trail_arm_timeout 1T -$0.04)
+- **Arm rate:** unarmed 5/15 = 33.3% < 70% → CHOP FLAG CLEARED 109th consecutive hour (report-only, stall stack owns fix); unarmed WR 0.0% net -$0.42 vs armed 10T 90% net +$0.37
+- **Entry quality:** 24h winners avg pnl_pct 2.36, max 4.69
+- **Signal quality 24h net:** btc-pump-rider+ 6T 83.3% +$0.16; bb-squeeze+ 3T 66.7% +$0.06; atr-trend+ 1T +$0.03; continuum-trend+,jup_yolo_mirrored 1T +$0.02; ai-trader-auto 2T 0% -$0.06 (CEO manual); jup_yolo_mirrored 1T 0% -$0.11; pump-chain- 1T 0% -$0.15 — guardian_orphan 0 markers
+- **Streak/regime:** hourly 14 -0.26, 17 +0.09, 19 -0.05, 20 -0.04 = NOT 3 consecutive negative; regime 48h EXTREME 5T 40.0% -$0.34 / HIGH 19T 57.9% -$0.12 / NORMAL 5T 40.0% -$0.13 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **Trade frequency:** 1/hr (bar 20); no 0%-WR n>=3 (24h or last hour)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 68.4%/98/+4.44; bb-squeeze+ 90.3%/31/+0.61; atr-trend- 61.4%/44/+1.60; atr-trend+ 61.8%/34/+0.91 — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack (two-key); warrior-sr-confirm+ KILL EXECUTED 12-14. Today's loser was pump-chain- (short side, n=1), not the ratified pump-chain+.
+- **Direction mix 7d (report-only):** LONG 69 : SHORT 20 = 3.5:1 — LONG net -$1.27, SHORT net -$0.60
+- **PG-NETTED:** signature BTC 17426,17428 already in kanban → not re-reported
+- **Live weights verified:** btc-pump-rider+ 1.5 / pump-chain+ 1.2 / bb-squeeze+ 1.23 / warrior-sr-confirm+ 0.6 / atr-trend+ 1.14 / continuation+ 1.3
+
+**Open Questions:**
+- 24h net **-$0.05** (n=15, WR 60.0%, payoff 0.68 < 1 — payoff still inverted)
+- rider post-pin cohort n=1, revert clock not yet evaluable (needs n>=10)
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+
+BY: auto_1hr
