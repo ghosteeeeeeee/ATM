@@ -1,4 +1,4 @@
-# Shadow disposition report — 2026-12-17T05:05:56.246073+00:00
+# Shadow disposition report — 2026-12-17T08:15:00.170489+00:00
 registry: 208 entries (open=21)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
