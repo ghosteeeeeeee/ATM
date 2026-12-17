@@ -2775,3 +2775,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 15T -0.42 60.0% | 7d 85T -1.12 48.2%
 ### Findings: Rotating Q (17%14=3, "which signal is best?") — 7d best n>=3: bb-squeeze+ LONG 8T +0.17 75.0%; error alerts all known gate-patterns (SHORT_BIAS bypass-block, hotset refusals, signal rollbacks), no tracebacks; control tower 1 item due <=24h (long-btc-trans-shadow read 12-18).
 ### Recommendation: none — serve the 12-18 long-btc-trans read on time.
+
+## CEO Status — 20261217T104617Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 15T -0.29 60.0% | 7d 86T -0.93 48.8%
+### Findings: Rotating Q (SHORTs bleeding): 7d SHORT 19T -0.26 36.8% vs LONG 67T -0.67 52.2% — short side negative but small; LONG owns the bleed. Errors: routine momentum-block/override chatter, no tracebacks.
+### Recommendation: none — 0 open + dual SHORT_BIAS chop protocol holding; flat is correct state.
