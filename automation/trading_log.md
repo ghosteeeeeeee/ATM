@@ -50470,3 +50470,21 @@ no storm (window-min -0.51% / at-run -0.42% — both inside gate)
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-17 20:40 UTC] Daily Orchestrator — tombstone sibling-leak fix (L1)
+
+**Scope:** validation run + brain_auditor #393 side-find "LONG-MIDBAND bb-squeeze exempt dead or second blocking site" root-caused and fixed.
+
+**Findings:**
+- Exempt at signal_compactor.py:5114 was ALIVE — the leak was the tombstone: `_tombstone_pending(..., 'long-midband')` had no `src_contains`, so its UPDATE stamped EVERY PENDING row for token+direction. A sibling non-exempt block (grind-breakout-v2+, atr-trend+) killed exempt bb-squeeze+ rows. Evidence: SUSHI #1786857 (12-12), USUAL #1795144 (12-17) both `blocked@approval: long-midband` alongside their sibling.
+- Bug-hunter review found 4 same-class leaks under pump-chain inclusion gates (live evidence: AR btc-pump-rider+ #1776948 stamped `pump-chain-long-high`; ETH/BTC jup_yolo_mirrored #1775718/#1773427 stamped `pump-chain-rsi-max-long`/`pump-chain-vel`) + confluence gate killing multi-component siblings (5 rows).
+
+**Changes:**
+1. signal_compactor.py — scoped 6 tombstone calls: long-midband (`src_contains=src or None`), 4x pump-chain (`src_contains=['pump-chain','pump_chain']`, matches existing :3782 precedent), confluence (`src_contains=source or None`). 0 constants touched.
+2. analysis/test_tombstone_src_scoping.py — NEW assert-based regression test (helper behavior + call-site guard so a revert to unscoped fails the test).
+
+**Validation:** py_compile OK · test PASS · compactor cycles 20:36/20:37 rc=0 · 0 Tracebacks · auditor-verify all checks OK · health monitor all OK.
+
+**Not fixed (reported only):** gates that `continue` WITHOUT tombstone still fall to `compaction_stale_10min` (bb-bounce-short, volume-breakout, coil-spring, SHORT-CONTINUUM hysteresis, pump-chain-vel-SHORT, rise1m-short) — pre-existing class, signal owner. `short-regime-gate` unscoped but exempt family `mover-` has 0 rows (latent).
+
+BY: daily_orchestrator

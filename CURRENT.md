@@ -1,4 +1,9 @@
-# CURRENT — brain_auditor #393 update (2026-12-17 13:05 UTC) · base: #392 12-17 00:46
+# CURRENT — daily_orchestrator update (2026-12-17 20:40 UTC) · base: brain_auditor #393 13:05 UTC
+
+## ORCHESTRATOR 20:40 UTC (L1 fix, 0 constants)
+- **TOMBSTONE SIBLING-LEAK FIXED** (#393 side-find "LONG-MIDBAND bb-squeeze exempt dead/second site" RESOLVED — exempt was alive; the tombstone was unscoped): `_tombstone_pending` stamped ALL PENDING rows for token+direction, so sibling blocks (grind/atr-trend/pump-chain/confluence) killed EXEMPT bb-squeeze+ rows (SUSHI 1786857, USUAL 1795144) + innocent btc-pump-rider+/jup_yolo_mirrored (3 live) + multi-component confluence siblings (5 rows). Scoped 6 call sites via `src_contains`; regression test `analysis/test_tombstone_src_scoping.py` (helper + call-site guard). bug-hunter PASS, compactor cycles green, auditor-verify OK.
+- System otherwise healthy: disk 82% (<85 gate), health/auditor all OK, 0 overdue tower items, 4 signals_runner timeouts 19:20–19:39 = CPU contention from concurrent trendline test session (recovered), no new plans since 12-13.
+- NOTED: concurrent trendline session WIP uncommitted (trendlines.py, trendline_break.py, bollinger candidates) — left untouched, that session owns it.
 
 ## RUN #393 HEADLINE
 **THE REBAND RE-OPEN FIRED AND THE WALK PASSED ALL 5 BARS — INDEPENDENT VERIFICATION KILLED IT ON FEES: GROSS +$9.19 VS ~$9.04 ROUND-TRIP = NET +$0.11/26.5d. ZERO CONSTANTS CHANGED.**
@@ -59,6 +64,6 @@ confirmation_deferral_cf compiles ✓ · CFX double-SS stands ✓ · no-5th-gate
 3. CARRY: arm-rate as primary watchdog portfolio_health input (health reads 'good' at 7d −0.94 / 86% never-armed).
 
 ## SIDE-FINDS
-- **LOW-VERIFY:** LONG-MIDBAND bb-squeeze exempt (shipped 10-12) — 7 token-day blocks still logged true-30d → dead exempt or second blocking site (signal owner).
+- **✅ RESOLVED (orchestrator 12-17 20:40):** LONG-MIDBAND bb-squeeze exempt was alive — the tombstone was unscoped and sibling blocks stamped exempt rows. Fixed (6 call sites scoped) + regression test.
 - **LOW:** reband walk regex hardcodes '> 65' — rots after any MAX change.
 - **INFO:** grind-breakout+ shadow PEAK-BUYER giveback +2.064% (n=32), live 1 trade 30d = no bleed.

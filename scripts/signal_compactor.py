@@ -3768,7 +3768,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                     from hermes_constants import PUMP_CHAIN_LONG_HIGH_BLOCK_ENABLED
                     if PUMP_CHAIN_LONG_HIGH_BLOCK_ENABLED and _vol_regime == 'HIGH':
                         log(f"  🚫 [PUMP-CHAIN-HIGH] {token} LONG blocked — HIGH vol regime, no pump-chain+ LONG edge (35.7%WR)")
-                        _tombstone_pending(token, direction, 'pump-chain-long-high', dry)  # CEO label 20261030
+                        _tombstone_pending(token, direction, 'pump-chain-long-high', dry,
+                                           src_contains=['pump-chain', 'pump_chain'])  # CEO label 20261030
                         continue
                 except ImportError:
                     pass
@@ -3864,7 +3865,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                     _rsi_val = row[8] if len(row) > 8 else None
                     if _rsi_val is not None and _rsi_val < PUMP_CHAIN_LONG_RSI_MIN:
                         log(f"  🚫 [PUMP-CHAIN-RSI-MIN] {token} LONG blocked — RSI={_rsi_val:.1f} < {PUMP_CHAIN_LONG_RSI_MIN} (oversold, 0% WR in 14d)")
-                        _tombstone_pending(token, direction, 'pump-chain-rsi-min-long', dry)  # CEO label 20261030
+                        _tombstone_pending(token, direction, 'pump-chain-rsi-min-long', dry,
+                                           src_contains=['pump-chain', 'pump_chain'])  # CEO label 20261030
                         continue
                     if _rsi_val is not None and _rsi_val >= PUMP_CHAIN_LONG_RSI_MAX:
                         # FIX 2026-10-11: bull structure override — during confirmed bull
@@ -3898,7 +3900,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                             log(f"  ✅ [PUMP-CHAIN-RSI-OVERRIDE] {token} LONG — RSI={_rsi_val:.1f} >= {PUMP_CHAIN_LONG_RSI_MAX} but BTC bull (score>80 STRONG_POS) — admitted past {PUMP_CHAIN_LONG_RSI_MAX}; LONG-RSI-CEILING still governs the upper bound")
                         else:
                             log(f"  🚫 [PUMP-CHAIN-RSI-MAX] {token} LONG blocked — RSI={_rsi_val:.1f} >= {PUMP_CHAIN_LONG_RSI_MAX} (overbought chase, 23.5%WR at RSI>=70/14d)")
-                            _tombstone_pending(token, direction, 'pump-chain-rsi-max-long', dry)  # CEO label 20261030: census stops lying
+                            _tombstone_pending(token, direction, 'pump-chain-rsi-max-long', dry,
+                                               src_contains=['pump-chain', 'pump_chain'])  # CEO label 20261030: census stops lying
                             continue
                 except ImportError:
                     pass
@@ -4093,7 +4096,10 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                 # block line — gate census must never depend on substring-grep
                 # archaeology again (v1 audit dropped 36% of block volume).
                 log(f"  🔒 [CONFLUENCE-GATE-BLOCK] {token} {direction} BLOCKED — {gate_msg}")
-                _tombstone_pending(token, direction, f'confluence: {gate_msg}', dry)
+                # src scoping (orchestrator 2026-12-17): unscoped stamp killed
+                # multi-component siblings of the single-type entry (5 live rows)
+                _tombstone_pending(token, direction, f'confluence: {gate_msg}', dry,
+                                   src_contains=source or None)
                 continue
 
             # ── DRIFT-A enforcement (2026-10-06): bypass must respect vol-gate 0.0 ──
@@ -5500,7 +5506,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                         log(f"  🔍 [PUMP-CHAIN-VEL-CHECK] {tkn}: vel_30m={_vel_30m:+.3f}%")
                         if _vel_30m < PUMP_CHAIN_VEL_30M_MIN:
                             log(f"  🚫 [PUMP-CHAIN-VEL] {tkn}: LONG blocked — 30m vel={_vel_30m:+.3f}% < {PUMP_CHAIN_VEL_30M_MIN}% (token declining)")
-                            _tombstone_pending(tkn, direction, 'pump-chain-vel', dry)  # FIX-A (autopsy 20261030): last-lying gate
+                            _tombstone_pending(tkn, direction, 'pump-chain-vel', dry,
+                                               src_contains=['pump-chain', 'pump_chain'])  # FIX-A (autopsy 20261030): last-lying gate
                             continue
                 except Exception:
                     pass  # non-fatal

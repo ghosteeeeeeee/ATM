@@ -1414,3 +1414,25 @@
 1. 12-17 queue (brain_auditor/CEO-owned): warrior monitor close, long-bias-above first read, jup-arm-shadow, orphan-closes reconcile, stall-stack deadline
 2. Disk watch — df 81%, re-check if ≥85%
 3. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+
+## Session: 2026-12-17 20:11–20:40 UTC — Daily Orchestrator (L1 bug fix run)
+
+**Scope:** full intelligence sweep + root-cause fix of brain_auditor #393 side-find (bb-squeeze midband exempt "dead or second blocking site").
+
+### Plan evaluations
+| Plan | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| (no new plan files since 2026-12-13) | — | — | — | nothing new to evaluate |
+| price_history_retention_30d | L1 (ops) | CRITICAL | ✅ done (12-13) | disk 82% < 85% gate, re-checked this run |
+| 2026-12-10_pong-bee-audit-recs | L1–3 | MED-HIGH | ⏳ items 1–6 GATED | CEO word needed |
+| pg-netted accounting fix | L2 | HIGH | ✅ CLOSED 12-16 | prior session |
+
+### Implemented this session
+1. **Tombstone sibling-leak fix (L1, money path):** `_tombstone_pending` unscoped UPDATEs were stamping innocent sibling signal rows with gate reasons they never tripped — exempt bb-squeeze+ killed by midband blocks on siblings (SUSHI 12-12, USUAL 12-17), btc-pump-rider+/jup_yolo_mirrored killed by pump-chain gates (3 live rows), multi-component rows killed by confluence (5 rows). Scoped 6 call sites with `src_contains`; new regression test `analysis/test_tombstone_src_scoping.py` guards helper + call sites. 0 constants touched. bug-hunter PASS.
+
+### Success rate: 1/1 (100%) · Cumulative: 17/17 since Oct 22 sessions
+### Next candidates (priority order)
+1. 12-18 queue: long-btc-trans-shadow read (due 12-18, watcher owns) · long-bias-above ENFORCE decision (CEO)
+2. Missing-tombstone gates (stale_10min lie class, 6 sites) — L1, LOW-MED, signal owner
+3. Disk watch — df 82%, re-check if ≥85%
+4. Pong items 1–6 / dead systemd units — BLOCKED on CEO
