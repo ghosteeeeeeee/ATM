@@ -9203,3 +9203,12 @@
 
 ## Error Alerts — 2026-12-17 20:00 UTC
 - **[WARN]** (freq_deviation_shadow): `bb-squeeze+`: FREQ DEVIATION OVER source=bb-squeeze+ baseline=0.045/h current=0.125/h ratio=2.80 n_base=15 n_cur=3
+
+## Error Alerts — 2026-12-17 21:46 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-17 22:46 UTC
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK WARNING: -N.N% | layers: TOK,TOK,BTC_LEVEL | vol=N.2x eth_div=-N.N% | BTC_LEVEL: TOK blocked (-N.N% from high)`
+
+## Error Alerts — 2026-12-17 23:46 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`

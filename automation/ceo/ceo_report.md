@@ -2794,3 +2794,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 15T +0.10 66.7% | 7d 87T -0.85 49.4%
 ### Findings: error_alerts = routine momentum/BTC_LEVEL blocks + continuum overrides, 0 Tracebacks; SHORTs 7d 20T -0.40 35.0% WR (bleeding, in line with chop tape); LONG-BIAS-ABOVE shadow read due today (12-17)
 ### Recommendation: serve the 12-17 long-bias-above read in the deep run; no change this run
+
+## CEO Status — 20261217T224618Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 14T -0.13 50.0% | 7d 90T -1.07 47.8%
+### Findings: rotating Q (17%14=3, "Are SHORTs bleeding?") — SHORT 7d 20T -0.40 35.0% WR vs LONG 70T -0.67 51.4%: SHORTs red but small-n; LONGs carry the larger absolute bleed. error_alerts shows signals_runner timeouts 19:46Z (3-4x) + bb-squeeze freq-deviation warn, no Tracebacks. Control tower: 0 overdue, 16 due ≤7d.
+### Recommendation: watch signals_runner timeout recurrence in deep run; no change this run
