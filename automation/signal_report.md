@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-17 12:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-17 18:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,334 | **WR:** 51.9% | **PnL:** -141.49%
+- **Total trades (all time):** 4,338 | **WR:** 51.9% | **PnL:** -142.54%
 - **Date range:** 2026-07-29 → 2026-12-17
 
 ---
@@ -11,7 +11,7 @@
 
 | Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
 |--------|-----|------|-------|--------|-------|--------|---------|--------|
-| btc-pump-rider+ | LONG | — | —% | — | 7 | 71.4% | +0.96 | ❓ |
+| btc-pump-rider+ | LONG | — | —% | — | 7 | 85.7% | +2.45 | ❓ |
 
 ---
 
@@ -60,6 +60,5 @@ None found. Top performers are already enabled.
 | 2026-12-13 | 32ce258 | brain_auditor #380: withdraw prearm-20m escalation (hindsigh... |
 | 2026-12-11 | bb58899 | logs: hourly analysis 2026-12-11 14:58 — storm packet (windo... |
 | 2026-12-11 | c6cb19e | trendline: the active-refit / closed-freeze split (the CEO: ... |
-| 2026-12-10 | 7b74c37 | auto_1hr: storm packet (window-min -1.57%) + hourly log 2026... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

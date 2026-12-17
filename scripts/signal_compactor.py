@@ -5132,7 +5132,11 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                         _lmb_vreg = _classify_volatility(_lmb_atr) if _lmb_atr is not None else 'NORMAL'
                         if _lmb_vreg != 'EXTREME':
                             log(f"  🚫 [LONG-MIDBAND] {tkn}: LONG blocked — RSI {float(_lmb_rsi):.1f} in {LONG_MIDBAND_RSI_MIN}-{LONG_MIDBAND_RSI_MAX} + {_lmb_vreg} vol (chop death zone; EXTREME only; meta-source)")
-                            _tombstone_pending(tkn, direction, 'long-midband', dry)  # CEO label 20261030
+                            # src scoping (orchestrator 2026-12-17): unscoped tombstone
+                            # stamped EVERY PENDING row for token+direction — a sibling
+                            # non-exempt block (grind/atr-trend) killed exempt bb-squeeze+
+                            # rows (SUSHI 12-12, USUAL 12-17). Stamp only same-source rows.
+                            _tombstone_pending(tkn, direction, 'long-midband', dry, src_contains=src or None)  # CEO label 20261030
                             continue
                 except Exception:
                     pass  # non-fatal

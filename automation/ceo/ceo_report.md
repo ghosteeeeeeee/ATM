@@ -2788,3 +2788,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Findings: clean — 24h green, 7d still slightly negative; alerts are routine momentum/BTC_LEVEL blocks + overrides (0 Tracebacks); control tower has 1 item due ≤24h (long-btc-trans-shadow read, 12-18)
 ### Recommendation: none
 ### Rotating Q (best signal 7d): bb-squeeze+ LONG 9T +0.25 77.8% — already claimed for 12-16/12-19 reband read, no action this run
+
+## CEO Status — 20261217T184618Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 15T +0.10 66.7% | 7d 87T -0.85 49.4%
+### Findings: error_alerts = routine momentum/BTC_LEVEL blocks + continuum overrides, 0 Tracebacks; SHORTs 7d 20T -0.40 35.0% WR (bleeding, in line with chop tape); LONG-BIAS-ABOVE shadow read due today (12-17)
+### Recommendation: serve the 12-17 long-bias-above read in the deep run; no change this run

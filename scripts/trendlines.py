@@ -228,6 +228,7 @@ def fit_two_point(pts, side='high'):
     b = (y2 - y1) / ((x2 - x1) / 3600.0)
     return {'method': 'two_point', 'a': y1, 'b': b, 'n': len(pts), 't0': x1,
             'anchors': (pts[i1], pts[i2]),
+            'span': abs(i2 - i1),
             'last_touch': max(pts[i1][0], pts[i2][0])}
 
 
@@ -256,9 +257,10 @@ def fit_deep2(pts, side='low'):
 
 def fit_touch(pts, atr15, side='high'):
     # O(n^3) scan: cap the input (the audit measured n=1013 -> 167s per
-    # side on the test's bootstrap; a long-window active pair would too) —
-    # past 150 swings the swing-pair draw adds nothing over two_point
-    if len(pts) > 150:
+    # side; even at n=150 each fit costs ~1-2s and the test's many live_knits
+    # calls stack them past the 300s cap) — past 60 swings the swing-pair
+    # draw adds nothing over two_point
+    if len(pts) > 60:
         return None
     """The chartist line: the swing-pair whose extended line carries the MOST
     swings within ±TOUCH_BAND_ATR·ATR15, gated by the own-conclusions r1
@@ -426,6 +428,21 @@ def _line_entry(pts, atr15, side, now_ts, primary='touch'):
         if d2:
             d2['touches'] = touch_count(d2, pts, atr15)
             out['deep2'] = d2
+    # the float gate (the own-conclusions audit, CALIBRATED): a fit whose
+    # swings sit median >5 ATR off its own line is a floating line — the
+    # gen5 class (112/78 ATR, anchored max->last 2.1h apart on a 33h
+    # window) must not display or fire. The threshold is 5, NOT the audit's
+    # suggested 1: the CEO's APPROVED lines measure 1.0-4.1 ATR on this
+    # metric (gen1.bottom = 4.14) and a 1-ATR gate would kill them; the
+    # float monsters start at 8.3 (gen29.bottom).
+    for _k in ('ols', 'touch', 'two_point', 'deep2'):
+        _f = out.get(_k)
+        if not _f or _f.get('a') is None:
+            continue
+        _res = sorted(abs(v - (_f['a'] + _f['b'] * ((t - _f['t0']) / 3600.0)))
+                      for t, v in pts)
+        if _res and _res[len(_res) // 2] > 5.0 * (atr15 or 0):
+            out[_k] = None
     prim = out.get(primary) or tch or ols
     if prim:
         out['line_now'] = line_value(prim, now_ts)
@@ -538,6 +555,7 @@ def _fit_side_once(g, side, now_ts):
             'method': prim['method'],
             'touches': prim.get('touches'),
             'last_touch': prim.get('last_touch'),
+            'span': prim.get('span'),
             'win': [w.get('t0'), w.get('t1')]}
     lines[side] = line
     g['lines'] = lines
@@ -554,39 +572,47 @@ def load_generations():
     try:
         with open(GEN_PATH) as f:
             gens = json.load(f).get('generations') or []
-        if gens:
-            boot = {g['id']: g for g in _bootstrap_generations()}
-            changed = False
-            have = {g.get('id') for g in gens}   # (the macro joins here)
-            for gid, bg in boot.items():
-                if gid not in have:
-                    gens.append(dict(bg))
-                    changed = True
-            for g in gens:
-                b = boot.get(g.get('id'))
-                if b and not g.get('parent'):
-                    for k in ('tf', 'label', 'auto', 'color'):
-                        if k in b:
-                            g[k] = b[k]
-                    for side in ('top', 'bottom'):
-                        g[side] = dict(b[side])
-                # freeze the drawn lines ONLY for closed generations (the
-                # reviewed pairs keep their stability); an ACTIVE pair
-                # re-fits every cycle — that is the tracking the CEO wants
-                if g.get('end'):
-                    for side in ('top', 'bottom'):
-                        before = (g.get('lines') or {}).get(side)
-                        after = _fit_side_once(g, side, int(time.time()))
-                        if after is not None and after is not before:
-                            changed = True
-            if changed:
-                save_generations(gens)
-            return gens
     except Exception:
-        pass
-    gens = _bootstrap_generations()
-    save_generations(gens)
-    return gens
+        gens = []
+    if not gens:
+        # the file is missing/corrupt/empty: the first run bootstraps
+        gens = _bootstrap_generations()
+        save_generations(gens)
+        return gens
+    try:
+        boot = {g['id']: g for g in _bootstrap_generations()}
+        changed = False
+        have = {g.get('id') for g in gens}   # (the macro joins here)
+        for gid, bg in boot.items():
+            if gid not in have:
+                gens.append(dict(bg))
+                changed = True
+        for g in gens:
+            b = boot.get(g.get('id'))
+            if b and not g.get('parent'):
+                for k in ('tf', 'label', 'auto', 'color'):
+                    if k in b:
+                        g[k] = b[k]
+                for side in ('top', 'bottom'):
+                    g[side] = dict(b[side])
+            # freeze the drawn lines ONLY for closed generations (the
+            # reviewed pairs keep their stability); an ACTIVE pair
+            # re-fits every cycle — that is the tracking the CEO wants
+            if g.get('end'):
+                for side in ('top', 'bottom'):
+                    before = (g.get('lines') or {}).get(side)
+                    after = _fit_side_once(g, side, int(time.time()))
+                    if after is not None and after is not before:
+                        changed = True
+        if changed:
+            save_generations(gens)
+        return gens
+    except Exception:
+        # the sync/freeze failed: KEEP the loaded state — never fall
+        # through to fresh bootstraps with a populated file on disk (the
+        # 2026-12-17 state-reset incident: a raised exception here used to
+        # clobber gen3/gen4's ends and drop gen5/gen21-30 entirely)
+        return gens
 
 
 def save_generations(gens):
@@ -866,8 +892,17 @@ def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15,
     selected line as {'a','b','t0','method':'auto','touches','violations',
     'score'} in the a + b*(t-t0)/3600 form (b in pts/hour), or None.
     Greedy non-overlap with max_lines=1 (one drawn line per side — the
-    strongest candidate wins)."""
+    strongest candidate wins).
+
+    The pivot cap (the pine's own maxPivots param, which the port
+    never applied): the pair scan is O(pivots^3) with the inlier
+    re-count — 130 pivots cost 1.4s per side and a 700-pivot 1m
+    window would cost minutes on every load. Keep the most recent
+    60 (the pine's buffer holds the recent pivots); every current
+    15m/5m/1h window fits under it, so only the long 1m refits are
+    affected."""
     try:
+        pivots = pivots[-60:]
         n = len(pivots)
         if n < AUTO_MIN_TOUCHES or not atr or atr <= 0 or len(rows) < 2:
             return None

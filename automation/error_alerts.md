@@ -9193,3 +9193,13 @@
 
 ## Error Alerts — 2026-12-17 16:46 UTC
 - **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BEAR+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-17 19:46 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] BIGTIME TOK BLOCKED — WARNING — BTC_LEVEL`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] BIGTIME TOK BLOCKED — WARNING: TOK level: -N.N% from high, +N.N% from low — blocking TOK entries`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS TOK signals_runner: timed out (killed after N.2s)`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS WARNING: N steps failed: signals_runner`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS TOK signals_runner: timed out (killed after N.1s)`
+
+## Error Alerts — 2026-12-17 20:00 UTC
+- **[WARN]** (freq_deviation_shadow): `bb-squeeze+`: FREQ DEVIATION OVER source=bb-squeeze+ baseline=0.045/h current=0.125/h ratio=2.80 n_base=15 n_cur=3

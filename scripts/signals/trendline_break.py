@@ -156,6 +156,13 @@ def run(prices_dict=None):
             for f in (entry.get(mp), entry.get('touch'), entry.get('ols'),
                       entry.get('two_point')):
                 if f is not None and not any(f is x for x in fits):
+                    # the weak-fire refusal (the own-conclusions audit): a
+                    # tiny sample must not fire (gen25 fired an OLS n=3);
+                    # the span gate was dropped — it killed the dictated
+                    # two-peak lines (close anchors on short windows) while
+                    # the float gate already catches the floating class
+                    if (f.get('n') or 0) < 5:
+                        continue
                     fits.append(f)          # the primary fit first, then the others
             if not fits:
                 continue
@@ -223,7 +230,10 @@ def run(prices_dict=None):
                         f"buf={TL.BREAK_BUF_ATR * nscale * atr:,.0f}pts, "
                         f"n={fit.get('n')} touches={touches} "
                         f"pierces={fit.get('pierces', '—')}"
-                        f"{', R²=%.2f' % r2 if r2 is not None else ''})")
+                        f"{', R²=%.2f' % r2 if r2 is not None else ''}"
+                        f", ts={time.strftime('%Y-%m-%d %H:%M', time.gmtime(ts))}"
+                        f" a={fit.get('a'):.1f} b={fit.get('b'):.4f}"
+                        f" t0={fit.get('t0')})")
                 if TRENDLINE_SHADOW:
                     _log(head)
                     if not fired:       # the first fit owns the wiggle state

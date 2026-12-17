@@ -36,7 +36,8 @@ RE_CROSS_CAP_H = 24        # the re-cross scan cap (comparable to the horizons)
 
 FIRE_PAT = re.compile(
     r"TRENDLINE-SHADOW gen(\d+) (LONG|SHORT) would-fire \[\w+\] "
-    r"close ([\d,.]+) vs knit ([\d,.]+)")
+    r"close ([\d,.]+) vs knit ([\d,.]+)"
+    r"(?:.*?ts=(\d{4}-\d{2}-\d{2} \d{2}:\d{2}))?")
 CANCEL_PAT = re.compile(
     r"TRENDLINE-SHADOW gen(\d+) (LONG|SHORT) would-CANCEL")
 
@@ -84,7 +85,8 @@ def main():
             m = FIRE_PAT.search(line)
             if m:
                 fires.append({'gen': int(m.group(1)), 'dir': m.group(2),
-                              'close': float(m.group(3).replace(',', ''))})
+                              'close': float(m.group(3).replace(',', '')),
+                              'log_ts': m.group(4)})
                 log_order.append(('f', len(fires) - 1))
                 continue
             m = CANCEL_PAT.search(line)
@@ -118,7 +120,22 @@ def main():
         rows = cache.get(tf) or []
         ci = cursors.get(tf, 0)
         hit = None
-        while ci < len(rows):
+        if ev.get('log_ts'):
+            # the event logs its own ts (the fix): the exact bar, no
+            # reconstruction needed
+            want = int(__import__('datetime').datetime.strptime(
+                ev['log_ts'], '%Y-%m-%d %H:%M').replace(
+                    tzinfo=__import__('datetime').timezone.utc).timestamp())
+            for i in range(ci, len(rows)):
+                if rows[i][0] == want:
+                    hit = i
+                    break
+            if hit is None:
+                for i in range(len(rows)):
+                    if rows[i][0] == want:
+                        hit = i
+                        break
+        while hit is None and ci < len(rows):
             if abs(rows[ci][1] - ev['close']) < 0.51:
                 hit = ci
                 break
