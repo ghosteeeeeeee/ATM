@@ -260,6 +260,50 @@ def main():
         wins = sum(1 for x in nets if x > 0)
         print(f"    gen{gid:>3} ({tf_of.get(gid,'?'):3}): n={len(nets):>3} win {wins:>3}/{len(nets):<3} "
               f"total {sum(nets):+9,.0f}pts  median {sorted(nets)[len(nets)//2]:+7,.0f}pts")
+    # the per-generation PnL across ALL horizons + the era/TF groups
+    # (the CEO: "was there any difference in p&l per generation? were the
+    # latter generations more profitable?")
+    print("\n  by generation (all horizons):")
+    print("    gen  tf      " + "".join(f"+{h:>2}h".rjust(10) for h in HORIZONS))
+    by_gen_h = {}
+    for r in results:
+        for h in HORIZONS:
+            if h in r['horiz']:
+                by_gen_h.setdefault((r['gen'], r['tf']), {}).setdefault(h, []).append(r['horiz'][h])
+    for (gid, tf) in sorted(by_gen_h):
+        row = f"    {gid:>3}  {tf:5}   "
+        for h in HORIZONS:
+            nets = by_gen_h[(gid, tf)].get(h, [])
+            row += (f"{sum(nets):>+9,.0f} " if nets else f"{'—':>10}")
+        print(row)
+    # the group aggregates: the micro era (the removed 1m chain, gen<=20)
+    # vs the trend-level generations (>=21), and per timeframe
+    print("\n  by era / timeframe (+24h):")
+    groups = {'micro era (gen<=20, 1m)': [], 'trend-level (gen>=21)': []}
+    per_tf = {}
+    for r in results:
+        if 24 in r['horiz']:
+            groups['micro era (gen<=20, 1m)' if r['gen'] <= 20
+                   else 'trend-level (gen>=21)'].append(r['horiz'][24])
+            per_tf.setdefault(r['tf'], []).append(r['horiz'][24])
+    for name, nets in list(groups.items()) + [(f'tf {k}', v) for k, v in sorted(per_tf.items())]:
+        if not nets:
+            continue
+        wins = sum(1 for x in nets if x > 0)
+        print(f"    {name:26}: n={len(nets):>3} win {wins:>3}/{len(nets):<3} "
+              f"total {sum(nets):+9,.0f}pts median {sorted(nets)[len(nets)//2]:+7,.0f}pts")
+    # the chronological halves (separates the era effect from the gen effect)
+    ordered = sorted(results, key=lambda r: r['ts'] or 0)
+    half = len(ordered) // 2
+    print("\n  the chronological halves (+24h):")
+    for name, chunk in (('first half', ordered[:half]), ('second half', ordered[half:])):
+        nets = [r['horiz'][24] for r in chunk if 24 in r['horiz']]
+        if not nets:
+            continue
+        wins = sum(1 for x in nets if x > 0)
+        print(f"    {name:10}: n={len(nets):>3} win {wins:>3}/{len(nets):<3} "
+              f"total {sum(nets):+9,.0f}pts median {sorted(nets)[len(nets)//2]:+7,.0f}pts")
+
     print("\n  by direction (+4h):")
     for d in ('LONG', 'SHORT'):
         nets = [r['horiz'][4] for r in results if r['dir'] == d and 4 in r['horiz']]
