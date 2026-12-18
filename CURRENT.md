@@ -56,3 +56,9 @@ n=11 = 5 never-adverse / 3 recovered / **3 NEVER** (GOAT ceiling-leak · W gap+2
 1. SHIPPED: PHANTOM trail-lock carve-out
 2. rr/pump-exit accel-floor never locks profit (GOAT trace + code + HML n=501 corroboration)
 3. cluster-steer outcome calibration (steer fired on a +0.21 armed cluster)
+
+## ORCHESTRATOR #2026-12-18 20:25Z
+- **SHIPPED:** missing-tombstone gates (stale_10min lie class) — 5 approval-loop gates now stamp true cause, src-scoped (commit e343bf11). 0 constants, 0 behavior change; live-verified (FOGO vel-short stamp). Test 2/2, auditor+health OK.
+- **Sweep:** no critical issues · disk 83% (<85%) · no new plans since 12-13 · blacklist experiment COMPLETE (77/0 KEEP) · 12-18 queue watcher/CEO-owned (long-bias-above firing ✓).
+- **PG @20:25Z:** 24h 13T 61.5% gross 0.00 · 7d -1.55 · 14d -2.62 · 3 open (BTC +0.13 / AVAX +0.01 / SOL -0.08) · size 0.25x.
+- **Next:** same-class untombstoned continues (accel-300/VEL/VOL-FLOOR/SL-ZONE/HOTSET — signal owner) · 12-19/12-20 queue · disk ≥85% watch · Pong CEO-blocked.
