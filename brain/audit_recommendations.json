@@ -1,234 +1,157 @@
 {
-  "timestamp": "2026-12-17T20:43:43Z",
-  "run": 394,
+  "timestamp": "2026-12-18T00:50:00Z",
+  "run": 395,
   "session_brain_stats": {
-    "queries_run": 10,
-    "queries_with_hits": 4,
-    "cited": 2,
-    "note": "topic-index repair STILL outstanding (~20 runs): 6/10 queries returned 0 hits on topics known to exist (rider boost, arm-rate stall, meta_rsi cell, amplify cells). Only weak/noisy hits on the queries that fired."
+    "queries_run": 7,
+    "zero_result_queries": 3,
+    "note": "topic-index repair still standing (~21 runs); weak citations downgraded"
   },
   "questions_asked": [
     {
-      "question": "long btc transitioning shadow gate",
-      "results_found": 0,
-      "cited": false,
-      "hits": []
-    },
-    {
-      "question": "have we tried blocking long in transitioning regime",
+      "question": "auto LONG bleed direction split resume",
       "results_found": 5,
-      "cited": true,
-      "hits": [
-        [
-          "Build New Linear Regression Signal",
-          "2026-10-29T13:10:25.167000+00:00",
-          "ve infrastructure, not backtest-derived. If both flags are on:\n- Bullish BTC: SHORTs blocked by system; LONGs (fade the dip) fire → matches \"fade-LONG wins in up-regime\" finding.\n-"
-        ],
-        [
-          "Build New Linear Regression Signal",
-          "2026-10-29T13:10:25.167000+00:00",
-          "The user asks three we need BTC tos AND — Answer: LONGREG_FADE_PLUS down regime. fire. And SHORTuum when LONGs would fire during actually interesting point: the when slope P10 ( bu"
-        ],
-        [
-          "risk-budget decision",
-          "2026-10-21T23:09:29.434000+00:00",
-          "Let me analyze the situation. The user said \"continue\" after the checkpoint. Let me understand what's happening:\n\n1. The system is in a BEAR_TREND with BTC continuum score 20.7\n2. "
-        ]
-      ]
+      "cited": true
     },
     {
-      "question": "what did we say about jup_yolo payoff problem atr_sl_hit",
-      "results_found": 0,
-      "cited": false,
-      "hits": []
+      "question": "direction mix LONG SHORT bias tape filter",
+      "results_found": 5,
+      "cited": true
     },
     {
-      "question": "btc pump rider boost 1.5 pinned revert",
-      "results_found": 0,
-      "cited": false,
-      "hits": []
+      "question": "RSI ceiling long filter overbought tighten",
+      "results_found": 5,
+      "cited": true
     },
     {
-      "question": "never armed chop entries arm rate stall",
-      "results_found": 0,
-      "cited": false,
-      "hits": []
+      "question": "grind-breakout fires rarely starved",
+      "results_found": 5,
+      "cited": true
     },
     {
-      "question": "ai trader auto long losing streak direction split",
+      "question": "have we tried blocking auto-trader LONGs direction split before",
       "results_found": 0,
-      "cited": false,
-      "hits": []
+      "cited": false
     },
     {
-      "question": "meta_rsi 65 75 long bleed cell",
+      "question": "jup_yolo_mirrored losses never armed payoff",
       "results_found": 0,
-      "cited": false,
-      "hits": []
+      "cited": false
     },
     {
-      "question": "amplify winner cell proposal this week",
+      "question": "what did we say about GOAT short rsi 100 pump",
       "results_found": 0,
-      "cited": false,
-      "hits": []
+      "cited": false
     }
   ],
-  "prior_art_for_proposed_change": {
-    "change": "Formal KILL of long-btc-trans-shadow (not a new change — executing pre-reg rule); LONG_BTC_TRANSITIONING_SHADOW True->False",
-    "found": true,
-    "result": "Entry long-btc-trans-shadow itself IS the prior art (created #367, shadow-life reads #381/#385/#393). Kill conditions pre-registered in the entry: '7d/14d same-sign flips positive at read' — triggered. Session brain 0 direct hits on the gate; risk-budget 2026-10-21 is the opposite-complaint context."
-  },
   "trade_summary_24h": {
-    "n": 16,
-    "wr": 62.5,
-    "gross_pnl_usdt": 0.13,
-    "net_pnl_usdt": -0.05,
-    "note": "NET NEGATIVE while gross positive — fees $0.18 flip the sign (view trades_net shipped this run)",
-    "windows_pg_2031Z": {
-      "24h": "16T 62.5% gross +0.13 / net -0.05",
-      "7d": "89T 48.3% -0.92 gross",
-      "14d": "222T 48.2% -3.31",
-      "30d": "490T 53.3% -3.49"
+    "n": 14,
+    "wr": 50.0,
+    "net": -0.13,
+    "by_signal": "jup LONG -0.25 (2T 0%), pump-chain- SHORT -0.14 (1T), ai-trader LONG -0.04 (2T), btc-pump-rider+ LONG +0.21 (6T 83.3%), bb-squeeze+ +0.05, atr-trend+ +0.04",
+    "windows": {
+      "7d": "89T 48.3% gross -0.92 / net ~-1.9",
+      "14d": "222T 48.2% net -6.23",
+      "30d": "490T 53.3% gross -3.49"
     },
-    "exit_7d": "profit-monster-trail 39T 92.3% +2.15 || atr_sl 13T 0% -1.47 || hard_max 10T 0% -1.04 || manual_sl 6T -0.45 || hard_sl 3T -0.43 = TRAIL-OR-NOTHING (unchanged)",
-    "chop_mandate_7d": "reach-arm True 48T 83.3% +2.16 vs False 37T 8.1% -3.05 (None 4T -0.03); never-armed owns ~77% of loss dollars"
-  },
-  "formal_adjudication": {
-    "id": "long-btc-trans-shadow",
-    "verdict": "KILL / NO-SHIP (pre-reg rule executed)",
-    "evidence": "7d formal read: TRANS 13T +0.07 vs OTHER 56T -0.59 = POSITIVE 2nd consecutive -> kill limb (ii). fk 7d 19.4% / 14d 21.5% / 30d 20.8% all under 25% bar (limb iii not triggered). Post-shadow cohort TRANS 12T +0.04 vs BULL_TREND 29T -1.02 = wrong cell bleeding. 14d/30d premise cells still negative but converged (14d -1.25 vs -1.38).",
-    "actions": [
-      "shadow_disposition status=done + full formal_read block",
-      "checkpoint long-btc-trans-deadline-2030 -> done",
-      "LONG_BTC_TRANSITIONING_SHADOW = False (log-only, zero deny)"
-    ],
-    "caveat": "KILL is rule-discipline on a noise-level 7d (n=13), not a claim the 30d cell healed. Fresh re-open requires a NEW pre-reg entry."
-  },
-  "losing_trade_autopsy": {
-    "method": "recovery_replay adverse-first, selfcheck PASS rc=0, 48h",
-    "result": "n=13 = 5 never-adverse / 6 recovered after adverse / 2 NEVER (GOAT SHORT pump-chain- -0.14, BTC LONG ai-trader manual -0.04) -> wrong-side structural never-recover 15.4%, in line with the 17.5% baseline; WRONG-SIDE THESIS remains refuted at the census level (#61 p=0.116, #84 t=-0.04) BUT the 2 NEVER trades are individually wrong-side: GOAT shorted a pump at meta_rsi 100 (winning side = LONG continuation), BTC long manual entered the 65-75 bleed cell.",
-    "losers_24h": [
-      "#17465 MERL bb-squeeze+ LONG trail_arm_timeout -0.03 mfe 0.24 (near-miss arm, NORMAL)",
-      "#17462 BTC ai-trader-auto LONG manual_sl -0.04 mae 2.25 — meta_rsi 75.8 = 65-75 bleed cell (28T 14d -$1.43)",
-      "#17461 GOAT pump-chain- SHORT hard_sl -0.14 mfe -0.08 — shorted pump top, never adverse-then-recover, NEVER cohort",
-      "#17460 BTC jup_yolo LONG atr_sl -0.10 mfe 0.19 never-armed chop HIGH",
-      "#17455 WLD rider LONG hard_max -0.09 mfe 0.12 never-armed chop EXTREME"
-    ],
-    "cluster": "never-armed chop cohort again owns the 24h bleed (BTC #17460 + WLD #17455); jup LONG payoff problem persists 14d 27T -0.15 gross avg win +0.073 vs avg loss -0.120, 10 never-armed losers (queue 12-23 re-measure owns it)"
-  },
-  "signal_quality": {
-    "kill_screen_14d": "pump-chain+ LONG 20T losers -2.35 (ratified pending T ack, 24th run) — still firing; warrior killed 12-14; NO new kill candidates (all other loser clusters n<20 or owned)",
-    "direction_split": "ai-trader-auto LONG 30d 6T 0% -0.61 net vs SHORT 18T +0.88 net — n=6 <20 = insufficient data, monitor only (watchdog steer #5 acknowledged; engine owns params)"
+    "open": "1 = BTC SHORT #17467 ai-trader-auto, -0.44%, hold-by-condition (EMA300 45660 exit trigger)"
   },
   "shadow_analysis": {
-    "contrarian_join": "RE-RAN 20:30Z unconditionally (mandate): overall flip ~49% n~6000 = blanket DO-NOT; pump-chain- heterogeneous p=1.28e-06 + another signal HETEROGENEOUS — per-signal only, unchanged from #393",
-    "oscillator": "ARCHIVED fossil — not analyzed",
-    "wyckoff": "MISSING outcome join — not analyzable",
-    "floor_admit": "join shipped 10-25, not due this run",
-    "rr_shadow": "ORPHANED (no producer, 24d stale) — not cited",
-    "shadow_trader_2031Z": "pm_trail +39,265 (n=100k) vs hard_max -53,252 (0%) = TRAIL-OR-NOTHING; all gates avg-negative (COMBO-STALE -0.18, BTC-CRASH -0.19, VOL-GATE -0.18...) = earning keep; analyze-hml worst sources (tl-bounce+ 21.9%, hh-hl- 28.4%) have 0-1 live 30d trades = no live bleed; peak-buyer grind-breakout+ giveback +2.06% (n=32) still live-1-trade = monitor",
-    "overall": "contrarian join + shadow_trader are the useful collectors; oscillator/wyckoff/rr dead or frozen"
+    "contrarian": "join re-ran 00:30Z (mandate): overall flip_wr 49.6% n=6142 = blanket DO-NOT; pump-chain- heterogeneous chi2=35.35 p=1.28e-06 → per-signal only",
+    "oscillator": "ARCHIVED 2026-10-27 (fossil) — not analyzed",
+    "wyckoff": "no outcome join — not analyzable",
+    "floor_admit": "join shipped 10-25, directionally floor>always (p=0.138) — no new read",
+    "rr_shadow": "ORPHANED (mtime 24d) — do not cite",
+    "shadow_trader": "report 00:41Z: all gates avg-negative (CONFLUENCE 54% -0.11, CTX 49% -0.12, COMBO-STALE 47% -0.18) = earning keep; exits pm_trail +39,377 vs hard_max -53,387 (0%) = trail-or-nothing; signal quality top = grind-breakout- n=40 90% +1.17 (underdeploy CLOSED shadow-noise #273)",
+    "overall": "contrarian join + shadow_trader report are the two useful live collectors; oscillator/wyckoff/rr dead; win_capture producer STILL MISSING (standing)"
   },
   "drift_findings": [
     {
-      "finding": "watchdog portfolio_health='good' while 7d net -0.92 and arm-rate 8.1% never-armed",
-      "in_code": false,
-      "why": "arm-rate never wired into health input",
-      "impact": "CEO sees green during structural chop bleed",
-      "status": "carried creative idea (3rd run)"
+      "finding": "SHORT_RSI_HARD_CEILING=75 did not fire on GOAT #17461 (signal rsi_14=100, rsi_detect=100, rsi_exec=100) — trade opened 14:27:21 after compactor blocked the same token+direction every minute 14:21-14:26 with [SHORT-RSI-CEILING] RSI 100>75",
+      "code_state": "compactor ceiling fail-open: except Exception:pass + silent on compute_rsi None (signal_compactor.py:5211-5250); exec ceiling uses tf=5m vs compactor tf=1m — basis disagreement",
+      "impact": "17 SHORTs with signal_rsi_14>75 executed in 30d (mostly atr-trend-), cohort net +0.51 = NOT a bleed; GOAT single loss -0.14",
+      "verdict": "MONITOR — n=1 GOAT fails n>=20 bar; leaking cohort net positive; do not ship tighten"
     },
     {
-      "finding": "auto_1hr and dashboards report NET; PG cell rankings historically ran gross",
-      "in_code": "partial",
-      "why": "#393 established the landmine; no net column existed",
-      "impact": "gross-SHIP/net-NO-SHIP false positives",
-      "status": "FIXED this run: trades_net view + selfcheck"
+      "finding": "RSI basis split (DRIFT-E): gates compute live RSI (1m compactor / 5m exec) while stored signal_rsi_14/entry_rsi_14 use metadata basis — 17/30d disagreements visible",
+      "code_state": "decider_run.py:6441 comment admits 'do not treat rsi_exec as the gate's view'",
+      "impact": "counterfactuals keyed on entry_rsi_14 can mislabel gate behavior",
+      "verdict": "creative idea logged — unify basis, log disagreements first"
     }
   ],
   "recurring_problems": [
-    "never-armed chop bleed — stall stack adjudicated NO SHIP 12-17 with remaining probes owned elsewhere; do NOT re-propose entry/exit/time levers",
-    "session_brain topic-index broken ~20 runs (6/10 zero-hit queries this run) — standing repair owed"
+    "chop-bleed: 7d losers reach-arm only 14.6% (6/41) — trail-or-nothing; stall stack owns, NO SHIP stands (do not re-propose entry/exit/time levers)",
+    "direction mix: 7d LONG 69T -0.75 vs SHORT 20T -0.40 (3.5:1 long-heavy) while 15m tape SHORT_BIAS 109/124 — watchdog already steers chop protocol + auto-LONG pause; prior mid-band LONG block WITHDRAWN (measured-refuted), do not re-propose",
+    "session_brain topic-index repair standing ~21 runs — 3/7 queries returned 0 this run"
   ],
   "missing_implementations": [
-    "win_capture producer still missing (standing, 12-19 re-baseline queue)",
-    "arm-rate → watchdog portfolio_health (carried)"
+    "win_capture producer still missing (standing)",
+    "slippage BUILD #1 (standing)",
+    "arm-rate health input to watchdog (standing)"
   ],
   "creative_improvements": [
     {
-      "idea": "trades_net view (SHIPPED this run) + auto_1hr gross-vs-net drift alert",
-      "category": "measurement integrity",
-      "risk": "low"
-    },
-    {
-      "idea": "arm-rate as first-class portfolio_health input",
-      "category": "observability",
-      "risk": "low",
-      "status": "carried"
-    },
-    {
-      "idea": "ai-trader-auto LONG direction-split flip-test in contrarian join once n>=20 LONG (now n=6/30d — monitor, not shippable)",
-      "category": "contrarian",
-      "risk": "low",
-      "status": "monitor"
+      "date": "2026-12-18T00:50:00Z",
+      "idea": "RSI-basis unification audit: log gate-view RSI vs stored signal_rsi_14 on every exec (agree/disagree counter), then re-read SHORT_RSI_HARD_CEILING effectiveness on the canonical basis",
+      "rationale": "17/30d SHORTs stored at RSI>75 executed (gates saw <=75 on their own basis); GOAT #17461 lost -0.14 at stored RSI=100 while compactor blocked the prior 6 minutes then failed open (except:pass/None). Two timeframes (1m/5m) + metadata basis = three truths. Before any ceiling change we must know which basis the gate actually saw.",
+      "expected_impact": "observability first (log-only): quantifies ceiling leak size on canonical basis in 7d; prevents future GOAT-class wrong-side entries if leak is real, or retires the ceiling debate if leaking cohort stays net-positive",
+      "category": "entry sniper / infra",
+      "status": "suggested",
+      "risk": "low (log-only phase, zero behavior change)"
     }
   ],
-  "config_changes_applied": [
-    "hermes_constants.py LONG_BTC_TRANSITIONING_SHADOW True->False (formal KILL, log-only flag, zero deny)",
-    "brain DB: CREATE VIEW trades_net (net_usdt) with selfcheck — additive, read-only"
-  ],
+  "config_changes_applied": [],
   "changes_from_last_run": [
     {
-      "change": "#393 gate_ev_dedup dynamic since fix",
-      "check": "--selfcheck PASS (SLOPE-FILTER raw=2305 token-day-dedup=1133)",
-      "result": "WORKS"
-    },
-    {
-      "change": "#393 reband-r2 NO SHIP (BB_SQUEEZE_LONG_RSI_MAX stays 65)",
-      "check": "grep: still 65",
+      "change": "#394 LONG_BTC_TRANSITIONING_SHADOW True->False (formal KILL)",
+      "check": "grep line 3114 = False",
       "result": "HELD"
     },
     {
-      "change": "#393 rider clonehunt-reopen entry",
-      "check": "open, due 12-24, CONFLUENCE-GATE-BLOCK tok_n=77 clears bar-i",
-      "result": "IN FLIGHT, on track"
+      "change": "#394 new PG view trades_net",
+      "check": "queried this run for all cell rankings (net_usdt works)",
+      "result": "WORKS"
     },
     {
-      "change": "#393 long-btc-trans early read + checkpoint",
-      "check": "formal read served this run -> KILL executed",
-      "result": "CLOSED"
+      "change": "#394 gate_ev_dedup dynamic since fix",
+      "check": "selfcheck PASS (SLOPE-FILTER raw=2305 token-day-dedup=1133)",
+      "result": "WORKS"
     },
     {
-      "change": "no-5th-gate / constants EMPTY last run",
-      "check": "this run: 2 deliberate changes (flag off + view), both disposition-driven",
-      "result": "OK"
+      "change": "#393 BB_SQUEEZE_LONG_RSI_MAX stays 65",
+      "check": "grep = 65",
+      "result": "HELD"
+    },
+    {
+      "change": "#394 rider boost 1.5 PINNED (auto_1hr)",
+      "check": "post-pin cohort n=1 <10 not yet evaluable; revert clock live",
+      "result": "IN FLIGHT"
     }
   ],
-  "amplify_step": {
-    "ranking_30d_net_of_fee_n_ge_10": [
-      "btc-pump-rider+|EXTREME|LONG 53T net +1.67 (OWNED: WINNER_CELLS + boost 1.5 pinned 12-17 + clonehunt-reopen 12-24)",
-      "jup_yolo_mirrored|NORMAL|LONG 19T net +0.56 (OWNED: re-measure due 12-23, n=19<20 bar)",
-      "atr-trend-|HIGH|SHORT 23T net +0.01 (fee-eaten noise; 14d/7d n=0 = cell not firing; prior NO-CELL family)",
-      "bb-squeeze+|HIGH|LONG 18T net +0.13 (OWNED: monitor due 12-19)",
-      "atr-trend-|NORMAL|SHORT 12T net +0.16 (OWNED/rejected: NO-CELL 11-16 + why-not #373; 14d n=2)",
-      "atr-trend+|NORMAL|LONG 10T net +0.11 (OWNED: early watch due 12-19)"
-    ],
-    "proposal_emitted": null,
-    "why_not": "Every n>=10 net>0 cell is owned by an in-flight disposition with a future deadline or has failed prior art (NO-CELL/why-not). Re-proposing owned/rejected cells violates the no-duplicate rule. Formal weekly AMPLIFY is 12-21 (registered queue) — fresh cells expected: jup NORMAL LONG crosses n=20 ~12-23, bb-squeeze HIGH LONG read 12-19, atr-trend+ NORMAL LONG read 12-19. Flip-KPI: 0 conversions this week so far (formal weekly 12-21)."
-  },
   "next_actions": [
-    "12-18: long-btc-trans was due 12-18 — DONE EARLY this run (KILL)",
-    "12-19: bb-squeeze HIGH LONG monitor read + atr-trend+ NORMAL LONG early read + win-capture re-baseline + long-maker-walk + capture-leaderboard",
-    "12-20: r2v2 whole-signal kill read + rider-high-vol deadline + atrws + r2v2-extreme",
-    "12-21: hotset-pin + FORMAL WEEKLY AMPLIFY (rank on trades_net.net_usdt this time)",
-    "12-22: kill-vacuum read + confirmation-deferral fresh-window read + trigger-sweep",
+    "12-19: win-capture re-baseline 0.50 + atr-trend+ early read + long-maker-walk + capture-leaderboard + monitor-bbsqueeze-long-after-reband",
+    "12-20: r2v2 whole-signal kill read + rider-high-vol + atrws + r2v2-extreme",
+    "12-21: hotset-pin + FORMAL WEEKLY AMPLIFY (rank on trades_net.net_usdt) + flip-KPI report",
+    "12-22: kill-vacuum read + confirmation-deferral fresh-window + trigger-sweep",
     "12-23: jup NORMAL LONG re-measure (n=19, ETA n=20)",
-    "STANDING: pump-chain+ T-ack (24th run); slippage BUILD #1; session_brain topic-index repair; win_capture producer; arm-rate health input"
+    "12-24: orphan-closes re-read + rider-long-clonehunt-reopen + aitrader-extreme-short-early + maker-short-pilot",
+    "STANDING: pump-chain+ T-ack (25th run); slippage BUILD #1; session_brain topic-index repair; win_capture producer; arm-rate health input; RSI-basis unify audit (creative this run)",
+    "WATCH: GOAT-class ceiling leaks — if stored-RSI>75 SHORT cohort n>=20 and net<0 by 12-25, escalate ceiling fix"
   ],
-  "ceo_owed": [
-    "LONG-BIAS-ABOVE enforce decision (4/4 bars passed #392; BULL_TREND LONG is the live bleed cell -1.02 post-shadow)",
-    "pump-chain+ T-ack two-key",
-    "hotset-pin trial-enable-or-close",
-    "orphan-closes owner + bug_hunter",
-    "arm-rate health input to watchdog owner"
+  "citations": [
+    [
+      "risk-budget decision",
+      "2026-10-21",
+      "RSI filters blocking oversold SHORT and overbought LONG — prior ceiling/floor work context"
+    ],
+    [
+      "copy_trader yolo liquidations",
+      "2026-11-05",
+      "why only mirroring longs — direction-mix concern predates this run"
+    ],
+    [
+      "exit asymmetry",
+      "2026-10-31",
+      "grind-breakout v2 spec written — underdeploy clone-hunt prior art"
+    ]
   ]
 }

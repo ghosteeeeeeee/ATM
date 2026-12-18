@@ -6454,5 +6454,16 @@
     "after": "trades_net.net_usdt available; selfcheck: net<=gross all 7d rows, #17462 -0.04->-0.0504 matches fees JSON",
     "rationale": "Makes the correct (net) query the easy query. 24h currently gross +0.09 / net -0.05 — gross-only reporting hides the bleed.",
     "impact": "Read-only view, zero behavior. Future amplify/kill screens should rank on net_usdt."
+  },
+  {
+    "timestamp": "2026-12-18T00:50:00Z",
+    "agent": "brain_auditor",
+    "change": "AMPLIFY #395 why-not registered (all n>=10 net>0 cells owned or failed prior art; formal weekly 12-21)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "no amplify-why-not-2026-12-18 entry",
+    "after": "amplify-why-not-2026-12-18 open, deadline 12-21",
+    "rationale": "AMPLIFY mandate >=1 proposal/why-not per run",
+    "impact": "paper trail for weekly amplify"
   }
 ]

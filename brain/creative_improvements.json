@@ -14543,5 +14543,15 @@
     "category": "observability",
     "status": "carried",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-18T00:50:00Z",
+    "idea": "RSI-basis unification audit: log gate-view RSI vs stored signal_rsi_14 on every exec, then re-read SHORT_RSI_HARD_CEILING effectiveness on canonical basis",
+    "rationale": "17/30d SHORTs stored at RSI>75 executed (gates saw <=75 on 1m/5m basis); GOAT #17461 lost -0.14 at stored RSI=100 after compactor blocked 6 prior minutes then failed open (except:pass/None). Three RSI truths = un-auditable gates.",
+    "expected_impact": "log-only 7d: quantifies ceiling leak on canonical basis; decides fix vs retire",
+    "category": "entry sniper / infra",
+    "status": "suggested",
+    "risk": "low",
+    "agent": "brain_auditor #395"
   }
 ]
