@@ -2645,6 +2645,8 @@ def _collect_atr_updates(open_positions: List[Dict]) -> List[Dict]:
                 'token': token,
                 'direction': direction,
                 'entry_price': entry_price,
+                'peak_high': _peak_high,
+                'peak_low': _peak_low,
                 'old_sl': current_sl,
                 'new_sl': _st_sl,
                 'old_tp': current_tp,
@@ -2692,6 +2694,38 @@ def _persist_sl(trade_id, new_sl, token=None, direction=None, entry_price=None):
             pass
 
 
+def _phantom_trail_lock_ok(direction, entry, peak_high, peak_low) -> bool:
+    """True when the trade has already run >= PM_TRAIL_ACTIVATE favorable.
+
+    Used by the PHANTOM-WRITE guard (brain_auditor #399) to distinguish the
+    ATR trail's legitimate final lock (peak >= 0.40%, candidate transits the
+    loss-side 0.15%-from-entry band) from the phantom fresh-entry class
+    (peak ~ 0) the guard exists for. ponytail: pure predicate so the guard
+    keeps one runnable check (test_phantom_trail_lock.py).
+    """
+    try:
+        entry = float(entry or 0)
+        pk_h = float(peak_high or 0)
+        pk_l = float(peak_low or 0)
+        _dir = str(direction or '').upper()
+        if entry <= 0:
+            return False
+        if _dir == 'LONG':
+            # only the favorable-side peak is needed (review #399 fix-2)
+            if pk_h <= 0:
+                return False
+            fav = (pk_h / entry - 1.0) * 100
+        elif _dir == 'SHORT':
+            if pk_l <= 0:
+                return False
+            fav = (1.0 - pk_l / entry) * 100
+        else:
+            return False  # unknown direction fails closed (review #399 fix-1)
+        return fav >= PM_TRAIL_ACTIVATE_PCT * 100
+    except Exception:
+        return False
+
+
 def _persist_atr_levels(updates: List[Dict]) -> None:
     """
     Write ATR-computed SL/TP levels to brain DB.
@@ -2730,13 +2764,42 @@ def _persist_atr_levels(updates: List[Dict]) -> None:
                 elif _dir_chk == 'SHORT' and new_sl < _entry_chk:
                     _is_profit_lock = True
 
-                if not _is_profit_lock:
+                # FIX (brain_auditor #399, 2026-12-18): TRAIL-LOCK carve-out.
+                # The <0.15%-from-entry block exists for the phantom fresh-entry
+                # class (MORPHO: sub-60s trades whose ATR anchor glitched onto a
+                # wrong-side tight stop, peak ~= 0). It was ALSO swallowing the
+                # ATR trail's legitimate final lock: once a trade has run >=0.40%
+                # favorable (PM_TRAIL_ACTIVATE), the nadir+TRAILING_DISTANCE
+                # candidate transits the loss-side band (entry, entry+0.15%) on
+                # its way to a profit lock — peak in ~(1.04%, 1.19%) lands it
+                # there forever, and every write is blocked, leaving the stale
+                # wider stop to round-trip the full giveback.
+                # Verified live: GOAT #17471 SHORT peak 1.163% — 37 consecutive
+                # blocked writes of 0.009550 (nadir+1.2%), stale 0.009569 hit at
+                # -0.27% instead of the trail's -0.04%; CFX #17445 same class
+                # (-0.29). Carve-out requires peak >= 0.40% so the phantom
+                # fresh-entry class (peak ~0) stays blocked. Armed trades are
+                # inert here (PM trail stop sits far tighter, fires first).
+                _is_trail_lock = _phantom_trail_lock_ok(_dir_chk, _entry_chk,
+                                                        u.get('peak_high'),
+                                                        u.get('peak_low'))
+
+                if not _is_profit_lock and not _is_trail_lock:
                     _dist = abs(new_sl - _entry_chk) / _entry_chk * 100
                     if _dist < 0.15:
                         log(f"  ⚠️ [PHANTOM-WRITE] {u.get('token')} {u.get('direction')}: "
                             f"BLOCKED tight SL={new_sl:.6f} entry={_entry_chk:.6f} dist={_dist:.3f}% "
                             f"(old_sl={u.get('old_sl')}) trade_id={trade_id}")
                         continue  # Skip this write — SL too tight, likely ATR bug
+                elif _is_trail_lock and not _is_profit_lock:
+                    try:
+                        _dist_chk = abs(new_sl - _entry_chk) / _entry_chk * 100
+                        if _dist_chk < 0.15:
+                            log(f"  [PHANTOM-ALLOW] {u.get('token')} {u.get('direction')}: "
+                                f"trail lock past peak (SL={new_sl:.6f} entry={_entry_chk:.6f} "
+                                f"dist={_dist_chk:.3f}%) trade_id={trade_id}")
+                    except Exception:
+                        pass
             # ENTRY-SIDE TP GUARD (bug_hunter F-7 2026-11-12): a first-set or
             # tightened TP on the loss side of entry would birth a
             # loss-labeling "TP hit" (#16873 class) — skip this cycle (the SL

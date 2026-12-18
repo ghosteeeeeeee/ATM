@@ -14580,5 +14580,42 @@
     "category": "governance",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-18T12:55:00Z",
+    "idea": "HIGH-LONG-only confidence/size tilt SHADOW — REGIME_CONF_HIGH_MULT currently penalizes HIGH for BOTH directions, but 30d HIGH SHORT is flat (+$0.04) while HIGH LONG alone is -$4.55 gross / -$7.81 on never-armed trades. Scope the penalty to direction=LONG inside HIGH.",
+    "rationale": "30d HIGH LONG n=129 arm 51.9% vs other-LONG 60.4% (Fisher p=0.061); same-sign 7d -0.43 / 14d -1.05 / 30d -4.55 / 60d -7.21; split-halves -3.06 / -1.49 both negative; 61 distinct tokens (broad, not a survivor). WR Fisher p=0.275 => this is NOT a win-rate problem, so a BLOCK would be wrong — it is an arm-reach + payoff problem, which sizing/confidence can address reversibly.",
+    "expected_impact": "removes the -0.04 vs -4.55 direction asymmetry from a regime-wide lever; HIGH LONG is ~32% of all 30d LONG trades so a x0.75 tilt moves ~$1.1/30d of notional off the worst arm-reach cell",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low — SHADOW first (log-only), zero behavior; existing REGIME_CONF_HIGH_MULT=0.50 stays untouched; rider-high-vol-shadow (due 12-20) already owns the rider-HIGH subset and must be deduped against",
+    "sample_check": "n=129 >= 50 regime-level bar; out-of-sample 7/14/30/60d all same-sign; not time-based"
+  },
+  {
+    "date": "2026-12-18T16:45:00Z",
+    "idea": "RR/PUMP-EXIT accel floor can never lock profit (SHIPPED as observation, study pre-registered) — rr_engine SHORT trail is floored at entry+0.30% and pump_exit LONG trail is capped at entry-0.30% by ATR_SL_MIN_ACCEL (2026-10-13 fix), so BOTH PM-bypass pump-chain engines approach breakeven-0.3% and never lock; GOAT #17471 held 206min with rr trail pinned at entry+0.30% while price ran +1.16% favorable. UGB-PT (peak-0.45 enforce) skips bypass signals by the deliberate 10-31 fix, leaving pump-chain- SHORT with NO profit-lock mechanism at all (14d family 4T 0% -0.55).",
+    "rationale": "Verified in code (risk_reward_engine.py:1380-1386 SHORT floor, position_manager.py:3845-3862 pump-exit caps) + live trace (RR-ENGINE TRAIL_SL -> $0.0096 constant = entry*1.003 through the whole profitable run). Shadow HML peak-buyers corroborates at scale: pump-chain-v6- SHORT n=501 WR 38.7% avg MFE +1.091 giveback +1.107 (the biggest giveback row in the table). Prior art: [ugb_pt exit 2026-10-31] established UGB skip on bypass = deliberate + 'pump-exit correctly trailing' — but pump-exit/rr only approach entry-0.3%, they never trail into profit.",
+    "expected_impact": "If a peak-based giveback (UGB-PT-style 0.45) is extended to rr_engine SHORT signals only: ~+$0.37/occurrence (CFX #17445 class) x ~10-14 band occurrences/14d = +$0.3-0.5/14d, plus unknown rescue of long-tail givebacks (v6- shadow giveback 1.1% avg on n=501)",
+    "category": "exit engine",
+    "status": "suggested",
+    "risk": "medium — contradicts shipped 10-31 UGB skip, needs candle-OOS + CEO; start shadow"
+  },
+  {
+    "date": "2026-12-18T16:45:00Z",
+    "idea": "PHANTOM-WRITE trail-lock carve-out (SHIPPED live #399) — guard now allows loss-side tight writes after peak>=0.40% with [PHANTOM-ALLOW] audit lines; pure predicate + test_phantom_trail_lock.py",
+    "rationale": "GOAT #17471: 37 consecutive blocked writes of the ATR trail's legitimate final lock (nadir+1.2% = 0.009550, 0.04% from entry) because the guard's 0.15%-from-entry metric cannot tell a fresh-entry phantom (peak~0) from a trail transiting the entry band (peak 1.16%); stale stop 0.009569 hit at -0.27%. CFX #17445 same class -0.29. Prior art: none for the guard (session brain 4 queries, 0 on-topic); 2026-10-09 profit-lock carve is the same-guard precedent.",
+    "expected_impact": "Dead-band (peak 1.04-1.19%) losers exit at trail (-0.04%) instead of stale stop (-0.27%+): ~+$0.30/14d; zero winner impact (armed trades: PM trail stop tighter, wins race — HBAR #17477 live-confirm)",
+    "category": "exit engine",
+    "status": "shipped",
+    "risk": "low — peak<0.40 phantom class preserved, revert = one hunk"
+  },
+  {
+    "date": "2026-12-18T16:45:00Z",
+    "idea": "watchdog 3-long cluster steer fired at 16:16Z on trades that then ALL closed armed winners (SEI +0.08, HBAR +0.13 pm_trail) — cluster/correlation steers have no measured outcome record; add outcome feedback to the steer evaluator (did clustered trades actually correlate in loss?)",
+    "rationale": "steer-001/2/3 (BTC+SEI, BTC+HBAR, SEI+HBAR within 7min) + steer-004 heavy-long all fired warning; the two altcoin legs closed +0.21 combined within 22min of the steer. Standing question: are cluster steers earning their warning severity? n=1 anecdote only.",
+    "expected_impact": "Steer calibration — either downgrade cluster severity to info when historical cluster PnL is net positive, or keep warning with evidence",
+    "category": "watchdog calibration",
+    "status": "suggested",
+    "risk": "low — report-only change"
   }
 ]

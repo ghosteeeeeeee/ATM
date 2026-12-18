@@ -67,4 +67,23 @@ for _gate in ('pump-chain-long-high', 'pump-chain-rsi-min-long',
     # the tombstone call line(s) for this gate must carry src_contains
     _seg = _src[_i:_src.index('continue', _i)]
     assert 'src_contains' in _seg, f"{_gate} tombstone lost src scoping"
+
+# stale_10min-lie class (orchestrator 2026-12-18): approval-loop gates must
+# tombstone with the true cause instead of leaving rows to die 'compaction_stale_10min'.
+# Row stays PENDING (retry semantics unchanged) — tombstone is cause-label only.
+# short-continuum is a token-level gate: tombstone correctly UNSCOPED (no src_contains).
+for _gate in ('bb-bounce-short-flat', 'volbreak-high', 'coil-spring-regime',
+              'pump-chain-vel-short', 'pump-chain-rise1m-short',
+              'short-continuum'):
+    _i = _src.index(f"'{_gate}'")
+    # the _tombstone_pending(...) call containing this gate string must exist
+    assert _src.rfind('_tombstone_pending', max(0, _i - 200), _i) != -1, \
+        f"{_gate} block site lost its tombstone"
+# source-scoped gates must keep src_contains (sibling-leak class, 2026-12-17)
+for _gate in ('bb-bounce-short-flat', 'volbreak-high', 'coil-spring-regime',
+              'pump-chain-vel-short', 'pump-chain-rise1m-short'):
+    _i = _src.index(f"'{_gate}'")
+    _seg = _src[_i:_src.index('continue', _i)]
+    assert 'src_contains' in _seg, f"{_gate} tombstone lost src scoping"
 print("PASS: long-midband + pump-chain tombstones src-scoped; siblings untouched")
+print("PASS: stale_10min-lie class (5 sites) tombstoned + src-scoped")

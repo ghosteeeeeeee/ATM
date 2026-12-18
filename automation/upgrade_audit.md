@@ -1436,3 +1436,27 @@
 2. Missing-tombstone gates (stale_10min lie class, 6 sites) — L1, LOW-MED, signal owner
 3. Disk watch — df 82%, re-check if ≥85%
 4. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+
+---
+
+## Session: 2026-12-18 20:11–20:25 UTC — Daily Orchestrator (L1 run)
+
+**Scope:** full intelligence sweep + implement carried candidate "missing-tombstone gates (stale_10min lie class)".
+
+### Plan evaluations
+| Plan | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| (no new plan files since 2026-12-13) | — | — | — | nothing new to evaluate |
+| price_history_retention_30d | L1 (ops) | CRITICAL | ✅ done (12-13) | disk 83% < 85% gate, re-checked this run |
+| 2026-12-10_pong-bee-audit-recs | L1–3 | MED-HIGH | ⏳ items 1–6 GATED | CEO word needed |
+| missing-tombstone gates (stale_10min lie) | L1 | LOW-MED | ✅ DONE this run | 5 remaining sites tombstoned + src-scoped; test extended; live stamp verified (FOGO pump-chain-vel-short) |
+
+### Implemented this session
+1. **Missing-tombstone gates (L1, analytics truth, 0 behavior change):** bb-bounce-short FLAT / volume-breakout HIGH / coil-spring regime / pump-chain-vel-SHORT / rise1m-short `continue`d without tombstone → rows fell to `compaction_stale_10min` (4,473 lies in 14d census). Added 5 src-scoped `_tombstone_pending` calls (sibling-leak-safe per 12-17 class), extended `analysis/test_tombstone_src_scoping.py` call-site guards. Row stays PENDING (retry unchanged). Live-verified: FOGO SHORT stamped `blocked@approval: pump-chain-vel-short`, rc=0, auditor-verify + health OK. 0 constants touched.
+
+### Success rate: 1/1 (100%) · Cumulative: 18/18 since Oct 22 sessions
+### Next candidates (priority order)
+1. 12-19 queue: jup NORMAL re-measure prep · r2v2 + atrws + rider-high-vol (12-20 due) — brain_auditor/CEO-owned
+2. Same-class untombstoned continues beyond named 6 (accel-300 regime blocks, VEL-FILTER, VOL-FLOOR, SL-ZONE, HOTSET family) — L1, LOW, signal owner (needs hotset-path trace)
+3. Disk watch — df 83%, re-check if ≥85%
+4. Pong items 1–6 / dead systemd units — BLOCKED on CEO

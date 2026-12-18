@@ -1,29 +1,13 @@
 {
-  "timestamp": "2026-12-18T16:16:57.711228+00:00",
+  "timestamp": "2026-12-18T20:16:59.493688+00:00",
   "steers": [
     {
       "severity": "warning",
       "category": "cluster",
-      "title": "Trade cluster: BTC + SEI",
-      "detail": "Both opened within 7 minutes. Correlation risk.",
+      "title": "Trade cluster: AVAX + SOL",
+      "detail": "Both opened within 10 minutes. Correlation risk.",
       "auto_executable": false,
       "id": "steer-001"
-    },
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: BTC + HBAR",
-      "detail": "Both opened within 7 minutes. Correlation risk.",
-      "auto_executable": false,
-      "id": "steer-002"
-    },
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: SEI + HBAR",
-      "detail": "Both opened within 0 minutes. Correlation risk.",
-      "auto_executable": false,
-      "id": "steer-003"
     },
     {
       "severity": "warning",
@@ -31,35 +15,27 @@
       "title": "Portfolio heavily long (3 trades)",
       "detail": "3 long positions. One BTC dump hits all of them.",
       "auto_executable": false,
-      "id": "steer-004"
-    },
-    {
-      "severity": "info",
-      "category": "regime",
-      "title": "BTC timeframes disagree \u2014 chop protocol",
-      "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
-      "auto_executable": false,
-      "id": "steer-005"
+      "id": "steer-002"
     }
   ],
-  "portfolio_health": "warning",
+  "portfolio_health": "good",
   "regime": {
-    "btc_15m": "LONG_BIAS",
+    "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "ABOVE",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "NEG",
     "velocity_state": "SLOW",
-    "acceleration_state": "FLAT",
+    "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.75,
-    "wyckoff_phase": "UNKNOWN",
-    "market_phase": "DECLINING",
-    "trend_quality": "STRONG_UP"
+    "linreg_alignment": 0.5,
+    "wyckoff_phase": "ACCUMULATION",
+    "market_phase": "CALM",
+    "trend_quality": "STRONG_DOWN"
   },
   "open_count": 3,
-  "deep_analysis": "Open trades (all <15 min old, all LONG, all near flat):\n- BTC #17475 LONG @45088, now 45232 (+0.32%), meta_rsi 55.4 center band, aligned with 15m LONG_BIAS and BTC 1m above EMA300 (199 min duration, price 45291 vs EMA 44684). Would open fresh. Caveat: TP 46389 / SL 43568 = 0.86R geometry \u2014 needs >54% WR to pay; it passed the gate, just not a fat-payoff trade. Trail-family only while 15m/4h disagree.\n- HBAR #17477 LONG @0.046681, now 0.046819 (+0.29%), meta_rsi 51.7 center band, but HBAR's own 15m regime is NEUTRAL (conf 41.7, slope -0.02) \u2014 it is riding BTC, not its own momentum. SL ratcheted 0.04598\u21920.04631 within minutes (normal ATR persist + soft trigger, no breach: price never near it). Hold; thesis intact as long as BTC holds EMA300.\n- SEI #17476 LONG @0.030242, now 0.030286 (+0.15%), meta_rsi 40.91 \u2014 BELOW the 45-60 sweet band, entered on the signal's own rsi 40.91; SEI 15m regime NEUTRAL (conf 42.3, +0.4% over 16 candles = no real trend). This is the weakest of the three: a mid-band BTC-following long with sub-band RSI. Not thesis-broken (BTC tape is up), but it is the first to bleed if BTC stalls. Condition-keyed: review exit if BTC 1m closes below EMA300 (~44684) for 15-30m, or if SEI loses its ratcheted stop 0.029946.\n\nWrong side of the last 24h (7 losers -$0.55 vs 6 winners +$0.29): the winning side was visible every time. #17467 BTC SHORT at meta_rsi 73.1 won +4.99% while #17462 BTC LONG at meta_rsi 75.8 lost -3.73% hours later \u2014 same coin, we took the overbought long AFTER the overbought short had already paid. W LONG at 69.2 chased the ceiling into hard_max_loss (never armed). SUSHI LONG at 27.8 caught a falling knife (atr_sl). Two SOL jup_yolo LONGs at 48.8/44.2 hit atr_sl. Winners cluster at meta_rsi 45-57 mid-band; every loser sat at a band edge or entered with no trend behind it. Nobody was \"unlucky\" \u2014 the right side was mid-band continuation, or the short at the top, and we were on it exactly once.\n\nPortfolio: 3/3 long opened within 7 minutes (automated cluster steers 001-004 cover this). Correlation is total \u2014 one BTC dump hits all three, and two of the three (SEI, HBAR) have NEUTRAL home regimes so they carry no independent momentum. in_market 73.5% over 24h. Not over-sized yet, but no diversification either: if the 4h SHORT_BIAS leg wins the disagreement, all three lose together.\n\nChop-bleed KPI (dollar share): 7d 85.3% ($3.49 of $4.09 gross loss from never-armed mfe<0.40 losers; 3 NULL-mfe of 44 losers) | 14d 87.2% ($8.88 of $10.18; 3 NULL of 98) \u2014 vs 2026-10-25 baseline 80.6-85.6%: STABLE, entry-ownership regime (above the 70% exit line, below the 92% deterioration tripwire). Same-day arm rate 5/8 (62.5%) quoted as companion only (brain_auditor #196: lagging, not a forecast).",
-  "agent_timestamp": "2026-12-18T16:23:58.136089+00:00",
-  "regime_context": "Chop, long-leaning tape (sources read at write time): aggregate LONG_BIAS (regime_5m 16:15Z: 22 long / 8 short / 94 neutral of 124 tokens), BTC 15m LONG_BIAS (conf 75.5) vs 4h SHORT_BIAS \u2014 steer-005 chop protocol condition RE-VERIFIED, still holds. Continuum: BTC 1m ABOVE EMA300 (45291 vs 44684, 199 min duration), linreg LEAN_BULL, trend_quality STRONG_UP, acceleration POSITIVE, but volume_regime LOW and velocity SLOW, volatility LOW. Flip rates last 24h: aggregate 20 (p50 baseline ~19-20 = normal), BTC 15m 31 (>= p95 26 = UNUSUALLY UNSTABLE) \u2014 all direction prose this cycle is condition-keyed and must be re-tested next cycle. Auto-trader score long 35 / short -5, decision MANAGE_ONLY, regime CHOP. Implication: our 3 longs ride the 1m/15m tape against the 4h \u2014 legitimate ONLY as trail-family trades (arm at +0.40% MFE, then trail); no fresh directional conviction entries until one side sustains 15-30m WITH volume.",
-  "pattern_alerts": "Verified from PostgreSQL at write time (windows quoted per brain_auditor #374):\n\n1. pump-chain family (GOAT/AIXBT dump-shorts): 7d 4T 0.0%WR -$0.55 | 14d 25T 20.0%WR -$1.44 \u2014 BOTH windows net <=0, LIVE traffic (AIXBT pump-chain- SHORT conf 88 emitted 16:12Z; not a dead-signal window). WARNING: route to brain-auditor for disable/tune review. (Exact 'pump-chain-' rows are 2T/14d; the family LIKE match is the 25T number.) Winning side: mid-band 45-57 LONGs and the overbought BTC short paid today; alt dump-shorts at rsi ~50 did not.\n2. warrior-sr-confirm+: 7d 7T 28.6%WR -$0.35 | 14d 11T 18.2%WR -$0.82 \u2014 both <=0, live traffic. WARNING: brain-auditor review candidate, same rule.\n3. ai-trader-auto: 7d 9T 22.2%WR -$0.36 | 14d 21T 33.3% +$0.35 \u2014 14d positive, so INFO/monitor only (not disable). Direction split is the real story: 14d LONG 7T 0.0%WR -$0.35 vs SHORT 14T 50.0% +$0.70 (7d LONG 3T 0% -$0.09, SHORT 6T 33.3% -$0.27). Our open BTC is the LONG leg \u2014 monitor, condition-keyed: if BTC 1m loses EMA300 for 15-30m the long leg has no case.\n4. jup_yolo_mirrored: 7d 23T 56.5%WR -$0.18 | 14d 40T 55.0%WR -$0.68 \u2014 both <=0 but magnitude is noise-level; INFO/monitor, not disable.\n5. ema300-breakthrough+: 7d 1T -$0.12 (SUSHI knife at rsi 27.8) \u2014 n=1, no pattern. NO action.\n6. Dead-signal check: r2v2-long3 7d 0T \u2014 already killed, stale window, NO action.\n7. Chop-bleed share KPI (dollar measure): 7d 85.3% ($3.49 of $4.09; 3 NULL-mfe losers of 44) | 14d 87.2% ($8.88 of $10.18; 3 NULL of 98) \u2014 vs baseline 80.6-85.6%: STABLE, entry-ownership. Same-day arm 5/8 (62.5%) companion only."
+  "deep_analysis": "All data gathered. Writing the analysis merge:\n```\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\nTRADE WATCHDOG \u2014 WARNING (regime flip vs 3/3 long)\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nOpen Trades: 3 (3 long, 0 short)\nUnrealized PnL: ~+0.17 USDT (BTC +1.13%, AVAX +0.23%, SOL -0.10%)\nRegime: SHORT lean fresh @19:45Z (agg + 15m + 4h) | vol LOW\n        vs continuum 1m ABOVE EMA300 619min, fading (score 98\u219258)\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udd34 REGIME: aggregate flipped LONG\u2192SHORT_BIAS at 19:45Z, regimes.BTC\n   NEUTRAL\u2192SHORT_BIAS \u2014 we are 3/3 long against a 4-source short lean.\n   Exit AVAX/SOL LONGs if BTC 1m closes below EMA300 (~45355) for\n   15-30m, or aggregate stays SHORT at the next 15m dump.\n\ud83d\udfe1 AVAX #17480 opened at meta_rsi 27.9 \u2014 the \u226428 zone that went 0/3\n   today; SL 5.954 caps at -0.83%. Don't add while RSI <45.\n\ud83d\udfe1 Cluster steer age=2 cycles: AVAX+SOL <10min apart, all 3 long.\n\ud83d\udfe2 BTC ratchet (5m close \u226545990 \u2192 SL \u226545700): condition re-tested,\n   still UNMET (closes 45685-45787), age=1 cycle. SL 45240.67 locks\n   +0.34% either way \u2014 hold.\n\ud83d\udfe2 Chop-bleed KPI: 7d 85.3% / 14d 87.2% / 30d 89.2% (3 NULL-mfe each),\n   today arm 9/14=64.3% \u2014 no \u226592 breach.\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nThe tape flipped while we built the long book: AVAX (19:22) and SOL\n(19:30) opened into the old LONG_BIAS; by 19:45 agg + 15m were SHORT.\nWould not open any of the three fresh today (AVAX = exhaustion RSI 27.9,\nSOL = negative-family jup_yolo at RSI 35.2, BTC = fading momentum) \u2014\nbut all stops are in place, worst case ~-0.8%. 24h breakeven (14T 57.1%\n-$0.03). Winners today = center-band trail LONGs (HBAR +5.6%, SEI +3.7%)\nand the BTC SHORT fade (+4.99%); losers = extreme-zone LONGs and\nnever-armed chop entries (SOL mfe 0.01/0.09).\n\n\u2500\u2500 Recommendations \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n1. Exit AVAX/SOL on 1m losing EMA300 45355 for 15-30m (or agg stays\n   SHORT at next dump); hold BTC \u2014 profit-locked.\n2. No fresh LONGs while SHORT lean + LOW volume; center band 45-60 only.\n3. No AI-trader pick this cycle (chop protocol; AI_TRADER_ENABLED=False\n   \u2192 watchlist-only anyway; GRASS 17:24Z pick stands).\n4. Brain-auditor routes (windows quoted, no disable from here):\n   jup_yolo 7d -$0.29/14d -$0.68/30d +$0.36; pump-chain- arm-gap\n   4T 0% -$0.55 (GOAT mfe 1.16 never armed); ai-trader LONG cohort\n   (14d net +$0.35 \u2192 guard forbids disable).\n5. Dead-signal check: pump-chain+, warrior-sr-confirm+, r2v2-long3\n   already killed \u2014 NO action.\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n```\n\nAnalysis merged into `watchdog_recommendations.json` (deep_analysis, regime_context, pattern_alerts, agent_timestamp); memory stored; no pick written. Cycle complete.\n",
+  "agent_timestamp": "2026-12-18T19:53:46.345309+00:00",
+  "regime_context": "Sources at 19:45-19:47Z (quote the source with any direction call):\nregime_5m aggregate = SHORT_BIAS (21 long / 36 short / 68 neutral of 125\ntokens, 19:45Z) \u2014 flipped from LONG_BIAS (67L/5S at 19:15-19:30);\nregimes.BTC (15m log) = SHORT_BIAS at 19:45 (was NEUTRAL 18:15-19:30);\nwatchdog btc_15m = SHORT_BIAS; btc_4h = SHORT_BIAS; continuum BTC 1m =\nABOVE EMA300 for 619 consecutive min (~10.3h), price 45676 vs EMA300\n45355, zscore -1.44 NEG, velocity SLOW, acceleration NEGATIVE, linreg\n1m/5m/15m all negative (LEAN_BEAR), state_score 58 (98\u219269\u219258 over 90min),\ntrend_quality STRONG_DOWN, market_phase RECOVERY, volume_regime LOW,\nwyckoff ACCUMULATION.\n\nFlip rate 24h: aggregate 17 (normal, p50~19-20), BTC 15m 32 (\u226526 = p95\n'unusually unstable'). BTC direction churned all day \u2014 snapshot\ndirectional prose unreliable; every steer above is condition-keyed and\nre-tested next cycle. Disagreement structure now: 4 sources short-leaning\nvs 1 fading holdout (continuum 1m) \u2014 prior cycle was 1 long vs a\nLONG_BIAS aggregate, so positioning risk flipped with the tape.\n\nPositioning: 3 longs vs SHORT_BIAS lean = misaligned on every source\nexcept the fading 1m. auto_trader: CHOP, score long 15 / short -15,\nMANAGE_ONLY (7 consecutive). HML-SHADOW: actual SL distances -0.4% BTC /\n-0.8% AVAX-SOL vs shadow -1.5% ATR floor.",
+  "pattern_alerts": "CHOP-BLEED KPI (dollar share of gross loss from never-armed mfe<0.40\ntrades): 7d 85.3% (3 NULL-mfe losers of 44, loss -$4.09), 14d 87.2% (3/98,\n-$10.18), 30d 89.2% (3/211, -$23.85). Baselines 84.1/85.6/80.6 \u2014 all\nwindows under the \u226592% entry-quality breach, NO action. Today arm rate\n9/14 = 64.3% (>50 tripwire). Measure = dollar share, not count. 30d sits\n8.6pt above its own baseline \u2014 drift to watch, not a breach.\n\nPATTERN A \u2014 extreme-zone LONGs lose, the fade wins (24h, n=3, 0 wins,\n-$0.24): W LONG @meta_rsi 69.2 hard_max_loss (mfe -0.14), BTC LONG @75.8\nmanual_sl (mfe 0.69), SUSHI LONG @27.8 atr_sl (mfe 0.33). WINNING SIDE:\nthe fade \u2014 BTC SHORT @73.1 \u2192 +4.99% manual_trail_hit run the same day;\ncenter-band LONGs produced all trail-exit wins (HBAR +5.62 @51.7, SEI\n+3.65 @40.9, DOT +2.23 @63.6). Why we weren't on it: entries at RSI\nexhaustion extremes against momentum. NEW INSTANCE: AVAX #17480 opened\n19:22Z at meta_rsi 27.9 \u2014 inside the zone, 2min before the advisory.\nAdvisory only (n=3): avoid LONG at meta_rsi \u226569 or \u226428 while chop holds.\n\nPATTERN B \u2014 pump-chain SHORT arm-gap: 4T (7d=14d=30d) 0%WR -$0.55, live\npath (V5/V6 True). GOAT #17471 today: mfe 1.16% favorable with\ntrailing_activated=False, exit atr_sl_hit \u2014 trail never armed on a >1.16%\nexcursion. WINNING SIDE: bounce buyers \u2014 GOAT reversed up through the ATR\nstop. Route to brain-auditor as exit-side/arming, NOT an entry gate.\n\nPATTERN C \u2014 jup_yolo_mirrored LONG R:R decay: 7d 22T 54.5% -$0.29 |\n14d 40T 55.0% -$0.68 | 30d 85T 68.2% +$0.36. Both short windows \u22640 with\nn\u226520 = disable guard bar MET, but 30d net positive \u2192 brain-auditor\nadjudication with all three windows quoted, do NOT disable from watchdog.\nToday's SOL #17481 open is this family at RSI 35.2 (below center band);\ntoday's SOL losers were never-armed chop entries (mfe 0.01/0.09).\n\nCOHORT \u2014 ai-trader-auto: 7d 9T 22.2% -$0.36 | 14d 21T 33.3% +$0.35 |\n30d 33T 33.3% +$0.56; by direction 14d LONG 7T 0%WR -$0.35 vs SHORT 14T\n50% +$0.70. 14d net positive \u2192 losing-streak guard FORBIDS disable;\nmonitor only. Open #17475 is the LONG cohort but center-band RSI 55.4\nwith a locked stop \u2014 not the losing cell.\n\nDEAD-SIGNAL CHECK (do not re-flag): pump-chain+ LONG \u2014 flags False, 0\nfills in 7d \u2014 already killed, NO action. warrior-sr-confirm+ \u2014 KILLED\n2026-12-14, 0 fills since \u2014 NO action. r2v2-long3 \u2014 0 fills in 7d, last\nclose 12-10 \u2014 already killed, NO action. atr-trend- 2T -$0.06 and\nguardian_orphan 5T -$0.05 \u2014 info only. bb-squeeze+ / btc-pump-rider+ /\ncontinuation+ / atr-trend+ all net positive in their live windows \u2014 NO\naction."
 }

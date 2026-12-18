@@ -51304,3 +51304,22 @@ BY: auto_1hr
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-18 20:25 UTC] Daily Orchestrator — missing-tombstone gates (stale_10min lie class, L1)
+
+**Scope:** upgrade_audit next-candidate #2 (carried from 12-17 session): approval-loop gates that `continue` WITHOUT tombstone left rows to die `compaction_stale_10min` — a starvation lie hiding the true cause of death (root cause of the 2026-10-29 "53 SHORTS expired" misdiagnosis class).
+
+**Findings:**
+- Of the 6 sites named 12-17, SHORT-CONTINUUM hysteresis already tombstones (token-level gate, correctly unscoped). 5 sites remained: bb-bounce-short FLAT, volume-breakout HIGH, coil-spring regime, pump-chain-vel-SHORT, rise1m-short.
+- Census: 4,473 `stale_10min` rows in 14d (top: jup_yolo_mirrored 2258, linreg-fade- 528, atr-trend- 386, pump-chain- 134+) — many died at untombstoned gates.
+- Zero behavior change by design: `_tombstone_pending` only stamps `decision_reason`; row STAYS PENDING (retry unchanged), APPROVED upsert NULLs it, sweep preserves existing reasons.
+
+**Changes:**
+1. signal_compactor.py — 5 tombstones added at block sites, ALL src-scoped (sibling-leak class from 12-17): `bb-bounce-short-flat` (src_contains bb-bounce-short/bb_bounce_short), `volbreak-high` (volume-breakout), `coil-spring-regime` (coil-spring), `pump-chain-vel-short` + `pump-chain-rise1m-short` (pump-chain/pump_chain, matches LONG-vel :5541 precedent). 0 constants touched.
+2. analysis/test_tombstone_src_scoping.py — extended: call-site guards for all 5 new gates (tombstone present + src-scoped) + short-continuum presence.
+
+**Validation:** py_compile OK · test 2/2 PASS · live compactor cycle 20:21Z rc=0, 0 Tracebacks · **first live stamp verified**: FOGO SHORT pump-chain rows → `blocked@approval: pump-chain-vel-short` (scoped — sibling rs-r30 untouched) · auditor-verify all checks OK · health monitor all OK.
+
+**Side-find (reported only):** same-class untombstoned continues exist beyond the named 6 — accel-300/v3 regime blocks (~3652-3674), VEL-FILTER, VOL-FLOOR, SL-ZONE, HOTSET-FILTER family — hotset/preserve paths need separate trace before touching. Signal owner call.
+
+BY: daily_orchestrator

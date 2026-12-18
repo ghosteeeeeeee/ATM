@@ -3812,6 +3812,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                     from hermes_constants import BB_BOUNCE_SHORT_FLAT_BLOCK
                     if BB_BOUNCE_SHORT_FLAT_BLOCK and _vol_regime == 'FLAT':
                         log(f"  🚫 [BB-BOUNCE-SHORT-FLAT] {token} SHORT blocked — FLAT vol regime, no edge (40% WR)")
+                        _tombstone_pending(token, direction, 'bb-bounce-short-flat', dry,
+                                           src_contains=['bb-bounce-short', 'bb_bounce_short'])
                         continue
                 except ImportError:
                     pass
@@ -3822,6 +3824,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                     from hermes_constants import VOLUME_BREAKOUT_LONG_HIGH_BLOCK_ENABLED
                     if VOLUME_BREAKOUT_LONG_HIGH_BLOCK_ENABLED and _vol_regime == 'HIGH':
                         log(f"  🚫 [VOLBREAK-HIGH] {token} LONG blocked — HIGH vol, volume-breakout-long+ bleeds (30%WR)")
+                        _tombstone_pending(token, direction, 'volbreak-high', dry,
+                                           src_contains=['volume-breakout', 'volume_breakout'])
                         continue
                 except ImportError:
                     pass
@@ -3931,6 +3935,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                     from hermes_constants import COILED_SPRING_ALLOWED_REGIMES
                     if _vol_regime not in COILED_SPRING_ALLOWED_REGIMES:
                         log(f"  🚫 [COIL-SPRING-REGIME] {token} blocked — {bare_source} not allowed in {_vol_regime} vol regime (allowed: {COILED_SPRING_ALLOWED_REGIMES})")
+                        _tombstone_pending(token, direction, 'coil-spring-regime', dry,
+                                           src_contains=['coil-spring', 'coil_spring'])
                         continue
                 except ImportError:
                     pass
@@ -5561,6 +5567,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                         _vel_30m_s = (_vel_30_closes_s[0] - _vel_30_closes_s[-1]) / _vel_30_closes_s[-1] * 100
                         if _vel_30m_s > -PUMP_CHAIN_VEL_30M_MIN:
                             log(f"  🚫 [PUMP-CHAIN-VEL-SHORT] {tkn}: SHORT blocked — 30m vel={_vel_30m_s:+.3f}% > {-PUMP_CHAIN_VEL_30M_MIN:+.3f}% (token rising)")
+                            _tombstone_pending(tkn, direction, 'pump-chain-vel-short', dry,
+                                               src_contains=['pump-chain', 'pump_chain'])
                             continue
                 except Exception:
                     pass  # non-fatal
@@ -5591,6 +5599,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                                 break
                         if _rise_count >= 2:
                             log(f"  🚫 [PUMP-CHAIN-RISE1M-SHORT] {tkn}: SHORT blocked — rise_1m={_rise_count} >= 2 (late entry, price already bouncing)")
+                            _tombstone_pending(tkn, direction, 'pump-chain-rise1m-short', dry,
+                                               src_contains=['pump-chain', 'pump_chain'])
                             continue
                 except Exception:
                     pass  # non-fatal

@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-18 06:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-18 18:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,344 | **WR:** 51.8% | **PnL:** -145.51%
+- **Total trades (all time):** 4,353 | **WR:** 51.9% | **PnL:** -142.75%
 - **Date range:** 2026-07-29 → 2026-12-18
 
 ---
@@ -23,7 +23,8 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| bb-squeeze+ | LONG | 2 | 50.0% | +0.45 | ENABLED | Needs more data |
+| jup_yolo_mirrored | LONG | 3 | 33.3% | -0.91 | ❓ | Needs more data |
+| bb-squeeze+ | LONG | 3 | 33.3% | -0.82 | ENABLED | Needs more data |
 
 ---
 
@@ -41,7 +42,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] bb-squeeze+ LONG** — WR=50.0%, PnL=+0.45% over 2 trades. Monitor next cycle.
+1. **[WATCH] jup_yolo_mirrored LONG** — WR=33.3%, PnL=-0.91% over 3 trades. Monitor next cycle.
+2. **[WATCH] bb-squeeze+ LONG** — WR=33.3%, PnL=-0.82% over 3 trades. Monitor next cycle.
 
 ---
 
@@ -60,6 +62,5 @@ None found. Top performers are already enabled.
 | 2026-12-14 | 0500926 | trendline: the MACRO pair (the CEO: 'the bigger tf trends se... |
 | 2026-12-14 | 31435f4 | logs: hourly analysis 2026-12-14 14:57 UTC — no config chang... |
 | 2026-12-13 | 32ce258 | brain_auditor #380: withdraw prearm-20m escalation (hindsigh... |
-| 2026-12-11 | bb58899 | logs: hourly analysis 2026-12-11 14:58 — storm packet (windo... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

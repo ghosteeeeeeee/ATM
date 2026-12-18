@@ -6509,5 +6509,49 @@
     "after": "due 12-25/12-25/12-26",
     "rationale": "win-capture pace short of bar; be-arm-peak due field drifted from deadline (watcher would surface a week early)",
     "impact": "premature reads avoided; no behavior change"
+  },
+  {
+    "timestamp": "2026-12-18T12:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #398: NEW analysis/tat_rider_candle_oos_2026-12-18.py (read-only candle OOS for btc-pump-rider+ trail-arm-timeout coverage gap; 7 cells T45/60/90 x base/varC x LONG/SHORT; selfcheck PASS). ALL 7 CELLS FAIL -> NO-SHIP. Root cause: 22/34 30d never-armed rider trades close <45m to hard_max_loss (avg hold 43m) so TAT arrives after the stop already cut them.",
+    "type": "creative",
+    "file": "analysis/tat_rider_candle_oos_2026-12-18.py",
+    "before": "n/a (new read-only analysis)",
+    "after": "written + selfcheck PASS + .out artifact",
+    "rationale": "constants:2166 names rider/jup as ~50% of never-armed bleed with zero TAT coverage; candle OOS is the mandatory pre-flip test (pump-chain lesson: trades-level overstates, fk was 36.8%)",
+    "impact": "Blocks a would-be money-path ship that measured negative/underpowered at every grid point"
+  },
+  {
+    "timestamp": "2026-12-18T12:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #398: registered data/shadow_disposition.json entry amplify-bbsqueeze-high-long-clonehunt (kind=amplify, type=(c) clone-hunt, due 2026-12-25) + appended evidence_note_398 to amplify-jup-normal-long-cell-remeasure (7d/14d both net-of-fee -$0.06, halves sign-flip => limb (v) now FAILS).",
+    "type": "tweak",
+    "file": "data/shadow_disposition.json",
+    "before": "no bb-squeeze-HIGH-clonehunt entry; jup remeasure evidence stale at #349",
+    "after": "+1 open amplify entry; jup entry carries fresh 12-18 read",
+    "rationale": "AMPLIFY offense mandate requires >=1 proposal per run; every other n>=10 net>0 cell is owned or has prior NO-SHIP. jup evidence is a material adverse update for its 12-23 read.",
+    "impact": "12-21 formal weekly must consume/supersede the new entry; 12-23 jup read now has the decay data it needs to CLOSE correctly"
+  },
+  {
+    "timestamp": "2026-12-18T12:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #398: 0 trading-constant changes. Four candidate changes MEASURED AND REJECTED: (1) rider TAT enforce — candle OOS 7/7 FAIL; (2) jup TAT enforce — candle OOS 8/8 FAIL; (3) ATR_SL_MIN widen — neighbor_step_sweep verdict SPIKE (0.017 collapses, d_hi -1.03..-1.28); (4) LONG speed-cap>50 — fails the >20% winner-kill bar (blocks 45.7% of 7d LONG winners). Also volume_spike filter (counterfactual reverses) and z<0 filter (14d same-sign FAIL) rejected.",
+    "type": "config",
+    "file": "hermes_constants.py",
+    "before": "unchanged",
+    "after": "unchanged (EMPTY diff verified)",
+    "rationale": "every proposal cleared at least one mandatory verification bar; shipping any would have been another 2026-10-08-class failed analysis",
+    "impact": "no behavior change; 4 hypotheses retired with artifacts"
+  },
+  {
+    "timestamp": "2026-12-18T16:41:34Z",
+    "agent": "brain_auditor",
+    "change": "PHANTOM-WRITE guard trail-lock carve-out: loss-side SL writes within 0.15% of entry are now ALLOWED when the trade has run >= PM_TRAIL_ACTIVATE (0.40%) favorable (peak passed from _collect_atr_updates; pure predicate _phantom_trail_lock_ok + [PHANTOM-ALLOW] audit log; fresh-entry phantom class peak~0 stays blocked)",
+    "type": "bugfix",
+    "file": "scripts/position_manager.py",
+    "before": "PHANTOM-WRITE blocked ALL loss-side writes with dist<0.15% from entry — swallowing the ATR trail final lock for peaks in ~(1.04%,1.19%); GOAT #17471 SHORT 37 consecutive blocked writes of 0.009550 (nadir+1.2%), stale 0.009569 hit at -0.27% instead of trail -0.04%; CFX #17445 same class -0.29; 14d dead-band 2T -0.32",
+    "after": "peak>=0.40% trail-lock writes allowed with [PHANTOM-ALLOW] log line; peak<0.40% still blocked (MORPHO fresh-entry phantom class preserved); armed trades inert (PM trail stop tighter, fires first — HBAR #17477 live-confirm)",
+    "rationale": "Root-cause fix of the guard-vs-trail interaction: guard exists for sub-60s wrong-anchor phantom stops (peak~0), not for a trail that legitimately transits the entry band after a 0.4%+ favorable run; single choke point = one guard, all ATR-path callers fixed",
+    "impact": "Dead-band losers recover to ~breakeven instead of full stale-stop loss (~+$0.30/14d class); zero effect on armed winners (race inert); test scripts/test_phantom_trail_lock.py 10/10+2/2 PASS; revert = remove _is_trail_lock branch"
   }
 ]
