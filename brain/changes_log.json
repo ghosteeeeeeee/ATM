@@ -6476,5 +6476,38 @@
     "after": "open eval entry, deadline 2026-12-24, KEEP/REVERT bars pre-registered (winner-kill >20% = revert)",
     "rationale": "every enforce ship gets a pre-registered first read (#300 pattern); governance gap",
     "impact": "read cannot be forgotten; revert path explicit"
+  },
+  {
+    "timestamp": "2026-12-18T08:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #397: NEW analysis/long_maker_fill_walk.py (read-only per-signal LONG post-only fill walk, selfcheck PASS, data/long_maker_fill_walk.json) — serves maker fill-walk disposition",
+    "type": "creative",
+    "file": "analysis/long_maker_fill_walk.py",
+    "before": "n/a (new)",
+    "after": "script + json output",
+    "rationale": "due-12-19 disposition required per-signal fill/fk walk; no prior script existed (11-28 walk was ad-hoc)",
+    "impact": "measurement only, zero behavior; adjudicated NO-SHIP same-run (no signal clears fill>=80 & fk<=20 with positive book)"
+  },
+  {
+    "timestamp": "2026-12-18T08:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #397 dispositions: CLOSED monitor-bbsqueeze-long-after-reband (14d 15T 60% +0.51 net, bar not met = healed), CLOSED amplify-atr-trend-plus-normal-long-early (NO-SHIP: net/trade $0.0110<$0.0186 + weekly 2/4 FAIL), CLOSED amplify-long-maker-scoped-fill-walk (NO-SHIP: only r2v2-long3 clears bars, cell -0.97)",
+    "type": "tweak",
+    "file": "data/shadow_disposition.json",
+    "before": "3 entries open",
+    "after": "3 entries done with evidence",
+    "rationale": "due-12-19 queue served early; all three defaults were NO CHANGE / keep trading",
+    "impact": "0 trading behavior change; queue cleared 1 day early"
+  },
+  {
+    "timestamp": "2026-12-18T08:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #397 dispositions: EXTENDED win-side-capture-shadow 12-19->12-25 (n=34/40, pace 1.04/day ETA 12-24) + amplify-capture-leaderboard-giveback 12-19->12-25 (blocked limb follows); be-arm-peak due realigned 12-19->12-26 to match its own deadline (#372 extension), evidence n=18/20",
+    "type": "tweak",
+    "file": "data/shadow_disposition.json",
+    "before": "due 12-19 (2 extended, 1 stale)",
+    "after": "due 12-25/12-25/12-26",
+    "rationale": "win-capture pace short of bar; be-arm-peak due field drifted from deadline (watcher would surface a week early)",
+    "impact": "premature reads avoided; no behavior change"
   }
 ]

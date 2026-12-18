@@ -14562,5 +14562,23 @@
     "category": "exit engine / governance",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-18T08:55:00Z",
+    "idea": "Signal-class order routing: maker (post-only) ONLY for signals whose own fill>=80% AND fk<=20% (reversion-class), taker stays for momentum-class — derived from the per-signal fill walk; today NO LONG signal qualifies, so this is a classifier + future trigger, not a ship",
+    "rationale": "Momentum winners never revisit entry in 3m (jup fk 36.7%, bb-squeeze 37.5%): maker entry structurally misses exactly the winners that pay for the book; r2v2-long3 fills 80%/fk 0% but its cell is -0.97 so there is nothing to save. Blanket maker already REJECTED #348 (adverse selection); this scopes the routing to a measurable per-signal bar.",
+    "expected_impact": "when a net-positive signal clears both bars: fee save ~6bp/filled trade with fk-limited winner loss; until then zero behavior",
+    "category": "fee lever",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-18T08:55:00Z",
+    "idea": "Disposition due-field/deadline consistency guard in shadow_disposition selfcheck (flag any open entry where due != deadline)",
+    "rationale": "be-arm-peak due sat at 12-19 while its deadline (extended by #372) said 12-26 — the watcher would surface it a week early and burn a read on n=18<20. Cheap invariant, zero behavior.",
+    "expected_impact": "prevents premature surfaced reads; 1-line check",
+    "category": "governance",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
