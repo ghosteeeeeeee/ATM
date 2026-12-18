@@ -1,0 +1,182 @@
+{
+  "run_at": "2026-12-18T12:38:56+00:00",
+  "window": [
+    "2026-11-18T00:00:00+00:00",
+    "2026-12-18T12:38:56.866169+00:00"
+  ],
+  "params": {
+    "min_n": 20,
+    "bootstrap": 1000,
+    "seed": 20261108,
+    "horizon_hours": 48.0,
+    "sl_step": 0.002,
+    "sl_depth": 2,
+    "speed_step": 5,
+    "speed_depth": 2,
+    "tpk_step": 0.25,
+    "tpk_depth": 2,
+    "candles": true
+  },
+  "current": {
+    "ATR_SL_MIN": 0.015,
+    "SIGNAL_FILTER_SPEED_MIN": 40,
+    "ATR_TP_K_MULT": 2.0
+  },
+  "sql": "SELECT\n    id,\n    token,\n    direction,\n    entry_price,\n    exit_price,\n    stop_loss,\n    target,\n    sl_distance,\n    pnl_usdt,\n    amount_usdt,\n    mfe_pct,\n    mae_pct,\n    close_reason,\n    trailing_activated,\n    volatility_regime,\n    open_time,\n    close_time,\n    entry_atr_14,\n    _signal_metadata ->> 'speed_percentile' AS speed_percentile\nFROM trades\nWHERE status = 'closed'\n  AND open_time >= %(since)s\n  AND open_time <  %(until)s\n  AND entry_price IS NOT NULL\n  AND entry_price > 0\nORDER BY open_time, id",
+  "sql_params": {
+    "since": "2026-11-18 00:00:00",
+    "until": "2026-12-18 12:38:56"
+  },
+  "sl": {
+    "points": {
+      "0.011": {
+        "lo": -3.560818173164059,
+        "hi": -2.972861666009599,
+        "mid": -3.266839919586829,
+        "d_lo": -2.028232372947153,
+        "d_hi": -1.9386323729471533,
+        "n_book": 490,
+        "n_swung": 90,
+        "wr_lo": 54.69387755102041,
+        "wr_hi": 54.69387755102041
+      },
+      "0.013": {
+        "lo": -1.1315324848447643,
+        "hi": -0.677975977690304,
+        "mid": -0.9047542312675342,
+        "d_lo": 0.3114533153721417,
+        "d_hi": 0.35625331537214344,
+        "n_book": 490,
+        "n_swung": 77,
+        "wr_lo": 56.326530612244895,
+        "wr_hi": 56.326530612244895
+      },
+      "0.015": {
+        "lo": -1.353385800216911,
+        "hi": -1.0342292930624513,
+        "mid": -1.1938075466396811,
+        "d_lo": 0.0,
+        "d_hi": 0.0,
+        "n_book": 490,
+        "n_swung": 0,
+        "wr_lo": 57.142857142857146,
+        "wr_hi": 57.142857142857146
+      },
+      "0.017": {
+        "lo": -2.2769849467714165,
+        "hi": -2.0691691603263482,
+        "mid": -2.1730770535488824,
+        "d_lo": -1.0349398672638974,
+        "d_hi": -1.0349398672638974,
+        "n_book": 490,
+        "n_swung": 73,
+        "wr_lo": 57.55102040816327,
+        "wr_hi": 57.55102040816327
+      },
+      "0.019": {
+        "lo": -1.8587543670175337,
+        "hi": -1.6445680905195228,
+        "mid": -1.7516612287685283,
+        "d_lo": -0.6474536821288458,
+        "d_hi": -0.5501685668006224,
+        "n_book": 490,
+        "n_swung": 74,
+        "wr_lo": 58.36734693877551,
+        "wr_hi": 58.36734693877551
+      }
+    },
+    "verdict": "SPIKE",
+    "reasons": [
+      "current metric=-1.19 USDT; collapse bar = max(0.5*|metric|, $1) = +1.00 USDT",
+      "\u00b11 neighbour 0.017 collapses: d_hi=-1.03 is below zero and below -1.00 \u2014 only the exact current value works",
+      "model-conditional: engine-vs-actual reproduction gap at current = +2.61 USDT (era effect + model error; see audit line above) \u2014 d intervals do not include it"
+    ],
+    "actual_net": -3.8000000000000003,
+    "engine_gap": 2.606192453360319,
+    "n": 490,
+    "excluded": {
+      "no_sl_distance": 0,
+      "no_mae": 4,
+      "no_prices": 0,
+      "no_pnl_amount": 0
+    },
+    "cohort": {
+      "A_floor_pinned": 455,
+      "B_above_floor": 13,
+      "C_below_floor_unaffected": 18,
+      "B_evidence_fired_above_floor": 4
+    }
+  },
+  "sl_sensitivity": {
+    "points": {
+      "0.011": {
+        "lo": -3.3385099804281144,
+        "hi": -2.7505534732736545,
+        "mid": -3.0445317268508845,
+        "d_lo": -1.715463709337285,
+        "d_hi": -1.6258637093372845,
+        "n_book": 490,
+        "n_swung": 100,
+        "wr_lo": 54.89795918367347,
+        "wr_hi": 54.89795918367347
+      },
+      "0.013": {
+        "lo": -1.1776242921088231,
+        "hi": -0.7240677849543622,
+        "mid": -0.9508460385315927,
+        "d_lo": 0.35582197898200774,
+        "d_hi": 0.40062197898200946,
+        "n_book": 490,
+        "n_swung": 87,
+        "wr_lo": 56.53061224489796,
+        "wr_hi": 56.53061224489796
+      },
+      "0.015": {
+        "lo": -1.4438462710908333,
+        "hi": -1.124689763936374,
+        "mid": -1.2842680175136036,
+        "d_lo": 0.0,
+        "d_hi": 0.0,
+        "n_book": 490,
+        "n_swung": 0,
+        "wr_lo": 57.55102040816327,
+        "wr_hi": 57.55102040816327
+      },
+      "0.017": {
+        "lo": -2.613445417645342,
+        "hi": -2.4056296312002723,
+        "mid": -2.5095375244228073,
+        "d_lo": -1.2809398672638967,
+        "d_hi": -1.2809398672638967,
+        "n_book": 490,
+        "n_swung": 82,
+        "wr_lo": 57.95918367346939,
+        "wr_hi": 57.95918367346939
+      },
+      "0.019": {
+        "lo": -2.441214837891456,
+        "hi": -2.2270285613934435,
+        "mid": -2.33412169964245,
+        "d_lo": -1.139453682128845,
+        "d_hi": -1.0421685668006218,
+        "n_book": 490,
+        "n_swung": 83,
+        "wr_lo": 58.775510204081634,
+        "wr_hi": 58.775510204081634
+      }
+    },
+    "verdict": "SPIKE",
+    "reasons": [
+      "current metric=-1.28 USDT; collapse bar = max(0.5*|metric|, $1) = +1.00 USDT",
+      "\u00b11 neighbour 0.017 collapses: d_hi=-1.28 is below zero and below -1.00 \u2014 only the exact current value works",
+      "model-conditional: engine-vs-actual reproduction gap at current = +2.52 USDT (era effect + model error; see audit line above) \u2014 d intervals do not include it"
+    ],
+    "cohort": {
+      "A_floor_pinned": 455,
+      "B_above_floor": 13,
+      "C_below_floor_pinned": 18,
+      "B_evidence_fired_above_floor": 4
+    }
+  },
+  "reproduce": "python3 scripts/neighbor_step_sweep.py --since 2026-11-18T00:00:00+00:00 --until 2026-12-18T12:38:56.866169+00:00 --min-n 20 --bootstrap 1000 --seed 20261108 --horizon-hours 48 --sl-step 0.002 --sl-depth 2 --speed-step 5 --speed-depth 2 --tpk-step 0.25 --tpk-depth 2 --constants sl"
+}
