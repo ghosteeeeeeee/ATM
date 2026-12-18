@@ -6553,5 +6553,16 @@
     "after": "peak>=0.40% trail-lock writes allowed with [PHANTOM-ALLOW] log line; peak<0.40% still blocked (MORPHO fresh-entry phantom class preserved); armed trades inert (PM trail stop tighter, fires first — HBAR #17477 live-confirm)",
     "rationale": "Root-cause fix of the guard-vs-trail interaction: guard exists for sub-60s wrong-anchor phantom stops (peak~0), not for a trail that legitimately transits the entry band after a 0.4%+ favorable run; single choke point = one guard, all ATR-path callers fixed",
     "impact": "Dead-band losers recover to ~breakeven instead of full stale-stop loss (~+$0.30/14d class); zero effect on armed winners (race inert); test scripts/test_phantom_trail_lock.py 10/10+2/2 PASS; revert = remove _is_trail_lock branch"
+  },
+  {
+    "timestamp": "2026-12-18T20:36:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #400: disposition evidence appends only — high-long-displacement-read (6-wk streak + 12-26 probe pre-reg) and rider-high-vol-shadow (count-limb pre-check 1592 lines). 0 trading-constant changes (kill screen empty; jup LONG same-sign FAIL; PATTERN A below materiality + prior-art opposed; HIGH LONG standing NO-SHIP; PREARM CEO-off).",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "215 entries, no 12-18 evidence",
+    "after": "215 entries, +2 evidence_12_18 fields",
+    "rationale": "keep reads trackable without trading behavior change",
+    "impact": "governance only — zero behavior"
   }
 ]

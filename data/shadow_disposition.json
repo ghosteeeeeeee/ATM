@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-18T12:54:56Z",
+  "updated": "2026-12-18T20:36:00Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -3106,7 +3106,8 @@
         "rule": "NO-SHIP (any bar fails)",
         "read_at": "2026-11-28T16:45:01Z",
         "read_by": "brain_auditor #314"
-      }
+      },
+      "evidence_12_18": "AUDIT #400 (2026-12-18T20:35Z) weekly-streak update: HIGH|LONG now 6 consecutive negative ISO weeks (11-09 -0.11 / 11-16 -0.41 / 11-23 -0.78 / 11-30 -1.26 / 12-07 -1.04 / 12-14 -0.24); 30d 134T -4.03 51.5% (fresh PG). Trend IMPROVING since the 11-25 REGIME_CONF_HIGH_MULT 0.50 ship (wk -1.26 -> -1.04 -> -0.24). REOPEN BAR UNCHANGED per standing disposition: Fisher p<0.05 on same cohorts with method disclosure from #304 - no re-proposal. Pre-register: if 7/7 weeks negative at the 12-26 read, present effect size + disclosure to CEO, default still NO-SHIP."
     },
     {
       "id": "amplify-feevictim-maker-rescore",
@@ -4652,7 +4653,8 @@
       "threshold": "ENFORCE only if ALL at 12-20 read: >=30 decided shadow WOULD-BLOCK lines; joined delta pnl_usdt > +$1.00/14d on the FIRE-LEVEL cohort (not the closed-trade cell); fk <=20%; 7d/14d/30d same-sign; multiple-comparison caveat addressed by a non-scan (a-priori) confirmation window. Default NO CHANGE.",
       "measurement": "grep -a RIDER-HIGH-SHADOW logs/pipeline.log; join would-block fires to PG by token+window",
       "not_a_duplicate_of": "amplify-rider-high-widen-counterfactual REJECTED 2026-12-09 #361 = the OPPOSITE lever (add HIGH to the validated EXTREME cell); this is the block direction. Session brain 0 hits; constants grep 0 hits.",
-      "code": "hermes_constants.RIDER_HIGH_VOL_SHADOW=True + signal_compactor [RIDER-HIGH-SHADOW] branch (log-only, fail-open)"
+      "code": "hermes_constants.RIDER_HIGH_VOL_SHADOW=True + signal_compactor [RIDER-HIGH-SHADOW] branch (log-only, fail-open)",
+      "evidence_12_18": "AUDIT #400 (2026-12-18T20:35Z) count-limb pre-check: grep -a RIDER-HIGH-SHADOW logs/pipeline.log = 1,592 raw lines (>>30 bar). Raw count includes per-cycle repeats of the same fire (SOL LONG repeats 18:25-18:27+), so dedup by token+minute still required inside the 12-20 read; count limb is NOT the binding constraint - joined delta + fk + a-priori window are."
     },
     {
       "id": "exec-reconcile-orphan-closes",
@@ -4915,5 +4917,5 @@
     }
   ],
   "updated_at": "2026-12-18T04:45:00Z",
-  "updated_by": "brain_auditor #396"
+  "updated_by": "brain_auditor #400"
 }

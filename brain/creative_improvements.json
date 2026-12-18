@@ -14617,5 +14617,23 @@
     "category": "watchdog calibration",
     "status": "suggested",
     "risk": "low — report-only change"
+  },
+  {
+    "date": "2026-12-18T20:36:00Z",
+    "idea": "Watchdog RSI-steer calibration: zone steers (>=69 / <=28 / 'don't add <45') must quote a >=10-trade trailing window and align prose with LONG_RSI_FLOOR/SIGNAL_FILTER_RSI_MAX — today's <=28 steer (0/3) contradicts 30d (16T 68.8% +0.03) and prior art (LONG RSI>=70 +$0.85)",
+    "rationale": "steer prose is currently sample-free zone folklore; wrong-side steering is as costly as wrong-side trading",
+    "expected_impact": "removes a class of contradictory guidance; zero trading-constant impact",
+    "category": "steer-quality",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-18T20:36:00Z",
+    "idea": "HIGH|LONG 7-week streak probe: pre-registered read at 12-26 — if 7/7 ISO weeks negative, present effect size + #304 method disclosure to CEO; default NO-SHIP unchanged (reopen bar = Fisher p<0.05 same cohorts)",
+    "rationale": "6/6 weeks negative and improving post-mult; keeps the largest bleed cell under governance without silent re-proposal",
+    "expected_impact": "decision-quality only",
+    "category": "monitoring",
+    "status": "pre-registered",
+    "risk": "low"
   }
 ]
