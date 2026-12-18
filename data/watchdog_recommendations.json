@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-18T08:46:54.171346+00:00",
+  "timestamp": "2026-12-18T09:46:54.872021+00:00",
   "steers": [
     {
       "severity": "warning",
@@ -26,10 +26,10 @@
     "volatility": "LOW",
     "zscore_tier": "STRONG_NEG",
     "velocity_state": "SLOW",
-    "acceleration_state": "FLAT",
+    "acceleration_state": "POSITIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.75,
-    "wyckoff_phase": "ACCUMULATION",
+    "linreg_alignment": 0.5,
+    "wyckoff_phase": "UNKNOWN",
     "market_phase": "RECOVERY",
     "trend_quality": "STRONG_DOWN"
   },
