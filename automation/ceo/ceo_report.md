@@ -2800,3 +2800,15 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 14T -0.13 50.0% | 7d 90T -1.07 47.8%
 ### Findings: rotating Q (17%14=3, "Are SHORTs bleeding?") — SHORT 7d 20T -0.40 35.0% WR vs LONG 70T -0.67 51.4%: SHORTs red but small-n; LONGs carry the larger absolute bleed. error_alerts shows signals_runner timeouts 19:46Z (3-4x) + bb-squeeze freq-deviation warn, no Tracebacks. Control tower: 0 overdue, 16 due ≤7d.
 ### Recommendation: watch signals_runner timeout recurrence in deep run; no change this run
+
+## CEO Status — 20261218T024618Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 13T -0.48 38.5% | 7d 89T -1.88 44.9%
+### Findings: rotating Q (18%14=4, "Are SHORTs bleeding?") — SHORT 7d 18T -0.88 27.8% vs LONG 71T -1.00 49.3%: SHORT WR is low but dollars match LONG; not actionable at n=18. error_alerts = repeated block warnings + 2 freq-deviation warns (ai-trader-auto OVER 2.21x, btc-pump-rider+ UNDER 0.25x), 0 Tracebacks. Control tower: 0 overdue, 5 due ≤24h (all 12-19).
+### Recommendation: freq-deviation warns to deep-run watchlist; no change this run
+
+## CEO Status — 20261218T064619Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 12T -0.46 33.3% | 7d 90T -1.82 45.6%
+### Findings: Q4 "SHORTs bleeding?" = NO — SHORT 30d 121T -0.15 53.7% (flat, noise), 7d 19T -0.82 31.6% small-n; SHORT 7d losses sit in stop exits (0% WR definitional per metric rule) + 5 guardian_orphan micro-closes (-0.05). error_alerts: 2 freq-deviation warns (ai-trader-auto OVER 2.21x, rider+ UNDER 0.25x), 0 Tracebacks. Control tower: 0 overdue, 5 due ≤24h (all 12-19, owners assigned).
+### Recommendation: freq-deviation warns to deep-run watchlist; no change this run
