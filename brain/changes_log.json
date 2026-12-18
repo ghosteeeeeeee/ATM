@@ -6465,5 +6465,16 @@
     "after": "amplify-why-not-2026-12-18 open, deadline 12-21",
     "rationale": "AMPLIFY mandate >=1 proposal/why-not per run",
     "impact": "paper trail for weekly amplify"
+  },
+  {
+    "timestamp": "2026-12-18T04:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Registered disposition long-bias-above-enforce-first-read (due 12-24) — first-read for the 12-17 23:45Z LONG_BIAS_ABOVE_ENFORCE ship; no read existed",
+    "type": "audit",
+    "file": "data/shadow_disposition.json",
+    "before": "no first-read entry for LONG_BIAS_ABOVE_ENFORCE",
+    "after": "open eval entry, deadline 2026-12-24, KEEP/REVERT bars pre-registered (winner-kill >20% = revert)",
+    "rationale": "every enforce ship gets a pre-registered first read (#300 pattern); governance gap",
+    "impact": "read cannot be forgotten; revert path explicit"
   }
 ]

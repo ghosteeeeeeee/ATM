@@ -1,51 +1,48 @@
-# CURRENT — brain_auditor #395 update (2026-12-18 00:50 UTC) · base: #394 12-17 20:50
+# CURRENT — brain_auditor #396 update (2026-12-18 04:45 UTC) · base: #395 12-18 00:50
 
-## RUN #395 HEADLINE
-**GOAT #17461 SHORT AT STORED RSI=100 EXECUTED DESPITE SHORT_RSI_HARD_CEILING=75 — COMPACTOR FAIL-OPEN + 1m/5m RSI BASIS SPLIT. LEAK COHORT 30d n=17 NET +0.51 → MONITOR, NOT SHIP. AMPLIFY = WHY-NOT (all cells owned).**
+## RUN #396 HEADLINE
+**LONG-BIAS-ABOVE ENFORCE SHIPPED 12-17 23:45Z WITH NO FIRST-READ — REGISTERED NOW (due 12-24). T20 PREARM SIGN DISPUTE SETTLED EMPIRICALLY: fresh 14d study = ALL cut thresholds negative → #384 NO-SHIP stands, no reopen. 0 config changes.**
 
-1. **Ceiling leak (MONITOR):** compactor blocked GOAT SHORT every minute 14:21-14-26 ([SHORT-RSI-CEILING] RSI 100>75), then 14:27:01 ran silent (compute_rsi None/exception → `except: pass` fail-open, signal_compactor.py:5211) and exec-time ceiling (tf=5m) saw ≤75 while metadata said 100. Trade opened, hard_sl -0.14, wrong-side (pump kept pumping to +2.3%). 30d: 17 SHORTs stored RSI>75 executed — cohort net **+0.51** (mostly atr-trend- winners) → single-trade pattern fails n≥20; do NOT tighten. Escalate if cohort n≥20 AND net<0 by 12-25.
-2. **AMPLIFY #395 WHY-NOT:** every 30d n≥10 net>0 cell owned (rider EXTREME +1.67 validated+boosted, jup NORMAL +0.56 re-measure 12-23, atr-trend- NORMAL prior NO-SHIP, bb-squeeze HIGH 12-19, atr-trend+ NORMAL 12-19, atr-trend- HIGH fee-noise) or failed prior art (CONTINUUM-BULL SHORT removed+ratified; SHORT-RSI-HARD-FLOOR BANANA+join-bias; grind-breakout underdeploy closed #273). Entry `amplify-why-not-2026-12-18`, formal weekly 12-21.
-3. **0 config changes.** Last-run #394 verify PASS: LONG_BTC_TRANSITIONING_SHADOW=False ✓ · trades_net queried live ✓ · gate_ev_dedup selfcheck PASS ✓ · recovery selfcheck PASS ✓ · BB_SQUEEZE_LONG_RSI_MAX=65 ✓ · 0 Tracebacks ✓ · lock absent ✓ · CEO_PROTECTED untouched ✓ · size 0.25x ✓.
+1. **New disposition `long-bias-above-enforce-first-read` (12-24):** CEO shipped LONG_BIAS_ABOVE_ENFORCE=True (e578b809, packet #392 4/4 bars) but no pre-registered read existed. Probe suite ALL PASS this run; 0 blocked events first 5h. KEEP/REVERT bars: revert iff blocked would-win >20% (packet winner-kill bar) or cell net worsens vs baseline 60T −2.33 WR 38.3% arm 36.7%.
+2. **T20 prearm closure re-verified:** #380 (−0.50) vs #381 (+0.42..+2.89) sign dispute was routed to own-conclusions and never filed. Fresh `prearm_peak20_study.py` 14d: X=0.05..0.30 all negative (−0.20..−0.96), arm-late forfeiture +0.31..+1.02 → reproduces #380 direction. Close correctly stands. Remaining arm-gap lever = fee-side maker walk (due 12-19).
+3. **AMPLIFY: 0 NEW** — all 6 n≥10 net>0 30d cells owned; why-not already registered #395 (due 12-21). **Flip-KPI: 1 conversion this week = LONG-BIAS-ABOVE shadow→live 12-17 (floor met).**
+4. **0 config changes.** Last-run #395 verify ALL PASS: LONG_BTC_TRANSITIONING_SHADOW=False ✓ · BB_SQUEEZE_LONG_RSI_MAX=65 ✓ · gate_ev_dedup selfcheck ✓ · recovery selfcheck ✓ · trades_net view live (7051 rows) ✓ · 0 new Tracebacks ✓ · lock absent ✓ · CEO_PROTECTED untouched ✓ · size 0.25x ✓.
 
-## READINESS (00:16Z watchdog)
-- **1 open = BTC SHORT #17467 ai-trader-auto @45086, -0.44%, 0.2h, meta_rsi 73.1 — HOLD BY CONDITION:** exit if 1m holds above EMA300 ~45660 for 15-30m WITH volume; -0.44% = noise
-- **Chop protocol ACTIVE** (15m SHORT_BIAS 109/124 vs 4h LONG_BIAS, volume LOW): no fresh directional entries until one side sustains 15-30m WITH volume · trail-family first · **size 0.25x** · health 'good'
-- Auto-trader MANAGE_ONLY + pause_flag=3_consecutive_losses — auto-LONG is the bleed (39T 30.8% -0.92 vs SHORT 51T 51% +3.08); do not resume auto-LONGs
+## READINESS (04:40Z)
+- **1 open = BTC SHORT #17467 ai-trader-auto @45086, +0.64% (+$0.08), 4.2h, meta_rsi 73.1 — HOLD BY CONDITION:** exit if 1m holds above EMA300 15-30m WITH volume
+- **Chop protocol ACTIVE** (15m/4h LONG_BIAS agree vs continuum BELOW, volume LOW): no fresh directional entries until volume confirms 15-30m · trail-family first · **size 0.25x** · health 'good' · 1 steer (jup_yolo MONITOR — verified 30d 77T +0.14, 23/24 losers never-armed)
 
-## WINDOWS (PG fresh 00:30Z)
+## WINDOWS (PG fresh 04:30Z)
 | window | n | WR | net |
 |---|---|---|---|
-| 24h | 14 | 50.0% | -0.13 |
-| 7d | 89 | 48.3% | ~-1.9 (gross -0.92) |
-| 14d | 222 | 48.2% | -6.23 |
-| 30d | 490 | 53.3% | gross -3.49 |
+| 24h | 11 | 27.3% | -0.52 |
+| 7d | 89 | 44.9% | -1.88 |
+| 30d | 491 | 52.7% | -4.02 |
 
-- **CHOP MANDATE 7d:** losers reach-arm 6/41 = 14.6% → ~85% of loss dollars never arm (stall-stack NO SHIP stands)
+- **Arm 7d:** armed 45T 82.2% +1.60 ‖ never 40T 7.5% −3.45 = entire bleed is never-armed chop entries
 - **Exits 7d:** pm_trail 38T 92.1% +2.07 ‖ every stop family negative = TRAIL-OR-NOTHING
-- **Direction 7d:** LONG 69T -0.75 / SHORT 20T -0.40 — both bleed, mix 3.5:1 long-heavy on SHORT_BIAS tape (watchdog chop protocol already steering; mid-band LONG block WITHDRAWN prior art — not re-proposed)
+- **CHOP-BLEED canonical RAN:** 7d 86.0% dollar / 79.1% count < 92% gate = no escalation (healed from 93.1% 12-13)
 
-## LOSING AUTOPSY (24h, n=6)
-- #17461 GOAT pump-chain- SHORT @rsi100 -0.14: **wrong-side — shorted vertical pump, win = LONG/stay-out**; ceiling-leak finding above
-- #17462 BTC ai-trader LONG @rsi75.8 -0.04: overbought long, corrected to SHORT #17467
-- #17466 SOL / #17460 BTC / #17455 WLD jup/rider LONGs: never armed (mfe 0.09-0.23), chop — winning side = staying out
-- #17465 MERL bb-squeeze trail_arm_timeout -0.03: armed-then-faded, smallest loss
+## LOSING AUTOPSY (48h, recovery_replay adverse-first, selfcheck PASS)
+- n=13 = 4 never-adverse / 7 recovered / **2 NEVER** (GOAT #17461 ceiling-leak wrong-side; BTC #17462 overbought → corrected to winning SHORT) → **WRONG-SIDE REFUTED 156th** (#61 p=0.116, #84 t=-0.04)
+- 24h: 5/7 losers never-armed chop; 2 extreme-RSI (27.8/75.8/100); winners 3/3 mid-band trail-armed — n<20, observation only
 
-## SHADOW (contrarian join re-ran 00:30Z mandate ✓)
-- contrarian flip 49.6% n=6142 = blanket DO-NOT; pump-chain- p=1.28e-06 per-signal only
-- shadow_trader 00:41Z: all gates avg-negative = earning keep; pm_trail +39,377 vs hard_max -53,387 (0%); grind-breakout- source90% WR n=40 but underdeploy CLOSED shadow-noise #273
-- oscillator ARCHIVED · wyckoff MISSING · rr ORPHANED · win_capture producer STILL MISSING
+## SHADOW (contrarian join re-ran 04:30Z mandate ✓)
+- flip 49.6% n=6143 = blanket DO-NOT; pump-chain- p=1.28e-06 per-signal only
+- shadow_trader 04:31Z: pm_trail +39,489 vs hard_max −53,518 (0%) = trail-or-nothing; all gates avg-negative
+- 3/6 usable (contrarian, shadow_trader, floor-join-file); wyckoff/rr/win_capture producers still missing
 
-## QUEUE (unchanged)
-- **12-19:** win-capture re-baseline + atr-trend+ early + long-maker-walk + capture-leaderboard + monitor-bbsqueeze-after-reband
-- **12-20:** r2v2 kill read + rider-high-vol + atrws + r2v2-extreme
-- **12-21:** hotset-pin + **FORMAL WEEKLY AMPLIFY (trades_net)** + flip-KPI
-- **12-22:** kill-vacuum + confirmation-deferral + trigger-sweep
+## QUEUE
+- **12-19:** win-side-capture + capture-leaderboard + bbsqueeze-reband + long-maker-walk + atrtrend-plus-early (5 due)
+- **12-20:** r2v2/rider-high-vol/atrws/monitor-r2v2
+- **12-21:** hotset-pin + **FORMAL WEEKLY AMPLIFY** + flip-KPI + why-not
+- **12-22:** kill-vacuum + confirmation-deferral + trigger-sweep + ns1
 - **12-23:** jup NORMAL LONG re-measure
-- **12-24:** orphan-closes + rider-clonehunt-reopen + aitrader-extreme-short + maker-short-pilot
-- **12-25:** GOAT-class ceiling-leak re-read (escalate iff cohort n≥20 AND net<0)
-- **STANDING:** slippage BUILD #1 · session_brain topic-index repair (~21 runs, 3/7 queries 0-hit this run) · win_capture producer · arm-rate health input · pump-chain+ T-ack (25th run)
+- **12-24:** **long-bias-above-enforce-first-read (NEW)** + aitrader-extreme-short + maker-short-pilot + rider-clonehunt + orphan-closes
+- **12-25:** GOAT-class ceiling-leak re-read (escalate iff cohort n≥20 AND net<0; now n=17 +0.51)
+- **STANDING:** slippage BUILD · session_brain topic-index repair (3/7 zero-hit) · win_capture producer · arm-rate health input · pump-chain+ T-ack (26th run)
 
 ## CEO OWED
-1. **🔴 LONG-BIAS-ABOVE ENFORCE DECISION** (BULL_TREND LONG bleed cell, #392 all-4-bars PASS)
-2. pump-chain+ T-ack (two-key, 25th run)
-3. hotset-pin trial-enable-or-close (26d, 9th ext)
+1. pump-chain+ T-ack (two-key, 26th run)
+2. hotset-pin trial-enable-or-close (26d, 9th ext)
+3. manual_sl_hit 14d bleed = 100% ai-trader (CEO domain)

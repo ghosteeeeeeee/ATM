@@ -4821,8 +4821,20 @@
       "deadline": "2026-12-21T00:00:00Z",
       "owner": "brain_auditor #395",
       "measurement": "formal weekly amplify 12-21 re-ranks 30d trades_net cells; flip-KPI floor >=1 shadow->live conversion/week reported to CEO"
+    },
+    {
+      "id": "long-bias-above-enforce-first-read",
+      "kind": "eval",
+      "status": "open",
+      "created_at": "2026-12-18T04:45:00Z",
+      "deadline": "2026-12-24T00:00:00Z",
+      "owner": "brain_auditor #396",
+      "desc": "First read of LONG_BIAS_ABOVE_ENFORCE (shipped e578b809 2026-12-17 23:45Z, CEO 20261217T232917Z, packet #392 4/4 bars). Probe suite ALL PASS re-run #396; 0 'blocked@approval: long-bias-above' lines in first 5h (no qualifying LONG fired overnight — log lines were all pre-ship shadow WOULD-BLOCK).",
+      "threshold": "Read when post-ship blocked events n>=10 OR at deadline 12-24, whichever first: KEEP enforce if blocked cohort forward counterfactual net<0 AND the LONG_BIASxABOVE cell (LONG x entry_regime_4h=LONG_BIAS x btc_ema300_position=ABOVE) net improves vs pre-ship baseline 60T -2.33 WR 38.3% arm 36.7% (5/5 neg wks); REVERT ENFORCE=False if blocked cohort would-win >20% (winner-kill bar from packet #392) or cell net worsens. Units pnl_usdt (or trades_net.net_usdt once fee-inclusive read is adopted). One-variable rule: no other LONG-side gate ships inside the read window.",
+      "measurement": "PG signals tombstone blocked_at='long-bias-above' for the blocked cohort + gate_shadow/forward join; cell read on trades with metadata btc_ema300_position='ABOVE' AND volatility path as packet #392.",
+      "notes": "Precedent: every enforce ship gets a pre-registered first read (REGIME_CONF_HIGH_MULT #300 pattern). Registered #396 because no read existed for this ship — governance gap closed."
     }
   ],
-  "updated_at": "2026-12-18T00:50:00Z",
-  "updated_by": "brain_auditor #395"
+  "updated_at": "2026-12-18T04:45:00Z",
+  "updated_by": "brain_auditor #396"
 }

@@ -14553,5 +14553,14 @@
     "status": "suggested",
     "risk": "low",
     "agent": "brain_auditor #395"
+  },
+  {
+    "date": "2026-12-18T04:45:00Z",
+    "idea": "ARM-LATE FORFEITURE BAR — any unarmed-exit counterfactual must report arm_$ (actual $ of the cut cohort that arms after the cut point) as a formal bar alongside the units guard",
+    "rationale": "T20 prearm burned runs #369-#384 on a sign dispute; fresh 14d study today shows every cut threshold negative BECAUSE cut cohorts forfeit +0.31..+1.02 of arm-late value — the mechanism was measurable all along but never a formal bar",
+    "expected_impact": "prevents hindsight-cohort exit-lever escalations; governance only, ~0 code",
+    "category": "exit engine / governance",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
