@@ -86,7 +86,7 @@ def main():
             if m:
                 fires.append({'gen': int(m.group(1)), 'dir': m.group(2),
                               'close': float(m.group(3).replace(',', '')),
-                              'log_ts': m.group(4)})
+                              'log_ts': m.group(5)})
                 log_order.append(('f', len(fires) - 1))
                 continue
             m = CANCEL_PAT.search(line)
@@ -120,21 +120,31 @@ def main():
         rows = cache.get(tf) or []
         ci = cursors.get(tf, 0)
         hit = None
+        behind = False
         if ev.get('log_ts'):
             # the event logs its own ts (the fix): the exact bar, no
-            # reconstruction needed
-            want = int(__import__('datetime').datetime.strptime(
-                ev['log_ts'], '%Y-%m-%d %H:%M').replace(
-                    tzinfo=__import__('datetime').timezone.utc).timestamp())
-            for i in range(ci, len(rows)):
-                if rows[i][0] == want:
-                    hit = i
-                    break
-            if hit is None:
-                for i in range(len(rows)):
+            # reconstruction needed; a malformed ts falls back to the
+            # close-match walk below
+            try:
+                want = int(__import__('datetime').datetime.strptime(
+                    ev['log_ts'], '%Y-%m-%d %H:%M').replace(
+                        tzinfo=__import__('datetime').timezone.utc).timestamp())
+            except ValueError:
+                want = None
+            if want is not None:
+                for i in range(ci, len(rows)):
                     if rows[i][0] == want:
                         hit = i
                         break
+                if hit is None:
+                    # finding 8: a bar behind the cursor still resolves to
+                    # its exact ts, but NEVER rewind the cursor (the later
+                    # close-match events must not re-walk consumed bars)
+                    for i in range(len(rows)):
+                        if rows[i][0] == want:
+                            hit = i
+                            behind = True
+                            break
         while hit is None and ci < len(rows):
             if abs(rows[ci][1] - ev['close']) < 0.51:
                 hit = ci
@@ -151,7 +161,8 @@ def main():
         same_twin = (nxt is not None and nxt['gen'] != ev['gen']
                      and tf_of.get(nxt['gen'], '1m') == tf
                      and abs(nxt['close'] - ev['close']) < 0.51)
-        cursors[tf] = hit if same_twin else hit + 1
+        if not behind:
+            cursors[tf] = hit if same_twin else hit + 1
         ev['tf'] = tf
         ev['ts'] = rows[hit][0]
         ev['idx'] = hit

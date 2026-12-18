@@ -219,16 +219,22 @@ def fit_two_point(pts, side='high'):
             i1 = 0
     else:
         i1 = 0
-        i2 = min(range(len(pts)), key=lambda i: pts[i][1])
-        if i2 == i1:
+        # the support rule follows the LEG: a FALLING leg keeps the CEO's
+        # deepest-anchor correction (the line's end ON the leg's bottom);
+        # a RISING leg draws first→last — the rising lows' line (the
+        # recovery support the deepest rule could never produce)
+        if len(pts) > 1 and pts[-1][1] >= pts[0][1]:
             i2 = len(pts) - 1
+        else:
+            i2 = min(range(len(pts)), key=lambda i: pts[i][1])
+            if i2 == i1:
+                i2 = len(pts) - 1
     (x1, y1), (x2, y2) = pts[i1], pts[i2]
     if x2 == x1:
         return None
     b = (y2 - y1) / ((x2 - x1) / 3600.0)
     return {'method': 'two_point', 'a': y1, 'b': b, 'n': len(pts), 't0': x1,
             'anchors': (pts[i1], pts[i2]),
-            'span': abs(i2 - i1),
             'last_touch': max(pts[i1][0], pts[i2][0])}
 
 
@@ -443,13 +449,22 @@ def _line_entry(pts, atr15, side, now_ts, primary='touch'):
                       for t, v in pts)
         if _res and _res[len(_res) // 2] > 5.0 * (atr15 or 0):
             out[_k] = None
-    prim = out.get(primary) or tch or ols
+    # finding 2: the fallback reads the GATED out dict — the pre-gate
+    # tch/ols locals could name an flt-killed fit as the primary
+    prim = out.get(primary) or out.get('touch') or out.get('ols')
     if prim:
         out['line_now'] = line_value(prim, now_ts)
         out['slope_pts_h'] = prim['b']
         out['method_primary'] = prim['method']
         out['touches'] = prim.get('touches')      # the PRIMARY's counts (the
         out['pierces'] = prim.get('pierces')      # display must not mix fits)
+    # every fit carries last_touch (the newest swing): the signal's
+    # projection skip and the chart's draw cap both test it — 'ols'/'touch'
+    # had none, so an expired side sat on an uncapped line drawn to the
+    # chart's right edge (bug-hunter finding 3b)
+    for _k, _v in list(out.items()):
+        if isinstance(_v, dict) and 'a' in _v and 'last_touch' not in _v and pts:
+            _v['last_touch'] = pts[-1][0]
     return out
 
 
@@ -555,7 +570,6 @@ def _fit_side_once(g, side, now_ts):
             'method': prim['method'],
             'touches': prim.get('touches'),
             'last_touch': prim.get('last_touch'),
-            'span': prim.get('span'),
             'win': [w.get('t0'), w.get('t1')]}
     lines[side] = line
     g['lines'] = lines
@@ -573,6 +587,13 @@ def load_generations():
         with open(GEN_PATH) as f:
             gens = json.load(f).get('generations') or []
     except Exception:
+        # finding 5: a populated-but-corrupt file is PRESERVED before the
+        # bootstrap overwrites it (never lose the recorded ends/spawns)
+        try:
+            if os.path.exists(GEN_PATH):
+                os.replace(GEN_PATH, GEN_PATH + '.corrupt')
+        except OSError:
+            pass
         gens = []
     if not gens:
         # the file is missing/corrupt/empty: the first run bootstraps
@@ -622,7 +643,7 @@ def save_generations(gens):
             json.dump({'generations': gens}, f, indent=1)
         os.replace(tmp, GEN_PATH)
     except OSError:
-        pass        # fail-open: the next load re-bootstraps
+        pass        # fail-open: the old file stays; the next load keeps it
 
 
 def _gen_color(g):
@@ -737,17 +758,12 @@ def _gen_side(g, side, now_ts, _frozen_ok=True):
             # the macro's 1h window: only 2) — the legacy swing-based fit is
             # a legitimate rail here (keep the entry's ols/touch/two_point)
             pass
-        elif side == 'bottom' and (auto is None or auto_expired):
-            # the scan ran and found no rail: no line at all (the channel's
-            # other rail cannot be invented)
-            for k in ('ols', 'touch', 'two_point'):
-                entry.pop(k, None)
-            (g.get('lines') or {}).pop(side, None)
-            entry['method_primary'] = None
-            entry['line_now'] = None
-            entry['slope_pts_h'] = None
-            entry['touches'] = None
-            entry['status'] = 'no-line'
+        # (the no-line STRIP removed: under the unconstrained scan a miss
+        # is a DATA limit — no 3-touch line exists — not the pine-invalid
+        # direction the strip was built for; the chartist's 2-point legacy
+        # is the fallback and the quality gates (flt 5x, n>=5, the touch
+        # maturity) guard it. The strip was killing gen29/gen30's bottoms
+        # outright.)
     frozen = ((g.get('lines') or {}).get(side)
               if _frozen_ok and g.get('end') else None)
     if frozen and frozen.get('a') is not None:
@@ -963,18 +979,15 @@ def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15,
                     continue
                 slope = (m * sxy - sx * sy) / denom
                 intercept = (sy - slope * sx) / m
-                # the Outer shift
-                shift = None
-                for k in inl:
-                    resid = ys[k] - (slope * xs[k] + intercept)
-                    if is_resist:
-                        if shift is None or resid > shift:
-                            shift = resid
-                    else:
-                        if shift is None or resid < shift:
-                            shift = resid
-                if shift:
-                    intercept += shift
+                # NO Outer shift (the own-conclusions round's diagnosis):
+                # the shift to the outermost inlier DISQUALIFIES the rest of
+                # a trending sequence — a rising support shifted down to its
+                # lowest (earliest) inlier puts every later low outside the
+                # re-count band (gen29/gen30's bottoms: no line at all), and
+                # the same lift killed the falling-top candidates earlier.
+                # The plain OLS through the inliers threads the sequence;
+                # the extreme-touch aesthetic (the bounded Outer) can come
+                # back if the CEO asks for touch-the-extreme lines.
                 # the re-evaluated touches on the shifted line (the pine
                 # re-counts with the base tolerance)
                 touches, sum_res, old_b, new_b = 0, 0.0, xi, xj
@@ -990,6 +1003,24 @@ def find_auto_lines(pivots, rows, atr, is_resist, tf_min=15,
                     continue
                 span = new_b - old_b
                 if span < AUTO_MIN_SPAN_BARS:
+                    continue
+                # the projection filter (the pine's projectBars as a
+                # CANDIDATE gate): a line whose newest touch is more than
+                # PROJECT_BARS before the window's end is a stale cluster
+                # hugging the window's start (gen24's flat top: the last
+                # touch 54 bars early, then flat through the whole decline)
+                # — it must not win the scan
+                if last_idx - new_b > PROJECT_BARS:
+                    continue
+                # the relevance filter (the pine's relevanceATR = 5x): the
+                # line must sit near the price at the window's end. At a
+                # real break that is automatic (the break IS the crossing);
+                # this rejects lines that never came near price — gen29's
+                # void bottom (6,000 pts below, ~13xATR at the current
+                # volatility — a 15x threshold let it survive). The blue's
+                # 10.6-ATR line is FROZEN in the state and never refit, so
+                # it is no longer a constraint on this threshold.
+                if abs(slope * last_idx + intercept - closes[last_idx]) > 5.0 * atr:
                     continue
 
                 # the violation %: the closes between the anchors that sit
@@ -1100,13 +1131,6 @@ def live_knits(now_ts=None):
             out['generations'].append(entry)
     except Exception as e:      # fail-open: the dashboard shows what it can
         out['_error'] = str(e)
-    # every fit carries last_touch (the newest swing): the signal's
-    # projection skip and the chart's draw cap both test it — 'ols'/'touch'
-    # had none, so an expired side sat on an uncapped line drawn to the
-    # chart's right edge (bug-hunter finding 3b)
-    for _k, _v in list(out.items()):
-        if isinstance(_v, dict) and 'a' in _v and 'last_touch' not in _v and pts:
-            _v['last_touch'] = pts[-1][0]
     return out
 
 

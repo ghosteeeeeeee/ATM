@@ -146,10 +146,17 @@ def run(prices_dict=None):
                 # carries them (a fresh pair's extended window includes the
                 # previous generation's structure — gen26 must not arm on
                 # pre-break swings)
-                _gate = entry.get('touches_post')
-                if _gate is None:
-                    _gate = entry.get('touches') or 0
-                if _gate < 3:
+                _post = entry.get('touches_post')
+                _total = entry.get('touches') or 0
+                if _post is None:
+                    # no post-break breakdown (the legacy fits): the
+                    # original 3-touch floor applies
+                    if _total < 3:
+                        continue
+                elif _post < 3 and _post * 2 <= _total:
+                    # the majority of the line's touches must be POST-break:
+                    # gen30 (2 of 3) arms on its own recovery structure;
+                    # gen26 (1 of 4) stays immature on the old trend's swings
                     continue
             mp = entry.get('method_primary')
             fits = []
@@ -157,11 +164,11 @@ def run(prices_dict=None):
                       entry.get('two_point')):
                 if f is not None and not any(f is x for x in fits):
                     # the weak-fire refusal (the own-conclusions audit): a
-                    # tiny sample must not fire (gen25 fired an OLS n=3);
-                    # the span gate was dropped — it killed the dictated
-                    # two-peak lines (close anchors on short windows) while
-                    # the float gate already catches the floating class
-                    if (f.get('n') or 0) < 5:
+                    # tiny-sample LEGACY fit must not fire (gen25 fired an
+                    # OLS n=3). The auto primary is exempt: its maturity is
+                    # already gated by touches_post>=3 (the n<5 refusal was
+                    # vetoing gen29-bottom/gen30-top auto primaries at n=4)
+                    if f.get('method') != 'auto' and (f.get('n') or 0) < 5:
                         continue
                     fits.append(f)          # the primary fit first, then the others
             if not fits:
