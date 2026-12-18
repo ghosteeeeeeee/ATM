@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-18T06:46:53.600220+00:00",
+  "timestamp": "2026-12-18T08:46:54.171346+00:00",
   "steers": [
     {
       "severity": "warning",
@@ -8,26 +8,30 @@
       "detail": "Net -0.38 USDT over last 20 trades (window losses: -0.38). Consider disabling or tuning this signal.",
       "auto_executable": false,
       "id": "steer-001"
+    },
+    {
+      "severity": "info",
+      "category": "regime",
+      "title": "BTC timeframes disagree \u2014 chop protocol",
+      "detail": "15m=SHORT_BIAS vs 4h=LONG_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
+      "auto_executable": false,
+      "id": "steer-002"
     }
   ],
   "portfolio_health": "good",
   "regime": {
-    "btc_15m": "LONG_BIAS",
+    "btc_15m": "SHORT_BIAS",
     "btc_4h": "LONG_BIAS",
-    "continuum": "AT",
+    "continuum": "BELOW",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "STRONG_NEG",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
+    "acceleration_state": "FLAT",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.0,
-    "wyckoff_phase": "MARKUP",
-    "market_phase": "CALM",
+    "linreg_alignment": 0.75,
+    "wyckoff_phase": "ACCUMULATION",
+    "market_phase": "RECOVERY",
     "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 0,
-  "deep_analysis": "MARKET: Chop with bear drift. Aggregate 15m = SHORT_BIAS (72/121 tokens short vs 3 long), BTC 15m SHORT_BIAS vs BTC 4h LONG_BIAS \u2014 timeframes disagree, chop protocol stands (steer-002). BTC 1m at 44802 vs EMA300 44847 (AT/below), linreg LEAN_BEAR, velocity SLOW, acceleration NEGATIVE, volume NORMAL. Regime flip rate last 24h: aggregate 17, BTC 23 \u2014 inside normal band (p50~19-20, p95 26), NOT an anomaly; direction states are churning ~hourly as always, so any direction-flavored steer must re-test its condition next cycle.\n\nOPEN TRADE (1): BTC SHORT #17467 \u2014 ON THE RIGHT SIDE. Opened 00:05Z (5.7h), entry 45086 at meta_rsi 73.09 (shorted overbought \u2014 correct side per philosophy), now ~44802, +0.66% price / +$0.07. SL already ratcheted by auto-trader R1 to 44832.29 (watchdog.json open_trades snapshot still shows the pre-R1 45597.38 \u2014 DB value is truth), which locks +0.56% even if stopped. Price sits 0.07% below the stop: any small bounce exits IN PROFIT. Aligned with 15m SHORT_BIAS, aggregate SHORT_BIAS, price below EMA300, LEAN_BEAR linreg. 4h LONG_BIAS disagrees but the short is on the winning side of the current tape. No action required \u2014 stop does the work. Not up 2%/5%, open <8h, so no mandatory BE/trail/staleness flags fire.\n\n24H BOOK: 11 closed, 3W, -$0.52 (27.3% WR). 6 of 7 losers never reached +0.40% MFE (mfe 0.01-0.33) = chop entries that died before trail could arm. The one armed loser (BTC LONG #17462, mfe 0.69) was entered at meta_rsi 75.8 \u2014 longed overbought. SUSHI LONG entered at meta_rsi 27.8 lost -3.27% (dump continued \u2014 the winning side was SHORT). GOAT SHORT at meta_rsi 100 lost -0.14 (pump continued \u2014 the winning side was LONG). In this tape BOTH RSI extremes failed in both directions: the winners were the trail-family trend trades (bb-squeeze+ 10T 70% WR +$0.22 7d; btc-pump-rider+ 22T 63.6% 7d), not the extreme-RSI counter-trend entries.\n\nAUTO-TRADER: decision MANAGE_ONLY, pause_flag=3_consecutive_losses active, scores long -20 / short +20, regime CHOP \u2014 correctly not opening. Book n=90: SHORTS +$3.08 (51.0% WR) vs LONGS -$0.92 (30.8% WR). The edge in this book is the short side; 6 consecutive ai-trader-auto losses (all manual_sl_hit, 7d 8T 12.5% -$0.42) triggered the self-pause. Keep it paused while chop protocol stands.\n\nAI TRADER PICK: NONE this cycle. AI_TRADER_ENABLED=False (CEO 2026-10-19) so any pick is watchlist-only anyway; last pick (ARB LONG, 04:24Z) is past its 45-min TTL and its premise reversed \u2014 it was written under aggregate LONG_BIAS, which is now SHORT_BIAS. Chop protocol (steer-002) bars fresh directional entries until a side sustains 15-30m with volume. Nothing passes the 'would I open this fresh today' test right now.",
-  "agent_timestamp": "2026-12-18T05:54:44.314531+00:00",
-  "regime_context": "Chop, bear-drift. Sources (stated per convention): 15m_regime aggregate = SHORT_BIAS (72 short / 3 long / 46 neutral of 121 tokens, dump 05:45Z); regimes.BTC = SHORT_BIAS (same dump); BTC 4h = LONG_BIAS (disagrees \u2192 chop protocol); continuum = AT EMA300 (price 44802 vs ema300 44847), linreg_direction LEAN_BEAR, trend_quality STRONG_UP, wyckoff ACCUMULATION, market_phase DECLINING, velocity SLOW, acceleration NEGATIVE, volume NORMAL, volatility NORMAL. Flip rate 24h: aggregate 17 / BTC 23 \u2014 normal (not \u226526 p95). Mean direction state survives ~1h, so snapshot directional prose is cheap and must carry its condition. Implication for positions: our single BTC SHORT is aligned with 15m + aggregate SHORT_BIAS and below EMA300; LONG entries are fighting the 15m tape; fresh entries of either kind wait for a sustained side per steer-002.",
-  "pattern_alerts": "VERIFIED (PostgreSQL, read at 2026-12-18 05:47Z):\n\n1. CHOP-BLEED SHARE (dollar share, sum_loss mfe<0.40 / sum_all_loss): 7d 86.0% (43 losers, gross loss -$4.08, NULL-mfe losers n=3) / 14d 87.6% (106 losers, -$11.66, NULL n=3). Baseline (2026-10-25): 7d 84.1% / 14d 85.6% \u2014 STABLE, below the 92% entry-quality tripwire. Today's arm rate 0% (n=2) \u2014 too small to read, and per brain_auditor #196 it is not a forecast. Winning side: trail-armed trend entries (bb-squeeze+ 7d 10T 70% WR +$0.22; btc-pump-rider+ 22T 63.6% ~breakeven). Why weren't we on it? We were \u2014 those are our winners; the bleed is the never-armed counter-trend/chop cohort.\n\n2. ai-trader-auto 7d: 8T, 12.5% WR, -$0.42, 6 consecutive manual_sl_hit losses (17462, 17458, 17449, 17439, 17433, 17430). Engine self-paused (pause_flag=3_consecutive_losses), decision MANAGE_ONLY. Lifetime n=90: LONGS -$0.92 (30.8% WR) vs SHORTS +$3.08 (51.0% WR). Winning side = shorts; the recent longs (RSI 75.8 entry #17462) were the wrong side. Action: pause already active \u2014 do not resume until chop protocol clears.\n\n3. jup_yolo_mirrored windows (steer-001 re-tested at write time): 7d 19T -$0.23 57.9% WR \u00b7 14d 41T -$0.63 56.1% WR \u00b7 30d 86T +$0.37 68.6% WR. Both guard windows (7d/14d) net \u22640 so the warning stands, BUT 30d is positive and the 3 recent losses were all never-armed arm-gap entries (mfe 0.01/0.09/0.19, atr_sl_hit) \u2014 entry-quality/chop class, not a signal defect. Recommend MONITOR (re-test next cycle), not disable.\n\n4. DEAD-SIGNAL CHECK \u2014 no action: warrior-sr-confirm+ (WARRIOR_SR_CONFIRM_PLUS_ENABLED=False, killed 2026-12-14) \u2014 all 7 trades in the 7d window closed on/before 12-14 11:58Z, pre-kill; stale window, NO action. pump-chain+ LONG (V4/V5/V6+ all False) \u2014 0 trades in 7d; already killed, NO action. r2v2-long3 \u2014 0 trades in 7d; stale window, NO action. pump-chain- SHORT legs (V5_SHORT/V6_MINUS=True by CEO design) \u2014 3T -$0.52 7d, n too small for any disable bar; monitor only."
+  "open_count": 0
 }

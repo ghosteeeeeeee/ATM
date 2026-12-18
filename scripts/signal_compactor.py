@@ -2917,6 +2917,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                             pass
                         if slope_pct >= slope_threshold:
                             log(f"  🚫 [SLOPE-FILTER] {token} SHORT BLOCKED — slope={slope_pct:+.4f}% >= {slope_threshold:.4f}% — price trending up")
+                            _tombstone_pending(token, direction, 'slope-filter', dry,
+                                               src_contains=source or None)  # inv-accel-300-v2 exempt → src-scoped
                             continue
                 except Exception:
                     pass  # non-fatal: skip slope check if DB query fails
@@ -3068,6 +3070,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                             _rsi_val = 100 - (100 / (1 + _rsi_ag / _rsi_al))
                             if _rsi_val < 20:
                                 log(f"  🚫 [LONG-RSI-BLOCK] {token}: LONG blocked — RSI {_rsi_val:.1f} < 20 (oversold freefall)")
+                                _tombstone_pending(token, direction, 'long-rsi-block', dry,
+                                                   src_contains=source or None)  # volume-breakout exempt → src-scoped
                                 continue
                 except Exception:
                     pass  # non-fatal — let signal through on DB error
@@ -3770,6 +3774,7 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                                             _hyst_sustained = False  # fail-open: no sustained evidence = no block
                                         if _hyst_sustained:
                                             log(f"  🚫 [SHORT-CONTINUUM] {token} SHORT blocked — BTC score={_sc_score:.1f} z={_sc_z} sustained >{SHORT_CONTINUUM_SCORE_MAX} ≥{SHORT_CONTINUUM_HYSTERESIS_MIN}min (hysteresis)")
+                                            _tombstone_pending(token, direction, 'short-continuum', dry)
                                             continue
                                         else:
                                             log(f"  ✅ [SHORT-CONTINUUM-HYSTERESIS] {token} SHORT allowed — BTC score={_sc_score:.1f} >{SHORT_CONTINUUM_SCORE_MAX} but not sustained ≥{SHORT_CONTINUUM_HYSTERESIS_MIN}min (flapping bounce)")
@@ -4754,6 +4759,7 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                                         log(f"  🚫 [SPIKE-FILTER] {tkn}: SHORT blocked — RSI {_rsi:.1f} < {SPIKE_FILTER_RSI_THRESHOLD}")
                                         _skip = True
                         if _skip:
+                            _tombstone_pending(tkn, direction, 'spike-filter-short', dry)  # token-level gate, no src scope
                             continue
                     except Exception:
                         pass  # non-fatal — let signal through on DB error
@@ -5214,6 +5220,7 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                         # Hard ceiling: RSI>75 always blocked
                         if SHORT_RSI_HARD_CEILING > 0 and _rsc_rsi > SHORT_RSI_HARD_CEILING:
                             log(f"  🚫 [SHORT-RSI-CEILING] {tkn}: SHORT blocked — RSI {_rsc_rsi:.1f} > {SHORT_RSI_HARD_CEILING} (hard ceiling — no bear exemption)")
+                            _tombstone_pending(tkn, direction, 'short-rsi-ceiling', dry)
                             continue
                         # RSI 65-75: bear-structure-gated exemption
                         _rsc_bearish = False
@@ -5245,6 +5252,7 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                             log(f"  ✅ [SHORT-RSI-CEILING-OVERRIDE] {tkn}: SHORT allowed — RSI {_rsc_rsi:.1f} in 65-75 but BTC bearish (overbought pump = short)")
                         else:
                             log(f"  🚫 [SHORT-RSI-CEILING] {tkn}: SHORT blocked — RSI {_rsc_rsi:.1f} > {SHORT_RSI_CEILING} (overbought)")
+                            _tombstone_pending(tkn, direction, 'short-rsi-ceiling', dry)
                             continue
                 except Exception:
                     pass  # non-fatal
@@ -5337,6 +5345,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                         _bb_pos = _bb_data.get('bb_position')
                         if _bb_pos is not None and SHORT_BB_DEAD_ZONE_MIN <= _bb_pos <= SHORT_BB_DEAD_ZONE_MAX:
                             log(f"  🚫 [SHORT-BB-DEAD-ZONE] {tkn}: SHORT blocked — bb_position {_bb_pos:.4f} in [{SHORT_BB_DEAD_ZONE_MIN},{SHORT_BB_DEAD_ZONE_MAX}] (noise zone)")
+                            _tombstone_pending(tkn, direction, 'short-bb-dead-zone', dry,
+                                               src_contains=src or None)  # bb_position is per-entry → src-scoped
                             continue
                 except Exception:
                     pass  # non-fatal
@@ -5351,6 +5361,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                         _bb_pos2 = _bb_data2.get('bb_position')
                         if _bb_pos2 is not None and SHORT_BB_DEAD_ZONE2_MIN <= _bb_pos2 <= SHORT_BB_DEAD_ZONE2_MAX:
                             log(f"  🚫 [SHORT-BB-DEAD-ZONE2] {tkn}: SHORT blocked — bb_position {_bb_pos2:.4f} in [{SHORT_BB_DEAD_ZONE2_MIN},{SHORT_BB_DEAD_ZONE2_MAX}] (chop zone)")
+                            _tombstone_pending(tkn, direction, 'short-bb-dead-zone2', dry,
+                                               src_contains=src or None)  # bb_position is per-entry → src-scoped
                             continue
                 except Exception:
                     pass  # non-fatal
