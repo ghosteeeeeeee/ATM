@@ -50692,3 +50692,39 @@ BY: auto_1hr
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-18 02:50 UTC] Hourly Analysis
+
+🌩️ **[STORM-READINESS] window-min -2.24% / at-run -2.15%** | blocked 90 (compaction_stale 18, stale-merge 16, confluence 13, vol-gate-override 12, short-rsi-floor* 11, pump-chain-short-high 8, long-* 5, oversold-knife 3, rep-low-reputation 2, short-regime-gate 1, rr-engine 1) | true-starvation 29 RSI>=35 | counterfactual **$+0.26** (touch 10/29; SHORT +2.01/15, LONG -1.75/14) **POSITIVE** (1st of 3 needed; prior 2 storms -2.29 / -0.07) | waiver: SHADOW=True ENFORCE=False (storm-confl-waiver CLOSED #301 — packet log-only, bar not live)
+
+**Trades:** 2 closed last hour, both losses (SUSHI ema300-breakthrough+ LONG atr_sl_hit net -0.13; SOL jup_yolo_mirrored LONG atr_sl_hit net -0.14, both unarmed), 1 open (BTC ai-trader-auto SHORT +0.18)
+**PnL NET:** hour -$0.27 | 24h **-$0.61** (gross -$0.48, fees $0.13, payoff 0.45, WR 38.5%, n=13) | 7d -$2.84 (89T, WR 44.9%) | 14d -$6.52 (216T, WR 46.3%)
+
+**Changes:**
+1. None — no config change this hour.
+
+**No Change Needed:**
+- **Storm:** FIRED (window-min -2.24% / at-run -2.15%) — packet above, counterfactual POSITIVE +$0.26 but waiver disposition CLOSED #301 = log-only
+- **Boost:** 0 candidates n>=5 this hour (rider 24h only 3T). Revert: rider post-pin n=1 <10 not evaluable; control other-LONG post-pin 6T 16.7% -$0.50; 12-06 boost PHANTOM skipped
+- **SL behavior:** atr_sl_hit 4/13 = 30.8% < 40% (up from 2/13 last hour); tpsl deployed → no alert. 24h exits: profit-monster-trail 5T +$0.19, atr_sl_hit 4T -$0.55, manual_sl_hit 2T -$0.06, hard_sl 1T -$0.15, trail_arm_timeout 1T -$0.04
+- **Arm rate:** unarmed 7/13 = 53.8% < 70% → CHOP FLAG CLEARED 115th consecutive hour (report-only); unarmed WR 0.0% net -$0.76 vs armed 6T 83.3% net +$0.15
+- **0%-WR n>=3 watch:** jup_yolo_mirrored 3T 0% net -$0.42 (24h) → regime check 14d: HIGH 19T 52.6% / EXTREME 12T 58.3% / NORMAL 10T 60.0% = wins in EVERY regime → KEEP ALIVE per kill policy (n=3 also <20 floor); jup-trail-atr-arm-shadow + NORMAL LONG claim 12-23 own follow-up
+- **Entry quality:** 24h winners avg pnl_pct 2.02, max 3.70
+- **Signal quality 24h net:** btc-pump-rider+ 3T 100% +$0.09; bb-squeeze+ 2T 50% +$0.03; atr-trend+ 1T 100% +$0.03; ai-trader-auto 2T 0% -$0.06 (CEO manual); pump-chain- 1T 0% -$0.15; ema300-breakthrough+ 1T 0% -$0.13; jup_yolo_mirrored 3T 0% -$0.42 — guardian_orphan 0 markers
+- **Streak/regime:** 22 -0.17, 00/01 0.00, 02 -0.27 = NOT 3 consecutive negative; regime 48h EXTREME 5T 40.0% -$0.39 / HIGH 17T 52.9% -$0.55 / NORMAL 5T 40.0% -$0.18 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **Trade frequency:** 2/hr (bar 20)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 68.4%/98/+4.44; bb-squeeze+ 90.3%/31/+0.61; atr-trend- 61.4%/44/+1.60; atr-trend+ 61.8%/34/+0.91 — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack (two-key); warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 71 : SHORT 18 = 3.9:1 — LONG net -$1.78, SHORT net -$1.06
+- **PG-NETTED:** signature BTC 17426,17428 already in kanban → not re-reported
+- **Live weights verified:** btc-pump-rider+ 1.5 / pump-chain+ 1.2 / bb-squeeze+ 1.23 / warrior-sr-confirm+ 0.6 / atr-trend+ 1.14 / continuation+ 1.3
+
+**Open Questions:**
+- 24h net **-$0.61** (n=13, WR 38.5%, payoff 0.45 — worst KPI of the trailing day; both last-hour closes unarmed SL hits)
+- Storm counterfactual POSITIVE +$0.26 — first positive of a new 3-storm streak, but waiver disposition CLOSED = bar not live
+- rider post-pin cohort n=1, revert clock not evaluable (needs n>=10)
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+
+BY: auto_1hr
