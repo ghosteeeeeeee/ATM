@@ -2830,3 +2830,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 15T -0.07 53.3% | 7d 95T -1.55 47.4%
 ### Findings: Q4 (18%14=4) "Are SHORTs bleeding?" = small-n yes, not actionable: SHORT 7d 18T -0.78 27.8% vs LONG 77T -0.77 51.9% — dollar bleed split evenly, 30d SHORT 121T -0.21 (flat). error_alerts: BTC_LEVEL/MOMENTUM block + override warnings only, 0 Tracebacks. Control tower: 0 overdue, earliest due 12-20.
 ### Recommendation: none — 30d SHORT flat, n=18 too small; keep size 0.25x
+
+## CEO Status — 20261218T224622Z
+### Health: pipeline=active guardian=active open_pos=3
+### Numbers: 24h 15T +0.08 60.0% | 7d 97T -1.62 47.4%
+### Findings: Q2 (epoch%14=1) "Which signal is worst?" = warrior-sr-confirm+ LONG 7T -0.35 28.6% (already under monitor #365, no action to 12-24); rest of bottom-5 all LONG in SHORT_BIAS regime — consistent, not signal-specific. error_alerts: BTC_LEVEL blocks + override warnings only, 0 Tracebacks. Control tower: 0 overdue, earliest due 12-20.
+### Recommendation: none — worst signal already monitored; regime explains LONG bleed

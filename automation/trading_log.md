@@ -51458,3 +51458,37 @@ BY: auto_1hr
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-19 00:48 UTC] Hourly Analysis
+
+**Trades:** 0 closed last hour (1 open: BTC ai-trader-auto LONG 16:07Z +0.27)
+**PnL NET:** hour $0.00 | 24h **-$0.17** (gross +$0.01, fees $0.18, payoff 0.71, WR 58.8%, n=17) | 7d -$2.79 (97T, WR 46.4%) | 14d -$5.07 (208T, WR 48.1%)
+
+**Storm packet:** no storm (window-min -0.24% / at-run +0.78% — both inside gate)
+
+**Changes:**
+1. None — no config change this hour.
+
+**No Change Needed:**
+- **Boost:** NO NEW BOOST — 1 candidate btc-pump-rider+ 7T 71.4% net +$0.06 across 6 tokens meets bar BUT the post-pin cohort IS these n=8 (needs n>=10 to evaluate the 1.5 pin); re-boost would reset experiment clock → deferred
+- **Boost-revert:** rider post-pin (open>=12-17 13:55Z) n=8 75.0% net +$0.12 limbs PASS (n<10 not evaluable); control other-LONG post-pin 12T 41.7% net -$0.46 did not fall with it; 12-06 boost PHANTOM skipped
+- **SL behavior:** atr_sl_hit 4/17 = 23.5% < 40% → tpsl deployed, no alert
+- **Arm rate:** unarmed 7/17 = 41.2% < 70% → CHOP FLAG CLEARED 137th consecutive hour (report-only); unarmed WR 0.0% net -$0.73 vs armed 10T 100.0% net +$0.56
+- **0%-WR n>=3 watch:** EMPTY; guardian_orphan 0 markers
+- **Entry quality:** 24h winners avg pnl_pct 2.99 max 5.62 (n=10)
+- **Signal quality 24h net:** btc-pump-rider+ 7T 71.4% +$0.06; atr-trend+ 1T 100% +$0.11; ai-trader-auto 1T 100% +$0.05; continuation+ 1T 100% +$0.02; bb-squeeze+ 2T 50% -$0.05; pump-chain- 1T 0% -$0.04; ema300-breakthrough+ 1T 0% -$0.13; jup_yolo_mirrored 3T 33.3% -$0.19
+- **Streak/freq:** hourly 17 +0.02, 20 -0.10, 22 -0.09 = NOT 3 consecutive negative hours; freq 0/hr (bar 20); regime 48h HIGH 22T 63.6% -$0.17 / NORMAL 6T 33.3% -$0.14 / EXTREME 3T 33.3% -$0.12 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 70.3%/101/+4.70; bb-squeeze+ 87.9%/33/+0.66; atr-trend- 60.5%/43/+1.55; atr-trend+ 62.9%/35/+1.03 — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack (two-key); warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Live weights verified (combo file):** btc-pump-rider+ 1.5 / pump-chain+ 1.2 / bb-squeeze+ 1.15 / continuation+ 1.3 / atr-trend+ 1.14 / warrior-sr-confirm+ 0.6 / pump-chain- 0.6
+- **Direction mix 7d (report-only):** LONG 79 : SHORT 18 = 4.4:1 — LONG net -$1.82, SHORT net -$0.96
+- **PG-NETTED:** signature BTC 17426,17428 already in kanban → not re-reported (no new signatures)
+
+**Open Questions:**
+- 24h net **-$0.17** (n=17, WR 58.8%, payoff 0.71) — WR near 59 but payoff <1 keeps net negative
+- rider post-pin n=8 <10 not evaluable; no revert, no re-boost
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+
+BY: auto_1hr
