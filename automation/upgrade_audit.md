@@ -1460,3 +1460,28 @@
 2. Same-class untombstoned continues beyond named 6 (accel-300 regime blocks, VEL-FILTER, VOL-FLOOR, SL-ZONE, HOTSET family) — L1, LOW, signal owner (needs hotset-path trace)
 3. Disk watch — df 83%, re-check if ≥85%
 4. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+
+---
+
+## Session: 2026-12-19 08:10–08:30 UTC — Daily Orchestrator (L1 run)
+
+**Scope:** full intelligence sweep + verify session_brain fix (standing item) + implement carried candidate "same-class untombstoned continues (accel-300 + VEL/VOL-FLOOR/SL-ZONE/HOTSET)".
+
+### Plan evaluations
+| Plan | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| (no new plan files since 2026-12-13) | — | — | — | nothing new to evaluate |
+| price_history_retention_30d | L1 (ops) | CRITICAL | ✅ disk re-checked | df 84% (<85% gate) — trending up, watch |
+| 2026-12-10_pong-bee-audit-recs | L1–3 | MED-HIGH | ⏳ items 1–6 GATED | CEO word needed (unchanged) |
+| tombstone batch 2 (12-18 side-find) | L1 | LOW-MED | ✅ DONE this run | hotset-path traced; 21 sites tombstoned + src-scoped; test extended; live rc=0 |
+
+### Implemented this session
+1. **Tombstone batch 2 (L1, analytics truth, 0 behavior change):** traced Step 11 drops → rows never APPROVE (top10_keys from hotset_final :6386) → same stale_10min lie. Added 21 src-scoped `_tombstone_pending` sites (18 labels): Step 2 directional/solana/delisted + accel-300 regime blocks; Step 11 vel-filter/vol-floor/sl-zone/source-blacklist/disabled-component/oc-only/open-position/token-evicted/token-wr + trio. Extended `analysis/test_tombstone_src_scoping.py` batch-2 guards. Preserve path (Step 12) untouched — not traced. Validated: 13/13 analysis tests PASS, live compactor cycle rc=0, auditor-verify + health OK. First live stamp pending (no gate fired this cycle; accel-300 dormant). Commit d96aba6c pushed. 0 constants.
+2. **session_brain fix VERIFIED (standing item CLOSED):** 300 sessions last_modified > 2026-11-10 in session_brain.db; 04:13Z ingest processed 1 session / 9,401 chunks; hourly `Sessions processed: 0` = incremental no-new (normal), files found 1465 (was 1280). v4 parse path working.
+
+### Success rate: 1/1 (100%) · Cumulative: 19/19 since Oct 22 sessions
+### Next candidates (priority order)
+1. 12-20 queue: r2v2 + atrws + rider-high-vol read — brain_auditor/CEO-owned · 12-21 formal weekly amplify
+2. stale_10min re-measure 48h (jup_yolo_mirrored 195/48h top source — attribute gate-lie vs truthful top10-miss after batch 2)
+3. Disk watch — df 84% (up 1pt from 12-18), re-check if ≥85%
+4. Pong items 1–6 / dead systemd units — BLOCKED on CEO

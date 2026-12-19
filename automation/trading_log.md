@@ -51736,3 +51736,28 @@ BY: auto_1hr
 - pg-netted-position-double-count deadline 12-16 PAST DUE
 
 BY: auto_1hr
+
+## [2026-12-19 08:30 UTC] Daily Orchestrator — tombstone batch 2 (stale_10min lie class, L1)
+
+**Scope:** intelligence sweep + implement carried side-find from 12-18 run ("same-class untombstoned continues: accel-300 regime blocks + VEL-FILTER/VOL-FLOOR/SL-ZONE/HOTSET family — needs hotset-path trace").
+
+**Hotset-path trace (the blocker from 12-18):** Step 11 safety-filter `continue`s drop entries from `hotset_final` → `top10_keys` is built from `hotset_final` (signal_compactor.py:6386) → underlying rows never APPROVE → stay PENDING → Step-1 10-min sweep stamps `compaction_stale_10min` (reason NULL). Same lie class as the approval-loop gates, confirmed. Preserve path (Step 12, ~:6196) NOT traced — left untouched per 12-18 caution.
+
+**Implemented:** 21 `_tombstone_pending` call sites (18 unique gate labels), all src-scoped (`src_contains=source/src or None`, slope-filter precedent, sibling-leak-safe):
+- Step 2 (approval loop): directional-block, solana-only, delisted (silent gates, no log lines) + accel-300 regime blocks (v3-short/long × EXTREME/FLAT, accel300-short-flat, accel300-short-recovery)
+- Step 11 (hotset safety filters): directional-block, solana-only, delisted, vel-filter-short, vol-floor, sl-zone, source-blacklist, disabled-component, oc-only, open-position, token-evicted, token-wr
+
+**0 constants, 0 behavior change** (row stays PENDING, retry unchanged; tombstone = cause-label only).
+
+**Validation:** py_compile OK · `analysis/test_tombstone_src_scoping.py` extended (batch-2 call-site guards) · all 13 analysis tests PASS · live compactor cycle rc=0 (08:26Z, cycle=10031) · auditor-verify + health OK. First live stamp PENDING: this cycle 0 signals passed pre-filter (long-bias-above wall) so no new gate fired; accel-300 has 0 rows all-time in signals table (dormant). Commit d96aba6c pushed.
+
+**Sweep:** health 1 transient WARN (prices stale 343s 03:21Z, cleared) else clean · auditor-verify all OK · signal_report 0 inversions (bb-squeeze+ WATCH) · disk **84%** (up from 83%, <85% gate — watch) · no new plans since 12-13 · blacklist experiment COMPLETE · session_brain fix VERIFIED (300 sessions post-11-10 indexed; 04:13Z run ingested 9,401 chunks; hourly `Sessions processed: 0` = incremental no-new, normal).
+
+**PG (08:2xZ):** 24h 17T +0.68 gross WR 64.7% · 7d 95T -1.20 · 1 open BTC LONG #17475 · size 0.25x file truth.
+
+**Side-finds (report-only):**
+1. ACCEL300-SHORT-FLAT/RECOVERY conditions likely dead for source `accel-300-`: `bare_source = re.sub(r'\d+$','',source.rstrip('+-'))` turns it into `accel-` so `'accel-300-' in bare_source` never matches (signal_compactor.py:3164 fix-comment documents the strip). Also 0 accel-300 rows all-time → whole family dormant. Signal-owner call, no action taken.
+2. Top stale_10min source last 48h = jup_yolo_mirrored 195 (then btc-pump-rider+ 35, linreg-fade- 31) — may be truthful top10-miss rather than gate-lie; re-measure in 48h, if flat then attribute.
+3. PG trades #17475 entry_price=46981 vs CURRENT.md @45088 — discrepancy for brain_auditor/CEO to reconcile.
+
+BY: daily_orchestrator

@@ -56,5 +56,8 @@
 2. Entry-tape-conditioned size 1.0x/0.5x (7d arm split 95.1% vs 10.7%) — needs 30d counterfactual; adjacent to in-flight winner-cell-size-125
 3. Gate-coverage telemetry: one daily rollup per enforce gate (blocks/day, days inert, sub-condition leaks) so AT/BELOW leaks are visible without hand-correlating logs with PG
 
-## ORCHESTRATOR (last #2026-12-18 20:25Z, unchanged by this run)
-- missing-tombstone gates shipped (commit e343bf11); disk 83% (<85%); PG @00:31Z 24h 17T 58.8% gross +0.01
+## ORCHESTRATOR (last #2026-12-19 08:30Z)
+- tombstone batch 2 shipped (commit d96aba6c): 21 src-scoped sites, Step 11 hotset-path traced (top10_keys from hotset_final → drops never approve → stale_10min lie); 13/13 tests PASS, live rc=0, first stamp pending gate firing
+- session_brain fix VERIFIED — standing ingest-verify item closed (300 post-11-10 sessions, 04:13Z 9,401 chunks, hourly 0s = incremental no-new)
+- disk **84%** (<85% gate, up 1pt — watch); PG @08:2xZ 24h 17T +0.68 gross WR 64.7%, 7d -1.20, 1 open BTC #17475
+- side-finds: ACCEL300-SHORT-FLAT/RECOVERY bare_source strip likely dead + family dormant (signal-owner) · stale_10min top source jup_yolo_mirrored 195/48h → re-measure 48h · PG #17475 entry 46981 vs 45088 reconcile
