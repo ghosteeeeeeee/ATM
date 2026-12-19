@@ -1,0 +1,111 @@
+14d rows=212  30d rows=495
+
+=== 14d BTC15m < -0.15% ===
+  blocked=39 (winners_FK=18, losers_saved=21)  winners_in_cohort=103
+  NET if blocked = $+1.07 | fk_pct_of_winners=17.5%
+  halves: early $+0.80 / late $+0.27
+  BARS: PASS (net>0=True, fk<20=True, n>=20=True, same-sign=True)
+    ('PURR', 'r2v2-long3', 'btc15m-0.23%', 'pnl-0.22', 'SAVE', 'atr_sl_hit', 'never')
+    ('SOL', 'jup-liq+', 'btc15m-0.35%', 'pnl-0.22', 'SAVE', 'hard_sl', 'never')
+    ('CASHCAT', 'pump-chain+', 'btc15m-0.58%', 'pnl-0.20', 'SAVE', 'hard_max_loss', 'never')
+    ('PONS', 'warrior-sr-confirm+', 'btc15m-0.18%', 'pnl-0.14', 'SAVE', 'stale_exit', 'never')
+    ('FARTCOIN', 'btc-pump-rider+', 'btc15m-0.45%', 'pnl-0.14', 'SAVE', 'atr_sl_hit', 'never')
+    ('GRASS', 'pump-chain+', 'btc15m-0.25%', 'pnl-0.14', 'SAVE', 'atr_sl_hit', 'never')
+    ('SOL', 'jup_yolo_mirrored', 'btc15m-0.15%', 'pnl-0.13', 'SAVE', 'atr_sl_hit', 'never')
+    ('HBAR', 'btc-pump-rider+', 'btc15m-0.43%', 'pnl+0.13', 'FK', 'profit-monster-trail', 'ARMED')
+    ('BTC', 'ai-trader-auto', 'btc15m-0.32%', 'pnl-0.12', 'SAVE', 'manual_sl_hit', 'never')
+    ('SUSHI', 'ema300-breakthrough+', 'btc15m-0.44%', 'pnl-0.12', 'SAVE', 'atr_sl_hit', 'never')
+    ... +29 more
+
+=== 14d BTC15m < -0.25% ===
+  blocked=27 (winners_FK=14, losers_saved=13)  winners_in_cohort=103
+  NET if blocked = $+0.75 | fk_pct_of_winners=13.6%
+  halves: early $+0.74 / late $+0.01
+  BARS: PASS (net>0=True, fk<20=True, n>=20=True, same-sign=True)
+    ('SOL', 'jup-liq+', 'btc15m-0.35%', 'pnl-0.22', 'SAVE', 'hard_sl', 'never')
+    ('CASHCAT', 'pump-chain+', 'btc15m-0.58%', 'pnl-0.20', 'SAVE', 'hard_max_loss', 'never')
+    ('FARTCOIN', 'btc-pump-rider+', 'btc15m-0.45%', 'pnl-0.14', 'SAVE', 'atr_sl_hit', 'never')
+    ('GRASS', 'pump-chain+', 'btc15m-0.25%', 'pnl-0.14', 'SAVE', 'atr_sl_hit', 'never')
+    ('HBAR', 'btc-pump-rider+', 'btc15m-0.43%', 'pnl+0.13', 'FK', 'profit-monster-trail', 'ARMED')
+    ('BTC', 'ai-trader-auto', 'btc15m-0.32%', 'pnl-0.12', 'SAVE', 'manual_sl_hit', 'never')
+    ('SUSHI', 'ema300-breakthrough+', 'btc15m-0.44%', 'pnl-0.12', 'SAVE', 'atr_sl_hit', 'never')
+    ('CFX', 'btc-pump-rider+', 'btc15m-0.63%', 'pnl-0.11', 'SAVE', 'hard_max_loss', 'never')
+    ('SOL', 'jup_yolo_mirrored', 'btc15m-0.25%', 'pnl+0.11', 'FK', 'profit-monster-trail', 'ARMED')
+    ('XPL', 'btc-pump-rider+', 'btc15m-0.48%', 'pnl-0.10', 'SAVE', 'hard_max_loss', 'never')
+    ... +17 more
+
+=== 14d BTC30m < -0.15% ===
+  blocked=22 (winners_FK=10, losers_saved=12)  winners_in_cohort=103
+  NET if blocked = $+0.83 | fk_pct_of_winners=9.7%
+  halves: early $+0.75 / late $+0.08
+  BARS: PASS (net>0=True, fk<20=True, n>=20=True, same-sign=True)
+    ('SOL', 'jup-liq+', 'btc30m-0.36%', 'pnl-0.22', 'SAVE', 'hard_sl', 'never')
+    ('CASHCAT', 'pump-chain+', 'btc30m-0.66%', 'pnl-0.20', 'SAVE', 'hard_max_loss', 'never')
+    ('SOL', 'jup_yolo_mirrored', 'btc30m-0.35%', 'pnl-0.17', 'SAVE', 'atr_sl_hit', 'never')
+    ('GRASS', 'pump-chain+', 'btc30m-0.33%', 'pnl-0.14', 'SAVE', 'atr_sl_hit', 'never')
+    ('SUSHI', 'ema300-breakthrough+', 'btc30m-0.34%', 'pnl-0.12', 'SAVE', 'atr_sl_hit', 'never')
+    ('BTC', 'jup_yolo_mirrored', 'btc30m-0.17%', 'pnl-0.09', 'SAVE', 'atr_sl_hit', 'never')
+    ('ETH', 'liq-hunt+', 'btc30m-0.50%', 'pnl-0.08', 'SAVE', 'atr_sl_hit', 'never')
+    ('FARTCOIN', 'pump-chain+', 'btc30m-0.32%', 'pnl+0.08', 'FK', 'atr_trail_hit', 'ARMED')
+    ('SOL', 'jup_yolo_mirrored', 'btc30m-0.24%', 'pnl+0.07', 'FK', 'profit-monster-trail', 'ARMED')
+    ('BTC', 'jup_yolo_mirrored', 'btc30m-0.18%', 'pnl+0.05', 'FK', 'profit-monster-trail', 'ARMED')
+    ... +12 more
+
+=== 14d BTC30m < -0.3% ===
+  blocked=16 (winners_FK=6, losers_saved=10)  winners_in_cohort=103
+  NET if blocked = $+0.89 | fk_pct_of_winners=5.8%
+  halves: early $+0.77 / late $+0.12
+  BARS: FAIL (net>0=True, fk<20=True, n>=20=False, same-sign=True)
+    ('SOL', 'jup-liq+', 'btc30m-0.36%', 'pnl-0.22', 'SAVE', 'hard_sl', 'never')
+    ('CASHCAT', 'pump-chain+', 'btc30m-0.66%', 'pnl-0.20', 'SAVE', 'hard_max_loss', 'never')
+    ('SOL', 'jup_yolo_mirrored', 'btc30m-0.35%', 'pnl-0.17', 'SAVE', 'atr_sl_hit', 'never')
+    ('GRASS', 'pump-chain+', 'btc30m-0.33%', 'pnl-0.14', 'SAVE', 'atr_sl_hit', 'never')
+    ('SUSHI', 'ema300-breakthrough+', 'btc30m-0.34%', 'pnl-0.12', 'SAVE', 'atr_sl_hit', 'never')
+    ('ETH', 'liq-hunt+', 'btc30m-0.50%', 'pnl-0.08', 'SAVE', 'atr_sl_hit', 'never')
+    ('FARTCOIN', 'pump-chain+', 'btc30m-0.32%', 'pnl+0.08', 'FK', 'atr_trail_hit', 'ARMED')
+    ('CRV', 'pump-chain+', 'btc30m-0.42%', 'pnl-0.05', 'SAVE', 'hard_sl', 'never')
+    ('FOGO', 'pump-chain+', 'btc30m-0.44%', 'pnl-0.05', 'SAVE', 'trail_arm_timeout', 'ARMED')
+    ('DOGE', 'pump-chain+', 'btc30m-0.36%', 'pnl-0.04', 'SAVE', 'trail_arm_timeout', 'ARMED')
+    ... +6 more
+
+=== 14d BTC60m < -0.3% ===
+  blocked=20 (winners_FK=12, losers_saved=8)  winners_in_cohort=103
+  NET if blocked = $-0.14 | fk_pct_of_winners=11.7%
+  halves: early $+0.26 / late $-0.40
+  BARS: FAIL (net>0=False, fk<20=True, n>=20=True, same-sign=False)
+    ('SOL', 'jup_yolo_mirrored', 'btc60m-0.62%', 'pnl-0.17', 'SAVE', 'atr_sl_hit', 'never')
+    ('SOL', 'jup_yolo_mirrored', 'btc60m-0.82%', 'pnl-0.14', 'SAVE', 'atr_sl_hit', 'never')
+    ('AVAX', 'atr-trend+', 'btc60m-0.37%', 'pnl+0.12', 'FK', 'profit-monster-trail', 'ARMED')
+    ('AR', 'warrior-sr-confirm+', 'btc60m-0.74%', 'pnl-0.11', 'SAVE', 'hard_max_loss', 'never')
+    ('SOL', 'jup_yolo_mirrored', 'btc60m-0.33%', 'pnl+0.11', 'FK', 'profit-monster-trail', 'ARMED')
+    ('BTC', 'jup_yolo_mirrored', 'btc60m-0.79%', 'pnl-0.09', 'SAVE', 'atr_sl_hit', 'never')
+    ('XPL', 'btc-pump-rider+', 'btc60m-0.54%', 'pnl+0.08', 'FK', 'profit-monster-trail', 'ARMED')
+    ('PENGU', 'continuation+', 'btc60m-0.75%', 'pnl+0.07', 'FK', 'profit-monster-trail', 'ARMED')
+    ('SOL', 'jup_yolo_mirrored', 'btc60m-0.83%', 'pnl+0.07', 'FK', 'profit-monster-trail', 'ARMED')
+    ('SOL', 'jup_yolo_mirrored', 'btc60m-0.90%', 'pnl+0.07', 'FK', 'profit-monster-trail', 'ARMED')
+    ... +10 more
+
+SUMMARY (14d)
+  14d BTC15m < -0.15%: blocked=39 net=$+1.07 fk=17.5% bars=PASS
+  14d BTC15m < -0.25%: blocked=27 net=$+0.75 fk=13.6% bars=PASS
+  14d BTC30m < -0.15%: blocked=22 net=$+0.83 fk=9.7% bars=PASS
+  14d BTC30m < -0.3%: blocked=16 net=$+0.89 fk=5.8% bars=FAIL
+  14d BTC60m < -0.3%: blocked=20 net=$-0.14 fk=11.7% bars=FAIL
+
+=== 30d OOS BTC15m < -0.15% ===
+  blocked=77 (winners_FK=44, losers_saved=33)  winners_in_cohort=266
+  NET if blocked = $+0.21 | fk_pct_of_winners=16.5%
+  halves: early $-0.93 / late $+1.14
+  BARS: FAIL (net>0=True, fk<20=True, n>=20=True, same-sign=False)
+    ('STABLE', 'atr-trend+', 'btc15m-0.17%', 'pnl+0.31', 'FK', 'hard_tp', 'never')
+    ('BABY', 'atr-trend+', 'btc15m-0.52%', 'pnl-0.25', 'SAVE', 'atr_sl_hit', 'never')
+    ('PURR', 'r2v2-long3', 'btc15m-0.23%', 'pnl-0.22', 'SAVE', 'atr_sl_hit', 'never')
+    ('SOL', 'jup-liq+', 'btc15m-0.35%', 'pnl-0.22', 'SAVE', 'hard_sl', 'never')
+    ('FOGO', 'pump-chain+', 'btc15m-1.17%', 'pnl+0.20', 'FK', 'atr_trail_hit', 'ARMED')
+    ('CASHCAT', 'pump-chain+', 'btc15m-0.58%', 'pnl-0.20', 'SAVE', 'hard_max_loss', 'never')
+    ('INJ', 'pump-chain+', 'btc15m-0.20%', 'pnl+0.18', 'FK', 'atr_trail_hit', 'ARMED')
+    ('XPL', 'atr-trend+', 'btc15m-0.37%', 'pnl-0.17', 'SAVE', 'hard_max_loss', 'never')
+    ('POPCAT', 'atr-trend+', 'btc15m-0.21%', 'pnl+0.15', 'FK', 'profit-monster-trail', 'ARMED')
+    ('BTC', 'jup_yolo_mirrored', 'btc15m-0.17%', 'pnl-0.15', 'SAVE', 'atr_sl_hit', 'never')
+    ... +67 more
+

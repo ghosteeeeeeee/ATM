@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-19T00:59:00Z",
+  "updated": "2026-12-19T16:45:00Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -4957,6 +4957,25 @@
           "shorts - multiple touches then break 2026-11-10 (trail rides shorts +8.32%)"
         ]
       }
+    },
+    {
+      "id": "amplify-unc-fam-tat-decision",
+      "stream": "uncovered-family LONG trail-arm-timeout — families with NO TAT coverage today (btc-pump-rider+, atr-trend+, continuum*, continuation+, r2v2-long3, liq-hunt+, ema300-breakthrough+, hh-hl+, warrior-sr-confirm+)",
+      "kind": "amplify",
+      "proposal_type": "(a) exit-side param counterfactual on the proven signal-family-scoped TAT mechanism (bb-squeeze@60 / pump-chain@45 / bb-bounce@55 varC / ai-trader+@55 varC are live; jup@90 + vb@45 shadow)",
+      "status": "open",
+      "created": "2026-12-19T16:45:00Z",
+      "created_by": "brain_auditor #404 AMPLIFY emit",
+      "deadline": "2026-12-26T00:00:00Z",
+      "owner": "brain_auditor weekly AMPLIFY",
+      "evidence": "analysis/tat_unc_fam_detail_2026-12-19.py (--selfcheck PASS, .out committed) + analysis/tat_uncovered_fam_long_oos_2026-12-19.py. Cohort = 30d LONG closed trades whose signal contains NONE of bb-squeeze/pump-chain/bb-bounce/ai-trader/jup_yolo/volume-buildup (i.e. no existing TAT), n=206. T60-varC (fire only when live_pnl<0 at age>=60m, mirrors the ENFORCED bb-bounce/ai-trader+ variant-C): 30d FIRED=29 net +$1.57 fk 9/119=7.6% halves +1.36/+0.21 = 30d BARS PASS. T75-base 30d FIRED=37 net +$1.11 fk 14.3% halves +0.77/+0.34 PASS. T90-base 30d +$0.89 fk 7.6% PASS but BELOW the +$1.00 materiality bar. T60-base FAIL (fk 20.2%). T45-base FAIL (fk 27.7%). BUT the OOS legs FAIL: T60-varC 7d +$0.11 (halves +0.16/-0.06 FLIP, n=10) and 14d +$0.21 (n=14 <20); T75-base 7d +$0.23 halves FLIP, 14d halves FLIP (-0.02/+0.35). CONFounder: warrior-sr-confirm+ (KILLED 2026-12-14) contributes +$0.62 of the +$1.57 = 39% of the 30d edge comes from a signal that no longer fires; leave-warrior-out 30d net = +$0.95 (below +$1.00 materiality). Half-skew: T60-varC early half +$1.36 vs late half +$0.21 = the edge sits in days 15-30, not the recent 14d. Units guard: pnl_usdt vs pnl_usdt throughout (never leveraged pnl_pct, #193).",
+      "threshold": "AT DEADLINE 12-26, re-run analysis/tat_unc_fam_detail_2026-12-19.py on a fresh window. SHIP-TO-SHADOW (build one constant + one position_manager branch, bug_hunter reviewed, LOG-ONLY) only if ALL: (i) 14d leg reaches n>=20 FIRED AND net>0 AND split-halves same-sign; (ii) 7d leg net>0 AND same-sign; (iii) 30d leave-warrior-out net >= +$1.00; (iv) fk% of cohort winners <20 at all three windows. Enforce (flip shadow->live) only after >=14d of forward shadow with 0 trail-winner blocks, per automatic-implementation. Else CLOSE NO-SHIP.",
+      "measurement": "python3 analysis/tat_unc_fam_detail_2026-12-19.py (selfcheck PASS); candles_1m walk for live_pnl at age T; PG trades for realized outcome; units pnl_usdt",
+      "default_action": "NO SHIP (status quo) — no code this run; the entry is the pre-registration",
+      "risk": "low (zero behavior today; the 7d/14d OOS failures are the reason this is a decision entry, not an enforce proposal)",
+      "not_a_duplicate_of": "MFE_CUT_SHADOW_ENABLED (KILLED 2026-11-14, universal time+pnl cut, net-cost $9.90/30d — different, universal scope) | analysis/tat_rider_candle_oos_2026-12-18 (rider-only, all variants FAIL fires n<20) | analysis/tat_jup_vb_candle_oos_2026-12-19 (jup/vb families ARE covered, excluded from this cohort) | amplify-structure-flip-early-exit (structure-flip exit, not time-based TAT) | be-arm-peak-structural-read (arm-peak read)",
+      "prior_art": "constants hermes_constants.py:2186-2191 'Signal-scoped trail-arm-timeout (pump-chain, bb-squeeze pattern) remains the proven mechanism — universal time+unrealized-pnl cut does not work'; session-brain query 'have we tried a universal trail arm timeout for all longs' -> hits are ai-trader engineering notes [ai-trader btc live trades 2026-11-23], no shipped universal cut to re-propose; this entry is deliberately FAMILY-SET-scoped (the uncovered remainder), not universal",
+      "amplify_mandate_note": "Formal weekly AMPLIFY is due Mon 2026-12-21 (queued). This emit satisfies the per-run >=1 proposal bar. WHY-NOT on cells: all 6 n>=10 net>0 30d winner cells are claimed or measured NO-SHIP (rider EXTREME LONG=validated+clonehunt 12-24; jup NORMAL LONG=remeasure 12-23; bb-squeeze HIGH LONG=clonehunt 12-25; atr-trend- HIGH/NORMAL SHORT=prior NO-SHIP; atr-trend+ NORMAL LONG=NO-SHIP twice at $0.0185/trade); the only n>=5 early cell (ai-trader-auto EXTREME SHORT 8T +0.56) is claimed 12-24. Flip-KPI: 0 new shadow->live conversions this run — every candidate failed its OOS leg (see audit_recommendations.json)."
     }
   ],
   "updated_at": "2026-12-18T04:45:00Z",

@@ -1,0 +1,37 @@
+=== block z=high ===
+  7d: blocked=8 net=$+0.33 fk=3/42=7.1% halves $+0.37/$-0.04 -> FAIL
+  14d: blocked=43 net=$+1.80 fk=17/93=18.3% halves $+1.29/$+0.51 -> PASS
+  30d: blocked=81 net=$+2.44 fk=33/200=16.5% halves $+0.64/$+1.80 -> PASS
+    FK list (30d):
+      ('ENA', 'pump-chain+', 'high', -0.27, 'atr_trail_hit', 'ARMED')
+      ('BIGTIME', 'pump-chain+', 'high', -0.27, 'hard_tp', 'never')
+      ('FOGO', 'pump-chain+', 'high', -0.2, 'atr_trail_hit', 'ARMED')
+      ('ME', 'btc-pump-rider+', 'high', -0.1, 'profit-monster-trail', 'ARMED')
+      ('AVAX', 'btc-pump-rider+', 'high', -0.09, 'profit-monster-trail', 'ARMED')
+      ('BABY', 'atr-trend+', 'high', -0.08, 'profit-monster-trail', 'ARMED')
+      ('FARTCOIN', 'pump-chain+', 'high', -0.08, 'atr_trail_hit', 'ARMED')
+      ('PUMP', 'btc-pump-rider+', 'high', -0.07, 'profit-monster-trail', 'ARMED')
+      ('SOL', 'jup_yolo_mirrored', 'high', -0.07, 'profit-monster-trail', 'ARMED')
+      ('PENDLE', 'bb-squeeze+', 'high', -0.06, 'profit-monster-trail', 'ARMED')
+      ('POLYX', 'btc-pump-rider+', 'high', -0.06, 'profit-monster-trail', 'ARMED')
+      ('BTC', 'jup_yolo_mirrored', 'high', -0.06, 'profit-monster-trail', 'ARMED')
+  ALL WINDOWS: FAIL
+
+=== block z=low ===
+  7d: blocked=12 net=$+0.58 fk=5/42=11.9% halves $+0.30/$+0.28 -> FAIL
+  14d: blocked=20 net=$+0.72 fk=9/93=9.7% halves $+0.15/$+0.57 -> PASS
+  30d: blocked=44 net=$+1.59 fk=23/200=11.5% halves $+0.92/$+0.67 -> PASS
+  ALL WINDOWS: FAIL
+
+=== block z=high+low ===
+  7d: blocked=20 net=$+0.91 fk=8/42=19.0% halves $+0.67/$+0.24 -> PASS
+  14d: blocked=63 net=$+2.52 fk=26/93=28.0% halves $+1.44/$+1.08 -> FAIL
+  30d: blocked=125 net=$+4.03 fk=56/200=28.0% halves $+1.56/$+2.47 -> FAIL
+  ALL WINDOWS: FAIL
+
+=== block z=neutral ===
+  7d: blocked=40 net=$-0.18 fk=26/42=61.9% halves $-0.16/$-0.02 -> FAIL
+  14d: blocked=83 net=$-0.39 fk=51/93=54.8% halves $-0.10/$-0.29 -> FAIL
+  30d: blocked=161 net=$-0.89 fk=103/200=51.5% halves $-0.53/$-0.36 -> FAIL
+  ALL WINDOWS: FAIL
+

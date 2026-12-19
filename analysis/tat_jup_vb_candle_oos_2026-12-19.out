@@ -1,0 +1,130 @@
+30d jup/vb closed: 91
+
+=== jup-LONG-T45-base ===
+  cohort=60 closed_before_T=30 alive_at_T=30 no_candle=0
+  FIRED=26 (winners_FK=14, losers_saved=12)
+  NET if fired = $+0.12/30d | saves $+1.10 | costs $-0.99
+  fire_rate_of_alive=86.7%
+  fk_rate_of_fires=53.8%
+  fk_pct_of_cohort_winners=36.8% (14/38)
+  halves: early $-0.10 / late $+0.22
+  BARS: FAIL (net>0=True, fk<20=False, n>=20=True, same-sign=False)
+    ('BTC', 'T-0.15%', 'end_u+1.92%', 'usdt+0.21', 'cf-0.02', 'ben-0.23', 'FK', 'atr_tp_hit')
+    ('SOL', 'T-0.18%', 'end_u-0.19%', 'usdt-0.20', 'cf-0.04', 'ben+0.16', 'SAVE', 'hard_sl')
+    ('SOL', 'T-0.43%', 'end_u+0.36%', 'usdt+0.07', 'cf-0.09', 'ben-0.16', 'FK', 'profit-monster-trail')
+    ('SOL', 'T-0.02%', 'end_u-0.90%', 'usdt-0.15', 'cf-0.00', 'ben+0.15', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T+0.04%', 'end_u-0.75%', 'usdt-0.13', 'cf+0.01', 'ben+0.14', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T-0.03%', 'end_u-0.79%', 'usdt-0.14', 'cf-0.01', 'ben+0.13', 'SAVE', 'atr_sl_hit')
+    ('BTC', 'T+0.16%', 'end_u-0.78%', 'usdt-0.09', 'cf+0.02', 'ben+0.11', 'SAVE', 'atr_sl_hit')
+    ('BTC', 'T-0.46%', 'end_u+0.43%', 'usdt+0.06', 'cf-0.05', 'ben-0.11', 'FK', 'profit-monster-trail')
+    ... +18 more
+
+=== jup-LONG-T60-base ===
+  cohort=60 closed_before_T=36 alive_at_T=24 no_candle=0
+  FIRED=19 (winners_FK=8, losers_saved=11)
+  NET if fired = $+0.29/30d | saves $+1.02 | costs $-0.73
+  fire_rate_of_alive=79.2%
+  fk_rate_of_fires=42.1%
+  fk_pct_of_cohort_winners=21.1% (8/38)
+  halves: early $+0.03 / late $+0.25
+  BARS: FAIL (net>0=True, fk<20=False, n>=20=False, same-sign=True)
+    ('SOL', 'T-0.46%', 'end_u+0.60%', 'usdt+0.14', 'cf-0.09', 'ben-0.23', 'FK', 'profit-monster-trail')
+    ('SOL', 'T-0.15%', 'end_u-0.19%', 'usdt-0.20', 'cf-0.03', 'ben+0.17', 'SAVE', 'hard_sl')
+    ('SOL', 'T+0.06%', 'end_u-0.81%', 'usdt-0.15', 'cf+0.01', 'ben+0.16', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T-0.06%', 'end_u-0.90%', 'usdt-0.15', 'cf-0.01', 'ben+0.14', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T-0.22%', 'end_u+0.36%', 'usdt+0.07', 'cf-0.04', 'ben-0.11', 'FK', 'profit-monster-trail')
+    ('SOL', 'T-0.16%', 'end_u-0.79%', 'usdt-0.14', 'cf-0.03', 'ben+0.11', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T-0.33%', 'end_u-0.88%', 'usdt-0.17', 'cf-0.07', 'ben+0.10', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T-0.17%', 'end_u-0.75%', 'usdt-0.13', 'cf-0.03', 'ben+0.10', 'SAVE', 'atr_sl_hit')
+    ... +11 more
+
+=== jup-LONG-T90-base ===
+  cohort=60 closed_before_T=44 alive_at_T=16 no_candle=0
+  FIRED=15 (winners_FK=7, losers_saved=8)
+  NET if fired = $+0.39/30d | saves $+0.73 | costs $-0.34
+  fire_rate_of_alive=93.8%
+  fk_rate_of_fires=46.7%
+  fk_pct_of_cohort_winners=18.4% (7/38)
+  halves: early $+0.09 / late $+0.29
+  BARS: FAIL (net>0=True, fk<20=True, n>=20=False, same-sign=True)
+    ('SOL', 'T+0.08%', 'end_u-0.90%', 'usdt-0.15', 'cf+0.02', 'ben+0.17', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T-0.18%', 'end_u-0.19%', 'usdt-0.20', 'cf-0.04', 'ben+0.16', 'SAVE', 'hard_sl')
+    ('SOL', 'T-0.25%', 'end_u+0.36%', 'usdt+0.07', 'cf-0.05', 'ben-0.12', 'FK', 'profit-monster-trail')
+    ('SOL', 'T-0.18%', 'end_u-0.81%', 'usdt-0.15', 'cf-0.04', 'ben+0.11', 'SAVE', 'atr_sl_hit')
+    ('BTC', 'T-0.47%', 'end_u+0.43%', 'usdt+0.06', 'cf-0.05', 'ben-0.11', 'FK', 'profit-monster-trail')
+    ('SOL', 'T-0.22%', 'end_u-0.75%', 'usdt-0.13', 'cf-0.04', 'ben+0.09', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T-0.37%', 'end_u-0.79%', 'usdt-0.14', 'cf-0.07', 'ben+0.07', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T+0.15%', 'end_u+0.43%', 'usdt+0.10', 'cf+0.03', 'ben-0.07', 'FK', 'profit-monster-trail')
+    ... +7 more
+
+=== jup-LONG-T60-varC ===
+  cohort=60 closed_before_T=36 alive_at_T=24 no_candle=0
+  FIRED=17 (winners_FK=7, losers_saved=10)
+  NET if fired = $+0.18/30d | saves $+0.86 | costs $-0.68
+  fire_rate_of_alive=70.8%
+  fk_rate_of_fires=41.2%
+  fk_pct_of_cohort_winners=18.4% (7/38)
+  halves: early $+0.09 / late $+0.09
+  BARS: FAIL (net>0=True, fk<20=True, n>=20=False, same-sign=True)
+    ('SOL', 'T-0.46%', 'end_u+0.60%', 'usdt+0.14', 'cf-0.09', 'ben-0.23', 'FK', 'profit-monster-trail')
+    ('SOL', 'T-0.15%', 'end_u-0.19%', 'usdt-0.20', 'cf-0.03', 'ben+0.17', 'SAVE', 'hard_sl')
+    ('SOL', 'T-0.06%', 'end_u-0.90%', 'usdt-0.15', 'cf-0.01', 'ben+0.14', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T-0.22%', 'end_u+0.36%', 'usdt+0.07', 'cf-0.04', 'ben-0.11', 'FK', 'profit-monster-trail')
+    ('SOL', 'T-0.16%', 'end_u-0.79%', 'usdt-0.14', 'cf-0.03', 'ben+0.11', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T-0.33%', 'end_u-0.88%', 'usdt-0.17', 'cf-0.07', 'ben+0.10', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T-0.17%', 'end_u-0.75%', 'usdt-0.13', 'cf-0.03', 'ben+0.10', 'SAVE', 'atr_sl_hit')
+    ('BTC', 'T-0.00%', 'end_u-0.97%', 'usdt-0.10', 'cf-0.00', 'ben+0.10', 'SAVE', 'atr_sl_hit')
+    ... +9 more
+
+=== jup-LONG-T90-varC ===
+  cohort=60 closed_before_T=44 alive_at_T=16 no_candle=0
+  FIRED=10 (winners_FK=4, losers_saved=6)
+  NET if fired = $+0.21/30d | saves $+0.54 | costs $-0.33
+  fire_rate_of_alive=62.5%
+  fk_rate_of_fires=40.0%
+  fk_pct_of_cohort_winners=10.5% (4/38)
+  halves: early $-0.00 / late $+0.21
+  BARS: FAIL (net>0=True, fk<20=True, n>=20=False, same-sign=False)
+    ('SOL', 'T-0.18%', 'end_u-0.19%', 'usdt-0.20', 'cf-0.04', 'ben+0.16', 'SAVE', 'hard_sl')
+    ('SOL', 'T-0.25%', 'end_u+0.36%', 'usdt+0.07', 'cf-0.05', 'ben-0.12', 'FK', 'profit-monster-trail')
+    ('SOL', 'T-0.18%', 'end_u-0.81%', 'usdt-0.15', 'cf-0.04', 'ben+0.11', 'SAVE', 'atr_sl_hit')
+    ('BTC', 'T-0.47%', 'end_u+0.43%', 'usdt+0.06', 'cf-0.05', 'ben-0.11', 'FK', 'profit-monster-trail')
+    ('SOL', 'T-0.22%', 'end_u-0.75%', 'usdt-0.13', 'cf-0.04', 'ben+0.09', 'SAVE', 'atr_sl_hit')
+    ('SOL', 'T-0.37%', 'end_u-0.79%', 'usdt-0.14', 'cf-0.07', 'ben+0.07', 'SAVE', 'atr_sl_hit')
+    ('BTC', 'T-0.31%', 'end_u-0.97%', 'usdt-0.10', 'cf-0.03', 'ben+0.07', 'SAVE', 'atr_sl_hit')
+    ('BTC', 'T-0.06%', 'end_u+0.43%', 'usdt+0.05', 'cf-0.01', 'ben-0.06', 'FK', 'profit-monster-trail')
+    ... +2 more
+
+=== vb-LONG-T45-base ===
+  cohort=0 closed_before_T=0 alive_at_T=0 no_candle=0
+  FIRED=0 (winners_FK=0, losers_saved=0)
+  NET if fired = $+0.00/30d | saves $+0.00 | costs $+0.00
+  fk_pct_of_cohort_winners=0.0% (0/0)
+  halves: early $+0.00 / late $+0.00
+  BARS: FAIL (net>0=False, fk<20=True, n>=20=False, same-sign=True)
+
+=== vb-LONG-T60-base ===
+  cohort=0 closed_before_T=0 alive_at_T=0 no_candle=0
+  FIRED=0 (winners_FK=0, losers_saved=0)
+  NET if fired = $+0.00/30d | saves $+0.00 | costs $+0.00
+  fk_pct_of_cohort_winners=0.0% (0/0)
+  halves: early $+0.00 / late $+0.00
+  BARS: FAIL (net>0=False, fk<20=True, n>=20=False, same-sign=True)
+
+=== vb-LONG-T45-varC ===
+  cohort=0 closed_before_T=0 alive_at_T=0 no_candle=0
+  FIRED=0 (winners_FK=0, losers_saved=0)
+  NET if fired = $+0.00/30d | saves $+0.00 | costs $+0.00
+  fk_pct_of_cohort_winners=0.0% (0/0)
+  halves: early $+0.00 / late $+0.00
+  BARS: FAIL (net>0=False, fk<20=True, n>=20=False, same-sign=True)
+
+SUMMARY
+  jup-LONG-T45-base: net $+0.12 fired=26 fk=14 (36.8%) bars=FAIL
+  jup-LONG-T60-base: net $+0.29 fired=19 fk=8 (21.1%) bars=FAIL
+  jup-LONG-T90-base: net $+0.39 fired=15 fk=7 (18.4%) bars=FAIL
+  jup-LONG-T60-varC: net $+0.18 fired=17 fk=7 (18.4%) bars=FAIL
+  jup-LONG-T90-varC: net $+0.21 fired=10 fk=4 (10.5%) bars=FAIL
+  vb-LONG-T45-base: net $+0.00 fired=0 fk=0 (0.0%) bars=FAIL
+  vb-LONG-T60-base: net $+0.00 fired=0 fk=0 (0.0%) bars=FAIL
+  vb-LONG-T45-varC: net $+0.00 fired=0 fk=0 (0.0%) bars=FAIL

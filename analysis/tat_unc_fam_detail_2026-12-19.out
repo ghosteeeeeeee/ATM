@@ -1,0 +1,24 @@
+=== T60 varC ===
+  7d: fired=10 net=$+0.11 fk=4/24=16.7% halves $+0.16/$-0.06 -> FAIL
+  14d: fired=14 net=$+0.21 fk=5/56=8.9% halves $+0.11/$+0.11 -> FAIL
+  30d: fired=29 net=$+1.57 fk=9/119=7.6% halves $+1.36/$+0.21 -> PASS
+   per-signal: {'btc-pump-rider+': (7, -0.16), 'r2v2-long3': (1, -0.07), 'continuum-trend+': (1, 0.05), 'continuum-osc+': (1, 0.06), 'continuation+': (1, 0.07), 'liq-hunt+': (1, 0.08), 'hh-hl+': (1, 0.08), 'ema300-breakthrough+': (1, 0.11), 'atr-trend+': (9, 0.22), 'continuum+': (1, 0.5), 'warrior-sr-confirm+': (5, 0.62)}
+   LOO: {'btc-pump-rider+': 1.73, 'warrior-sr-confirm+': 0.95, 'liq-hunt+': 1.49, 'continuum-osc+': 1.51, 'atr-trend+': 1.35, 'continuum+': 1.07, 'ema300-breakthrough+': 1.46, 'hh-hl+': 1.49, 'continuation+': 1.5, 'continuum-trend+': 1.52, 'r2v2-long3': 1.64}
+   FK: [('FIL', 'btc-pump-rider+', -0.12, 'profit-monster-trail', 'ARMED'), ('STABLE', 'atr-trend+', -0.09, 'profit-monster-trail', 'ARMED'), ('KAS', 'btc-pump-rider+', -0.08, 'profit-monster-trail', 'ARMED'), ('XPL', 'r2v2-long3', -0.07, 'profit-monster-trail', 'ARMED'), ('ZEN', 'warrior-sr-confirm+', -0.06, 'profit-monster-trail', 'ARMED'), ('CRV', 'btc-pump-rider+', -0.06, 'profit-monster-trail', 'ARMED'), ('POL', 'btc-pump-rider+', -0.04, 'profit-monster-trail', 'ARMED'), ('SPX', 'warrior-sr-confirm+', -0.03, 'profit-monster-trail', 'ARMED')]
+
+=== T75 base ===
+  7d: fired=11 net=$+0.23 fk=5/24=20.8% halves $+0.25/$-0.02 -> FAIL
+  14d: fired=21 net=$+0.34 fk=10/56=17.9% halves $-0.02/$+0.35 -> FAIL
+  30d: fired=37 net=$+1.11 fk=17/119=14.3% halves $+0.77/$+0.34 -> PASS
+   per-signal: {'r2v2-long3': (1, -0.01), 'atr-trend+': (12, 0.01), 'warrior-sr-confirm+': (3, 0.04), 'btc-pump-rider+': (13, 0.04), 'liq-hunt+': (1, 0.05), 'continuum-trend+': (1, 0.06), 'ema300-breakthrough+': (1, 0.08), 'hh-hl+': (1, 0.1), 'continuum-osc+': (3, 0.24), 'continuum+': (1, 0.51)}
+   LOO: {'btc-pump-rider+': 1.07, 'warrior-sr-confirm+': 1.07, 'liq-hunt+': 1.06, 'continuum-osc+': 0.87, 'atr-trend+': 1.1, 'continuum+': 0.6, 'ema300-breakthrough+': 1.03, 'hh-hl+': 1.01, 'continuum-trend+': 1.05, 'r2v2-long3': 1.12}
+   FK: [('AVAX', 'atr-trend+', -0.11, 'profit-monster-trail', 'ARMED'), ('CAKE', 'btc-pump-rider+', -0.09, 'profit-monster-trail', 'ARMED'), ('POLYX', 'btc-pump-rider+', -0.08, 'profit-monster-trail', 'ARMED'), ('STABLE', 'atr-trend+', -0.08, 'profit-monster-trail', 'ARMED'), ('KAS', 'btc-pump-rider+', -0.07, 'profit-monster-trail', 'ARMED'), ('ZEN', 'warrior-sr-confirm+', -0.03, 'profit-monster-trail', 'ARMED'), ('CRV', 'btc-pump-rider+', -0.03, 'profit-monster-trail', 'ARMED'), ('POL', 'btc-pump-rider+', -0.03, 'profit-monster-trail', 'ARMED')]
+
+=== T60 base ===
+  7d: fired=15 net=$-0.00 fk=8/24=33.3% halves $+0.20/$-0.20 -> FAIL
+  14d: fired=26 net=$+0.18 fk=14/56=25.0% halves $-0.00/$+0.18 -> FAIL
+  30d: fired=50 net=$+1.55 fk=24/119=20.2% halves $+1.37/$+0.18 -> FAIL
+   per-signal: {'r2v2-long3': (2, -0.11), 'btc-pump-rider+': (17, -0.08), 'continuation+': (2, -0.02), 'continuum-trend+': (2, 0.04), 'liq-hunt+': (1, 0.08), 'hh-hl+': (1, 0.08), 'ema300-breakthrough+': (1, 0.11), 'atr-trend+': (15, 0.15), 'continuum-osc+': (3, 0.19), 'continuum+': (1, 0.5), 'warrior-sr-confirm+': (5, 0.62)}
+   LOO: {'btc-pump-rider+': 1.63, 'warrior-sr-confirm+': 0.93, 'liq-hunt+': 1.47, 'continuum-osc+': 1.36, 'continuation+': 1.57, 'atr-trend+': 1.4, 'continuum+': 1.05, 'ema300-breakthrough+': 1.44, 'hh-hl+': 1.47, 'continuum-trend+': 1.51, 'r2v2-long3': 1.66}
+   FK: [('FIL', 'btc-pump-rider+', -0.12, 'profit-monster-trail', 'ARMED'), ('AVAX', 'atr-trend+', -0.11, 'profit-monster-trail', 'ARMED'), ('DOGE', 'continuation+', -0.09, 'profit-monster-trail', 'ARMED'), ('STABLE', 'atr-trend+', -0.09, 'profit-monster-trail', 'ARMED'), ('CAKE', 'btc-pump-rider+', -0.08, 'profit-monster-trail', 'ARMED'), ('KAS', 'btc-pump-rider+', -0.08, 'profit-monster-trail', 'ARMED'), ('ME', 'btc-pump-rider+', -0.08, 'profit-monster-trail', 'ARMED'), ('XPL', 'r2v2-long3', -0.07, 'profit-monster-trail', 'ARMED')]
+

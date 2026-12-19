@@ -6597,5 +6597,16 @@
     "after": "refutation recorded with PG evidence + prior-art citations",
     "rationale": "prevents future runs re-investigating a direction-scoped non-bug; routes the real giveback to the CEO profit-lock study",
     "impact": "no behavior change"
+  },
+  {
+    "timestamp": "2026-12-19T16:50:00Z",
+    "agent": "brain_auditor",
+    "type": "meta",
+    "change": "Audit #404: registered disposition amplify-unc-fam-tat-decision (kind=amplify, type (a), due 2026-12-26, default NO SHIP) — uncovered-family LONG TAT 30d bars PASS (+$1.57/fired29/fk7.6%) but 7d+14d OOS legs fail (halves flip, n=14<20) and warrior-sr-confirm+ (killed 12-14) carries 39% of the edge. ZERO trading-constant changes: 5/5 measured candidates rejected (jup/vb TAT fired<20; CAP050 net+$0.06 halves-flip; BTC-rollover guard 30d sign-flip; universal LONG TAT 7d negative + contradicts MFE-CUT verdict; z=high/low LONG block = prior art eval-long-z-midband-1-2 NO-SHIP + 14d p=0.0547>=0.05).",
+    "file": "data/shadow_disposition.json",
+    "before": "21 open/closed entries, updated 2026-12-19T00:59:00Z",
+    "after": "22 entries, amplify-unc-fam-tat-decision added, updated 2026-12-19T16:45:00Z",
+    "rationale": "AMPLIFY per-run >=1 proposal mandate; all n>=10 30d winner cells already claimed or measured NO-SHIP",
+    "impact": "zero trading behavior; pre-registers a 12-26 decision with explicit SHIP-TO-SHADOW bars"
   }
 ]

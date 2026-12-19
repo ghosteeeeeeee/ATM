@@ -14690,5 +14690,35 @@
     "category": "exit ownership",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-19T16:50:00Z",
+    "idea": "Stop measuring exit-side fixes on a 30d window alone — pre-register a 7d-leg veto. This run killed 3 candidates that all passed 30d bars and all failed 7d or 14d (rollover guard, universal TAT, uncovered-family TAT).",
+    "rationale": "Every one of the three had a positive, same-sign 30d print and a negative/flipped recent window. The 30d window is dominated by days 15-30; the recent half carries almost none of the edge. This is the same failure mode as the 2026-10-08 four-failed-analysis pattern, one layer earlier.",
+    "expected_impact": "Prevents shipping 3 decaying edges that would each have looked ship-grade on the standard bar alone.",
+    "category": "process / verification",
+    "status": "suggested",
+    "risk": "low",
+    "run": 404
+  },
+  {
+    "date": "2026-12-19T16:50:00Z",
+    "idea": "Tag ARM-GAP / TAT log lines with `bypass=no_profit_layer` so `trailing_activated=FALSE` splits trail-never-managed from trail-failed-to-arm (carried from #403 creative #1 — still open, log-only).",
+    "rationale": "#403 showed the watchdog's #1 steer was a composition artifact caused by that conflation; the same conflation makes every never-armed cohort number I report this run ambiguous for bypass-class signals (pump-chain, ai-trader).",
+    "expected_impact": "Zero behavior; makes the never-armed bleed decomposition auditable per family.",
+    "category": "observability",
+    "status": "suggested (carried from #403)",
+    "risk": "low",
+    "run": 404
+  },
+  {
+    "date": "2026-12-19T16:50:00Z",
+    "idea": "Give btc-pump-rider+ / atr-trend+ / jup_yolo_mirrored a BTC-rollover READ-ONLY log line (not a gate) at signal time: `btc_15m_chg`, `btc_off_30m_high`.",
+    "rationale": "The 24h autopsy's strongest wrong-side read is 'entered after BTC already rolled over' (SEI/XPL -0.7% off the 22:00 top). The guard built on that read fails OOS as a block, but the FEATURE has never been logged at signal time for these three families — so we cannot test any BTC-state condition on them without it.",
+    "expected_impact": "Log-only; unblocks future rider/jup BTC-state counterfactuals instead of re-deriving from candles each run.",
+    "category": "entry sniper / observability",
+    "status": "suggested",
+    "risk": "low",
+    "run": 404
   }
 ]

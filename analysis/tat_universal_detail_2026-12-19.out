@@ -1,0 +1,78 @@
+7d T60: fired=30 net=$-0.20 fk=12/42=28.6%
+7d T75: fired=21 net=$-0.05 fk=8/42=19.0%
+7d T90: fired=18 net=$-0.21 fk=7/42=16.7%
+
+14d T60: fired=47 net=$+0.09 fk=19/93=20.4%
+14d T75: fired=35 net=$+0.21 fk=14/93=15.1%
+14d T90: fired=28 net=$+0.15 fk=9/93=9.7%
+
+30d T60: fired=91 net=$+2.06 fk=33/200=16.5%
+  per-signal (fired, net):
+    ai-trader-auto: n=6 net=$-0.27
+    r2v2-long3: n=2 net=$-0.11
+    btc-pump-rider+: n=17 net=$-0.08
+    continuation+: n=2 net=$-0.02
+    continuum-trend+: n=2 net=$+0.04
+    liq-hunt+: n=1 net=$+0.08
+    hh-hl+: n=1 net=$+0.08
+    ema300-breakthrough+: n=1 net=$+0.11
+    atr-trend+: n=15 net=$+0.15
+    continuum-osc+: n=4 net=$+0.17
+    ai-trader-pending: n=4 net=$+0.23
+    bb-squeeze+: n=12 net=$+0.27
+    jup_yolo_mirrored: n=18 net=$+0.31
+    continuum+: n=1 net=$+0.50
+    warrior-sr-confirm+: n=5 net=$+0.62
+  FK list:
+    ('SOL', 'jup_yolo_mirrored', -0.23, 'profit-monster-trail', 0.6, 'ARMED')
+    ('FIL', 'btc-pump-rider+', -0.12, 'profit-monster-trail', 0.94, 'ARMED')
+    ('SOL', 'jup_yolo_mirrored', -0.11, 'profit-monster-trail', 0.36, 'ARMED')
+    ('AVAX', 'atr-trend+', -0.11, 'profit-monster-trail', 1.1, 'ARMED')
+    ('BTC', 'jup_yolo_mirrored', -0.1, 'profit-monster-trail', 0.43, 'ARMED')
+    ('DOGE', 'continuation+', -0.09, 'profit-monster-trail', 0.92, 'ARMED')
+    ('STABLE', 'atr-trend+', -0.09, 'profit-monster-trail', 0.05, 'ARMED')
+    ('BTC', 'jup_yolo_mirrored', -0.08, 'profit-monster-trail', 0.43, 'ARMED')
+    ('CAKE', 'btc-pump-rider+', -0.08, 'profit-monster-trail', 0.59, 'ARMED')
+    ('KAS', 'btc-pump-rider+', -0.08, 'profit-monster-trail', 0.25, 'ARMED')
+    ('ME', 'btc-pump-rider+', -0.08, 'profit-monster-trail', 0.83, 'ARMED')
+    ('SOL', 'jup_yolo_mirrored', -0.07, 'profit-monster-trail', 0.12, 'ARMED')
+    ('XPL', 'r2v2-long3', -0.07, 'profit-monster-trail', 0.04, 'ARMED')
+    ('ZEN', 'warrior-sr-confirm+', -0.06, 'profit-monster-trail', 0.56, 'ARMED')
+    ('CRV', 'btc-pump-rider+', -0.06, 'profit-monster-trail', 0.31, 'ARMED')
+    ('SOL', 'jup_yolo_mirrored', -0.06, 'profit-monster-trail', 0.14, 'ARMED')
+    ('POLYX', 'btc-pump-rider+', -0.05, 'profit-monster-trail', 0.43, 'ARMED')
+    ('SOL', 'jup_yolo_mirrored', -0.05, 'profit-monster-trail', 0.43, 'ARMED')
+    ('ZEN', 'r2v2-long3', -0.05, 'profit-monster-trail', 0.54, 'ARMED')
+    ('PENGU', 'btc-pump-rider+', -0.04, 'profit-monster-trail', 0.35, 'ARMED')
+    ('POL', 'btc-pump-rider+', -0.04, 'profit-monster-trail', 0.16, 'ARMED')
+    ('SPX', 'warrior-sr-confirm+', -0.03, 'profit-monster-trail', 0.04, 'ARMED')
+    ('CFX', 'atr-trend+', -0.03, 'profit-monster-trail', 0.36, 'ARMED')
+    ('CFX', 'atr-trend+', -0.03, 'profit-monster-trail', 0.06, 'ARMED')
+    ('NEAR', 'bb-squeeze+', 0.02, 'trail_arm_timeout', 0.12, 'ARMED')
+    ('FIL', 'btc-pump-rider+', 0.02, 'profit-monster-trail', 0.03, 'ARMED')
+    ('BTC', 'continuum-osc+', -0.02, 'mfe_exit', 0.23, 'never')
+    ('RUNE', 'atr-trend+', -0.02, 'profit-monster-trail', 0.15, 'ARMED')
+    ('GMX', 'atr-trend+', -0.02, 'profit-monster-trail', 0.24, 'ARMED')
+    ('BTC', 'continuum-trend+', -0.02, 'profit-monster-trail', 0.39, 'ARMED')
+    ('INJ', 'btc-pump-rider+', -0.01, 'profit-monster-trail', 0.26, 'ARMED')
+    ('WLD', 'btc-pump-rider+', 0.0, 'profit-monster-trail', 0.24, 'ARMED')
+    ('CAKE', 'atr-trend+', -0.0, 'profit-monster-trail', 0.18, 'ARMED')
+  leave-one-out net:
+    without ai-trader-auto: $+2.33
+    without ai-trader-pending: $+1.83
+    without atr-trend+: $+1.91
+    without bb-squeeze+: $+1.79
+    without btc-pump-rider+: $+2.14
+    without continuation+: $+2.08
+    without continuum+: $+1.56
+    without continuum-osc+: $+1.89
+    without continuum-trend+: $+2.02
+    without ema300-breakthrough+: $+1.95
+    without hh-hl+: $+1.98
+    without jup_yolo_mirrored: $+1.75
+    without liq-hunt+: $+1.98
+    without r2v2-long3: $+2.17
+    without warrior-sr-confirm+: $+1.44
+30d T75: fired=61 net=$+1.13 fk=25/200=12.5%
+30d T90: fired=47 net=$+1.30 fk=16/200=8.0%
+

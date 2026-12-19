@@ -52104,3 +52104,36 @@ BY: auto_1hr
 - pg-netted-position-double-count deadline 12-16 PAST DUE
 
 BY: auto_1hr
+
+## [2026-12-19 18:48 UTC] Hourly Analysis
+
+**Trades:** 0 closed last hour, 0 open
+**PnL NET:** hour $0.00 | 24h NET +$0.15 (gross $0.29, fees $0.14, payoff 1.40, WR 53.8%, n=13)
+
+**Changes:**
+1. None — no config change this hour.
+
+**No Change Needed:**
+- **Boost:** NO NEW BOOST — no signal n>=5 clears bar (best ai-trader-auto 2T; rider 3T 33% net -0.20)
+- **Boost-revert:** rider post-pin (open>=12-17 13:55Z) n=8 75.0% net +$0.12 — limbs PASS (n<10 not evaluable); control other-LONG post-pin 19T 52.6% net -0.07 did not fall; 12-06 PHANTOM skipped
+- **SL behavior:** atr_sl_hit 3/13 = 23.1% < 40% → tpsl deployed, no alert
+- **Arm rate:** unarmed 6/13 = 46.2% < 70% → chop flag cleared 155th consecutive hour (report-only); unarmed WR 16.7% net -$0.48 vs armed 7T 85.7% net +$0.63
+- **0%-WR n>=3 watch:** EMPTY; guardian_orphan 0 markers
+- **Entry quality:** 24h winners avg pnl_pct 4.53 max 21.97 (n=7)
+- **Signal quality 24h net:** ai-trader-auto 2T 50% +$0.46; atr-trend+ 3T 67% $0.00; jup_yolo_mirrored 4T 75% -$0.06; btc-pump-rider+ 3T 33% -$0.20; pump-chain- 1T 0% -$0.05
+- **Streak/freq:** hourly 14 -0.12, 15 +0.01, 16-17 no closes → NOT 3 consecutive negative; freq 0/hr (bar 20); regime 48h HIGH 19T 63.2% +$0.20 / NORMAL 7T 28.6% -$0.18 / EXTREME 2T 50% -$0.10 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 70.7%/99/+4.66; bb-squeeze+ 90.6%/32/+0.66; atr-trend- 65.0%/40/+1.55; atr-trend+ 62.2%/37/+1.05 — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack (two-key); warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 75 : SHORT 19 = 3.9:1 — LONG net -$0.79, SHORT net -$1.01
+- **PG-NETTED:** signatures BTC 17426,17428 and BTC 17485,17475 both already in kanban → not re-reported (no new signatures)
+- **Storm:** no storm (window-min -0.95% / at-run +0.26%)
+
+**Open Questions:**
+- 24h net **+$0.15** (n=13, WR 53.8%, payoff 1.40) — flat vs 17:49, no new closes
+- rider post-pin n=8 <10 not evaluable; no revert, no re-boost
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- pg-netted-position-double-count deadline 12-16 PAST DUE
+
+BY: auto_1hr
