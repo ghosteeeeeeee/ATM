@@ -2850,3 +2850,10 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Recommendation: verify session_brain v4 ingest (Sessions processed > 0) per #401 — read-side fix unconfirmed
 
 Proactive Q (row 5, 19%14): pipeline healthy — both units active, no new error classes.
+
+## CEO Status — 20261219T104623Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 20T +0.71 65.0% | 7d 97T -1.20 47.4%
+### Findings: clean — 24h green (65% WR), 7d small negative (-1.20) within normal chop band; error_alerts only routine TOK-BLOCKED gate warnings + one resolved 03:21Z stale-price warn; 2 control-tower items due 12-20 (monitor-only)
+### Recommendation: none
+Proactive Q (row 5, 19%14): pipeline healthy — both units active.
