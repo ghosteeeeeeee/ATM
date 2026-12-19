@@ -4938,6 +4938,25 @@
       "prior_art": "[mid-band death band short gate exempt, 2026-12-08] no direct exempt proposal found — gate is parent-protected; [yolo dash, 2026-11-02] mfe-exit was tried and reverted (giveback exits micro-churn), do not conflate; no prior grind-breakout exempt walk found = no prior art.",
       "risk": "medium (touches a deliberate SHORT safety gate; walk is offline)",
       "units_guard": "pnl_usdt vs pnl_usdt; shadow net_pnl_pct is unleveraged price-move % — must reweight by amount_usdt before comparing to live pnl_usdt"
+    },
+    {
+      "id": "short-arm-gap-steer-refuted",
+      "kind": "eval",
+      "status": "done",
+      "created_by": "brain_auditor #403",
+      "created": "2026-12-19T12:40:00Z",
+      "desc": "Watchdog steer 'SHORT trail-arm gap / arm-condition direction asymmetry' REFUTED (decomposition, PG 14d, mfe>=0.40): unarmed counts are IDENTICAL by direction (LONG 9 / SHORT 9). Composition: pump-chain+ L4 / pump-chain- S4 (both PROFIT_MONSTER_BYPASS by design, rr_engine/pump-exit owns them), ai-trader L3/S2 (manual trail, CEO), jup L1/S2 + continuum L1/S1 (captured POSITIVE by mfe_exit/ugb_pt). Within PM-managed shorts: 3 armed + 3 mfe_exit-captured = 6/6 captured, 0 true givebacks. compute_live_pnl is direction-aware (pnl_utils.py:47) and identical in-family: pump-chain+ L 4 unarmed vs pump-chain- S 4 unarmed. Rate gap 90.5% vs 55.0% is a DENOMINATOR effect (short high-MFE book n=20 dominated by bypassed signals), not an arm bug. Steer remedy (short-scoped manual +0.40..0.60 lock) = wrong scope, DO NOT SHIP. Real owner: giveback is100% concentrated in PROFIT_MONSTER_BYPASS signals (14d high-MFE losers: pump-chain- -0.45 / pump-chain+ -0.26 / ai-trader -0.48, total -1.21) -> CEO owed item 'rr/pump-exit profit-lock study' (shadow pump-chain-v6- n=512 giveback +1.103). Re-open ONLY if a PM-managed signal's high-MFE short fails to arm (n>=5).",
+      "evidence": {
+        "pg_query": "trades 14d mfe_pct>=0.40 grouped by direction/trailing_activated + by split_part(signal,1)",
+        "armed_long": "86/95 = 90.5%",
+        "armed_short": "11/20 = 55.0%",
+        "unarmed_long": 9,
+        "unarmed_short": 9,
+        "prior_art": [
+          "signal analyst 2026-10-24 Five-Layer SHORT Lockout (signal-scoped, rr_engine grade F)",
+          "shorts - multiple touches then break 2026-11-10 (trail rides shorts +8.32%)"
+        ]
+      }
     }
   ],
   "updated_at": "2026-12-18T04:45:00Z",

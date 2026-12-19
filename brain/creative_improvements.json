@@ -14672,5 +14672,23 @@
     "status": "registered",
     "risk": "medium — touches a deliberate SHORT safety gate; walk is offline, live needs CEO sign-off",
     "bars": "n>=20 decided, net >= +$1.00/30d pnl_usdt, 7/14/30d same-sign, fk<20%, >=10 rows from last 14d (stale = close), SHORT-midband parent bars re-run"
+  },
+  {
+    "date": "2026-12-19T12:40:00Z",
+    "idea": "ARM-GAP log line should tag bypass-class trades (bypass=no_profit_layer) so trailing_activated=FALSE splits into two causes: trail-never-managed (PROFIT_MONSTER_BYPASS by design) vs trail-failed-to-arm (real bug). Today [ARM-GAP] conflates them and sent the watchdog into a direction-asymmetry wild goose chase.",
+    "rationale": "Run #403 decomposition: ALL 14d high-MFE givebacks live in bypass signals (pump-chain+/- and ai-trader, -1.21 total); 6/6 PM-managed high-MFE shorts were captured (3 pm_trail + 3 mfe_exit). The log line cannot tell these apart, so every reader infers an arm bug.",
+    "expected_impact": "Prevents recurring misrouted steers; one-line log prefix, zero behavior",
+    "category": "observability",
+    "status": "suggested",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-19T12:40:00Z",
+    "idea": "Push CEO owed item: rr/pump-exit PROFIT-LOCK STUDY (GO/NO-GO) — it is the correct owner of the giveback cohort the watchdog keeps flagging as a short-arm problem.",
+    "rationale": "shadow peak-buyers: pump-chain-v6- n=512 WR 38.7% MFE +1.085% giveback +1.103% (largest giveback cell in shadow); live 14d pump-chain family 5T -0.59 0% WR with 0/4 high-MFE shorts armed; exit config routes pump-chain- to rr_engine which never moved the SL into profit on GOAT +1.16% MFE (exit atr_sl_hit = loss-side SL).",
+    "expected_impact": "Adjudicates a -1.10% avg giveback on a 512-trade shadow cohort",
+    "category": "exit ownership",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

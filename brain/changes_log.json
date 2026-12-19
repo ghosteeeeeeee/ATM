@@ -6586,5 +6586,16 @@
     "after": "new open amplify entry with 7 pre-registered bars",
     "rationale": "Only large-n shadow cell with 90% WR is live-gated; walk decides if gates are refusing money",
     "impact": "0 behavior change until walk passes all bars + CEO sign-off"
+  },
+  {
+    "timestamp": "2026-12-19T12:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #403: disposition appended short-arm-gap-steer-refuted (status=done) — watchdog SHORT-arm-gap steer REFUTED by decomposition (unarmed high-MFE L9/S9 identical; giveback 100% in PROFIT_MONSTER_BYPASS signals). 0 trading-constant changes.",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "steer unadjudicated",
+    "after": "refutation recorded with PG evidence + prior-art citations",
+    "rationale": "prevents future runs re-investigating a direction-scoped non-bug; routes the real giveback to the CEO profit-lock study",
+    "impact": "no behavior change"
   }
 ]
