@@ -6608,5 +6608,16 @@
     "after": "22 entries, amplify-unc-fam-tat-decision added, updated 2026-12-19T16:45:00Z",
     "rationale": "AMPLIFY per-run >=1 proposal mandate; all n>=10 30d winner cells already claimed or measured NO-SHIP",
     "impact": "zero trading behavior; pre-registers a 12-26 decision with explicit SHIP-TO-SHADOW bars"
+  },
+  {
+    "timestamp": "2026-12-19T20:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #405: registered dispositions pc-short-giveback-watch (eval, due 12-26) + amplify-continuation-high-long-early (amplify type (c), EARLY n=8, due 12-26); 0 trading-constant changes (all candidates fail bars / prior art exhausted / TAT deferred to unc-fam decision 12-26)",
+    "type": "config",
+    "file": "data/shadow_disposition.json",
+    "before": "neither entry existed",
+    "after": "both entries open",
+    "rationale": "watchdog pc- steer dispositioned as monitor (n=11/60d <15, RSI prior art exhausted); AMPLIFY weekly mandate emit on fresh early cell (no prior continuation* disposition)",
+    "impact": "zero behavior; measurement deadlines 12-26"
   }
 ]

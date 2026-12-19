@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-19T17:04:15.185792+00:00
-registry: 218 entries (open=23)
+# Shadow disposition report — 2026-12-19T20:44:58.340520+00:00
+registry: 220 entries (open=25)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -228,3 +228,5 @@ registry: 218 entries (open=23)
 - OPEN amplify-grind-breakout-short-midband-walk: deadline=2026-12-26T00:00:00Z | (no parseable source)
 - DONE short-arm-gap-steer-refuted: ? (?)
 - OPEN amplify-unc-fam-tat-decision: deadline=2026-12-26T00:00:00Z | (no parseable source)
+- OPEN pc-short-giveback-watch: deadline=2026-12-26T00:00:00Z | (no parseable source)
+- OPEN amplify-continuation-high-long-early: deadline=2026-12-26T00:00:00Z | (no parseable source)

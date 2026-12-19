@@ -4976,8 +4976,35 @@
       "not_a_duplicate_of": "MFE_CUT_SHADOW_ENABLED (KILLED 2026-11-14, universal time+pnl cut, net-cost $9.90/30d — different, universal scope) | analysis/tat_rider_candle_oos_2026-12-18 (rider-only, all variants FAIL fires n<20) | analysis/tat_jup_vb_candle_oos_2026-12-19 (jup/vb families ARE covered, excluded from this cohort) | amplify-structure-flip-early-exit (structure-flip exit, not time-based TAT) | be-arm-peak-structural-read (arm-peak read)",
       "prior_art": "constants hermes_constants.py:2186-2191 'Signal-scoped trail-arm-timeout (pump-chain, bb-squeeze pattern) remains the proven mechanism — universal time+unrealized-pnl cut does not work'; session-brain query 'have we tried a universal trail arm timeout for all longs' -> hits are ai-trader engineering notes [ai-trader btc live trades 2026-11-23], no shipped universal cut to re-propose; this entry is deliberately FAMILY-SET-scoped (the uncovered remainder), not universal",
       "amplify_mandate_note": "Formal weekly AMPLIFY is due Mon 2026-12-21 (queued). This emit satisfies the per-run >=1 proposal bar. WHY-NOT on cells: all 6 n>=10 net>0 30d winner cells are claimed or measured NO-SHIP (rider EXTREME LONG=validated+clonehunt 12-24; jup NORMAL LONG=remeasure 12-23; bb-squeeze HIGH LONG=clonehunt 12-25; atr-trend- HIGH/NORMAL SHORT=prior NO-SHIP; atr-trend+ NORMAL LONG=NO-SHIP twice at $0.0185/trade); the only n>=5 early cell (ai-trader-auto EXTREME SHORT 8T +0.56) is claimed 12-24. Flip-KPI: 0 new shadow->live conversions this run — every candidate failed its OOS leg (see audit_recommendations.json)."
+    },
+    {
+      "id": "pc-short-giveback-watch",
+      "stream": "pump-chain- SHORT giveback / exit-race (watchdog steer 2026-12-19)",
+      "kind": "eval",
+      "status": "open",
+      "created_at": "2026-12-19T20:45:00Z",
+      "created_by": "brain_auditor #405",
+      "deadline": "2026-12-26T00:00:00Z",
+      "default_action": "MONITOR / NO CHANGE — n=11 pc- SHORT closes in 60d (bar is n>=15); RSI entry routing prior art exhausted (PUMP_CHAIN_SHORT_RSI_MIN=45 live; 40-45 carve-out reverted 2026-10-21; 45->50 REJECTED 2026-10-16 as it kills the 45-50 profit band).",
+      "desc": "Watchdog routed 'pump-chain SHORT legs 7d/14d 5T 0%WR -$0.59' to brain-auditor for leg-level regime/RSI routing. Measured: 4/5 losers reached MFE 0.77-1.16 (right side initially, past +0.40 arm) then round-tripped; 60d exit mix = atr_sl_hit 7T -$0.63 0%WR, hard_sl 3T -$0.30 0%WR, rr_engine_trail_hit 1T +$0.34 100%WR. Root cause class is EXIT GIVEBACK (rr_engine path), not entry RSI — note label-attribution ambiguity: session 2026-10-21 confirmed generic ATR check steals rr_engine labels (atr_trail_hit case), so some atr_sl_hit rows may be RR-tightened SLs. Entry check: meta_rsi absent from _signal_metadata on all 5 rows (empty dict) — RSI autopsy not possible from PG; BANANA meta_rsi 46.7 per watchdog (mid-band, passes floor 45).",
+      "threshold": "Act only if ALL: (i) 60d pc- SHORT n>=15; (ii) exit-race telemetry (see creative #1) shows rr_trail should have fired before ATR SL on >=50% of losers; (iii) counterfactual net pnl_usdt >= +$1.00/30d UNITS GUARD; (iv) fk <20% of pc- SHORT winners. Else CLOSE as monitor at 12-26.",
+      "measurement": "PG query on signal LIKE '%pump-chain-%' AND direction='SHORT': exit_reason mix, mfe_pct>=0.40 share, hold times; join with new exit-race log lines if shipped."
+    },
+    {
+      "id": "amplify-continuation-high-long-early",
+      "stream": "continuation+ HIGH LONG early winner cell (30d n=8, labeled EARLY per n<10 rule)",
+      "kind": "amplify",
+      "proposal_type": "(c) clone-hunt — mine gate_shadow / signals blocked-cohort for HIGH-LONG setups matching the continuation+ winner profile, then 1m counterfactual-walk the blocked first-fires",
+      "status": "open",
+      "created_at": "2026-12-19T20:45:00Z",
+      "created_by": "brain_auditor #405 AMPLIFY emit",
+      "deadline": "2026-12-26T00:00:00Z",
+      "owner": "brain_auditor weekly AMPLIFY",
+      "evidence": "PG 30d: continuation+ HIGH LONG 8T 75.0% WR net +$0.07 — 6/6 winners all profit-monster-trail (mfe 0.35-1.04, armed), 2 losers hard_max_loss never-armed (FARTCOIN mfe 0.00, ARB mfe 0.17). Early cell (n=8 <10). No prior continuation* disposition exists in shadow_disposition.json (checked 2026-12-19). Session prior art: [signal analyst 2026-10-24] 'Profitable LONG signals: best in EXTREME and HIGH volatility, RSI tends HIGH 71-81 (momentum continuation), ATR HIGH 1.28-2.88'.",
+      "threshold": "SHIP only if ALL: (i) clone-hunt blocked-cohort decided n>=15 on 1m candle walk; (ii) walk net pnl_usdt >= +$1.00/30d UNITS GUARD (never pnl_pct — #193); (iii) 7d/14d/30d same-sign positive on walked book; (iv) fk <20% of continuation+ HIGH LONG winners by cohort. Otherwise CLOSE as early-cell noise at deadline.",
+      "measurement": "gate_shadow + signals table blocked first-fires where signal contains 'continuation' and regime HIGH LONG; candle-walk with live exit engine (pm_trail path)."
     }
   ],
-  "updated_at": "2026-12-18T04:45:00Z",
-  "updated_by": "brain_auditor #401"
+  "updated_at": "2026-12-19T20:45:00Z",
+  "updated_by": "brain_auditor #405"
 }

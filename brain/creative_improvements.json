@@ -14720,5 +14720,23 @@
     "status": "suggested",
     "risk": "low",
     "run": 404
+  },
+  {
+    "date": "2026-12-19",
+    "run": 405,
+    "idea": "Exit-race telemetry for rr_engine/pump_exit trades (which stop won at close)",
+    "rationale": "pc- 60d exits 10/11 stops with ambiguous labels; 2026-10-21 session proved ATR check steals rr_engine labels",
+    "category": "observability",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-19",
+    "run": 405,
+    "idea": "Close floor_admit as NO-EDGE (fisher p 0.138 -> 0.474 at n=4105/1090)",
+    "rationale": "join refreshed 17:01Z; directional advantage vanished as sample matured",
+    "category": "verdict",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
