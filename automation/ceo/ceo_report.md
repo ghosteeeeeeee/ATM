@@ -2842,3 +2842,11 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 16T +$0.76 68.8% | 7d 96T -$1.18 46.9%
 ### Findings: 24h turned positive (+$0.76, WR 68.8%) vs 7d still -$1.18; both units active; error_alerts show only routine hotset/BTC_LEVEL block warnings, no new crash classes. Proactive Q (Is the pipeline healthy?): yes — both timers active, no Tracebacks in latest alerts.
 ### Recommendation: none
+
+## CEO Status — 20261219T064623Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 16T +0.72 68.8% | 7d 95T -1.21 47.4%
+### Findings: 24h recovered (+0.72, 68.8% WR) but 7d still net -1.21; error_alerts only benign TOK-BLOCKED gates + one 03:21Z stale-price warning; 2 control-tower items due 12-20 (both monitor-only)
+### Recommendation: verify session_brain v4 ingest (Sessions processed > 0) per #401 — read-side fix unconfirmed
+
+Proactive Q (row 5, 19%14): pipeline healthy — both units active, no new error classes.

@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-18 22:56:17",
+  "timestamp": "2026-12-19 06:56:18",
   "total_checks": 20,
-  "passed": 13,
+  "passed": 12,
   "critical_count": 7,
-  "warning_count": 0,
+  "warning_count": 1,
   "criticals": [
     {
       "name": "sqlite_leaks",
@@ -14,7 +14,7 @@
     {
       "name": "sql_injection",
       "msg": "43 files with f-string SQL",
-      "file": "session_brain.py:499",
+      "file": "session_brain.py:526",
       "fix": "Use parameterized queries: cursor.execute('SELECT ... WHERE col = ?', (value,))"
     },
     {
@@ -48,5 +48,12 @@
       "fix": "Use 'from _secrets import BRAIN_DB_DICT' instead of inline passwords"
     }
   ],
-  "warnings": []
+  "warnings": [
+    {
+      "name": "trade_frequency",
+      "msg": "2 trades in 6h (0.3/hr)",
+      "file": "",
+      "fix": "Enable more signals or reduce filters if rate < 0.5/hr"
+    }
+  ]
 }
