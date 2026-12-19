@@ -1,4 +1,4 @@
-# Shadow disposition report — 2026-12-19T01:01:43.953745+00:00
+# Shadow disposition report — 2026-12-19T08:15:00.155358+00:00
 registry: 215 entries (open=21)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
@@ -174,11 +174,9 @@ registry: 215 entries (open=21)
 - OPEN amplify-prearm-deadline-20m-shadow: deadline=2026-12-14T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for amplify-prearm-deadline-20m-shadow
 - OPEN monitor-r2v2-extreme-cell: deadline=2026-12-20T00:00:00Z | (no parseable source)
-  -> DECISION DUE within 24h for monitor-r2v2-extreme-cell
 - DONE amplify-gatesearm-profile-clonehunt: NO SHIP (2026-12-05 brain_auditor #346, result_20261205; field backfilled 12-07 #349 — verdict was stranded in result key while disposition read "open"). run1 false SHIP (entry-candle ts> bug) caught+fixed; run2 n=189 arm 56.1% net +0.33 but bar (iv) FAIL (w7 -0.08 vs w14/w30 +) + half-split h1 +1.05 / h2 -0.72 decay -> CONFLUENCE/CTX gates earned keep. Script brain/analysis/gatesearm_clonehunt_2026-12-05.py selfcheck PASS. (?)
 - DONE eval-manualsl-giveback-census: ? (2026-12-04T20:55:00+00:00)
 - OPEN atrws-block-counterfactual-read: deadline=2026-12-20T00:00:00Z | (no parseable source)
-  -> DECISION DUE within 24h for atrws-block-counterfactual-read
 - OPEN amplify-rider-extreme-clonehunt: deadline=2026-12-14T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for amplify-rider-extreme-clonehunt
 - OPEN arm-addon-pyramid-shadow: deadline=2026-12-14T00:00:00Z | (no parseable source)

@@ -85,5 +85,23 @@ for _gate in ('bb-bounce-short-flat', 'volbreak-high', 'coil-spring-regime',
     _i = _src.index(f"'{_gate}'")
     _seg = _src[_i:_src.index('continue', _i)]
     assert 'src_contains' in _seg, f"{_gate} tombstone lost src scoping"
+
+# stale_10min-lie class, batch 2 (orchestrator 2026-12-19): accel-300 regime
+# blocks (Step 2) + VEL-FILTER/VOL-FLOOR/SL-ZONE/HOTSET-FILTER family (Step 11).
+# All src-scoped (combo source in scope at every site; slope-filter precedent).
+_BATCH2 = ('directional-block', 'solana-only', 'delisted',
+           'accel300-v3-short-extreme', 'accel300-v3-short-flat',
+           'accel300-v3-long-extreme', 'accel300-v3-long-flat',
+           'accel300-short-flat', 'accel300-short-recovery',
+           'vel-filter-short', 'vol-floor', 'sl-zone',
+           'source-blacklist', 'disabled-component', 'oc-only',
+           'open-position', 'token-evicted', 'token-wr')
+for _gate in _BATCH2:
+    _i = _src.index(f"'{_gate}'")
+    assert _src.rfind('_tombstone_pending', max(0, _i - 250), _i) != -1, \
+        f"{_gate} block site lost its tombstone"
+    _seg = _src[_i:_src.index('continue', _i)]
+    assert 'src_contains' in _seg, f"{_gate} tombstone lost src scoping"
 print("PASS: long-midband + pump-chain tombstones src-scoped; siblings untouched")
 print("PASS: stale_10min-lie class (5 sites) tombstoned + src-scoped")
+print("PASS: stale_10min-lie batch 2 (18 sites, accel-300 + Step 11 families) src-scoped")

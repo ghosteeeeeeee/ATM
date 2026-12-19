@@ -2858,10 +2858,16 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
             # one cycle after add_signal admitted it.
             from directional_block import is_directional_blocked
             if is_directional_blocked(token, direction, source):
+                _tombstone_pending(token, direction, 'directional-block', dry,
+                                   src_contains=source or None)
                 continue
             if is_solana_only(token):
+                _tombstone_pending(token, direction, 'solana-only', dry,
+                                   src_contains=source or None)
                 continue
             if is_delisted(token):
+                _tombstone_pending(token, direction, 'delisted', dry,
+                                   src_contains=source or None)
                 continue
 
             # ── SLOPE FILTER (2026-08-13) ──────────────────────────────────────
@@ -3647,31 +3653,46 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
             # ── EXTREME/FLAT regime blocks for v3 signals ──────────────────────
             # v3 SHORT: EXTREME 42% WR, FLAT 33% WR — no edge
             # v3 LONG: EXTREME 42% WR, FLAT 33% WR — no edge
+            # stale_10min-lie class (orchestrator 2026-12-19): these regime blocks
+            # `continue`d without tombstone → pending rows died 'compaction_stale_10min'.
+            # src-scoped per combo source (slope-filter precedent); row stays PENDING.
             if 'accel-300-v3-short' in bare_source:
                 if ACCEL_300_V3_SHORT_EXTREME_BLOCK and _vol_regime == 'EXTREME':
                     log(f"  🚫 [V3-SHORT-EXTREME] {token} SHORT blocked — EXTREME vol regime, no SHORT edge (42% WR)")
+                    _tombstone_pending(token, direction, 'accel300-v3-short-extreme', dry,
+                                       src_contains=source or None)
                     continue
                 if ACCEL_300_V3_SHORT_FLAT_BLOCK and _vol_regime == 'FLAT':
                     log(f"  🚫 [V3-SHORT-FLAT] {token} SHORT blocked — FLAT vol regime, no SHORT edge (33% WR)")
+                    _tombstone_pending(token, direction, 'accel300-v3-short-flat', dry,
+                                       src_contains=source or None)
                     continue
             if 'accel-300-v3-long' in bare_source:
                 if ACCEL_300_V3_LONG_EXTREME_BLOCK and _vol_regime == 'EXTREME':
                     log(f"  🚫 [V3-LONG-EXTREME] {token} LONG blocked — EXTREME vol regime, no LONG edge (42% WR)")
+                    _tombstone_pending(token, direction, 'accel300-v3-long-extreme', dry,
+                                       src_contains=source or None)
                     continue
                 if ACCEL_300_V3_LONG_FLAT_BLOCK and _vol_regime == 'FLAT':
                     log(f"  🚫 [V3-LONG-FLAT] {token} LONG blocked — FLAT vol regime, no LONG edge (33% WR)")
+                    _tombstone_pending(token, direction, 'accel300-v3-long-flat', dry,
+                                       src_contains=source or None)
                     continue
             # ── Original accel-300 SHORT FLAT block ─────────────────────────
             # Original SHORT: 17% WR in FLAT (1W/5L) — no edge in flat market
             if 'accel-300-' in bare_source and 'v2' not in bare_source and 'v3' not in bare_source and 'v4' not in bare_source:
                 if ACCEL_300_MINUS_FLAT_BLOCK and _vol_regime == 'FLAT':
                     log(f"  🚫 [ACCEL300-SHORT-FLAT] {token} SHORT blocked — FLAT vol regime, no SHORT edge (17% WR)")
+                    _tombstone_pending(token, direction, 'accel300-short-flat', dry,
+                                       src_contains=source or None)
                     continue
             # ── accel-300 SHORT RECOVERY block (2026-09-24) ────────────────
             # Data: RECOVERY phase = 0% WR for accel-300 SHORT. CALM = 50%.
             # In RECOVERY, market is bouncing — SHORTing a bounce = catching falling knife.
             if 'accel-300' in bare_source and direction.upper() == 'SHORT' and _continuum_phase == 'RECOVERY':
                 log(f"  🚫 [ACCEL300-SHORT-RECOVERY] {token} SHORT blocked — RECOVERY phase, no SHORT edge (0% WR)")
+                _tombstone_pending(token, direction, 'accel300-short-recovery', dry,
+                                   src_contains=source or None)
                 continue
             # ── SHORT continuum phase filter (2026-10-01) ────────────────────
             # plans/continuum-filter-analysis.md: block SHORT when score>10 AND z!=STRONG_NEG.
@@ -4686,12 +4707,18 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
             from directional_block import is_directional_blocked, directional_block_reason
             if is_directional_blocked(tkn, direction, src):
                 log(f"  🚫 [HOTSET-FILTER] {tkn}: {direction} blocked — {directional_block_reason(tkn, direction)}")
+                _tombstone_pending(tkn, direction, 'directional-block', dry,
+                                   src_contains=src or None)
                 continue
             if is_solana_only(tkn):
                 log(f"  🚫 [HOTSET-FILTER] {tkn}: blocked — Solana-only")
+                _tombstone_pending(tkn, direction, 'solana-only', dry,
+                                   src_contains=src or None)
                 continue
             if is_delisted(tkn):
                 log(f"  🚫 [HOTSET-FILTER] {tkn}: blocked — delisted")
+                _tombstone_pending(tkn, direction, 'delisted', dry,
+                                   src_contains=src or None)
                 continue
             # ── Global spike filter: block SHORT after recent bullish 5m candle ──
             # Prevents entering SHORT at spike highs (TIA/CFX/IO pattern)
@@ -5506,6 +5533,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                             _lastN_green = sum(1 for i in range(SHORT_VEL_FILTER_GREEN_THRESHOLD) if i + 1 < len(_vel_closes) and _vel_closes[i] > _vel_closes[i + 1])
                             if _vel_5h > SHORT_VEL_FILTER_VEL_THRESHOLD or _lastN_green >= SHORT_VEL_FILTER_GREEN_THRESHOLD:
                                 log(f"  🚫 [VEL-FILTER] {tkn}: SHORT blocked — vel={_vel_5h:+.3f}% lastNg={_lastN_green}")
+                                _tombstone_pending(tkn, direction, 'vel-filter-short', dry,
+                                                   src_contains=src or None)
                                 continue
                     except Exception:
                         pass  # non-fatal
@@ -5613,6 +5642,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
             vol_ok = check_volatility_floor(tkn)
             if vol_ok == 0.0:
                 log(f"  🚫 [VOL-FLOOR] {tkn}: blocked — price volatility too low (<0.30%)")
+                _tombstone_pending(tkn, direction, 'vol-floor', dry,
+                                   src_contains=src or None)
                 continue
             # ── SL Zone filter: block entries near death zones ────────────────────────
             # Checks if entry price is too close to a known SL zone (previous stops).
@@ -5665,6 +5696,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                                 _do_contrarian = True
                         if not _do_contrarian:
                             log(f"  🚫 [SL-ZONE] {tkn} {direction}: BLOCKED — {_slz_reason}")
+                            _tombstone_pending(tkn, direction, 'sl-zone', dry,
+                                               src_contains=src or None)
                             continue
             except ImportError:
                 pass  # sl_zones not available
@@ -5679,11 +5712,15 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
             src = src.strip() if src else ''
             if validate_source(src) == 'unknown':
                 log(f"  🚫 [HOTSET-FILTER] {tkn}: blocked — source '{src}' in blacklist")
+                _tombstone_pending(tkn, direction, 'source-blacklist', dry,
+                                   src_contains=src or None)
                 continue
             source_parts = [p.strip() for p in (src or '').split(',') if p.strip()]
             # ── DISABLED-COMPONENT GUARD (hotset filter) ──────────────────────────
             if any(is_component_disabled(p) for p in source_parts):
                 log(f"  🚫 [HOTSET-DISABLED] {tkn}: blocked — source '{src}' contains disabled component")
+                _tombstone_pending(tkn, direction, 'disabled-component', dry,
+                                   src_contains=src or None)
                 continue
             # ── CONFLUENCE CHECK ──────────────────────────────────────────────────
             # Previously required RS as a hard gate here (line 929-937).
@@ -5713,12 +5750,16 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                         break
                 if oc_only:
                     log(f"  🚫 [HOTSET-FILTER] {tkn}: blocked — OC-only combo (no real source confluence)")
+                    _tombstone_pending(tkn, direction, 'oc-only', dry,
+                                       src_contains=src or None)
                     continue
                 # Else: has real confluence — let it through
             # Skip tokens that already have an open position — prevents ghost
             # APPROVED signals that block all future real trades for this token
             if tkn.lower() in open_tokens:
                 log(f"  🚫 [HOTSET-FILTER] {tkn}: blocked — already has open position")
+                _tombstone_pending(tkn, direction, 'open-position', dry,
+                                   src_contains=src or None)
                 continue
             # ── Flip eviction: skip tokens recently cascade-flipped ───────────────
             # cascade_flip_helpers.mark_token_flipped() sets hotset_evicted=True
@@ -5729,6 +5770,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                 clear_expired_evictions()  # clean up any deadlines that have passed
                 if is_token_evicted(tkn):
                     log(f"  🚫 [HOTSET-FILTER] {tkn}: blocked — recently flipped (eviction active)")
+                    _tombstone_pending(tkn, direction, 'token-evicted', dry,
+                                       src_contains=src or None)
                     continue
             except Exception:
                 pass  # non-fatal — helper may not be available in all environments
@@ -5739,6 +5782,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
             wr, wr_count = _get_token_wr(tkn, direction)
             if wr < TOKEN_WR_THRESHOLD and wr_count >= TOKEN_WR_MIN_SAMPLE:
                 log(f"  🚫 [HOTSET-FILTER] {tkn}: {direction} blocked — WR={wr:.0f}% ({wr_count} trades)")
+                _tombstone_pending(tkn, direction, 'token-wr', dry,
+                                   src_contains=src or None)
                 continue
             # CRITICAL DEBUG: log every entry entering hotset_final — catch single-source bypass
             src_parts = [p.strip() for p in (src or '').split(',') if p.strip()]
