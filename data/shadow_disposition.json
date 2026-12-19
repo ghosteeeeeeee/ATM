@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-18T20:36:00Z",
+  "updated": "2026-12-19T00:59:00Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -2060,7 +2060,10 @@
       "adjudicated_by": "brain_auditor #264",
       "disposition": "NO-SHIP, route CLOSED. Join re-ran 00:31Z: floor_only n=1835 decided 49.1% vs always_admit n=344 43.9% (blocked n=0); bars: n>=200 PASS, 30d same-sign PASS, fisher p=0.0877 FAIL (>0.05). p trajectory across runs: 0.138 -> 0.0321 -> 0.0442 -> 0.0545 -> 0.0877 = significance DECAYING as n grows (early small-n artifact, classic). Directional edge persists (+5.2pp) but house rule = p>0.05 is noise. Prior-art cite: [calwndar, 2026-10-31, 'census exact where cohort matches... single uncorrected p<0.05 among 20 tests flagged as weak'] = same class of weak-significance caution. Do NOT re-propose without a NEW pre-registered bar; any future ask needs CEO. || FINAL VERDICT 2026-12-14T20:42:35Z brain_auditor #386: NO-SHIP FINAL, route CLOSED. join re-ran: floor_only n=3841 decided 3795 WR 49.0% vs always_admit n=998 decided 993 WR 49.6%, fisher p=0.7216, blocked n=0. p trajectory 0.138->0.0321->0.0442->0.0545->0.0877->0.857->0.7216 = never significant at maturity; floor WR 49.4->49.1->49.0 while always_admit 43.6->49.4->49.6 = edge gone AND direction reversed. Join prints 'READY FOR VERDICT - mature window, FAIL' (n>=200 PASS, 30d same-sign FAIL). Reopen ONLY on a fresh >=200-n window with p<0.05.",
       "notes": " | JOIN RE-RAN 2026-11-20 12:42Z: floor_only n=1849 49.1% vs always_admit n=430 45.1%, fisher p=0.132 (was 0.0877) — significance keeps DECAYING as n grows (0.138->0.032->0.044->0.0545->0.0877->0.132). NO-SHIP stands, route stays closed; q2 pp_cond p=0.764 null. | JOIN RE-RAN 2026-12-06T20:52:11Z (#348): floor_only n=3313 decided 49.4% vs always_admit n=831 decided 49.2%, fisher p=0.969 (trajectory 0.138->0.032->0.044->0.0545->0.0877->0.132->0.2897->0.969). The directional edge has now fully EVAPORATED as n grew (was +5.2pp, now +0.2pp). Bars n>=200 PASS / same-sign PASS / p FAIL x8 consecutive reads -> NO-SHIP stands, route stays CLOSED, q2 pp_cond p=0.818 null. Do NOT re-propose.",
-      "evidence": " | JOIN RE-RAN 2026-11-22 20:42Z (#290): floor_only n=2093 49.7% vs always n=491 46.9%, fisher p=0.2897 (trajectory 0.138->0.032->0.044->0.0545->0.0877->0.132->0.2897 = significance DECAYING), bars n>=200 PASS same-sign PASS but p FAIL -> NO-SHIP stands, route stays closed. || RE-RUN 2026-12-10T04:52:21Z (brain_auditor #363, join was 28h stale, no producer): floor_only n=3549 decided 49.0% vs always_admit n=946 49.5%, fisher_p=0.8262, blocked n=0, days_since_shadow_start=55, verdict='READY FOR VERDICT — FAIL (sign flipped or reversed)'. Route stays CLOSED NO-SHIP.",
+      "evidence": {
+        "prior": " | JOIN RE-RAN 2026-11-22 20:42Z (#290): floor_only n=2093 49.7% vs always n=491 46.9%, fisher p=0.2897 (trajectory 0.138->0.032->0.044->0.0545->0.0877->0.132->0.2897 = significance DECAYING), bars n>=200 PASS same-sign PASS but p FAIL -> NO-SHIP stands, route stays closed. || RE-RUN 2026-12-10T04:52:21Z (brain_auditor #363, join was 28h stale, no producer): floor_only n=3549 decided 49.0% vs always_admit n=946 49.5%, fisher_p=0.8262, blocked n=0, days_since_shadow_start=55, verdict='READY FOR VERDICT — FAIL (sign flipped or reversed)'. Route stays CLOSED NO-SHIP.",
+        "recheck_2026-12-19": "RE-RUN analysis/floor_admit_outcome_join.py 2026-12-19T00:46Z: floor_only 4081 decided WR 49.1% vs always_admit 1085 WR 50.2%, fisher p=0.516 — SIGN FLIPPED from the 2026-10-25 directional read (47.9% vs 38.4%, p=0.138). blocked cohort n=0. bars: n>=200 PASS, same_sign_30d FAIL -> verdict = NO EDGE after 64 days. Ready for CEO formal ack (CEO OWED #4)."
+      },
       "updated": "2026-12-14T20:52:51Z"
     },
     {
@@ -4627,7 +4630,7 @@
       "stream": "btc-pump-rider+ LONG in ATR-HIGH vol regime — [RIDER-HIGH-SHADOW] WOULD-BLOCK log line",
       "kind": "amplify",
       "proposal_type": "(a) regime-scoped gate counterfactual, SHADOW FIRST (automatic-implementation)",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-12-13T12:55:00Z",
       "created_by": "brain_auditor #380",
       "deadline": "2026-12-20T00:00:00Z",
@@ -4654,7 +4657,9 @@
       "measurement": "grep -a RIDER-HIGH-SHADOW logs/pipeline.log; join would-block fires to PG by token+window",
       "not_a_duplicate_of": "amplify-rider-high-widen-counterfactual REJECTED 2026-12-09 #361 = the OPPOSITE lever (add HIGH to the validated EXTREME cell); this is the block direction. Session brain 0 hits; constants grep 0 hits.",
       "code": "hermes_constants.RIDER_HIGH_VOL_SHADOW=True + signal_compactor [RIDER-HIGH-SHADOW] branch (log-only, fail-open)",
-      "evidence_12_18": "AUDIT #400 (2026-12-18T20:35Z) count-limb pre-check: grep -a RIDER-HIGH-SHADOW logs/pipeline.log = 1,592 raw lines (>>30 bar). Raw count includes per-cycle repeats of the same fire (SOL LONG repeats 18:25-18:27+), so dedup by token+minute still required inside the 12-20 read; count limb is NOT the binding constraint - joined delta + fk + a-priori window are."
+      "evidence_12_18": "AUDIT #400 (2026-12-18T20:35Z) count-limb pre-check: grep -a RIDER-HIGH-SHADOW logs/pipeline.log = 1,592 raw lines (>>30 bar). Raw count includes per-cycle repeats of the same fire (SOL LONG repeats 18:25-18:27+), so dedup by token+minute still required inside the 12-20 read; count limb is NOT the binding constraint - joined delta + fk + a-priori window are.",
+      "done_at": "2026-12-19T00:59:00Z",
+      "disposition": "CLOSED NO-SHIP at the pre-registered 7d review (early read, run #401). Bars FAIL on fresh data: (i) n=43 PASS; (ii) same-sign FAIL — 7d rider|HIGH 19T +$0.23 WR 73.7% vs other-regimes 10T -$0.29 WR 40.0% (sign flipped); (iii) materiality FAIL — 30d -0.35 vs the $1.00/30d bar (was -1.21 at registration); (iv) winner-kill FAIL — 26/74 = 35.1% of rider 30d winners are HIGH (was 21.1%, bar 20%); (v) multiple-comparison FAIL-unadjusted unchanged. Weekly: -0.15/-0.16/-0.13/-0.43/+0.37 (12-14 week POSITIVE). Default NO CHANGE stands; NO CEO enforce ask. RIDER_HIGH_VOL_SHADOW stays True (log-only, keeps the counterfactual series alive). Count limb: 1,659 [RIDER-HIGH-SHADOW] lines / 63 unique tokens over 12-13..12-19."
     },
     {
       "id": "exec-reconcile-orphan-closes",
@@ -4882,7 +4887,10 @@
       "desc": "First read of LONG_BIAS_ABOVE_ENFORCE (shipped e578b809 2026-12-17 23:45Z, CEO 20261217T232917Z, packet #392 4/4 bars). Probe suite ALL PASS re-run #396; 0 'blocked@approval: long-bias-above' lines in first 5h (no qualifying LONG fired overnight — log lines were all pre-ship shadow WOULD-BLOCK).",
       "threshold": "Read when post-ship blocked events n>=10 OR at deadline 12-24, whichever first: KEEP enforce if blocked cohort forward counterfactual net<0 AND the LONG_BIASxABOVE cell (LONG x entry_regime_4h=LONG_BIAS x btc_ema300_position=ABOVE) net improves vs pre-ship baseline 60T -2.33 WR 38.3% arm 36.7% (5/5 neg wks); REVERT ENFORCE=False if blocked cohort would-win >20% (winner-kill bar from packet #392) or cell net worsens. Units pnl_usdt (or trades_net.net_usdt once fee-inclusive read is adopted). One-variable rule: no other LONG-side gate ships inside the read window.",
       "measurement": "PG signals tombstone blocked_at='long-bias-above' for the blocked cohort + gate_shadow/forward join; cell read on trades with metadata btc_ema300_position='ABOVE' AND volatility path as packet #392.",
-      "notes": "Precedent: every enforce ship gets a pre-registered first read (REGIME_CONF_HIGH_MULT #300 pattern). Registered #396 because no read existed for this ship — governance gap closed."
+      "notes": "Precedent: every enforce ship gets a pre-registered first read (REGIME_CONF_HIGH_MULT #300 pattern). Registered #396 because no read existed for this ship — governance gap closed.",
+      "evidence": {
+        "early_read_2026-12-19": "EARLY FIRST-READ (run #401, formal read still 2026-12-24): enforce LIVE since 2026-12-17 23:45Z — 259 [LONG-BIAS-ABOVE] blocked lines in pipeline.log (shadow WOULD-BLOCK lines = 259 too, both firing). Independent reconstruction (trades.entry_regime_4h x continuum_states BTC ema300_position at open_time): cell = 62T 35.5% WR -$3.46, 38/62 never-armed (61%) over 30d — matches the packet. Coverage gap measured: AT subset 16T -0.54 WR 56.2%, BELOW subset 26T -1.03 WR 50.0% -> NO EXTENSION (below materiality bar). 2 cell-matching trades still opened post-ship (SUSHI ema300-breakthrough 12-18 00:48Z, SOL jup_yolo 12-18 01:52Z, both -0.25 total) because BTC ema300 was AT not ABOVE — gate correctly inert for its own definition."
+      }
     },
     {
       "id": "amplify-bbsqueeze-high-long-clonehunt",
@@ -4917,5 +4925,5 @@
     }
   ],
   "updated_at": "2026-12-18T04:45:00Z",
-  "updated_by": "brain_auditor #400"
+  "updated_by": "brain_auditor #401"
 }

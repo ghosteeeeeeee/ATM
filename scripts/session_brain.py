@@ -184,6 +184,10 @@ def extract_text_from_session(filepath: Path) -> Tuple[str, List[Dict], float, s
     # BUG 1 fix: Accumulate streaming fragments before checking length
     # Key: (msg_type, turn, step) → accumulated text
     fragment_accumulator = {}  # {(type, turn, step): {"text": str, "timestamp": int}}
+    # v4 sessions carry assistant text ONLY in assistant/message (no assistant/chunk
+    # and no text-chunks/reasoning-chunks events). Buffer them and emit only if the
+    # chunk-based path produced nothing, so v3 files keep byte-identical behavior.
+    assistant_msg_buffer = []
     
     def _flush_fragments():
         """Flush accumulated fragments into raw_chunks."""
@@ -283,8 +287,23 @@ def extract_text_from_session(filepath: Path) -> Tuple[str, List[Dict], float, s
                         continue
                     
                     # ── Assistant messages (assembled) ──
-                    # BUG 2 fix: SKIP — duplicated by assistant/chunk block-end
+                    # BUG 2 fix: SKIP for v3 — duplicated by assistant/chunk block-end.
+                    # v4 has no assistant/chunk at all, so buffer instead of dropping;
+                    # the buffer is only emitted if the chunk path yielded nothing.
                     if msg_type == "assistant/message":
+                        for block in (data_obj.get("message") or {}).get("content") or []:
+                            if not isinstance(block, dict):
+                                continue
+                            btype = block.get("type")
+                            if btype not in ("text", "reasoning"):
+                                continue
+                            text = clean_text(block.get("text", ""))
+                            if text and len(text) > 20 and not is_noise(text):
+                                assistant_msg_buffer.append({
+                                    "text": text,
+                                    "type": "assistant" if btype == "text" else "reasoning",
+                                    "timestamp": obj.get("time", 0)
+                                })
                         continue
                     
                     # ── Text chunks (batched streaming fragments) ──
@@ -373,6 +392,14 @@ def extract_text_from_session(filepath: Path) -> Tuple[str, List[Dict], float, s
         
         # Flush any remaining accumulated fragments
         _flush_fragments()
+
+        # v4 fallback: emit buffered assistant/message text only when the
+        # assistant/chunk path yielded no assistant/reasoning chunks (v3 files
+        # always have those, so their behavior is unchanged).
+        if assistant_msg_buffer and not any(
+            c.get("type") in ("assistant", "reasoning") for c in raw_chunks
+        ):
+            raw_chunks.extend(assistant_msg_buffer)
     
     except Exception as e:
         print(f"  ERROR parsing {filepath.name}: {e}")
@@ -612,8 +639,14 @@ class SessionBrain:
         return age_min < STALE_SESSION_MIN
     
     def _get_session_files(self) -> List[Path]:
-        """Get all session .jsonl.zstd files, sorted by mtime."""
+        """Get all session .jsonl.zstd files, sorted by mtime.
+        DSH bumped the format to session.v4.jsonl.zstd on 2026-11-10 — the old
+        single glob went blind to every session after that date (39d of memory,
+        185 v4 files) while the hourly ingest kept reporting 0 processed.
+        ponytail: match both names; add the next version suffix when DSH bumps again.
+        """
         files = list(SESSIONS_DIR.glob("*/session.jsonl.zstd"))
+        files += list(SESSIONS_DIR.glob("*/session.v4.jsonl.zstd"))
         files.sort(key=lambda f: f.stat().st_mtime)
         return files
     

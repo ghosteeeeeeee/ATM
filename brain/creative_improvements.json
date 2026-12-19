@@ -14635,5 +14635,32 @@
     "category": "monitoring",
     "status": "pre-registered",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-19T00:59:00Z",
+    "idea": "Validity bar for contrarian per-token flip cells: require live cross-check (>=10 live trades/token AND |Spearman rho| >= 0.4 between shadow flip-WR and live WR) before any token block/disposition is proposed",
+    "rationale": "Run #401 measured rho=-0.15 / r=-0.24 (ns, n=10 rider tokens) between shadow flip-WR and live WR — the metric would have blocked FIL/CRV/PENGU/ADA which win live at 75-100%",
+    "expected_impact": "prevents wrong-side token blocks derived from a metric that does not predict live outcomes",
+    "category": "process guard",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-19T00:59:00Z",
+    "idea": "Entry-tape-conditioned size (aligned 1.0x / unaligned 0.5x) using the arm-at-entry proxy — 7d armed 41T +2.44 WR 95.1% vs never-armed 56T -4.19 WR 10.7%",
+    "rationale": "Size is uniform at 0.25x while entry outcomes are bimodal; adjacent to in-flight winner-cell-size-125 but conditioned on entry tape rather than cell identity",
+    "expected_impact": "cut never-armed dollar bleed ~40-50% without removing trades (keeps optionality if the tape turns)",
+    "category": "sizing",
+    "status": "suggested",
+    "risk": "medium — 30d counterfactual required before any ship"
+  },
+  {
+    "date": "2026-12-19T00:59:00Z",
+    "idea": "Gate-coverage telemetry: one daily rollup per enforce gate (blocks/day, days the gate was inert, leak trades matching the cell but failing the sub-condition)",
+    "rationale": "LONG-BIAS-ABOVE leaked 2 losers post-ship because BTC ema300 was AT not ABOVE — invisible without hand-correlating pipeline.log with PG",
+    "expected_impact": "coverage gaps measurable in one line instead of an audit",
+    "category": "observability",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
