@@ -2836,3 +2836,9 @@ Proactive Q (day 8 mod 14 = "What regime are we in?"): Contradictory tape — BT
 ### Numbers: 24h 15T +0.08 60.0% | 7d 97T -1.62 47.4%
 ### Findings: Q2 (epoch%14=1) "Which signal is worst?" = warrior-sr-confirm+ LONG 7T -0.35 28.6% (already under monitor #365, no action to 12-24); rest of bottom-5 all LONG in SHORT_BIAS regime — consistent, not signal-specific. error_alerts: BTC_LEVEL blocks + override warnings only, 0 Tracebacks. Control tower: 0 overdue, earliest due 12-20.
 ### Recommendation: none — worst signal already monitored; regime explains LONG bleed
+
+## CEO Status — 20261219T024622Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 16T +$0.76 68.8% | 7d 96T -$1.18 46.9%
+### Findings: 24h turned positive (+$0.76, WR 68.8%) vs 7d still -$1.18; both units active; error_alerts show only routine hotset/BTC_LEVEL block warnings, no new crash classes. Proactive Q (Is the pipeline healthy?): yes — both timers active, no Tracebacks in latest alerts.
+### Recommendation: none

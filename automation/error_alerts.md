@@ -9281,3 +9281,13 @@
 
 ## Error Alerts — 2026-12-19 00:47 UTC
 - **REPEATED** (10x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-19 02:47 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ← mark_signal_executed returned: N (N=failed/already-claimed, N=success)`
+
+## Error Alerts — 2026-12-19 03:21 UTC
+- **[WARN]** (health_monitor): `prices`: prices stale 343s (>300s), 114 tokens
+
+## Error Alerts — 2026-12-19 05:47 UTC
+- **REPEATED** (9x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+NEUTRAL+TOK, allowing despite TOK filter`

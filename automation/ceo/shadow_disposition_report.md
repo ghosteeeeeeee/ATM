@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-18T20:34:32.250257+00:00
-registry: 215 entries (open=22)
+# Shadow disposition report — 2026-12-19T01:01:43.953745+00:00
+registry: 215 entries (open=21)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -174,9 +174,11 @@ registry: 215 entries (open=22)
 - OPEN amplify-prearm-deadline-20m-shadow: deadline=2026-12-14T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for amplify-prearm-deadline-20m-shadow
 - OPEN monitor-r2v2-extreme-cell: deadline=2026-12-20T00:00:00Z | (no parseable source)
+  -> DECISION DUE within 24h for monitor-r2v2-extreme-cell
 - DONE amplify-gatesearm-profile-clonehunt: NO SHIP (2026-12-05 brain_auditor #346, result_20261205; field backfilled 12-07 #349 — verdict was stranded in result key while disposition read "open"). run1 false SHIP (entry-candle ts> bug) caught+fixed; run2 n=189 arm 56.1% net +0.33 but bar (iv) FAIL (w7 -0.08 vs w14/w30 +) + half-split h1 +1.05 / h2 -0.72 decay -> CONFLUENCE/CTX gates earned keep. Script brain/analysis/gatesearm_clonehunt_2026-12-05.py selfcheck PASS. (?)
 - DONE eval-manualsl-giveback-census: ? (2026-12-04T20:55:00+00:00)
 - OPEN atrws-block-counterfactual-read: deadline=2026-12-20T00:00:00Z | (no parseable source)
+  -> DECISION DUE within 24h for atrws-block-counterfactual-read
 - OPEN amplify-rider-extreme-clonehunt: deadline=2026-12-14T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for amplify-rider-extreme-clonehunt
 - OPEN arm-addon-pyramid-shadow: deadline=2026-12-14T00:00:00Z | (no parseable source)
@@ -209,7 +211,7 @@ registry: 215 entries (open=22)
 - DONE amplify-atr-trend-plus-normal-long-early: ? (?)
 - OPEN amplify-rider-extreme-clonehunt-preread-378: deadline=2026-12-14T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for amplify-rider-extreme-clonehunt-preread-378
-- OPEN rider-high-vol-shadow: deadline=2026-12-20T00:00:00Z | (no parseable source)
+- DONE rider-high-vol-shadow: CLOSED NO-SHIP at the pre-registered 7d review (early read, run #401). Bars FAIL on fresh data: (i) n=43 PASS; (ii) same-sign FAIL — 7d rider|HIGH 19T +$0.23 WR 73.7% vs other-regimes 10T -$0.29 WR 40.0% (sign flipped); (iii) materiality FAIL — 30d -0.35 vs the $1.00/30d bar (was -1.21 at registration); (iv) winner-kill FAIL — 26/74 = 35.1% of rider 30d winners are HIGH (was 21.1%, bar 20%); (v) multiple-comparison FAIL-unadjusted unchanged. Weekly: -0.15/-0.16/-0.13/-0.43/+0.37 (12-14 week POSITIVE). Default NO CHANGE stands; NO CEO enforce ask. RIDER_HIGH_VOL_SHADOW stays True (log-only, keeps the counterfactual series alive). Count limb: 1,659 [RIDER-HIGH-SHADOW] lines / 63 unique tokens over 12-13..12-19. (2026-12-19T00:59:00Z)
 - OPEN exec-reconcile-orphan-closes: deadline=2026-12-24T00:00:00Z | (no parseable source)
 - DONE amplify-why-not-2026-12-14: ? (?)
 - DONE postkill-kill-batch-2026-12-14: SHIPPED (2026-12-14)
