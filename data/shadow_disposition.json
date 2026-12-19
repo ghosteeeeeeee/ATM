@@ -4851,7 +4851,7 @@
       "stream": "NS1 re-set after the 12-17 goal (NS1>=0 by 12-17) was MISSED",
       "threshold": "NS1 7d >= 0 by 2026-12-22. CHECKPOINT 12-19: NS1 >= -0.010 AND unarmed share of loss dollars < 50% (today ~100% post-batch: armed 22T 91%WR +0.79 vs unarmed 20T 5%WR -2.23). Burn 13T/day x -0.034 = -$0.45/day; levers: LONG-BIAS-ABOVE enforce ~+$0.32 (building), pump-chain- family kill ~+$0.17 (T-ack owed), jup maker-walk 12-19 +$0.05-0.15, ai-trader manual SHORT discipline ~+$0.15 (engine-owned). Sum ~+$0.54 vs burn.",
       "default_action": "no goal change — checkpoint lines alert via --kanban",
-      "evidence": "CEO 20261217T232917Z: post-batch slice 42T NS1 -0.0343 (pre-batch -0.0337 — kills landed 0/0/0 but economics unchanged); 12-15 direction-ratio bar never fired (3.5:1 report-only); stall-stack NO SHIP stands (#392, do not re-propose)"
+      "evidence": "CEO 20261217T232917Z: post-batch slice 42T NS1 -0.0343 (pre-batch -0.0337 — kills landed 0/0/0 but economics unchanged); 12-15 direction-ratio bar never fired (3.5:1 report-only); stall-stack NO SHIP stands (#392, do not re-propose) CHECKPOINT-12-19 FIRED (brain_auditor #402): NS1=-0.0234 FAIL (< -0.010 bar); unarmed share of 7d loss $ = 99.0% FAIL (<50% bar) — both bars missed, default holds (no goal change); goal deadline still 12-22."
     },
     {
       "id": "postbatch-bleed-rulings-1217",
@@ -4922,6 +4922,22 @@
       "deadline": "2026-12-25T00:00:00Z",
       "created_by": "brain_auditor #399",
       "disposition": "POST-SHIP READ for PHANTOM-WRITE trail-lock carve-out (position_manager._phantom_trail_lock_ok, live 2026-12-18 #399). Bars: (i) n>=3 [PHANTOM-ALLOW] lines with full trade outcomes by deadline (else EXTEND, sample is rare: dead-band ~4T/14d); (ii) NO allow-write trade exits at a loss WORSE than its stale-stop counterfactual (replay 1m from peak); (iii) armed trades with allows show exit unchanged (PM-trail race inertness). Default if any bar fails: REVERT (drop _is_trail_lock branch, one hunk). Evidence base: GOAT #17471 37 blocked writes -> -0.27% actual vs -0.04% trail (peak 1.163%); CFX #17445 -0.29 same class; 14d band losers 2T -0.32; fresh-entry phantom class (peak<0.40) still blocked by construction."
+    },
+    {
+      "id": "amplify-grind-breakout-short-midband-walk",
+      "kind": "amplify",
+      "amplify_type": "clone-hunt / gate-exempt counterfactual walk — grind-breakout- SHORT blocked by SHORT_MIDBAND death band + RSI knife floor",
+      "status": "open",
+      "created_at": "2026-12-19T08:45:00Z",
+      "created_by": "brain_auditor #402 creative",
+      "deadline": "2026-12-26T00:00:00Z",
+      "default_action": "NO-SHIP — walk only; SHORT midband block exists for a reason (BANANA SHORT lesson) and shadow rows are mostly Oct-Nov stale. Any exempt needs fresh same-sign evidence.",
+      "desc": "Shadow source grind-breakout- is the single best large-n shadow cell: all-time 40T 90.0% WR avg +1.17 (brain/shadow_trades.db). Live it fires but is blocked: signals table shows 54 EXPIRED 'blocked@approval: short-rsi-floor-knife' + shadow gate breakdown EXEC-FAIL 19T would_win 100% avg +1.38 (mid-band death band RSI 45-55 + RSI knife floor <35). Live all-time only 4T +0.90 (75% WR). 14d shadow traffic is thin (1 row) so the walk must use blocked first-fires from signals table, not just shadow_trades. Counterfactual: candle-walk blocked grind-breakout- SHORT first-fires with live exit engine, exempt ONLY the midband/knife exec-precheck for this signal.",
+      "threshold": "SHIP only if ALL: (i) decided blocked-cohort n>=20 on 1m candle walk; (ii) walk net pnl_usdt >= +$1.00/30d UNITS GUARD (never pnl_pct, #193 landmine); (iii) 7d/14d/30d same-sign positive on walked book; (iv) fk <20% of grind-breakout- SHORT winners by count AND dollars; (v) SHORT-midband parent bars still hold on the non-exempt population (re-run SHORT_MIDBAND block bars — if midband itself is net-negative the exempt is redundant, close); (vi) fresh rows: >=10 of the n>=20 decided must be from the last 14d (Oct-Nov-only = STALE, close NO-SHIP); (vii) CEO sign-off before any live exempt.",
+      "measurement": "Script: pull grind-breakout- SHORT signals with decision_reason LIKE '%mid-band%' OR '%knife floor%' from signals table 30d; for each, replay 1m candles from candles_1m for 180s post-signal with live exit engine (atr_sl/pm_trail/hard_max); report fill%, net pnl_usdt, fk vs live grind-breakout- SHORT winners.",
+      "prior_art": "[mid-band death band short gate exempt, 2026-12-08] no direct exempt proposal found — gate is parent-protected; [yolo dash, 2026-11-02] mfe-exit was tried and reverted (giveback exits micro-churn), do not conflate; no prior grind-breakout exempt walk found = no prior art.",
+      "risk": "medium (touches a deliberate SHORT safety gate; walk is offline)",
+      "units_guard": "pnl_usdt vs pnl_usdt; shadow net_pnl_pct is unleveraged price-move % — must reweight by amount_usdt before comparing to live pnl_usdt"
     }
   ],
   "updated_at": "2026-12-18T04:45:00Z",

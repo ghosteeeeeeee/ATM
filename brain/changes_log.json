@@ -6564,5 +6564,27 @@
     "after": "215 entries, +2 evidence_12_18 fields",
     "rationale": "keep reads trackable without trading behavior change",
     "impact": "governance only — zero behavior"
+  },
+  {
+    "timestamp": "2026-12-19T08:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #402: NS1 12-19 checkpoint evidence appended to shadow_disposition ns1-goal-2026-12 (both bars FAILED: NS1 -0.0234 vs -0.010 bar, unarmed loss-share 99.0% vs 50% bar; default holds, no goal change)",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "evidence ended at stall-stack NO SHIP stands (#392)",
+    "after": "+ CHECKPOINT-12-19 FIRED both bars missed",
+    "rationale": "Mandate: day-scale checkpoint disposition belongs in shadow_disposition; default_action = no goal change, alert via kanban",
+    "impact": "NS1 goal deadline 12-22 unchanged; burn continues -$0.45/day until levers land"
+  },
+  {
+    "timestamp": "2026-12-19T08:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #402: registered amplify-grind-breakout-short-midband-walk (creative, due 12-26) — shadow 40T 90%WR cell blocked by SHORT_MIDBAND+knee floor; offline candle walk, default NO-SHIP",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "no grind-breakout exempt walk in registry",
+    "after": "new open amplify entry with 7 pre-registered bars",
+    "rationale": "Only large-n shadow cell with 90% WR is live-gated; walk decides if gates are refusing money",
+    "impact": "0 behavior change until walk passes all bars + CEO sign-off"
   }
 ]

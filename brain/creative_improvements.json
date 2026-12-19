@@ -14662,5 +14662,15 @@
     "category": "observability",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-19T08:45:00Z",
+    "idea": "grind-breakout- SHORT midband/knife exempt counterfactual walk (registered amplify-grind-breakout-short-midband-walk, due 12-26)",
+    "rationale": "Best large-n shadow cell in the system (40T 90% WR avg +1.17) is live-blocked by SHORT_MIDBAND death band + RSI knife floor: 19 EXEC-FAIL would-wins (100% WR avg +1.38) and 54 EXPIRED short-rsi-floor-knife in signals table. If even half the blocked cohort walks positive at live exits, this is free money the gates are refusing. Session-brain: no prior exempt art found.",
+    "expected_impact": "+$1.00/30d minimum bar to ship; upside if walk confirms the shadow edge is real (shadow avg +1.17 x fillable fraction)",
+    "category": "gate-exempt clone-hunt",
+    "status": "registered",
+    "risk": "medium — touches a deliberate SHORT safety gate; walk is offline, live needs CEO sign-off",
+    "bars": "n>=20 decided, net >= +$1.00/30d pnl_usdt, 7/14/30d same-sign, fk<20%, >=10 rows from last 14d (stale = close), SHORT-midband parent bars re-run"
   }
 ]

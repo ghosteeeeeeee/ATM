@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-19T08:15:00.155358+00:00
-registry: 215 entries (open=21)
+# Shadow disposition report — 2026-12-19T08:51:56.355274+00:00
+registry: 216 entries (open=22)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -225,3 +225,4 @@ registry: 215 entries (open=21)
 - OPEN long-bias-above-enforce-first-read: deadline=2026-12-24T00:00:00Z | (no parseable source)
 - OPEN amplify-bbsqueeze-high-long-clonehunt: deadline=2026-12-25T00:00:00Z | (no parseable source)
 - OPEN phantom-allow-trail-lock-postship: deadline=2026-12-25T00:00:00Z | (no parseable source)
+- OPEN amplify-grind-breakout-short-midband-walk: deadline=2026-12-26T00:00:00Z | (no parseable source)

@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-19T08:17:05.190884+00:00",
+  "timestamp": "2026-12-19T08:47:05.450067+00:00",
   "steers": [
     {
       "severity": "warning",
       "category": "stale",
-      "title": "BTC open 16h, barely profitable",
-      "detail": "Trade open 16 hours. Only +0.8%. Opportunity cost \u2014 consider freeing capital.",
+      "title": "BTC open 17h, barely profitable",
+      "detail": "Trade open 17 hours. Only +0.3%. Opportunity cost \u2014 consider freeing capital.",
       "trade_id": 17475,
       "auto_executable": true,
       "id": "steer-001"
@@ -15,16 +15,16 @@
   "regime": {
     "btc_15m": "LONG_BIAS",
     "btc_4h": "LONG_BIAS",
-    "continuum": "ABOVE",
+    "continuum": "AT",
     "volatility": "LOW",
-    "zscore_tier": "STRONG_POS",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
     "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.75,
-    "wyckoff_phase": "MARKUP",
-    "market_phase": "DECLINING",
-    "trend_quality": "STRONG_UP"
+    "linreg_alignment": 0.5,
+    "wyckoff_phase": "ACCUMULATION",
+    "market_phase": "RECOVERY",
+    "trend_quality": "STRONG_DOWN"
   },
   "open_count": 1,
   "deep_analysis": "```\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\nTRADE WATCHDOG \u2014 GOOD (with one counter-regime flag)\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nOpen Trades: 2 (1 long, 1 short)\nUnrealized PnL: +0.06 USDT\nRegime: structural UP / tape CHOP | Volatility: NORMAL\nBTC 15m flips/24h: 31 (\u2265p95 26 = unusually unstable) | aggregate: 18 (normal)\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udfe1 [warning] BANANA SHORT #17487 is counter-regime (shorting into\n   LONG_BIAS 15m+4h, BTC above EMA300 980min). Exit if BANANA 15m\n   flips LONG_BIAS or 1m reclaims 2.4095 while BTC holds EMA300;\n   keep while BANANA stays NEUTRAL/below. SL 2.4167 already caps\n   risk at 0.30%.\n\ud83d\udfe1 [warning] BTC LONG #17475 open 15.7h \u2014 thesis VALID (aligned,\n   all linreg slopes up). Hold while 1m holds above EMA300 (46992);\n   exit on 15-30m consecutive closes below it. age=stale-flag cycle 1\n\ud83d\udfe1 [warning] pump-chain SHORT legs: 7d 4T 0%WR \u2212$0.55, 14d same 4T\n   (both windows \u22640, n=4 \u2014 advisory, below disable bar). No NEW\n   pump-chain shorts while BTC above EMA300.\n\ud83d\udfe2 [info] jup_yolo_mirrored: 7d 23T \u2212$0.40 / 14d 42T \u2212$0.75 (both \u22640,\n   cent-level) \u2014 payoff monitor, not disable. SOL sub-cluster 4/5 lost.\n\ud83d\udfe2 [info] Chop-bleed 7d 85.7% dollar share (3 NULL mfe/45 losers),\n   14d 88.6% (3/98), same-day arm 75% \u2014 stable near baseline; entry\n   quality owns the bleed, not exits.\n\ud83d\udfe2 [info] warrior-sr-confirm+ already killed 2026-12-14; r2v2-long3\n   7d 0 trades \u2014 stale windows, NO action.\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nStructure says UP (MARKUP/RECOVERY, LEAN_BULL), auto-trader says CHOP\n(MANAGE_ONLY, long 10/short \u221230) \u2014 both true: trend present, volume\nhalf-normal, direction states surviving ~45min. BTC long is the right\nside of it; BANANA short is the only conflict and it's small (3x).\n24h losers (n=5): 4 LONGs entered at RSI 35-40/69 never armed\n(3 hard_max_loss, mfe 0.05/\u22120.28/0.24). The WINNING side same window\nwas structure-confirmed LONGs at RSI 40-55 (atr-trend+ AVAX +0.12,\ncontinuation+ SEI, bb-squeeze+ DOT, pump-rider HBAR +0.13) \u2014 same\ndirection, right entry was the armed setup, not the raw RSI dip.\nNo pick this cycle: ENA pick 07:23Z is 24min old (inside 45min\nwindow); AI_TRADER_ENABLED=False \u2014 watchlist-only regardless.\n\n\u2500\u2500 Recommendations \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n1. Manage BANANA short by the stated condition \u2014 don't add counter-regime shorts.\n2. Keep BTC long until 1m loses EMA300 (46992) for 15-30min; staleness alone is not an exit.\n3. Push entry-quality (arm-gate) work to brain auditor \u2014 85.7% of 7d loss is never-armed entries.\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n```\n\nAnalysis merged into `watchdog_recommendations.json` (steers array untouched). Skipped: new AI pick (45-min window active), no files outside gitignored data dir to commit.\n",
