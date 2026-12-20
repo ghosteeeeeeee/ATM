@@ -1139,6 +1139,14 @@ PINNED_COMBO_WEIGHTS = {
     # post-pin (open>=2026-12-17 13:55Z) WR<=55% at n>=10 AND net<=0 AND
     # other-LONG control flat-to-better.
     'btc-pump-rider+': 1.5,
+    # auto_1hr boost 2026-12-20 08:55Z: live 1.3 -> 1.4. Admission 24h 5T 80%
+    # net +$0.23 across 5 tokens (CAKE/DOT/RUNE/SPX W, CC L). CAVEAT: net
+    # RUNE-heavy (leave-one-out 4T 75% -$0.06) — WR spread 4 tokens is the
+    # consistency. REVERT: remove this entry + restore combo_weights.json to
+    # 1.3 (prior live) + static signal_compactor back to 1.0 when post-boost
+    # (open>=2026-12-20 08:55Z) WR<=55% at n>=10 AND net<=0 AND other-LONG
+    # control flat-to-better.
+    'atr-trend+': 1.4,
 }
 
 

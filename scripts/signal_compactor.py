@@ -453,7 +453,7 @@ SIGNAL_SOURCE_WEIGHTS = {
     ('jup_liq_cascade_short', 'jup-liq-'):  1.0,
     ('linreg_fade_long',  'linreg-fade+'): 1.0,   # regression fade LONG (regime-dependent — flag OFF until up-regime)
     ('linreg_fade_short', 'linreg-fade-'): 1.0,   # regression fade SHORT — validated 1m Oct-Nov 53.9% WR +0.154%/trade
-    ('atr_trend_accel_long',  'atr-trend+'): 1.0,  # ATR expansion → trend acceleration (2026-11-06, shadow-collect)
+    ('atr_trend_accel_long',  'atr-trend+'): 1.4,  # ATR expansion → trend acceleration (2026-11-06, shadow-collect). auto_1hr BOOST 2026-12-20 08:55Z: 1.0 -> 1.4 (live combo 1.3 -> 1.4 PINNED, static was inert). Admission 24h 5T 80% net +$0.23 across 5 tokens (CAKE/DOT/RUNE/SPX W, CC L) meets bar (WR>55, n>=5, net>0.05, multi-token). CAVEAT: net RUNE-heavy (RUNE +0.29 of +0.23; leave-one-out 4T 75% -$0.06) — WR spread across 4 tokens is the consistency. REVERT: un-pin self_learner PINNED_COMBO_WEIGHTS + restore combo_weights.json to 1.3 (prior live) + static back to 1.0 — trigger: post-boost (open>=2026-12-20 08:55Z) WR<=55% at n>=10 AND net-of-fee<=$0.00 AND other-LONG control flat-to-better.
     ('atr_trend_accel_short', 'atr-trend-'): 1.4,  # 24h 5T 80% WR +$0.07 net (4 winning tokens), 14d 16T 75% +$0.22 — boosted 2026-11-12 (1.25), again 2026-11-25
     ('mtf_macd',  'hmacd-'):       1.5,   # MACD crossovers — strongest trend signal
     ('macd_short_1m', 'macd-accel-'): 2.00, # per-token tuned 1m MACD SHORT, ~65% WR avg
