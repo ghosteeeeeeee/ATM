@@ -5084,6 +5084,19 @@
       "deadline": "2026-12-27T00:00:00Z",
       "default": "KEEP 75 unless every bar flips — CEO 2026-10-09 explicitly ruled 'NOT 70' on then-positive data; this eval exists because that data has decayed, not to override the CEO silently",
       "desc": "LONG_RSI_CEILING 70-75 band DECAY re-measure. CEO 2026-10-09 keep-open rationale: '70-75=38T 47.4%WR +$0.24 (keep)... NOT 70: would block the positive 70-75 band'. Fresh PG 2026-12-20: 30d band 18T 27.8% -0.56 (5 winners +0.41 / 13 losers -0.97); 14d 9T 22.2% -0.76; split-half OLD(15-30d) +0.01 vs NEW(0-15d) -0.57. [exit asymmetry 2026-10-31] still saw 'LONG >=70 still prints (+0.85)' — decay happened inside the last 3 weeks. BARS NOT MET at registration: n=18 < 20; split-half sign disagreement (old +0.01 not negative); CEO explicit prior ruling. Re-measure at deadline with n>=20: if 30d band net still < 0 AND new-half negative AND n>=20, present 75->70 to CEO as a data-changed re-opening (never ship unilaterally — CEO-gated constant per 2026-10-09 ruling). Impact-on-winners pre-computed: 30d winners in band = 5T +0.41 (rider 2, r2v2 combos 2, continuum 1) would be blocked by a 70 ceiling — quote this to CEO alongside the save."
+    },
+    {
+      "id": "jup-payoff-exit-economics-answer",
+      "stream": "watchdog-routed: jup_yolo_mirrored payoff <1 exit/trail economics question (watchdog_recommendations 2026-12-20 rec #3)",
+      "kind": "monitor",
+      "status": "done",
+      "started": "2026-12-20",
+      "deadline": "2026-12-20T00:00:00Z",
+      "threshold": "Answer with fresh PG exact-match numbers; ship ONLY if a lever clears Step-5c bars and is not already owned",
+      "default_action": "NO CHANGE — all levers owned/closed by prior dispositions",
+      "disposition": "ANSWERED 2026-12-20 brain_auditor #409: root cause = never-armed atr_sl chop class, NOT entry direction. PG exact-match 14d: 36T 61.1% gross -0.29 fees 0.50 NET -0.79; armed 20T 95.0% +1.28 vs never 16T 18.8% -1.57; atr_sl/hard_sl losers n=13 hold median 65.7m avg_mfe 0.131 (never near 0.40 arm) total -1.65 vs pm_trail 20T +1.28 hold median 57.9m; avg_win +0.062 vs avg_loss -0.119 = payoff 0.52. EVERY lever already owned: (1) PM_TRAIL_ACTIVATE_PCT CEO_PROTECTED MUST BE 0.40, arm-level eval jup-trail-atr-arm-shadow CLOSED 12-17 #392 (0.40>0.60>0.75, 1.0xATR 0/18 known-bad); (2) stop-loosen ESCALATE CANCELLED #315 (would undo CEO STOP_TIGHTEN clamp 0.75% since 11-04); (3) TAT extend 52->90m FAIL #258 (net30 -0.51) + jup TAT 90m structurally fires AFTER median loss hold 65.7m; (4) prearm domain handed to structure stops by CEO redesign 11-22 (prearm-enforce-day7-read MOOT); (5) 1xATR trail NO-SHIP jup-trail-shadow-1xatr. Verdict: exit asymmetry on never-armed class is the whole answer; next exposure = jup|NORMAL|LONG cell remeasure 12-23 (open). Cit: [mfe exit 2026-10-31], [exit asymmetry 2026-10-31].",
+      "evidence": "PG 2026-12-20 12:31Z exact-match signal='jup_yolo_mirrored'; recovery_replay 48h (SOL #17481 jup atr_sl NEVER cohort); prior dispositions jup-trail-atr-arm-shadow / jup-atrsl-shadow-parity / jup-trail-shadow-1xatr / amplify-tat-neverarmed-age-widen",
+      "updated": "2026-12-20T12:40:09Z"
     }
   ],
   "updated_at": "2026-12-20T08:43:26Z",

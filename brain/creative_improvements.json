@@ -14818,5 +14818,27 @@
     "category": "bug fix",
     "status": "shipped",
     "risk": "low"
+  },
+  {
+    "idea": "Payoff-ratio watchdog steer: auto-flag signals n>=10, WR>=55%, net<0 (the jup class) as a standing steer",
+    "rationale": "This run required manual routing of the jup payoff question; watchdog signal_performance has avg_pnl but no win/loss payoff ratio — high-WR-negative-net signals are invisible until a human spots them",
+    "expected_impact": "jup-class exit-economics questions auto-route within 1 cycle instead of waiting for watchdog deep-analysis",
+    "category": "observability",
+    "status": "suggested",
+    "risk": "low",
+    "date": "2026-12-20T12:40:54Z",
+    "agent": "brain_auditor",
+    "run": 409
+  },
+  {
+    "idea": "jup stop-tighten era payoff read (pre/post 2026-11-04 ENFORCE clamp 0.75%)",
+    "rationale": "STOP_TIGHTEN halved jup ATR SL (1.50->0.75) on 11-04; whether that improved jup net or just converted wins to never-armed losses has no jup-specific eval in prior art (stop-tighten-enforce-eval was generic)",
+    "expected_impact": "informs whether 0.75 cap is right for jup specifically — zero behavior measurement",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low",
+    "date": "2026-12-20T12:40:54Z",
+    "agent": "brain_auditor",
+    "run": 409
   }
 ]
