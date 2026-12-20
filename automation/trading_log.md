@@ -52790,3 +52790,37 @@ BY: auto_1hr
 - pg-netted-position-double-count deadline 12-16 PAST DUE
 
 BY: auto_1hr
+
+## [2026-12-20 14:55 UTC] Hourly Analysis
+
+**Trades:** 2 closed (0 wins, 2 losses), 1 open (BTC ai-trader-auto SHORT open 14:32Z)
+**PnL NET:** hour -$0.42 | 24h NET -$0.79 (gross -$0.62, fees $0.17, payoff 0.41, WR 53.3%, n=15) | 7d -$2.50 (99T 49.5%) | 14d -$6.42 (185T 45.4%)
+
+**Storm:** 🌩️ GATE FIRED (window-min -2.09% / at-run -2.09%) — packet emitted to kanban: blocked 190 (combo_key-stale 62, confluence single-type 44, compaction_stale 15, short-continuum 10, spike-filter 8, short-regime-gate 8, long-midband 8, short-rsi-floor-knife 5, other 37), true-starvation 52 RSI>=35 (first-fire dedup), counterfactual $+0.54 (touch 47/52), waiver SHADOW=True ENFORCE=False; storm-confl-waiver CLOSED #301 → packet log-only
+
+**Changes:**
+1. None — no bar met.
+
+**No Change Needed:**
+- **Boost:** NO NEW BOOST — only n>=5 candidate is atr-trend+ (5T 60% +$0.13 across 4 tokens) but it was already boosted 08:55Z today (1.3→1.4 PINNED); re-boost same window = instability.
+- **Boost-revert:** NO REVERT — rider post-pin (open>=12-17 13:55Z) n=12 WR 66.7% net -$0.25: WR limb fails (66.7 > 55) so no revert despite negative net; control other-LONG post-pin 25T 56.0% -$0.02 flat-to-better ✓; atr-trend+ post-boost n=1 <10 not evaluable; 12-06 PHANTOM skipped.
+- **SL behavior:** atr_sl_hit 4/15 = 26.7% < 40% → tpsl deployed
+- **Arm rate:** unarmed 8/15 = 53.3% < 70% → chop flag cleared 175th consecutive hour (report-only); unarmed 12.5% net -$1.23 vs armed 7T 100.0% net +$0.44
+- **Entry quality:** 24h winners MAE avg 0.24% max 0.53%, MFE avg 0.94%
+- **0%-WR n>=3 watch:** EMPTY (24h); guardian_orphan 0 markers
+- **Signal quality 24h net:** jup_yolo_mirrored 4T 75% -$0.20; atr-trend+ 5T 60% +$0.13; btc-pump-rider+ 4T 50% -$0.37; atr-trend- 1T 0% -$0.12; bb-squeeze+ 1T 0% -$0.23
+- **Streak/freq:** 3 consecutive negative hours (12:00 -$0.09, 13:00 -$0.22, 14:00 -$0.42) — streak bar met BUT regime 48h NOT NEUTRAL (HIGH 14T 71.4% +$0.53 / NORMAL 17T 52.9% -$0.73 / EXTREME 2T 50% -$0.10) → no size action (already 0.25x); freq 1 open / 2 closes per hour (bar 20)
+- **Signal inversion:** 0 mismatches (24h)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 70.6%/102/+4.73; bb-squeeze+ 87.9%/33/+0.66; atr-trend+ 63.4%/41/+1.41; atr-trend- 63.6%/33/+1.21 — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 79 : SHORT 20 = 4.0:1 — LONG net -$1.17, SHORT net -$1.33
+- **PG-NETTED:** 0 lines in current pipeline.log → no new signatures, silent. Note: pg-netted accounting fix CLOSED 12-16 (daily_orchestrator verify bar met) — prior "PAST DUE" open-question notes are stale.
+
+**Open Questions:**
+- 24h net **-$0.79** (n=15, WR 53.3%, payoff 0.41) — payoff <1: losses still bigger than wins; 3 consecutive negative hours during storm dump
+- rider post-pin net -$0.25 at n=12 (WR 66.7% keeps it alive; watch if net keeps degrading)
+- atr-trend+ post-boost cohort n=1 — revert unevaluable until n>=10
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+
+BY: auto_1hr
