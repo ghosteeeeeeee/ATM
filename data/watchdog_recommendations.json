@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-20T08:17:15.935316+00:00",
+  "timestamp": "2026-12-20T08:47:16.012058+00:00",
   "steers": [
     {
       "severity": "info",
@@ -16,14 +16,14 @@
     "btc_4h": "SHORT_BIAS",
     "continuum": "AT",
     "volatility": "LOW",
-    "zscore_tier": "POS",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
+    "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
     "linreg_alignment": 0.5,
-    "wyckoff_phase": "DISTRIBUTION",
-    "market_phase": "DECLINING",
-    "trend_quality": "STRONG_UP"
+    "wyckoff_phase": "ACCUMULATION",
+    "market_phase": "RECOVERY",
+    "trend_quality": "UP"
   },
   "open_count": 0,
   "deep_analysis": "Market is chop with a bear lean: BTC ~46.5k sitting AT the 1m EMA300 (110min, last cross 06:25), linreg LEAN_BEAR, volume LOW, velocity SLOW, accel NEGATIVE, market_phase DECLINING. Aggregate 15m and regimes.BTC both SHORT_BIAS at the 07:45 dump, but the regime tape churns: 24 aggregate flips/24h and 24 BTC flips/24h (normal band \u2014 p50=19, p75=22, p95=26), so any direction state survives ~1 hour. Auto-trader reads CHOP (long score -30, BRACKET). Direction steers off regime labels are unreliable at this churn rate.\n\nPortfolio: 1 open trade \u2014 RUNE LONG (atr-trend+, 1.2h, +0.68%, meta_rsi 57.1, SL already ratcheted 0.45711 -> 0.45917 by the soft trail, trailing_activated=False pending MFE stamp). Regime labels say SHORT_BIAS, i.e. this LONG is counter-label, but atr-trend+ is 7d 6T 83.3% +$0.13 and the LONG side of the book is the profitable side this week (7d: LONG 76T 56.6% -$0.10 vs SHORT 21T 28.6% -$0.90). Hold while 5m holds above entry 0.46162; the trade is 0.28% from the +0.40% trail-arm level.\n\nWrong-side accounting for the 24h losers (5 trades, -$0.49): 4 of 5 never armed (mfe<=0.27) \u2014 the chop-entry class, not exits. ONDO SHORT entered at meta_rsi 82.4 and hit hard_max_loss with mfe 0.27 \u2014 it kept pumping, so the winning side was the LONG side all along; we shorted strength into a bounce. BANANA SHORT entered at meta_rsi 46.7, one point above the 45 hard floor, and lost \u2014 near-floor shorts are the documented losing cell (BANANA lesson). BABY/CC LONGs died in chop without arming. BTC ai-trader LONG actually armed (mfe 0.91) and gave it back on trail \u2014 the only exit-side loss.\n\nPattern: when the regime tape is churning at ~1 flip/hour, entries keyed to the current label chase the flip. The book's winners this week were LONGs entered at mid-band RSI (45-57) on trending families (atr-trend+, continuation+), not label-following shorts.",

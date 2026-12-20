@@ -6641,5 +6641,16 @@
     "after": "221 entries, updated 2026-12-20T04:49Z",
     "rationale": "AMPLIFY mandate requires >=1 proposal per run or a stated reason; every n>=10 net>0 30d cell was already owned, so this run found the un-owned axis: a validated cell whose volume is being blocked rather than one whose live PnL needs widening.",
     "impact": "zero trading behavior (no constant touched, WINNER_CELL_SIZE_MULT stays 1.0); a walk that clears all 5 bars escalates a cell-scoped gate carve-out to CEO"
+  },
+  {
+    "timestamp": "2026-12-20T08:43:26Z",
+    "agent": "brain_auditor",
+    "change": "Watchdog prompt: signal-stats SQL template LIKE '%x%' -> exact '=' match + sibling-variant verification rule (root cause of false 'warrior base disable' steer 2026-12-20 07:54Z)",
+    "type": "config",
+    "file": "automation/trade-watchdog/trade_watchdog_prompt.md",
+    "before": "AND signal LIKE '%<signal>%'",
+    "after": "AND signal = '<exact signal>' + EXACT-match verification rule",
+    "rationale": "LIKE matches +/- sibling variants; base warrior has 0 trades ever while the alert cited + variant stats as base — would have driven a wrong disable decision",
+    "impact": "no trading behavior change; prevents false pattern_alerts"
   }
 ]

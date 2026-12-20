@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-19T16:45:00Z",
+  "updated": "2026-12-20T08:43:26Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -5052,8 +5052,40 @@
       "prior_art": "session-brain 2026-12-20 'have we tried widening volume-buildup short entry' (5 hits): closest = [volume-break cluster, 2026-10-11] 'proposed fixes for the volume-buildup LONG side ... CEO approved rejecting disabling the 4 LONG signal, and held the -side fixes, SHORT exit config' (LONG-side, different axis) and [exit asymmetry, 2026-10-31] bare_source bypass-list suffix mismatch for volume-buildup+/- (a bypass bug, not a knife-gate exemption). amplify-why-not-2026-12-18 (#395) rejected a GLOBAL SHORT-RSI-HARD-FLOOR widen on BANANA-doctrine grounds — this entry is CELL-SCOPED and walks first. NO prior art found for a volume-buildup HIGH SHORT blocked-cohort CF walk.",
       "not_a_duplicate_of": "amplify-why-not-2026-12-18 (due 12-21) re-ranks LIVE trades_net cells; this entry asks the DIFFERENT question — was the VALIDATED cell's volume BLOCKED before it could fire. The formal weekly 12-21 must consume or supersede this entry, not duplicate it. Also distinct from amplify-bbsqueeze-high-long-clonehunt (12-25), which mines a different cell.",
       "risk": "low — zero behavior while no constant is touched; WINNER_CELL_SIZE_MULT stays 1.0; the only code touched by a SHIP would be a cell-scoped gate carve-out, and that is CEO-gated"
+    },
+    {
+      "id": "amplify-jup-short-blocked-clonehunt",
+      "kind": "amplify",
+      "proposal_type": "(c) clone-hunt — mine gate_shadow jup_yolo_mirrored SHORT setups blocked by quality gates (SHORT-REGIME-GATE, SHORT-RSI-FLOOR-KNIFE) against the early jup SHORT winner profile; EXCLUDES COMBO-STALE/CONFLUENCE-EXPIRY (staleness = correctness, not quality). NOT notional-mult, NOT time-based.",
+      "status": "open",
+      "created_at": "2026-12-20T08:43:26Z",
+      "created_by": "brain_auditor #408",
+      "deadline": "2026-12-28T00:00:00Z",
+      "default": "NO-SHIP — if the walk does not clear every bar by deadline, close",
+      "stream": "jup_yolo_mirrored | SHORT | NORMAL+HIGH — EARLY label (cells n=7/n=5 <10); combined 12T 14d-ish 30d +0.17 (HIGH 5T 80% +0.09 avg 0.018/trade CLEARS 0.01247 fee bar; NORMAL 7T 85.7% +0.09 avg 0.011 fails fee bar alone)",
+      "evidence_408": "PG 30d cells: jup HIGH SHORT 5T 80% +0.09, jup NORMAL SHORT 7T 85.7% +0.09 (both unowned — no open disposition covers jup SHORT; open jup entry is NORMAL LONG 12-23). SHADOW (brain/shadow_trades.db, 14d): jup SHORT = 5317 blocked / 1163 passed = most-blocked source+direction in the book; blocked-by-gate: COMBO-STALE 2420 (EXCLUDED), CONFLUENCE-EXPIRY 1023 (EXCLUDED), HOTSET-EXIT 497 (EXCLUDED — exit gate not entry quality), SHORT-REGIME-GATE 445, EXEC-BLOCK 257, SHORT-RSI-FLOOR-KNIFE 172, BTC-CRASH 151, RR-ENGINE-HARD-BLOCK 109, OVERSOLD-KNIFE 75, SHORT-CONTINUUM 71. Walk scope = SHORT-REGIME-GATE 445 + SHORT-RSI-FLOOR-KNIFE 172 + OVERSOLD-KNIFE 75 + SHORT-CONTINUUM 71 = 763 candidate setups. Winner profile to match: meta_rsi 45-70 mid-band, vol NORMAL/HIGH, not-stale (<5m at detect). UNITS GUARD: pnl_usdt basis only — pnl_pct is LEVERAGED. Knife-gate (RSI<35) carve-out if any = CEO-gated, BANANA doctrine — walk reports, does not ship carve-outs. Prior art: session-brain 'jup short clone hunt blocked setups counterfactual' (3 hits, all copy_trader-yolo mirroring mechanics 2026-11-05) = NO prior art on this hunt.",
+      "bars": {
+        "i_n_ge_20": "PENDING walk — candidate pool 763 (14d) must yield >=20 walkable on 1m candles",
+        "ii_same_sign_windows": "PENDING — walk must report 7/14/30d same-sign on its counterfactual",
+        "iii_split_halves": "PENDING — deferred to walk output",
+        "iv_token_breadth": "PENDING — walk must report distinct tokens",
+        "v_materiality": "SHIP only if walk nets > +$0.50/30d pnl_usdt AND WR>=55% AND fk<=20%",
+        "vi_fee_bar": "avg net/trade must clear $0.01247",
+        "vii_impact_on_winners": "clone-hunt walks BLOCKED setups only — zero live winners touched by construction; any gate carve-out is a separate CEO decision"
+      },
+      "measurement": "python3 one-off walker over brain/shadow_trades.db rows (source LIKE '%jup_yolo_mirrored%', direction=SHORT, gate_blocked=1, gate_name IN quality set) joined to 1m candles in data/candles.db; report n_walkable, net_pnl_usdt, WR, fk, token count, window signs; write evidence_note_408 into this entry"
+    },
+    {
+      "id": "eval-long-rsi-ceiling-70-remeasure",
+      "kind": "eval",
+      "status": "open",
+      "created_at": "2026-12-20T08:43:26Z",
+      "created_by": "brain_auditor #408",
+      "deadline": "2026-12-27T00:00:00Z",
+      "default": "KEEP 75 unless every bar flips — CEO 2026-10-09 explicitly ruled 'NOT 70' on then-positive data; this eval exists because that data has decayed, not to override the CEO silently",
+      "desc": "LONG_RSI_CEILING 70-75 band DECAY re-measure. CEO 2026-10-09 keep-open rationale: '70-75=38T 47.4%WR +$0.24 (keep)... NOT 70: would block the positive 70-75 band'. Fresh PG 2026-12-20: 30d band 18T 27.8% -0.56 (5 winners +0.41 / 13 losers -0.97); 14d 9T 22.2% -0.76; split-half OLD(15-30d) +0.01 vs NEW(0-15d) -0.57. [exit asymmetry 2026-10-31] still saw 'LONG >=70 still prints (+0.85)' — decay happened inside the last 3 weeks. BARS NOT MET at registration: n=18 < 20; split-half sign disagreement (old +0.01 not negative); CEO explicit prior ruling. Re-measure at deadline with n>=20: if 30d band net still < 0 AND new-half negative AND n>=20, present 75->70 to CEO as a data-changed re-opening (never ship unilaterally — CEO-gated constant per 2026-10-09 ruling). Impact-on-winners pre-computed: 30d winners in band = 5T +0.41 (rider 2, r2v2 combos 2, continuum 1) would be blocked by a 70 ceiling — quote this to CEO alongside the save."
     }
   ],
-  "updated_at": "2026-12-20T04:49:35Z",
-  "updated_by": "brain_auditor #407"
+  "updated_at": "2026-12-20T08:43:26Z",
+  "updated_by": "brain_auditor #408"
 }

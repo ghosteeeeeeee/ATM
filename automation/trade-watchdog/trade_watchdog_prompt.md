@@ -329,9 +329,19 @@ killing a profitable signal.
 SELECT COUNT(*), ROUND(SUM(pnl_usdt),2),
        ROUND(100.0*SUM(CASE WHEN pnl_usdt>0 THEN 1 ELSE 0 END)/COUNT(*),1)
 FROM trades WHERE status='closed' AND close_time > NOW()-INTERVAL '7 days'
-  AND signal LIKE '%<signal>%';
+  AND signal = '<exact signal>';   -- EXACT match, never LIKE '%x%'
 -- repeat for 14 days
 ```
+
+**EXACT-match rule (brain_auditor #408, 2026-12-20):** `LIKE '%warrior-sr-confirm%'`
+returns the `warrior-sr-confirm+` rows too — sibling `+`/`-`/bare variants are DIFFERENT
+signals with different flags and different lives. The 2026-12-20 07:54Z pattern_alerts
+cited "base 5T/7d 40% -$0.10 · 14d 11T 18.2% -$0.82" as base traffic; those numbers are
+`warrior-sr-confirm+` exactly (killed 12-14), and base has **0 trades ever** in PG. Before
+citing any signal's n/WR/PnL, run `SELECT signal, COUNT(*) ... WHERE signal = '<exact>'`
+and confirm the returned `signal` column equals the name you are about to write. If the
+exact-match count is 0, the stats you are holding belong to a sibling variant — say so or
+drop the alert.
 
 If 7d or 14d is net **positive**, write the steer as `info`/`monitor` with all three
 windows quoted, not `warning` with "consider disabling".

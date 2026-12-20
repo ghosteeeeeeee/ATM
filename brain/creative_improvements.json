@@ -14788,5 +14788,35 @@
     "category": "exit tuning",
     "status": "measured-rejected",
     "risk": "n/a"
+  },
+  {
+    "date": "2026-12-20",
+    "run": 408,
+    "idea": "Regime flip-rate arm-outcome tag (shadow-only, zero behavior)",
+    "rationale": "Watchdog deep-analysis 2026-12-20 07:54Z: regime tape churns ~24 flips/24h (p50=19, p95=26) so any direction state survives ~1h and 'entries keyed to the current label chase the flip'. Prior art: CHOP_DETECTOR_ENABLED exists and watchdog already computes flip rate, but NO arm-outcome join by flip bucket found (session-brain 'regime flip rate churn arm rate entry quality tag' 4 hits, none on this join). Tag each closed trade with flip_count_24h at open_time (from regime log), bucket (<p50 / p50-p75 / >p75), report 14d arm-rate (mfe>=0.40) + net per bucket weekly. If arm rate degrades monotonically above p75 with n>=20, propose confluence requirement for high-churn windows — CEO-gated. Zero behavior until then.",
+    "expected_impact": "measurement only; if confirmed, entry-quality fix for the never-armed chop class (7d never-armed 39T 5.1% -3.27)",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-20",
+    "run": 408,
+    "idea": "Dormant-ENABLED signal census (weekly, report-only)",
+    "rationale": "Side-find #408: WARRIOR_SR_CONFIRM_ENABLED=True but base has 0 trades EVER in PG — dead flag carrying a live-looking config line, and it let a watchdog analyst misattribute + variant stats to base (fixed in trade_watchdog_prompt.md this run). A 30d census of ENABLED flags with 0 closed trades would surface the next dormant flag before an analyst does. No prior census found (session-brain 'watchdog pattern alerts mislabeled' 4 hits, none on dormant-flag census).",
+    "expected_impact": "prevents false steers + prunes config noise; no PnL impact directly",
+    "category": "system hygiene",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-20",
+    "run": 408,
+    "idea": "Watchdog pattern_alerts exact-signal verification (SHIPPED this run as prompt fix)",
+    "rationale": "2026-12-20 07:54Z pattern_alerts cited 'warrior-sr-confirm base 14d 11T 18.2% -0.82 — guard allows disable steer'. PG exact match: those numbers are warrior-sr-confirm+ (killed 12-14) exactly; base = 0 trades ever. Root cause: guard SQL template used signal LIKE '%<signal>%' which matches +/- siblings. Fixed in automation/trade-watchdog/trade_watchdog_prompt.md (EXACT-match rule + verification step).",
+    "expected_impact": "eliminates sibling-variant stat misattribution in watchdog alerts",
+    "category": "bug fix",
+    "status": "shipped",
+    "risk": "low"
   }
 ]
