@@ -14840,5 +14840,23 @@
     "date": "2026-12-20T12:40:54Z",
     "agent": "brain_auditor",
     "run": 409
+  },
+  {
+    "date": "2026-12-20T16:45:00Z",
+    "idea": "Payoff-trap watchdog steer SHIPPED (#409 suggested, implemented #410): n>=10 + WR>=55 + net<0 over 14d -> warning steer in analyze_signal_quality",
+    "rationale": "Kill screen (WR<50) and cold check (pnl<-2) both blind to high-WR-net-negative class; jup 59.5% WR -0.54 and rider 58.3% -0.71 tripped neither",
+    "expected_impact": "zero trading behavior; surfaces payoff decay ~14d before kill-screen bars can see it",
+    "category": "monitoring",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-20T16:45:00Z",
+    "idea": "jup stop-tighten era payoff read EXECUTED (#409 creative 2): pre/post 2026-11-04 ENFORCE clamp 0.75%",
+    "rationale": "Was the clamp responsible for jup's recent payoff decay?",
+    "result": "PRE (10-30..11-03) 117T 59.8% -2.03 payoff 0.41 vs POST (11-04+) 132T 67.4% +0.61 payoff 0.52 = clamp HELPED (+2.64 swing, WR +7.6pp); decay is recent only: post-30d 78T -0.37 payoff 0.46, post-14d 37T -0.54 payoff 0.49; loser mass moved to atr_sl_hit 23T -3.13 0% WR (hard_max 19T -3.50 pre-clamp era). Stop-tune lever already measured-rejected same day (#409) -> NO CHANGE",
+    "category": "diagnostic",
+    "status": "measured-no-change",
+    "risk": "none"
   }
 ]

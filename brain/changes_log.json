@@ -6652,5 +6652,16 @@
     "after": "AND signal = '<exact signal>' + EXACT-match verification rule",
     "rationale": "LIKE matches +/- sibling variants; base warrior has 0 trades ever while the alert cited + variant stats as base — would have driven a wrong disable decision",
     "impact": "no trading behavior change; prevents false pattern_alerts"
+  },
+  {
+    "timestamp": "2026-12-20T16:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #410: payoff-trap watchdog steer (n>=10, WR>=55, net<0 14d -> warning) in analyze_signal_quality + _selfcheck_payoff_trap 4 fixtures — closes #409 creative #1",
+    "type": "config",
+    "file": "scripts/trade_watchdog.py",
+    "before": "cold (pnl<-2) and hot (pnl>5) only; jup/rider class invisible",
+    "after": "elif payoff-trap branch; selfcheck PASS; live dry-run flags jup_yolo_mirrored 59.5% -0.54 and btc-pump-rider+ 58.3% -0.71",
+    "rationale": "kill screen requires WR<50 so high-WR-net-negative bleeder class never surfaces; pre-registered #409",
+    "impact": "zero trading behavior (monitoring only); hermes_constants untouched"
   }
 ]

@@ -1224,6 +1224,23 @@ def analyze_signal_quality(signal_perf, btc_regime):
                 "auto_executable": False
             })
 
+        # #410 payoff trap (pre-registered #409): WR>=55 but net<0 = avg win
+        # smaller than avg loss. Kill screen (WR<50) and cold (<-2 USDT) both
+        # miss this class — jup_yolo_mirrored 14d 59.5% WR net -0.54 tripped
+        # neither. elif so a cold signal doesn't double-fire.
+        elif perf["total"] >= 10 and perf["wr"] >= 55 and perf["total_pnl"] < 0:
+            steers.append({
+                "severity": "warning",
+                "category": "health",
+                "title": f"Signal '{sig}' payoff trap: {perf['wr']}% WR but "
+                         f"{perf['total_pnl']:+.2f} USDT",
+                "detail": f"{perf['total']} trades at {perf['wr']}% WR still net "
+                          f"{perf['total_pnl']:+.2f} USDT in last 14 days — avg win "
+                          f"< avg loss (payoff < 1). High WR hides it from the "
+                          f"kill screen.",
+                "auto_executable": False
+            })
+
         # Hot signal: encourage
         if perf["total"] >= 3 and perf["total_pnl"] > 5 and perf["wr"] >= 55:
             steers.append({
@@ -3374,6 +3391,7 @@ def main():
         print("selfcheck PASS: 5 interval-merge cases")
         _selfcheck_streak_advice()
         _selfcheck_regime_alignment()
+        _selfcheck_payoff_trap()
         return
 
     # Determine mode (recommend → autopilot after 48h)
@@ -3719,6 +3737,29 @@ def _selfcheck_regime_alignment():
     assert not [s for s in st if s["severity"] == "warning"], st
 
     print("SELFCHECK PASS: regime-alignment 5 fixtures (a-e)")
+
+
+def _selfcheck_payoff_trap():
+    """Fixtures for the #410 payoff-trap steer (#409 pre-registered)."""
+    # (a) jup-class: n>=10, WR>=55, net<0 -> fires
+    perf = {"jup_yolo_mirrored": {"total": 37, "wins": 22, "wr": 59.5,
+                                  "total_pnl": -0.54, "avg_pnl": -0.015}}
+    st = analyze_signal_quality(perf, {})
+    t = [s for s in st if "payoff trap" in s["title"]]
+    assert len(t) == 1 and t[0]["severity"] == "warning", st
+    assert "jup_yolo_mirrored" in t[0]["title"], t
+    # (b) cold signal (pnl<-2) does NOT double-fire the trap (elif)
+    perf = {"sig-cold": {"total": 20, "wins": 12, "wr": 60.0,
+                         "total_pnl": -3.10, "avg_pnl": -0.155}}
+    st = analyze_signal_quality(perf, {})
+    assert len(st) == 1 and "is cold" in st[0]["title"], st
+    # (c) WR<55 or net>=0 or n<10 -> no trap
+    for p in ({"total": 37, "wr": 49.0, "total_pnl": -0.54, "avg_pnl": -0.01},
+              {"total": 37, "wr": 70.0, "total_pnl": +0.54, "avg_pnl": +0.01},
+              {"total": 9, "wr": 80.0, "total_pnl": -0.30, "avg_pnl": -0.03}):
+        st = analyze_signal_quality({"sig-x": dict(p, wins=1)}, {})
+        assert not [s for s in st if "payoff trap" in s["title"]], (p, st)
+    print("SELFCHECK PASS: payoff-trap 4 fixtures (a-c)")
 
 
 if __name__ == "__main__":
