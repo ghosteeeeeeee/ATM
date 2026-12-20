@@ -14738,5 +14738,25 @@
     "category": "verdict",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-20",
+    "run": 406,
+    "idea": "LONG dip-vs-chase entry profile via momentum_state (shadow telemetry, NO filter)",
+    "rationale": "30d: LONG falling 90T 65.6% WR +0.10 (dip-buy) vs LONG rising 170T 48.2% -1.33 (chase) — biggest single-axis WR spread found this run. BUT 7d rising 24T +0.08 flips sign -> windows disagree, so shadow-only per quality rules. Prior art query: no direct momentum_state entry-filter found (only generic momentum discussions).",
+    "expected_impact": "Diagnoses which LONG signals chase; if 7d/30d converge same-sign over 2 more weeks, candidate entry-quality filter for chasing sources only",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "medium"
+  },
+  {
+    "date": "2026-12-20",
+    "run": 406,
+    "idea": "rsi_drift detect-vs-exec guard (|rsi_detect - rsi_exec| > 20 block)",
+    "rationale": "Triggered by ONDO side-question (drift 26.5) — MEASURED AND REFUTED before proposing: 30d |drift| 20-30 = 32T 62.5% WR +0.76 BEST bucket, >=30 = 2T 100%, <10 = 275T 55.3% -3.78 worst. High drift = better outcomes. Logged so this idea is never re-proposed.",
+    "expected_impact": "none — rejected offline",
+    "category": "entry filter",
+    "status": "measured-rejected",
+    "risk": "n/a"
   }
 ]

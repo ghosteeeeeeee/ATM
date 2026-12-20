@@ -3677,7 +3677,7 @@
     {
       "id": "monitor-r2v2-extreme-cell",
       "kind": "eval",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-11-28T09:05:00Z",
       "created_by": "brain_auditor #312",
       "deadline": "2026-12-20T00:00:00Z",
@@ -3688,7 +3688,10 @@
       "mid_flight_378": "MID-FLIGHT #378 2026-12-13T04:45Z: 30d n=19 (bar n>=20 not yet met, 1 short). All three windows same-sign negative: 7d -0.70 (7T 14.3% arm 0%) / 14d -0.60 (10T 30% arm 20%) / 30d -1.19 (19T 31.6% arm 26%). STRUCTURAL BAR CONCERN for the 12-20 read: winner-kill limb as written is likely unsatisfiable for a regime-block — 5 of 6 (83%) of 30d winners sit in EXTREME (signal fires 15/19=79% EXTREME), so blocking EXTREME always fails <=20%. Sub-cohort nets: EXTREME 15T -0.78 / non-EXTREME 4T -0.41 = BOTH lose. RECOMMENDATION for deadline read: evaluate WHOLE-SIGNAL kill (30d save -1.19, 30d kill-screen bar n>=15 sub50 net<0 ALREADY MET) vs regime-block (save only -0.78, fails winner-kill). Default still NO CHANGE until 12-20. Prior art: amplify-r2v2-long3-clonehunt NO-SHIP 11-28; WINNER_CELLS drop note 11-28 ('fires ONLY in EXTREME = LOSING regime'); session [exit asymmetry 2026-10-31] exit-system framing (weak cite).",
       "mid_flight_378_at": "2026-12-13T04:46:40Z",
       "mid_flight_380": "MID-FLIGHT #380 2026-12-13T12:50Z: 30d whole-signal n=19 (bar n>=20 still 1 short) 31.6% net -1.19 gross / -1.37 net-of-fee; EXTREME cell n=15 33.3% -0.93. Winner-kill concern unchanged: 5 of 6 (83%) of 30d winners sit in EXTREME -> regime-block limb unsatisfiable, WHOLE-SIGNAL KILL remains the only viable lever at the 12-20 read. 7d 7T 14.3% -0.70 / 14d 10T 30.0% -0.60 = all same-sign. Default NO CHANGE.",
-      "updated": "2026-12-13T12:55:00Z"
+      "updated": "2026-12-13T12:55:00Z",
+      "disposition": "CLOSED MOOT brain_auditor #406 2026-12-20 — the regime-block question is superseded: r2v2-long3 whole family is ALREADY KILLED (SIGNAL_SOURCE_BLACKLIST_PREFIX r2v2-long since 2026-12-14 CEO kill line + exact entry line 547). Last open 2026-12-10, 0 opens in 7d. Deadline re-measure run anyway: whole-signal 30d n=17 35.3% -0.81 / 14d 8T 25% -0.51 / 7d n=0; EXTREME cell 30d 15T 33.3% -0.75; winner-kill limb structurally unsatisfiable (5/6=83% of 30d winners in EXTREME, >20% bar); non-EXTREME 30d 2T -0.06 = both sub-cohorts negative. Even whole-signal kill save +0.81/30d < +$1.00 bar. NO CHANGE moot — family blacklisted.",
+      "statused_by": "brain_auditor #406",
+      "statused_at": "2026-12-20T00:45:00Z"
     },
     {
       "id": "amplify-gatesearm-profile-clonehunt",
@@ -3769,7 +3772,7 @@
     {
       "id": "atrws-block-counterfactual-read",
       "kind": "eval",
-      "status": "open",
+      "status": "done",
       "deadline": "2026-12-20T00:00:00Z",
       "created_by": "brain_auditor #319",
       "created_at": "2026-11-29T12:50:00Z",
@@ -3784,7 +3787,21 @@
         "win": 1,
         "verdict": "COLLECTING — n=1<10 -> KEEP gate (p=0.005 backtest stands; 1 event AIXBT SHORT armed+WIN cannot overturn). selfcheck PASS. Accrual slow (~1 event/6d) — gate rarely fires after wrong-side block shipped."
       },
-      "due": "2026-12-20T00:00:00Z"
+      "due": "2026-12-20T00:00:00Z",
+      "read_20261220": {
+        "at": "2026-12-20T00:45:00Z",
+        "by": "brain_auditor #406",
+        "n": 13,
+        "win": 6,
+        "loss": 3,
+        "ambig": 2,
+        "never_moved": 2,
+        "would_win_pct": 46.2,
+        "verdict": "KEEP — n=13 >=10 bar MET but would-win 46.2% < 50% FLIP bar FAILS. Gate stays (backtest fisher p=0.005 stands). Accrual jumped from n=1 (12-05) to n=13 since wrong-side block shipped 11-29. selfcheck PASS. Never auto-revert per entry rule; no CEO escalation needed."
+      },
+      "disposition": "CLOSED KEEP brain_auditor #406 2026-12-20 — see read_20261220.",
+      "statused_by": "brain_auditor #406",
+      "statused_at": "2026-12-20T00:45:00Z"
     },
     {
       "id": "amplify-rider-extreme-clonehunt",
@@ -4988,7 +5005,15 @@
       "default_action": "MONITOR / NO CHANGE — n=11 pc- SHORT closes in 60d (bar is n>=15); RSI entry routing prior art exhausted (PUMP_CHAIN_SHORT_RSI_MIN=45 live; 40-45 carve-out reverted 2026-10-21; 45->50 REJECTED 2026-10-16 as it kills the 45-50 profit band).",
       "desc": "Watchdog routed 'pump-chain SHORT legs 7d/14d 5T 0%WR -$0.59' to brain-auditor for leg-level regime/RSI routing. Measured: 4/5 losers reached MFE 0.77-1.16 (right side initially, past +0.40 arm) then round-tripped; 60d exit mix = atr_sl_hit 7T -$0.63 0%WR, hard_sl 3T -$0.30 0%WR, rr_engine_trail_hit 1T +$0.34 100%WR. Root cause class is EXIT GIVEBACK (rr_engine path), not entry RSI — note label-attribution ambiguity: session 2026-10-21 confirmed generic ATR check steals rr_engine labels (atr_trail_hit case), so some atr_sl_hit rows may be RR-tightened SLs. Entry check: meta_rsi absent from _signal_metadata on all 5 rows (empty dict) — RSI autopsy not possible from PG; BANANA meta_rsi 46.7 per watchdog (mid-band, passes floor 45).",
       "threshold": "Act only if ALL: (i) 60d pc- SHORT n>=15; (ii) exit-race telemetry (see creative #1) shows rr_trail should have fired before ATR SL on >=50% of losers; (iii) counterfactual net pnl_usdt >= +$1.00/30d UNITS GUARD; (iv) fk <20% of pc- SHORT winners. Else CLOSE as monitor at 12-26.",
-      "measurement": "PG query on signal LIKE '%pump-chain-%' AND direction='SHORT': exit_reason mix, mfe_pct>=0.40 share, hold times; join with new exit-race log lines if shipped."
+      "measurement": "PG query on signal LIKE '%pump-chain-%' AND direction='SHORT': exit_reason mix, mfe_pct>=0.40 share, hold times; join with new exit-race log lines if shipped.",
+      "evidence_log": [
+        {
+          "at": "2026-12-20T00:45:00Z",
+          "by": "brain_auditor #406",
+          "note": "Watchdog 12-20 re-trips PUMP_CHAIN_V5_SHORT monitor (bar: revert if 7d WR < 50%; observed 7d 5T 0%WR -$0.59, 14d identical = all traffic <7d). Uphold #405 MONITOR call: n=5 too small to blind-kill, losses are entry-quality inside the CORRECT short direction (auto-trader shorts +$3.14/7d per watchdog scorecard) — entries fired AFTER the dump (BANANA mfe 0.81 then atr_sl). New evidence this run: contrarian join 00:30Z shows pc- flip-WR 75.2% n=154 when BTC ema300=BELOW (chi2 p=5.5e-06 heterogeneous) = the flip would win most below-tape = consistent with shorting-after-dump, not wrong direction. Full family review stays due 12-26 with giveback/watch disposition; do NOT revert V5_SHORT on n=5."
+        }
+      ],
+      "updated": "2026-12-20T00:45:00Z"
     },
     {
       "id": "amplify-continuation-high-long-early",

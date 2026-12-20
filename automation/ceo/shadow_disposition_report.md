@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-19T20:44:58.340520+00:00
-registry: 220 entries (open=25)
+# Shadow disposition report — 2026-12-20T00:39:56.361920+00:00
+registry: 220 entries (open=23)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -123,6 +123,7 @@ registry: 220 entries (open=25)
 - DONE long-rsi-floor30-shadow: ADJUDICATED 2026-11-30 (audit #321): NO ENFORCE — keep LONG_RSI_FLOOR=20. Registered token-day dedup join (method per evidence_note_320): 1,779 raw [LONG-FLOOR30-SHADOW] lines across pipeline.log current+2 archives + signal-compactor current+2 archives + trade-watchdog (11-16..11-29) -> 89 distinct token-days. Join to PG LONG trades on those token-days: n=53, WR 54.7%, gross -0.26, fees 0.79, NET-OF-FEE -1.05. Bar = enforce iff net-of-fee negative AND WR<45% AND n>=20 AND <=5 winners/day blocked: net NEGATIVE pass, n=53 pass, winners/day 2.07 pass, **WR 54.7% >= 45% FAIL** -> iff not satisfied -> default keep floor 20. Cross-check (different field, labeled): entry_rsi_14 in [20,30) LONG 11-16..29 = 9T 55.6% -0.33 -> also fails WR<45% bar (n=9<20 anyway). 62/89 token-days had 0 joined trades (detections mostly never executed — other filters already catch them). Revert rule not reached (no enforce). Session cit: [risk-budget decision 2026-10-21] LONG_RSI_FLOOR was 30 pre-Sep-29; CEO lowered 30->20 2026-09-29 on 'RSI<25 LONG 5T 80%WR BEST' oversold-bounce evidence. Owner CEO; flag LONG_RSI_FLOOR_SHADOW30 can stay True for continued logging or be turned off — default keep logging. (?)
 - DONE hl-copy-plus-shadow: ADJUDICATED 2026-11-30 (audit #321): NO DISABLE — HL_COPY_SIGNAL_PLUS_ENABLED stays True. Governing window = post-shadow-start would-skip cohort (the counterfactual the shadow exists to measure): 6 LONG trades since 11-16, net 0.00 (n=6 < n>=10 bar; net not negative) -> threshold NOT met -> default keep enabled. Stated alternative window per evidence_note_320: 30d 18T LONG -0.33 WR 22.2% (net-of-fee ~-0.55) = bar met on 30d, but that cohort is pre-shadow history that motivated the shadow, not the fresh counterfactual — using it would render the shadow pointless. KEY FACT: 0 LONG trades since the 11-20 bypass removal (last close 11-17 WLD; 7d = 0 trades) -> 'if still bleeding 7d -> flip' trigger NOT met. Revert cell check: no regime >=55% WR n>=8 (since-11-16: EXTREME 4T 50% +0.03 / HIGH 2T 0% -0.30) — no revert protection needed either way. Rate axis (orthogonal, monitor): hl_copy over-fire 3.73x baseline per #271 freq_deviation — rate, not direction. Log path corrected #320: evidence in logs/hl-copy.log (429 lines), NOT pipeline.log. Owner CEO; re-open only if LONG bleeding resumes. (?)
 - OPEN hotset-pin-approved-shadow: deadline=2026-12-21T00:00:00Z | (no parseable source)
+  -> DECISION DUE within 24h for hotset-pin-approved-shadow
 - DONE amplify-pumpchain-normal-short-early: NO CHANGE / CLOSED why-not 2026-12-01T13:05:00Z (brain_auditor #327): cell pump-chain- NORMAL SHORT = 0 trades in 7d/14d/30d (was 5T/30d at 11-18 creation — aged out or never refired). Bar (i) n>=10 FAIL (n=0). Cell is dormant, not bleeding. Default NO CHANGE; weekly 30d screen re-emits if it fires again. Not in WINNER_CELLS_VALIDATED. (?)
 - DONE kill-line-shadow-enforce: ? (?)
 - DONE amplify-rider-fade-threshold-walk: ? (?)
@@ -173,10 +174,10 @@ registry: 220 entries (open=25)
 - DONE zscore-long-gate-deadcode: NO CHANGE / CLOSED EARLY 2026-12-04T01:00Z (brain_auditor #340, deadline 12-05) via limb (a). Anchor2 (2026-12-04, fresh 30d PG): band z_score_tier=high AND LONG n=60 WR 48.3% net -$1.00 vs rest-LONG WR 56.1%, fisher p=0.30726 >=0.05. Anchor1 (2026-11-28 #312): p=0.13694. BOTH anchors >=0.05 -> cell is window-noise, entry closes, block NOT shipped. 14d p=0.24413 net -$0.39; 7d band net +$0.38 POSITIVE (kill_condition 'band net goes positive' also tripped). fk30d 29/156=18.6% (<20% bar, moot). Dead decider_run.py:4230 branches LEFT IN PLACE: inert since inception (0 [Z-SCORE] lines ever, vocabulary mismatch can never match) — limb (c) delete did not fire (a fired first); deleting live-decider code for zero-execution branches is not worth the money-path risk. Documented notice remains. (?)
 - OPEN amplify-prearm-deadline-20m-shadow: deadline=2026-12-14T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for amplify-prearm-deadline-20m-shadow
-- OPEN monitor-r2v2-extreme-cell: deadline=2026-12-20T00:00:00Z | (no parseable source)
+- DONE monitor-r2v2-extreme-cell: CLOSED MOOT brain_auditor #406 2026-12-20 — the regime-block question is superseded: r2v2-long3 whole family is ALREADY KILLED (SIGNAL_SOURCE_BLACKLIST_PREFIX r2v2-long since 2026-12-14 CEO kill line + exact entry line 547). Last open 2026-12-10, 0 opens in 7d. Deadline re-measure run anyway: whole-signal 30d n=17 35.3% -0.81 / 14d 8T 25% -0.51 / 7d n=0; EXTREME cell 30d 15T 33.3% -0.75; winner-kill limb structurally unsatisfiable (5/6=83% of 30d winners in EXTREME, >20% bar); non-EXTREME 30d 2T -0.06 = both sub-cohorts negative. Even whole-signal kill save +0.81/30d < +$1.00 bar. NO CHANGE moot — family blacklisted. (?)
 - DONE amplify-gatesearm-profile-clonehunt: NO SHIP (2026-12-05 brain_auditor #346, result_20261205; field backfilled 12-07 #349 — verdict was stranded in result key while disposition read "open"). run1 false SHIP (entry-candle ts> bug) caught+fixed; run2 n=189 arm 56.1% net +0.33 but bar (iv) FAIL (w7 -0.08 vs w14/w30 +) + half-split h1 +1.05 / h2 -0.72 decay -> CONFLUENCE/CTX gates earned keep. Script brain/analysis/gatesearm_clonehunt_2026-12-05.py selfcheck PASS. (?)
 - DONE eval-manualsl-giveback-census: ? (2026-12-04T20:55:00+00:00)
-- OPEN atrws-block-counterfactual-read: deadline=2026-12-20T00:00:00Z | (no parseable source)
+- DONE atrws-block-counterfactual-read: CLOSED KEEP brain_auditor #406 2026-12-20 — see read_20261220. (?)
 - OPEN amplify-rider-extreme-clonehunt: deadline=2026-12-14T00:00:00Z | (no parseable source)
   -> deadline passed (packet already issued) for amplify-rider-extreme-clonehunt
 - OPEN arm-addon-pyramid-shadow: deadline=2026-12-14T00:00:00Z | (no parseable source)
@@ -222,6 +223,7 @@ registry: 220 entries (open=25)
 - OPEN ns1-goal-2026-12: deadline=2026-12-22T00:00:00Z | (no parseable source)
 - DONE postbatch-bleed-rulings-1217: RULED (2026-12-17)
 - OPEN amplify-why-not-2026-12-18: deadline=2026-12-21T00:00:00Z | (no parseable source)
+  -> DECISION DUE within 24h for amplify-why-not-2026-12-18
 - OPEN long-bias-above-enforce-first-read: deadline=2026-12-24T00:00:00Z | (no parseable source)
 - OPEN amplify-bbsqueeze-high-long-clonehunt: deadline=2026-12-25T00:00:00Z | (no parseable source)
 - OPEN phantom-allow-trail-lock-postship: deadline=2026-12-25T00:00:00Z | (no parseable source)
