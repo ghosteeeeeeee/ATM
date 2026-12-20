@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-20T08:43:26.178545+00:00
-registry: 223 entries (open=26)
+# Shadow disposition report — 2026-12-20T12:40:10.056505+00:00
+registry: 224 entries (open=26)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -233,3 +233,4 @@ registry: 223 entries (open=26)
 - OPEN amplify-volume-buildup-high-short-clonehunt: deadline=2026-12-27T00:00:00Z | (no parseable source)
 - OPEN amplify-jup-short-blocked-clonehunt: deadline=2026-12-28T00:00:00Z | (no parseable source)
 - OPEN eval-long-rsi-ceiling-70-remeasure: deadline=2026-12-27T00:00:00Z | (no parseable source)
+- DONE jup-payoff-exit-economics-answer: ANSWERED 2026-12-20 brain_auditor #409: root cause = never-armed atr_sl chop class, NOT entry direction. PG exact-match 14d: 36T 61.1% gross -0.29 fees 0.50 NET -0.79; armed 20T 95.0% +1.28 vs never 16T 18.8% -1.57; atr_sl/hard_sl losers n=13 hold median 65.7m avg_mfe 0.131 (never near 0.40 arm) total -1.65 vs pm_trail 20T +1.28 hold median 57.9m; avg_win +0.062 vs avg_loss -0.119 = payoff 0.52. EVERY lever already owned: (1) PM_TRAIL_ACTIVATE_PCT CEO_PROTECTED MUST BE 0.40, arm-level eval jup-trail-atr-arm-shadow CLOSED 12-17 #392 (0.40>0.60>0.75, 1.0xATR 0/18 known-bad); (2) stop-loosen ESCALATE CANCELLED #315 (would undo CEO STOP_TIGHTEN clamp 0.75% since 11-04); (3) TAT extend 52->90m FAIL #258 (net30 -0.51) + jup TAT 90m structurally fires AFTER median loss hold 65.7m; (4) prearm domain handed to structure stops by CEO redesign 11-22 (prearm-enforce-day7-read MOOT); (5) 1xATR trail NO-SHIP jup-trail-shadow-1xatr. Verdict: exit asymmetry on never-armed class is the whole answer; next exposure = jup|NORMAL|LONG cell remeasure 12-23 (open). Cit: [mfe exit 2026-10-31], [exit asymmetry 2026-10-31]. (?)

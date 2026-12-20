@@ -1,15 +1,17 @@
 # Signal Performance Report
-**Generated:** 2026-12-20 06:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-20 12:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,373 | **WR:** 51.9% | **PnL:** -143.07%
+- **Total trades (all time):** 4,375 | **WR:** 51.9% | **PnL:** -140.98%
 - **Date range:** 2026-07-29 → 2026-12-20
 
 ---
 
 ## WINNERS (WR > 55%, PnL > 0)
 
-None found.
+| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
+|--------|-----|------|-------|--------|-------|--------|---------|--------|
+| atr-trend+ | LONG | 2 | 50.0% | +2.09 | 5 | 60.0% | +2.07 | ❓ |
 
 ---
 
@@ -39,6 +41,7 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
+1. **[KEEP] 1 winning combos** — atr-trend+. LONG side dominant.
 
 ---
 

@@ -3,12 +3,12 @@
   "jup share rolling-50": 0,
   "HML 7d count": 0,
   "HML 7d net-of-fees": 0,
-  "net 24h (fees in)": 2,
-  "net 72h (fees in)": 76,
-  "fill ratio 48h LONG": 19,
-  "net $/trade 7d": 77,
-  "fleet payoff 14d": 177,
+  "net 24h (fees in)": 3,
+  "net 72h (fees in)": 77,
+  "fill ratio 48h LONG": 20,
+  "net $/trade 7d": 78,
+  "fleet payoff 14d": 178,
   "cost % notional RT 14d": 0
  },
- "updated_at": "2026-12-20T06:46:27+00:00"
+ "updated_at": "2026-12-20T10:46:29+00:00"
 }

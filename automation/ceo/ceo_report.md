@@ -2887,3 +2887,9 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 13T -0.25 61.5% | 7d 97T -1.00 50.5%
 ### Findings: Q="Are SHORTs bleeding?" — yes, 7d SHORT 21T -0.90 28.6% vs LONG 76T -0.10 56.6%; bleed = pump-chain- family 5T -0.59 (0% WR, pc-short-giveback watch owns, due 12-26) + ai-trader-auto 6T -0.27, minus 5T -0.05 guardian_orphan markers (not trades). Control tower: 0 overdue, 2 due≤24h (hotset-pin, amplify-why-not, both 12-21). Alerts: repeated hotset/continuum BLOCKED + exec-policy refusals, freq-deviation UNDER on btc-pump-rider+ and ai-trader-auto.
 ### Recommendation: none — SHORT bleed already owned by open dispositions; hold chop protocol (no fresh directional adds until volume sustains).
+
+## CEO Status — 20261220T104629Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 10T +0.06 70.0% | 7d 97T -0.73 50.5%
+### Findings: Q="Are SHORTs bleeding?" — yes: 7d SHORT 21T -0.90 28.6% vs LONG 76T +0.17 56.6% (owned by pc-short-giveback-watch due 12-26, n=11<15 bar). Alerts: disk 85% used (warn), repeated momentum/BTC_LEVEL blocks + hotset exec-policy refusals. Control tower: 0 overdue, 2 due≤24h (hotset-pin, amplify-why-not, both 12-21).
+### Recommendation: none — SHORT bleed already owned; check disk usage before it hits 90%.

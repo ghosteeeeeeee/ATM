@@ -52720,3 +52720,73 @@ BY: auto_1hr
 - pg-netted-position-double-count deadline 12-16 PAST DUE
 
 BY: auto_1hr
+
+## [2026-12-20 12:49 UTC] Hourly Analysis
+
+**Trades:** 1 closed (0 wins, 1 losses), 1 open (SOL jup_yolo_mirrored SHORT -0.01 open 12:22Z)
+**PnL NET:** hour -$0.09 | 24h NET -$0.15 (gross -$0.02, fees $0.13, payoff 0.55, WR 63.6%, n=11) | 7d -$1.85 (97T 50.5%) | 14d -$5.83 (184T 45.7%)
+
+**Changes:**
+1. None — no bar met.
+
+**No Change Needed:**
+- **Boost:** NO NEW BOOST — only n>=5 candidate is atr-trend+ (5T 60% +$0.13) and it was already boosted 09:00Z today; re-boost same window = instability.
+- **Boost-revert:** NO REVERT — atr-trend+ post-boost (open>=08:55Z) n=1 (DOT SL -$0.09, 0% WR) n<10 not evaluable; rider post-pin n=9 77.8% +$0.13 n<10; control other-LONG post-pin n=0; 12-06 PHANTOM skipped.
+- **SL behavior:** atr_sl_hit 2/11 = 18.2% < 40% → tpsl deployed
+- **Arm rate:** unarmed 5/11 = 45.5% < 70% → chop flag cleared 173rd consecutive hour (report-only); unarmed 20.0% net -$0.55 vs armed 6T 100.0% net +$0.40
+- **Entry quality:** 24h winners MAE avg 0.26% max 0.53%, MFE avg 0.99%; pnl_pct avg 3.10 max 13.40
+- **0%-WR n>=3 watch:** EMPTY (24h); guardian_orphan 0 markers
+- **Signal quality 24h net:** atr-trend+ 5T 60% +$0.13; jup_yolo_mirrored 3T 100% +$0.06; btc-pump-rider+ 1T 100% +$0.01; atr-trend- 1T 0% -$0.12; bb-squeeze+ 1T 0% -$0.23
+- **Streak/freq:** hourly net 08:00 +$0.29, 12:00 -$0.09 → NOT 3 consecutive negative; freq 1/hr opens 1/hr closes (bar 20); regime 48h HIGH 14T 71.4% +$0.53 / NORMAL 14T 57.1% -$0.13 / EXTREME 2T 50% -$0.10 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 71.7%/99/+4.68; bb-squeeze+ 87.9%/33/+0.66; atr-trend+ 63.4%/41/+1.41; atr-trend- 63.6%/33/+1.21 — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack (38 runs); warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 77 : SHORT 20 = 3.9:1 — LONG net -$0.75, SHORT net -$1.10
+- **PG-NETTED:** 0 lines in current pipeline.log → no new signatures, silent
+- **Storm:** no storm (window-min -0.05% / at-run -0.05%)
+
+**Open Questions:**
+- 24h net **-$0.15** (n=11, WR 63.6%, payoff 0.55) — payoff <1: losses still bigger than wins
+- atr-trend+ post-boost cohort n=1 — revert unevaluable until n>=10
+- rider post-pin n=9 77.8% +$0.13 (n<10 not evaluable); no revert, no re-boost
+- pump-chain+ kill RATIFIED, awaiting T ack (38 runs)
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- pg-netted-position-double-count deadline 12-16 PAST DUE
+
+BY: auto_1hr
+
+## [2026-12-20 14:05 UTC] Hourly Analysis
+
+**Trades:** 2 closed (1 win, 1 loss), 2 open (LDO + ETC btc-pump-rider+ LONG)
+**PnL NET:** hour -$0.22 | 24h NET -$0.37 (gross -$0.22, fees $0.15, payoff 0.44, WR 61.5%, n=13) | 7d -$2.04 (98T 51.0%) | 14d -$6.00 (183T 45.9%)
+
+**Storm:** 🌩️ GATE FIRED (at-run +1.57% >= 1.5, window-min -0.13%) — packet emitted to kanban: blocked 137 (confluence single-type 20, short-regime-gate 11, compaction_stale 10, combo_key-stale 52), true-starvation 35 RSI>=35, counterfactual $+0.52 (touch 15/35), waiver SHADOW=True ENFORCE=False; storm-confl-waiver disposition already DONE 2026-11-12
+
+**Changes:**
+1. None — no bar met.
+
+**No Change Needed:**
+- **Boost:** NO NEW BOOST — only n>=5 candidate is atr-trend+ (5T 60% +$0.13 across CC/DOT/RUNE/SPX) but it was already boosted 08:55Z today (1.3→1.4 PINNED); re-boost same window = instability.
+- **Boost-revert:** NO REVERT — **rider post-pin first evaluable: n=10, 80.0%, net +$0.17 → limbs PASS (WR>55, net>0) → KEEP 1.5**; control other-LONG post-pin 25T 56.0% -$0.02 flat-to-better ✓; atr-trend+ post-boost (open>=08:55Z) n=1 <10 not evaluable; 12-06 PHANTOM skipped.
+- **SL behavior:** atr_sl_hit 2/13 = 15.4% < 40% → tpsl deployed
+- **Arm rate:** unarmed 6/13 = 46.2% < 70% → chop flag cleared 174th consecutive hour (report-only); unarmed 16.7% net -$0.81 vs armed 7T 100.0% net +$0.44
+- **Entry quality:** 24h winners MAE avg 0.24% max 0.53%, MFE avg 0.94%; pnl_pct avg 2.98 max 13.40
+- **0%-WR n>=3 watch:** EMPTY (24h); guardian_orphan 0 markers
+- **Signal quality 24h net:** atr-trend+ 5T 60% +$0.13; jup_yolo_mirrored 4T 75% -$0.20; btc-pump-rider+ 2T 100% +$0.05; atr-trend- 1T 0% -$0.12; bb-squeeze+ 1T 0% -$0.23
+- **Streak/freq:** hourly net 12:00 -$0.09, 13:00 -$0.22 → 2 consecutive, not 3; freq 3 opens / 2 closes per hour (bar 20); regime 48h HIGH 14T 71.4% +$0.53 / NORMAL 16T 56.3% -$0.35 / EXTREME 2T 50% -$0.10 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 100.0%/72/+4.73; bb-squeeze+ 87.9%/33/+0.66; atr-trend+ 63.4%/41/+1.41; atr-trend- 63.6%/33/+1.21 — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack (39 runs); warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 78 : SHORT 20 = 3.9:1 — LONG net -$0.71, SHORT net -$1.33
+- **PG-NETTED:** 0 lines in current pipeline.log → no new signatures, silent
+- **Storm counterfactual bug fixed mid-run:** first walk used `ORDER BY ABS(ts) DESC` (farthest candle → fake ±160% rets); corrected to latest close → honest $+0.52
+
+**Open Questions:**
+- 24h net **-$0.37** (n=13, WR 61.5%, payoff 0.44) — payoff <1: losses still bigger than wins
+- atr-trend+ post-boost cohort n=1 — revert unevaluable until n>=10
+- rider post-pin n=10 80% +$0.17 LIMBS PASS — first full evaluation, KEEP 1.5
+- pump-chain+ kill RATIFIED, awaiting T ack (39 runs)
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- pg-netted-position-double-count deadline 12-16 PAST DUE
+
+BY: auto_1hr
