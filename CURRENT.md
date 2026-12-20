@@ -17,7 +17,7 @@
 
 **AMPLIFY: 1 NEW** — all 6 n>=10 net>0 30d cells already owned (rider EXTREME VALIDATED net +1.58 · jup NORMAL remeasure 12-23 · bb-squeeze HIGH clonehunt 12-25 · atr-trend+ NORMAL early closed 12-15 · atr-trend- cells fee-fail · aitrader EXTREME SHORT 12-24), so this run attacked the un-owned axis: a validated cell whose volume is BLOCKED. Formal weekly **12-21**. **Flip-KPI MET this week** (LONG-BIAS-ABOVE_ENFORCE shadow→live 12-17).
 
-**SESSION BRAIN 14 run-derived queries / 14 hits / 6 cited** — [volume-break cluster 2026-10-11] volume-buildup LONG-side fixes, SHORT exit config held · [exit asymmetry 2026-10-31] bare_source bypass suffix mismatch · [mfe exit 2026-10-31] stop widen saved +0.69 vs preempted winners -0.79 · [ugb_pt exit 2026-10-31] ATR SL widening NOT beneficial · [copy_trader yolo 2026-11-05] trail-arm block mechanics · [calwndar 2026-10-31] wyckoff invert-trap.
+**SESSION BRAIN 18 run-derived queries / 18 hits / 6 cited** — [volume-break cluster 2026-10-11] volume-buildup LONG-side fixes, SHORT exit config held · [exit asymmetry 2026-10-31] bare_source bypass suffix mismatch · [mfe exit 2026-10-31] stop widen saved +0.69 vs preempted winners -0.79 · [ugb_pt exit 2026-10-31] ATR SL widening NOT beneficial · [copy_trader yolo 2026-11-05] trail-arm block mechanics · [calwndar 2026-10-31] wyckoff invert-trap.
 
 **CREATIVE (#407):**
 1. **ARM-RATE FEATURE JOIN** — shadow telemetry joining entry-time features (15m momentum, volume_ratio, vol_regime, BTC agreement) to mfe>=0.40 arm outcome over 30d. NO prior arm-outcome join found. Zero behavior until a gate is CEO-labelled.
