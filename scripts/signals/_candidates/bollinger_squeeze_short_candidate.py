@@ -4,10 +4,10 @@ bollinger_squeeze (SHORT) — Auto-generated candidate signal.
 
 Pattern: bollinger_squeeze
 Direction: SHORT
-Backtest WR: 74.6%
-Backtest PnL: +0.8690%
-Backtest trades: 429
-Generated: 2026-12-19 19:26 UTC
+Backtest WR: 74.8%
+Backtest PnL: +0.8702%
+Backtest trades: 444
+Generated: 2026-12-20 07:26 UTC
 
 STATUS: CANDIDATE — requires human review before enabling.
 """
