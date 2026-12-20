@@ -1,4 +1,5 @@
 # CURRENT — brain_auditor #407 update (2026-12-20 04:52 UTC) · base: #406 12-20 00:50
+# + daily-orchestrator 08:25 UTC (disk retention re-run #3: df 85%→83%, ~1.95GB reclaimed, 0 constants; side-find #407 closed)
 
 ## RUN #407 HEADLINE
 **0 trading-constant changes (session lock ABSENT, kill screen EMPTY of new, CEO_PROTECTED untouched, hermes_constants.py EMPTY git diff vs HEAD, WINNER_CELL_SIZE_MULT 1.0, size-reduce 0.25x file truth), 0 ships, 0 trade actions, 1 AMPLIFY proposal, 3 creative (1 measured-rejected), 2 joins re-refreshed.** HEADLINE: **THE ONLY NON-RIDER VALIDATED WINNER CELL IS STARVING — volume-buildup-|HIGH|SHORT still sits in WINNER_CELLS_VALIDATED but fired ONCE in 30d (last fill 12-03) while 69 HIGH-regime volume-buildup- SHORT setups were gate-blocked in the same window, 34 by SHORT-RSI-FLOOR-KNIFE alone. The edge did not decay — its volume is being blocked.** New disposition `amplify-volume-buildup-high-short-clonehunt` (type (c), deadline 12-27, default NO-SHIP, units guard mandatory): walk the 69 on 1m candles; SHIP only if >=20 walkable AND walk nets > +$0.50/30d pnl_usdt AND WR>=55% AND fk<=20% AND 7/14/30d same-sign. Any knife-gate carve-out is CEO-gated (BANANA doctrine).
@@ -24,7 +25,7 @@
 2. **DORMANT-VALIDATED-CELL WATCHDOG** — weekly fills/30d + blocked/30d per WINNER_CELLS_VALIDATED member; alert fills<5 AND blocked>10.
 3. **jup stop-tuning = measured-REJECTED** — [mfe exit 10-31] saved +$0.69 vs preempted winners -$0.79; data/jup_hml_shadow_eval.json n=84 hml65/hml50 both REJECT. Logged so the -3.13 atr_sl number is never re-discovered as a new idea.
 
-**SIDE-FIND (LOW):** data/gate_shadow.db is **0 BYTES** (mtime 11-20) while data/gate_shadow_offset.txt updates hourly (Dec 20 04:00) — verify which file the producer writes. Clone-hunts must read **brain/shadow_trades.db** (247,635 rows, gate_blocked/gate_name).
+**SIDE-FIND (LOW): CLOSED 12-20 08:14Z (orchestrator)** — producers confirmed writing **brain/gate_shadow.db** (gate_shadow.py:67); data/gate_shadow.db was a 0-byte orphan (mtime 11-20) with zero references → deleted. data/gate_shadow_offset.txt still updates hourly (offset cursor, separate file, untouched). Clone-hunts must read **brain/shadow_trades.db** (247,635 rows, gate_blocked/gate_name).
 
 **LAST-RUN VERIFY #406 ALL PASS:** r2v2 MOOT close holds (0 fills) · atrws KEEP holds (gate on) · pc-short-giveback still open 12-26 ✓ · both joins re-refreshed by #407 ✓ · constants EMPTY ✓ · lock absent ✓ · 0 pending checkpoints ✓ · #406's rsi_drift measured-rejection carried forward, not re-proposed ✓.
 

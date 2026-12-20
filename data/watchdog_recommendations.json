@@ -1,20 +1,33 @@
 {
-  "timestamp": "2026-12-20T07:47:15.515836+00:00",
-  "steers": [],
+  "timestamp": "2026-12-20T08:17:15.935316+00:00",
+  "steers": [
+    {
+      "severity": "info",
+      "category": "regime",
+      "title": "BTC timeframes disagree \u2014 chop protocol",
+      "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
+      "auto_executable": false,
+      "id": "steer-001"
+    }
+  ],
   "portfolio_health": "good",
   "regime": {
-    "btc_15m": "SHORT_BIAS",
+    "btc_15m": "LONG_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "AT",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "POS",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
+    "acceleration_state": "POSITIVE",
     "volume_regime": "LOW",
     "linreg_alignment": 0.5,
-    "wyckoff_phase": "UNKNOWN",
+    "wyckoff_phase": "DISTRIBUTION",
     "market_phase": "DECLINING",
     "trend_quality": "STRONG_UP"
   },
-  "open_count": 1
+  "open_count": 0,
+  "deep_analysis": "Market is chop with a bear lean: BTC ~46.5k sitting AT the 1m EMA300 (110min, last cross 06:25), linreg LEAN_BEAR, volume LOW, velocity SLOW, accel NEGATIVE, market_phase DECLINING. Aggregate 15m and regimes.BTC both SHORT_BIAS at the 07:45 dump, but the regime tape churns: 24 aggregate flips/24h and 24 BTC flips/24h (normal band \u2014 p50=19, p75=22, p95=26), so any direction state survives ~1 hour. Auto-trader reads CHOP (long score -30, BRACKET). Direction steers off regime labels are unreliable at this churn rate.\n\nPortfolio: 1 open trade \u2014 RUNE LONG (atr-trend+, 1.2h, +0.68%, meta_rsi 57.1, SL already ratcheted 0.45711 -> 0.45917 by the soft trail, trailing_activated=False pending MFE stamp). Regime labels say SHORT_BIAS, i.e. this LONG is counter-label, but atr-trend+ is 7d 6T 83.3% +$0.13 and the LONG side of the book is the profitable side this week (7d: LONG 76T 56.6% -$0.10 vs SHORT 21T 28.6% -$0.90). Hold while 5m holds above entry 0.46162; the trade is 0.28% from the +0.40% trail-arm level.\n\nWrong-side accounting for the 24h losers (5 trades, -$0.49): 4 of 5 never armed (mfe<=0.27) \u2014 the chop-entry class, not exits. ONDO SHORT entered at meta_rsi 82.4 and hit hard_max_loss with mfe 0.27 \u2014 it kept pumping, so the winning side was the LONG side all along; we shorted strength into a bounce. BANANA SHORT entered at meta_rsi 46.7, one point above the 45 hard floor, and lost \u2014 near-floor shorts are the documented losing cell (BANANA lesson). BABY/CC LONGs died in chop without arming. BTC ai-trader LONG actually armed (mfe 0.91) and gave it back on trail \u2014 the only exit-side loss.\n\nPattern: when the regime tape is churning at ~1 flip/hour, entries keyed to the current label chase the flip. The book's winners this week were LONGs entered at mid-band RSI (45-57) on trending families (atr-trend+, continuation+), not label-following shorts.",
+  "agent_timestamp": "2026-12-20T07:54:41.735061+00:00",
+  "regime_context": "Source: 15m_regime.log 07:45 dump \u2014 aggregate=SHORT_BIAS, regimes.BTC=SHORT_BIAS; 4h=SHORT_BIAS; continuum AT EMA300 (1m price 46556 vs ema300 46561), linreg_direction=LEAN_BEAR, volume_regime=LOW, velocity=SLOW, accel=NEGATIVE, wyckoff=UNKNOWN, market_phase=DECLINING, trend_quality=STRONG_UP (stale-looking field, contradicts phase \u2014 treat with care). Flip rate 24/24h aggregate and BTC \u2014 inside the normal 16-26 band, NOT an anomaly, but high enough that snapshot direction is stale within the hour. Volatility LOW, zscore NEUTRAL. Net read: chop with a bear lean; no strong trend to ride either way. LONGs are not regime-aligned by label, but labels are churning faster than trades resolve (RUNE open 1.2h vs ~1h label life).",
+  "pattern_alerts": "Verified from PostgreSQL at write time (meta_rsi = _signal_metadata rsi_14, never entry_rsi_14):\n\n1. SHORT-side bleed (7d): SHORT 21T 28.6% WR net -$0.90 vs LONG 76T 56.6% net -$0.10. Winning side = LONG. Why we weren't on it: regime labels flipped SHORT_BIAS while alts bounced; ONDO SHORT at meta_rsi 82.4 -> hard_max_loss (mfe 0.27, never armed) shows the pump continued; BANANA SHORT at 46.7 (floor 45) lost. n=21 is one week of churn \u2014 monitor, not a regime claim.\n\n2. Chop-bleed share KPI (dollar measure, sum_loss(mfe<0.40)/sum_all_loss): 7d 83.2% (3 NULL-mfe losers of 43), 14d 89.0% (3 of 94), 30d 89.1% (3 of 208). Baseline 84.1/85.6/80.6 \u2014 inside band, below the 92% deterioration tripwire. Same-day arm rate 76.9% (10 of 13). Reading: entry quality is NOT newly deteriorating; the bleed is still the standing never-armed-chop class, not an exit-ownership problem.\n\n3. warrior-sr-confirm (base, WARRIOR_SR_CONFIRM_ENABLED=True, live traffic 5T/7d \u2014 dead-signal check PASSED): 7d 5T 40.0% -$0.10, 14d 11T 18.2% -$0.82 \u2014 both windows net <= 0, so the 7d/14d guard allows a disable/tuning steer. The 14d losers are 7 of 11 never-armed (mfe<=0.21) plus one stale_exit; the 3 winners all exited profit-monster-trail at mfe 0.77-0.91. Family dies in chop, lives in trend. NOTE: WARRIOR_SR_CONFIRM_PLUS already killed 2026-12-14 \u2014 this is the BASE variant only, not a re-proposal of shipped work.\n\n4. Dead/stale windows \u2014 NO action: r2v2-long3 (blacklisted via SIGNAL_SOURCE_BLACKLIST_PREFIX 2026-12-14, 0 trades/7d), pump-chain+ (0 trades/7d), pump-chain combos (0 trades/7d).\n\n5. Monitor only: jup_yolo_mirrored 7d 23T 60.9% -$0.21 / 14d 42T 61.9% -$0.17 (high WR, net barely negative \u2014 no disable); bb-squeeze+ 7d 10T -$0.20 but 14d 18T +$0.42 (14d positive, guard blocks disable)."
 }

@@ -1485,3 +1485,26 @@
 2. stale_10min re-measure 48h (jup_yolo_mirrored 195/48h top source — attribute gate-lie vs truthful top10-miss after batch 2)
 3. Disk watch — df 84% (up 1pt from 12-18), re-check if ≥85%
 4. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+
+---
+
+## Session: 2026-12-20 08:10–08:25 UTC — Daily Orchestrator (L1 run)
+
+**Scope:** full intelligence sweep + execute the standing disk-retention plan (gate re-met at 85%).
+
+### Plan evaluations
+| Plan | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| price_history_retention_30d | L1 (ops) | CRITICAL | ✅ DONE this run | df 85% gate met; re-run #3 executed, see plan Execution Record #3 |
+| 2026-12-10_pong-bee-audit-recs | L1–3 | MED-HIGH | ⏳ items 1–6 GATED | CEO word needed (unchanged) |
+| (no new plan files since 12-13) | — | — | — | nothing new to evaluate |
+
+### Implemented this session
+1. **price_history retention re-run #3 (L1, ops):** exported 1,051,239 rows >30d (4.5MB gz, keep 12-27), batched delete, VACUUM signals_hermes.db −85MB + coin_tracker.db −83MB, journal vacuum 2.1G→489M (−1.7G), stale 12-13 export removed. **df 85% → 83%** (~1.95GB reclaimed). All gates PASS: quick_check ok both DBs, locked-baseline 0, 0 tracebacks, pipeline resumed 08:19, timers 7/7 active, dormant 2 untouched. 0 constants.
+2. **Side-find #407 CLOSED (LOW):** `data/gate_shadow.db` 0-byte orphan deleted — verified producers write `brain/gate_shadow.db` (gate_shadow.py:67), zero references to data/ path. Clone-hunt guidance unchanged (brain/shadow_trades.db).
+
+### Success rate: 1/1 (100%) · Cumulative: 20/20 since Oct 22 sessions
+### Next candidates (priority order)
+1. 12-21 queue: hotset-pin + formal weekly amplify + flip-KPI + why-not — brain_auditor/CEO-owned
+2. Disk watch — df 83% after cleanup (was 85%); re-check if ≥85% (next retention run ~2 months)
+3. Pong items 1–6 / dead systemd units — BLOCKED on CEO

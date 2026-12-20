@@ -52566,3 +52566,22 @@ BY: auto_1hr
 - pg-netted-position-double-count deadline 12-16 PAST DUE
 
 BY: auto_1hr
+
+## [2026-12-20 08:25 UTC] Daily Orchestrator — disk retention re-run #3 (df 85% → 83%)
+
+**Trigger:** health-monitor disk WARN 07:21 + upgrade-audit standing "re-check if ≥85%" — plan gate (df≥85%) met at 08:12.
+
+**Executed (plan: plans/price_history_retention_30d.md, bug_hunter-approved, re-run #3):**
+1. F1 export: 1,051,239 rows >30d → data/price_history_gt30d_20261220.gz (4.5MB, keep 12-27)
+2. F3 batched delete: 5,938,996 → 4,887,985 rows (~30s)
+3. F2 VACUUM (7 timers stopped/restarted, dormant 2 excluded): signals_hermes.db −85MB, coin_tracker.db −83MB
+4. Journal vacuum: 2.1G → 489M (−1.7G)
+5. Stale export 20261213 removed (keep-until date reached)
+
+**Result:** df 85% → **83%**, 20G free (~1.95GB reclaimed). All verification PASS: quick_check ok, locked-baseline 0, 0 tracebacks, pipeline resumed 08:19 clean, signals_runner firing, timers 7/7 active.
+
+**Side-find closed (from brain_auditor #407):** data/gate_shadow.db 0-byte orphan deleted; producers confirmed writing brain/gate_shadow.db (gate_shadow.py:67).
+
+**0 constants changed. 0 signal/config changes.** 1 open task executed from approved plan backlog.
+
+BY: daily-orchestrator
