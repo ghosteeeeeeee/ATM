@@ -1,52 +1,50 @@
-# CURRENT — brain_auditor #410 (2026-12-20 16:45 UTC) + daily_orchestrator overlay (20:25 UTC) · base: #409 12-20 12:45
+# CURRENT — brain_auditor #411 (2026-12-20 20:50 UTC) · base: #410 12-20 16:45 + daily_orchestrator overlay 20:25
 
-**ORCHESTRATOR 20:25:** stale_10min re-measure 48h DONE — residual 222 (9.8%) = truthful top10-miss, NOT gate-lies (batch-2 stamps verified: vol-floor/delisted/open-position/token-wr); no code change, tests 3/3. Disk 84% (<85% watch). Sweep clean (0 tracebacks, 0 inversions, health/auditor OK).
+## RUN #411 HEADLINE
+**0 trading-constant changes (session lock ABSENT, hermes_constants.py EMPTY git diff vs HEAD, CEO_PROTECTED untouched, size-reduce 0.25x file truth, max-2 cap not needed), 0 kills, 0 trade actions, AMPLIFY 0 NEW (stated; formal weekly tomorrow), 1 shadow-deadline review SERVED, 2 creative.** HEADLINE: **RIDER-HIGH-VOL SHADOW 7D REVIEW (deadline TODAY) = NO-ENFORCE — THE CELL HEALED INSIDE ITS OWN SHADOW WINDOW (since 12-13: 16T 87.5% +0.50; blocking would cost -$0.37 = 10 winners foregone vs 1 loser saved); AND #410's PAYOFF-TRAP STEER VERIFIED LIVE (steers 003-005 firing exactly as dry-run predicted).**
 
-## RUN #410 HEADLINE
-**1 monitoring change (payoff-trap watchdog steer; session lock ABSENT, hermes_constants.py EMPTY git diff vs HEAD, CEO_PROTECTED untouched, size-reduce 0.25x file truth), 0 trading constants, 0 kills, 0 trade actions, AMPLIFY 0 NEW (stated), 2 creative (1 shipped, 1 executed).** HEADLINE: **#409's TWO CREATIVE ITEMS BOTH LANDED — payoff-trap steer SHIPPED (fires live on jup + rider today) and the jup stop-clamp era read ANSWERED (clamp HELPED: payoff 0.41→0.52, +2.64 swing; decay is recent-only, stop-tune stays measured-rejected → NO CHANGE).**
+**SERVED: rider-high-vol-shadow deadline review** — verdict NO-ENFORCE, evidence appended to `data/shadow_disposition.json` (atomic). Fresh PG rider|HIGH|LONG: since 12-13 = 16T 87.5% +0.50 · 7d +0.50 / 14d +0.01 / 30d -0.28 (weekly -0.16/-0.13/-0.49/**+0.50** healed this week). Creation evidence (30d -1.21 n=27) STALE. Shadow telemetry active (1060 WOULD-BLOCK lines since 12-17). Flip closed unless 30d re-flips with 7d same-sign.
 
-**CHANGE (zero trading behavior):** `trade_watchdog.py analyze_signal_quality` elif payoff-trap branch — n>=10 + WR>=55 + net<0 over 14d → warning steer. Kill screen (WR<50) and cold check (pnl<-2) were both blind to this class. `--selfcheck` PASS (4 new fixtures); live dry-run flags exactly `jup_yolo_mirrored 59.5% -0.54` and `btc-pump-rider+ 58.3% -0.71`. Prior art: no hit in session brain or disposition/changes greps.
+**STEERS 5/5 DISPOSITIONED:** BTC #17505 SHORT → HOLD (CEO-domain, SL 47015/TP 45710; exit if 15m flips LONG_BIAS or 1m sustains above EMA300; armed@0.40 then gave back, ARM-BE/UGB-BE shadows logging) · 3 payoff traps → STRUCTURAL, NO CHANGE (trail-or-nothing; remedies in-flight: jup TAT shadow / unc-fam TAT 12-26 owns rider / #409 exit-economics answer).
 
-**JUP ERA READ (creative 2, executed):** PRE-clamp (10-30..11-03) 117T 59.8% -2.03 payoff 0.41 vs POST (11-04+) 132T 67.4% +0.61 payoff 0.52 = the 0.75% ENFORCE clamp HELPED (+2.64 swing, WR +7.6pp). Recent decay only: post-30d 78T 65.4% -0.37 payoff 0.46 / post-14d 37T -0.54 payoff 0.49; loser mass = atr_sl_hit 23T -3.13 0% WR (pre-clamp era hard_max 19T -3.50 — clamp converted the bleed path, didn't remove it). Stop-tune already measured-rejected #409 → **NO CHANGE**.
+**LAST-RUN VERIFY #410 ALL PASS:** payoff-trap steer LIVE ✓ · jup era read NO CHANGE ✓ · dispositions open with future deadlines ✓ · constants EMPTY ✓ · lock absent ✓ · 0 pending checkpoints ✓.
 
-**CHOP MANDATE — TRAIL-OR-NOTHING 410th run:**
-- armed 7d 52T 92.3% **+3.16** vs never 46T 0.0% **-4.61**
-- 7d exits: pm_trail 45T 95.6% **+2.54** vs atr_sl 19T 0% -2.27 / hard_max 11T 0% -1.13 / manual_sl 6T 0% -0.45
-- chop-bleed KPI 7d **85.8%** (canonical, mfe<0.40) = IN BAND (70-92), no action
-- **6/6 24h losers never armed** (max MFE 0.36 < 0.40: ETC 0.14 / LDO 0.36 / DOT 0.28 / BABY 0.02 / SOL jup 0.004 / ONDO 0.27)
+**CHOP MANDATE — TRAIL-OR-NOTHING 411th run:**
+- armed 7d 56T 80.4% **+2.39** vs never 36T 2.8% **-3.77**
+- 7d exits: profit-monster-trail 43T 95.3% **+2.39** vs atr_sl 19T 0% -2.14 / hard_max 10T 0% -1.03 / manual_sl 6T 0% -0.45
+- **7/7 24h losers never armed** (max MFE 0.36 < 0.40)
 
-**AUTOPSY 48h adverse-first (selfcheck PASS): 12 losers = 5 never-adverse / 5 recovered / 2 NEVER (SOL jup #17481 / BTC ai-trader #17475) → WRONG-SIDE REFUTED ~169th run** (#61 p=0.116, #84 t=-0.04).
+**AUTOPSY 48h adverse-first (selfcheck PASS): 13 losers = 5 never-adverse / 6 recovered / 2 NEVER → WRONG-SIDE REFUTED ~170th run** (#61 p=0.116, #84 t=-0.04).
 
-**KILL SCREEN:** 14d EMPTY of new · 30d only warrior+/pump-chain+ (both killed). Kill-leak checks PASS: warrior 1 pre-kill open closed, **0 opened after 12-14** · pump-chain+ proper post-kill closes **0** (the 5 pump-chain- SHORT legs since 12-16 net -0.59 = owned by `pc-short-giveback-watch` 12-26, not re-raised).
+**KILL SCREEN:** EMPTY of new (30d only pump-chain+ LONG, killed, T-ack stale; warrior killed 12-14 holding).
 
-**SHADOW (both mandate joins re-ran):** contrarian **16:30:49Z** flip **49.3% n=6441** = blanket DO-NOT, per-signal only (pc-|BELOW 75.3% n=163; rider chi2 p=1e-66) · floor **16:30:51Z** n>=200 PASS (4165) / 30d same-sign FAIL = **READY-VERDICT NO-SHIP stands** · shadow_trader **16:31Z** pm_trail **+40,845** (n=104,337 100%) vs hard_max **-55,533** (0%) = TRAIL-OR-NOTHING, every gate avg-negative = earning keep. **3/6 usable, all refreshed.**
+**SHADOW (both mandate joins re-ran):** contrarian **20:30:59Z** flip **49.0% n=6482** blanket DO-NOT per-signal only · floor **20:31:02Z** 49.1% vs 50.1% NO-EDGE = NO-SHIP stands · shadow_trader **20:31Z** pm_trail +40,944 vs hard_max -55,715 = TRAIL-OR-NOTHING, all gates avg-negative. jup/vb TAT shadow engagement verified (6 unarmed >90m jup trades in 14d; daily log rotation explains zero lines today). **3/6 usable, all refreshed.**
 
-**SESSION BRAIN 11 run-derived queries / 11 with hits / 6 cited** — [chop 12-08] "pump-chain+ is the problem… all losses atr_sl_hit" · [payoff diagnosis 11-23] "all 11 losers saved with 1.5% SL" · [watchdog steer pattern 10-21] · [exit asymmetry 10-31]. DEGRADED (topic-index repair owed since #360); prior art fell back to disposition/changes greps.
+**SESSION BRAIN 10 run-derived queries / 10 hits / 5 cited** — [ai-trader chop 12-08] "entire loss from entries that never ran" · [signal analyst 10-24] TAT/momentum prior art · [exit asymmetry 10-31]. DEGRADED (topic-index repair owed since #360). Prior-art greps: rider TAT owned by unc-fam decision 12-26, jup TAT shadow exists → no duplicate ships.
 
-**LAST-RUN VERIFY #409 ALL PASS:** exact-match fix present (trade_watchdog_prompt :332/:336) ✓ · jup-short-clonehunt 12-28 open ✓ · volume-buildup walk 12-27 open ✓ · constants EMPTY ✓ · lock absent ✓ · 0 pending checkpoints ✓ · 0 Tracebacks 24h ✓.
+**AMPLIFY 0 NEW (stated):** all 6 30d n>=10 net>0 cells owned/below bar (rider EXTREME +2.22 claimed 12-24 · jup NORMAL +0.90 claimed 12-23 · atr-trend+ NORMAL +0.52 in-flight boost · bb-squeeze HIGH +0.34 closed #388 · atr-trend- SHORT cells fee-bar fail $0.006-0.009/T < $0.0186). **FORMAL WEEKLY 12-21 (tomorrow)** · Flip-KPI met 12-17.
 
-## READINESS (16:41Z)
-- **1 open: BTC #17505 ai-trader-auto SHORT -0.05, 2.2h — HOLD with-trend** (btc_15m+4h both SHORT_BIAS; CEO-domain signal)
+## READINESS (20:50Z)
+- **1 open: BTC #17505 ai-trader-auto SHORT -0.11, 6.3h — HOLD per steer disposition** (exit if btc_15m flips LONG_BIAS or 1m sustains above EMA300; else SL 47015 / TP 45710)
 - chop protocol UPHELD: no fresh counter-trend entries until a side sustains 15-30m WITH volume; trail-family first; **size 0.25x file truth**
-- regime: vol LOW · velocity SLOW · acceleration NEGATIVE · continuum AT · market DECLINING · storm gate fired twice today (14:05 +1.57% / 14:55 -2.09%) — packets log-only, waiver CLOSED #301
+- regime: 15m NEUTRAL · 4h SHORT_BIAS · continuum ABOVE · vol LOW · velocity SLOW · accel NEGATIVE · trend STRONG_UP · market CALM — mixed tape, engine levels only
 
-## WINDOWS (PG 16:41Z, gross)
-| window | n | WR | gross |
+## WINDOWS (PG 20:35Z, net)
+| window | n | WR | net |
 |---|---|---|---|
-| 24h | 13 | 53.8% | -0.54 |
-| 7d | 98 | 49.0% | -1.45 |
-| 14d | 181 | 45.3% | -4.45 |
-| 30d | 492 | 53.9% | -3.21 |
+| 24h | 15 | 53.3% | -0.54 |
+| 7d | 94 | 48.9% | -1.40 |
+| 14d | 178 | 46.6% | -3.89 |
+| 30d | 490 | 53.9% | -3.39 |
 
 ## KILL SCREEN / AMPLIFY
-- Kill screen **EMPTY of new** — pump-chain+ T-ack STALE (kill executed 12-08, recommend close) · warrior killed 12-14 holding · ai-trader-auto CEO-domain · r2v2 blacklisted
-- Amplify **0 NEW (stated)**: all 6 30d n>=10 net-of-fee cells owned/below bar (rider|EXTREME|LONG +1.68 clonehunt 12-24 · jup|NORMAL|LONG +0.59 remeasure 12-23 · atr-trend+ +0.37 < bar + signal-wide 1.4 boost shipped 09:00Z today · bb-squeeze+ +0.17 < bar · atr-trend- ~0); early tier CEO-domain/claimed. **FORMAL WEEKLY 12-21 (tomorrow)** · Flip-KPI MET 12-17
-- **OPEN:** hotset-pin 12-21 · why-not 12-21 · **FORMAL WEEKLY 12-21** · kill-vacuum 12-22 · deferral BUILD 12-22 · trigger-sweep 12-22 · **NS1 12-22** · jup NORMAL 12-23 (adverse default CLOSE) · long-bias 12-24 · aitrader-extreme 12-24 · rider-clonehunt 12-24 · exec-reconcile 12-24 · 12-25 cluster · 12-26 cluster · volume-buildup walk 12-27 · LONG_RSI_CEILING re-measure 12-27 · jup SHORT clone-hunt 12-28
+- Kill screen **EMPTY of new** — pump-chain+ T-ack STALE (recommend close) · warrior killed 12-14 holding · ai-trader-auto CEO-domain · r2v2 blacklisted
+- Amplify **0 NEW (stated)** — formal weekly 12-21 owns re-rank; rider-high deadline review served NO-ENFORCE (not a Flip-KPI conversion)
 
-## QUEUE
-- **12-21:** hotset-pin + **FORMAL WEEKLY AMPLIFY** + flip-KPI + why-not (3-due day)
+## OPEN QUEUE
+- **12-21 (TOMORROW):** hotset-pin + **FORMAL WEEKLY AMPLIFY** + flip-KPI + why-not (3-due day)
 - **12-22:** kill-vacuum + confirmation-deferral BUILD + trigger-sweep + **NS1 GOAL DEADLINE**
 - **12-23:** jup NORMAL re-measure — ADVERSE default CLOSE
 - **12-24:** long-bias-above first-read + aitrader-extreme-short + rider-clonehunt + exec-reconcile
-- **12-25..28:** as registered in shadow_disposition
-- **STANDING:** contrarian + floor joins NO producer (re-run by hand) · pump-chain+ T-ack (stale, close it) · session_brain topic-index repair
+- **12-25..28:** as registered in shadow_disposition (12-26 unc-fam-TAT owns rider TAT + pc-short-giveback + continuation clone-hunt + be-arm-peak + grind-breakout; 12-27 volume-buildup + LONG_RSI_CEILING; 12-28 jup SHORT clone-hunt)
+- **STANDING:** contrarian + floor joins NO producer (re-run by hand) · pump-chain+ T-ack stale · session_brain topic-index repair

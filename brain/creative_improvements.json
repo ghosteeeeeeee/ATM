@@ -14858,5 +14858,21 @@
     "category": "diagnostic",
     "status": "measured-no-change",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-20T20:50:00Z",
+    "idea": "Shadow-block deadline re-measure rule (auto NO-ENFORCE on primary-window sign flip)",
+    "rationale": "rider-high-vol-shadow: creation evidence 30d -1.21 n=27 vs deadline (today) 7d +0.50 n=16 — stale evidence almost shipped a money-losing block; first application this run = NO-ENFORCE",
+    "category": "process",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-20T20:50:00Z",
+    "idea": "Payoff-trap steer -> open-disposition auto-evidence append (watchdog closes loop with disposition queue)",
+    "rationale": "3 trap steers fired today, all mapping to in-flight dispositions (unc-fam TAT 12-26, jup TAT shadow) that only receive fresh cohort evidence when an agent remembers to append",
+    "category": "telemetry",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

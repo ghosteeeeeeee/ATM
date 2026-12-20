@@ -4676,7 +4676,15 @@
       "code": "hermes_constants.RIDER_HIGH_VOL_SHADOW=True + signal_compactor [RIDER-HIGH-SHADOW] branch (log-only, fail-open)",
       "evidence_12_18": "AUDIT #400 (2026-12-18T20:35Z) count-limb pre-check: grep -a RIDER-HIGH-SHADOW logs/pipeline.log = 1,592 raw lines (>>30 bar). Raw count includes per-cycle repeats of the same fire (SOL LONG repeats 18:25-18:27+), so dedup by token+minute still required inside the 12-20 read; count limb is NOT the binding constraint - joined delta + fk + a-priori window are.",
       "done_at": "2026-12-19T00:59:00Z",
-      "disposition": "CLOSED NO-SHIP at the pre-registered 7d review (early read, run #401). Bars FAIL on fresh data: (i) n=43 PASS; (ii) same-sign FAIL — 7d rider|HIGH 19T +$0.23 WR 73.7% vs other-regimes 10T -$0.29 WR 40.0% (sign flipped); (iii) materiality FAIL — 30d -0.35 vs the $1.00/30d bar (was -1.21 at registration); (iv) winner-kill FAIL — 26/74 = 35.1% of rider 30d winners are HIGH (was 21.1%, bar 20%); (v) multiple-comparison FAIL-unadjusted unchanged. Weekly: -0.15/-0.16/-0.13/-0.43/+0.37 (12-14 week POSITIVE). Default NO CHANGE stands; NO CEO enforce ask. RIDER_HIGH_VOL_SHADOW stays True (log-only, keeps the counterfactual series alive). Count limb: 1,659 [RIDER-HIGH-SHADOW] lines / 63 unique tokens over 12-13..12-19."
+      "disposition": "CLOSED NO-SHIP at the pre-registered 7d review (early read, run #401). Bars FAIL on fresh data: (i) n=43 PASS; (ii) same-sign FAIL — 7d rider|HIGH 19T +$0.23 WR 73.7% vs other-regimes 10T -$0.29 WR 40.0% (sign flipped); (iii) materiality FAIL — 30d -0.35 vs the $1.00/30d bar (was -1.21 at registration); (iv) winner-kill FAIL — 26/74 = 35.1% of rider 30d winners are HIGH (was 21.1%, bar 20%); (v) multiple-comparison FAIL-unadjusted unchanged. Weekly: -0.15/-0.16/-0.13/-0.43/+0.37 (12-14 week POSITIVE). Default NO CHANGE stands; NO CEO enforce ask. RIDER_HIGH_VOL_SHADOW stays True (log-only, keeps the counterfactual series alive). Count limb: 1,659 [RIDER-HIGH-SHADOW] lines / 63 unique tokens over 12-13..12-19.",
+      "deadline_review": {
+        "reviewed_at": "2026-12-20T20:50:00Z",
+        "reviewed_by": "brain_auditor #411",
+        "verdict": "NO-ENFORCE (healed inside shadow window)",
+        "evidence": "Since shadow start 12-13: rider HIGH LONG 16T 87.5% net +0.50 (PG exact). Counterfactual block over same window: 10 winners foregone ~-0.47 vs 1 loser saved +0.10 = net COST -$0.37. Windows fresh: 7d 16T 87.5% +0.50 POSITIVE / 14d 24T 66.7% +0.01 FLAT / 30d 40T 62.5% -0.28 (weekly -0.16/-0.13/-0.49/+0.50 = only latest week positive). Creation evidence (30d -1.21 n=27) is STALE. would-block lines active (1060 parsed, 974 unique ts+token since 12-17 in current rotated logs).",
+        "action": "keep shadow running; flip path closed unless 30d re-flips negative with 7d same-sign — re-measure rule logged as creative (shadow-block deadline re-measure)",
+        "flip_kpi": "NOT counted (no shadow->live conversion)"
+      }
     },
     {
       "id": "exec-reconcile-orphan-closes",
