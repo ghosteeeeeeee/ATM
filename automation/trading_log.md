@@ -52302,3 +52302,36 @@ BY: auto_1hr
 - pg-netted-position-double-count deadline 12-16 PAST DUE
 
 BY: auto_1hr
+
+## [2026-12-20 00:48 UTC] Hourly Analysis
+
+**Trades:** 1 closed last hour (SOL jup_yolo_mirrored LONG profit-monster-trail +$0.03 net, pnl_pct +1.32), 1 open (DOT atr-trend+ LONG +0.07)
+**PnL NET:** hour +$0.03 | 24h NET +$0.27 (gross $0.40, fees $0.13, payoff 1.21, WR 66.7%, n=12)
+
+**Changes:**
+1. None — no config change this hour.
+
+**No Change Needed:**
+- **Boost:** NO NEW BOOST — no signal n>=5 in 24h (jup_yolo 4T 100% +$0.07 n=4; atr-trend+ 3T 67% -0.10; ai-trader-auto 2T 50% +0.46)
+- **Boost-revert:** rider post-pin (open>=12-17 13:55Z) n=9 77.8% net +$0.13 — limbs PASS, n<10 not evaluable; control other-LONG post-pin 21T 57.1% net -0.03 did not fall; 12-06 PHANTOM skipped
+- **SL behavior:** atr_sl_hit 2/12 = 16.7% < 40% → tpsl deployed, no alert
+- **Arm rate:** unarmed 4/12 = 33.3% < 70% → chop flag cleared 161st consecutive hour (report-only); unarmed WR 25.0% net -$0.28 vs armed 8T 87.5% net +$0.55
+- **0%-WR n>=3 watch:** EMPTY; guardian_orphan 0 markers
+- **Entry quality:** 24h winners avg pnl_pct 3.67 max 21.97 (n=8)
+- **Signal quality 24h net:** jup_yolo_mirrored 4T 100% +$0.07; ai-trader-auto 2T 50% +$0.46; atr-trend+ 3T 67% -$0.10; btc-pump-rider+ 1T 100% +$0.01; atr-trend- 1T 0% -$0.12; pump-chain- 1T 0% -$0.05
+- **Streak/freq:** hourly 21 -0.12, 22 +0.01, 23 +0.04 → NOT 3 consecutive negative; freq 0/hr opens, 1/hr closes (bar 20); regime 48h HIGH 18T 66.7% +$0.37 / NORMAL 9T 55.6% -$0.16 / EXTREME 2T 50% -$0.10 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 71.0%/100/+4.68; bb-squeeze+ 90.6%/32/+0.66; atr-trend- 61.5%/39/+1.47; atr-trend+ 63.2%/38/+1.06 — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack (two-key); warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 76 : SHORT 20 = 3.8:1 — LONG net -$0.52, SHORT net -$1.13
+- **PG-NETTED:** known signatures only (BTC 17426,17428 + BTC 17485,17475 in kanban) → no new signatures, silent
+- **Storm:** no storm (window-min -0.59% / at-run -0.22%)
+
+**Open Questions:**
+- 24h net **+$0.27** (n=12, WR 66.7%, payoff 1.21) — up vs 23:48 (+0.24)
+- rider post-pin n=9 <10 not evaluable; no revert, no re-boost
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- pg-netted-position-double-count deadline 12-16 PAST DUE
+
+BY: auto_1hr
