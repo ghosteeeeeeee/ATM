@@ -1,9 +1,9 @@
 # Signal Performance Report
-**Generated:** 2026-12-20 00:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-20 06:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,370 | **WR:** 51.9% | **PnL:** -142.64%
-- **Date range:** 2026-07-29 → 2026-12-19
+- **Total trades (all time):** 4,373 | **WR:** 51.9% | **PnL:** -143.07%
+- **Date range:** 2026-07-29 → 2026-12-20
 
 ---
 
@@ -21,9 +21,7 @@ None found.
 
 ## MARGINAL (30-50% WR)
 
-| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
-|--------|-----|-------|--------|---------|--------|------|
-| ai-trader-auto | LONG | 2 | 50.0% | +1.98 | ❓ | Needs more data |
+None found.
 
 ---
 
@@ -41,7 +39,6 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] ai-trader-auto LONG** — WR=50.0%, PnL=+1.98% over 2 trades. Monitor next cycle.
 
 ---
 
