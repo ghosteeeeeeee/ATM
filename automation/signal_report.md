@@ -1,17 +1,15 @@
 # Signal Performance Report
-**Generated:** 2026-12-20 12:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-20 18:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,375 | **WR:** 51.9% | **PnL:** -140.98%
+- **Total trades (all time):** 4,380 | **WR:** 51.9% | **PnL:** -146.08%
 - **Date range:** 2026-07-29 → 2026-12-20
 
 ---
 
 ## WINNERS (WR > 55%, PnL > 0)
 
-| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
-|--------|-----|------|-------|--------|-------|--------|---------|--------|
-| atr-trend+ | LONG | 2 | 50.0% | +2.09 | 5 | 60.0% | +2.07 | ❓ |
+None found.
 
 ---
 
@@ -23,7 +21,9 @@ None found.
 
 ## MARGINAL (30-50% WR)
 
-None found.
+| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
+|--------|-----|-------|--------|---------|--------|------|
+| jup_yolo_mirrored | SHORT | 2 | 50.0% | -2.03 | ❓ | Needs more data |
 
 ---
 
@@ -41,7 +41,7 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[KEEP] 1 winning combos** — atr-trend+. LONG side dominant.
+1. **[WATCH] jup_yolo_mirrored SHORT** — WR=50.0%, PnL=-2.03% over 2 trades. Monitor next cycle.
 
 ---
 
@@ -59,6 +59,5 @@ None found. Top performers are already enabled.
 | 2026-12-14 | bf225ad | bug-hunter round: FIX-FIRST findings all resolved — (1) SHIP... |
 | 2026-12-14 | 0500926 | trendline: the MACRO pair (the CEO: 'the bigger tf trends se... |
 | 2026-12-14 | 31435f4 | logs: hourly analysis 2026-12-14 14:57 UTC — no config chang... |
-| 2026-12-13 | 32ce258 | brain_auditor #380: withdraw prearm-20m escalation (hindsigh... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

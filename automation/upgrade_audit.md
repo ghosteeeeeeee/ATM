@@ -1508,3 +1508,36 @@
 1. 12-21 queue: hotset-pin + formal weekly amplify + flip-KPI + why-not — brain_auditor/CEO-owned
 2. Disk watch — df 83% after cleanup (was 85%); re-check if ≥85% (next retention run ~2 months)
 3. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+
+## Session: 2026-12-20 20:15–20:25 UTC — Daily Orchestrator (L1 run)
+
+**Scope:** full intelligence sweep + execute queued candidate "stale_10min re-measure 48h (attribute gate-lie vs truthful top10-miss after batch 2)".
+
+### Plan evaluations
+| Item | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| stale_10min re-measure 48h | L1 (analysis) | MED | ✅ DONE this run | verdict below; no code change |
+| price_history_retention_30d | L1 (ops) | CRITICAL | ✅ DONE 08:25 run today | df 85%→83%, re-run #3 |
+| 2026-12-10_pong-bee-audit-recs | L1–3 | MED-HIGH | ⏳ items 1–6 GATED | CEO word needed (unchanged) |
+| (no new plan files since 12-13) | — | — | — | nothing new to evaluate |
+
+### stale_10min re-measure VERDICT (48h, post batch-1+2)
+- **NULL-reason `compaction_stale_10min` = 222 rows = 9.8% of 2,273 expiries** (vs pre-fix census 4,473 lies/14d) — lie class cut ~90%.
+- **Batch-2 first-live-stamps VERIFIED:** vol-floor 53, delisted 37, open-position 9, token-wr 2 + all batch-2 labels stamped since 12-19 with `blocked@approval: <gate> | expired>10min never-approved`.
+- **Attrition:** conf<60 (never eligible) = 7; combos/10min window p50=7 max=28 → **LIMIT 150 ruled out**; non-bypass single-source confluence-wait = 10 (r2-trend-long3 7, tl-bounce+2 2, r2-trend-long10 1 — by design, truthful).
+- **Remaining 215 eligible:** gate-coverage scan of approval loop shows COSIG/CONFLICT/WEAK-COMBO/EMA300 uncovered `continue`s are multi-source- or wrong-source-firable (only 1 of 222 rows is multi-source); jup (151) is STANDALONE_BYPASS-eligible so confluence-wait not the cause. Residual = **truthful approval-path expiry (top10-miss/starvation), NOT gate-lies**.
+- **jup specifically:** 151 stale-null vs **375 tombstoned-expired** (71% of jup expiries now carry true gate reasons) + 17 APPROVED — jup gate coverage working.
+- **No code change** (row-level post-hoc attribution impossible without per-row gate trace; residual is truthful). 0 constants.
+
+### Implemented this session
+1. **stale_10min re-measure 48h (L1, analysis):** verdict above. Tests re-run: `analysis/test_tombstone_src_scoping.py` 3/3 PASS.
+
+### Sweep
+health anomaly-only clean (0 WARN 2h) · auditor-verify OK hourly · 0 Tracebacks · disk **84%** (<85% gate, watch) · timers active · signal_report 0 inversions · blacklist experiment COMPLETE (77 tokens 0 KEEP) · no new plans since 12-13 · PG 24h 15T 53.3% -0.54 gross, 1 open, size 0.25x file truth · 0 constants.
+
+### Success rate: 1/1 (100%) · Cumulative: 21/21 since Oct 22 sessions
+### Next candidates (priority order)
+1. 12-21 queue: hotset-pin + formal weekly amplify + flip-KPI + why-not — brain_auditor/CEO-owned
+2. Disk watch — df 84% (up 1pt from 08:25); re-check if ≥85%
+3. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+4. (LOW, optional) distinct `confluence-wait-expired` reason label for non-bypass single-source expiry (10 rows/48h, analytics clarity, 0 behavior change)

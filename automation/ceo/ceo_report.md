@@ -2893,3 +2893,15 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 10T +0.06 70.0% | 7d 97T -0.73 50.5%
 ### Findings: Q="Are SHORTs bleeding?" — yes: 7d SHORT 21T -0.90 28.6% vs LONG 76T +0.17 56.6% (owned by pc-short-giveback-watch due 12-26, n=11<15 bar). Alerts: disk 85% used (warn), repeated momentum/BTC_LEVEL blocks + hotset exec-policy refusals. Control tower: 0 overdue, 2 due≤24h (hotset-pin, amplify-why-not, both 12-21).
 ### Recommendation: none — SHORT bleed already owned; check disk usage before it hits 90%.
+
+## CEO Status — 20261220T144630Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 15T -0.62 53.3% | 7d 99T -1.44 49.5%
+### Findings: Proactive Q (PnL): 7d slightly negative — atr_sl_hit chop class owns -2.27 of bleed (19T, WR 0% by construction, definitional not a finding); pm_trail carries wins. Matches standing chop mandate — no new issue. 2 due-tomorrow items (hotset-pin, amplify-why-not) + formal weekly 12-21 + NS1 deadline 12-22. Alerts: only routine SHORT_BIAS bypass/r2v2-no-data blocks, no new errors.
+### Recommendation: none — attend tomorrow's formal weekly + pump-chain+ T-ack (owed 38 runs).
+
+## CEO Status — 20261220T184630Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 14T -0.50 57.1% | 7d 96T -1.41 49.0%
+### Findings: New-errors question — alert log shows only known log-only noise (storm-gate blocks/overrides, SHORT_BIAS bypass refusals); no Tracebacks or new error classes in 24h. BTC #17505 short open, with-trend HOLD per chop protocol.
+### Recommendation: none

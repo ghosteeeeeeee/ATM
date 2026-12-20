@@ -1,4 +1,6 @@
-# CURRENT — brain_auditor #410 update (2026-12-20 16:45 UTC) · base: #409 12-20 12:45
+# CURRENT — brain_auditor #410 (2026-12-20 16:45 UTC) + daily_orchestrator overlay (20:25 UTC) · base: #409 12-20 12:45
+
+**ORCHESTRATOR 20:25:** stale_10min re-measure 48h DONE — residual 222 (9.8%) = truthful top10-miss, NOT gate-lies (batch-2 stamps verified: vol-floor/delisted/open-position/token-wr); no code change, tests 3/3. Disk 84% (<85% watch). Sweep clean (0 tracebacks, 0 inversions, health/auditor OK).
 
 ## RUN #410 HEADLINE
 **1 monitoring change (payoff-trap watchdog steer; session lock ABSENT, hermes_constants.py EMPTY git diff vs HEAD, CEO_PROTECTED untouched, size-reduce 0.25x file truth), 0 trading constants, 0 kills, 0 trade actions, AMPLIFY 0 NEW (stated), 2 creative (1 shipped, 1 executed).** HEADLINE: **#409's TWO CREATIVE ITEMS BOTH LANDED — payoff-trap steer SHIPPED (fires live on jup + rider today) and the jup stop-clamp era read ANSWERED (clamp HELPED: payoff 0.41→0.52, +2.64 swing; decay is recent-only, stop-tune stays measured-rejected → NO CHANGE).**

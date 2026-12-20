@@ -52926,3 +52926,81 @@ BY: auto_1hr
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-20 18:50 UTC] Hourly Analysis
+
+**Trades:** 1 closed (1 win, 0 losses) — DOGE btc-pump-rider+ LONG profit-monster-trail +$0.04 gross / +$0.03 net (pnl_pct +2.00, open 16:53Z); 1 open (BTC ai-trader-auto SHORT -0.12 open 14:32Z)
+**PnL NET:** hour +$0.03 | 24h NET -$0.65 (gross -$0.50, fees $0.15, payoff 0.39, WR 57.1%, n=14)
+
+**Storm:** no storm (window-min -0.26% / at-run +0.33%)
+
+**Changes:**
+1. None — no bar met.
+
+**No Change Needed:**
+- **Boost:** NO NEW BOOST — only n>=5 candidate is btc-pump-rider+ 5T 60% net -$0.34 (fails net>$0.05); atr-trend+ 4T 75% +$0.25 n<5 + already boosted 08:55Z same window.
+- **Boost-revert:** NO REVERT — rider post-pin (open>=12-17 13:55Z) 13T 69.2% net -$0.22: WR limb fails (69.2>55) so KEEP; control other-LONG post-pin 25T 56.0% -$0.02; atr-trend+ post-boost (open>=08:55Z) n=1 <10 not evaluable; atr-trend- boost 11-25 and bb-squeeze+ 10-28 outside 14d window; 12-06 PHANTOM skipped. Live weights verified atr-trend+ 1.4, rider 1.5, bb-squeeze+ 1.0, pump-chain+ 1.2.
+- **SL behavior:** atr_sl_hit 3/14 = 21.4% < 40% → tpsl deployed
+- **Arm rate:** unarmed 6/14 = 42.9% < 70% → chop flag cleared 179th consecutive hour (report-only); unarmed 0% net -$1.12 vs armed 8T 100% net +$0.47
+- **Entry quality:** 24h winners avg pnl_pct 3.13, max 13.40
+- **0%-WR n>=3 watch:** EMPTY (24h); guardian_orphan 0 markers
+- **Signal quality 24h net:** atr-trend+ 4T 75% +$0.25; jup_yolo_mirrored 3T 66.7% -$0.21; btc-pump-rider+ 5T 60% -$0.34; atr-trend- 1T 0% -$0.12; bb-squeeze+ 1T 0% -$0.23
+- **Streak/freq:** 12:00 -0.09, 13:00 -0.22, 14:00 -0.42 then 15:00/16:00 $0.00, 17:00 +0.03 → not 3-consec-neg; regime 48h NOT NEUTRAL (HIGH 8T 62.5% +$0.33 / NORMAL 17T 52.9% -$0.73 / EXTREME 2T 50% -$0.10) → no size action (already 0.25x); freq 0 opens / 1 close per hour (bar 20)
+- **Signal inversion:** 0 mismatches (24h)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 70.9%/103/+4.77; bb-squeeze+ 87.9%/33/+0.66; atr-trend+ 63.4%/41/+1.41; atr-trend- 63.6%/33/+1.21 — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 76 : SHORT 20 = 3.8:1 — LONG net -$1.10, SHORT net -$1.33
+- **PG-NETTED:** 0 lines in current pipeline.log → no new signatures, silent
+
+**Open Questions:**
+- 24h net **-$0.65** (n=14, WR 57.1%, payoff 0.39) — payoff <1: losses still bigger than wins
+- rider post-pin net -$0.22 at n=13 (WR 69.2% keeps it alive; watch net)
+- atr-trend+ post-boost cohort n=1 — revert unevaluable until n>=10
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+
+BY: auto_1hr
+
+## [2026-12-20 19:49 UTC] Hourly Analysis
+
+**Trades:** 0 closed last hour; 2 open (BTC ai-trader-auto SHORT -0.13 open 14:32Z; DOGE bb-squeeze+ LONG -0.03 open 18:54Z)
+**PnL NET:** hour $0.00 | 24h NET -$0.65 (gross -$0.50, fees $0.15, payoff 0.39, WR 57.1%, n=14)
+
+**Storm:** no storm (window-min +0.08% / at-run +0.08%)
+
+**Changes:**
+1. None — no bar met.
+
+**No Change Needed:**
+- **Boost:** NO NEW BOOST — only n>=5 candidates: rider 5T 60% net -$0.34 (fails net>$0.05); atr-trend+ 4T 75% +$0.25 n<5 + already boosted 08:55Z same window.
+- **Boost-revert:** NO REVERT — rider post-pin (open>=12-17 13:55Z) 13T 69.2% net -$0.22: WR limb fails (69.2>55) → KEEP 1.5; control other-LONG post-pin 25T 56.0% -$0.02 flat-to-better; atr-trend+ post-boost n=1 <10 not evaluable; atr-trend- 11-25 / bb-squeeze+ 10-28 outside 14d; 12-06 PHANTOM skipped. Live weights verified: atr-trend+ 1.4, rider 1.5, bb-squeeze+ 1.0, pump-chain+ 1.2.
+- **SL behavior:** atr_sl_hit 3/14 = 21.4% < 40% → tpsl deployed
+- **Arm rate:** unarmed 6/14 = 42.9% < 70% → chop flag cleared 180th consecutive hour (report-only); unarmed 0% net -$1.12 vs armed 8T 100% net +$0.47
+- **Entry quality:** 24h winners avg pnl_pct 3.13, max 13.40
+- **0%-WR n>=3 watch:** EMPTY (24h); guardian_orphan 0 markers
+- **Signal quality 24h net:** atr-trend+ 4T 75% +$0.25; jup_yolo_mirrored 3T 66.7% -$0.21; btc-pump-rider+ 5T 60% -$0.34; atr-trend- 1T 0% -$0.12; bb-squeeze+ 1T 0% -$0.23
+- **Streak/freq:** 14:00 -0.42 then 15:00/16:00 $0.00, 17:00 +0.03 → not 3-consec-neg; regime 48h NOT NEUTRAL (HIGH 8T 62.5% +$0.33 / NORMAL 17T 52.9% -$0.73 / EXTREME 2T 50% -$0.10) → no size action (already 0.25x); freq 0 opens / 0 closes per hour (bar 20)
+- **Signal inversion:** 0 mismatches (24h)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 70.9%/103/+4.77; bb-squeeze+ 87.9%/33/+0.66; atr-trend+ 63.4%/41/+1.41; atr-trend- 63.6%/33/+1.21 — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 74 : SHORT 20 = 3.7:1 — LONG net -$1.04, SHORT net -$1.33
+- **PG-NETTED:** 0 lines in current pipeline.log → no new signatures, silent
+
+**Open Questions:**
+- 24h net **-$0.65** (n=14, WR 57.1%, payoff 0.39) — payoff <1: losses still bigger than wins
+- rider post-pin net -$0.22 at n=13 (WR 69.2% keeps it alive; watch if net keeps degrading)
+- atr-trend+ post-boost cohort n=1 — revert unevaluable until n>=10
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+
+BY: auto_1hr
+
+## [2026-12-20 20:25 UTC] Daily Orchestrator
+
+**1 L1 ANALYSIS — stale_10min re-measure 48h (queued candidate): VERDICT = residual is truthful, NOT gate-lies.** NULL-reason `compaction_stale_10min` 48h = **222 = 9.8%** of 2,273 expiries (pre-fix census: 4,473 lies/14d → lie class cut ~90%). Batch-2 first-live-stamps VERIFIED (vol-floor 53 / delisted 37 / open-position 9 / token-wr 2 stamped since 12-19). Attribution: LIMIT-150 ruled out (max 28 combos/10min), conf<60 = 7, non-bypass confluence-wait = 10 (by design), remaining 215 eligible → approval-loop gate-coverage scan shows uncovered `continue`s are multi-source/wrong-source-firable (1/222 multi-source) → **residual = top10-miss/approval starvation**. jup: 151 stale-null vs **375 tombstoned-expired** (71% true reasons) — coverage working. No code change, 0 constants, tests 3/3 PASS.
+
+**Sweep:** health anomaly-only clean (0 WARN 2h) · auditor-verify OK · 0 Tracebacks · disk **84%** (<85% watch) · timers active · 0 inversions · no new plans since 12-13 · blacklist experiment COMPLETE. PG: 24h 15T 53.3% gross -0.54, 1 open, size 0.25x file truth.
+
+**Next:** 12-21 queue (hotset-pin + formal weekly amplify + flip-KPI + why-not — brain_auditor/CEO) · disk watch · Pong blocked on CEO.
+
+BY: daily_orchestrator
