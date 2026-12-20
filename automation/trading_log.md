@@ -52401,3 +52401,36 @@ BY: auto_1hr
 - pg-netted-position-double-count deadline 12-16 PAST DUE
 
 BY: auto_1hr
+
+## [2026-12-20 03:49 UTC] Hourly Analysis
+
+**Trades:** 0 closed last hour, 0 open
+**PnL NET:** hour $0.00 | 24h NET -$0.41 (gross -$0.26, fees $0.15, payoff 0.29, WR 61.5%, n=13)
+
+**Changes:**
+1. None — no config change this hour.
+
+**No Change Needed:**
+- **Boost:** NO NEW BOOST — no signal n>=5 in 24h (jup_yolo_mirrored 4T 100% +0.07 closest)
+- **Boost-revert:** rider post-pin (open>=12-17 13:55Z) n=9 77.8% net +$0.13 — limbs PASS, n<10 not evaluable; control other-LONG post-pin 23T 56.5% net -0.22 (fell, tape) → no revert; 12-06 PHANTOM skipped
+- **SL behavior:** atr_sl_hit 2/13 = 15.4% < 40% → tpsl deployed, no alert
+- **Arm rate:** unarmed 5/13 = 38.5% < 70% → chop flag cleared 164th consecutive hour (report-only); unarmed WR 20.0% net -$0.51 vs armed 8T 87.5% net +$0.10
+- **0%-WR n>=3 watch:** EMPTY (1h and 24h); guardian_orphan 0 markers
+- **Entry quality:** 24h winners avg pnl_pct 1.18 max 2.47, avg MAE 0.25% (<0.5% = good)
+- **Signal quality 24h net:** jup_yolo_mirrored 4T 100% +$0.07; btc-pump-rider+ 1T 100% +$0.01; atr-trend+ 4T 75% -$0.06; pump-chain- 1T 0% -$0.05; ai-trader-auto 1T 0% -$0.03; atr-trend- 1T 0% -$0.12; bb-squeeze+ 1T 0% -$0.23
+- **Streak/freq:** 22 +0.01, 23 +0.04, 00 +0.04, 01 flat, 02 -0.23 → NOT 3 consecutive negative; freq 0/hr opens, 0/hr closes (bar 20); regime 48h HIGH 16T 75.0% +$0.64 / NORMAL 11T 54.5% -$0.35 / EXTREME 2T 50% -$0.10 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 71.7%/99/+4.68; bb-squeeze+ 87.9%/33/+0.66; atr-trend+ 64.1%/39/+1.11 — atr-trend- still below arm>=60 bar — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack (two-key); warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 77 : SHORT 20 = 3.9:1 — LONG net -$0.73, SHORT net -$1.13
+- **PG-NETTED:** 0 lines in current pipeline.log; known signatures (BTC 17426,17428 + BTC 17485,17475) already in kanban → no new signatures, silent
+- **Storm:** no storm (window-min -0.94% / at-run -0.50%)
+
+**Open Questions:**
+- 24h net **-$0.41** (n=13, WR 61.5%, payoff 0.29) — flat vs 02:48; payoff <1.0 = losses bigger than wins despite 61.5% WR
+- rider post-pin n=9 <10 not evaluable; no revert, no re-boost
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- pg-netted-position-double-count deadline 12-16 PAST DUE
+
+BY: auto_1hr
