@@ -52686,3 +52686,37 @@ BY: auto_1hr
 - pg-netted-position-double-count deadline 12-16 PAST DUE
 
 BY: auto_1hr
+
+## [2026-12-20 12:00 UTC] Hourly Analysis
+
+**Trades:** 0 closed last hour (0 wins, 0 losses), 1 open (DOT atr-trend+ LONG -0.03 open 08:57Z)
+**PnL NET:** hour $0.00 | 24h NET -$0.06 (gross $0.06, fees $0.12, payoff 0.49, WR 70.0%, n=10) | 7d -$1.77 (97T 50.5%) | 14d -$5.59 (190T 47.4%)
+
+**Changes:**
+1. None — no bar met.
+
+**No Change Needed:**
+- **Boost-revert:** NO REVERT — atr-trend+ post-boost (open>=08:55Z) n=0 no cohort; rider post-pin (open>=12-17 13:55Z) n=9 77.8% net +$0.13 (n<10 not evaluable); control other-LONG post-pin 24T 58.3% +$0.07 did not fall; 12-06 PHANTOM skipped. Live weights verified: atr-trend+ 1.4, rider 1.5, bb-squeeze+ 1.0, pump-chain+ 1.2, continuation+ 1.3, warrior-sr-confirm+ 0.6, atr-trend- 1.3, jup_yolo 1.25.
+- **Boost:** NO NEW BOOST — no signal n>=5 clears bar (atr-trend+ 4T 75% +$0.22 closest, n<5).
+- **SL behavior:** atr_sl_hit 1/10 = 10% < 40% → tpsl deployed
+- **Arm rate:** unarmed 4/10 = 40% < 70% → chop flag cleared 172nd consecutive hour (report-only); unarmed 25.0% net -$0.46 vs armed 6T 100.0% net +$0.40
+- **Entry quality:** 24h winners MAE avg 0.26% max 0.53%, MFE avg 0.99%; pnl_pct avg 3.10 max 13.40
+- **0%-WR n>=3 watch:** EMPTY (24h); guardian_orphan 0 markers
+- **Signal quality 24h net:** atr-trend+ 4T 75% +$0.22; jup_yolo_mirrored 3T 100% +$0.06; btc-pump-rider+ 1T 100% +$0.01; atr-trend- 1T 0% -$0.12; bb-squeeze+ 1T 0% -$0.23
+- **Streak/freq:** hourly net 08:00 +$0.29, no closes since → NOT 3 consecutive negative; freq 0/hr opens 0/hr closes (bar 20); regime 48h HIGH 14T 71.4% +$0.53 / NORMAL 13T 61.5% -$0.04 / EXTREME 2T 50% -$0.10 = NOT NEUTRAL → no size action (already 0.25x)
+- **Signal inversion:** 0 mismatches (24h)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 71.7%/99/+4.68; bb-squeeze+ 87.9%/33/+0.66; atr-trend+ 65.0%/40/+1.41; atr-trend- 63.6%/33/+1.21 — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack (37 runs); warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 76 : SHORT 21 = 3.6:1 — LONG net -$0.66, SHORT net -$1.11
+- **PG-NETTED:** 0 lines in current pipeline.log; known signatures (17426/17428, 17485/17475) in kanban → silent
+- **Storm:** no storm (window-min -0.08% / at-run +0.22%)
+
+**Open Questions:**
+- 24h net **-$0.06** (n=10, WR 70.0%, payoff 0.49) — payoff <1: losses still bigger than wins
+- atr-trend+ post-boost cohort n=0 — revert unevaluable until closes land
+- rider post-pin n=9 77.8% +$0.13 (n<10 not evaluable); no revert, no re-boost
+- pump-chain+ kill RATIFIED, awaiting T ack (37 runs)
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- pg-netted-position-double-count deadline 12-16 PAST DUE
+
+BY: auto_1hr
