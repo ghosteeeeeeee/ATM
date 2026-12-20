@@ -6630,5 +6630,16 @@
     "after": "both due dispositions done with verdicts; pc- evidence_log +1 entry",
     "rationale": "Mandated deadline reads; r2v2 question superseded by CEO family kill; atrws flip bar failed",
     "impact": "0 trading-constant changes; gate KEEP stands; registry/queue cleaner for 12-21 formal weekly"
+  },
+  {
+    "timestamp": "2026-12-20T04:52:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #407: registered disposition amplify-volume-buildup-high-short-clonehunt (kind=amplify, type (c) clone-hunt, deadline 2026-12-27, default NO-SHIP) — the only non-rider WINNER_CELLS_VALIDATED cell is dormant (1 fill/30d, last 12-03) while 69 HIGH-regime volume-buildup- SHORT setups were gate-blocked in the same window (34 by SHORT-RSI-FLOOR-KNIFE). 0 trading-constant changes.",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "220 entries, updated 2026-12-19T20:45Z",
+    "after": "221 entries, updated 2026-12-20T04:49Z",
+    "rationale": "AMPLIFY mandate requires >=1 proposal per run or a stated reason; every n>=10 net>0 30d cell was already owned, so this run found the un-owned axis: a validated cell whose volume is being blocked rather than one whose live PnL needs widening.",
+    "impact": "zero trading behavior (no constant touched, WINNER_CELL_SIZE_MULT stays 1.0); a walk that clears all 5 bars escalates a cell-scoped gate carve-out to CEO"
   }
 ]

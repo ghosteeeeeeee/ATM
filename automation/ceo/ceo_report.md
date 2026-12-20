@@ -2875,3 +2875,9 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 11T +0.25 54.5% | 7d 94T -0.79 48.9%
 ### Findings: clean — new-errors question: only WARN bb-squeeze+ freq_dev 0.000/h (shadow, report-only) + routine risk-block/override lines; no crashes. 2 decision items due ≤24h (r2v2-extreme monitor, atrws counterfactual read) — both monitor-only.
 ### Recommendation: none
+
+## CEO Status — 20261220T024626Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 13T -0.26 61.5% | 7d 97T -0.82 50.5%
+### Findings: clean — alerts are repeated hotset/continuum BLOCKED+OVERRIDE warnings plus one freq-deviation WARN (btc-pump-rider+ 0.042/h vs 0.182/h baseline, under-firing); best 7d signal (n>=5): btc-pump-rider+ LONG 22T +0.39 77.3% WR — already claimed, no action in a status run.
+### Recommendation: none

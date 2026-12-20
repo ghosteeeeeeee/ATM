@@ -14758,5 +14758,35 @@
     "category": "entry filter",
     "status": "measured-rejected",
     "risk": "n/a"
+  },
+  {
+    "date": "2026-12-20",
+    "run": 407,
+    "idea": "ARM-RATE FEATURE JOIN (shadow telemetry, NO gate): log 15m momentum, volume_ratio, vol_regime, btc_15m/4h agreement at every signal; join to mfe_pct>=0.40 arm outcome over 30d; publish arm-rate lift per bucket",
+    "rationale": "30d unarmed losers -19.99 vs armed -2.56; arm-rate spans 18.2%-76.5% by signal. We track arm rate lagging but have no entry-time predictor. Session-brain 2026-12-20 'predict which entries will reach trail arm momentum' (5 hits) = exit-family listings only, NO prior arm-outcome join.",
+    "expected_impact": "surfaces a gate candidate only if a bucket shows >=20pp arm lift at n>=30; zero behavior until CEO-labelled",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low (telemetry only)"
+  },
+  {
+    "date": "2026-12-20",
+    "run": 407,
+    "idea": "DORMANT-VALIDATED-CELL WATCHDOG: weekly KPI per WINNER_CELLS_VALIDATED member = (live fills/30d, blocked/30d); alert when fills<5 AND blocked>10",
+    "rationale": "volume-buildup-|HIGH|SHORT validated at 14T 71.4% arm 7/7, then went to 1 fill/30d while 69 HIGH setups were gate-blocked — nothing noticed.",
+    "expected_impact": "catches the next dormant validated cell within a week instead of indefinitely",
+    "category": "telemetry",
+    "status": "suggested",
+    "risk": "zero (reporting only)"
+  },
+  {
+    "date": "2026-12-20",
+    "run": 407,
+    "idea": "jup_yolo_mirrored stop tuning (widen ATR SL / tighten JUP HML)",
+    "rationale": "jup atr_sl_hit 30d 23T -3.13 looks like a discovery; it is NOT. Already measured twice and rejected: [mfe exit 2026-10-31] saved +$0.69 vs preempted winners -$0.79 = net negative; data/jup_hml_shadow_eval.json n=84 hml65/hml50 both REJECT (net_usd -0.30/-0.42), pm_only variant also REJECT both.",
+    "expected_impact": "none — rejected offline",
+    "category": "exit tuning",
+    "status": "measured-rejected",
+    "risk": "n/a"
   }
 ]

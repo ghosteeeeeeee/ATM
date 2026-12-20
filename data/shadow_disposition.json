@@ -5028,8 +5028,32 @@
       "evidence": "PG 30d: continuation+ HIGH LONG 8T 75.0% WR net +$0.07 — 6/6 winners all profit-monster-trail (mfe 0.35-1.04, armed), 2 losers hard_max_loss never-armed (FARTCOIN mfe 0.00, ARB mfe 0.17). Early cell (n=8 <10). No prior continuation* disposition exists in shadow_disposition.json (checked 2026-12-19). Session prior art: [signal analyst 2026-10-24] 'Profitable LONG signals: best in EXTREME and HIGH volatility, RSI tends HIGH 71-81 (momentum continuation), ATR HIGH 1.28-2.88'.",
       "threshold": "SHIP only if ALL: (i) clone-hunt blocked-cohort decided n>=15 on 1m candle walk; (ii) walk net pnl_usdt >= +$1.00/30d UNITS GUARD (never pnl_pct — #193); (iii) 7d/14d/30d same-sign positive on walked book; (iv) fk <20% of continuation+ HIGH LONG winners by cohort. Otherwise CLOSE as early-cell noise at deadline.",
       "measurement": "gate_shadow + signals table blocked first-fires where signal contains 'continuation' and regime HIGH LONG; candle-walk with live exit engine (pm_trail path)."
+    },
+    {
+      "id": "amplify-volume-buildup-high-short-clonehunt",
+      "kind": "amplify",
+      "proposal_type": "(c) clone-hunt — mine gate_shadow/blocked volume-buildup- HIGH SHORT setups against the VALIDATED winner profile; NOT a notional-mult change, NOT time-based",
+      "status": "open",
+      "created_at": "2026-12-20T04:49:35Z",
+      "created_by": "brain_auditor #407",
+      "deadline": "2026-12-27T00:00:00Z",
+      "default": "NO-SHIP — if the blocked HIGH cohort does not clear every bar by deadline, close",
+      "stream": "volume-buildup- | HIGH vol | SHORT — the ONLY non-rider WINNER_CELLS_VALIDATED cell, and it is DORMANT live",
+      "evidence_407": "PG 2026-12-20T04:35Z: volume-buildup- HIGH SHORT 30d live = 1T +0.01, last fill 2026-12-03T12:52Z; all volume-buildup 30d = 4T -0.58. WINNER_CELLS_VALIDATED still carries the cell (bug_hunter-validated 2026-10-29: 14T 71.4% +0.21, arm 7/7 at validation time) but the trades have aged out and the signal is not refilling. SHADOW (brain/shadow_trades.db, 30d): 385 volume-buildup setups, 267 blocked (69%), ALL 267 are SHORT. vol_regime split of the 385: HIGH 95 = 26 admitted / 69 blocked; EXTREME 258 = 81/177; NORMAL 28 = 7/21; FLAT 4 = 4/0. HIGH blocked-by-gate: SHORT-RSI-FLOOR-KNIFE 34 (49% of HIGH blocks), OVERSOLD-KNIFE 7, HOTSET-EXIT 7, EXEC-FAIL 5, BTC-CRASH 5, CONFLUENCE-EXPIRY 4, RR-ENGINE-HARD-BLOCK 3, CTX-GATE 2. UNITS GUARD: any walk must be pnl_usdt basis — pnl_pct is LEVERAGED (lev 3-10) and comparing raw price-move to stored pnl_pct inflates the counterfactual by the leverage multiplier.",
+      "bars": {
+        "i_n_ge_10": "PASS on the blocked pool (69 HIGH blocked / 30d). LIVE cell n=1 FAILS — which is exactly why this is a clone-hunt, not a notional proposal.",
+        "ii_same_sign_windows": "N/A — cell too thin live (1T/30d) to have window signs",
+        "iii_split_halves": "N/A — deferred to the walk output",
+        "iv_token_breadth": "PENDING — walk must report distinct tokens",
+        "v_materiality": "LIVE cell +0.01/30d = dormant. The question is not whether the cell earns; it is whether the blocked pool contains the volume that validation saw."
+      },
+      "threshold": "SHIP a clone-hunt finding only if: (i) >=20 HIGH-regime volume-buildup- blocked setups are walkable on 1m candles within 30d; (ii) counterfactual walk nets > +$0.50/30d on pnl_usdt basis; (iii) walk WR >= 55%; (iv) fk <= 20% of the admitted cohort's winners; (v) 7d/14d/30d same-sign on the walked cohort. Else CLOSE NO-SHIP. Any subsequent GATE EXEMPTION (carving volume-buildup- HIGH SHORT out of SHORT-RSI-FLOOR-KNIFE / OVERSOLD-KNIFE) additionally requires an explicit CEO label — knife guards encode the BANANA doctrine (shorting oversold = catching a falling knife) and will not be relaxed by an auditor unilaterally.",
+      "measurement": "sqlite3 brain/shadow_trades.db \"SELECT gate_name, COUNT(*) FROM shadow_trades WHERE (source LIKE 'volume-buildup%' OR signal_type LIKE 'volume-buildup%') AND gate_blocked=1 AND created_at > datetime('now','-30 days')\"; filter context.vol_regime='HIGH'; walk each setup's forward path on 1m candles from data/candles.db",
+      "prior_art": "session-brain 2026-12-20 'have we tried widening volume-buildup short entry' (5 hits): closest = [volume-break cluster, 2026-10-11] 'proposed fixes for the volume-buildup LONG side ... CEO approved rejecting disabling the 4 LONG signal, and held the -side fixes, SHORT exit config' (LONG-side, different axis) and [exit asymmetry, 2026-10-31] bare_source bypass-list suffix mismatch for volume-buildup+/- (a bypass bug, not a knife-gate exemption). amplify-why-not-2026-12-18 (#395) rejected a GLOBAL SHORT-RSI-HARD-FLOOR widen on BANANA-doctrine grounds — this entry is CELL-SCOPED and walks first. NO prior art found for a volume-buildup HIGH SHORT blocked-cohort CF walk.",
+      "not_a_duplicate_of": "amplify-why-not-2026-12-18 (due 12-21) re-ranks LIVE trades_net cells; this entry asks the DIFFERENT question — was the VALIDATED cell's volume BLOCKED before it could fire. The formal weekly 12-21 must consume or supersede this entry, not duplicate it. Also distinct from amplify-bbsqueeze-high-long-clonehunt (12-25), which mines a different cell.",
+      "risk": "low — zero behavior while no constant is touched; WINNER_CELL_SIZE_MULT stays 1.0; the only code touched by a SHIP would be a cell-scoped gate carve-out, and that is CEO-gated"
     }
   ],
-  "updated_at": "2026-12-19T20:45:00Z",
-  "updated_by": "brain_auditor #405"
+  "updated_at": "2026-12-20T04:49:35Z",
+  "updated_by": "brain_auditor #407"
 }
