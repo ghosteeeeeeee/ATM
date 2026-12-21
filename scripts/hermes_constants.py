@@ -6505,3 +6505,24 @@ HEDGE_MODE = 'off'
 HEDGE_SIGNALS = ('ai-trader-pending', 'ai-trader-auto')
 HEDGE_COINS = ('BTC',)
 HEDGE_SIZE_MULT = 1.0     # 1:1 same notional as the main leg (CEO decision 2026-11-23)
+
+# ─── confirmation-entry deferral SHADOW — ADD-only block 2026-12-21 ───────────
+# Registry: data/shadow_disposition.json entry `shadow-confirmation-entry-deferral`
+#   (brain_auditor #389, due 2026-12-22). CEO cite: 20261221T014344Z Q2
+#   (circuit-breaker targeted package — the never-peak class, MFE<0.25 entries that
+#   never went favorable, is the ONE untested lever on the 7d never-armed bleed).
+# Spec (entry desc): for each signal, record whether price reached +0.25% (LONG) /
+#   -0.25% (SHORT) vs signal price within 15m; confirmed = hypothetical entry at
+#   trigger, unconfirmed = skip (never-peak).
+# polarity: True = log-only counterfactual — signals/conf_deferral.py emits
+#   `[CONF-DEFERRAL] {token} {dir} WOULD-DEFER — <no ±0.25% touch within 15m>,
+#   never-peak class` once per signal after its 15m window closes. ZERO deny, zero
+#   behavior change (double-guarded: registry `enabled` gate + in-run flag check
+#   before any DB read; every failure path fails open). ENFORCE = False: no deny
+#   path exists in the code and none may be written until the pre-registered 4-bar
+#   read passes at the 2026-12-22 fresh-window read (arm delta >= +15pp /
+#   net-of-fee delta >= +$1.00 over n>=50 / split-half same sign / winner-skip
+#   <= 20%) AND the CEO gives GO. False = producer never runs, log disappears;
+#   nothing else changes. Revert = delete this flag (registry lookup defaults
+#   False, so the entry silently disables).
+CONF_DEFERRAL_SHADOW = True

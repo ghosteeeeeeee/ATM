@@ -529,6 +529,11 @@ try:
 except Exception:
     _trendline_break_run = None
 
+try:
+    from signals.conf_deferral import run as _conf_deferral_run
+except Exception:
+    _conf_deferral_run = None
+
 
 # ── Signal Registry ───────────────────────────────────────────────────────────
 # Each entry: {'name': '<name>', 'enabled': <flag>, 'run': <callable>}
@@ -630,6 +635,10 @@ SIGNAL_REGISTRY: list[dict] = [
     # NEW 2026-10-24 shadow-data mining (brief-signal-analyst-new-signals) — SHADOW MODE (disabled)
     {'name': 'vol_momentum',              'enabled': 'VOLMOM_ENABLED',            'run': _vol_momentum_run},
     {'name': 'volbreak_cont',             'enabled': 'VOLBREAK_CONT_ENABLED',     'run': _volbreak_cont_run},
+    # CONFIRMATION-ENTRY DEFERRAL SHADOW (registry shadow-confirmation-entry-deferral,
+    # due 2026-12-22; CEO cite 20261221T014344Z Q2) — log-only [CONF-DEFERRAL]
+    # WOULD-DEFER counterfactual, zero deny. Revert: delete CONF_DEFERRAL_SHADOW.
+    {'name': 'conf_deferral',             'enabled': 'CONF_DEFERRAL_SHADOW',    'run': _conf_deferral_run},
 ]
 
 # ── Registry sanity check (BUG-048, 2026-10-11) ──────────────────────────────
