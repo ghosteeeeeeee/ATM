@@ -2255,6 +2255,14 @@ WIN_CAPTURE_SHADOW_GIVEBACK = 0.30  # ANALYSIS-ONLY what-if giveback — never a
                                     # 2026-11-25: moved 0.20 -> 0.30 to shadow the OLD live value,
                                     # so the log now compares live 50% (CEO directive) vs the former
                                     # 30% head-to-head on every future close.
+# The shadow's OWN signal scope (CEO 2026-12-21: "if the shadow data isn't
+# on, we need that on yesterday"). Before this, the whole MFE block — the
+# live giveback AND the shadow — sat inside MFE_EXIT_SIGNALS=('jup_yolo',)
+# so the what-if never ran on the ai-trader-auto fills (n=1 joined). The
+# shadow now also runs on the ai-trader family; the LIVE giveback exit
+# stays on MFE_EXIT_SIGNALS (widening THAT needs its own ruling — the
+# rides' 58-88% captures suggest the 50% giveback would cut them short).
+WIN_CAPTURE_SHADOW_SIGNALS = ('jup_yolo', 'ai-trader')
 # ARM-BE-STOP SHADOW — armed-then-breakeven exit collector (brain_auditor 2026-10-18).
 # Verdict PASS 2026-10-17 (brain/verdicts/2026-10-17_arm-breakeven-stop.md):
 # 30d candle OOS, UNIVERSE fk 16.5% net +$5.94; non-EXTREME fk 9.7% net +$3.46;

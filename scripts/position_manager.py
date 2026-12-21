@@ -126,6 +126,7 @@ from hermes_constants import (
     MFE_CUT_SHADOW_ENABLED, MFE_CUT_SHADOW_MIN, MFE_CUT_SHADOW_MFE_MAX,
     MFE_EXIT_ENABLED, MFE_EXIT_GIVEBACK_PCT, MFE_EXIT_ARM_PCT, MFE_EXIT_SIGNALS,
     WIN_CAPTURE_SHADOW, WIN_CAPTURE_SHADOW_GIVEBACK,
+    WIN_CAPTURE_SHADOW_SIGNALS,
     JUP_YOLO_ATRSL_SHADOW_ENABLED,
     PM_TRAIL_ACTIVATE_PCT,
     ARM_BE_SHADOW_ENABLED,
@@ -5150,7 +5151,14 @@ def check_and_manage_positions() -> Tuple[int, int, int]:
         if MFE_EXIT_ENABLED and not is_ceo_trade and not is_linreg_fade_pos:
             try:
                 _mfe_sig_l = (_pos_signal or '').lower()
-                if any(_s in _mfe_sig_l for _s in MFE_EXIT_SIGNALS):
+                # The LIVE giveback keeps its original scope; the shadow has
+                # its OWN scope (the CEO's 2026-12-21 "if the shadow data
+                # isn't on, we need that on yesterday" order) — the what-if
+                # now also runs on the ai-trader family, where it had n=1.
+                _mfe_live = any(_s in _mfe_sig_l for _s in MFE_EXIT_SIGNALS)
+                _mfe_shadow_scope = any(_s in _mfe_sig_l
+                                        for _s in WIN_CAPTURE_SHADOW_SIGNALS)
+                if _mfe_live or _mfe_shadow_scope:
                     _mfe_en = float(pos.get('entry_price') or 0) or 0
                     _mfe_hi = float(pos.get('highest_price') or 0) or 0
                     _mfe_lo = float(pos.get('lowest_price') or 0) or 0
@@ -5173,7 +5181,7 @@ def check_and_manage_positions() -> Tuple[int, int, int]:
                         # (inner try + the site's outer try) so a logging failure
                         # can never move the exit. NEVER touches MFE_EXIT_GIVEBACK_
                         # PCT or PM_TRAIL_* (CEO_PROTECTED).
-                        if WIN_CAPTURE_SHADOW:
+                        if WIN_CAPTURE_SHADOW and _mfe_shadow_scope:
                             try:
                                 _wc_thr = _mfe_fav * (1.0 - float(WIN_CAPTURE_SHADOW_GIVEBACK))
                                 if ((live_pnl <= _mfe_thr or live_pnl <= _wc_thr)
@@ -5194,7 +5202,7 @@ def check_and_manage_positions() -> Tuple[int, int, int]:
                                         f"{trade_id}: {type(_wc_e).__name__}: {_wc_e}")
                                 except Exception:
                                     pass
-                        if live_pnl <= _mfe_thr:
+                        if _mfe_live and live_pnl <= _mfe_thr:
                             close_paper_position(
                                 trade_id, "mfe_exit",
                                 exit_detail=(f"mfe_giveback={MFE_EXIT_GIVEBACK_PCT:.0%},"
