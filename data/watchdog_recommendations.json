@@ -1,54 +1,45 @@
 {
-  "timestamp": "2026-12-21T08:47:27.075593+00:00",
+  "timestamp": "2026-12-21T15:47:30.060694+00:00",
   "steers": [
-    {
-      "severity": "warning",
-      "category": "stale",
-      "title": "BTC open 18h (structure-governed)",
-      "detail": "Trade open 18 hours, +1.7%. CEO doctrine: exit at structure break, no time clock \u2014 do not close for age/opportunity cost alone.",
-      "trade_id": 17505,
-      "auto_executable": false,
-      "id": "steer-001"
-    },
     {
       "severity": "warning",
       "category": "health",
       "title": "Signal 'bb-squeeze+' payoff trap: 56.2% WR but -0.02 USDT",
       "detail": "16 trades at 56.2% WR still net -0.02 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
+      "id": "steer-001"
+    },
+    {
+      "severity": "warning",
+      "category": "health",
+      "title": "Signal 'jup_yolo_mirrored' payoff trap: 60.5% WR but -0.55 USDT",
+      "detail": "38 trades at 60.5% WR still net -0.55 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
+      "auto_executable": false,
       "id": "steer-002"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Signal 'btc-pump-rider+' payoff trap: 58.3% WR but -0.56 USDT",
-      "detail": "48 trades at 58.3% WR still net -0.56 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
+      "title": "Signal 'btc-pump-rider+' payoff trap: 57.4% WR but -0.59 USDT",
+      "detail": "47 trades at 57.4% WR still net -0.59 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
       "id": "steer-003"
-    },
-    {
-      "severity": "warning",
-      "category": "health",
-      "title": "Signal 'jup_yolo_mirrored' payoff trap: 60.5% WR but -0.62 USDT",
-      "detail": "38 trades at 60.5% WR still net -0.62 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
-      "auto_executable": false,
-      "id": "steer-004"
     }
   ],
   "portfolio_health": "warning",
   "regime": {
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "BELOW",
+    "continuum": "AT",
     "volatility": "LOW",
-    "zscore_tier": "NEG",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
+    "acceleration_state": "FLAT",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.75,
-    "wyckoff_phase": "MARKDOWN",
-    "market_phase": "RECOVERY",
-    "trend_quality": "UP"
+    "linreg_alignment": 0.0,
+    "wyckoff_phase": "ACCUMULATION",
+    "market_phase": "DECLINING",
+    "trend_quality": "STRONG_UP"
   },
-  "open_count": 2
+  "open_count": 1
 }

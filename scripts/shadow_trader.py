@@ -1476,8 +1476,17 @@ def report():
         # Summary
         total = cur.execute("SELECT COUNT(*) FROM shadow_trades").fetchone()[0]
         closed = cur.execute("SELECT COUNT(*) FROM shadow_trades WHERE closed=1").fetchone()[0]
-        log(f"Total signals: {total} | Closed: {closed}")
-        
+        # close() writes a terminal first_exit_reason='unclosed_no_candles' with
+        # NULL pnl when no candles exist (reclose_events() retries some, the rest
+        # stay NULL forever). COUNT(*) + CASE NULL>0 counted those as LOSSES in
+        # every WR below — 9,471 rows / 3.75% of closed at audit #415. Excluded
+        # from every denominator in this report; the count is printed so the
+        # exclusion is never silent.
+        no_outcome = cur.execute(
+            "SELECT COUNT(*) FROM shadow_trades WHERE closed=1 AND net_pnl_pct IS NULL"
+        ).fetchone()[0]
+        log(f"Total signals: {total} | Closed: {closed} | no-outcome excluded: {no_outcome}")
+
         # Gate justification
         log("\n─── GATE JUSTIFICATION ───")
         rows = cur.execute("""
@@ -1486,12 +1495,13 @@ def report():
                    ROUND(AVG(net_pnl_pct), 2) as avg_pnl
             FROM shadow_trades
             WHERE gate_blocked=1 AND closed=1 AND gate_name IS NOT NULL
+              AND net_pnl_pct IS NOT NULL
             GROUP BY gate_name ORDER BY blocked DESC LIMIT 10
         """).fetchall()
         for gate, blocked, wins, pnl in rows:
             wr = f"{wins/blocked*100:.0f}%" if blocked else "n/a"
             log(f"  {gate:30} blocked={blocked:5} would_win={wr:5} avg_pnl={pnl}")
-        
+
         # Exit engine A/B
         log("\n─── EXIT ENGINE A/B ───")
         rows = cur.execute("""
@@ -1501,25 +1511,50 @@ def report():
                    ROUND(SUM(net_pnl_pct), 2) as total_pnl
             FROM shadow_trades
             WHERE closed=1 AND first_exit_engine IS NOT NULL
+              AND net_pnl_pct IS NOT NULL
             GROUP BY first_exit_engine ORDER BY total_pnl DESC
         """).fetchall()
         for engine, n, wr, avg_pnl, total_pnl in rows:
             log(f"  {engine:25} n={n:5} WR={wr:5}% avg_pnl={avg_pnl:+.2f} total_pnl={total_pnl:+.2f}")
-        
-        # Signal quality by source
-        log("\n─── SIGNAL QUALITY BY SOURCE (top 15) ───")
+
+        # Signal quality by source — TRADED cohort only.
+        # audit #415: the old single table pooled gate_blocked counterfactuals in,
+        # so "grind-breakout- 40T 90%" read as signal quality when 35/40 rows were
+        # blocked setups that never traded. Blocked stream is its own table below.
+        # Both tables threshold independently at n>=5 per cohort, so a source can
+        # drop off one and stay on the other — n is printed, never assume
+        # traded_n + blocked_n equals a former pooled n (the no-outcome rows are a
+        # third bucket). avg_pnl is LEVERAGED pct — never compare it to PG
+        # pnl_usdt (units rule, #119).
+        # Win metric here is net_pnl_pct; GATE JUSTIFICATION above uses
+        # first_exit_pnl_pct, so would_win% and WR% differ for the same gate.
+        log("\n─── SIGNAL QUALITY BY SOURCE — TRADED (gate_blocked=0, top 15, avg in lev%) ───")
         rows = cur.execute("""
             SELECT source, COUNT(*) as n,
                    ROUND(100.0*SUM(CASE WHEN net_pnl_pct > 0 THEN 1 ELSE 0 END)/COUNT(*),1) as wr,
                    ROUND(AVG(net_pnl_pct), 2) as avg_pnl
             FROM shadow_trades
-            WHERE closed=1
+            WHERE closed=1 AND gate_blocked=0 AND net_pnl_pct IS NOT NULL
             GROUP BY source HAVING COUNT(*) >= 5
             ORDER BY avg_pnl DESC LIMIT 15
         """).fetchall()
         for src, n, wr, avg_pnl in rows:
             log(f"  {src:30} n={n:5} WR={wr:5}% avg_pnl={avg_pnl:+.2f}")
-        
+
+        # Blocked stream — counterfactual "what the gate turned away", not signal quality.
+        log("\n─── BLOCKED STREAM BY SOURCE (counterfactual, gate_blocked=1, top 10, avg in lev%) ───")
+        rows = cur.execute("""
+            SELECT source, COUNT(*) as n,
+                   ROUND(100.0*SUM(CASE WHEN net_pnl_pct > 0 THEN 1 ELSE 0 END)/COUNT(*),1) as wr,
+                   ROUND(AVG(net_pnl_pct), 2) as avg_pnl
+            FROM shadow_trades
+            WHERE closed=1 AND gate_blocked=1 AND net_pnl_pct IS NOT NULL
+            GROUP BY source HAVING COUNT(*) >= 5
+            ORDER BY avg_pnl DESC LIMIT 10
+        """).fetchall()
+        for src, n, wr, avg_pnl in rows:
+            log(f"  {src:30} n={n:5} WR={wr:5}% avg_pnl={avg_pnl:+.2f}")
+
         log("\n" + "═" * 60)
     finally:
         conn.close()
@@ -1579,6 +1614,10 @@ def analyze_hml_thresholds():
                     log(f"  {account_pnl:>8.1f}% {'lev='+str(lev):>8} {price_threshold:>7.2f}% {would_cut:>10} {would_hold:>10} {est_pnl if est_pnl else 'n/a':>10}")
         
         # Dead signals analysis
+        # All three queries below exclude net_pnl_pct IS NULL (unclosed_no_candles
+        # terminal rows) — otherwise CASE NULL>0 scores them as losses and a group
+        # can qualify as "worst" on fabricated losses alone (measured #415: 12 of
+        # 59 groups qualified only because of NULLs). Same guard as report().
         log("\n" + "═" * 60)
         log("DEAD SIGNALS ANALYSIS (bought peak / wrong side)")
         log("═" * 60)
@@ -1593,7 +1632,7 @@ def analyze_hml_thresholds():
                    ROUND(AVG(mae_pct),3) avg_mae,
                    ROUND(AVG(first_exit_hold_minutes),0) avg_hold
             FROM shadow_trades 
-            WHERE closed=1
+            WHERE closed=1 AND net_pnl_pct IS NOT NULL
             GROUP BY source, direction 
             HAVING COUNT(*) >= 10 AND 100.0*SUM(CASE WHEN net_pnl_pct>0 THEN 1 ELSE 0 END)/COUNT(*) < 35
             ORDER BY avg_net ASC
@@ -1613,7 +1652,7 @@ def analyze_hml_thresholds():
                    ROUND(AVG(mae_pct),3) avg_mae,
                    ROUND(AVG(mfe_pct) - AVG(net_pnl_pct),3) giveback
             FROM shadow_trades 
-            WHERE closed=1
+            WHERE closed=1 AND net_pnl_pct IS NOT NULL
             GROUP BY source, direction 
             HAVING COUNT(*) >= 10 AND AVG(mfe_pct) > 1.0 AND AVG(net_pnl_pct) < 0
             ORDER BY giveback DESC
@@ -1633,7 +1672,7 @@ def analyze_hml_thresholds():
                    ROUND(AVG(mae_pct),3) avg_mae,
                    ROUND(AVG(mfe_pct) / NULLIF(AVG(mae_pct), 0), 2) ratio
             FROM shadow_trades 
-            WHERE closed=1
+            WHERE closed=1 AND net_pnl_pct IS NOT NULL
             GROUP BY source, direction 
             HAVING COUNT(*) >= 10 AND AVG(mfe_pct) < 1.0 AND AVG(mae_pct) < -2.0
             ORDER BY ratio ASC

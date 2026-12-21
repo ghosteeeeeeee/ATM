@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-21 06:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-21 12:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,383 | **WR:** 51.9% | **PnL:** -147.35%
+- **Total trades (all time):** 4,387 | **WR:** 51.9% | **PnL:** -148.36%
 - **Date range:** 2026-07-29 → 2026-12-21
 
 ---
@@ -23,9 +23,8 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| btc-pump-rider+ | LONG | 4 | 50.0% | -2.87 | ❓ | Needs more data |
+| btc-pump-rider+ | LONG | 6 | 33.3% | -4.38 | ❓ | Borderline |
 | jup_yolo_mirrored | LONG | 2 | 50.0% | -0.89 | ❓ | Needs more data |
-| atr-trend+ | LONG | 2 | 50.0% | +2.09 | ❓ | Needs more data |
 
 ---
 
@@ -43,9 +42,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] btc-pump-rider+ LONG** — WR=50.0%, PnL=-2.87% over 4 trades. Monitor next cycle.
+1. **[WATCH] btc-pump-rider+ LONG** — WR=33.3%, PnL=-4.38% over 6 trades. Monitor next cycle.
 2. **[WATCH] jup_yolo_mirrored LONG** — WR=50.0%, PnL=-0.89% over 2 trades. Monitor next cycle.
-3. **[WATCH] atr-trend+ LONG** — WR=50.0%, PnL=+2.09% over 2 trades. Monitor next cycle.
 
 ---
 
@@ -57,6 +55,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-21 | 8e7dcb4 | Daily: equity-floor CRITICAL escalation to CEO + runtime swe... |
 | 2026-12-21 | 96934dc | signals: confirmation-deferral SHADOW producer (registry sha... |
 | 2026-12-21 | 067a257 | trendline: CORRECTION to 6a6409fa — that commit's message cl... |
 | 2026-12-21 | 99632f4 | trendline: FLIPPED LIVE (the CEO: 'make it live, let's see s... |

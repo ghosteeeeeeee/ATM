@@ -2923,3 +2923,15 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 10T -0.58 40.0% | 7d 87T -1.43 52.9%
 ### Findings: Rotating Q (21%14=7, confluence-blocked): ema-reclaim-long and ichimoku+ single-type BLOCKs (ichimoku bypass disabled); passes ride NEUTRAL-relax standalone bypass (jup_yolo_mirrored, btc-pump-rider+). Alerts = routine momentum/BTC-level blocks, no new errors. Open set moved since 04:50Z CURRENT: SOL #17509 closed, 3 new opens (#17510 atr-trend- SHORT, #17511/#17512 btc-pump-rider+ LONG 06:35Z).
 ### Recommendation: none
+
+## CEO Status — 20261221T104632Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 13T -0.94 38.5% | 7d 91T -1.49 52.7%
+### Findings: Equity-floor breach ($7.63 < $10) still AWAITING T since 08:20Z — only engaged brake is T's pending decision (size-reduce 0.25x inert, DailyFillCap released); error_alerts hourly = momentum/BTC_LEVEL entry blocks + 2x insufficient-margin mirror_open, no crashes. Confluence Q (dom 21 % 14 = row 7): today's single-type BLOCKs = ichimoku+ 85 (bypass disabled), ema-reclaim-long 60, rs-s43/rs-s40/breakout ~20 each — all regime-gated single-source, passes going to jup_yolo_mirrored standalone.
+### Recommendation: Chase T on the equity-floor decision (keep/pause/kill-switch) — no other action needed this run.
+
+## CEO Status — 20261221T144632Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 10T -0.10 50.0% | 7d 91T -1.30 52.7%
+### Findings: Equity-floor breach ($7.63 < $10) still AWAITING T since 08:20Z — T's pending decision remains the only engaged brake (size-reduce 0.25x inert, DailyFillCap released); error_alerts = momentum/BTC_LEVEL blocks + hotset SHORT_RSI_HARD_FLOOR refusal, no crashes. Confluence Q (dom 21 % 14 = row 7): BLOCKs are single-type LONGs rs-s43/rs-s68 (NXPC/ALT) in SHORT_BIAS + pump-chain-v6- SHORT single-source at merge; passes = jup_yolo_mirrored / linreg-fade- / warrior-sr-confirm- standalone.
+### Recommendation: Chase T on the equity-floor decision — no other action this run.

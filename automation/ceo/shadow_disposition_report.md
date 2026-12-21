@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-21T08:15:00.204740+00:00
-registry: 227 entries (open=26)
+# Shadow disposition report — 2026-12-21T15:45:26.835756+00:00
+registry: 228 entries (open=26)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -237,3 +237,4 @@ registry: 227 entries (open=26)
 - DONE amplify-why-not-2026-12-21: ? (?)
 - OPEN breaker-escalation-clock: deadline=2026-12-28T00:00:00Z | (no parseable source)
 - OPEN btc-pump-rider-hold: deadline=2026-12-27T00:00:00Z | (no parseable source)
+- DONE pump-chain-family-kill-2026-12-21: SHIPPED (2026-12-21)
