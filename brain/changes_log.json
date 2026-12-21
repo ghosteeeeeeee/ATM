@@ -6685,5 +6685,16 @@
     "after": "structure-governed trades get \"[structure-governed: CEO doctrine = exit at structure break, no time clock...]\" appended and auto_executable=False; non-managed trades unchanged",
     "rationale": "CEO 2026-11-15 exit-at-structure-break (position_manager.structure_governed gates maxhold/stale/at-target) — the watchdog steer family was never told; steer fired every run on BTC #17505",
     "impact": "advisory-only (no executor exists per #344); stops misleading close-pushes on structure trades; selfcheck PASS 5 suites; live-verified on BTC #17505"
+  },
+  {
+    "timestamp": "2026-12-21T08:47:56Z",
+    "agent": "brain_auditor",
+    "change": "Audit #414: structure-governed stale steer now leads with CEO doctrine — removed contradictory \"consider freeing capital\"/\"consider cutting\" push from _struct branch; +3 updated fixtures (_selfcheck_stale_structure a-c)",
+    "type": "config",
+    "file": "scripts/trade_watchdog.py",
+    "before": "#413: generic close-push text first, doctrine appended after it (auto_exec already False)",
+    "after": "_struct branch: neutral age report + CEO doctrine as the whole message, severity urgent-if-underwater, auto_exec always False; non-struct byte-identical",
+    "rationale": "the push contradicted exit-at-structure-break and led the message; #413 comment acknowledged it but shipped append-only",
+    "impact": "zero trading behavior (advisory surface only); selfcheck PASS 5 suites; live-verified BTC #17505"
   }
 ]

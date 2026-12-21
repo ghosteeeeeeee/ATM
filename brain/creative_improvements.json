@@ -14928,5 +14928,32 @@
     "category": "exit validation",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-21T08:47:56Z",
+    "idea": "Structure-governed stale steers: doctrine replaces the close-push (shipped)",
+    "rationale": "#413 appended doctrine AFTER 'consider freeing capital' — push still leads, contradicts exit-at-structure-break",
+    "expected_impact": "zero trading behavior; removes contradictory guidance",
+    "category": "monitoring",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-21T08:47:56Z",
+    "idea": "Watchdog urgent steer: equity < goal floor AND no brake engaged (size inert + fill-cap released)",
+    "rationale": "goal-metrics fires only to kanban; #293 proved DD-size clamp floors to HL minimum; fill cap sawtooths — T deciding without full brake state in the watchdog",
+    "expected_impact": "T sees full brake state at decision time; zero trading behavior",
+    "category": "risk visibility",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-21T08:47:56Z",
+    "idea": "MEASURED-REJECTED: entry-regime/RSI filters for 24h loser cohort",
+    "rationale": "all 8 losers entered valid regimes (BULL_TREND score 98-100, RSI 33-55); winners share identical profile — no separable entry feature; consistent with #412 btc_score + #413 misalignment rejections",
+    "expected_impact": "none — logged so raw nets never re-derived",
+    "category": "entry sniper",
+    "status": "measured-rejected",
+    "risk": "n/a"
   }
 ]

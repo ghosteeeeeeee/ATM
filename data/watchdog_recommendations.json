@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-21T08:17:27.002716+00:00",
+  "timestamp": "2026-12-21T08:47:27.075593+00:00",
   "steers": [
     {
       "severity": "warning",
       "category": "stale",
-      "title": "BTC open 18h, barely profitable",
-      "detail": "Trade open 18 hours. Only +1.4%. Opportunity cost \u2014 consider freeing capital. [structure-governed: CEO doctrine = exit at structure break, no time clock \u2014 do not close for age/opportunity cost alone].",
+      "title": "BTC open 18h (structure-governed)",
+      "detail": "Trade open 18 hours, +1.7%. CEO doctrine: exit at structure break, no time clock \u2014 do not close for age/opportunity cost alone.",
       "trade_id": 17505,
       "auto_executable": false,
       "id": "steer-001"
@@ -40,15 +40,15 @@
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "BELOW",
-    "volatility": "NORMAL",
-    "zscore_tier": "STRONG_NEG",
-    "velocity_state": "FALLING",
+    "volatility": "LOW",
+    "zscore_tier": "NEG",
+    "velocity_state": "SLOW",
     "acceleration_state": "NEGATIVE",
-    "volume_regime": "NORMAL",
-    "linreg_alignment": 0.5,
-    "wyckoff_phase": "ACCUMULATION",
+    "volume_regime": "LOW",
+    "linreg_alignment": 0.75,
+    "wyckoff_phase": "MARKDOWN",
     "market_phase": "RECOVERY",
-    "trend_quality": "STRONG_DOWN"
+    "trend_quality": "UP"
   },
-  "open_count": 1
+  "open_count": 2
 }

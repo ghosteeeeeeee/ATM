@@ -850,26 +850,37 @@ def analyze_stale_trades(open_trades):
             # CEO structure doctrine (2026-11-15): structure-governed managed
             # trades (ai-trader-* carrying a structure stop) have NO time
             # clocks — maxhold / stale PnL-stall / at-target are all gated in
-            # position_manager.structure_governed. An "opportunity cost,
-            # consider freeing capital" push contradicts exit-at-structure-
-            # break; keep the steer visible but cite the doctrine and never
-            # mark it executable. brain_auditor #413.
+            # position_manager.structure_governed. brain_auditor #413 kept the
+            # generic "consider freeing capital" push and appended the doctrine
+            # after it — the push still leads and contradicts exit-at-structure-
+            # break. #414: for _struct trades the doctrine IS the whole message
+            # (neutral age report, no close-push, never executable).
             _struct = False
             try:
                 from position_manager import structure_governed as _sg
                 _struct = bool(_sg(trade.get("signal"), trade.get("stop_loss")))
             except Exception:
                 _struct = False
-            _doc = (" [structure-governed: CEO doctrine = exit at structure "
-                    "break, no time clock — do not close for age/opportunity "
-                    "cost alone].") if _struct else ""
-            if pnl_pct <= 0:
+            if _struct:
+                steers.append({
+                    "severity": "urgent" if pnl_pct <= 0 else "warning",
+                    "category": "stale",
+                    "title": f"{coin} open {hours_open:.0f}h (structure-governed"
+                             f"{', underwater' if pnl_pct <= 0 else ''})",
+                    "detail": f"Trade open {hours_open:.0f} hours, {pnl_pct:+.1f}%. "
+                              f"CEO doctrine: exit at structure break, no time "
+                              f"clock — do not close for age/opportunity cost "
+                              f"alone.",
+                    "trade_id": trade.get("id"),
+                    "auto_executable": False
+                })
+            elif pnl_pct <= 0:
                 steers.append({
                     "severity": "urgent",
                     "category": "stale",
                     "title": f"{coin} open {hours_open:.0f}h, losing {pnl_pct:.1f}%",
                     "detail": f"Trade open {hours_open:.0f} hours and underwater. "
-                              f"Thesis may be invalid. Consider cutting.{_doc}",
+                              f"Thesis may be invalid. Consider cutting.",
                     "trade_id": trade.get("id"),
                     "auto_executable": False
                 })
@@ -879,9 +890,9 @@ def analyze_stale_trades(open_trades):
                     "category": "stale",
                     "title": f"{coin} open {hours_open:.0f}h, barely profitable",
                     "detail": f"Trade open {hours_open:.0f} hours. Only +{pnl_pct:.1f}%. "
-                              f"Opportunity cost — consider freeing capital.{_doc}",
+                              f"Opportunity cost — consider freeing capital.",
                     "trade_id": trade.get("id"),
-                    "auto_executable": (watchdog_mode == "autopilot") and not _struct
+                    "auto_executable": (watchdog_mode == "autopilot")
                 })
 
         elif hours_open >= STALE_TRADE_WARNING_HOURS:
@@ -3780,24 +3791,29 @@ def _selfcheck_payoff_trap():
 
 
 def _selfcheck_stale_structure():
-    """Fixtures for the structure-governed stale-steer doctrine note (#413)."""
+    """Fixtures for structure-governed stale steers (#413 note, #414 push removal)."""
     nine_h_ago = (now - timedelta(hours=9)).isoformat()
-    # (a) structure-governed CEO trade, profitable -> doctrine cited, never executable
+    # (a) structure-governed CEO trade, profitable -> doctrine IS the message,
+    #     no "freeing capital" push, never executable
     t = [{"direction": "short", "coin": "BTC", "id": 17505,
           "entry_time": nine_h_ago, "entry_price": 46365.0,
           "current_price": 45600.0, "signal": "ai-trader-auto",
           "stop_loss": 46049.58}]
     st = analyze_stale_trades(t)
-    w = [s for s in st if "barely profitable" in s["title"]]
+    w = [s for s in st if "structure-governed" in s["title"]]
     assert len(w) == 1, st
-    assert "structure-governed" in w[0]["detail"], w
+    assert "CEO doctrine" in w[0]["detail"], w
+    assert "freeing capital" not in w[0]["detail"], w
     assert w[0]["auto_executable"] is False, w
-    # (b) same trade underwater -> urgent still fires but doctrine cited
+    assert w[0]["severity"] == "warning", w
+    # (b) same trade underwater -> urgent still fires, doctrine cited, no cut-push
     t[0]["current_price"] = 46500.0
     st = analyze_stale_trades(t)
-    u = [s for s in st if "losing" in s["title"]]
-    assert len(u) == 1 and "structure-governed" in u[0]["detail"], st
-    # (c) non-managed signal -> no doctrine note (behavior unchanged)
+    u = [s for s in st if "structure-governed" in s["title"] and "underwater" in s["title"]]
+    assert len(u) == 1, st
+    assert "CEO doctrine" in u[0]["detail"] and "Consider cutting" not in u[0]["detail"], st
+    assert u[0]["severity"] == "urgent" and u[0]["auto_executable"] is False, u
+    # (c) non-managed signal -> generic push unchanged (behavior unchanged)
     t2 = [{"direction": "long", "coin": "SOL", "id": 17509,
            "entry_time": nine_h_ago, "entry_price": 59.066,
            "current_price": 60.0, "signal": "jup_yolo_mirrored",
@@ -3805,6 +3821,7 @@ def _selfcheck_stale_structure():
     st = analyze_stale_trades(t2)
     w2 = [s for s in st if "barely profitable" in s["title"]]
     assert len(w2) == 1 and "structure-governed" not in w2[0]["detail"], st
+    assert "freeing capital" in w2[0]["detail"], st
     print("SELFCHECK PASS: stale-structure doctrine 3 fixtures (a-c)")
 
 
