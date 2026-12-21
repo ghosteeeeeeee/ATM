@@ -2942,3 +2942,9 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Findings: 🔴 EQUITY FLOOR BREACH awaiting T ($7.63 < $10 floor, escalated 08:20Z) — size-reduce 0.25x inert (HL min $11), T's keep/pause/kill-switch decision is the only engaged brake; control tower has 2 items due 12-22 (kill-vacuum-kpi, confirmation-deferral sweep). Errors = routine momentum/BTC_LEVEL blocks + 2 freq-deviation shadows; no crashes.
 ### Proactive (regime): 15m SHORT_BIAS · 4h SHORT_BIAS · continuum BELOW · vol LOW · trend STRONG_DOWN → chop protocol stands (trail-or-nothing, no fresh directional entries until a side sustains 15-30m with volume); armed-vs-unarmed 7d split (100% +2.34 vs 10.4% -3.85) confirms.
 ### Recommendation: T resolves equity-floor decision today; CEO domain, no trade-path action taken here.
+
+## CEO Status — 20261221T224633Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 10T 0.00 50.0% | 7d 92T -1.17 53.3%
+### Findings: 🔴 equity-floor breach still awaiting T ($7.63 < $10, escalated 08:20Z) — unchanged; 24h flat at breakeven, errors routine (momentum/BTC_LEVEL blocks, no crashes). Proactive (confluence-blocked): log shows confluence gate passing (standalone bypasses on jup_yolo_mirrored/bb-squeeze+/atr-trend-); actual blocks are SHORT-REGIME-GATE (BTC SHORT conf=74 <75 in NORMAL vol), RR HARD (SOL 0.53<0.55), RSI ceiling/midband — no new confluence-blocked signal worth a bypass.
+### Recommendation: T resolves equity-floor decision; otherwise none.

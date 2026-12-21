@@ -2541,3 +2541,17 @@ BY: auto_1hr
 - [2026-12-21T18:46:33+00:00] goal-metrics: ⚠️ [TIER-H] fill ratio 48h LONG:SHORT = 19:7 = 2.7:1 (target <2:1) — FAIL x29 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
 - [2026-12-21T18:46:33+00:00] goal-metrics: ⚠️ [TIER-H] fleet payoff 14d: 0.50 (aw +0.059 / al -0.117) over 179T (target >=1.2; baseline ~1.05) — FAIL x187 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
 - [2026-12-21T18:46:33+00:00] goal-metrics: 🔴 [CRITICAL] equity $7.39 < $10 floor — RECOMMEND kill-switch review to T (report-only: no switch, no flag, no trade path touched)
+
+## goal_metrics run 2026-12-21T22:46:33+00:00 (9 action(s))
+- [2026-12-21T22:46:33+00:00] goal-metrics: ❌ [KPI-FAIL] NS1 net $/trade 7d = -0.0234 (target >0) — Tier-N north-star, verdict 20261122T221140Z
+- [2026-12-21T22:46:33+00:00] goal-metrics: ❌ [KPI-FAIL] NS2 rolling 30d fee-net = -10.08 (target >=-2.00; baseline -10.32)
+- [2026-12-21T22:46:33+00:00] goal-metrics: ❌ [KPI-FAIL] R1 30d max DD = -10.08 (-136.4% of equity 7.39) (target >=-50% of equity; baseline -76%)
+- [2026-12-21T22:46:33+00:00] goal-metrics: 🛑 [CIRCUIT-BREAKER] FIRED — NS1 -0.0234 < -0.01 AND NS2 -10.08 < -8.00 for 88 consecutive runs — standing recommendation: SHADOW-ONLY to T (alert-only, no auto-action; clears when NS1 >= -0.01). Verdict 20261221T014344Z rule (b): targeted package first, auto-escalation if NS1 still < -0.01 at the 7d read.
+- [2026-12-21T22:46:33+00:00] goal-metrics: ⚠️ [TIER-H] net 24h (fees in): -0.11 over 10T (target >=0) — FAIL x13 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-21T22:46:33+00:00] goal-metrics: ⚠️ [TIER-H] net 72h (fees in): -0.80 over 36T (target >=0 = sustained) — FAIL x87 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-21T22:46:33+00:00] goal-metrics: ⚠️ [TIER-H] fill ratio 48h LONG:SHORT = 19:6 = 3.2:1 (target <2:1) — FAIL x30 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-21T22:46:33+00:00] goal-metrics: ⚠️ [TIER-H] fleet payoff 14d: 0.50 (aw +0.059 / al -0.118) over 176T (target >=1.2; baseline ~1.05) — FAIL x188 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-21T22:46:33+00:00] goal-metrics: 🔴 [CRITICAL] equity $7.39 < $10 floor — RECOMMEND kill-switch review to T (report-only: no switch, no flag, no trade path touched)
+
+## TEAM UPDATES
+- [2026-12-21 22:49] auto_1hr: no change — 0T last hour, 24h NET -$0.10 (n=10, WR 50.0%, payoff 1.00), no storm (window-min +0.14% / at-run +0.45%), no boost/revert bar met, chop flag cleared 206th hr
