@@ -3933,6 +3933,13 @@ STANDALONE_BYPASS_SIGNALS = (
     # now applies to hl-copy fills. If still bleeding 7d at the read, flip
     # HL_COPY_SIGNAL_PLUS/MINUS_ENABLED=False (owner self_learner, due 11-21);
     # feeds ugb-bypass-hole12-15. HL_COPY_SIGNAL_* flags untouched here.
+    # 'ai-trader-trend' added 2026-12-21 with the LIVE flip (CEO: 'make it
+    # live'): the trendline breaks carry 89 shadow episodes (the +24h
+    # edge +5,569pts, the fix-era gens green) — without the lone-pass the
+    # confluence gate would block every single-source trendline signal.
+    # Revert = remove the name. (Its first commit, 6a6409fa, claimed this
+    # addition but the edit's anchor failed — this commit makes it true.)
+    'ai-trader-trend',
     'jup_yolo_long', 'jup_yolo_short', 'jup_yolo_mirrored',  # CEO 2026-10-09: JUP YOLO leaderboard mirror — proven +4000% uPnL conviction
     # 'ichimoku' REMOVED from tuple 2026-10-20 bug_hunter — direction-agnostic membership
     # loosened SHORT too. Now handled by direction-aware gate in signal_compactor.py
