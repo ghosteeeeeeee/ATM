@@ -3565,7 +3565,11 @@ def _struct_flip_shadow(pos, btc_state):
             return  # cross predates the entry — contra entry, not a mid-hold flip
         # live MFE from recorded extremes (close-time mfe_pct not written yet)
         entry = float(pos.get('entry_price') or 0)
-        arm_thr = float(pos.get('trailing_activation') or 0.40)
+        # UNITS: trades.trailing_activation is a FRACTION (0.004 = 0.40% — see
+        # TRAILING_ACTIVATION_PCT); mfe below is a PERCENT. brain_auditor #415:
+        # comparing 0.004 to 0.18 labelled every nonzero-mfe trade armed=1
+        # (394/984 logged lines carried armed=1 with mfe<0.40).
+        arm_thr = float(pos.get('trailing_activation') or 0.004) * 100.0
         mfe = None
         if entry > 0:
             if direction == 'LONG' and pos.get('highest_price'):
