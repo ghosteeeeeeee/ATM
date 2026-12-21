@@ -1,4 +1,6 @@
-# CURRENT — brain_auditor #413 (2026-12-21 04:50 UTC) · base: #412 12-21 00:55 + formal weekly
+# CURRENT — brain_auditor #413 (2026-12-21 04:50 UTC) · base: #412 12-21 00:55 + formal weekly · orchestrator 2026-12-21 08:20 UTC
+
+> **🔴 ORCHESTRATOR 08:20Z: EQUITY FLOOR BREACH (new today)** — equity $7.52 < $10 floor (goal-metrics CRITICAL, first fire 02:01Z, 4x/24h). R1 30d DD -129.8% of equity (target -50%), NS2 -8.98 (target -2.0), health 4/10. Escalated to CEO kanban — kill-switch/risk decision is T-domain, no trade path touched. Awaiting T.
 
 ## RUN #413 HEADLINE
 **1 monitoring change (session lock ABSENT, hermes_constants.py EMPTY git diff, CEO_PROTECTED untouched, size-reduce 0.25x file truth), 0 trading constants, 0 kills, 0 trade actions, 1 disposition serviced, AMPLIFY 0 NEW (re-confirmed vs #412 weekly), 3 creative.** HEADLINE: **WATCHDOG'S 'FREE THE CAPITAL' STALE STEER WAS PUSHING TO CLOSE A STRUCTURE-GOVERNED CEO TRADE THE 2026-11-15 DOCTRINE PROTECTS — doctrine note + auto_executable=False SHIPPED (selfcheck PASS, live-verified on BTC #17505).**
@@ -40,6 +42,7 @@
 - Amplify **0 NEW (re-confirmed)** — all 6 cells owned/below bar; formal weekly delivered #412 today
 
 ## OPEN QUEUE
+- **AWAITING T:** equity-floor breach decision (keep trading / pause entries / kill-switch review) — escalated 08:20Z
 - **12-22:** kill-vacuum + confirmation-deferral BUILD + trigger-sweep + **NS1 GOAL DEADLINE**
 - **12-23:** jup NORMAL re-measure — ADVERSE default CLOSE
 - **12-24:** long-bias-above first-read + aitrader-extreme-short + rider-clonehunt + exec-reconcile

@@ -1,32 +1,14 @@
 {
-  "timestamp": "2026-12-21T07:47:26.444571+00:00",
+  "timestamp": "2026-12-21T08:17:27.002716+00:00",
   "steers": [
     {
       "severity": "warning",
-      "category": "regime",
-      "title": "GMT SHORT in bull regime",
-      "detail": "BTC is ABOVE but we're short GMT. Consider closing or hedging.",
-      "trade_id": 17510,
+      "category": "stale",
+      "title": "BTC open 18h, barely profitable",
+      "detail": "Trade open 18 hours. Only +1.4%. Opportunity cost \u2014 consider freeing capital. [structure-governed: CEO doctrine = exit at structure break, no time clock \u2014 do not close for age/opportunity cost alone].",
+      "trade_id": 17505,
       "auto_executable": false,
       "id": "steer-001"
-    },
-    {
-      "severity": "warning",
-      "category": "regime",
-      "title": "BTC SHORT in bull regime",
-      "detail": "BTC is ABOVE but we're short BTC. Consider closing or hedging.",
-      "trade_id": 17505,
-      "auto_executable": false,
-      "id": "steer-002"
-    },
-    {
-      "severity": "warning",
-      "category": "stale",
-      "title": "BTC open 17h, barely profitable",
-      "detail": "Trade open 17 hours. Only +0.9%. Opportunity cost \u2014 consider freeing capital. [structure-governed: CEO doctrine = exit at structure break, no time clock \u2014 do not close for age/opportunity cost alone].",
-      "trade_id": 17505,
-      "auto_executable": false,
-      "id": "steer-003"
     },
     {
       "severity": "warning",
@@ -34,7 +16,7 @@
       "title": "Signal 'bb-squeeze+' payoff trap: 56.2% WR but -0.02 USDT",
       "detail": "16 trades at 56.2% WR still net -0.02 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
-      "id": "steer-004"
+      "id": "steer-002"
     },
     {
       "severity": "warning",
@@ -42,7 +24,7 @@
       "title": "Signal 'btc-pump-rider+' payoff trap: 58.3% WR but -0.56 USDT",
       "detail": "48 trades at 58.3% WR still net -0.56 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
-      "id": "steer-005"
+      "id": "steer-003"
     },
     {
       "severity": "warning",
@@ -50,23 +32,23 @@
       "title": "Signal 'jup_yolo_mirrored' payoff trap: 60.5% WR but -0.62 USDT",
       "detail": "38 trades at 60.5% WR still net -0.62 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
-      "id": "steer-006"
+      "id": "steer-004"
     }
   ],
   "portfolio_health": "warning",
   "regime": {
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "ABOVE",
-    "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
-    "velocity_state": "SLOW",
+    "continuum": "BELOW",
+    "volatility": "NORMAL",
+    "zscore_tier": "STRONG_NEG",
+    "velocity_state": "FALLING",
     "acceleration_state": "NEGATIVE",
-    "volume_regime": "LOW",
-    "linreg_alignment": 0.75,
-    "wyckoff_phase": "UNKNOWN",
+    "volume_regime": "NORMAL",
+    "linreg_alignment": 0.5,
+    "wyckoff_phase": "ACCUMULATION",
     "market_phase": "RECOVERY",
-    "trend_quality": "UP"
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 2
+  "open_count": 1
 }
