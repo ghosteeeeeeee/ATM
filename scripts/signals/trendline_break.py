@@ -255,8 +255,13 @@ def run(prices_dict=None):
                     try:
                         from signal_schema import add_signal
                         # timeframe = the generation's OWN TF (BUG-137)
+                        # confidence 80 (was 65): the pipeline's unproven-
+                        # family quality gate wants >=75 in the NORMAL vol
+                        # regime ("need>=75 or proven family" — the PG has no
+                        # ai-trader-trend history yet); the regime/score/rep
+                        # multipliers stack on top of this, unchanged
                         add_signal('BTC', direction.upper(), SOURCE, SOURCE,
-                                   confidence=65, price=close, timeframe=tf)
+                                   confidence=80, price=close, timeframe=tf)
                         _log(f"[trendline] LIVE gen{gen_id} {direction.upper()} "
                              f"emitted at {close:,.0f} (knit {line:,.0f}, "
                              f"{fit['method']}, touches={touches})")
