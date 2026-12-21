@@ -14955,5 +14955,32 @@
     "category": "entry sniper",
     "status": "measured-rejected",
     "risk": "n/a"
+  },
+  {
+    "date": "2026-12-21T21:08:26Z",
+    "idea": "Arm-rate break-even KPI steer (watchdog) — trail-or-nothing quantified as one number: book needs 65.4% of trades reaching the arm band (14d), actual 52.6%, gap -12.8pp",
+    "rationale": "415 runs of trail-or-nothing prose never named the target. Kills (kill-vacuum 2/3) and entry filters (#412-414) do not move this number; the arm/stall stack does. Break-even = |avg_stalled|/(|avg_stalled|+avg_reached) at current per-trade economics.",
+    "expected_impact": "Steer names the single lever on the dashboard; zero trading behavior",
+    "category": "monitoring",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-21T21:08:26Z",
+    "idea": "Block LONG entries at btc_score < 25 (fighting-the-trend hypothesis from 24h LONG-heavy losers)",
+    "rationale": "24h losers were 6/6 LONG in SHORT_BIAS tape — looked like wrong-side",
+    "expected_impact": "NONE — measured-rejected",
+    "category": "entry filter",
+    "status": "measured-rejected",
+    "evidence": "30d LONG score<25 = 61T 57.4% -0.53; ex-killed 47T 63.8% -0.16 = BEST band (50+ = -1.00); 7d OOS same sign; would block 9/68 14d LONG winners. Low score = dip-buy that wins. Never re-derive."
+  },
+  {
+    "date": "2026-12-21T21:08:26Z",
+    "idea": "Kill-vacuum 3/3 escalation pre-registration — if 12-28 read (pump-chain family kill) confirms refill, escalate: signal kills are the wrong lever, root cause upstream (arm-rate/chop)",
+    "rationale": "Kill-1 (pump-chain+ 12-08) refill CONFIRMED, kill-2 (warrior+r2v2 12-14) refill CONFIRMED (jup -0.90) = 2 of 3 consecutive under the pre-registered #386/#387 protocol",
+    "expected_impact": "If 3/3: CEO decision moves from more kills to the stall stack",
+    "category": "governance",
+    "status": "pre-registered",
+    "risk": "none"
   }
 ]

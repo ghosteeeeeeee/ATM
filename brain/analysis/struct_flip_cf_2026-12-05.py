@@ -27,6 +27,7 @@ import os
 import re
 import sqlite3
 import sys
+import tempfile
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -42,6 +43,8 @@ EV_RE = re.compile(
 MIN_N = 30
 MIN_DELTA = 2.00
 FK_MAX = 20.0
+# never-armed-at-flip = mfe below the trail activation (0.40%, PM_TRAIL_ACTIVATE_PCT)
+ARM_AT_FLIP_PCT = 0.40
 
 
 def collect(log_globs=None):
@@ -63,9 +66,14 @@ def collect(log_globs=None):
                     ep = datetime.strptime(ts, '%Y-%m-%d %H:%M:%S').replace(
                         tzinfo=timezone.utc).timestamp()
                     if tid not in out or ep < out[tid][0]:
+                        mfe_v = float(m.group(7))
+                        # brain_auditor #415: the log's armed= field was units-broken
+                        # until then (fraction 0.004 compared to a percent mfe -> ~always
+                        # armed=1). Derive it from mfe so pre- and post-fix lines land in
+                        # the same cohort instead of splitting on two definitions.
+                        armed_v = 1 if mfe_v >= ARM_AT_FLIP_PCT else 0
                         out[tid] = (ep, m.group(3), m.group(4), m.group(5),
-                                    int(m.group(6)), float(m.group(7)),
-                                    int(m.group(8)), m.group(9))
+                                    int(m.group(6)), mfe_v, armed_v, m.group(9))
     return out
 
 
@@ -184,6 +192,18 @@ def selfcheck():
     assert m and int(m.group(2)) == 17274 and m.group(8) == '0', m
     # contra line (before open) must NOT match
     assert not EV_RE.search(line.replace('after open', 'before open'))
+    # #415: armed must be derived from mfe, never trusted from the log field —
+    # pre-#415 lines carry a units-broken armed=1 on 0.10% peaks.
+    with tempfile.NamedTemporaryFile('w', suffix='.log', delete=False) as tf:
+        tf.write(line.replace('mfe=0.10 armed=0', 'mfe=0.10 armed=1'))
+        tf.write(line.replace('#17274', '#17275').replace('mfe=0.10', 'mfe=0.55'))
+        tmp_path = tf.name
+    try:
+        got = collect([tmp_path])
+        assert got[17274][6] == 0, got[17274]  # stale armed=1, mfe 0.10 -> never-armed
+        assert got[17275][6] == 1, got[17275]  # mfe 0.55 -> armed
+    finally:
+        os.unlink(tmp_path)
     print('SELFCHECK PASS')
 
 

@@ -6696,5 +6696,16 @@
     "after": "_struct branch: neutral age report + CEO doctrine as the whole message, severity urgent-if-underwater, auto_exec always False; non-struct byte-identical",
     "rationale": "the push contradicted exit-at-structure-break and led the message; #413 comment acknowledged it but shipped append-only",
     "impact": "zero trading behavior (advisory surface only); selfcheck PASS 5 suites; live-verified BTC #17505"
+  },
+  {
+    "timestamp": "2026-12-21T21:08:26Z",
+    "agent": "brain_auditor",
+    "change": "Audit #415: arm-rate break-even KPI — collect_arm_kpi (PG momentum-reach census, STEER_ARMED_MFE_PCT-param'd) + analyze_arm_kpi warning steer (n>=50, raw-value compare, auto_exec False) + portfolio_summary.arm_kpi + _selfcheck_arm_kpi 5 fixtures & 2 source guards",
+    "type": "config",
+    "file": "scripts/trade_watchdog.py",
+    "before": "no arm-rate visibility on dashboard (trail-or-nothing existed only in auditor prose)",
+    "after": "steer \"Arm rate 52.6% below break-even 65.4% (14d)\" fires when reach-share < break-even; selfcheck PASS 6 suites; live-verified 21:04Z",
+    "rationale": "415 runs of trail-or-nothing never named the target number; kill-vacuum 2/3 shows kills re-route bleed — the lever is arm-rate, and the dashboard should say so",
+    "impact": "monitoring only, zero trading behavior; steer carries kill-vacuum 2/3 + #412-414 measured-reject context"
   }
 ]

@@ -626,6 +626,69 @@ def collect_signal_performance():
         conn.close()
 
 
+def collect_arm_kpi(days=14):
+    """Momentum-reach census + break-even rate (brain_auditor #415).
+
+    Trail-or-nothing quantified: trades reaching the arm band (mfe_pct >=
+    STEER_ARMED_MFE_PCT) win ~85.7% at 14d; stalls (below band) bleed —
+    82T -8.06 at 14d. breakeven = |avg_stalled| / (|avg_stalled| +
+    avg_reached) = the share of trades that must reach momentum for the book
+    to break even AT CURRENT per-trade economics (composition held fixed —
+    descriptive KPI, not a forecast). mfe_pct IS NOT NULL only; NULLs counted
+    in the returned dict (n_mfe_null). Any failure returns None — never
+    blocks the watchdog.
+    """
+    conn = get_db()
+    if not conn:
+        return None
+    try:
+        cur = conn.cursor()
+        cur.execute("""
+            SELECT COUNT(*) FILTER (WHERE mfe_pct >= %s),
+                   COUNT(*) FILTER (WHERE mfe_pct < %s),
+                   COALESCE(SUM(pnl_usdt) FILTER (WHERE mfe_pct >= %s), 0),
+                   COALESCE(SUM(pnl_usdt) FILTER (WHERE mfe_pct < %s), 0),
+                   COALESCE(AVG(pnl_usdt) FILTER (WHERE mfe_pct >= %s), 0),
+                   COALESCE(AVG(pnl_usdt) FILTER (WHERE mfe_pct < %s), 0),
+                   COUNT(*) FILTER (WHERE mfe_pct IS NULL)
+            FROM trades
+            WHERE status = 'closed'
+              AND close_time > NOW() - make_interval(days => %s)
+        """, (STEER_ARMED_MFE_PCT,) * 6 + (days,))
+        n_r, n_s, net_r, net_s, avg_r, avg_s, n_null = cur.fetchone()
+        n_r, n_s, n_null = int(n_r or 0), int(n_s or 0), int(n_null or 0)
+        avg_r, avg_s = float(avg_r or 0), float(avg_s or 0)
+        total = n_r + n_s
+        if total == 0 or avg_r <= 0 or avg_s >= 0:
+            return None  # no cohort split or stalls not bleeding — nothing to say
+        breakeven = abs(avg_s) / (abs(avg_s) + avg_r)
+        actual = n_r / total
+        kpi = {
+            "days": days,
+            "n_reached": n_r,
+            "n_stalled": n_s,
+            "n_mfe_null": n_null,
+            "net_reached": round(float(net_r), 2),
+            "net_stalled": round(float(net_s), 2),
+            "avg_reached": round(avg_r, 4),
+            "avg_stalled": round(avg_s, 4),
+            "actual_pct": round(actual * 100, 1),
+            "breakeven_pct": round(breakeven * 100, 1),
+            "actual_raw": actual,
+            "breakeven_raw": breakeven,
+            "gap_pp": round((actual - breakeven) * 100, 1),
+        }
+        log(f"Arm KPI {days}d: reached {n_r} ({kpi['actual_pct']}%) vs "
+            f"breakeven {kpi['breakeven_pct']}% (gap {kpi['gap_pp']:+.1f}pp, "
+            f"{n_null} mfe-null excluded)")
+        return kpi
+    except Exception as e:
+        log(f"Error collecting arm KPI: {e}", "ERROR")
+        return None
+    finally:
+        conn.close()
+
+
 # ============================================================
 # ANALYSIS ENGINE
 # ============================================================
@@ -1280,6 +1343,46 @@ def analyze_signal_quality(signal_perf, btc_regime):
             })
 
     return steers
+
+
+def analyze_arm_kpi(kpi):
+    """#415 arm/momentum break-even steer — monitoring only, never auto-exec.
+
+    Fires when the share of trades reaching the arm band (STEER_ARMED_MFE_PCT)
+    is below the break-even share for the window (n>=50). Names the single
+    lever the trail-or-nothing data supports: the arm/stall stack, not entry
+    filters (#412 btc_score / #413 coin_regime / #414 entry-regime all
+    measured-rejected). Silent when None, n<50, stalls not bleeding, or
+    at/above BE. Fire/no-fire compares RAW values; *_pct are display-rounded.
+    """
+    if not kpi:
+        return []
+    n = int(kpi.get("n_reached") or 0) + int(kpi.get("n_stalled") or 0)
+    actual, be = kpi.get("actual_raw"), kpi.get("breakeven_raw")
+    if actual is None or be is None:  # pre-#415-shape dicts: fall back to rounded
+        actual, be = kpi.get("actual_pct"), kpi.get("breakeven_pct")
+    if n < 50 or actual is None or be is None or actual >= be:
+        return []
+    band = f"{STEER_ARMED_MFE_PCT:g}%"
+    return [{
+        "severity": "warning",
+        "category": "health",
+        "title": (f"Arm rate {kpi.get('actual_pct', actual*100):.1f}% below "
+                  f"break-even {kpi.get('breakeven_pct', be*100):.1f}% "
+                  f"({kpi.get('days', 14)}d)"),
+        "detail": (f"{kpi.get('n_reached', 0)} trades reached +{band} momentum "
+                   f"({kpi.get('net_reached', 0):+.2f} USDT) vs "
+                   f"{kpi.get('n_stalled', 0)} stalled "
+                   f"({kpi.get('net_stalled', 0):+.2f}). At current per-trade "
+                   f"economics the book needs "
+                   f"{kpi.get('breakeven_pct', be*100):.1f}% of trades to reach "
+                   f"momentum; actual {kpi.get('actual_pct', actual*100):.1f}% "
+                   f"(gap {kpi.get('gap_pp', (actual-be)*100):+.1f}pp). "
+                   f"Trail-or-nothing: the lever is the arm/stall stack — "
+                   f"entry-side filters measured-rejected (#412-414), signal "
+                   f"kills re-route bleed (kill-vacuum 2/3)."),
+        "auto_executable": False,
+    }]
 
 
 def analyze_coin_heat(open_trades, coin_tracker):
@@ -2977,6 +3080,7 @@ def collect_all():
         "coin_tracker": collect_coin_tracker(),
         "pipeline_status": collect_pipeline_status(),
         "signal_performance": signal_performance,
+        "arm_kpi": collect_arm_kpi(),
         "exposure": collect_exposure(24),
     }
     if not db_ok:
@@ -3000,6 +3104,7 @@ def analyze_all(data):
     steers.extend(analyze_trade_clusters(data["open_trades"]))
     steers.extend(analyze_recent_losses(data["recent_closed"]))
     steers.extend(analyze_signal_quality(data["signal_performance"], data["btc_regime"]))
+    steers.extend(analyze_arm_kpi(data.get("arm_kpi")))
     steers.extend(analyze_coin_heat(data["open_trades"], data["coin_tracker"]))
 
     # Sort by severity
@@ -3065,6 +3170,7 @@ def build_output(data, steers):
             "total_unrealized_pnl": round(total_unrealized, 2),
             "long_count": long_count,
             "short_count": short_count,
+            "arm_kpi": data.get("arm_kpi"),
         },
         "signal_performance": data.get("signal_performance", {}),
         "exposure": data.get("exposure"),
@@ -3420,6 +3526,7 @@ def main():
         _selfcheck_regime_alignment()
         _selfcheck_payoff_trap()
         _selfcheck_stale_structure()
+        _selfcheck_arm_kpi()
         return
 
     # Determine mode (recommend → autopilot after 48h)
@@ -3788,6 +3895,45 @@ def _selfcheck_payoff_trap():
         st = analyze_signal_quality({"sig-x": dict(p, wins=1)}, {})
         assert not [s for s in st if "payoff trap" in s["title"]], (p, st)
     print("SELFCHECK PASS: payoff-trap 4 fixtures (a-c)")
+
+
+def _selfcheck_arm_kpi():
+    """Fixtures for the #415 arm break-even steer."""
+    import inspect
+    # (0) source guards — the formula + named constant live in collect (a
+    #     formula regression that flips sign would otherwise pass green via
+    #     hand-built fixture dicts)
+    _src = inspect.getsource(collect_arm_kpi)
+    assert "abs(avg_s) / (abs(avg_s) + avg_r)" in _src, "breakeven formula drifted"
+    assert "STEER_ARMED_MFE_PCT" in _src, "arm band must use the named constant"
+    # (a) below break-even, n>=50 -> fires (live 14d shape: 91/82, +0.0521/-0.0983)
+    k = {"days": 14, "n_reached": 91, "n_stalled": 82, "n_mfe_null": 4,
+         "net_reached": 4.74, "net_stalled": -8.06,
+         "avg_reached": 0.0521, "avg_stalled": -0.0983,
+         "actual_pct": 52.6, "breakeven_pct": 65.4, "gap_pp": -12.8,
+         "actual_raw": 0.5260115606936416, "breakeven_raw": 0.6535904255319149}
+    st = analyze_arm_kpi(k)
+    assert len(st) == 1 and st[0]["severity"] == "warning", st
+    assert "65.4" in st[0]["title"] and "52.6" in st[0]["title"], st
+    assert st[0]["auto_executable"] is False, st
+    # (b) at/above break-even (raw) -> silent even if rounded display ties
+    k2 = dict(k, actual_pct=65.4, breakeven_pct=65.4,
+              actual_raw=0.6544, breakeven_raw=0.6535, gap_pp=0.1)
+    assert analyze_arm_kpi(k2) == [], k2
+    # (b2) raw BELOW breakeven but display rounds equal -> must still fire
+    #      (raw comparison, not rounded — false-silent guard)
+    k2b = dict(k, actual_pct=65.4, breakeven_pct=65.4,
+               actual_raw=0.6536, breakeven_raw=0.6544, gap_pp=-0.1)
+    assert len(analyze_arm_kpi(k2b)) == 1, k2b
+    # (c) n<50 -> silent (noise guard)
+    k3 = dict(k, n_reached=20, n_stalled=15, actual_pct=57.1, actual_raw=0.571)
+    assert analyze_arm_kpi(k3) == [], k3
+    # (d) None -> silent; missing-raw dicts fall back to rounded _pct
+    assert analyze_arm_kpi(None) == []
+    k4 = {key: val for key, val in k.items()
+          if key not in ("actual_raw", "breakeven_raw")}
+    assert len(analyze_arm_kpi(k4)) == 1, k4
+    print("SELFCHECK PASS: arm-kpi 5 fixtures (0-d)")
 
 
 def _selfcheck_stale_structure():
