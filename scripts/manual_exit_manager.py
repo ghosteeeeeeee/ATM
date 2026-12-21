@@ -64,7 +64,14 @@ _STATE_FILE = os.path.join(
 _STATE_MAX_AGE_S = 72 * 3600   # prune closed-trade entries after 3 days
 
 # Any signal containing one of these tags is managed by this module.
-MANAGED_TAGS = ('ai-trader-manual', 'ai-trader-pending', 'ai-trader-auto')
+# 'turtle-' (2026-12-21, CEO directive): the Turtle system's trades are
+# managed-tag members for OWNERSHIP only — structure_governed clock
+# exemptions, HML twin, cut_loser token shield, exit labels. Their SL is
+# NOT dynamic: turtle_trader bridges dynamic_sl:False at open, so BE-lock
+# and the tiered trail stand down; scripts/turtle_trader.py is the sole
+# exit authority (fixed 2xATR floor in PG + the 10d-low line in-loop).
+MANAGED_TAGS = ('ai-trader-manual', 'ai-trader-pending', 'ai-trader-auto',
+                'turtle-')
 
 
 def is_managed_signal(signal) -> bool:

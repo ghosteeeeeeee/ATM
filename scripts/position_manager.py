@@ -3458,6 +3458,14 @@ def _apply_weather_vane_shield(positions: List[Dict]) -> int:
             _wv_sig = str(pos.get('signal', '') or '')
             if 'linreg-fade' in _wv_sig or 'linreg_fade' in _wv_sig:
                 continue
+            # turtle exemption (2026-12-21, CEO: system must run its own
+            # course): a 30min loss-lock is an early exit the Turtle system
+            # does not have — its exit is structure (2xATR floor / 10d low).
+            # Same argument as the linreg-fade exemption above. Entries stay
+            # portfolio-gated via the regime/vol gates regardless.
+            from turtle_core import is_turtle_signal as _wv_turtle
+            if _wv_turtle(_wv_sig):
+                continue
             if WEATHER_VANE_SHIELD_LOSING_ONLY:
                 pnl = float(pos.get('pnl_pct') or 0)
                 if pnl >= 0:

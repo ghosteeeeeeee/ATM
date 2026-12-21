@@ -6536,3 +6536,30 @@ HEDGE_SIZE_MULT = 1.0     # 1:1 same notional as the main leg (CEO decision 2026
 #   nothing else changes. Revert = delete this flag (registry lookup defaults
 #   False, so the entry silently disables).
 CONF_DEFERRAL_SHADOW = True
+
+# ─── TURTLE BREAKOUT (independent system) — ADDED 2026-12-21 ────────────────
+# CEO directive 2026-12-21: independent system like ai-trader-auto, SOL only,
+# LIVE, position mode — "shouldn't skip any sessions, crypto doesn't sleep"
+# (day-trading schedule from the Pine source DROPPED: no 16:30 close, no
+# weekend flat, every 17:00-NY session updates the bands).
+# Source: TradingView "Turtle Breakout - Revelio" (Pine v6) — spec at
+# brain/2026-12-21_turtle-breakout-strategy-spec.md (rev.2, audited).
+# Backtest (scripts/backtest_turtle.py, SOL 2020-08->2026-12, 1h bars, net of
+# 0.19% RT cost): 47 trades, 44.7% WR, payoff 5.41, expectancy +19.7%/trade
+# (+$2.21 @ $11.20), maxDD $6.18. Sweep (N/M) all positive — defaults kept.
+# Execution: scripts/turtle_trader.py via hermes-turtle.timer (1 min).
+TURTLE_ENABLED = True            # master switch for the turtle loop itself
+TURTLE_TOKEN = 'SOL'
+TURTLE_SIGNAL = 'turtle-sol'     # in manual_exit_manager.MANAGED_TAGS ('turtle-')
+TURTLE_SIZE_USDT = 11.20         # house auto size (ai-trader-auto standard)
+TURTLE_LEVERAGE = 1              # unleveraged — the 2xATR daily stop is the risk
+TURTLE_N = 20                    # entry: highest high of last N sessions
+TURTLE_M = 10                    # exit line: lowest low of last M sessions
+TURTLE_ATR_LEN = 20              # Wilder ATR, daily (session) TR
+TURTLE_ATR_MULT = 2.0            # fixed stop = 2 ATR below max(entryLevel, fill)
+TURTLE_TARGET_ATR_MULT = 10.0    # giant-candle BACKSTOP only — structure_governed
+                                 # gates AT-target for managed+structure trades
+                                 # (position_manager:670), so this never fires
+                                 # in normal operation; it exists because
+                                 # validate_levels demands an explicit target.
+TURTLE_CONFIDENCE = 60           # house default for auto entries
