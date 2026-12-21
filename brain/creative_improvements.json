@@ -14874,5 +14874,32 @@
     "category": "telemetry",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-21T00:55:00Z",
+    "idea": "Entry-time regime attribution guard for watchdog pattern_alerts (SHIPPED this run as prompt rule): regime claims must cite _signal_metadata btc_regime/btc_ema300_position at open, not current regime",
+    "rationale": "2026-12-20 pattern_alerts claimed 6/7 losers were LONGs in SHORT_BIAS/below-EMA300 tape; PG entry metadata shows ETC/LDO BULL_TREND + ema300 ABOVE (streak 32-37), only 1 of 7 had coin SHORT_BIAS. Wrong narrative would drive a mis-targeted long block.",
+    "expected_impact": "Prevents regime-misattribution steers; arm-gap conclusion unaffected",
+    "category": "data integrity",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-21T00:55:00Z",
+    "idea": "btc_score 80-95 LONG dead-zone block — MEASURED REJECTED (do not re-derive from raw 30d)",
+    "rationale": "Raw 30d LONG btc_score 80-95: 75T 40% -3.27 vs 95+ 100T 63% +0.67, Fisher p=1.6e-13 — looks shippable. BUT (a) 67% of bleed is pump-chain+ (-1.11) + warrior-sr-confirm+ (-1.07) + r2v2 (-0.27), all already killed/blacklisted; (b) ex-killed 7d FLIPS (+0.16 vs 95+ -0.63); (c) ex-killed 14d both-negative delta only +0.14 n=18<20. Fails OOS + confounder bars.",
+    "expected_impact": "n/a — rejected; recorded so the p=1.6e-13 raw number is never re-derived as a ship candidate",
+    "category": "entry sniper",
+    "status": "measured-rejected",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-21T00:55:00Z",
+    "idea": "Hotset-pin binary-decision rule: any shadow stream whose bar is structurally unmeasurable at deadline gets a CEO yes/no (trial-enable 7d watch OR formal close) instead of a blind extension",
+    "rationale": "hotset-pin-approved-shadow has been extended 4x (11-24 owed, 12-08, 12-14, 12-21 -> 12-28) with HOTSET_PIN_APPROVED=False the whole cycle — the post-enable limbs can never fire. Shadow is healthy (116 WOULD-PIN lines/day) but the stream is frozen in measurement limbo.",
+    "expected_impact": "Closes 27-day decision debt; either converts the highest-quality-layer fix or frees the queue",
+    "category": "process",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

@@ -6663,5 +6663,16 @@
     "after": "elif payoff-trap branch; selfcheck PASS; live dry-run flags jup_yolo_mirrored 59.5% -0.54 and btc-pump-rider+ 58.3% -0.71",
     "rationale": "kill screen requires WR<50 so high-WR-net-negative bleeder class never surfaces; pre-registered #409",
     "impact": "zero trading behavior (monitoring only); hermes_constants untouched"
+  },
+  {
+    "timestamp": "2026-12-21T00:55:00Z",
+    "agent": "brain_auditor",
+    "change": "trade_watchdog_prompt: entry-time regime attribution rule — pattern_alerts regime claims must cite _signal_metadata at open_time, not current regime",
+    "type": "config",
+    "file": "automation/trade-watchdog/trade_watchdog_prompt.md",
+    "before": "no rule; 2026-12-20 pattern_alerts asserted SHORT_BIAS/below-EMA300 entry tape contradicted by entry metadata (ETC/LDO BULL_TREND ABOVE)",
+    "after": "rule added after EXACT-match rule with measured case + verification query",
+    "rationale": "Wrong entry-regime narrative would drive mis-targeted long blocks; arm-gap root cause unchanged",
+    "impact": "Zero trading behavior (watchdog prompt only); prevents regime-misattribution steers"
   }
 ]

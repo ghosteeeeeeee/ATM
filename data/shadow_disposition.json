@@ -2214,16 +2214,16 @@
       "kind": "shadow",
       "status": "open",
       "started": "2026-11-16",
-      "deadline": "2026-12-21T00:00:00Z",
+      "deadline": "2026-12-28T00:00:00Z",
       "owner": "CEO",
       "threshold": "baseline fell-out=42/day longs; after pin enable: fell-out longs <10/24h AND long APPROVED→EXECUTED >=8/day (vs 2-3 now) AND no negative side effects on compaction (zero gate changes) — flip HOTSET_PIN_APPROVED=True only at this bar with CEO label",
       "default_action": "stay pinned-off",
       "evidence": "CEO 20261116T153048Z: single highest-quality layer —55 longs died post-approval (42 fell-out+13 EXEC-BLOCK) in24h; zero gates touched by the fix",
       "notes": "pin ships INERT: HOTSET_PIN_APPROVED=False (default) = fell-out UPDATE SQL byte-identical + hotset_final untouched (probe: rotation identical with flag off). HOTSET_PIN_SHADOW=True logs the fell-out cohort (dedup token|direction,site,hour).",
-      "disposition": "EARLY SERVE at 12-08 read (brain_auditor #352): bar is POST-ENABLE (fell-out longs <10/24h AND APPROVED->EXECUTED >=8/day) and PIN NEVER ENABLED — HOTSET_PIN_APPROVED=False default held all cycle, so the bar is structurally unmeasurable until the CEO trial flip (owed since 11-24, 2 weeks). Shadow healthy: 1,255 HOTSET-PIN-SHADOW WOULD-PIN lines in pipeline.log, still firing (latest 20:21Z today). DEFAULT: stay pinned-off. EXTEND to 12-14; CEO owed decision = run the trial enable or formally close the stream. Prior art: CEO 20261116T153048Z \"single highest-quality layer\"; lead D2 readout 2026-11-21 result-3 \"FLIP NOW + 7-day watch\" = T DECISION #1 still unanswered. | DEADLINE READ 12-14 brain_auditor #384: bar remains STRUCTURALLY UNMEASURABLE — HOTSET_PIN_APPROVED=False all cycle (pin never enabled), so post-enable limbs (fell-out <10/24h, APPROVED->EXECUTED >=8/day) cannot fire. Shadow healthy: 306 [HOTSET-PIN-SHADOW] WOULD-PIN lines in pipeline.log today, latest 08:20Z. DEFAULT: stay pinned-off. **EXTEND to 12-21** — CEO owed decision (trial enable or formal close) has been outstanding since 11-24 (20 days, 3rd extension). Escalated in kanban. | DEADLINE-FIELD FIX 2026-12-14T17:01:05Z (#385): text said EXTEND to 12-21 but deadline field still 12-14 (stale, watcher kept reporting it due). Aligned to 2026-12-21.",
-      "updated": "2026-12-07T20:50:00Z",
-      "disposition_at": "2026-12-14T09:05:54Z",
-      "disposition_by": "brain_auditor #384"
+      "disposition": "EARLY SERVE at 12-08 read (brain_auditor #352): bar is POST-ENABLE (fell-out longs <10/24h AND APPROVED->EXECUTED >=8/day) and PIN NEVER ENABLED — HOTSET_PIN_APPROVED=False default held all cycle, so the bar is structurally unmeasurable until the CEO trial flip (owed since 11-24, 2 weeks). Shadow healthy: 1,255 HOTSET-PIN-SHADOW WOULD-PIN lines in pipeline.log, still firing (latest 20:21Z today). DEFAULT: stay pinned-off. EXTEND to 12-14; CEO owed decision = run the trial enable or formally close the stream. Prior art: CEO 20261116T153048Z \"single highest-quality layer\"; lead D2 readout 2026-11-21 result-3 \"FLIP NOW + 7-day watch\" = T DECISION #1 still unanswered. | DEADLINE READ 12-14 brain_auditor #384: bar remains STRUCTURALLY UNMEASURABLE — HOTSET_PIN_APPROVED=False all cycle (pin never enabled), so post-enable limbs (fell-out <10/24h, APPROVED->EXECUTED >=8/day) cannot fire. Shadow healthy: 306 [HOTSET-PIN-SHADOW] WOULD-PIN lines in pipeline.log today, latest 08:20Z. DEFAULT: stay pinned-off. **EXTEND to 12-21** — CEO owed decision (trial enable or formal close) has been outstanding since 11-24 (20 days, 3rd extension). Escalated in kanban. | DEADLINE-FIELD FIX 2026-12-14T17:01:05Z (#385): text said EXTEND to 12-21 but deadline field still 12-14 (stale, watcher kept reporting it due). Aligned to 2026-12-21. | DEADLINE READ 12-21 brain_auditor #412: bar remains STRUCTURALLY UNMEASURABLE (HOTSET_PIN_APPROVED=False all cycle, 4th extension). Shadow healthy: 116 [HOTSET-PIN-SHADOW] lines in today's pipeline.log (latest 00:06Z). DEFAULT: stay pinned-off. **EXTEND to 12-28** — CEO owed BINARY decision (trial-enable for 7d watch OR formal close-stream) outstanding since 11-24 (27 days). Escalated in kanban as a yes/no, no further blind extensions without the binary.",
+      "updated": "2026-12-21T00:55:00Z",
+      "disposition_at": "2026-12-21T00:55:00Z",
+      "disposition_by": "brain_auditor #412"
     },
     {
       "id": "amplify-pumpchain-normal-short-early",
@@ -4896,11 +4896,15 @@
       "id": "amplify-why-not-2026-12-18",
       "stream": "AMPLIFY run #395 — NO NEW PROPOSAL (stated per rule). 30d n>=10 net>0 cells (trades_net): rider|EXTREME|LONG +1.67 (VALIDATED + boost 1.5 PINNED), jup|NORMAL|LONG +0.56 (remeasure open 12-23), atr-trend-|NORMAL|SHORT +0.16 (prior NO-SHIP), bb-squeeze|HIGH|LONG +0.13 (monitor open 12-19), atr-trend+|NORMAL|LONG +0.11 (early open 12-19), atr-trend-|HIGH|SHORT +0.01 (fee-noise). Early n5-9: aitrader|EXTREME|SHORT +0.48 (open 12-24). Every cell owned or failed prior art. Gate-widen candidates rejected: CONTINUUM-BULL SHORT already removed+ratified 12-04; SHORT-RSI-HARD-FLOOR conflicts BANANA doctrine + gate_shadow follow-on join overstates (later better-timed entry credited); grind-breakout underdeploy CLOSED shadow-noise #273. Formal weekly AMPLIFY 12-21 ranks on trades_net.",
       "kind": "amplify",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-12-18T00:50:00Z",
       "deadline": "2026-12-21T00:00:00Z",
       "owner": "brain_auditor #395",
-      "measurement": "formal weekly amplify 12-21 re-ranks 30d trades_net cells; flip-KPI floor >=1 shadow->live conversion/week reported to CEO"
+      "measurement": "formal weekly amplify 12-21 re-ranks 30d trades_net cells; flip-KPI floor >=1 shadow->live conversion/week reported to CEO",
+      "disposition": "CLOSED 2026-12-21 #412: formal weekly re-rank delivered as amplify-why-not-2026-12-21 (0 NEW, full cell ranking + Flip-KPI in that entry).",
+      "disposition_at": "2026-12-21T00:55:00Z",
+      "disposition_by": "brain_auditor #412",
+      "updated": "2026-12-21T00:55:00Z"
     },
     {
       "id": "long-bias-above-enforce-first-read",
@@ -5105,8 +5109,23 @@
       "disposition": "ANSWERED 2026-12-20 brain_auditor #409: root cause = never-armed atr_sl chop class, NOT entry direction. PG exact-match 14d: 36T 61.1% gross -0.29 fees 0.50 NET -0.79; armed 20T 95.0% +1.28 vs never 16T 18.8% -1.57; atr_sl/hard_sl losers n=13 hold median 65.7m avg_mfe 0.131 (never near 0.40 arm) total -1.65 vs pm_trail 20T +1.28 hold median 57.9m; avg_win +0.062 vs avg_loss -0.119 = payoff 0.52. EVERY lever already owned: (1) PM_TRAIL_ACTIVATE_PCT CEO_PROTECTED MUST BE 0.40, arm-level eval jup-trail-atr-arm-shadow CLOSED 12-17 #392 (0.40>0.60>0.75, 1.0xATR 0/18 known-bad); (2) stop-loosen ESCALATE CANCELLED #315 (would undo CEO STOP_TIGHTEN clamp 0.75% since 11-04); (3) TAT extend 52->90m FAIL #258 (net30 -0.51) + jup TAT 90m structurally fires AFTER median loss hold 65.7m; (4) prearm domain handed to structure stops by CEO redesign 11-22 (prearm-enforce-day7-read MOOT); (5) 1xATR trail NO-SHIP jup-trail-shadow-1xatr. Verdict: exit asymmetry on never-armed class is the whole answer; next exposure = jup|NORMAL|LONG cell remeasure 12-23 (open). Cit: [mfe exit 2026-10-31], [exit asymmetry 2026-10-31].",
       "evidence": "PG 2026-12-20 12:31Z exact-match signal='jup_yolo_mirrored'; recovery_replay 48h (SOL #17481 jup atr_sl NEVER cohort); prior dispositions jup-trail-atr-arm-shadow / jup-atrsl-shadow-parity / jup-trail-shadow-1xatr / amplify-tat-neverarmed-age-widen",
       "updated": "2026-12-20T12:40:09Z"
+    },
+    {
+      "id": "amplify-why-not-2026-12-21",
+      "kind": "amplify",
+      "status": "open",
+      "created_at": "2026-12-21T00:55:00Z",
+      "created_by": "brain_auditor #412",
+      "deadline": "2026-12-21T00:55:00Z",
+      "owner": "brain_auditor #412",
+      "proposal_type": "NONE — formal weekly: no cell cleared the bar (stated per rule)",
+      "stream": "AMPLIFY FORMAL WEEKLY 2026-12-21 (Mon) — full 30d winner-cell re-rank",
+      "evidence": "PG fresh 2026-12-21T00:35Z, 30d signal x volatility_regime x direction, n>=10 gross>0 (fee bar $0.0186/trade applied): (1) btc-pump-rider+|EXTREME|LONG n=51 +2.22 ($0.0435/T) — VALIDATED in WINNER_CELLS_VALIDATED, combo 1.5 PINNED, amplify-rider-long-clonehunt-reopen due 12-24; (2) jup_yolo_mirrored|NORMAL|LONG n=21 +0.68 ($0.0324/T) — amplify-jup-normal-long-cell-remeasure due 12-23 (adverse default CLOSE); (3) atr-trend+|NORMAL|LONG n=17 +0.52 ($0.0306/T) — boost 1.4 shipped 12-20 09:00Z (auto_1hr lane), post-boost n=1 <10 not evaluable, one-variable rule blocks a second move; (4) bb-squeeze+|HIGH|LONG n=20 +0.34 ($0.017/T) — FAILS $0.0186 fee bar + reband-r2 NO-SHIP 12-17 (net-of-cost) + monitor closed 12-19; (5) atr-trend-|HIGH|SHORT n=15 +0.13 ($0.0087/T) FAIL bar; (6) atr-trend-|NORMAL|SHORT n=12 +0.13 ($0.0108/T) FAIL bar. Early n5-9: ai-trader-auto|EXTREME|SHORT 8T +0.56 claimed 12-24 · continuation+|HIGH|LONG 8T +0.07 claimed 12-26 · ai-trader-auto-hedge|EXTREME|LONG 7T +0.06 trivial · ai-trader-auto|HIGH|LONG 5T +0.23 CEO-domain · jup|HIGH|SHORT 5T +0.09 trivial. Type (a) param-widen: only 2 VALIDATED members — rider mult re-raise CEO-gated/below materiality, volume-buildup-|HIGH|SHORT dormant clonehunt due 12-27. Type (c) clone-hunt queue already full: rider 12-24 / continuation 12-26 / grind-breakout 12-26 / vb- 12-27 / jup-short 12-28 / bbsqueeze-high 12-25. Flip-KPI: 0 conversions in 12-21..today window (week just opened); prior week met 12-17 (LONG-BIAS-ABOVE_ENFORCE, CEO 20261217T232917Z).",
+      "default_action": "NO NEW PROPOSAL — next formal weekly Mon 12-28",
+      "measurement": "weekly re-rank on trades_net; flip-KPI >=1 shadow->live conversion/week reported to CEO",
+      "not_a_duplicate_of": "amplify-why-not-2026-12-18 / -12-14 / -12-10 / -12-02"
     }
   ],
-  "updated_at": "2026-12-20T08:43:26Z",
-  "updated_by": "brain_auditor #408"
+  "updated_at": "2026-12-21T00:55:00Z",
+  "updated_by": "brain_auditor #412"
 }

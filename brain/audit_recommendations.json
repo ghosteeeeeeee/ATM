@@ -1,186 +1,215 @@
 {
-  "timestamp": "2026-12-20T20:50:00Z",
-  "run": 411,
+  "timestamp": "2026-12-21T00:55:00Z",
+  "run": 412,
   "session_brain_stats": {
-    "queries": 10,
-    "with_hits": 10,
-    "cited": 5,
-    "status": "DEGRADED (topic-index repair standing since #360)"
+    "queries": 8,
+    "hits": 32,
+    "cited": 3,
+    "degraded": "topic-index repair standing since #360"
   },
   "questions_asked": [
     {
-      "question": "what did we say about trail_arm_timeout losses",
+      "question": "hotset pin trial enable decision owed",
       "results_found": 5,
-      "cited": true
+      "cited": true,
+      "citation": [
+        "signal analyst, 2026-10-24",
+        "hotset writes killed after scoring — pin is the known fix, CEO decision owed"
+      ]
     },
     {
-      "question": "what did we say about bb-squeeze+ exits",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "have we tried momentum filter for btc-pump-rider entries before",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "payoff trap high win rate small wins jup rider",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "what did we say about rider atr_sl_hit giveback",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "atr-trend- short hard_max_loss ONDO chop",
+      "question": "what did we say about longs opened in short bias tape never armed",
       "results_found": 5,
       "cited": false
     },
     {
-      "question": "have we tried trail arm timeout tuning before",
+      "question": "have we tried widening stop to let trades reach trail arm",
       "results_found": 5,
-      "cited": true
+      "cited": true,
+      "citation": [
+        "exit asymmetry, 2026-10-31",
+        "exit-system framing: losses run, winners cut — prior art on stop/exit levers"
+      ]
     },
     {
-      "question": "rider trail arm timeout stall hard_max_loss",
+      "question": "atr-trend+ boost combo weight results",
       "results_found": 5,
-      "cited": true
+      "cited": false
     },
     {
-      "question": "rider HIGH vol regime shadow block review",
+      "question": "formal weekly amplify why not winner cells",
+      "results_found": 5,
+      "cited": false
+    },
+    {
+      "question": "jup bb-squeeze payoff trap entry quality",
+      "results_found": 5,
+      "cited": true,
+      "citation": [
+        "exit asymmetry, 2026-10-31",
+        "mfe-exit / profit-lock prior art for payoff-trap class"
+      ]
+    },
+    {
+      "question": "btc score regime alignment long entries quality",
       "results_found": 4,
-      "cited": false
+      "cited": true,
+      "citation": [
+        "exit asymmetry, 2026-10-31",
+        "LONG in bearish BTC structure + overbought entries = same class as btc_score 80-95 finding"
+      ]
     },
     {
-      "question": "what did we say about jup HIGH LONG losses",
+      "question": "hotset pin fell out approved longs",
       "results_found": 4,
-      "cited": false
+      "cited": true,
+      "citation": [
+        "signal analyst, 2026-10-24",
+        "CHIP approved but hotset writes 0 — the fell-out mechanism the pin fixes"
+      ]
     }
   ],
   "trade_summary_24h": {
-    "n": 15,
-    "wr": 53.3,
-    "net": -0.54,
-    "windows": {
-      "24h": [
-        15,
-        53.3,
-        -0.54
-      ],
-      "7d": [
-        94,
-        48.9,
-        -1.4
-      ],
-      "14d": [
-        178,
-        46.6,
-        -3.89
-      ],
-      "30d": [
-        490,
-        53.9,
-        -3.39
-      ]
-    },
-    "arm_gap_7d": {
-      "armed": [
-        56,
-        80.4,
-        2.39
-      ],
-      "never": [
-        36,
-        2.8,
-        -3.77
-      ]
-    },
-    "exits_7d": "profit-monster-trail 43T 95.3% +2.39 vs everything else net-negative 0% (atr_sl 18T -2.14, hard_max 10T -1.03) = TRAIL-OR-NOTHING",
-    "losers_24h": "7 losers ALL never-armed (max MFE 0.36 < 0.40): DOGE bb-squeeze -0.04 / ETC rider -0.16 / LDO rider -0.24 / SOL jup -0.25 / DOT atr-trend+ -0.08 / BABY bb-squeeze -0.21 / ONDO atr-trend- -0.11",
-    "open": "BTC #17505 ai-trader-auto SHORT -0.11 (armed then gave back; ARM-BE/UGB-BE shadows firing)"
+    "n": 12,
+    "wr": 41.7,
+    "gross_pnl": -0.73,
+    "losers": 7,
+    "losers_never_armed": 7,
+    "max_loser_mfe": 0.36,
+    "winners": 5,
+    "winner_exit": "all profit-monster-trail (MFE>=0.41)"
+  },
+  "windows_gross": {
+    "24h": "12T 41.7% -0.73",
+    "7d": "93T 49.5% -1.61",
+    "14d": "179T 46.4% -4.11",
+    "30d": "490T 53.7% -3.64"
+  },
+  "arm_split_7d": {
+    "armed": "56T 80.4% +2.39",
+    "never": "37T 2.7% -4.00"
+  },
+  "exits_7d": {
+    "profit-monster-trail": "42T 97.6% +2.39",
+    "atr_sl_hit": "18T 0% -2.14",
+    "hard_max_loss": "10T 0% -1.03",
+    "manual_sl_hit": "6T 0% -0.45"
+  },
+  "chop_bleed": {
+    "7d_dollar_share": 86.2,
+    "14d_dollar_share": 90.7,
+    "tripwire": 92,
+    "status": "IN BAND"
   },
   "steer_dispositions": [
     {
-      "id": "steer-001/002",
-      "title": "BTC SHORT in bull regime + 6h stale",
-      "disposition": "HOLD — CEO-domain ai-trader-auto with explicit SL 47015/TP 45710. Regime mixed: btc_15m NEUTRAL, btc_4h SHORT_BIAS, continuum ABOVE, trend STRONG_UP. 4h still supports the short; 15m neutral. Exit condition: manual close if btc_15m flips LONG_BIAS or 1m closes sustain above EMA300; else engine levels."
+      "id": "steer-001",
+      "title": "BTC open 10h barely profitable",
+      "action": "HOLD — armed@0.40 then gave back; exit only on 1m EMA300 reclaim 15-30m; SL 46527/47015 + TP 45710 stand (CEO-domain ai-trader-auto)"
     },
     {
-      "id": "steer-003/004/005",
+      "id": "steer-002/003/004",
       "title": "payoff traps bb-squeeze+/rider/jup",
-      "disposition": "STRUCTURAL — all three trail-or-nothing (14d armed: rider 27T 100% +1.53 / jup 22T 95.5% +1.32 / bb-squeeze 7T 100% +0.41 vs never-armed 20T/15T/9T all net-negative). Root cause = never-armed chop cohort, not direction. Remedies in-flight: jup TAT shadow 90m, unc-fam TAT decision due 12-26 (covers rider), #410 jup stop-clamp read answered. NO config change."
+      "action": "STRUCTURAL NO CHANGE — trail-or-nothing never-armed chop cohort; remedies in-flight (jup TAT shadow, unc-fam TAT 12-26, #409 exit-economics answered)"
+    },
+    {
+      "id": "steer-005",
+      "title": "BTC timeframes disagree — chop protocol",
+      "action": "UPHELD — no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first; size 0.25x file truth"
     }
   ],
   "shadow_analysis": {
-    "oscillator": "ARCHIVED (fossil 2026-10-27) — none",
-    "contrarian": "JOIN RE-RAN 20:30:59Z (mandate) flip 49.0% n=6482 = blanket DO-NOT; pump-chain- still heterogeneous per-token; rider 3201L/2991W ~50/50",
-    "wyckoff": "PENDING JOIN — none",
-    "floor_admit": "JOIN RE-RAN 20:31:02Z — floor_only 49.1% (n=4123) vs always_admit 50.1% (n=1103) = NO-EDGE confirmed, READY-VERDICT NO-SHIP stands",
-    "rr_shadow": "ORPHANED (no producer) — none",
-    "rider_high_shadow_7d_review": "DEADLINE TODAY SERVED — NO-ENFORCE. Since 12-13 shadow start: 16T 87.5% +0.50. Counterfactual block over window: 10 winners foregone (~-0.47) vs 1 loser saved (+0.10) = net COST -$0.37. 30d still -0.28 but weekly -0.16/-0.13/-0.49/+0.50 = healed this week. Keep shadow running.",
-    "jup_vb tat_shadow": "Engagement confirmed historically (6 unarmed jup trades >90m in 14d, holds 94-350m); current pipeline.log is daily-rotated so zero lines today = no jup trade lived past 90m today. NOT dead code.",
-    "overall": "3/6 shadow sources usable, all 3 refreshed this run (contrarian/floor joins + shadow_trader report). oscillator archived, wyckoff pending, rr orphaned."
+    "contrarian": "join re-ran 00:30:46Z — overall flip 49.0% n=6482 = blanket DO-NOT, per-signal only (pump-chain- 166W/88L=65.3% het p=1.5e-05; rider do-NOT)",
+    "floor_admit": "join re-ran 00:30:48Z — floor_only 4176 vs always 1111, verdict READY-VERDICT FAIL (sign flipped) = NO-SHIP stands",
+    "wyckoff": "PENDING JOIN, no outcome column — none",
+    "oscillator": "ARCHIVED 2026-10-27 — none",
+    "rr_shadow": "ORPHANED, no producer — none",
+    "shadow_trader": "00:31Z report — pm_trail +41,065 (n=104,959 100%) vs hard_max -55,875 (0%); grind-breakout- still best cell 40T 90% +1.17 (walk due 12-26); every gate cohort avg-negative = earning keep",
+    "hotset_pin_shadow": "healthy — 116 WOULD-PIN lines in today's pipeline.log, latest 00:06Z",
+    "overall": "3/6 answerable, all 3 refreshed this run (mandate)"
   },
-  "drift_findings": [
-    "rider-high-vol-shadow evidence at creation (12-13: 30d -1.21) went STALE before its deadline — cell healed to 7d +0.50. Re-measure-at-deadline rule needed (creative 1)."
+  "losing_trade_autopsy": {
+    "method": "recovery_replay adverse-first (selfcheck PASS); 48h window",
+    "n": 11,
+    "never_adverse": 5,
+    "recovered_after_adverse": 5,
+    "never_traded_back": 1,
+    "never_list": [
+      "BTC #17475 ai-trader-auto manual_trail_hit -0.02 (CEO-domain)"
+    ],
+    "verdict": "WRONG-SIDE REFUTED ~171st consecutive run (#61 p=0.116, #84 t=-0.04)",
+    "dominant_class": "never-armed chop (7/7 24h losers MFE<0.40)"
+  },
+  "side_findings": [
+    {
+      "severity": "MED",
+      "finding": "pattern_alerts regime misattribution — claimed 6/7 losers LONG in SHORT_BIAS/below-EMA300 tape; entry metadata shows ETC/LDO BULL_TREND + ema300 ABOVE streak 32-37, BABY/DOT TRANSITIONING/RANGING_BULL + AT; only SOL #17508 coin SHORT_BIAS. Two sources disagree, alert cited neither.",
+      "action": "PROMPT FIX SHIPPED (change 1): entry-time regime attribution rule in trade_watchdog_prompt.md"
+    },
+    {
+      "severity": "LOW",
+      "finding": "btc_score 80-95 LONG raw 30d dead-zone (75T 40% -3.27 vs 95+ +0.67, Fisher p=1.6e-13) — 67% bleed from already-killed pump-chain+/warrior/r2v2; ex-killed 7d sign-flips (+0.16); 14d delta +0.14 n=18",
+      "action": "MEASURED-REJECTED (OOS + confounder bars fail); logged so raw p-value is never re-derived as a ship"
+    }
   ],
+  "drift_findings": [],
   "recurring_problems": [
-    "trail-or-nothing / never-armed chop bleed: 411th+ run. 24h 7/7 losers never armed. Armed 7d 80.4% +2.39 vs never 2.8% -3.77.",
-    "payoff traps (avg win ~0.05 vs avg loss ~0.11 at 0.25x size): structural to never-armed cohort; every lever owned/closed (#409 jup-payoff-exit-economics-answer)."
+    "trail-or-nothing / arm-gap: 412th consecutive run (armed 7d 80.4% +2.39 vs never 2.7% -4.00)",
+    "hotset-pin CEO binary decision owed 27 days (4th extension served this run)",
+    "session_brain topic-index DEGRADED (standing since #360)"
   ],
-  "missing_implementations": [
-    "rider TAT: covered by amplify-unc-fam-tat-decision due 12-26 (first read T60-varC 30d PASS but OOS legs flip — do NOT ship early, would duplicate).",
-    "shadow-block deadline re-measure rule: not formalized anywhere (creative 1 this run)."
-  ],
+  "missing_implementations": [],
   "creative_improvements": [
     {
-      "date": "2026-12-20T20:50:00Z",
-      "idea": "Shadow-block deadline re-measure rule: every shadow->live block proposal re-runs ALL evidence windows at deadline; primary-window sign flip vs creation evidence = auto NO-ENFORCE",
-      "rationale": "rider-high case: creation evidence 30d -1.21 n=27 vs deadline 7d +0.50 n=16 — enforcing on stale evidence would have cost -$0.37 over the shadow window",
-      "category": "process",
-      "status": "suggested",
-      "risk": "low"
+      "idea": "Entry-time regime attribution guard for pattern_alerts",
+      "status": "shipped"
     },
     {
-      "date": "2026-12-20T20:50:00Z",
-      "idea": "Payoff-trap steer -> owning open disposition auto-evidence append: when watchdog payoff-trap fires for signal S, append never-armed cohort stats to S's open TAT/exit disposition",
-      "rationale": "closes the loop between watchdog steers and the disposition queue; today's 3 trap steers map to in-flight dispositions that only get evidence when an agent remembers",
-      "category": "telemetry",
-      "status": "suggested",
-      "risk": "low"
+      "idea": "btc_score 80-95 dead-zone block",
+      "status": "measured-rejected"
+    },
+    {
+      "idea": "Hotset-pin binary-decision rule (no more blind extensions)",
+      "status": "suggested"
     }
   ],
-  "config_changes_applied": [],
+  "config_changes_applied": [
+    {
+      "file": "automation/trade-watchdog/trade_watchdog_prompt.md",
+      "change": "entry-time regime attribution rule",
+      "trading_behavior": false
+    }
+  ],
   "changes_from_last_run": [
     {
-      "change": "#410 payoff-trap watchdog steer (trade_watchdog.py analyze_signal_quality elif)",
-      "verified": "LIVE — steers 003/004/005 firing exactly on jup_yolo_mirrored 59.5% -0.54, btc-pump-rider+ 61.7% -0.41, bb-squeeze+ 56.3% -0.02 as dry-run predicted",
-      "status": "WORKING"
+      "run": 411,
+      "change": "rider-high-vol-shadow deadline review NO-ENFORCE",
+      "worked": true,
+      "evidence": "disposition done; cell still healed (16T 87.5% +0.50 since 12-13)"
     },
     {
-      "change": "#410 jup stop-clamp era read (creative, no code)",
-      "verified": "answered, NO CHANGE dispositioned — no drift",
-      "status": "OK"
+      "run": 411,
+      "change": "payoff-trap steer verify (from #410 ship)",
+      "worked": true,
+      "evidence": "steers 002/003/004 firing live on bb-squeeze/rider/jup exactly as predicted"
     },
     {
-      "change": "#409/#410 dispositions (jup-short-clonehunt 12-28, volume-buildup walk 12-27, pc-short-giveback 12-26)",
-      "verified": "all open with future deadlines",
-      "status": "OK"
+      "run": 411,
+      "change": "5 steers dispositioned incl BTC HOLD",
+      "worked": true,
+      "evidence": "BTC #17505 still open +0.04, near-arm, hold condition intact"
     }
   ],
-  "next_actions": [
-    "12-21: hotset-pin + FORMAL WEEKLY AMPLIFY + flip-KPI + why-not (3-due day)",
-    "12-22: kill-vacuum + confirmation-deferral BUILD + trigger-sweep + NS1 GOAL DEADLINE",
-    "12-23: jup NORMAL re-measure (adverse default CLOSE)",
-    "12-24: long-bias-above first-read + aitrader-extreme-short + rider-clonehunt + exec-reconcile",
-    "12-26: unc-fam-TAT decision (owns rider TAT) + pc-short-giveback + continuation clone-hunt + be-arm-peak + grind-breakout",
-    "STANDING: contrarian/floor joins no producer (re-run by hand) · pump-chain+ T-ack stale · session_brain topic-index repair"
-  ],
   "amplify": {
-    "new_proposals": 0,
-    "stated": "all 6 30d n>=10 net>0 cells owned/below bar; formal weekly 12-21 owns re-rank; Flip-KPI met 12-17 (LONG-BIAS-ABOVE)",
-    "serviced": "rider-high-vol-shadow deadline review -> NO-ENFORCE (evidence appended)"
-  }
+    "formal_weekly": "2026-12-21 (Mon) SERVED — 0 NEW (stated), full ranking in amplify-why-not-2026-12-21",
+    "cells_ranked": "6 n>=10 net>0 cells: rider EXTREME LONG VALIDATED+claimed / jup NORMAL claimed 12-23 / atr-trend+ boost in-flight / bb-squeeze HIGH fee-bar fail / atr-trend- SHORT x2 fee-bar fail; early n5-9 all claimed/CEO/trivial",
+    "flip_kpi": "0 conversions in 12-21..today (week just opened); prior week MET 12-17 (LONG-BIAS-ABOVE_ENFORCE)",
+    "new_proposals": 0
+  },
+  "next_actions": [
+    "12-22: kill-vacuum + confirmation-deferral BUILD + trigger-sweep + NS1 GOAL DEADLINE",
+    "12-23: jup NORMAL remeasure (adverse default CLOSE)",
+    "12-24: long-bias-above first-read + aitrader-extreme + rider-clonehunt + exec-reconcile",
+    "CEO owed: hotset-pin BINARY (trial-enable 7d OR close) — 27d, 4th extension to 12-28 · pump-chain+ T-ack stale · floor_admit NO-EDGE ack · rr/pump-exit profit-lock GO/NO-GO · manual_sl_hit bleed"
+  ]
 }

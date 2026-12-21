@@ -343,6 +343,20 @@ and confirm the returned `signal` column equals the name you are about to write.
 exact-match count is 0, the stats you are holding belong to a sibling variant — say so or
 drop the alert.
 
+**Entry-time regime attribution rule (brain_auditor #412, 2026-12-21):** when
+pattern_alerts claims trades were "opened in the SHORT_BIAS tape" / "below EMA300" /
+any entry-condition regime statement, it MUST cite the trade's own entry stamps —
+`_signal_metadata->>'btc_regime'`, `'btc_ema300_position'`, `'coin_regime'` at
+`open_time` — NOT the current/watchdog regime. Measured case (2026-12-20 23:25Z
+pattern_alerts): claimed "6/7 losers were LONGs opened in the SHORT_BIAS/below-EMA300
+tape (ETC, LDO, BABY)", but PG entry metadata says ETC/LDO = `BULL_TREND` +
+`ema300 ABOVE` (streak 32-37 bars) + coin `LONG_BIAS`, BABY/DOT = `TRANSITIONING`/
+`RANGING_BULL` + `AT`. Only SOL #17508 carried `coin_regime=SHORT_BIAS`. Two sources
+disagree and the alert cited neither — the arm-gap conclusion (never armed) still held,
+but the regime narrative was wrong and would have driven a mis-targeted long block.
+Query: `SELECT id, _signal_metadata->>'btc_regime', _signal_metadata->>'btc_ema300_position'
+FROM trades WHERE id IN (...)` and quote those values, or drop the regime claim.
+
 If 7d or 14d is net **positive**, write the steer as `info`/`monitor` with all three
 windows quoted, not `warning` with "consider disabling".
 
