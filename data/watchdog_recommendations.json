@@ -1,22 +1,32 @@
 {
-  "timestamp": "2026-12-21T06:47:26.632350+00:00",
+  "timestamp": "2026-12-21T07:47:26.444571+00:00",
   "steers": [
     {
       "severity": "warning",
-      "category": "stale",
-      "title": "BTC open 16h, barely profitable",
-      "detail": "Trade open 16 hours. Only +1.1%. Opportunity cost \u2014 consider freeing capital. [structure-governed: CEO doctrine = exit at structure break, no time clock \u2014 do not close for age/opportunity cost alone].",
-      "trade_id": 17505,
+      "category": "regime",
+      "title": "GMT SHORT in bull regime",
+      "detail": "BTC is ABOVE but we're short GMT. Consider closing or hedging.",
+      "trade_id": 17510,
       "auto_executable": false,
       "id": "steer-001"
     },
     {
       "severity": "warning",
-      "category": "cluster",
-      "title": "Trade cluster: SEI + PENGU",
-      "detail": "Both opened within 0 minutes. Correlation risk.",
+      "category": "regime",
+      "title": "BTC SHORT in bull regime",
+      "detail": "BTC is ABOVE but we're short BTC. Consider closing or hedging.",
+      "trade_id": 17505,
       "auto_executable": false,
       "id": "steer-002"
+    },
+    {
+      "severity": "warning",
+      "category": "stale",
+      "title": "BTC open 17h, barely profitable",
+      "detail": "Trade open 17 hours. Only +0.9%. Opportunity cost \u2014 consider freeing capital. [structure-governed: CEO doctrine = exit at structure break, no time clock \u2014 do not close for age/opportunity cost alone].",
+      "trade_id": 17505,
+      "auto_executable": false,
+      "id": "steer-003"
     },
     {
       "severity": "warning",
@@ -24,15 +34,15 @@
       "title": "Signal 'bb-squeeze+' payoff trap: 56.2% WR but -0.02 USDT",
       "detail": "16 trades at 56.2% WR still net -0.02 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
-      "id": "steer-003"
+      "id": "steer-004"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Signal 'btc-pump-rider+' payoff trap: 60.9% WR but -0.45 USDT",
-      "detail": "46 trades at 60.9% WR still net -0.45 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
+      "title": "Signal 'btc-pump-rider+' payoff trap: 58.3% WR but -0.56 USDT",
+      "detail": "48 trades at 58.3% WR still net -0.56 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
-      "id": "steer-004"
+      "id": "steer-005"
     },
     {
       "severity": "warning",
@@ -40,31 +50,23 @@
       "title": "Signal 'jup_yolo_mirrored' payoff trap: 60.5% WR but -0.62 USDT",
       "detail": "38 trades at 60.5% WR still net -0.62 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
-      "id": "steer-005"
-    },
-    {
-      "severity": "info",
-      "category": "regime",
-      "title": "BTC timeframes disagree \u2014 chop protocol",
-      "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
-      "auto_executable": false,
       "id": "steer-006"
     }
   ],
   "portfolio_health": "warning",
   "regime": {
-    "btc_15m": "LONG_BIAS",
+    "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "AT",
+    "continuum": "ABOVE",
     "volatility": "LOW",
-    "zscore_tier": "POS",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
+    "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
     "linreg_alignment": 0.75,
-    "wyckoff_phase": "MARKUP",
-    "market_phase": "CALM",
+    "wyckoff_phase": "UNKNOWN",
+    "market_phase": "RECOVERY",
     "trend_quality": "UP"
   },
-  "open_count": 4
+  "open_count": 2
 }

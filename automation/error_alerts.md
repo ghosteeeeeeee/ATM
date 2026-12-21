@@ -9429,3 +9429,7 @@
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] ME TOK BLOCKED — WARNING: TOK 30m momentum +N.N% — blocking TOK entries`
 - **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: Insufficient margin to place order. asset=N`
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: ccess=False, size=None, total_sz=None, notional_usdt=None, entry_price=None`
+
+## Error Alerts — 2026-12-21 07:47 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] BIGTIME TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] 2Z TOK BLOCKED — WARNING — MOMENTUM`
