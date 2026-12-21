@@ -14901,5 +14901,32 @@
     "category": "process",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-21T04:48:40Z",
+    "idea": "structure-governed stale-steer doctrine note + auto_executable=False (analyze_stale_trades)",
+    "rationale": "Watchdog pushed 'opportunity cost — consider freeing capital' every run on structure-governed BTC #17505, contradicting CEO 2026-11-15 exit-at-structure-break doctrine; position_manager gates the three time clocks but the steer never consults structure_governed().",
+    "expected_impact": "no false close-pushes on CEO structure trades; steer stays visible with doctrine cited",
+    "category": "steer calibration",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-21T04:48:40Z",
+    "idea": "coin_regime misalignment entry gate (block LONG when coin SHORT_BIAS / SHORT when coin LONG_BIAS)",
+    "rationale": "Both 24h jup losers entered against coin_regime, but 30d against 177T -3.14 vs aligned 256T -1.90 Fisher p=0.43 (14d p=0.10, 7d p=0.15) — never significant; bleed confounded by killed warrior; prior art signal-scoped ATR_TREND_WRONG_SIDE_BLOCK #316 live.",
+    "expected_impact": "n/a — do not ship",
+    "category": "entry filter",
+    "status": "measured-rejected",
+    "risk": "high"
+  },
+  {
+    "date": "2026-12-21T04:48:40Z",
+    "idea": "structure-exit vs TP counterfactual walk (30d structure-governed closes: realized exit pnl vs candle-walk TP bank)",
+    "rationale": "The 2026-11-15 no-TP doctrine rests on one incident (#16913); a 30d walk quantifies whether structure-exit actually beats TP-exit for the managed book. Analysis only, zero behavior.",
+    "expected_impact": "evidence to keep or revise the disaster-TP doctrine",
+    "category": "exit validation",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

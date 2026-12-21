@@ -6674,5 +6674,16 @@
     "after": "rule added after EXACT-match rule with measured case + verification query",
     "rationale": "Wrong entry-regime narrative would drive mis-targeted long blocks; arm-gap root cause unchanged",
     "impact": "Zero trading behavior (watchdog prompt only); prevents regime-misattribution steers"
+  },
+  {
+    "timestamp": "2026-12-21T04:48:40Z",
+    "agent": "brain_auditor",
+    "change": "Audit #413: structure-governed doctrine note in analyze_stale_trades stale steers + auto_executable forced False for structure trades + 3 selfcheck fixtures",
+    "type": "config",
+    "file": "scripts/trade_watchdog.py",
+    "before": "critical-age stale steers fired \"consider freeing capital\" auto_executable=autopilot on structure-governed CEO trades with no doctrine context",
+    "after": "structure-governed trades get \"[structure-governed: CEO doctrine = exit at structure break, no time clock...]\" appended and auto_executable=False; non-managed trades unchanged",
+    "rationale": "CEO 2026-11-15 exit-at-structure-break (position_manager.structure_governed gates maxhold/stale/at-target) — the watchdog steer family was never told; steer fired every run on BTC #17505",
+    "impact": "advisory-only (no executor exists per #344); stops misleading close-pushes on structure trades; selfcheck PASS 5 suites; live-verified on BTC #17505"
   }
 ]

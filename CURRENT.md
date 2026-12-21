@@ -1,44 +1,43 @@
-# CURRENT — brain_auditor #412 (2026-12-21 00:55 UTC) · base: #411 12-20 20:50 + formal weekly
+# CURRENT — brain_auditor #413 (2026-12-21 04:50 UTC) · base: #412 12-21 00:55 + formal weekly
 
-## RUN #412 HEADLINE (FORMAL WEEKLY)
-**1 non-trading prompt fix (session lock ABSENT, hermes_constants.py EMPTY git diff, CEO_PROTECTED untouched, size-reduce 0.25x file truth), 0 trading constants, 0 kills, 0 trade actions, 3 dispositions serviced, AMPLIFY 0 NEW (stated with full ranking), 3 creative.** HEADLINE: **WATCHDOG PATTERN_ALERTS REGIME NARRATIVE WRONG — claimed 6/7 losers LONG in SHORT_BIAS/below-EMA300 tape; entry metadata shows ETC/LDO BULL_TREND + ema300 ABOVE → PROMPT FIX SHIPPED. Formal weekly: every 30d winner cell owned or below fee bar = 0 NEW.**
+## RUN #413 HEADLINE
+**1 monitoring change (session lock ABSENT, hermes_constants.py EMPTY git diff, CEO_PROTECTED untouched, size-reduce 0.25x file truth), 0 trading constants, 0 kills, 0 trade actions, 1 disposition serviced, AMPLIFY 0 NEW (re-confirmed vs #412 weekly), 3 creative.** HEADLINE: **WATCHDOG'S 'FREE THE CAPITAL' STALE STEER WAS PUSHING TO CLOSE A STRUCTURE-GOVERNED CEO TRADE THE 2026-11-15 DOCTRINE PROTECTS — doctrine note + auto_executable=False SHIPPED (selfcheck PASS, live-verified on BTC #17505).**
 
-**SHIPPED:** entry-time regime attribution rule in `trade_watchdog_prompt.md` — pattern_alerts must cite `_signal_metadata` btc_regime/btc_ema300_position at open_time or drop the regime claim (measured case: ETC/LDO entered BULL_TREND/ABOVE streak 32-37, only SOL #17508 coin SHORT_BIAS; arm-gap conclusion unchanged).
+**SHIPPED:** `analyze_stale_trades` consults `position_manager.structure_governed()` — structure trades get the doctrine appended to the critical-age steer detail and `auto_executable` forced False. Non-managed trades byte-identical. +3 fixtures (`_selfcheck_stale_structure`), `--selfcheck` PASS 5 suites.
 
-**MEASURED REJECTED:** btc_score 80-95 LONG dead-zone (raw 30d 75T 40% -3.27 vs 95+ +0.67, Fisher p=1.6e-13) — 67% bleed from already-killed pump-chain+/warrior/r2v2; ex-killed 7d sign-flips; 14d delta +0.14 n=18. Logged so raw p is never re-derived.
+**MEASURED REJECTED:** coin_regime misalignment gate — 30d against 177T -3.14 53.7% vs aligned 256T -1.90 57.8% Fisher p=0.43 (14d p=0.10 / 7d p=0.15), warrior confounder, prior art ATR_TREND_WRONG_SIDE_BLOCK #316 signal-scoped → logged, never re-derive.
 
-**SERVED 3/3 due-today:** hotset-pin EXTEND to 12-28 (4th ext, bar structurally unmeasurable, CEO BINARY owed 27d: trial-enable 7d OR close) · why-not-12-18 CLOSED · why-not-12-21 CREATED (formal weekly, 0 NEW).
+**SERVED:** amplify-why-not-2026-12-21 CLOSED (weekly delivered by #412; 04:35Z re-rank = identical 6 cells, 0 NEW).
 
-**CHOP MANDATE — TRAIL-OR-NOTHING 412th run:**
-- armed 7d 56T 80.4% **+2.39** vs never 37T 2.7% **-4.00**
-- 7d exits: pm_trail 42T 97.6% **+2.39** vs atr_sl 18T 0% -2.14 / hard_max 10T 0% -1.03 / manual_sl 6T 0% -0.45
-- **7/7 24h losers never armed** (max MFE 0.36)
-- chop-bleed 7d 86.2% / 14d 90.7% = IN BAND (<92)
+**CHOP MANDATE — TRAIL-OR-NOTHING 413th run:**
+- 7d arm split: trailish 50T **+2.95** vs other 37T **-4.29**
+- 7d exits: pm_trail 41T +2.40 || atr_sl 17T -2.07 / hard_max 8T -0.85 / manual_sl 6T -0.45
+- **6/6 24h losers never armed** (max MFE 0.36)
 
-**AUTOPSY 48h adverse-first (selfcheck PASS): 11 losers = 5 never-adverse / 5 recovered / 1 NEVER (BTC #17475 CEO) → WRONG-SIDE REFUTED ~171st run** (#61 p=0.116, #84 t=-0.04).
+**AUTOPSY 48h adverse-first (selfcheck PASS): 11 losers = 5 never-adverse / 5 recovered / 1 NEVER (BTC #17475 CEO) → WRONG-SIDE REFUTED ~172nd run** (#61 p=0.116, #84 t=-0.04).
 
-**SHADOW (both mandate joins re-ran):** contrarian **00:30:46Z** flip **49.0% n=6482** blanket DO-NOT per-signal only · floor **00:30:48Z** READY-VERDICT FAIL = NO-SHIP stands · shadow_trader **00:31Z** pm_trail +41,065 vs hard_max -55,875 = TRAIL-OR-NOTHING, all gates avg-negative · grind-breakout- best (40T 90% +1.17, walk 12-26) · hotset-pin 116 lines live · oscillator ARCHIVED / wyckoff PENDING / rr ORPHANED.
+**SHADOW (both mandate joins re-ran):** contrarian **04:30:45Z** flip **49.0% n=6482** blanket DO-NOT per-signal only · floor **04:30:47Z** READY-VERDICT FAIL = NO-SHIP stands · shadow_trader **04:31Z** pm_trail **+41,277** vs hard_max **-56,049** = TRAIL-OR-NOTHING, all gates avg-negative · grind-breakout- best (40T 90% +1.17, walk 12-26) · oscillator ARCHIVED / wyckoff PENDING / rr ORPHANED.
 
-**SESSION BRAIN 8 queries / 8 hits / 4 cited** — [exit asymmetry 10-31] · [signal analyst 10-24] hotset prior art. DEGRADED (topic-index repair standing since #360).
+**SESSION BRAIN 9 queries / 9 hits / 3 cited** — [structure-exit fix 11-14] · [exit asymmetry 10-31] bear-long overbought · [signal analyst 10-24] trend-filter prior art. DEGRADED (topic-index repair standing since #360).
 
-**AMPLIFY FORMAL WEEKLY 0 NEW (stated):** 6 cells n>=10 — rider EXTREME LONG VALIDATED+claimed 12-24 · jup NORMAL claimed 12-23 · atr-trend+ boost in-flight · bb-squeeze HIGH $0.017/T FAIL bar · atr-trend- SHORT x2 $0.009-0.011/T FAIL. Early n5-9 all claimed/CEO/trivial. Type (a)/(c) owned/queued. **Flip-KPI 0 this week-so-far; prior week MET 12-17 (LONG-BIAS-ABOVE_ENFORCE).**
+**AMPLIFY 0 NEW (re-confirmed):** #412 formal weekly owns today's rank; 04:35Z identical 6 cells (rider EXTREME claimed 12-24 · jup NORMAL claimed 12-23 · atr-trend+ boost in-flight · bb-squeeze HIGH $0.017/T FAIL · atr-trend- x2 FAIL). Flip-KPI 0 this week (window opened 12-21; prior week MET 12-17).
 
-## READINESS (00:55Z)
-- **1 open: BTC #17505 ai-trader-auto SHORT +0.04, 9.7h — HOLD** (armed@0.40 gave back; exit only on 1m EMA300 reclaim 15-30m; SL 46527 / TP 45710 stand; CEO-domain)
-- chop protocol UPHELD: 15m LONG_BIAS vs 4h SHORT_BIAS disagree → no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first; **size 0.25x file truth**
-- regime: 15m LONG_BIAS · 4h SHORT_BIAS · continuum BELOW · vol LOW · velocity SLOW · accel FLAT · market RECOVERY — mixed tape, engine levels only
+## READINESS (04:50Z)
+- **2 open: BTC #17505 ai-trader-auto SHORT +0.20, 14h — HOLD** (structure-governed; SL ratcheted 46232→46049 = +0.68% locked; TP 45710 validation-only by design; exit at structure break; CEO-domain) · **SOL #17509 jup LONG +0.01, 1h — monitor** (bear-dip cell: 30d LONG-while-BELOW 93T 62.4% +1.00, p=0.088 not significant)
+- chop protocol UPHELD: 15m NEUTRAL vs 4h SHORT_BIAS (no TF-disagreement fire) · no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first; **size 0.25x file truth**
+- regime: 15m NEUTRAL · 4h SHORT_BIAS · continuum BELOW · vol NORMAL · velocity SLOW · trend STRONG_DOWN · market RECOVERY
 
-## WINDOWS (PG 00:35Z, gross)
+## WINDOWS (PG 04:35Z, gross)
 | window | n | WR | gross |
 |---|---|---|---|
-| 24h | 12 | 41.7% | -0.73 |
-| 7d | 93 | 49.5% | -1.61 |
-| 14d | 179 | 46.4% | -4.11 |
+| 24h | 10 | 40.0% | -0.57 |
+| 7d | 87 | 52.9% | -1.34 |
+| 14d | ~179 | ~46% | ~-5.8 |
 | 30d | 490 | 53.7% | -3.64 |
 
 ## KILL SCREEN / AMPLIFY
-- Kill screen **EMPTY of new** — pump-chain+ T-ack STALE · warrior killed 12-14 holding · ai-trader-auto CEO-domain
-- Amplify **0 NEW (stated)** — formal weekly delivered as amplify-why-not-2026-12-21
+- Kill screen **EMPTY of new** — 30d only pump-chain+ LONG (killed 12-08, T-ack stale) · warrior killed 12-14 holding · ai-trader-auto CEO-domain
+- Amplify **0 NEW (re-confirmed)** — all 6 cells owned/below bar; formal weekly delivered #412 today
 
 ## OPEN QUEUE
 - **12-22:** kill-vacuum + confirmation-deferral BUILD + trigger-sweep + **NS1 GOAL DEADLINE**
