@@ -7,7 +7,7 @@
   "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
   "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
  ],
- "updated": "2026-12-21T03:00:00Z",
+ "updated": "2026-12-21T03:20:00Z",
  "entries": [
   {
    "id": "flip-contrarian-pc",
@@ -4751,7 +4751,7 @@
    "due": "2026-12-22T00:00:00Z",
    "created_by": "brain_auditor #389",
    "desc": "PROPOSED BUILD (no producer yet): confirmation-entry deferral shadow. Log-only counterfactual: for each signal, record whether price reached +0.25% (LONG) / -0.25% (SHORT) vs signal price within 15m; if yes, hypothetical entry at trigger (else skip), join to trade outcomes on pnl_usdt basis. Motivation: 7d armed 34T 97.1% +2.45 vs unarmed 44T 9.1% -4.12, never-armed = 99.8% of 7d gross loss; 4/4 24h losers never moved in favor post-entry. PRE-REGISTERED BARS (all four must pass to ship): (i) confirmed-cohort arm rate >= immediate cohort +15pp; (ii) net-of-fee counterfactual (pnl_usdt units, fee $0.0185/trade) >= actual by >= +$1.00 over n>=50; (iii) split-half same sign; (iv) confirmed-winners lost <= 20%. KILL: n<50 at deadline OR confirmed WR <= immediate WR. Prior art: none systematic (manual pending-order practice exists; BTC-tape entry gates REJECT verdict 2026-10-10).",
-   "producer": "brain/analysis/confirmation_deferral_cf.py (shipped 2026-12-16 run #391, --selfcheck PASS, py_compile OK, post-hoc candle walk, zero pipeline wiring)",
+   "producer": "brain/analysis/confirmation_deferral_cf.py (offline bars) + scripts/signals/conf_deferral.py (live log-only leg, built 2026-12-21, 96934dcf)",
    "first_read_20261216": {
     "at": "2026-12-16T20:45:00Z",
     "by": "brain_auditor #391",
@@ -4788,7 +4788,8 @@
     "mechanics": "confirmation DOES separate quality (confirmed actual-WR 60.6% vs skip 31.5%) but the 0.25% trigger cost (~$0.0278/trade) exceeds the confirmed edge: confirmed actual +2.96 -> conf -1.09; skips save -5.54 + $1.70 fees; net delta +3.19 still short on arm and winner-kill bars",
     "note": "bars NOT moved post-data; a smaller-trigger (0.10/0.15%) variant would be a NEW pre-registered experiment, not a bar edit"
    },
-   "updated": "2026-12-16T20:45:00Z"
+   "updated": "2026-12-16T20:45:00Z",
+   "notes": " | LIVE LEG BUILT 2026-12-21 (agent-15, commit 96934dcf): registry producer scripts/signals/conf_deferral.py evaluates each signal's 15m window after it closes (\u00b10.25% touch vs signal price per the entry's desc), logs '[CONF-DEFERRAL] ... WOULD-DEFER' for never-peak signals; flag CONF_DEFERRAL_SHADOW=True (constants:6528, ADD-only, no ENFORCE flag = no deny path exists = YAGNI); registered in signals/__init__:532/641; probe 17/17; live at 02:33Z (fresh subprocess/minute, no restart), 10 lines by 02:39Z, cross-verified (FIL/SOL unconfirmed lined, HYPE touched not lined). READ at 12-22: grep -a CONF-DEFERRAL, dedup token+dir+minute (RIDER pattern); bar math stays in brain/analysis/confirmation_deferral_cf.py (same \u00b10.25%/15m constants). KNOWN CEILING (in source comment): signals_runner gaps 18-67s can miss/dupe a band \u2014 read-side dedup is the house rule; upgrade path = persistent seen-file if the read shows material miss/dup."
   },
   {
    "id": "stall-stack-deadline-adjudication",
