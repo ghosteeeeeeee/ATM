@@ -5148,14 +5148,20 @@ def check_and_manage_positions() -> Tuple[int, int, int]:
         # the mirror book (jup_yolo scope, non-managed). Reverts the
         # 2026-11-20 governed gate (ba4c5a2d) — prearm_lock stays
         # as-is (CEO: keep), fill-leak accepted (CEO: accept).
-        if MFE_EXIT_ENABLED and not is_ceo_trade and not is_linreg_fade_pos:
+        if MFE_EXIT_ENABLED and not is_linreg_fade_pos:
             try:
                 _mfe_sig_l = (_pos_signal or '').lower()
-                # The LIVE giveback keeps its original scope; the shadow has
-                # its OWN scope (the CEO's 2026-12-21 "if the shadow data
-                # isn't on, we need that on yesterday" order) — the what-if
-                # now also runs on the ai-trader family, where it had n=1.
-                _mfe_live = any(_s in _mfe_sig_l for _s in MFE_EXIT_SIGNALS)
+                # The LIVE giveback keeps its ORIGINAL gates — the
+                # is_ceo_trade managed-signal protection AND
+                # MFE_EXIT_SIGNALS (own-conclusions 2026-12-21 CLAIM-4:
+                # the old outer gate `not is_ceo_trade` skipped the whole
+                # block for ai-trader-auto, which made the shadow-scope
+                # fix 4e60a661 dead code). The shadow has its OWN scope
+                # (the CEO's 2026-12-21 "if the shadow data isn't on, we
+                # need that on yesterday" order), is log-only, and runs
+                # even on managed fills.
+                _mfe_live = (not is_ceo_trade) and any(
+                    _s in _mfe_sig_l for _s in MFE_EXIT_SIGNALS)
                 _mfe_shadow_scope = any(_s in _mfe_sig_l
                                         for _s in WIN_CAPTURE_SHADOW_SIGNALS)
                 if _mfe_live or _mfe_shadow_scope:
