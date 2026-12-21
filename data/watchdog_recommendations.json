@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-21T01:17:23.846246+00:00",
+  "timestamp": "2026-12-21T01:47:23.941107+00:00",
   "steers": [
     {
       "severity": "warning",
       "category": "stale",
       "title": "BTC open 11h, barely profitable",
-      "detail": "Trade open 11 hours. Only +1.0%. Opportunity cost \u2014 consider freeing capital.",
+      "detail": "Trade open 11 hours. Only +0.9%. Opportunity cost \u2014 consider freeing capital.",
       "trade_id": 17505,
       "auto_executable": true,
       "id": "steer-001"
@@ -41,14 +41,14 @@
     "btc_4h": "SHORT_BIAS",
     "continuum": "BELOW",
     "volatility": "LOW",
-    "zscore_tier": "STRONG_NEG",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
+    "acceleration_state": "POSITIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 1.0,
-    "wyckoff_phase": "MARKDOWN",
-    "market_phase": "CALM",
-    "trend_quality": "STRONG_DOWN"
+    "linreg_alignment": 0.75,
+    "wyckoff_phase": "UNKNOWN",
+    "market_phase": "DECLINING",
+    "trend_quality": "UP"
   },
   "open_count": 1,
   "deep_analysis": "Only one position open \u2014 BTC SHORT #17505 (entry 46365, 10.2h old, +0.52%) \u2014 and it is on the RIGHT side of the tape: BTC 15m+4h SHORT_BIAS, continuum below EMA300 for 469 consecutive 1m bars (EMA300 46471 vs price 46124), trend_quality STRONG_DOWN, wyckoff DISTRIBUTION. Keep it. The real issue is protection, not direction: the trade armed at +0.40% MFE and ran to +1.34% favorable (ARM-BE shadow logs, 00:00-00:10Z), then round-tripped to +0.52% \u2014 and the live stop is still the open-level 47003.75 (pipeline.log has zero SOFT TRIGGER BTC SHORT lines for this trade, so the 0.3% trail never ratcheted). TP 45710 was missed by 28 points (4h low 45738) and price bounced 360 points off that low. Action: move the stop to breakeven 46365 now \u2014 the giveback already happened once with nothing locked.\n\nPortfolio: 1 of 6-10 slots used, so capital efficiency is fine, but the last 24h book (11 closes, -$0.78 net, 4 winners all armed vs 7 losers none armed) says we are still paying the chop-entry tax. Every single one of the 7 losers had mfe < 0.40% \u2014 never reached trail arm \u2014 while all 4 armed trades won (+$0.42 vs -$1.20). We are not mis-aimed at the trend; we are taking too many entries that never get to participate in it.",
