@@ -272,5 +272,7 @@ def run(prices_dict=None):
 
 
 if __name__ == '__main__':
+    from hermes_constants import TRENDLINE_SHADOW
     n = run()
-    print(f"[trendline] run complete: {n} {'shadow events' if True else ''}")
+    mode = 'shadow events' if TRENDLINE_SHADOW else 'LIVE signals'
+    print(f"[trendline] run complete: {n} {mode}")

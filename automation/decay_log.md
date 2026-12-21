@@ -2782,3 +2782,5 @@
 [2026-12-20 18:51 UTC]   🟢 OK: btc-pump-rider+: 5 trades, 60.0% WR, PnL=-2.68
 [2026-12-20 18:51 UTC] Done. Rapid-disabled 0 signals.
 [2026-12-20 18:51 UTC] Note: Detailed kill logic runs via self_learner.py (daily at 06:00 UTC)
+[2026-12-21 00:51 UTC] === Signal Decay Detector (rapid-response) ===
+[2026-12-21 00:51 UTC] No signals with sufficient trades in 24h window

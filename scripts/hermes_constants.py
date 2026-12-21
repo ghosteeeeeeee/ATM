@@ -2315,7 +2315,7 @@ S1_SHADOW_LOG = True
 # pick the winner. The CEO's windows are UTC-5 (+5h to UTC).
 # REVERT: TRENDLINE_ENABLED=False (the detector + dashboard hide).
 TRENDLINE_ENABLED = True
-TRENDLINE_SHADOW = True           # True = log would-fire, never emit; False = live
+TRENDLINE_SHADOW = False          # True = log would-fire, never emit; False = live — FLIPPED LIVE 2026-12-21 (CEO: 'make it live, let's see some real data') after the shadow review (89 episodes, the +24h edge +5,569pts, the fix-era gens green); revert = True
 TRENDLINE_PEAK_LOOKBACK_H = 48    # the peaks window (the corrected example ~47h)
 TRENDLINE_BOTTOM_LOOKBACK_H = 24  # the bottoms window fallback (since-break auto-detect)
 # The bottom line's DICTATED start = the CEO's line-A break (12-09 07:00 UTC,
