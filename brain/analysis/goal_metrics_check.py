@@ -28,6 +28,10 @@ FEE = 0.0009
 
 # Verdict 20261122T221140Z targets (frozen; registry kpi-framework-formal)
 NS2_TARGET = -2.00        # rolling 30d fee-net, >=
+# Circuit-breaker limbs (replacement-fold spec; verdict 20261221T014344Z):
+# NS1 < -0.010 AND NS2 < -8.00 on >=3 consecutive runs -> standing rec: shadow-only to T.
+BREAKER_NS1 = -0.010
+BREAKER_NS2 = -8.00
 R1_TARGET_PCT = -50.0     # 30d max DD as % of current equity, >=
 EQUITY_FLOOR = 10.0       # below this -> CRITICAL + kill-switch rec to T
 TIER_H_CONSEC_ALERT = 2   # Tier-H gate FAILing >=2 consecutive runs -> kanban
@@ -412,6 +416,19 @@ def _kanban_lines(r, consec, now_iso):
             f"- [{now_iso}] goal-metrics: ❌ [KPI-FAIL] R1 30d max DD = "
             f"{r['r1_dd_usd']:+.2f} ({r['r1_dd_pct']:.1f}% of equity {r['equity']:.2f}) "
             f"(target >={R1_TARGET_PCT:.0f}% of equity; baseline -76%)")
+    # Circuit-breaker (spec: goal-metric-restructure; verdict 20261221T014344Z rule b):
+    # both breaker limbs breached AND NS1 consec >=3 -> the standing shadow-only rec line.
+    # NS2 breaker limb is -8.00 (breaker spec), NOT the -2.00 KPI target.
+    _n1c = _as_count(consec.get(NS1_LABEL_KEY, 0))
+    if (r.get('ns1') is not None and r['ns1'] < BREAKER_NS1
+            and r.get('ns2') is not None and r['ns2'] < BREAKER_NS2 and _n1c >= 3):
+        add('BREAKER',
+            f"- [{now_iso}] goal-metrics: \U0001F6D1 [CIRCUIT-BREAKER] FIRED \u2014 NS1 {r['ns1']:+.4f} "
+            f"< {BREAKER_NS1} AND NS2 {r['ns2']:+.2f} < {BREAKER_NS2:.2f} for {_n1c} consecutive runs "
+            f"\u2014 standing recommendation: SHADOW-ONLY to T (alert-only, no auto-action; "
+            f"clears when NS1 >= {BREAKER_NS1}). Verdict 20261221T014344Z rule (b): targeted "
+            f"package first, auto-escalation if NS1 still < {BREAKER_NS1} at the 7d read.")
+
     for passed, label in r['h_checks']:
         if passed:
             continue

@@ -23,9 +23,10 @@ REPORT="$CEO_DIR/ceo_report.md"
 
 # R2 DD-tier cadence (verdict 20261123T144950Z §3 side-find b): nothing else
 # runs the goal verifier — re-land the drawdown clamp on this 4h CEO cadence.
-# Bare run = state update + r2 money-path events only (no --kanban); a non-zero
-# rc is goal-not-met and must never break the status run.
-python3 brain/analysis/goal_metrics_check.py >> "$CEO_LOG_DIR/goal_metrics-${TS}.log" 2>&1 || true
+# --kanban since 2026-12-21 (CEO 20261221T014344Z alerting-defect fix: 81 consecutive NS1
+# fails produced ZERO KPI-FAIL lines because this ran bare — the breaker/gate alerts now flow
+# every status round). A non-zero rc is goal-not-met and must never break the status run.
+python3 brain/analysis/goal_metrics_check.py --kanban >> "$CEO_LOG_DIR/goal_metrics-${TS}.log" 2>&1 || true
 
 # ── Session lock notice (status run is READ-ONLY; check but never take) ─────
 LOCK_NOTE=""

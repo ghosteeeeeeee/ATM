@@ -1,14 +1,22 @@
 {
-  "timestamp": "2026-12-21T01:47:23.941107+00:00",
+  "timestamp": "2026-12-21T06:47:26.632350+00:00",
   "steers": [
     {
       "severity": "warning",
       "category": "stale",
-      "title": "BTC open 11h, barely profitable",
-      "detail": "Trade open 11 hours. Only +0.9%. Opportunity cost \u2014 consider freeing capital.",
+      "title": "BTC open 16h, barely profitable",
+      "detail": "Trade open 16 hours. Only +1.1%. Opportunity cost \u2014 consider freeing capital. [structure-governed: CEO doctrine = exit at structure break, no time clock \u2014 do not close for age/opportunity cost alone].",
       "trade_id": 17505,
-      "auto_executable": true,
+      "auto_executable": false,
       "id": "steer-001"
+    },
+    {
+      "severity": "warning",
+      "category": "cluster",
+      "title": "Trade cluster: SEI + PENGU",
+      "detail": "Both opened within 0 minutes. Correlation risk.",
+      "auto_executable": false,
+      "id": "steer-002"
     },
     {
       "severity": "warning",
@@ -16,43 +24,47 @@
       "title": "Signal 'bb-squeeze+' payoff trap: 56.2% WR but -0.02 USDT",
       "detail": "16 trades at 56.2% WR still net -0.02 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
-      "id": "steer-002"
-    },
-    {
-      "severity": "warning",
-      "category": "health",
-      "title": "Signal 'btc-pump-rider+' payoff trap: 61.7% WR but -0.41 USDT",
-      "detail": "47 trades at 61.7% WR still net -0.41 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
-      "auto_executable": false,
       "id": "steer-003"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Signal 'jup_yolo_mirrored' payoff trap: 57.9% WR but -0.76 USDT",
-      "detail": "38 trades at 57.9% WR still net -0.76 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
+      "title": "Signal 'btc-pump-rider+' payoff trap: 60.9% WR but -0.45 USDT",
+      "detail": "46 trades at 60.9% WR still net -0.45 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
       "id": "steer-004"
+    },
+    {
+      "severity": "warning",
+      "category": "health",
+      "title": "Signal 'jup_yolo_mirrored' payoff trap: 60.5% WR but -0.62 USDT",
+      "detail": "38 trades at 60.5% WR still net -0.62 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
+      "auto_executable": false,
+      "id": "steer-005"
+    },
+    {
+      "severity": "info",
+      "category": "regime",
+      "title": "BTC timeframes disagree \u2014 chop protocol",
+      "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
+      "auto_executable": false,
+      "id": "steer-006"
     }
   ],
   "portfolio_health": "warning",
   "regime": {
-    "btc_15m": "SHORT_BIAS",
+    "btc_15m": "LONG_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "BELOW",
+    "continuum": "AT",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "POS",
     "velocity_state": "SLOW",
     "acceleration_state": "POSITIVE",
     "volume_regime": "LOW",
     "linreg_alignment": 0.75,
-    "wyckoff_phase": "UNKNOWN",
-    "market_phase": "DECLINING",
+    "wyckoff_phase": "MARKUP",
+    "market_phase": "CALM",
     "trend_quality": "UP"
   },
-  "open_count": 1,
-  "deep_analysis": "Only one position open \u2014 BTC SHORT #17505 (entry 46365, 10.2h old, +0.52%) \u2014 and it is on the RIGHT side of the tape: BTC 15m+4h SHORT_BIAS, continuum below EMA300 for 469 consecutive 1m bars (EMA300 46471 vs price 46124), trend_quality STRONG_DOWN, wyckoff DISTRIBUTION. Keep it. The real issue is protection, not direction: the trade armed at +0.40% MFE and ran to +1.34% favorable (ARM-BE shadow logs, 00:00-00:10Z), then round-tripped to +0.52% \u2014 and the live stop is still the open-level 47003.75 (pipeline.log has zero SOFT TRIGGER BTC SHORT lines for this trade, so the 0.3% trail never ratcheted). TP 45710 was missed by 28 points (4h low 45738) and price bounced 360 points off that low. Action: move the stop to breakeven 46365 now \u2014 the giveback already happened once with nothing locked.\n\nPortfolio: 1 of 6-10 slots used, so capital efficiency is fine, but the last 24h book (11 closes, -$0.78 net, 4 winners all armed vs 7 losers none armed) says we are still paying the chop-entry tax. Every single one of the 7 losers had mfe < 0.40% \u2014 never reached trail arm \u2014 while all 4 armed trades won (+$0.42 vs -$1.20). We are not mis-aimed at the trend; we are taking too many entries that never get to participate in it.",
-  "agent_timestamp": "2026-12-21T00:54:30.563821+00:00",
-  "regime_context": "Regime (state the source \u2014 they disagree this cycle): aggregate from 15m_regime scanner last dump 00:45Z = SHORT_BIAS (30 short / 16 long / 78 neutral of 124 tokens); regimes.BTC in the SAME dump = NEUTRAL; continuum = BELOW EMA300 (469 bars, last cross 2026-12-20 ~20:53Z); 4h regime = SHORT_BIAS; trend_quality STRONG_DOWN; volatility NORMAL. Flip rate last 24h: aggregate 18, BTC 15m 23 \u2014 inside the normal band (p50 ~20, p95 = 26), NOT an anomaly, so no direction-flavored churn steer is warranted. Practical read: the tape is short-side from the continuity/EMA300 view and neutral-to-chop from the 15m scanner \u2014 which matches auto_trader scoring (long -40 / short +10 / CHOP, MANAGE_ONLY). Longs are counter-trend here; the open short is aligned; new entries should lean short or stand down, and any direction steer from this cycle must be re-tested against these sources next cycle.",
-  "pattern_alerts": "VERIFIED in PostgreSQL this cycle (exact SQL, numbers as of 2026-12-21 00:5xZ):\n\n1) ARM-GAP IS THE ENTIRE BLEED (n=11 closes/24h): armed cohort (mfe>=0.40) = 4T, 100% WR, +$0.42; unarmed cohort = 7T, 0% WR, -$1.20. All 7 losers had mfe < 0.40 \u2014 never reached trail arm. WINNING SIDE: trades that got to +0.40% and let the trail run (DOGE #17506 mfe 0.59 -> +2.0%, DOT #17502 mfe 0.58 -> +2.1%, RUNE #17499 mfe 3.90 -> +13.4%, SOL #17498 mfe 0.41 -> +1.2%). WHY WE WEREN'T ON IT: we entered those 7 in chop where price never extended \u2014 entry quality, not exit management.\n\n2) CHOP-BLEED KPI (dollar share, gross loss from mfe<0.40 losers): 7d 86.4% (43 losers, 1 NULL mfe) / 14d 90.7% (90 losers, 3 NULL) / 30d 89.4% (209 losers, 3 NULL) vs 2026-10-25 baseline 84.1/85.6/80.6 \u2014 deteriorating and now 1.3pt under the >=92% entry-quality tripwire at 14d. Same-day arm rate today: 0 closes so far (n=0, no reading). Interpretation: nearly all current loss is never-armed entries -> route to entry gates, not exits.\n\n3) AGAINST-OWN-COIN-REGIME LOSERS (entry stamps from each trade's _signal_metadata at open_time, not current regime): SOL SHORT #17501 opened 12:22Z with coin_regime=LONG_BIAS -> -2.2% hard_sl (mae 0.52). SOL LONG #17508 opened 21:12Z (after the ~20:53Z EMA300 flip) with coin_regime=SHORT_BIAS -> -1.1% hard_sl. 2 of 7 losers, -$0.47 of -$1.20 (39%). WINNING SIDE for both was the coin's own stamped regime. The other 5 losers were stamp-aligned but never armed anyway.\n\n4) BIG LOSERS: LDO #17504 -10.9% and ETC #17503 -7.1%, both btc-pump-rider+ LONGs opened 13:25-13:28Z with entry stamps BULL_TREND + ema300 ABOVE + coin LONG_BIAS, both atr_sl_hit within 35 min, mfe 0.36/0.14 \u2014 never armed. They were stamp-aligned with a bull tape that was already rolling over (BTC crossed below EMA300 ~7.5h later). WINNING SIDE: the short impulse that followed the fade; at entry time the honest answer is neither \u2014 those setups never showed follow-through (mfe < 0.40) and should not have been held past the stall.\n\n5) PAYOFF-TRAP WINDOWS (exact signal match, verified signal column = name cited): bb-squeeze+ 7d 9T 33.3% -$0.28 / 14d 16T 56.3% -$0.02 \u2014 both windows net <= 0, live traffic 9T/7d (NOT dead, master flags live) -> brain-auditor candidate for RR/payoff, not disable-by-watchdog. jup_yolo_mirrored 7d 19T 57.9% -$0.68 / 14d 38T 57.9% -$0.76 \u2014 both <= 0, 19T/7d live -> same routing. btc-pump-rider+ 7d 26T 73.1% +$0.08 / 14d 47T 61.7% -$0.41 \u2014 7d is NET POSITIVE, so the automated 14d 'payoff trap' steer (steer-003) must NOT be escalated to any disable recommendation; info only, BTC_PUMP_RIDER_ENABLED=True with 26T/7d traffic."
+  "open_count": 4
 }
