@@ -53208,3 +53208,37 @@ BY: auto_1hr
 - size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
 
 BY: auto_1hr
+
+## [2026-12-21 02:49 UTC] Hourly Analysis
+
+**Trades:** 0 closed last hour; 0 opens; 1 open (BTC ai-trader-auto SHORT +0.15 open 14:32Z)
+**PnL NET:** hour $0.00 | 24h NET -$0.68 (gross -$0.57, fees $0.11, payoff 0.64, WR 40.0%, n=10)
+
+**Storm:** no storm (window-min -0.43% / at-run -0.43%)
+
+**Changes:**
+1. None — no bar met.
+
+**No Change Needed:**
+- **Boost:** NO NEW BOOST — empty candidate list (no signal n>=5 with WR>55 + net>$0.05).
+- **Boost-revert:** NO REVERT — rider post-pin (open>=12-17 13:55Z) 13T 69.2% net -$0.22: WR limb fails (69.2>55) → KEEP 1.5; control other-LONG post-pin 27T 51.9% -$0.31; atr-trend+ post-boost (open>=12-20 08:55Z) n=1 <10 not evaluable; 12-06 PHANTOM skipped. Live weights verified: rider 1.5, atr-trend+ 1.4, bb-squeeze+ 1.0, pump-chain+ 1.2, continuation+ 1.3, warrior-sr-confirm+ 0.6.
+- **SL behavior:** atr_sl_hit 3/10 = 30% < 40% → tpsl deployed
+- **Arm rate:** unarmed 5/10 = 50% < 70% → chop flag cleared 187th consecutive hour (report-only); unarmed 0% net -$1.01 vs armed 5T 80.0% net +$0.33
+- **Entry quality:** 24h winners (n=4) pnl_pct avg 4.68 max 13.40 (metadata MAE/MFE null this window)
+- **0%-WR n>=3 watch:** EMPTY (1h); guardian_orphan 0 markers
+- **Signal quality 24h net:** btc-pump-rider+ 4T 50% -$0.35; jup_yolo_mirrored 3T 33.3% -$0.48; atr-trend+ 2T 50% +$0.20; bb-squeeze+ 1T 0% -$0.05
+- **Streak/freq:** 19:00 -0.05, 21:00 -0.24, else $0.00 → not 3-consec-neg; regime 48h NOT NEUTRAL (NORMAL 17T 47.1% -$1.08 / HIGH 5T 60% -$0.02 / EXTREME 1T 100% +$0.01) → no size action (already 0.25x); freq 0 opens / 0 closes last hour (bar 20)
+- **Signal inversion:** 0 mismatches (24h)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 70.9%/103/+4.77; bb-squeeze+ 88.2%/34/+0.62; atr-trend+ 63.4%/41/+1.41; atr-trend- 62.5%/32/+1.18 — collect only, no boost
+- **Kill policy:** pump-chain+ KILL RATIFIED by CEO 20261208T143846Z Q3 — still pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 72 : SHORT 17 = 4.2:1 — LONG net -$1.18, SHORT net -$1.27
+- **PG-NETTED:** 0 lines in current pipeline.log → no new signatures, silent
+
+**Open Questions:**
+- 24h net **-$0.68** (n=10, WR 40.0%, payoff 0.64) — WR at 40%, losses still bigger than wins
+- rider post-pin net -$0.22 at n=13 (WR 69.2% keeps it alive; watch net)
+- atr-trend+ post-boost cohort n=1 — revert unevaluable until n>=10
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+
+BY: auto_1hr
