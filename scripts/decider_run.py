@@ -4692,7 +4692,11 @@ def _same_direction_open(token: str, direction: str) -> bool:
         _cu.close(); _c.close()
         return _row is not None
     except Exception:
-        return True
+        # fail-CLOSED for the exemption: on a DB error we cannot prove a
+        # same-direction row exists, so return False -> the caller keeps
+        # the original skip (the docstring's contract; the audit caught the
+        # inverted True which granted the exemption on error)
+        return False
 
 
 def run(dry_run=False):

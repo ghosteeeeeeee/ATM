@@ -2234,7 +2234,19 @@ def _check_hard_stops(prices: dict):
                 closed_ok = False
                 hl_fill_price = None
                 for attempt in range(2):
-                    result = close_position(token, slippage=CLOSE_SLIPPAGE)
+                    result = close_position(token, slippage=CLOSE_SLIPPAGE,
+                                            direction=direction,
+                                            exclude_trade_id=trade_id)
+                    if isinstance(result, dict) and result.get('deferred'):
+                        # a sibling row still holds the merged position — this
+                        # row's stop is honored on paper only; the HL position
+                        # stays for the sibling (the last-out closes it). Not a
+                        # failure: skip the retry + force-close branches.
+                        log(f'  [HARD-{hit_reason.upper()}] {token} HL close DEFERRED '
+                            f'({result.get("message")}) — closing paper only', 'INFO')
+                        closed_ok = True
+                        hl_fill_price = None
+                        break
                     if result.get('success'):
                         filled = _wait_for_position_closed(token, timeout=15)
                         if filled:

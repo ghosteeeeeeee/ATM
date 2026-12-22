@@ -747,6 +747,28 @@ def close_position(name, slippage=0.02, direction=None,
                    exclude_trade_id=None, exclude_signal=None):
     """
 
+    Close an open position via /exchange.
+    Gets position size from /info (separate pool), then places reduce-only
+    GTC limit at current mid price (properly rounded to tick size).
+
+    The sibling-row gate (bug_hunter finding 4, the CEO's add directive):
+    multiple DB rows can share ONE merged HL position (the trendline adds)
+    and this call flattens 100% of the exchange position — a per-row exit
+    would strip the sibling rows' real exposure. Close only when this is
+    the LAST open row for this token[+direction] (the last-out closes).
+    Returns {"success": False, "deferred": True, ...} when deferred; the
+    direction/exclude params exist so a caller's OWN open row never counts
+    as its own sibling. The gate is HERE (not in mirror_close) so the
+    direct callers — guardian's emergency hard-stops and continuum — are
+    covered too.
+
+    Args:
+        name: token symbol
+        slippage: slippage tolerance. Default 0.02 (2%) — BUG-5 fix.
+                  Emergency closes (cut-loser, flip) need wider slippage
+                  than normal closes to avoid partial fills in volatile markets.
+    """
+
     # the sibling gate (the choke point — see the docstring)
     try:
         from psycopg2 import connect as _pgc
@@ -776,28 +798,6 @@ def close_position(name, slippage=0.02, direction=None,
         print(f"[HYPE] DEFERRED close {direction or '?'} {name}: {_siblings} sibling row(s) still open — the merged position stays (the last-out closes it)")
         return {"success": False, "deferred": True,
                 "message": f"{_siblings} sibling rows open — HL close deferred"}
-
-    Close an open position via /exchange.
-    Gets position size from /info (separate pool), then places reduce-only
-    GTC limit at current mid price (properly rounded to tick size).
-
-    The sibling-row gate (bug_hunter finding 4, the CEO's add directive):
-    multiple DB rows can share ONE merged HL position (the trendline adds)
-    and this call flattens 100% of the exchange position — a per-row exit
-    would strip the sibling rows' real exposure. Close only when this is
-    the LAST open row for this token[+direction] (the last-out closes).
-    Returns {"success": False, "deferred": True, ...} when deferred; the
-    direction/exclude params exist so a caller's OWN open row never counts
-    as its own sibling. The gate is HERE (not in mirror_close) so the
-    direct callers — guardian's emergency hard-stops and continuum — are
-    covered too.
-
-    Args:
-        name: token symbol
-        slippage: slippage tolerance. Default 0.02 (2%) — BUG-5 fix.
-                  Emergency closes (cut-loser, flip) need wider slippage
-                  than normal closes to avoid partial fills in volatile markets.
-    """
     _exchange_rate_limit()
 
     # Get position size from /info (separate rate-limit pool from /exchange)
@@ -1597,7 +1597,6 @@ def mirror_open_batch(token_infos: list, prices: dict = None) -> dict:
 
 def mirror_close(token: str, direction: str, exit_price: float = None,
                  exclude_signal: str = None) -> dict:
-    _exclude_signal = exclude_signal
     """
     Close a real Hyperliquid position mirroring a paper close.
     BLOCKED if live trading constant is disabled.
@@ -1609,6 +1608,7 @@ def mirror_close(token: str, direction: str, exit_price: float = None,
     reconcile because its closes are also gated). A pause should gate opens
     only; protective exits must always mirror to HL.
     """
+    _exclude_signal = exclude_signal
     if not LIVE_TRADING_ENABLED:
         raise RuntimeError(f"mirror_close({token}): live trading constant disabled")
 
