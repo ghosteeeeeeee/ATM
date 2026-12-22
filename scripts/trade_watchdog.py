@@ -71,6 +71,13 @@ STEER_EQUITY_FLOOR_USD = 10.0      # goal-metric floor; breach = CEO escalation
 # brain_auditor #417: direction split in arm-KPI detail — only shown when the
 # LONG/SHORT mfe-reach gap is at least this wide (avoids noise on thin books).
 STEER_ARM_DIR_SPREAD_PP = 10.0
+# brain_auditor #418: low-reach cohort list in arm-KPI detail — names WHERE the
+# arm gap lives (signal x direction) instead of only which side. Display-only,
+# same steer, never auto-exec. Cohorts must be big enough to matter and bad
+# enough to be chop-entry cells; list capped so the detail stays readable.
+STEER_ARM_LOW_REACH_N = 8          # min trades in the cohort to list it
+STEER_ARM_LOW_REACH_PCT = 55.0     # mfe-reach below this = low-reach cohort
+STEER_ARM_LOW_REACH_MAX = 4        # max cohorts appended to the detail
 
 # Mode: "recommend" or "autopilot"
 # Auto-switches after DEPLOY_TIME + AUTOPILOT_DELAY_HOURS
@@ -689,6 +696,36 @@ def collect_arm_kpi(days=14):
                                  "reach_pct": float(dp or 0)}
         except Exception:
             by_dir = {}  # split is display-only; never fail the KPI
+        # #418: which signal x direction cells actually drive the reach gap
+        low_reach = []
+        try:
+            cur.execute("""
+                SELECT signal, direction,
+                       COUNT(*) AS n,
+                       ROUND(100.0 * COUNT(*) FILTER (WHERE mfe_pct >= %s)
+                             / NULLIF(COUNT(*) FILTER (WHERE mfe_pct IS NOT NULL), 0), 1),
+                       ROUND(COALESCE(SUM(pnl_usdt), 0), 2)
+                FROM trades
+                WHERE status = 'closed'
+                  AND close_time > NOW() - make_interval(days => %s)
+                  AND mfe_pct IS NOT NULL
+                  AND signal IS NOT NULL
+                  AND direction IS NOT NULL
+                GROUP BY signal, direction
+                HAVING COUNT(*) >= %s
+                   AND 100.0 * COUNT(*) FILTER (WHERE mfe_pct >= %s)
+                       / NULLIF(COUNT(*) FILTER (WHERE mfe_pct IS NOT NULL), 0) < %s
+                ORDER BY 5 ASC, 3 DESC, 4 ASC
+                LIMIT %s
+            """, (STEER_ARMED_MFE_PCT, days, STEER_ARM_LOW_REACH_N,
+                  STEER_ARMED_MFE_PCT, STEER_ARM_LOW_REACH_PCT,
+                  STEER_ARM_LOW_REACH_MAX))
+            for sig, d, n, rp, pnl in cur.fetchall():
+                low_reach.append({"signal": sig, "direction": d, "n": int(n),
+                                  "reach_pct": float(rp or 0),
+                                  "net": float(pnl or 0)})
+        except Exception:
+            low_reach = []  # display-only; never fail the KPI
         kpi = {
             "days": days,
             "n_reached": n_r,
@@ -704,6 +741,7 @@ def collect_arm_kpi(days=14):
             "breakeven_raw": breakeven,
             "gap_pp": round((actual - breakeven) * 100, 1),
             "by_direction": by_dir,
+            "low_reach": low_reach,
         }
         log(f"Arm KPI {days}d: reached {n_r} ({kpi['actual_pct']}%) vs "
             f"breakeven {kpi['breakeven_pct']}% (gap {kpi['gap_pp']:+.1f}pp, "
@@ -1416,6 +1454,8 @@ def analyze_arm_kpi(kpi):
     filters (#412 btc_score / #413 coin_regime / #414 entry-regime all
     measured-rejected). Silent when None, n<50, stalls not bleeding, or
     at/above BE. Fire/no-fire compares RAW values; *_pct are display-rounded.
+    #417 names the side; #418 names the signal x direction cohorts under
+    STEER_ARM_LOW_REACH_PCT (both display-only).
     """
     if not kpi:
         return []
@@ -1435,6 +1475,23 @@ def analyze_arm_kpi(kpi):
             hi, lo = ("LONG", "SHORT") if lp >= sp else ("SHORT", "LONG")
             dir_note = (f" Split: {hi} reach {max(lp, sp):.1f}% vs "
                         f"{lo} {min(lp, sp):.1f}% — the {lo} side drives the gap.")
+    # #418: name the cohorts that are actually failing to reach momentum
+    lr_note = ""
+    lr_raw = kpi.get("low_reach")
+    if not isinstance(lr_raw, list):  # never let a bad shape kill the steer
+        lr_raw = []
+    for c in lr_raw[:STEER_ARM_LOW_REACH_MAX]:
+        try:
+            if not c.get("signal") or not c.get("direction"):
+                continue  # NULL cohort labels render as garbage — skip
+            lr_note += (f" {c.get('signal')} {c.get('direction')} reach "
+                        f"{float(c.get('reach_pct') or 0):.0f}% "
+                        f"(n={int(c.get('n') or 0)}, {float(c.get('net') or 0):+.2f}).")
+        except (TypeError, ValueError, AttributeError, OverflowError):
+            continue
+    if lr_note:
+        lr_note = (f" Low-reach cohorts (n>={STEER_ARM_LOW_REACH_N}, "
+                   f"reach<{STEER_ARM_LOW_REACH_PCT:g}%):" + lr_note)
     return [{
         "severity": "warning",
         "category": "health",
@@ -1449,7 +1506,7 @@ def analyze_arm_kpi(kpi):
                    f"{kpi.get('breakeven_pct', be*100):.1f}% of trades to reach "
                    f"momentum; actual {kpi.get('actual_pct', actual*100):.1f}% "
                    f"(gap {kpi.get('gap_pp', (actual-be)*100):+.1f}pp)."
-                   f"{dir_note} "
+                   f"{dir_note}{lr_note} "
                    f"Trail-or-nothing: the lever is the arm/stall stack — "
                    f"entry-side filters measured-rejected (#412-414), signal "
                    f"kills re-route bleed (kill-vacuum 2/3)."),
@@ -4065,7 +4122,51 @@ def _selfcheck_arm_kpi():
     })
     st6 = analyze_arm_kpi(k6)
     assert len(st6) == 1 and "Split:" not in st6[0]["detail"], st6
-    print("SELFCHECK PASS: arm-kpi 6 fixtures (0-e)")
+    # (f) #418 low-reach cohorts — listed when present, absent when empty/garbage
+    k7 = dict(k, low_reach=[
+        {"signal": "jup_yolo_mirrored", "direction": "LONG",
+         "n": 32, "reach_pct": 53.1, "net": -0.60},
+        {"signal": "bb-squeeze+", "direction": "LONG",
+         "n": 15, "reach_pct": 46.7, "net": 0.00},
+    ])
+    st7 = analyze_arm_kpi(k7)
+    assert len(st7) == 1 and "Low-reach cohorts" in st7[0]["detail"], st7
+    assert "jup_yolo_mirrored LONG reach 53% (n=32, -0.60)" in st7[0]["detail"], st7
+    assert "bb-squeeze+ LONG reach 47% (n=15, +0.00)" in st7[0]["detail"], st7
+    assert "Low-reach cohorts" not in analyze_arm_kpi(k)[0]["detail"]
+    # garbage row must be skipped, not crash the steer
+    k8 = dict(k, low_reach=[{"signal": "x", "direction": "LONG",
+                             "n": "bad", "reach_pct": None, "net": None}])
+    st8 = analyze_arm_kpi(k8)
+    assert len(st8) == 1 and "Low-reach cohorts" not in st8[0]["detail"], st8
+    # non-list / non-dict shapes must degrade to "no note", not raise
+    for bad in ({"a": 1}, "jup LONG", 7, (1, 2)):
+        st9 = analyze_arm_kpi(dict(k, low_reach=bad))
+        assert len(st9) == 1 and "Low-reach cohorts" not in st9[0]["detail"], bad
+    # hostile rows: inf n (OverflowError) and NULL labels must be skipped
+    for bad_row in ({"signal": "x", "direction": "LONG", "n": float("inf"),
+                     "reach_pct": 10.0, "net": -1.0},
+                    {"signal": None, "direction": "LONG", "n": 9,
+                     "reach_pct": 10.0, "net": -1.0},
+                    {"signal": "x", "direction": None, "n": 9,
+                     "reach_pct": 10.0, "net": -1.0},
+                    "not-a-dict", 7):
+        st10 = analyze_arm_kpi(dict(k, low_reach=[bad_row]))
+        assert len(st10) == 1 and "Low-reach cohorts" not in st10[0]["detail"], bad_row
+    # a bad row must not suppress the good rows around it
+    k11 = dict(k, low_reach=[
+        {"signal": None, "direction": "LONG", "n": 9,
+         "reach_pct": 10.0, "net": -1.0},
+        {"signal": "jup_yolo_mirrored", "direction": "LONG",
+         "n": 32, "reach_pct": 53.1, "net": -0.60}])
+    st11 = analyze_arm_kpi(k11)
+    lr_seg = st11[0]["detail"].split("Low-reach")[1].split("Trail")[0]
+    assert "jup_yolo_mirrored LONG reach 53%" in lr_seg, st11
+    assert "None" not in lr_seg and "reach 10%" not in lr_seg, st11
+    # (f2) source guard — cohort thresholds must be named constants
+    assert "STEER_ARM_LOW_REACH_N" in _src and "STEER_ARM_LOW_REACH_PCT" in _src, \
+        "low-reach thresholds must use the named constants"
+    print("SELFCHECK PASS: arm-kpi 20 fixtures (0-f2)")
 
 
 def _selfcheck_equity_floor():
