@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-21T20:49:56.649949+00:00
-registry: 228 entries (open=25)
+# Shadow disposition report — 2026-12-22T00:43:22.196371+00:00
+registry: 229 entries (open=24)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -213,8 +213,8 @@ registry: 228 entries (open=25)
 - OPEN exec-reconcile-orphan-closes: deadline=2026-12-24T00:00:00Z | (no parseable source)
 - DONE amplify-why-not-2026-12-14: ? (?)
 - DONE postkill-kill-batch-2026-12-14: SHIPPED (2026-12-14)
-- OPEN kill-vacuum-kpi: deadline=2026-12-22T00:00:00Z | (no parseable source)
-- OPEN shadow-confirmation-entry-deferral: deadline=? | (no parseable source)
+- OPEN kill-vacuum-kpi: deadline=2026-12-28T00:00:00Z | (no parseable source)
+- DONE shadow-confirmation-entry-deferral: CLOSED NO-SHIP 2026-12-22 #416 — fresh-window read 2/4 bars; arm-delta +15pp unreachable (sweep ceiling ~5pp); KILL not met (?)
 - DONE stall-stack-deadline-adjudication: VERDICT: NO SHIP TODAY — every entry/exit/time lever has been measured and failed with data: 11 entry-gate candidates rejected (#385 x7, #389 x4) · prearm-20m T-sweep 10-60m all negative + cohort-correction withdrawal (#380/#384) · prearm-band-lower NO SHIP fk 57.1% (#325) · TAT age-widen 52->90m net30 -0.51 (#258) · MFE-CUT fk 40.2% (#259) · stop-family-entry-filter collector never existed, offline cf NO-SHIP (#320) · structure-flip early read -0.05/fk 100% extended 2027-01-20. Fresh numbers: 7d chop-bleed 99.7% of loss dollars never-armed (38/39 losers), armed 40T +2.32 vs book gross -1.40; 14d 96.7% (97/108) — tripwire >=92% breached ~20 consecutive runs. REMAINING PRE-REGISTERED PROBES: (1) long-bias-above FIRST READ SERVED this run = 4/4 bars PASS -> CEO enforce decision (largest scoped cohort lever, 30d -3.13 / ex-dead -1.39); (2) long-btc-trans ENFORCE read 12-18; (3) confirmation-deferral fresh-window read 12-22 (first read 2/4) + NEW trigger-sweep registration this run; (4) kill-vacuum 12-22 (currently 1 of 3 consecutive refills). BACKSTOP (pre-registered): kill-vacuum at 3 consecutive refills => root cause upstream of signal identity (arm-rate/tape) => signal-level kills stop being the lever. 5th entry gate stays REJECTED. CEO decision owed TODAY: enforce long-bias-above or keep shadow. (2026-12-17T00:45:00Z)
 - DONE amplify-confirmation-deferral-trigger-sweep: NO SHIP at every pre-registered level (brain_auditor #415 sweep, 14d n=177, producer confirmation_deferral_cf.py with patched TRIGGER_PCT, selfcheck PASS): 0.10% delta +0.11 (bars n+iv only; arm +4.9pp, split h1 -0.36/h2 +0.47 fail) | 0.15% delta +1.11 (bars n+ii+iii; arm +5.4pp FAIL, winner-skip 29.8% FAIL) | 0.25% delta +2.60 (bars n+ii+iii; arm +5.0pp FAIL, winner-skip 39.3% FAIL). Arm-delta bar (+15pp) is structurally unreachable — confirmed-cohort arm sits at 57.5-58.0% vs immediate 52.6% at EVERY trigger (~5pp ceiling, flat across levels). KILL condition NOT met (arm_conf > arm_imm everywhere) -> NO-SHIP, not KILL. Smaller trigger preserves winners (skip 19%) but adds no value; larger adds $ but skips 39% of winners — no level passes ii+iv simultaneously either. Parent shadow-confirmation-entry-deferral keeps its own 0.25% fresh-window read; this sweep does not block it. (2026-12-21T20:50:00Z)
 - OPEN amplify-rider-long-clonehunt-reopen: deadline=2026-12-24T00:00:00Z | (no parseable source)
@@ -238,3 +238,4 @@ registry: 228 entries (open=25)
 - OPEN breaker-escalation-clock: deadline=2026-12-28T00:00:00Z | (no parseable source)
 - OPEN btc-pump-rider-hold: deadline=2026-12-27T00:00:00Z | (no parseable source)
 - DONE pump-chain-family-kill-2026-12-21: SHIPPED (2026-12-21)
+- DONE sol-jup-block-2026-12-21: SHIPPED (2026-12-21)

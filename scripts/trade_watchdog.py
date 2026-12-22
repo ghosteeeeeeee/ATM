@@ -65,6 +65,9 @@ MFE_GIVEBACK_WARNING_PCT = 3.0     # Gave back 3%+ of MFE = warning
 # PERCENT units in PG (0.40 = 0.40%), matching the pm trail-activation band.
 STEER_ARMED_MFE_PCT = 0.40         # >= this at exit = trade armed (trail band)
 STEER_NEVER_ARMED_SHARE = 0.60     # majority of losses below arm = chop cohort
+# brain_auditor #416 (idea from #414, never shipped): equity-floor breach steer.
+# Monitoring only — keep/pause/kill-switch is T's decision, never auto-exec.
+STEER_EQUITY_FLOOR_USD = 10.0      # goal-metric floor; breach = CEO escalation
 
 # Mode: "recommend" or "autopilot"
 # Auto-switches after DEPLOY_TIME + AUTOPILOT_DELAY_HOURS
@@ -687,6 +690,41 @@ def collect_arm_kpi(days=14):
         return None
     finally:
         conn.close()
+
+
+def collect_equity_floor():
+    """Equity vs $10 floor + brake state (brain_auditor #416).
+
+    Reads data/goal_progress.json (canonical verifier snapshot) and
+    data/vacation_size_reduce.json (file-truth size multiplier). Any failure
+    returns None — never blocks the watchdog.
+    """
+    try:
+        with open(os.path.join(DATA_DIR, "goal_progress.json")) as f:
+            g = json.load(f)
+        cur = g.get("current") or {}
+        equity = cur.get("equity")
+        if equity is None:
+            return None
+        size = {}
+        spath = os.path.join(DATA_DIR, "vacation_size_reduce.json")
+        if os.path.exists(spath):
+            with open(spath) as f:
+                size = json.load(f)
+        return {
+            "equity": float(equity),
+            "floor": STEER_EQUITY_FLOOR_USD,
+            "breached": float(equity) < STEER_EQUITY_FLOOR_USD,
+            "health": f"{cur.get('health_pass')}/{cur.get('health_total')}",
+            "r1_dd30d_pct": cur.get("r1_dd30d_pct_of_equity"),
+            "ns1_7d": cur.get("ns1_net_per_trade_7d"),
+            "size_multiplier": size.get("size_multiplier"),
+            "size_reduce": bool(size.get("size_reduce")),
+            "updated_at": g.get("updated_at"),
+        }
+    except Exception as e:
+        log(f"Error collecting equity floor: {e}", "ERROR")
+        return None
 
 
 # ============================================================
@@ -1381,6 +1419,44 @@ def analyze_arm_kpi(kpi):
                    f"Trail-or-nothing: the lever is the arm/stall stack — "
                    f"entry-side filters measured-rejected (#412-414), signal "
                    f"kills re-route bleed (kill-vacuum 2/3)."),
+        "auto_executable": False,
+    }]
+
+
+def analyze_equity_floor(ef):
+    """#416 equity-floor breach steer — monitoring only, never auto-exec.
+
+    Fires while equity < STEER_EQUITY_FLOOR_USD. The message carries the
+    brake state (size-reduce file truth + its known HL-min inertness #293)
+    so every watchdog consumer sees what is and isn't actually braking.
+    Silent when None or at/above floor.
+    """
+    if not ef or not ef.get("breached"):
+        return []
+    mult = ef.get("size_multiplier")
+    try:  # coerce numeric strings; garbage/missing -> None (never crash the run)
+        mult = float(mult) if mult is not None else None
+    except (TypeError, ValueError):
+        mult = None
+    if ef.get("size_reduce"):
+        brake = (f"size-reduce {mult:g}x is INERT (floors to HL min $11, #293)"
+                 if mult is not None else
+                 "size-reduce engaged but multiplier missing from file "
+                 "(trade path applies 0.3 fallback)")
+    else:
+        brake = "no size-reduce engaged"
+    return [{
+        "severity": "warning",
+        "category": "health",
+        "title": (f"Equity ${ef.get('equity', 0):.2f} below "
+                  f"${ef.get('floor', STEER_EQUITY_FLOOR_USD):.0f} floor "
+                  f"(health {ef.get('health', '?')})"),
+        "detail": (f"R1 30d DD {ef.get('r1_dd30d_pct', '?')}% of equity · "
+                   f"NS1 7d {ef.get('ns1_7d', '?')} · snapshot "
+                   f"{ef.get('updated_at', '?')}. Brake state: {brake} — "
+                   f"keep / pause entries / kill-switch is T's decision "
+                   f"(escalated 2026-12-21 08:20Z); no trade path touched "
+                   f"by this steer."),
         "auto_executable": False,
     }]
 
@@ -3086,6 +3162,7 @@ def collect_all():
         "pipeline_status": collect_pipeline_status(),
         "signal_performance": signal_performance,
         "arm_kpi": collect_arm_kpi(),
+        "equity_floor": collect_equity_floor(),
         "exposure": collect_exposure(24),
     }
     if not db_ok:
@@ -3110,6 +3187,7 @@ def analyze_all(data):
     steers.extend(analyze_recent_losses(data["recent_closed"]))
     steers.extend(analyze_signal_quality(data["signal_performance"], data["btc_regime"]))
     steers.extend(analyze_arm_kpi(data.get("arm_kpi")))
+    steers.extend(analyze_equity_floor(data.get("equity_floor")))
     steers.extend(analyze_coin_heat(data["open_trades"], data["coin_tracker"]))
 
     # Sort by severity
@@ -3176,6 +3254,7 @@ def build_output(data, steers):
             "long_count": long_count,
             "short_count": short_count,
             "arm_kpi": data.get("arm_kpi"),
+            "equity_floor": data.get("equity_floor"),
         },
         "signal_performance": data.get("signal_performance", {}),
         "exposure": data.get("exposure"),
@@ -3532,6 +3611,7 @@ def main():
         _selfcheck_payoff_trap()
         _selfcheck_stale_structure()
         _selfcheck_arm_kpi()
+        _selfcheck_equity_floor()
         return
 
     # Determine mode (recommend → autopilot after 48h)
@@ -3939,6 +4019,38 @@ def _selfcheck_arm_kpi():
           if key not in ("actual_raw", "breakeven_raw")}
     assert len(analyze_arm_kpi(k4)) == 1, k4
     print("SELFCHECK PASS: arm-kpi 5 fixtures (0-d)")
+
+
+def _selfcheck_equity_floor():
+    """Fixtures for the #416 equity-floor breach steer."""
+    import inspect
+    # source guard — the floor must come from the named constant, not a literal
+    _src = inspect.getsource(collect_equity_floor)
+    assert "STEER_EQUITY_FLOOR_USD" in _src, "floor must use the named constant"
+    # (a) breached + size-reduce engaged -> fires with brake state
+    ef = {"equity": 7.63, "floor": 10.0, "breached": True, "health": "4/10",
+          "r1_dd30d_pct": -129.8, "ns1_7d": -0.0259, "size_multiplier": 0.25,
+          "size_reduce": True, "updated_at": "2026-12-21T06:00:03Z"}
+    st = analyze_equity_floor(ef)
+    assert len(st) == 1 and st[0]["severity"] == "warning", st
+    assert "7.63" in st[0]["title"] and "floor" in st[0]["title"], st
+    assert "INERT" in st[0]["detail"] and "T's decision" in st[0]["detail"], st
+    assert st[0]["auto_executable"] is False, st
+    # (b) at/above floor -> silent
+    assert analyze_equity_floor(dict(ef, equity=10.0, breached=False)) == []
+    # (c) None / missing -> silent
+    assert analyze_equity_floor(None) == []
+    assert analyze_equity_floor({}) == []
+    # (d) breached but no size-reduce -> still fires, brake text falls back
+    st2 = analyze_equity_floor(dict(ef, size_reduce=False, size_multiplier=None))
+    assert len(st2) == 1 and "no size-reduce" in st2[0]["detail"], st2
+    # (e) size_reduce=True but multiplier missing/garbage -> fires with the
+    #     fallback text, never crashes on f"{mult:g}" (bug_hunter MEDIUM-1/2)
+    st3 = analyze_equity_floor(dict(ef, size_multiplier=None))
+    assert len(st3) == 1 and "0.3 fallback" in st3[0]["detail"], st3
+    st4 = analyze_equity_floor(dict(ef, size_multiplier="0.25"))
+    assert len(st4) == 1 and "0.25x" in st4[0]["detail"], st4
+    print("SELFCHECK PASS: equity-floor 6 fixtures (a-e)")
 
 
 def _selfcheck_stale_structure():

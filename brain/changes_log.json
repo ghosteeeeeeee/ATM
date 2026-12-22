@@ -6707,5 +6707,16 @@
     "after": "steer \"Arm rate 52.6% below break-even 65.4% (14d)\" fires when reach-share < break-even; selfcheck PASS 6 suites; live-verified 21:04Z",
     "rationale": "415 runs of trail-or-nothing never named the target number; kill-vacuum 2/3 shows kills re-route bleed — the lever is arm-rate, and the dashboard should say so",
     "impact": "monitoring only, zero trading behavior; steer carries kill-vacuum 2/3 + #412-414 measured-reject context"
+  },
+  {
+    "timestamp": "2026-12-22T00:58:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #416: equity-floor x brake-state watchdog steer — STEER_EQUITY_FLOOR_USD=10.0 + collect_equity_floor (goal_progress + vacation_size_reduce file truth) + analyze_equity_floor (warning, auto_exec False, brake state incl. HL-min inertness) + portfolio_summary.equity_floor + 4 fixtures",
+    "type": "config",
+    "file": "scripts/trade_watchdog.py",
+    "before": "no equity-floor steer in watchdog (idea suggested #414, never shipped)",
+    "after": "steer-006 live 00:47:34Z: Equity $7.63 below $10 floor (health 4/10), size-reduce 0.25x INERT, T decision pending",
+    "rationale": "floor breach is the top open CEO item and was invisible in the steer feed; monitoring only, zero trade-path behavior",
+    "impact": "every watchdog consumer sees the breach + what is not braking; selfcheck PASS 7 suites; bug_hunter SHIP-WITH-FIXES -> both must-fixes landed (size_reduce=True/mult-missing brake text + float-coerce guard on f\"{mult:g}\" so a garbage file value can never kill the watchdog run), fixtures 4->6; live-verified 00:47:34Z steer-006 + post-fix direct collect/analyze path"
   }
 ]

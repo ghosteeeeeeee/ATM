@@ -14982,5 +14982,32 @@
     "category": "governance",
     "status": "pre-registered",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-22T00:58:00Z",
+    "idea": "Equity-floor x brake-state watchdog steer",
+    "rationale": "#414 creative #2 never shipped; floor breach top open CEO item, invisible in steer feed",
+    "expected_impact": "zero-behavior visibility: $7.63<$10 + inert-brake state in every watchdog cycle",
+    "category": "monitoring",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-22T00:58:00Z",
+    "idea": "jup/any LONG against-coin regime gate (watchdog route)",
+    "rationale": "measured 14d p=0.074 / 30d p=0.582; jup 18T/14T <20; #413 prior rejection",
+    "expected_impact": "would block 19/48 against-coin LONG winners — not shipped",
+    "category": "entry filter",
+    "status": "measured-rejected",
+    "risk": "n/a"
+  },
+  {
+    "date": "2026-12-22T00:58:00Z",
+    "idea": "Kill-vacuum 3/3 escalation at 12-28 (pre-registered #415)",
+    "rationale": "kill-2 refill already CONFIRMED; kill-3 pump-chain window closes 12-28",
+    "expected_impact": "CEO escalation -> kill lever abandoned for arm/stall stack",
+    "category": "escalation",
+    "status": "pre-registered",
+    "risk": "n/a"
   }
 ]
