@@ -4679,7 +4679,8 @@ def _same_direction_open(token: str, direction: str) -> bool:
     trendline add exemption's scope — the opposite direction must keep
     the original skip: HL nets one position per coin, an opposite open
     would flip it while the DB records two opposing rows). DB errors
-    return True = no exemption (fail-closed)."""
+    return False = no exemption (fail-closed — the code is authoritative,
+    this prose matches it as of the round-3 audit)."""
     try:
         from psycopg2 import connect as _pgc
         _c = _pgc(host='/var/run/postgresql', database='brain', user='postgres')
