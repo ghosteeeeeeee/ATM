@@ -2555,3 +2555,8 @@ BY: auto_1hr
 
 ## TEAM UPDATES
 - [2026-12-21 22:49] auto_1hr: no change — 0T last hour, 24h NET -$0.10 (n=10, WR 50.0%, payoff 1.00), no storm (window-min +0.14% / at-run +0.45%), no boost/revert bar met, chop flag cleared 206th hr
+
+## shadow_disposition run 2026-12-22T00:16:19.147764+00:00 (2 action(s))
+- [2026-12-22T00:16:19.147764+00:00] shadow-disposition: ⚠️ DECISION DUE amplify-jup-normal-long-cell-remeasure — deadline 2026-12-23T00:00:00Z within 24h. Threshold: PROMOTE into WINNER_CELLS_VALIDATED only if ALL at re-read: (i) n>=20; (ii) 30d net-of-fee >= +$0.50; (iii) 2/3 positive weekly buckets; (iv) net-of-fee/trade >= $0.0186; (v) 7d AND 14d same-sign positive; (vi) no single token >50% of cohort net dollars. Else CLOSE. Units: pnl_usdt vs pnl_usdt, fees from trades.fees JSON fee_total (#193). Sample grows ~0.43/day -> n=20 ETA ~12-23.. Default if silent: NO-SHIP — n=13 < 20 promote bar; SOL 69% concentration caveat stands; mult axis inert anyway (WINNER_CELL_SIZE_MULT=1.0)
+- [2026-12-22T00:16:19.147764+00:00] shadow-disposition: ⏰ DEFAULT FIRES kill-vacuum-kpi — deadline 2026-12-22T00:00:00Z passed with no disposition. Default action: report-only KPI, no behavior. 24h CEO clock to override with a decision+evidence.
+- [2026-12-22 00:49] auto_1hr: no change — 0T last hour (1 open SOL jup_yolo_mirrored SHORT 0.00 open 12-21 23:27Z), 24h NET -$0.08 (n=12, WR 50.0%, payoff 0.92), no storm (window-min -0.24% / at-run +0.01%), no boost/revert bar met, chop flag cleared 208th hr (unarmed 5/12=41.7%, armed 7T 85.7% +$0.34)
