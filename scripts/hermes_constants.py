@@ -6563,3 +6563,11 @@ TURTLE_TARGET_ATR_MULT = 10.0    # giant-candle BACKSTOP only — structure_gove
                                  # in normal operation; it exists because
                                  # validate_levels demands an explicit target.
 TURTLE_CONFIDENCE = 60           # house default for auto entries
+# TURTLE SHORT twin (CEO 2026-12-21: "make sure the short version is running
+# too"). Mirror Donchian breakdown: entry below 20d low, stop 2xATR above
+# fill, exit at min(stop, 10d high). Backtest (same 6y/1h/cost basis):
+# 46 trades, 37.0% WR, payoff 1.69, expectancy -0.048%/trade (breakeven,
+# maxDD $14.52) — works in bears (2022 +$12.30), bleeds in bulls (2021
+# -$14.41); sweep straddles zero (no param clearly positive). LIVE per CEO
+# directive anyway — both-directions coverage is doctrine; report honestly.
+TURTLE_SIGNAL_SHORT = 'turtle-sol-short'

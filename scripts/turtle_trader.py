@@ -45,7 +45,8 @@ from turtle_core import TurtleState, is_turtle_signal
 
 try:
     from hermes_constants import (
-        TURTLE_ENABLED, TURTLE_TOKEN, TURTLE_SIGNAL, TURTLE_SIZE_USDT,
+        TURTLE_ENABLED, TURTLE_TOKEN, TURTLE_SIGNAL, TURTLE_SIGNAL_SHORT,
+        TURTLE_SIZE_USDT,
         TURTLE_LEVERAGE, TURTLE_N, TURTLE_M, TURTLE_ATR_LEN, TURTLE_ATR_MULT,
         TURTLE_TARGET_ATR_MULT, TURTLE_CONFIDENCE,
     )
@@ -80,12 +81,17 @@ def live_price():
 
 # ── engine rebuild (all stored sessions, exact Wilder seed) ────────────────
 def build_state():
+    """Both sides from the same completed sessions (ATR identical, bands
+    swap: long entry=20d-high/exit=10d-low, short the mirror)."""
     rows = bts.read_sessions(TURTLE_TOKEN)
-    st = TurtleState(n=TURTLE_N, m=TURTLE_M, atr_len=TURTLE_ATR_LEN,
-                     atr_mult=TURTLE_ATR_MULT)
-    for _ss, o, h, l, c in rows:
-        st.on_session(h, l, c)
-    return st, rows
+    out = {}
+    for side in ('long', 'short'):
+        st = TurtleState(n=TURTLE_N, m=TURTLE_M, atr_len=TURTLE_ATR_LEN,
+                         atr_mult=TURTLE_ATR_MULT, side=side)
+        for _ss, o, h, l, c in rows:
+            st.on_session(h, l, c)
+        out[side] = st
+    return out, rows
 
 
 def sync_sessions(rows):
@@ -115,28 +121,29 @@ def brain(args, timeout=120):
     return r.returncode, out
 
 
-def open_trade(price, stop, target):
-    """Market long via the regular brain add path (kill switch / vacation /
+def open_trade(price, stop, target, side='long'):
+    """Market entry via the regular brain add path (kill switch / vacation /
     dup / blacklist / validate_levels all gate — NOT --manual)."""
+    signal = TURTLE_SIGNAL if side == 'long' else TURTLE_SIGNAL_SHORT
     if DRY:
-        log(f'turtle_trader DRY: would LONG {TURTLE_TOKEN} @ {price:.6g} '
+        log(f'turtle_trader DRY: would {side.upper()} {TURTLE_TOKEN} @ {price:.6g} '
             f'SL {stop:.6g} TP {target:.6g}')
         return True, 'dry'
     rc, out = brain([
-        'trade', 'add', TURTLE_TOKEN, 'long', f'{TURTLE_SIZE_USDT:.2f}',
-        f'{price:.8g}', '--real', '--signal', TURTLE_SIGNAL,
+        'trade', 'add', TURTLE_TOKEN, side, f'{TURTLE_SIZE_USDT:.2f}',
+        f'{price:.8g}', '--real', '--signal', signal,
         '--strategy', 'turtle', '--confidence', str(TURTLE_CONFIDENCE),
         '--leverage', str(TURTLE_LEVERAGE),
         '--sl', f'{stop:.8g}', '--target', f'{target:.8g}',
     ])
     ok = rc == 0 and '✓ Added trade' in out
     if not ok:
-        log(f'turtle_trader: ENTRY REJECTED rc={rc}: {out.strip()[-400:]}',
+        log(f'turtle_trader: ENTRY REJECTED ({side}) rc={rc}: {out.strip()[-400:]}',
             'WARN')
         return False, out
     m = re.search(r'trade #(\d+)', out)
     tid = m.group(1) if m else None
-    log(f'turtle_trader: ✅ ENTRY {TURTLE_TOKEN} long {TURTLE_SIZE_USDT} @ '
+    log(f'turtle_trader: ✅ ENTRY {side.upper()} {TURTLE_TOKEN} {TURTLE_SIZE_USDT} @ '
         f'{price:.6g}  SL {stop:.6g} (2xATR floor)  TP {target:.6g} '
         f'(backstop)  trade #{tid}')
     if tid:
@@ -197,7 +204,7 @@ def open_turtle_trades():
                                 password=BRAIN_PASSWORD, connect_timeout=5)
         cur = conn.cursor()
         cur.execute(
-            "SELECT id, entry_price, stop_loss, open_time FROM trades "
+            "SELECT id, entry_price, stop_loss, open_time, direction FROM trades "
             "WHERE status='open' AND paper IS FALSE AND token=%s "
             "AND signal LIKE %s "
             "ORDER BY id DESC",
@@ -205,8 +212,12 @@ def open_turtle_trades():
         rows = cur.fetchall()
         cur.close()
         conn.close()
+        # signal LIKE '%turtle-sol%' matches BOTH tags ('turtle-sol',
+        # 'turtle-sol-short') — one position at a time across directions:
+        # HL is a netted book, long+short rows would flip the real position.
         return [{'id': int(r[0]), 'entry': float(r[1]),
-                 'stop': float(r[2] or 0)} for r in rows]
+                 'stop': float(r[2] or 0), 'direction': str(r[4] or 'LONG').upper()}
+                for r in rows]
     except Exception as e:
         log(f'turtle_trader: PG read failed: {e}', 'ERROR')
         return False
@@ -218,7 +229,7 @@ def cycle():
         return
     sync_rows = bts.read_sessions(TURTLE_TOKEN)
     sync_sessions(sync_rows)
-    st, rows = build_state()
+    sts, rows = build_state()
     price, src = live_price()
     if not price:
         return  # logged upstream — fail-safe: no decision without a price
@@ -238,34 +249,53 @@ def cycle():
         # refresh every cycle — the 72h state-prune would otherwise
         # re-enable mxm's tiered trail on long-held trades (review blocker1)
         bridge_dynamic_sl_off(pos['id'])
-        # ── EXIT: active line = max(fixed stop, M-day low).
+        # ── EXIT: active line = tighter of fixed stop and M-day extreme.
         # Runs even when warmup/bands are unavailable (fresh host, wiped
         # session_bars): falls back to the PG fixed 2ATR stop so exit
         # authority is never silently lost (review MED).
-        active = max(pos['stop'], st.exit_level) if st.exit_level else pos['stop']
-        if price < active:
-            why = (f'turtle: exit line {active:.6g} hit (fixed stop '
-                   f'{pos["stop"]:.6g} / {TURTLE_M}d low {st.exit_level})')
+        is_long = pos['direction'] != 'SHORT'
+        st = sts['long'] if is_long else sts['short']
+        if st.exit_level is None:
+            active = pos['stop']
+        elif is_long:
+            active = max(pos['stop'], st.exit_level)
+        else:
+            active = min(pos['stop'], st.exit_level)
+        hit = (price < active) if is_long else (price > active)
+        if hit:
+            side = 'long' if is_long else 'short'
+            why = (f'turtle {side}: exit line {active:.6g} hit (fixed stop '
+                   f'{pos["stop"]:.6g} / {TURTLE_M}d '
+                   f'{"low" if is_long else "high"} {st.exit_level})')
             close_trade(pos['id'], price, why)
         else:
             lvl = st.entry_level
-            log(f'turtle_trader [{now}]: HOLD #{pos["id"]} entry {pos["entry"]:.6g} '
-                f'price {price:.6g} exit-line {active:.6g} '
-                + (f'({"IN" if price > lvl else "under"} breakout {lvl:.6g})'
-                   if lvl else '(bands warming up)'))
+            log(f'turtle_trader [{now}]: HOLD {pos["direction"]} #{pos["id"]} '
+                f'entry {pos["entry"]:.6g} price {price:.6g} '
+                f'exit-line {active:.6g} '
+                + (f'({"IN" if (price > lvl) == is_long else "under"} '
+                   f'breakout {lvl:.6g})' if lvl else '(bands warming up)'))
         return
 
-    # ── FLAT: entry path (warmup-gated) ────────────────────────────────────
-    if len(rows) < TURTLE_N + 2 or not st.ready:
+    # ── FLAT: entry path both directions (warmup-gated) ──────────────────
+    if len(rows) < TURTLE_N + 2 or not (sts['long'].ready and sts['short'].ready):
         log(f'turtle_trader [{now}]: warmup {len(rows)}/{TURTLE_N + 2} sessions '
-            f'(entry={st.entry_level} exit={st.exit_level} atr={st.atr})')
+            f'(long entry={sts["long"].entry_level} '
+            f'short entry={sts["short"].entry_level} atr={sts["long"].atr})')
         return
-    if price > st.entry_level:
-        stop = st.live_entry_stop(price)          # max(level, fill) - 2*ATR
-        target = price + TURTLE_TARGET_ATR_MULT * st.atr
-        log(f'turtle_trader [{now}]: BREAKOUT {TURTLE_TOKEN} {price:.6g} > '
-            f'{st.entry_level:.6g} (ATR {st.atr:.4g}, src {src})')
-        open_trade(price, stop, target)
+    stl, stsht = sts['long'], sts['short']
+    if price > stl.entry_level:
+        stop = stl.live_entry_stop(price)          # max(level, fill) - 2*ATR
+        target = price + TURTLE_TARGET_ATR_MULT * stl.atr
+        log(f'turtle_trader [{now}]: BREAKOUT-LONG {TURTLE_TOKEN} {price:.6g} > '
+            f'{stl.entry_level:.6g} (ATR {stl.atr:.4g}, src {src})')
+        open_trade(price, stop, target, side='long')
+    elif price < stsht.entry_level:
+        stop = stsht.live_entry_stop(price)        # min(level, fill) + 2*ATR
+        target = price - TURTLE_TARGET_ATR_MULT * stsht.atr
+        log(f'turtle_trader [{now}]: BREAKOUT-SHORT {TURTLE_TOKEN} {price:.6g} < '
+            f'{stsht.entry_level:.6g} (ATR {stsht.atr:.4g}, src {src})')
+        open_trade(price, stop, target, side='short')
 
 
 if __name__ == '__main__':

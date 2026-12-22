@@ -31,13 +31,14 @@ from hermes_constants import SHORT_BLACKLIST, LONG_BLACKLIST
 # same gates, qualified-trader filter upstream (75% WR / $10k PnL).
 GIANT_NS = ('jup_yolo', 'hl_copy')
 
-# T ruling 2026-12-22 (Option D pattern, LONG side): the Turtle system's
-# SOL long is explicitly CEO-ordered live ("run it solely on SOL, we want
-# it live") while SOL stays in LONG_BLACKLIST for the existing signal
-# fleet — that entry's evidence is ALL-signals stats (30d/90d net-negative),
-# never Turtle's. Plain string (NOT a 1-tuple — ('turtle-') is a str and
-# would iterate characters): matches anywhere in the source string, so
-# only trades carrying the turtle tag can ever qualify.
+# T ruling 2026-12-22 (Option D pattern): the Turtle system's SOL trades
+# are explicitly CEO-ordered live — LONG ("run it solely on SOL, we want
+# it live") and SHORT ("make sure the short version is running too", 2026-
+# 12-21 20:34) — while SOL stays blacklisted for the existing signal
+# fleet in BOTH directions; that evidence is ALL-signals stats (30d/90d
+# net-negative), never Turtle's. Plain string (NOT a 1-tuple — ('turtle-')
+# is a str and would iterate characters): matches anywhere in the source
+# string, so only trades carrying the turtle tag can ever qualify.
 TURTLE_NS = 'turtle-'
 
 
@@ -66,7 +67,10 @@ def is_directional_blocked(token, direction, source=None) -> bool:
     src = str(source or '')
     if dire == 'SHORT':
         if tok in SHORT_BLACKLIST:
-            return not is_giant_source(src)
+            # T ruling 2026-12-22: turtle shorts are CEO-ordered live too
+            # ("make sure the short version is running too"); giants keep
+            # their standing exemption.
+            return not (is_giant_source(src) or TURTLE_NS in src)
     elif dire == 'LONG':
         if tok in LONG_BLACKLIST:
             # T ruling 2026-12-22: turtle trades are CEO-ordered live on

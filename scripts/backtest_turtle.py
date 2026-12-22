@@ -45,8 +45,8 @@ def build_sessions(token):
     return out
 
 
-def run(token='SOL', n=20, m=10, atr_len=20, mult=2.0):
-    st = TurtleState(n=n, m=m, atr_len=atr_len, atr_mult=mult)
+def run(token='SOL', n=20, m=10, atr_len=20, mult=2.0, side='long'):
+    st = TurtleState(n=n, m=m, atr_len=atr_len, atr_mult=mult, side=side)
     sessions = build_sessions(token)
     trades = []          # {'entry_px','exit_px','entry_ts','exit_ts','ret','year'}
     pending = None       # open trade
@@ -65,7 +65,10 @@ def run(token='SOL', n=20, m=10, atr_len=20, mult=2.0):
                 if kind == 'ENTRY':
                     pending = {'entry_px': px, 'entry_ts': ts}
                 elif kind == 'EXIT' and pending is not None:
-                    ret = (px - pending['entry_px']) / pending['entry_px'] - COST
+                    gross = ((px - pending['entry_px']) / pending['entry_px']
+                             if side == 'long' else
+                             (pending['entry_px'] - px) / pending['entry_px'])
+                    ret = gross - COST
                     year = datetime.fromtimestamp(
                         pending['entry_ts'], timezone.utc).year
                     trades.append({**pending, 'exit_px': px, 'exit_ts': ts,
@@ -76,7 +79,10 @@ def run(token='SOL', n=20, m=10, atr_len=20, mult=2.0):
 
     # mark-to-market any open trade at the last close
     if pending is not None and prev is not None:
-        ret = (prev['close'] - pending['entry_px']) / pending['entry_px'] - COST
+        gross = ((prev['close'] - pending['entry_px']) / pending['entry_px']
+                 if side == 'long' else
+                 (pending['entry_px'] - prev['close']) / pending['entry_px'])
+        ret = gross - COST
         trades.append({**pending, 'exit_px': prev['close'],
                        'exit_ts': prev['session_start'], 'ret': ret,
                        'year': datetime.fromtimestamp(
@@ -98,7 +104,7 @@ def run(token='SOL', n=20, m=10, atr_len=20, mult=2.0):
         peak = max(peak, equity)
         max_dd = max(max_dd, peak - equity)
 
-    print(f'=== Turtle backtest  {token}  N={n} M={m} ATR={atr_len}x{mult} '
+    print(f'=== Turtle backtest  {token} {side.upper()}  N={n} M={m} ATR={atr_len}x{mult} '
           f'(1h bars, cost {COST*100:.3f}% RT) ===')
     span = (datetime.fromtimestamp(sessions[0][0]['session_start'], timezone.utc),
             datetime.fromtimestamp(sessions[-1][0]['session_start'], timezone.utc))
@@ -131,5 +137,6 @@ if __name__ == '__main__':
     ap.add_argument('--m', type=int, default=10)
     ap.add_argument('--atr-len', type=int, default=20)
     ap.add_argument('--mult', type=float, default=2.0)
+    ap.add_argument('--side', choices=['long', 'short'], default='long')
     a = ap.parse_args()
-    run(a.token, a.n, a.m, a.atr_len, a.mult)
+    run(a.token, a.n, a.m, a.atr_len, a.mult, a.side)

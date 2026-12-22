@@ -6,15 +6,24 @@ day-trading schedule removed per CEO directive 2026-12-21 — "crypto doesn't
 sleep, shouldn't skip any sessions". Trading 24/7, no 16:30 close, no
 weekend flat, no re-entry windows.
 
-Rules (defaults from the source):
-  - Session day = 17:00 New York -> 17:00 New York; weekend sessions count.
+LONG (the source, verbatim):
   - Entry: breakout above highest high of last N COMPLETED sessions.
-  - Stop: fixed  max(entryLevel, fill) - atr_mult * ATR(Wilder, atrLen days).
+  - Stop:  fixed  max(entryLevel, fill) - atr_mult * ATR(Wilder, atrLen days).
   - Exit:  low < max(fixed stop, lowest low of last M sessions).
+SHORT (mirror twin, CEO 2026-12-21 "make sure the short version is running
+too" — the standard Donchian breakdown side):
+  - Entry: breakdown below lowest low of last N sessions.
+  - Stop:  fixed  min(entryLevel, fill) + atr_mult * ATR.
+  - Exit:  high > min(fixed stop, highest high of last M sessions).
+
+Shared rules:
+  - Session day = 17:00 New York -> next 17:00 NY; weekend sessions count.
   - Warmup: no events until entryLevel AND exitLevel AND atr are all set
     (= max(N, M, atrLen) completed sessions + the skipped first partial).
   - First fed session is discarded (partial data start) and never seeds
     prevClose: first retained session's TR = H - L only.
+  - ATR is side-identical (true-range based); only the bands swap:
+    LONG entry=highs(N)/exit=lows(M), SHORT entry=lows(N)/exit=highs(M).
 
 Single source of truth for backtest AND live trading.
 Self-check: python3 turtle_core.py
@@ -31,30 +40,39 @@ def is_turtle_signal(signal) -> bool:
 
 
 class TurtleState:
-    def __init__(self, n=20, m=10, atr_len=20, atr_mult=2.0):
+    def __init__(self, n=20, m=10, atr_len=20, atr_mult=2.0, side='long'):
+        if side not in ('long', 'short'):
+            raise ValueError(f'bad side {side!r}')
+        self.side = side
         self.n = n
         self.m = m
         self.atr_len = atr_len
         self.atr_mult = atr_mult
-        self.highs = deque(maxlen=n)   # last N completed session highs
-        self.lows = deque(maxlen=m)    # last M completed session lows
+        # band deques sized by ROLE (entry band always n, exit band always m);
+        # the raw session high/low goes to the deque the side reads from
+        self.highs = deque(maxlen=(n if side == 'long' else m))
+        self.lows = deque(maxlen=(m if side == 'long' else n))
         self.atr = None
         self._atr_seed = 0.0
         self._atr_count = 0
         self.prev_close = None
         self.skip_first = True
-        self.long = False
-        self.stop = None               # fixed stop while long
+        self.held = False
+        self.stop = None               # fixed stop while held
         self.last_entry_price = None
 
     # ── levels ──────────────────────────────────────────────────────────
     @property
     def entry_level(self):
-        return max(self.highs) if len(self.highs) == self.n else None
+        if self.side == 'long':
+            return max(self.highs) if len(self.highs) == self.n else None
+        return min(self.lows) if len(self.lows) == self.n else None
 
     @property
     def exit_level(self):
-        return min(self.lows) if len(self.lows) == self.m else None
+        if self.side == 'long':
+            return min(self.lows) if len(self.lows) == self.m else None
+        return max(self.highs) if len(self.highs) == self.m else None
 
     @property
     def ready(self):
@@ -65,12 +83,16 @@ class TurtleState:
 
     @property
     def active_exit(self):
-        """Exit line while long: higher of fixed stop and 10-day low.
-        None when flat (nothing to trail)."""
-        if not self.long or self.stop is None:
+        """Exit line while held: the TIGHTER of the fixed stop and the
+        M-day extreme (long = higher of stop/10d-low, short = lower of
+        stop/10d-high). None when flat."""
+        if not self.held or self.stop is None:
             return None
         el = self.exit_level
-        return max(self.stop, el) if el is not None else self.stop
+        if el is None:
+            return self.stop
+        return max(self.stop, el) if self.side == 'long' \
+            else min(self.stop, el)
 
     # ── completed session feed (chronological) ──────────────────────────
     def on_session(self, high, low, close):
@@ -98,26 +120,45 @@ class TurtleState:
     def on_bar(self, open_, high, low):
         """Process one confirmed intrabar. Returns list of events:
         ('ENTRY', fill_price) and/or ('EXIT', fill_price).
-        Position mode: entries only via breakout; exit = higher of the
-        fixed stop and the M-day low; breakout bar checks its own low."""
+        Long fill = max(entryLevel, open); short fill = min(entryLevel,
+        open). Exit fill closes at the exit line, gap-crosses fill at the
+        open (Pine: min(open, line) / max(open, line))."""
         events = []
         if not self.ready:
             return events
-        was_long = self.long
-        breakout = (not was_long) and high > self.entry_level
+        was_held = self.held
+        if self.side == 'long':
+            breakout = (not was_held) and high > self.entry_level
+        else:
+            breakout = (not was_held) and low < self.entry_level
         exit_event = False
         if breakout:
-            self.stop = max(self.entry_level, open_) - self.atr_mult * self.atr
-            self.long = True
-            self.last_entry_price = max(self.entry_level, open_)
-            events.append(('ENTRY', self.last_entry_price))
-            exit_event = low < self.stop        # same-bar stop-out
-        elif was_long:
-            exit_event = low < max(self.stop, self.exit_level)
+            if self.side == 'long':
+                self.stop = max(self.entry_level, open_) \
+                    - self.atr_mult * self.atr
+                fill = max(self.entry_level, open_)
+                exit_event = low < self.stop        # same-bar stop-out
+            else:
+                self.stop = min(self.entry_level, open_) \
+                    + self.atr_mult * self.atr
+                fill = min(self.entry_level, open_)
+                exit_event = high > self.stop       # same-bar stop-out
+            self.held = True
+            self.last_entry_price = fill
+            events.append(('ENTRY', fill))
+        elif was_held:
+            if self.side == 'long':
+                exit_event = low < max(self.stop, self.exit_level)
+            else:
+                exit_event = high > min(self.stop, self.exit_level)
         if exit_event:
-            fill = (min(open_, max(self.stop, self.exit_level))
-                    if was_long else self.stop)
-            self.long = False
+            if not was_held:
+                fill = self.stop                    # same-bar stop-out
+            elif self.side == 'long':
+                fill = min(open_, max(self.stop, self.exit_level))
+            else:
+                fill = max(open_, min(self.stop, self.exit_level))
+            self.held = False
             self.stop = None
             self.last_entry_price = None
             events.append(('EXIT', fill))
@@ -125,24 +166,30 @@ class TurtleState:
 
     # ── live helpers (poll-based, no bar stream) ────────────────────────
     def live_entry_stop(self, price):
-        """Fixed stop for a live entry at `price` (max(level, fill) - k*ATR)."""
+        """Fixed stop for a live entry at `price`."""
         if not self.ready:
             return None
-        return max(self.entry_level, price) - self.atr_mult * self.atr
+        if self.side == 'long':
+            return max(self.entry_level, price) - self.atr_mult * self.atr
+        return min(self.entry_level, price) + self.atr_mult * self.atr
 
     def live_should_exit(self, price):
-        """True when a live LONG must exit at `price` (Pine exit rule:
-        strict <, matching on_bar's `low < line`)."""
-        if not self.long:
+        """True when a live held position must exit at `price` (strict
+        comparison, matching on_bar: long `low < line`, short `high > line`)."""
+        if not self.held:
             return False
         el = self.exit_level
-        line = max(self.stop, el) if el is not None else self.stop
-        return price < line
+        if self.side == 'long':
+            line = max(self.stop, el) if el is not None else self.stop
+            return price < line
+        line = min(self.stop, el) if el is not None else self.stop
+        return price > line
 
 
 def demo():
     """Assert-based self-check: warmup, entry, same-bar stop, trail exit,
-    skip-first, ATR seeding. Synthetic sessions with known answers."""
+    skip-first, ATR seeding — BOTH sides. Synthetic known-answer series."""
+    # ── LONG ──
     s = TurtleState(n=3, m=2, atr_len=3, atr_mult=2.0)
 
     # 1st session discarded (partial start)
@@ -151,7 +198,7 @@ def demo():
 
     # Sessions 2,3,4: highs 110,120,130 lows 95,100,105 closes 108,118,128
     # TRs (no prev_close on first retained): 15, max(20,|120-108|,|100-108|)=20,
-    # max(25,|130-118|,|105-118|)=25 -> seed=60/3=20 after 3rd
+    # max(25,|130-118|,|105-128|)=25 -> seed=60/3=20 after 3rd
     assert s.on_session(110, 95, 108) is True
     assert s.atr is None            # warmup: needs 3 retained sessions
     s.on_session(120, 100, 118)
@@ -161,13 +208,13 @@ def demo():
 
     # entry_level = max(110,120,130) = 130; exit_level = min(95,100) = 100
     assert s.entry_level == 130 and s.exit_level == 100
-    assert s.ready and s.long is False
+    assert s.ready and s.held is False
 
     # Breakout bar: open 131, high 135, low 129
     # stop = max(130,131) - 2*20 = 91 ; low 129 > 91 -> stays long
     ev = s.on_bar(131, 135, 129)
     assert ev == [('ENTRY', 131)], ev
-    assert s.long and s.stop == 91
+    assert s.held and s.stop == 91
     # active exit = max(91, 100) = 100
     assert s.active_exit == 100
 
@@ -178,11 +225,11 @@ def demo():
     # fill = min(132, 100) = 100
     ev = s.on_bar(132, 133, 99)
     assert ev == [('EXIT', 100)], ev
-    assert s.long is False and s.stop is None
+    assert s.held is False and s.stop is None
 
     # Same-bar stop-out: breakout then low < stop within one bar
     s.on_session(140, 110, 135)   # highs now 120,130,140 -> entry 140
-    # lows: 100,105 -> wait m=2: lows deque = last2 of [95,100,105,110] = 105,110
+    # lows m=2: last2 of [95,100,105,110] = 105,110
     assert s.entry_level == 140 and s.exit_level == 105, (s.entry_level, s.exit_level)
     # ATR now Wilder: (20*2 + tr)/3, tr = max(30, |140-128|, |105-128|)=30 -> 70/3
     assert abs(s.atr - 70 / 3) < 1e-9, s.atr
@@ -190,16 +237,68 @@ def demo():
     ev = s.on_bar(141, 145, 94.0)   # low 94.0 <= 94.33 -> instant stop
     assert ev[0][0] == 'ENTRY' and ev[1][0] == 'EXIT', ev
     assert abs(ev[1][1] - (141 - 2 * 70 / 3)) < 1e-9
-    assert s.long is False
+    assert s.held is False
 
     # live helpers
-    s.long = True
+    s.held = True
     s.stop = 94.33
     assert s.live_should_exit(94.3) is True
     assert s.live_should_exit(150.0) is False
     assert is_turtle_signal('turtle-sol') is True
     assert is_turtle_signal('ai-trader-auto') is False
-    print("turtle_core demo: all asserts passed")
+
+    # ── SHORT (mirror) ──
+    t = TurtleState(n=3, m=2, atr_len=3, atr_mult=2.0, side='short')
+    assert t.on_session(100, 90, 95) is False          # skip first
+    t.on_session(110, 95, 108)                          # lows: 95
+    t.on_session(120, 100, 118)                         # lows: 95,100
+    t.on_session(130, 105, 128)                         # lows: 100,105 (m=2)
+    assert t.atr == 20.0                                # ATR identical
+    # SHORT entry band = min of last n=3 lows = min(95,100,105) = 95
+    # SHORT exit band  = max of last m=2 highs = max(120,130) = 130
+    assert t.entry_level == 95 and t.exit_level == 130, (t.entry_level, t.exit_level)
+    assert t.ready and t.held is False
+
+    # Breakdown bar: open 94, low 90, high 96
+    # stop = min(95,94) + 2*20 = 134 ; high 96 <= 134 -> stays short
+    ev = t.on_bar(94, 96, 90)
+    assert ev == [('ENTRY', 94)], ev
+    assert t.held and t.stop == 134
+    assert t.active_exit == 130                        # min(134, 130)
+
+    # Quiet bar
+    assert t.on_bar(93, 95, 92) == []
+
+    # Cover bar: open 94, high 131 > min(134, exit_level=130) = 130
+    # fill = max(94, 130) = 130
+    ev = t.on_bar(94, 131, 93)
+    assert ev == [('EXIT', 130)], ev
+    assert t.held is False and t.stop is None
+
+    # Same-bar stop-out on the breakdown bar
+    t.on_session(120, 85, 90)      # lows now 100,105,85 -> entry = 85
+    assert t.entry_level == 85, t.entry_level
+    # highs m=2: [130, 120]... wait highs deque maxlen=m=2: after
+    # sessions highs were 110,120,130 -> last2 = 120,130; +120 -> 130,120
+    assert t.exit_level == 130, t.exit_level
+    # ATR: Wilder (20*2 + tr)/3, tr = max(120-85, |120-128|, |85-128|) = 43
+    # -> (40+43)/3 = 83/3
+    assert abs(t.atr - 83 / 3) < 1e-9, t.atr
+    # entry open 84: stop = min(85,84) + 2*(83/3) = 84 + 55.33 = 139.33
+    # high 140 > 139.33 -> instant stop at stop
+    ev = t.on_bar(84, 140, 83)
+    assert ev[0][0] == 'ENTRY' and ev[1][0] == 'EXIT', ev
+    assert abs(ev[0][1] - 84) < 1e-9
+    assert abs(ev[1][1] - (84 + 2 * 83 / 3)) < 1e-9
+    assert t.held is False
+
+    # live helpers (short)
+    t.held = True
+    t.stop = 139.33
+    assert t.live_should_exit(140.0) is True
+    assert t.live_should_exit(120.0) is False
+    assert t.live_entry_stop(84) is not None
+    print("turtle_core demo: all asserts passed (long + short)")
 
 
 if __name__ == '__main__':
