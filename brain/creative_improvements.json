@@ -15009,5 +15009,32 @@
     "category": "escalation",
     "status": "pre-registered",
     "risk": "n/a"
+  },
+  {
+    "date": "2026-12-22T16:49:37Z",
+    "idea": "jup TAT@90m counterfactual: net +$0.16/14d (save +$0.39 on 6 unarmed atr_sl losers hold>90m vs wrong-kill 4 armed winners -$0.23) — SHADOW CONTINUES, not promote",
+    "rationale": "jup unarmed atr_sl 13T -1.47/14d is the signal bleed; JUP_TRAIL_ARM_TIMEOUT_SHADOW already live at 90m. Counterfactual on candles: positive net but ~40% wrong-kill rate (4/10 of hold>90m cohort) matches the pump-chain TAT reject lesson (fk 36.8%). Decision belongs to unc-fam TAT 12-26 slot with this evidence attached.",
+    "expected_impact": "if fk falls below bar at 12-26 read: promote jup TAT enforce; else keep shadow",
+    "category": "exit engine",
+    "status": "measured-monitor",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-22T16:49:37Z",
+    "idea": "Arm-KPI direction split (SHIPPED) — LONG reach 50.0% vs SHORT 65.7% (14d): arm gap is a LONG-entry problem, not SHORT",
+    "rationale": "Aggregate arm KPI 53.1% vs BE 65.4% was side-blind. Data: SHORT mfe-reach is AT break-even; LONG n=142 at 50% drags the book. Low-reach LONG cohorts: warrior-sr-confirm+ 22% (killed), bb-squeeze+ 47%, jup LONG 52% (n=31).",
+    "expected_impact": "steer detail names the side; arm/stall work can target LONG entries",
+    "category": "monitoring",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-22T16:49:37Z",
+    "idea": "jup LONG HIGH cell 30d 26T -$0.81 (7d/14d/30d all negative) — candidate for shadow gate counterfactual, NOT live block",
+    "rationale": "Consistent bleed across all windows; would-block saves +0.81/30d but kills 13 winners too (50% WR cell). Kill-screen needs WR<50 (exactly 50.0). Entry-side regime gates measured-rejected #413 — ship only as shadow counterfactual if ever.",
+    "expected_impact": "monitor; escalate to shadow-gate only if bleed continues past 12-28 kill-vacuum read",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "medium"
   }
 ]

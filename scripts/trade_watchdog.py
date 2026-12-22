@@ -68,6 +68,9 @@ STEER_NEVER_ARMED_SHARE = 0.60     # majority of losses below arm = chop cohort
 # brain_auditor #416 (idea from #414, never shipped): equity-floor breach steer.
 # Monitoring only — keep/pause/kill-switch is T's decision, never auto-exec.
 STEER_EQUITY_FLOOR_USD = 10.0      # goal-metric floor; breach = CEO escalation
+# brain_auditor #417: direction split in arm-KPI detail — only shown when the
+# LONG/SHORT mfe-reach gap is at least this wide (avoids noise on thin books).
+STEER_ARM_DIR_SPREAD_PP = 10.0
 
 # Mode: "recommend" or "autopilot"
 # Auto-switches after DEPLOY_TIME + AUTOPILOT_DELAY_HOURS
@@ -666,6 +669,26 @@ def collect_arm_kpi(days=14):
             return None  # no cohort split or stalls not bleeding — nothing to say
         breakeven = abs(avg_s) / (abs(avg_s) + avg_r)
         actual = n_r / total
+        # #417 direction split — which side drives the reach gap
+        by_dir = {}
+        try:
+            cur.execute("""
+                SELECT direction,
+                       COUNT(*) FILTER (WHERE mfe_pct >= %s),
+                       COUNT(*) FILTER (WHERE mfe_pct IS NOT NULL),
+                       ROUND(100.0 * COUNT(*) FILTER (WHERE mfe_pct >= %s)
+                             / NULLIF(COUNT(*) FILTER (WHERE mfe_pct IS NOT NULL), 0), 1)
+                FROM trades
+                WHERE status = 'closed'
+                  AND close_time > NOW() - make_interval(days => %s)
+                GROUP BY direction
+            """, (STEER_ARMED_MFE_PCT, STEER_ARMED_MFE_PCT, days))
+            for d, dr, dn, dp in cur.fetchall():
+                if dn and int(dn) > 0:
+                    by_dir[d] = {"reached": int(dr or 0), "n": int(dn),
+                                 "reach_pct": float(dp or 0)}
+        except Exception:
+            by_dir = {}  # split is display-only; never fail the KPI
         kpi = {
             "days": days,
             "n_reached": n_r,
@@ -680,6 +703,7 @@ def collect_arm_kpi(days=14):
             "actual_raw": actual,
             "breakeven_raw": breakeven,
             "gap_pp": round((actual - breakeven) * 100, 1),
+            "by_direction": by_dir,
         }
         log(f"Arm KPI {days}d: reached {n_r} ({kpi['actual_pct']}%) vs "
             f"breakeven {kpi['breakeven_pct']}% (gap {kpi['gap_pp']:+.1f}pp, "
@@ -1402,6 +1426,15 @@ def analyze_arm_kpi(kpi):
     if n < 50 or actual is None or be is None or actual >= be:
         return []
     band = f"{STEER_ARMED_MFE_PCT:g}%"
+    # #417: name which side drives the reach gap when the split is wide enough
+    dir_note = ""
+    bd = kpi.get("by_direction") or {}
+    if "LONG" in bd and "SHORT" in bd:
+        lp, sp = bd["LONG"].get("reach_pct"), bd["SHORT"].get("reach_pct")
+        if lp is not None and sp is not None and abs(lp - sp) >= STEER_ARM_DIR_SPREAD_PP:
+            hi, lo = ("LONG", "SHORT") if lp >= sp else ("SHORT", "LONG")
+            dir_note = (f" Split: {hi} reach {max(lp, sp):.1f}% vs "
+                        f"{lo} {min(lp, sp):.1f}% — the {lo} side drives the gap.")
     return [{
         "severity": "warning",
         "category": "health",
@@ -1415,7 +1448,8 @@ def analyze_arm_kpi(kpi):
                    f"economics the book needs "
                    f"{kpi.get('breakeven_pct', be*100):.1f}% of trades to reach "
                    f"momentum; actual {kpi.get('actual_pct', actual*100):.1f}% "
-                   f"(gap {kpi.get('gap_pp', (actual-be)*100):+.1f}pp). "
+                   f"(gap {kpi.get('gap_pp', (actual-be)*100):+.1f}pp)."
+                   f"{dir_note} "
                    f"Trail-or-nothing: the lever is the arm/stall stack — "
                    f"entry-side filters measured-rejected (#412-414), signal "
                    f"kills re-route bleed (kill-vacuum 2/3)."),
@@ -4018,7 +4052,20 @@ def _selfcheck_arm_kpi():
     k4 = {key: val for key, val in k.items()
           if key not in ("actual_raw", "breakeven_raw")}
     assert len(analyze_arm_kpi(k4)) == 1, k4
-    print("SELFCHECK PASS: arm-kpi 5 fixtures (0-d)")
+    # (e) #417 direction split — wide spread appears in detail; narrow does not
+    k5 = dict(k, by_direction={
+        "LONG": {"reached": 71, "n": 142, "reach_pct": 50.0},
+        "SHORT": {"reached": 23, "n": 39, "reach_pct": 65.7},
+    })
+    st5 = analyze_arm_kpi(k5)
+    assert len(st5) == 1 and "LONG side drives the gap" in st5[0]["detail"], st5
+    k6 = dict(k, by_direction={
+        "LONG": {"reached": 71, "n": 142, "reach_pct": 55.0},
+        "SHORT": {"reached": 23, "n": 39, "reach_pct": 60.0},
+    })
+    st6 = analyze_arm_kpi(k6)
+    assert len(st6) == 1 and "Split:" not in st6[0]["detail"], st6
+    print("SELFCHECK PASS: arm-kpi 6 fixtures (0-e)")
 
 
 def _selfcheck_equity_floor():

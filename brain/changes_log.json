@@ -6718,5 +6718,16 @@
     "after": "steer-006 live 00:47:34Z: Equity $7.63 below $10 floor (health 4/10), size-reduce 0.25x INERT, T decision pending",
     "rationale": "floor breach is the top open CEO item and was invisible in the steer feed; monitoring only, zero trade-path behavior",
     "impact": "every watchdog consumer sees the breach + what is not braking; selfcheck PASS 7 suites; bug_hunter SHIP-WITH-FIXES -> both must-fixes landed (size_reduce=True/mult-missing brake text + float-coerce guard on f\"{mult:g}\" so a garbage file value can never kill the watchdog run), fixtures 4->6; live-verified 00:47:34Z steer-006 + post-fix direct collect/analyze path"
+  },
+  {
+    "timestamp": "2026-12-22T16:49:37Z",
+    "agent": "brain_auditor",
+    "change": "Audit #417: arm-KPI direction split — collect_arm_kpi by_direction + analyze_arm_kpi Split note (STEER_ARM_DIR_SPREAD_PP=10.0); selfcheck arm-kpi 6 fixtures",
+    "type": "config",
+    "file": "scripts/trade_watchdog.py",
+    "before": "arm KPI steer detail has aggregate only (53.1% vs 65.4%)",
+    "after": "detail adds \"Split: SHORT reach 65.7% vs LONG 50.0% — the LONG side drives the gap.\" when spread >=10pp",
+    "rationale": "Aggregate hides that SHORT mfe-reach is AT break-even (65.7%) while LONG (50.0%, n=142) drives the -12.3pp gap — PM/CEO need the side named to steer arm/stall work at the right cohort",
+    "impact": "monitoring only, zero trading behavior; selfcheck PASS 7 suites; live-verified 16:46Z; bug_hunter SHIP (0 must-fix)"
   }
 ]
