@@ -1255,11 +1255,14 @@ def mirror_open(token: str, direction: str, entry_price: float, leverage: int = 
     # and the SDK does not round. Round to the tick in the maker-favorable
     # direction — LONG DOWN / SHORT UP — so the 0.1% offset can never become
     # market-crossing (post-only rejection).
+    # re-GO (b) 2026-12-22: tick comes from the LIVE L2 book (_hl_book_tick),
+    # not the 6-szDecimals formula — the formula is too fine for HYPE/BTC/SOL/
+    # ETH and the maker-short 0/65 run (12-08..12-14) died on 'divisible by
+    # tick size' AFTER formula rounding ran.
     if order_type == "Limit" and limit_px:
         try:
             import decimal as _dec_mod
-            _pdec = _hl_price_decimals(token)
-            _q = Decimal(1).scaleb(-_pdec)          # one tick
+            _q = _hl_book_tick(token)               # venue tick (L2 min step)
             _d = Decimal(str(limit_px))
             if is_buy:
                 _d = (_d / _q).to_integral_value(rounding=_dec_mod.ROUND_DOWN) * _q
@@ -1268,7 +1271,8 @@ def mirror_open(token: str, direction: str, entry_price: float, leverage: int = 
             _rounded_px = float(_d)
             if _rounded_px != float(limit_px):
                 print(f"[maker] tick-rounded {token} limit {limit_px} -> "
-                      f"{_rounded_px} ({'LONG floor' if is_buy else 'SHORT ceil'})")
+                      f"{_rounded_px} ({'LONG floor' if is_buy else 'SHORT ceil'} "
+                      f"tick={_q})")
             limit_px = _rounded_px
         except Exception as _tr_e:
             print(f"[maker] tick-round failed for {token}: {_tr_e} — using raw limit price")
@@ -1866,6 +1870,51 @@ def _hl_price_decimals(token: str) -> int:
     """
     sd = _hl_tick_decimals(token)
     return max(0, 6 - sd)
+
+
+# coin -> (tick_str, fetched_at) — L2-derived venue tick cache
+_BOOK_TICK_CACHE = {}
+
+
+def _hl_book_tick(token: str, max_age_s: int = 600):
+    """Actual venue tick for LIMIT prices: smallest step on the live L2 book.
+
+    re-GO (b) 2026-12-22 (CEO re-GO conditions after the 12-14 maker revert).
+    The documented 6-szDecimals formula (_hl_price_decimals) is TOO FINE for
+    many assets — live L2 measured 2026-12-22: HYPE formula 0.0001 vs venue
+    0.001, BTC 0.1 vs 1, SOL 0.0001 vs 0.001, ETH 0.01 vs 0.1. The maker-short
+    0/65 run (12-08..12-14) died on 'Price must be divisible by tick size'
+    AFTER formula rounding ran (paired log: tick-rounded HYPE 60.11154075 ->
+    60.1116 -> venue reject asset=159). Book levels are always on-tick, so the
+    observed min step is a multiple of the real tick — rounding to it is always
+    venue-valid (coarser rounding never crosses: LONG floors / SHORT ceils).
+    Returns Decimal. Falls back to the formula when the book is unavailable.
+    """
+    tok = (token or '').upper()
+    hit = _BOOK_TICK_CACHE.get(tok)
+    if hit and time.time() - hit[1] < max_age_s:
+        return Decimal(hit[0])
+    tick = None
+    try:
+        book = _hl_info({"type": "l2Book", "coin": tok})
+        pxs = set()
+        for side in (book or {}).get('levels', []):
+            for lvl in side:
+                try:
+                    pxs.add(Decimal(str(lvl.get('px'))))
+                except Exception:
+                    pass
+        if len(pxs) >= 2:
+            ordered = sorted(pxs)
+            steps = [b - a for a, b in zip(ordered, ordered[1:]) if b > a]
+            if steps:
+                tick = min(steps)
+    except Exception:
+        tick = None
+    if tick is None or tick <= 0:
+        tick = Decimal(1).scaleb(-_hl_price_decimals(tok))
+    _BOOK_TICK_CACHE[tok] = (str(tick), time.time())
+    return tick
 
 
 def _hl_tick_round(px: float, decimals: int) -> float:

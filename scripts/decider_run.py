@@ -3692,11 +3692,28 @@ def execute_trade(token, direction, price, confidence, source,
             _out = (result.stdout or '').strip()
             _out_tail = _out[-160:] if _out else ''
             _msg = ' | '.join(x for x in (_out_tail, _err[-120:]) if x) or f'brain.py rc={result.returncode}'
-            if is_maker_short and 'maker_' in _msg:
+            if is_maker_short and ('maker_' in _msg or 'maker_' in _out):
                 # ALO unfilled → cancelled by mirror_open (fill-or-cancel), NO DB
                 # row; run() releases the claim for a bounded retry (see the
                 # MAKER-MISS branch there). Join key: token + outcome + offset.
-                _maker_short_line(f'{token} {direction}: offset=0.05% missed — {_msg.split("|")[0][:80]}')
+                # re-GO (a) 2026-12-22: log the ACTUAL mirror_open outcome line
+                # from full stdout, not the [:80] tail fragment — the 12-08..12-14
+                # run logged 'missed — e' / 'missed — None, total_sz=None...' and
+                # told us nothing about why orders died.
+                _mk = None
+                for _ln in reversed(_out.splitlines()):
+                    if ('mirror_open FAILED' in _ln or 'maker_not_filled' in _ln
+                            or 'maker_cancel' in _ln
+                            or 'mirror_open reported success' in _ln):
+                        _mk = _ln.strip()
+                        break
+                if _mk is None:
+                    for _ln in reversed(_out.splitlines()):
+                        if 'maker_' in _ln:
+                            _mk = _ln.strip()
+                            break
+                _mk = _mk or _msg.split("|")[0][:160]
+                _maker_short_line(f'{token} {direction}: offset=0.05% missed — {_mk[-240:]}')
             return False, _msg
     except Exception as e:
         return False, str(e)[:80]

@@ -923,9 +923,23 @@ def add_trade(token: str, side_type: str, amount_usdt: float, entry_price: float
     # NOTE: get_open_hype_positions() returns a DICT keyed by coin, not a list.
     try:
         from hyperliquid_exchange import get_open_hype_positions
-        verify_positions = get_open_hype_positions()
-        # verify_positions is {"DOT": {"size": 9.5, ...}, "HYPE": {...}}
-        pos_data = verify_positions.get(hype_token.upper())
+        # re-GO (c) 2026-12-22: maker fills settle async — a single immediate
+        # read raced the fill (NXPC 12-13: ALO FILLED @44s, verify ran before the
+        # position propagated -> false 'not in positions' -> rollback -> ghost HL
+        # position; 5 guardian_orphans 12-08..12-14 all matched to maker attempts).
+        # Retry with backoff for Limit fills only — Market path stays single-read.
+        _verify_attempts = 3 if str(order_type).lower() == 'limit' else 1
+        pos_data = None
+        for _va in range(_verify_attempts):
+            verify_positions = get_open_hype_positions()
+            # verify_positions is {"DOT": {"size": 9.5, ...}, "HYPE": {...}}
+            pos_data = verify_positions.get(hype_token.upper())
+            if pos_data and float(pos_data.get('size', 0)) != 0:
+                break
+            if _va < _verify_attempts - 1:
+                print(f"[brain.py] ⏳ {hype_token} not visible on HL yet "
+                      f"(verify {_va + 1}/{_verify_attempts}) — retrying in 3s")
+                _time.sleep(3)
         if not pos_data or float(pos_data.get('size', 0)) == 0:
             print(f"[brain.py] ❌ mirror_open reported success but {hype_token} not in HL positions — rolling back")
             try:

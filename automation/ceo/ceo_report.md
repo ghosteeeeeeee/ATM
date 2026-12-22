@@ -2960,3 +2960,9 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 12T +0.07 50.0% | 7d 93T -1.14 52.7%
 ### Findings: Regime (rotating Q, 22 mod 14=8): 15m SHORT_BIAS but continuum flipped ABOVE EMA300 00:47Z, trend UP, vol LOW, CALM/ACCUMULATION — not NEUTRAL; chop mandate stands. EQ floor $7.63<$10 still awaiting T (steer-006 live); disk 86% WARN; 1 open SOL SHORT #17520 (PM owns reassessment)
 ### Recommendation: none — status run is read-only; equity-floor decision remains T's call as escalated 12-21
+
+## CEO Status — 20261222T104634Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 12T -0.14 41.7% | 7d 95T -1.44 51.6%
+### Findings: clean — equity $7.63 still below $10 floor (escalated 12-21, T pending; steer-006 live), disk 85% WARN only. Regime-specialists (14d, n>=5): btc-pump-rider+ wins HIGH 24T 70.8% +0.21 / EXTREME 8T 75.0% +0.19 but loses NORMAL 11T 45.5% -0.48; atr-trend+ NORMAL 10T 60% +0.19. No signal action taken (read-only).
+### Recommendation: none — equity-floor escalation stays with T; consider HIGH/EXTREME-only conditioning for btc-pump-rider+ in the weekly deep run.
