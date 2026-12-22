@@ -1,0 +1,10 @@
+[Unit]
+Description=Hermes Turtle API — refresh turtle.json every 15s (page polls every 15s)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /root/.hermes/scripts/turtle_api.py
+WorkingDirectory=/root/.hermes
+StandardOutput=journal
+StandardError=journal
+TimeoutStartSec=60

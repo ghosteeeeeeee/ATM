@@ -296,6 +296,12 @@ def cycle():
         log(f'turtle_trader [{now}]: BREAKOUT-SHORT {TURTLE_TOKEN} {price:.6g} < '
             f'{stsht.entry_level:.6g} (ATR {stsht.atr:.4g}, src {src})')
         open_trade(price, stop, target, side='short')
+    else:
+        # heartbeat — proves the timer is cycling (dashboard last_event,
+        # ops greppability); one line/min is house style (cut_loser logs)
+        log(f'turtle_trader [{now}]: FLAT px {price:.6g} — '
+            f'long > {stl.entry_level:.6g} / short < {stsht.entry_level:.6g} '
+            f'(src {src})')
 
 
 if __name__ == '__main__':

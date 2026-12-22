@@ -1,0 +1,10 @@
+[Unit]
+Description=Hermes Turtle API Timer — refresh turtle.json every 15s
+
+[Timer]
+OnBootSec=30sec
+OnUnitActiveSec=15sec
+Persistent=true
+
+[Install]
+WantedBy=timers.target
