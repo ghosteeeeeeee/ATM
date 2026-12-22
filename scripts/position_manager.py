@@ -3463,9 +3463,14 @@ def _apply_weather_vane_shield(positions: List[Dict]) -> int:
             # does not have — its exit is structure (2xATR floor / 10d low).
             # Same argument as the linreg-fade exemption above. Entries stay
             # portfolio-gated via the regime/vol gates regardless.
-            from turtle_core import is_turtle_signal as _wv_turtle
-            if _wv_turtle(_wv_sig):
-                continue
+            # try/except like the sibling trust_tiers import: a broken
+            # turtle_core must not take down position_manager (review MED).
+            try:
+                from turtle_core import is_turtle_signal as _wv_turtle
+                if _wv_turtle(_wv_sig):
+                    continue
+            except Exception:
+                pass  # fail-safe: old behavior (shield applies)
             if WEATHER_VANE_SHIELD_LOSING_ONLY:
                 pnl = float(pos.get('pnl_pct') or 0)
                 if pnl >= 0:

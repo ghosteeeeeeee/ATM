@@ -3502,8 +3502,18 @@ def execute_trade(token, direction, price, confidence, source,
         _dup_cur.close(); _dup_conn.close()
         if _dup_row:
             dup_id, dup_pnl = _dup_row
-            log(f'  ⛔ DUPLICATE ENTRY BLOCKED in PostgreSQL: {token} {direction} already open (#{dup_id}, pnl={float(dup_pnl or 0):.3f}%) — skipping')
-            return False, f'duplicate_entry_blocked token={token} direction={direction} existing_id={dup_id}'
+            # the CEO's directive (2026-12-21): "should add to trades if
+            # there is already one going on (in the same direction)" — a
+            # trendline break ADDS a second trade row instead of being
+            # blocked (the system has no position-level pyramiding, so the
+            # add IS a new row with the standard sizing and its own SL/TP;
+            # exposure stays bounded by MAX_OPEN_POSITIONS). Every other
+            # source keeps the original guard.
+            if 'ai-trader-trend' in (source or ''):
+                log(f'  ➕ TRENDLINE ADD: {token} {direction} already open (#{dup_id}, pnl={float(dup_pnl or 0):.3f}%) — the trendline break adds a second row (the CEO directive)')
+            else:
+                log(f'  ⛔ DUPLICATE ENTRY BLOCKED in PostgreSQL: {token} {direction} already open (#{dup_id}, pnl={float(dup_pnl or 0):.3f}%) — skipping')
+                return False, f'duplicate_entry_blocked token={token} direction={direction} existing_id={dup_id}'
         else:
             log(f'  ✔ PostgreSQL duplicate check passed: no open trade for {token} {direction}')
     except Exception as dup_err:

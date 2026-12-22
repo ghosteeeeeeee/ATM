@@ -21,8 +21,14 @@ Ownership model (verified 2026-12-21):
 
 Cadence: systemd timer hermes-turtle.timer every 1 minute.
 
-Run: python3 turtle_trader.py [--dry] [--backtest-bridge]
+Accepted coupling (documented per review 2026-12-22): brain's dup guard is
+token-wide — while any SOL trade is open (any signal), turtle entries are
+rejected AND while turtle holds, new pipeline SOL trades are rejected;
+profit_monster/cut_loser stand down on SOL too (MANAGED_TAGS token shield).
+
+Run: python3 turtle_trader.py [--dry]
 """
+import fcntl
 import json
 import os
 import re
@@ -86,7 +92,7 @@ def sync_sessions(rows):
     """Finalize any session(s) completed since the last stored one.
     Catches up after downtime — no session is ever skipped as long as
     candles_1h holds the bars (price_collector keeps ~90d).
-    bar_ts = last+1 so the already-stored last session is never re-fed."""
+    The session_start > last filter drops the already-stored last session."""
     if not rows:
         return
     last = rows[-1][0]
@@ -141,15 +147,23 @@ def open_trade(price, stop, target):
 def bridge_dynamic_sl_off(trade_id):
     """Hand SL authority to THIS loop: mxm's BE-lock/tiered trail must not
     touch turtle stops (same bridge as trade_watchdog's structure-fixed
-    pendings, trade_watchdog.py:3009)."""
+    pendings, trade_watchdog.py:3009).
+
+    Refreshed EVERY cycle while the trade is open (review blocker1): mxm's
+    _save_state prunes entries older than 72h, and a pruned bridge would
+    silently re-enable the tiered trail on a long-held trade — the normal
+    case for a 20-day Donchian system. Also self-heals a missed one-shot
+    bridge at open. Quiet when already set (ts refresh only)."""
     try:
         import manual_exit_manager as mxm
         state = mxm._load_state()
         entry = state.get(str(trade_id)) or {}
+        fresh = entry.get('dynamic_sl') is False
         entry.update({'dynamic_sl': False, 'ts': time.time()})
         state[str(trade_id)] = entry
         mxm._save_state(state)
-        log(f'turtle_trader: dynamic_sl=False bridged for trade #{trade_id}')
+        if not fresh:
+            log(f'turtle_trader: dynamic_sl=False bridged for trade #{trade_id}')
     except Exception as e:
         log(f'turtle_trader: trail-profile bridge failed: {e}', 'WARN')
 
@@ -172,7 +186,9 @@ def close_trade(trade_id, price, why):
 
 
 # ── position query (PostgreSQL, source of truth) ───────────────────────────
-def open_turtle_trade():
+def open_turtle_trades():
+    """All open REAL turtle trades, newest first. [] = flat.
+    False = DB failure (fail-safe: must NEVER read as flat — double entry)."""
     try:
         import psycopg2
         from _secrets import BRAIN_PASSWORD, BRAIN_HOST
@@ -183,18 +199,16 @@ def open_turtle_trade():
             "SELECT id, entry_price, stop_loss, open_time FROM trades "
             "WHERE status='open' AND paper IS FALSE AND token=%s "
             "AND signal LIKE %s "
-            "ORDER BY id DESC LIMIT 1",
+            "ORDER BY id DESC",
             (TURTLE_TOKEN, f'%{TURTLE_SIGNAL}%'))
-        row = cur.fetchone()
+        rows = cur.fetchall()
         cur.close()
         conn.close()
-        if not row:
-            return None
-        return {'id': int(row[0]), 'entry': float(row[1]),
-                'stop': float(row[2] or 0)}
+        return [{'id': int(r[0]), 'entry': float(r[1]),
+                 'stop': float(r[2] or 0)} for r in rows]
     except Exception as e:
         log(f'turtle_trader: PG read failed: {e}', 'ERROR')
-        return False  # fail-safe: DB failure must NOT read as "flat" (double entry)
+        return False
 
 
 # ── main cycle ─────────────────────────────────────────────────────────────
@@ -204,45 +218,64 @@ def cycle():
     sync_rows = bts.read_sessions(TURTLE_TOKEN)
     sync_sessions(sync_rows)
     st, rows = build_state()
-    if len(rows) < TURTLE_N + 2:
-        log(f'turtle_trader: warmup {len(rows)}/{TURTLE_N + 2} sessions', 'WARN')
-        return
     price, src = live_price()
     if not price:
         return  # logged upstream — fail-safe: no decision without a price
-    pos = open_turtle_trade()
-    if pos is False:
+    pos_list = open_turtle_trades()
+    if pos_list is False:
         return  # DB failure — fail-safe, no decision (never reads as flat)
     now = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')
 
-    if pos is None:
-        # ── ENTRY: breakout above the N-day high, 24/7, no session skipped ──
-        if not st.ready:
-            log(f'turtle_trader [{now}]: warmup not ready '
-                f'(entry={st.entry_level} exit={st.exit_level} atr={st.atr})')
-            return
-        if price > st.entry_level:
-            stop = st.live_entry_stop(price)          # max(level, fill) - 2*ATR
-            target = price + TURTLE_TARGET_ATR_MULT * st.atr
-            log(f'turtle_trader [{now}]: BREAKOUT {TURTLE_TOKEN} {price:.6g} > '
-                f'{st.entry_level:.6g} (ATR {st.atr:.4g}, src {src})')
-            open_trade(price, stop, target)
+    if pos_list:
+        if len(pos_list) > 1:
+            # dup race (manual run vs timer, pre-flock) — manage newest,
+            # shout about the orphan so it gets folded in
+            log(f'turtle_trader: {len(pos_list)} open turtle trades '
+                f'{[p["id"] for p in pos_list]} — managing newest only, '
+                f'FOLD IN THE OTHERS', 'ERROR')
+        pos = pos_list[0]
+        # refresh every cycle — the 72h state-prune would otherwise
+        # re-enable mxm's tiered trail on long-held trades (review blocker1)
+        bridge_dynamic_sl_off(pos['id'])
+        # ── EXIT: active line = max(fixed stop, M-day low).
+        # Runs even when warmup/bands are unavailable (fresh host, wiped
+        # session_bars): falls back to the PG fixed 2ATR stop so exit
+        # authority is never silently lost (review MED).
+        active = max(pos['stop'], st.exit_level) if st.exit_level else pos['stop']
+        if price < active:
+            why = (f'turtle: exit line {active:.6g} hit (fixed stop '
+                   f'{pos["stop"]:.6g} / {TURTLE_M}d low {st.exit_level})')
+            close_trade(pos['id'], price, why)
+        else:
+            lvl = st.entry_level
+            log(f'turtle_trader [{now}]: HOLD #{pos["id"]} entry {pos["entry"]:.6g} '
+                f'price {price:.6g} exit-line {active:.6g} '
+                + (f'({"IN" if price > lvl else "under"} breakout {lvl:.6g})'
+                   if lvl else '(bands warming up)'))
         return
 
-    # ── EXIT: active line = max(fixed stop, M-day low) ──
-    active = max(pos['stop'], st.exit_level) if st.exit_level else pos['stop']
-    if price <= active:
-        why = (f'turtle: exit line {active:.6g} hit (fixed stop '
-               f'{pos["stop"]:.6g} / {TURTLE_M}d low {st.exit_level:.6g})')
-        close_trade(pos['id'], price, why)
-    else:
-        log(f'turtle_trader [{now}]: HOLD #{pos["id"]} entry {pos["entry"]:.6g} '
-            f'price {price:.6g} exit-line {active:.6g} '
-            f'({"IN" if price > st.entry_level else "under"} breakout '
-            f'{st.entry_level:.6g})')
+    # ── FLAT: entry path (warmup-gated) ────────────────────────────────────
+    if len(rows) < TURTLE_N + 2 or not st.ready:
+        log(f'turtle_trader [{now}]: warmup {len(rows)}/{TURTLE_N + 2} sessions '
+            f'(entry={st.entry_level} exit={st.exit_level} atr={st.atr})')
+        return
+    if price > st.entry_level:
+        stop = st.live_entry_stop(price)          # max(level, fill) - 2*ATR
+        target = price + TURTLE_TARGET_ATR_MULT * st.atr
+        log(f'turtle_trader [{now}]: BREAKOUT {TURTLE_TOKEN} {price:.6g} > '
+            f'{st.entry_level:.6g} (ATR {st.atr:.4g}, src {src})')
+        open_trade(price, stop, target)
 
 
 if __name__ == '__main__':
+    # Single-flight lock (house convention): a manual run overlapping the
+    # 1-min timer could race the SELECT→brain-add window and double-add.
+    _lock = open('/tmp/hermes-turtle.lock', 'w')
+    try:
+        fcntl.flock(_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        log('turtle_trader: previous cycle still running — skip', 'WARN')
+        sys.exit(0)
     try:
         cycle()
     except Exception as e:

@@ -12,8 +12,6 @@ Overlapping period prefers candles_1h (the live house feed).
 Usage:
   python3 backfill_turtle_sessions.py             # full rebuild for SOL
   python3 backfill_turtle_sessions.py --token SOL
-  python3 backfill_turtle_sessions.py --incremental   # only sessions completed
-                                                      # since last stored one
 """
 import os
 import sqlite3
@@ -156,6 +154,9 @@ def main():
         print(f'no hourly data for {token}')
         sys.exit(1)
     sessions = aggregate_sessions(hourly, complete_only=True)
+    if not sessions:
+        print(f'{token}: no completed sessions yet')
+        sys.exit(1)
     write_sessions(token, sessions)
     # gap report: sessions missing bars (24h of1h bars, ±1 for DST hour)
     thin = [s for s in sessions if s['bars'] < 23]

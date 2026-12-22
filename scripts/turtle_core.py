@@ -131,12 +131,13 @@ class TurtleState:
         return max(self.entry_level, price) - self.atr_mult * self.atr
 
     def live_should_exit(self, price):
-        """True when a live LONG must exit at `price` (Pine exit rule)."""
+        """True when a live LONG must exit at `price` (Pine exit rule:
+        strict <, matching on_bar's `low < line`)."""
         if not self.long:
             return False
         el = self.exit_level
         line = max(self.stop, el) if el is not None else self.stop
-        return price <= line
+        return price < line
 
 
 def demo():
