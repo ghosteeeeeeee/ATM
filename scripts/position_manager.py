@@ -153,11 +153,31 @@ SERVER_NAME = "Hermes"
 _PM_HEARTBEAT_FILE = PIPELINE_HB_FILE
 MAX_POSITIONS = MAX_OPEN_POSITIONS
 
-# Shadow collectors — once-per-trade log dedup (module-level, resets on PM restart)
+# Shadow collectors — once-per-trade log dedup (module-level).
+# PERSISTED for the two jup exit-stack OOS sets (queued #230 2026-11-06, shipped
+# brain_auditor #417): per-process reset inflated [SHADOW] line counts ~222x, so
+# any OOS count built on pipeline.log needed trade_id dedup. Fail-open: corrupt
+# or missing file = empty set = re-log once (benign, old behavior).
+def _persisted_dedup(path):
+    try:
+        with open(path) as f:
+            return set(json.load(f))
+    except Exception:
+        return set()
+
+def _persist_dedup(path, state):
+    try:
+        with open(path, 'w') as f:
+            json.dump(sorted(state, key=lambda x: str(x)), f)  # key=str: trade_id may be int or str
+    except Exception:
+        pass  # best-effort — never take down the PM loop
+
+_JUP_TAT_SHADOW_FILE = '/root/.hermes/data/jup_tat_shadow_logged.json'
+_JUP_ATRSL_SHADOW_FILE = '/root/.hermes/data/jup_atrsl_shadow_logged.json'
 _bb_bounce_shadow_logged = set()
 _bb_bounce_tat_enforced = set()
-_jup_tat_shadow_logged = set()   # trade_ids logged for jup/vb- TAT shadow (dedup per process)
-_jup_atrsl_shadow_logged = set() # trade_ids logged for the ATR-SL corrected-value shadow (dedup per process)
+_jup_tat_shadow_logged = _persisted_dedup(_JUP_TAT_SHADOW_FILE)   # jup/vb- TAT would-fire trade_ids
+_jup_atrsl_shadow_logged = _persisted_dedup(_JUP_ATRSL_SHADOW_FILE) # ATR-SL corrected-value shadow trade_ids
 _mfe_cut_shadow_logged = set()
 _hml_shadow_logged = set()     # trade_ids that have logged an HML-SHADOW line
 _arm_be_shadow_logged = set()  # trade_ids that have logged an ARM-BE would-fire (dedup per process; analysis joins by trade_id)
@@ -4763,11 +4783,10 @@ def check_and_manage_positions() -> Tuple[int, int, int]:
         # write, no continue — the HARD_MAX_LOSS_PCT check below always runs).
         # The actual fix ships only after jup shadow → OOS → widen (CEO: not
         # system-wide this week — every signal's stop moves).
-        # DEDUP IS PER-PROCESS ONLY (bug_hunter 2026-11-02 comment fix — the
-        # old "once per trade" wording was wrong): position_manager is a fresh
-        # subprocess every pipeline minute, so _jup_atrsl_shadow_logged resets
-        # and this logs ONE LINE PER OPEN JUP TRADE PER MINUTE — same basis as
-        # [JUP-SHADOW-HML]. Eval must DISTINCT on trade_id; take the FIRST line
+        # DEDUP PERSISTED (bug_hunter 2026-11-02 comment fix; shipped brain_auditor
+        # #417): _jup_atrsl_shadow_logged reloads from _JUP_ATRSL_SHADOW_FILE at
+        # import and saves on each add — one line per trade total, not one per
+        # pipeline pass. Eval still DISTINCTs on trade_id; take the FIRST line
         # per id (≈ placement: pre-ratchet, db levels = initial ATR SL).
         if (JUP_YOLO_ATRSL_SHADOW_ENABLED and trade_id not in _jup_atrsl_shadow_logged
                 and 'jup_yolo' in (_pos_signal or '').lower()):
@@ -4794,6 +4813,7 @@ def check_and_manage_positions() -> Tuple[int, int, int]:
                         _asl_db_tp = ((_asl_en - _asl_tp) / _asl_en * 100
                                       if _asl_tp > 0 else None)
                     _jup_atrsl_shadow_logged.add(trade_id)
+                    _persist_dedup(_JUP_ATRSL_SHADOW_FILE, _jup_atrsl_shadow_logged)
                     log(f"  [JUP-SHADOW-ATRSL] id={trade_id} {token} {direction} "
                         f"atr={_asl_a:.3f}% act_sl={_asl_act_sl(_asl_a) * 100:.2f}% "
                         f"fix_sl={_asl_fix_sl(_asl_a) * 100:.2f}% "
@@ -4906,15 +4926,11 @@ def check_and_manage_positions() -> Tuple[int, int, int]:
         # brain_auditor #214 2026-11-01: coverage gap — these families own ~50% of
         # the 7d never-armed bleed (jup 24T -$2.23 / vb- 17T -$2.05) with 0 TAT coverage.
         # Shadow only — logs would-fires for candle OOS before any enforce.
-        # ⚠️ PER-PROCESS DEDUP (brain_auditor #230, 2026-11-06): _jup_tat_shadow_logged
-        # resets every pipeline pass (position_manager = fresh subprocess per
-        # STEPS_EVERY_MIN) -> measured 6,437 [SHADOW] TAT would-fire lines = 29 unique
-        # trade_ids (222x pseudo-replication) in pipeline.log. ANY count/mean built on
-        # these lines MUST dedup by trade_id first (same class as the gate-shadow
-        # event-level inflation that spawned gate-shadow-dedup-convention). First line
-        # per trade = first eligibility; later lines repeat the same trade at older ages.
-        # Structural fix (queued, not shipped): persist the set to a JSON file the way
-        # profit_monster._load_trail_state does. Fail-open to today's behavior.
+        # ⚠️ DEDUP PERSISTED (brain_auditor #230 queued 2026-11-06, shipped #417):
+        # _jup_tat_shadow_logged now reloads from _JUP_TAT_SHADOW_FILE at import and
+        # saves on each add — no more per-pass reset (old behavior inflated
+        # pipeline.log 6,437 [SHADOW] lines = 29 unique trade_ids, 222x). First line
+        # per trade = first eligibility. Fail-open: corrupt file = empty set = re-log.
         if JUP_TRAIL_ARM_TIMEOUT_SHADOW or VB_TRAIL_ARM_TIMEOUT_SHADOW:
             _jvb_sig_l = (_pos_signal or '').lower()
             _jvb_min = None
@@ -4940,6 +4956,7 @@ def check_and_manage_positions() -> Tuple[int, int, int]:
                         if (_jvb_age_m >= _jvb_min and live_pnl < _jvb_arm_pct
                                 and trade_id not in _jup_tat_shadow_logged):
                             _jup_tat_shadow_logged.add(trade_id)
+                            _persist_dedup(_JUP_TAT_SHADOW_FILE, _jup_tat_shadow_logged)
                             log(f"  [SHADOW] TAT would-fire {token} {direction} {live_pnl:+.2f}% [{_jvb_fam} {_jvb_age_m:.0f}m >= {_jvb_min}m < arm {_jvb_arm_pct:.2f}%] trade={trade_id} sig={_pos_signal}")
                 except Exception as e:
                     log(f"  [SHADOW] JUP/VB TAT error for {token}: {e}")

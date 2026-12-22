@@ -9500,3 +9500,55 @@
 
 ## Error Alerts — 2026-12-22 00:22 UTC
 - **[WARN]** (health_monitor): `disk`: disk 88% used (>= 85%)
+
+## Error Alerts — 2026-12-22 01:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 88% used (>= 85%)
+
+## Error Alerts — 2026-12-22 01:47 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   decider_run: TOK in N.2s (rc=N)`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TOK decider_run: TOK (most recent call last):`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TOK decider_run: return result   # the sibling gate deferred it — not a failure`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TOK decider_run: IndentationError: expected an indented block after 'if' statement on line N`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   position_manager: TOK in N.4s (rc=N)`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   [Position Manager] HL positions TOK failed: name 'get_open_hype_positions' is not defined`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TOK position_manager: return result   # the sibling gate deferred it — not a failure`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TOK position_manager: IndentationError: expected an indented block after 'if' statement on line N`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS WARNING: N steps failed: decider_run, position_manager`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   breakout_engine: TOK in N.2s (rc=N)`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TOK breakout_engine: TOK (most recent call last):`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TOK breakout_engine: return result   # the sibling gate deferred it — not a failure`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TOK breakout_engine: IndentationError: expected an indented block after 'if' statement on line N`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS WARNING: N steps failed: breakout_engine`
+
+## Error Alerts — 2026-12-22 02:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB (disk 85%)
+
+## Error Alerts — 2026-12-22 02:47 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: TOK TOK — signal TOK rolled back (prevents retry loop)`
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   🏷️ signal N marked TOK (executed=N, no trade opened) — analytics-safe terminal state`
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): TOK TOK — TOK bypass blocked in SHORT_BIAS (LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK_ENABLED)`
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: TOK bypass blocked in SHORT_BIAS (LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK_ENABLED)`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ← mark_signal_executed returned: N (N=failed/already-claimed, N=success)`
+
+## Error Alerts — 2026-12-22 03:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-22 04:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-22 05:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2026-12-22 05:47 UTC
+- **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] AR TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-22 06:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2026-12-22 06:47 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-22 07:00 UTC
+- **[WARN]** (freq_deviation_shadow): `btc-pump-rider+`: FREQ DEVIATION UNDER source=btc-pump-rider+ baseline=0.125/h current=0.000/h ratio=0.00 n_base=42 n_cur=0

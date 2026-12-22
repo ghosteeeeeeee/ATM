@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21 22:56:23",
+  "timestamp": "2026-12-22 06:56:23",
   "total_checks": 20,
   "passed": 12,
   "critical_count": 7,
@@ -19,7 +19,7 @@
     },
     {
       "name": "cursor_leaks",
-      "msg": "56 files: ceo_dashboard_api.py, study_winning_combos.py, family_map_dashboard.py, apply_fixes.py, wave_backtest.py",
+      "msg": "57 files: ceo_dashboard_api.py, study_winning_combos.py, family_map_dashboard.py, apply_fixes.py, wave_backtest.py",
       "file": "ceo_dashboard_api.py.py",
       "fix": "Add cursor.close() in finally block to prevent 'database is locked'"
     },
@@ -37,7 +37,7 @@
     },
     {
       "name": "non_atomic_json",
-      "msg": "110 files write JSON without atomic pattern: continuum_api.py, cascade_flip.py, ladder_api.py, hl_wallet_discovery.py, ceo_dashboard_api.py",
+      "msg": "111 files write JSON without atomic pattern: continuum_api.py, cascade_flip.py, ladder_api.py, hl_wallet_discovery.py, ceo_dashboard_api.py",
       "file": "",
       "fix": "Use 'from hermes_file_lock import atomic_write_json' instead of open/json.dump"
     },
@@ -51,7 +51,7 @@
   "warnings": [
     {
       "name": "trade_frequency",
-      "msg": "2 trades in 6h (0.3/hr)",
+      "msg": "1 trades in 6h (0.2/hr)",
       "file": "",
       "fix": "Enable more signals or reduce filters if rate < 0.5/hr"
     }

@@ -2948,3 +2948,15 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 10T 0.00 50.0% | 7d 92T -1.17 53.3%
 ### Findings: 🔴 equity-floor breach still awaiting T ($7.63 < $10, escalated 08:20Z) — unchanged; 24h flat at breakeven, errors routine (momentum/BTC_LEVEL blocks, no crashes). Proactive (confluence-blocked): log shows confluence gate passing (standalone bypasses on jup_yolo_mirrored/bb-squeeze+/atr-trend-); actual blocks are SHORT-REGIME-GATE (BTC SHORT conf=74 <75 in NORMAL vol), RR HARD (SOL 0.53<0.55), RSI ceiling/midband — no new confluence-blocked signal worth a bypass.
 ### Recommendation: T resolves equity-floor decision; otherwise none.
+
+## CEO Status — 20261222T024633Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 13T +0.09 53.8% | 7d 94T -1.12 53.2%
+### Findings: Regime (rotating Q, 22 mod 14=8): mixed — 15m SHORT_BIAS but continuum flipped ABOVE EMA300 00:47Z, trend UP, vol LOW, market CALM/ACCUMULATION; hotset aggregate LONG_BIAS. Not NEUTRAL. Sync clean (0 orphans). 01:13Z IndentationError trio (decider_run/position_manager/breakout_engine) was transient — all steps rc=0 since 02:44. Disk 85% WARN stands. Equity floor $7.63 <$10 still awaiting T.
+### Recommendation: Weekly deep run: refresh signal_regime_memory.json (stale >40d) + rotate logs to clear disk warn; equity-floor decision remains T's.
+
+## CEO Status — 20261222T064634Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 12T +0.07 50.0% | 7d 93T -1.14 52.7%
+### Findings: Regime (rotating Q, 22 mod 14=8): 15m SHORT_BIAS but continuum flipped ABOVE EMA300 00:47Z, trend UP, vol LOW, CALM/ACCUMULATION — not NEUTRAL; chop mandate stands. EQ floor $7.63<$10 still awaiting T (steer-006 live); disk 86% WARN; 1 open SOL SHORT #17520 (PM owns reassessment)
+### Recommendation: none — status run is read-only; equity-floor decision remains T's call as escalated 12-21

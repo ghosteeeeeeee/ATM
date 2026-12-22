@@ -1,74 +1,53 @@
 {
-  "timestamp": "2026-12-22T00:47:34.788840+00:00",
+  "timestamp": "2026-12-22T06:47:37.435219+00:00",
   "steers": [
     {
       "severity": "warning",
-      "category": "regime",
-      "title": "SOL SHORT in bull regime",
-      "detail": "BTC is ABOVE but we're short SOL. Consider closing or hedging.",
-      "trade_id": 17520,
+      "category": "health",
+      "title": "Signal 'btc-pump-rider+' payoff trap: 64.3% WR but -0.09 USDT",
+      "detail": "42 trades at 64.3% WR still net -0.09 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
       "id": "steer-001"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Signal 'atr-trend+' losing streak: 3 consecutive losses",
-      "detail": "Net -0.24 USDT over last 20 trades (window losses: -0.24). MONITOR, not disable \u2014 windows green: 7d +0.19 (n=10, WR 60%), 14d +0.19 (n=10). Last-N window absorbed an old losing cluster.",
+      "title": "Signal 'jup_yolo_mirrored' payoff trap: 60.5% WR but -0.67 USDT",
+      "detail": "38 trades at 60.5% WR still net -0.67 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
       "id": "steer-002"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Signal 'btc-pump-rider+' payoff trap: 61.4% WR but -0.28 USDT",
-      "detail": "44 trades at 61.4% WR still net -0.28 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
+      "title": "Arm rate 54.4% below break-even 65.1% (14d)",
+      "detail": "92 trades reached +0.4% momentum (+4.89 USDT) vs 77 stalled (-7.65). At current per-trade economics the book needs 65.1% of trades to reach momentum; actual 54.4% (gap -10.7pp). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
       "id": "steer-003"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Signal 'jup_yolo_mirrored' payoff trap: 60.5% WR but -0.58 USDT",
-      "detail": "38 trades at 60.5% WR still net -0.58 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
+      "title": "Equity $7.45 below $10 floor (health 5/10)",
+      "detail": "R1 30d DD -125.2% of equity \u00b7 NS1 7d -0.0226 \u00b7 snapshot 2026-12-22T06:00:06.220032+00:00. Brake state: size-reduce 0.25x is INERT (floors to HL min $11, #293) \u2014 keep / pause entries / kill-switch is T's decision (escalated 2026-12-21 08:20Z); no trade path touched by this steer.",
       "auto_executable": false,
       "id": "steer-004"
-    },
-    {
-      "severity": "warning",
-      "category": "health",
-      "title": "Arm rate 54.1% below break-even 65.9% (14d)",
-      "detail": "93 trades reached +0.4% momentum (+4.78 USDT) vs 79 stalled (-7.84). At current per-trade economics the book needs 65.9% of trades to reach momentum; actual 54.1% (gap -11.8pp). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
-      "auto_executable": false,
-      "id": "steer-005"
-    },
-    {
-      "severity": "warning",
-      "category": "health",
-      "title": "Equity $7.63 below $10 floor (health 4/10)",
-      "detail": "R1 30d DD -129.8% of equity \u00b7 NS1 7d -0.0259 \u00b7 snapshot 2026-12-21T06:00:03.246016+00:00. Brake state: size-reduce 0.25x is INERT (floors to HL min $11, #293) \u2014 keep / pause entries / kill-switch is T's decision (escalated 2026-12-21 08:20Z); no trade path touched by this steer.",
-      "auto_executable": false,
-      "id": "steer-006"
     }
   ],
   "portfolio_health": "warning",
   "regime": {
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "ABOVE",
+    "continuum": "BELOW",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "NEG",
     "velocity_state": "SLOW",
     "acceleration_state": "POSITIVE",
     "volume_regime": "LOW",
     "linreg_alignment": 0.5,
-    "wyckoff_phase": "ACCUMULATION",
-    "market_phase": "CALM",
-    "trend_quality": "UP"
+    "wyckoff_phase": "UNKNOWN",
+    "market_phase": "RECOVERY",
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 1,
-  "deep_analysis": "STATUS: WARNING. 1 open trade (SOL SHORT #17520), unrealized -0.10%, portfolio equity below floor.\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udd34 [urgent] [health] Equity $7.63 below $10 floor, health 4/10 \u2014 size-reduce 0.25x is INERT (floors to HL min $11, #293). Escalated 2026-12-21 08:20Z, age=40h unexecuted. keep / pause entries / kill-switch is T's decision; no trade path touched by this steer.\n\n\ud83d\udfe1 [warning] [regime] HOLD SOL SHORT #17520 (age=1 cycle unexecuted). Condition re-read 00:48Z, still holds: 15m aggregate = SHORT_BIAS (6-dump run 23:30\u219200:45, 56 short / 10 long / 55 neutral) and continuum_data ema300_position = AT (price 44989.5 vs ema300 44937.6, +0.12% \u2014 inside the AT band; watchdog.json says \"ABOVE\", sources disagree, continuum_data is the continuum source). RETRACT if aggregate prints LONG_BIAS 2+ consecutive dumps OR continuum_data ema300_position flips ABOVE and holds for 2+ dumps. Trade itself: entry 57.905 @23:27Z, now 57.96 (-0.10%), never armed, meta_rsi 61.4 mid-band, SL 58.339 (+0.75%) / TP 57.0025 (-1.56%) = R:R 2.07, entry stamps btc BULL_TREND/AT + coin SHORT_BIAS (coin-aligned). Max 5m high since open 58.2455 < current SL 58.339 \u2192 no breach, no SL-timeline claim made.\n\n\ud83d\udfe1 [warning] [health] Direction mix contradicts the tape. Last 20 closes: LONG 13T 3W net -$1.00 vs SHORT 7T 5W net +$0.14. Auto-trader lifetime: shorts +$3.40 (53T, 52.8% WR) vs longs -$0.44 (41T, 31.7% WR). We are firing ~2x more of the losing side while aggregate sits 56-short/10-long. Route long-side entry conditioning for the SHORT_BIAS tape to brain auditor \u2014 jup_yolo_mirrored exact-match: 7d 18T 55.6% net -$0.79 \u00b7 14d 38T 60.5% net -$0.58 (both <=0, signal column verified = 'jup_yolo_mirrored', flag True, live traffic = open #17520). Regime-condition the long side, do not kill the family.\n\n\ud83d\udfe1 [warning] [health] Arm gap still owns the bleed. Arm KPI 14d: 93 reached (+$4.78) vs 79 stalled (-7.84) = 54.1% vs 65.9% breakeven, gap -11.8pp. Chop-bleed DOLLAR share (baseline 2026-10-25: 7d 84.1 / 14d 85.6 / 30d 80.6): 7d 83.4% (41 losers, 0 NULL mfe) \u00b7 14d 89.2% (84 losers, 3 NULL mfe) \u00b7 30d 89.7% (203 losers, 3 NULL mfe) \u2014 14d/30d elevated ~+4pt but under the 92% tripwire. Ownership = entry quality, not exits.\n\n\ud83d\udfe2 [info] [opportunity] Pending signals this cycle: POLYX LONG (conf 88, rsi 100.0) and BABY LONG (rsi 33.33) and SYRUP LONG (rsi 71.43) are all counter-tape in a SHORT_BIAS aggregate; SAGA SHORT rsi 20.0 is below SHORT_RSI_HARD_FLOOR 45 \u2192 expect block even via STANDALONE_BYPASS (if it fills, gate bug).\n\n\ud83d\udfe2 [info] [opportunity] AI trader pick written: LDO SHORT conf 88, rsi_at_pick 60.5, precheck PASS all gates \u2014 WATCHLIST ONLY, AI_TRADER_ENABLED=False (CEO 2026-10-19), will NOT execute.\n\nEnforced checks this cycle: no trade up 2%+ / 5%+ (single position -0.10%), none open 8+h (1.5h), directional exposure 1 short / 0 long = aligned with SHORT_BIAS aggregate.\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nThe right side is SHORT and the one open trade is on it. SOL SHORT #17520 was opened with coin_regime SHORT_BIAS stamped at entry, meta_rsi 61.4 mid-band (not an oversold knife), R:R 2.07, and it is sitting -0.10% after 1.5h inside a 0.5% SOL range \u2014 nothing broken, nothing to act on beyond the stated re-test condition.\n\nWatchdog steer-001 (\"SOL SHORT in bull regime \u2014 BTC is ABOVE\") is source-mislabeled: the 15m aggregate is SHORT_BIAS (56/10/55), BTC 15m regime printed NEUTRAL on the last two dumps, and only the continuum line is sitting AT/above EMA300. A direction-flavored steer must name its source; the with-tape direction here is SHORT, not long, so \"consider closing or hedging\" would put us on the losing side of the tape.\n\nThe real problem is not the open trade, it is the closed ones. All five 24h losers are LONGs and all five never armed (trailing_activated=False, mfe 0.00-0.49). Four of five entry stamps already said coin SHORT_BIAS at open \u2014 CAKE (btc BEAR_TREND/BELOW + coin SHORT_BIAS, meta_rsi 8.3), MERL (coin SHORT_BIAS, 33.7), SOL (btc BEAR_TREND/BELOW + coin SHORT_BIAS, 58.2), SEI (coin SHORT_BIAS, 54.2). The winning side of every one of those is the short of the same coin (or no trade at all); we longed into a fade already in progress. SEI's counterpart is the proof: we lost -$0.09 longing SEI, then the same coin went SHORT_BIAS and the short was the correct side. PENGU is the exception (entry stamps BULL_TREND/ABOVE + coin LONG_BIAS) \u2014 that one is a genuine never-armed chop long, not a wrong-side fade.\n\nBTC context: price 44989.5 sitting +0.12% above the 1m EMA300 (44937.6) with consecutive_above=124, linreg_direction LEAN_BULL, trend_quality UP, wyckoff ACCUMULATION, market_phase CALM, volatility LOW, velocity SLOW. Flip-rate 24h: aggregate 21 (normal band, p50~19-20), BTC 15m 27 (>= p95 26 = elevated churn \u2014 direction states die ~1h). Last 8 aggregate dumps: LONG_BIAS x2 through 23:15, SHORT_BIAS x6 from 23:30 to 00:45. Because churn is elevated, every direction-flavored steer above is keyed on the 15m aggregate and must be re-tested next cycle, not copied.\n\nDead-window clears (NO action, dead-signal check passed): r2v2-long3 7d n=0 (killed 2026-12-14; 14d 7T 14.3% -$0.70 pre-kill) \u00b7 warrior-sr-confirm+ 7d n=0 (killed 2026-12-14; 14d 9T 22.2% -$0.59 pre-kill) \u00b7 guardian_orphan 7d n=0 (maker-revert artifact). Green monitors: btc-pump-rider+ 7d 27T 70.4% +$0.07 (14d 44T 61.4% -$0.28 = payoff-trap monitor, do not disable) \u00b7 atr-trend+ 7d/14d both 10T 60% +$0.19 \u00b7 ai-trader-auto 14d 17T 41.2% +$0.51 (low WR, positive).",
-  "agent_timestamp": "2026-12-22T00:55:35.805154+00:00",
-  "regime_context": "Sources read 00:45-00:48Z. Directionally SHORT with a source split on the continuum line:\n\n- 15m aggregate (regime_5m.json @00:45:05): SHORT_BIAS \u2014 56 short / 10 long / 55 neutral of 121 scanned. Run length 6 dumps (first SHORT_BIAS 23:30, unbroken through 00:45).\n- regimes.BTC 15m: NEUTRAL on the last two dumps (00:30, 00:45); was SHORT_BIAS 00:00-00:15. watchdog.json btc_15m field still says SHORT_BIAS \u2014 the field lags the last two dumps.\n- watchdog btc_4h: SHORT_BIAS.\n- continuum (continuum_data.json @00:47): ema300_position = AT (price 44989.5 vs ema300 44937.6 = +0.12%, ema300_duration 124, consecutive_above 124, last_cross ~2h ago). watchdog.json regime_summary.continuum says \"ABOVE\" \u2014 the two disagree; continuum_data is the continuum source, so AT is what the hold condition keys on.\n- linreg_direction LEAN_BULL \u00b7 linreg_alignment 0.5 \u00b7 trend_quality UP \u00b7 wyckoff ACCUMULATION \u00b7 market_phase CALM \u00b7 ewave_count W4 \u00b7 state_score 76.9.\n- volatility LOW \u00b7 volume LOW \u00b7 velocity SLOW \u00b7 acceleration POSITIVE \u00b7 zscore_tier NEUTRAL (zscore -0.32).\n- auto-trader: regime CHOP, score short 15 / long -5, price 45000.\n\nFlip-rate 24h (96 dumps): aggregate 21 flips (normal, p50~19-20), BTC 15m 27 flips (>= p95 26 = elevated churn, direction states survive ~1h). Not a stable-tape reading (<6 flips has not occurred since Oct 2) \u2014 so snapshot directional prose stays conditional and must carry the source.\n\nMeaning for positions: SHORT entries are with-tape, LONG entries counter-tape until the aggregate flips. BTC is parked on the EMA300 line in LOW vol = whipsaw risk at the line; keep size modest, prefer R:R >= 1.5, expect the micro-tape to invert within the hour given the elevated BTC flip rate.",
-  "pattern_alerts": "VERIFIED (PostgreSQL exact-match read 2026-12-22 00:47-00:52Z; entry stamps taken from each trade's own _signal_metadata per #412, never from the current regime):\n\n1) LONG side losing, SHORT side winning \u2014 last 20 closes: LONG 13T 3W net -$1.00 \u00b7 SHORT 7T 5W net +$0.14. Auto-trader lifetime: shorts +$3.40 (53T, 52.8% WR) vs longs -$0.44 (41T, 31.7% WR). WINNING SIDE = SHORT. All 5 losers in last 24h (exact ids, own entry stamps):\n   - CAKE #17515 LONG atr-trend+ -$0.05 / -2.04%, exit atr_sl_hit, meta_rsi 8.3, mfe 0.17, never armed, entry stamps btc BEAR_TREND/BELOW + coin SHORT_BIAS\n   - MERL #17516 LONG atr-trend+ -$0.11 / -2.85%, atr_sl_hit, meta_rsi 33.7, mfe 0.49, never armed, entry stamps btc TRANSITIONING/AT + coin SHORT_BIAS\n   - SOL #17514 LONG jup_yolo_mirrored -$0.10 / -2.58%, atr_sl_hit, meta_rsi 58.2, mfe 0.30, never armed, entry stamps btc BEAR_TREND/BELOW + coin SHORT_BIAS\n   - PENGU #17512 LONG btc-pump-rider+ -$0.02 / -3.63%, hard_max_loss, meta_rsi 52.9, mfe 0.00, never armed, entry stamps btc BULL_TREND/ABOVE + coin LONG_BIAS\n   - SEI #17511 LONG btc-pump-rider+ -$0.09 / -3.95%, hard_max_loss, meta_rsi 54.2, mfe -0.06, never armed, entry stamps btc BULL_TREND/ABOVE + coin SHORT_BIAS\n   WHY we were not on the winning side: 4/5 entry stamps already said coin SHORT_BIAS (or btc BELOW) at open \u2014 those longs were opened into a fade already in progress, so the short of the same coin (or no trade) was the right side. SEI is the clean proof: -$0.09 longing it, and the coin's own regime said SHORT_BIAS at the same moment. CAKE at meta_rsi 8.3 is a wrong-side extreme (the long of an oversold knife). PENGU is the exception \u2014 its stamps were BULL_TREND/ABOVE + LONG_BIAS, so that one is a genuine never-armed chop long, not a wrong-side fade.\n\n2) jup_yolo_mirrored \u2014 PAYOFF TRAP, both windows net <=0 (exact match; signal column verified = 'jup_yolo_mirrored', not a sibling): 7d 18T WR 55.6% net -$0.79 \u00b7 14d 38T WR 60.5% net -$0.58. High WR hides avg-win < avg-loss. Live traffic (open #17520 SHORT is this family; flag True) \u2014 NOT dead. Action = brain-auditor review of long-side conditioning in the SHORT_BIAS aggregate; windows quoted at write time; not a watchdog kill.\n\n3) Chop-bleed DOLLAR share (sum_loss(mfe<0.40)/sum_all_loss; baseline 2026-10-25: 7d 84.1% / 14d 85.6% / 30d 80.6%): 7d 83.4% (41 losers, 0 NULL mfe, 32 stalled) = at baseline \u00b7 14d 89.2% (84 losers, 3 NULL mfe, 70 stalled) = +3.6pt elevated \u00b7 30d 89.7% (203 losers, 3 NULL mfe) = +9.1pt elevated. All three under the 92% tripwire, so ownership stays entry-quality. NULL counts pinned (0/3/3) so a backfill cannot swing the reading. Same-day arm rate 58.3% (7/12) quoted as companion only (measured non-leading, #196). Arm KPI 14d: 93 reached (+$4.78) vs 79 stalled (-7.84) = 54.1% vs 65.9% breakeven, gap -11.8pp.\n\n4) Dead windows \u2014 NO action (dead-signal check passed at write time): r2v2-long3 7d n=0 (killed 2026-12-14; 14d 7T 14.3% -$0.70 pre-kill) \u00b7 warrior-sr-confirm+ 7d n=0 (killed 2026-12-14; 14d 9T 22.2% -$0.59 pre-kill) \u00b7 guardian_orphan 7d n=0 (maker-revert artifact). Green monitors (both windows quoted, no disable): btc-pump-rider+ 7d 27T 70.4% +$0.07 / 14d 44T 61.4% -$0.28 \u00b7 atr-trend+ 7d 10T 60.0% +$0.19 / 14d 10T 60.0% +$0.19 \u00b7 ai-trader-auto 7d 12T 33.3% +$0.38 / 14d 17T 41.2% +$0.51."
+  "open_count": 1
 }
