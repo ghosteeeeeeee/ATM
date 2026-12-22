@@ -2636,3 +2636,4 @@ BY: auto_1hr
 
 ## TEAM UPDATES
 - [2026-12-22 14:52 UTC] auto_1hr: no change — 0T last hour, 1 open (BTC continuum-trend- SHORT -0.04), 24h NET '-0.63' (n=15, WR 40.0%, payoff 0.41), no storm (window-min -0.25% / at-run +0.33%), no boost/revert bar met, chop flag cleared 222nd hr (unarmed 8/15=53.3%, armed 7T 85.7% '+0.15') | [ARM-BOOST-SHADOW] btc-pump-rider+ 68.0%/103/+4.38, bb-squeeze+ 87.5%/32/+0.65, atr-trend+ 62.5%/40/+1.36, atr-trend- 65.6%/32/+1.22 (collect only)
+- [2026-12-22 15:50 UTC] auto_1hr: no change — 1T last hour (BTC continuum-trend- SHORT hard_max_loss net '-0.12'), 0 open, 24h NET '-0.63' (n=15, WR 40.0%, payoff 0.41), no storm (window-min -0.01% / at-run +0.34%), no boost/revert bar met, chop flag cleared 223rd hr (unarmed 8/15=53.3% net '-0.79', armed 7T 85.7% net '+0.15') | [ARM-BOOST-SHADOW] btc-pump-rider+ 68.0%/103/+4.38, bb-squeeze+ 87.5%/32/+0.65, atr-trend- 65.6%/32/+1.22, atr-trend+ 62.5%/40/+1.36 (collect only)
