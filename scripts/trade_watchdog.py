@@ -3007,12 +3007,17 @@ def _execute_pending_order_impl(order):
         if _profile and trade_ref and trade_ref.lstrip('#').isdigit():
             try:
                 import manual_exit_manager as _mxm_flag
-                _mstate = _mxm_flag._load_state()
-                _entry = _mstate.get(trade_ref.lstrip('#')) or {}
-                _entry.update(_profile)
-                _entry['ts'] = time.time()
-                _mstate[trade_ref.lstrip('#')] = _entry
-                _mxm_flag._save_state(_mstate)
+                # locked_state (BUG-141): load->modify->save must be atomic
+                # vs position_manager's per-minute update_trail and
+                # turtle_trader's per-minute dynamic_sl refresh — an
+                # unlocked save here can drop their keys from the file.
+                with _mxm_flag.locked_state():
+                    _mstate = _mxm_flag._load_state()
+                    _entry = _mstate.get(trade_ref.lstrip('#')) or {}
+                    _entry.update(_profile)
+                    _entry['ts'] = time.time()
+                    _mstate[trade_ref.lstrip('#')] = _entry
+                    _mxm_flag._save_state(_mstate)
                 log(f"AUTO-EXEC {oid}: trail profile bridged {list(_profile)}")
             except Exception as _e:
                 log(f"AUTO-EXEC {oid}: trail-profile bridge failed: {_e}",

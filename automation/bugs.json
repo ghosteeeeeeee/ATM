@@ -2500,17 +2500,17 @@
       "id": "BUG-141",
       "title": "Unlocked RMW race on manual_trail_state.json: per-minute turtle bridge can lose update_trail writes and vice versa",
       "severity": "MEDIUM",
-      "status": "OPEN",
+      "status": "FIXED",
       "files": [
         "scripts/turtle_trader.py",
         "scripts/manual_exit_manager.py"
       ],
       "symptom": "Fix for review BLOCKER-1 added bridge_dynamic_sl_off() as a per-minute read-modify-write of manual_trail_state.json from a SECOND process (turtle timer), with no locking. Demonstrated with real functions: (D1) position_manager.update_trail loads state (no turtle entry yet), turtle_trader writes bridge entry, update_trail saves stale copy -> dynamic_sl:False LOST until next turtle cycle (<=60s), during which update_trail can BE-lock/tier the turtle stop (exit outside turtle authority). (D2) turtle_trader loads state, update_trail writes peak_frac/last_sl, turtle_trader saves stale copy -> peak reset (trail floor regression) and last_sl loss disables the CEO-stop relaxation guard (manual_exit_manager.py:247), allowing a LONG trail to write BELOW a CEO-tightened stop.",
-      "root_cause": "mxm._load_state/_save_state have no file lock (single-writer assumption). turtle_trader.cycle() now calls bridge_dynamic_sl_off(pos id) every cycle (turtle_trader.py:239) while a turtle trade is open \u2014 days for a 20-day Donchian system \u2014 colliding with position_manager.update_trail (every 1min pipeline step) and trade_watchdog (30min service). Write window is ms-scale (bridge load->save) but update_trail's window includes a PG CAS roundtrip (10-100ms), so overlap is low-probability yet runs 24/7 forever.",
-      "fix": "Serialize writes to manual_trail_state.json: wrap the load-modify-save in mxm with an flock on a sidecar lockfile (_STATE_FILE + '.lock') inside _load_state/_save_state callers, or have turtle_trader only touch its own key via read-modify-write under that lock. Minimal: add a small mxm._locked_state() context manager used by bridge_dynamic_sl_off and update_trail.",
-      "verified_by": "bug_hunter 2026-12-22: deterministic lost-update demo both directions using real bridge_dynamic_sl_off + _save_state (D1: bridge entry {} after stale save; D2: trail entry dropped). Writers confirmed: position_manager:4095 update_trail, trade_watchdog:3015, turtle_trader:164.",
+      "root_cause": "manual_exit_manager._load_state/_save_state are an unlocked read-modify-write on a shared JSON state file; the review-blocker fix made turtle_trader a per-minute third writer, so any writer could save a stale copy and drop another writer's keys (lost dynamic_sl:False re-enables the tiered trail mid-trade; lost peak_frac/last_sl resets trail floors). Also caused tmp-file collisions ([Errno 2] on os.replace) under concurrency.",
+      "fix": "Added manual_exit_manager.locked_state() contextmanager (flock sidecar manual_trail_state.json.lock) and wrapped all three RMW sequences: mxm.update_trail (renamed core to _update_trail_locked, wrapper holds lock), turtle_trader.bridge_dynamic_sl_off, trade_watchdog fire-time profile bridge.",
+      "verified_by": "Deterministic 2-process test: writer A holds lock 0.4s in RMW window, writer B starts 0.1s later \u2014 B blocks 0.40s, loads A's write, both keys survive (3/3 rounds). Control run without lock reproduced stale-save key loss and tmp-collision save failure. py_compile + turtle_core demo + dry cycle pass.",
       "date_found": "2026-12-22",
-      "date_fixed": null,
+      "date_fixed": "2026-12-22",
       "found_by": "bug_hunter (turtle fix verification)",
       "git_commit": null,
       "related_bugs": []

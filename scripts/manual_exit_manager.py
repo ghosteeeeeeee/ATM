@@ -36,10 +36,12 @@ Exit labels (via position_manager hit check):
 from hermes_constants import (PM_TRAIL_ACTIVATE_PCT,
                               PM_BREAKEVEN_LOCK_PCT)
 from hermes_log import log
+import fcntl
 import math
 import json
 import os
 import time
+from contextlib import contextmanager
 
 # CEO-trade tiers (2026-10-24): roomier than profit-monster's on purpose —
 # "the SL trail has to survive slightly bigger pullbacks" (CEO). Decoupled
@@ -86,6 +88,26 @@ def _load_state() -> dict:
             return json.load(f)
     except Exception:
         return {}
+
+
+@contextmanager
+def locked_state():
+    """Serialize manual_trail_state.json read-modify-write across ALL
+    writers (BUG-141, bug_hunter 2026-12-22): position_manager's
+    update_trail (1-min pipeline), trade_watchdog's fire-time profile
+    bridge (30-min), turtle_trader's per-minute dynamic_sl refresh.
+    Without this, a stale copy saved by one writer silently drops another
+    writer's keys — losing turtle's dynamic_sl:False re-enables the
+    tiered trail mid-trade; losing an ai-trader peak/last_sl resets the
+    trail floor and disarms the CEO-stop relaxation guard. Lock is a
+    sidecar flock; _load_state/_save_state stay raw (callers must hold
+    this lock for any load->modify->save sequence)."""
+    fp = open(_STATE_FILE + '.lock', 'w')
+    try:
+        fcntl.flock(fp, fcntl.LOCK_EX)
+        yield
+    finally:
+        fp.close()  # closing the fd releases the flock
 
 
 def _save_state(state: dict) -> None:
@@ -183,7 +205,16 @@ def update_trail(pos: dict, direction: str, current_price: float,
     is unchanged since read and the trade is open). A CEO-tightened stop
     (SL differs from our last write) is only ever IMPROVED, never relaxed;
     tier-boundary relaxation applies to our own stops only.
+
+    Entire load->decide->save runs under locked_state() (BUG-141).
     """
+    with locked_state():
+        return _update_trail_locked(pos, direction, current_price,
+                                    entry_price)
+
+
+def _update_trail_locked(pos: dict, direction: str, current_price: float,
+                         entry_price: float) -> bool:
     try:
         current_price = float(current_price or 0)
         entry_price = float(entry_price or 0)

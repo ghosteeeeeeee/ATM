@@ -156,12 +156,13 @@ def bridge_dynamic_sl_off(trade_id):
     bridge at open. Quiet when already set (ts refresh only)."""
     try:
         import manual_exit_manager as mxm
-        state = mxm._load_state()
-        entry = state.get(str(trade_id)) or {}
-        fresh = entry.get('dynamic_sl') is False
-        entry.update({'dynamic_sl': False, 'ts': time.time()})
-        state[str(trade_id)] = entry
-        mxm._save_state(state)
+        with mxm.locked_state():          # BUG-141: serialize RMW vs other writers
+            state = mxm._load_state()
+            entry = state.get(str(trade_id)) or {}
+            fresh = entry.get('dynamic_sl') is False
+            entry.update({'dynamic_sl': False, 'ts': time.time()})
+            state[str(trade_id)] = entry
+            mxm._save_state(state)
         if not fresh:
             log(f'turtle_trader: dynamic_sl=False bridged for trade #{trade_id}')
     except Exception as e:
