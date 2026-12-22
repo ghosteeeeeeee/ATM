@@ -1,0 +1,16 @@
+[Unit]
+Description=Hermes Turtle Breakout — independent SOL 24/7 system (entry/exit cycle)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /root/.hermes/scripts/turtle_trader.py
+WorkingDirectory=/root/.hermes
+StandardOutput=journal
+StandardError=journal
+EnvironmentFile=/root/.hermes/.env
+# 150s > turtle_trader's internal brain timeout (120s): the internal
+# TimeoutExpired path must win so brain.py is never SIGTERM'd mid-open
+# (orphan HL position class — review MED).
+TimeoutStartSec=150

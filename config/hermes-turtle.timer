@@ -1,0 +1,10 @@
+[Unit]
+Description=Hermes Turtle Breakout — every minute (SOL breakout entry, 10d-low exit, session finalize)
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
