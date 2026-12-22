@@ -1567,6 +1567,32 @@ def mirror_close(token: str, direction: str, exit_price: float = None) -> dict:
     if not LIVE_TRADING_ENABLED:
         raise RuntimeError(f"mirror_close({token}): live trading constant disabled")
 
+    # the sibling-row gate (bug_hunter finding 4, the CEO's add directive):
+    # multiple DB rows can share ONE merged HL position (the trendline adds)
+    # and this call closes 100% of the exchange position — a per-row exit
+    # would strip the sibling rows' real exposure (the DB/HL divergence the
+    # 15 historical overlapping pairs show). Close only when this is the
+    # LAST open row for this token+direction (the last-out closes).
+    try:
+        from psycopg2 import connect as _pgc
+        _sc = _pgc(host='/var/run/postgresql', database='brain', user='postgres')
+        _scu = _sc.cursor()
+        _scu.execute(
+            "SELECT COUNT(*) FROM trades WHERE token=%s AND direction=%s AND status='open'",
+            (token.upper(), direction.upper()))
+        _siblings = _scu.fetchone()[0]
+        _scu.close(); _sc.close()
+    except Exception as _se:
+        # fail-open to the current behavior: the single-row case is the norm
+        # and a rare DB error must not strand the exchange position
+        # (hype-sync/guardian reconcile divergence)
+        print(f"[HYPE Mirror] sibling check failed ({_se}) — closing on HL as before")
+        _siblings = 0
+    if _siblings > 0:
+        print(f"[HYPE Mirror] DEFERRED close {direction} {token}: {_siblings} sibling row(s) still open — the merged position stays for them (the last-out closes it)")
+        return {"success": False, "deferred": True,
+                "message": f"{_siblings} sibling rows open — HL close deferred"}
+
     result = close_position(token)
 
     if result.get("success"):

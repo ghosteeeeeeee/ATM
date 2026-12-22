@@ -422,6 +422,7 @@ def add_trade(token: str, side_type: str, amount_usdt: float, entry_price: float
                prearmed: bool = False,
                prearmed_add: bool = False,
                band_exempt: bool = False,
+               dup_exempt: str = None,
                regime: str = None,
                volatility_regime: str = None,  # NEW: FLAT/NORMAL/HIGH/EXTREME
                # ── Signal indicator fields (captured at entry from hotset) ──
@@ -737,10 +738,12 @@ def add_trade(token: str, side_type: str, amount_usdt: float, entry_price: float
         "SELECT id FROM trades WHERE token=%s AND server=%s AND status='open' "
         "AND (signal IS NULL OR signal NOT LIKE '%%-hedge')", (token, server))
     dup_row = cur_check.fetchone()
-    if dup_row and not force:
+    if dup_row and not force and not (dup_exempt and dup_exempt in (signal or '')):
         print(f"[brain.py] ❌ REJECTED: {token} {direction} — DUPLICATE: open trade exists in PostgreSQL (id={dup_row[0]})")
         cur_check.close(); conn_check.close()
         return None
+    if dup_row and dup_exempt and dup_exempt in (signal or ''):
+        print(f"[brain.py] ➕ DUP-EXEMPT ({dup_exempt}): second {direction} row on {token} allowed alongside open trade id={dup_row[0]} (the trendline add)")
     if dup_row and force:
         print(f"[brain.py] ⚠️ FORCE: second tranche on {token} alongside open trade id={dup_row[0]} (CEO --force)")
     cur_check.close(); conn_check.close()
@@ -1743,6 +1746,8 @@ if __name__ == "__main__":
                                 help="Manual CEO trade — bypasses vacation pause marker")
         add_parser.add_argument("--force", action="store_true", default=False,
                                 help="Deliberate second tranche — bypasses same-coin duplicate guard (CEO-directed adds and CEO-configured pending orders; the signal pipeline never passes it)")
+        add_parser.add_argument("--dup-exempt", default=None,
+                                help="Source substring exempt from the duplicate guard (e.g. ai-trader-trend — the CEO's add-to-existing directive 2026-12-21); only matches when the signal itself contains it")
         add_parser.add_argument("--flipped", action="store_true", default=False,
                                 help="Mark this trade as flipped from original signal direction")
         add_parser.add_argument("--prearmed", action="store_true", default=False,
@@ -1826,6 +1831,7 @@ if __name__ == "__main__":
                 maker_window_s=args.maker_window_s,
                 server=args.server,
                 signal=args.signal,
+                dup_exempt=args.dup_exempt,
                 address=args.address,
                 confidence=args.confidence,
                 sl_group=args.sl_group,

@@ -1651,7 +1651,10 @@ def close_paper_position(trade_id: int, reason: str, exit_detail: str = None) ->
 
             try:
                 hl_exit_info = mirror_close(hype_token, direction)
-                log(f"[Position Manager] HYPE mirror_close SUCCESS: {hype_token}")
+                if isinstance(hl_exit_info, dict) and hl_exit_info.get('deferred'):
+                    log(f"[Position Manager] HYPE mirror_close DEFERRED: {hype_token} — {hl_exit_info.get('message')}")
+                else:
+                    log(f"[Position Manager] HYPE mirror_close SUCCESS: {hype_token}")
             except RuntimeError as me:
                 log(f"[Position Manager] HYPE mirror_close FAILED (DB committed, HL still open): {me}")
                 log(f"[Position Manager] hype-sync will reconcile on next run")

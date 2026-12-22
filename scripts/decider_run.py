@@ -3421,6 +3421,7 @@ def execute_trade(token, direction, price, confidence, source,
            _barg('--target', str(round(tp, 6))),
            _barg('--server', SERVER),
            _barg('--signal', _signal_for_trade),
+           _barg('--dup-exempt', 'ai-trader-trend'),
            _barg('--confidence', str(round(confidence, 1))),
            _barg('--leverage', str(leverage)),
            _barg('--sl-distance', str(sl_pct_val)),
@@ -3496,7 +3497,7 @@ def execute_trade(token, direction, price, confidence, source,
         _dup_cur = _dup_conn.cursor()
         _dup_cur.execute(
             "SELECT id, pnl_pct FROM trades WHERE server='Hermes' AND token=%s AND direction=%s AND status='open' "
-            "AND (signal IS NULL OR signal NOT LIKE '%%-hedge') LIMIT 1",
+            "AND (signal IS NULL OR signal NOT LIKE '%%-hedge') ORDER BY id DESC LIMIT 1",
             (token.upper(), direction.upper()))
         _dup_row = _dup_cur.fetchone()
         _dup_cur.close(); _dup_conn.close()
@@ -3510,7 +3511,7 @@ def execute_trade(token, direction, price, confidence, source,
             # exposure stays bounded by MAX_OPEN_POSITIONS). Every other
             # source keeps the original guard.
             if 'ai-trader-trend' in (source or ''):
-                log(f'  ➕ TRENDLINE ADD: {token} {direction} already open (#{dup_id}, pnl={float(dup_pnl or 0):.3f}%) — the trendline break adds a second row (the CEO directive)')
+                log(f'  ➕ TRENDLINE ADD-ALLOWED: {token} {direction} already open (#{dup_id}, pnl={float(dup_pnl or 0):.3f}%) — the trendline break bypasses the dup guard (the CEO directive); the row is claimed by the ENTERED line only after brain.py accepts it')
             else:
                 log(f'  ⛔ DUPLICATE ENTRY BLOCKED in PostgreSQL: {token} {direction} already open (#{dup_id}, pnl={float(dup_pnl or 0):.3f}%) — skipping')
                 return False, f'duplicate_entry_blocked token={token} direction={direction} existing_id={dup_id}'
@@ -4066,7 +4067,9 @@ def _run_hot_set():
                 log(f'  🚫 [HOT-SET] {token} {direction} BLOCKED — {reason}')
                 continue
 
-            if is_position_open(token) or get_position_count() >= MAX_POS:
+            if ((is_position_open(token)
+                 and 'ai-trader-trend' not in (hot_sig.get('source') or ''))
+                    or get_position_count() >= MAX_POS):
                 continue
 
             # ── Staleness check: skip if hotset entry is too old ──────────────────
@@ -5278,7 +5281,13 @@ def run(dry_run=False):
             continue
 
         # Check if already open
-        if is_position_open(token):
+        # the CEO's add directive (2026-12-21): a trendline break ADDS to an
+        # existing same-direction position — this gate (direction-agnostic
+        # is_position_open) is what actually blocks it before execute_trade
+        # is ever reached, so the exemption lives HERE (source read from the
+        # sig dict; `source` is not yet bound at this point)
+        if (is_position_open(token)
+                and 'ai-trader-trend' not in (sig.get('source') or '')):
             log(f'SKIP: {token} already open')
             if sig_id:
                 mark_signal_executed(token, direction, 'SKIPPED', signal_id=sig_id)
