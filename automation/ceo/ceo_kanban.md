@@ -2583,3 +2583,32 @@ BY: auto_1hr
 - [2026-12-22T00:16:19.147764+00:00] shadow-disposition: ⚠️ DECISION DUE amplify-jup-normal-long-cell-remeasure — deadline 2026-12-23T00:00:00Z within 24h. Threshold: PROMOTE into WINNER_CELLS_VALIDATED only if ALL at re-read: (i) n>=20; (ii) 30d net-of-fee >= +$0.50; (iii) 2/3 positive weekly buckets; (iv) net-of-fee/trade >= $0.0186; (v) 7d AND 14d same-sign positive; (vi) no single token >50% of cohort net dollars. Else CLOSE. Units: pnl_usdt vs pnl_usdt, fees from trades.fees JSON fee_total (#193). Sample grows ~0.43/day -> n=20 ETA ~12-23.. Default if silent: NO-SHIP — n=13 < 20 promote bar; SOL 69% concentration caveat stands; mult axis inert anyway (WINNER_CELL_SIZE_MULT=1.0)
 - [2026-12-22T00:16:19.147764+00:00] shadow-disposition: ⏰ DEFAULT FIRES kill-vacuum-kpi — deadline 2026-12-22T00:00:00Z passed with no disposition. Default action: report-only KPI, no behavior. 24h CEO clock to override with a decision+evidence.
 - [2026-12-22 00:49] auto_1hr: no change — 0T last hour (1 open SOL jup_yolo_mirrored SHORT 0.00 open 12-21 23:27Z), 24h NET -$0.08 (n=12, WR 50.0%, payoff 0.92), no storm (window-min -0.24% / at-run +0.01%), no boost/revert bar met, chop flag cleared 208th hr (unarmed 5/12=41.7%, armed 7T 85.7% +$0.34)
+
+## TEAM UPDATES
+- [2026-12-22 01:52] auto_1hr: no change — 1T last hour (SOL jup_yolo_mirrored SHORT trail net +$0.05), 24h NET -$0.03 (n=13, WR 53.8%, payoff 0.91), no storm (window-min -0.61% / at-run -0.26%), no boost/revert bar met, chop flag cleared 209th hr (unarmed 5/13=38.5%, armed 8T 87.5% +$0.39)
+
+## goal_metrics run 2026-12-22T02:46:33+00:00 (8 action(s))
+- [2026-12-22T02:46:33+00:00] goal-metrics: ❌ [KPI-FAIL] NS1 net $/trade 7d = -0.0226 (target >0) — Tier-N north-star, verdict 20261122T221140Z
+- [2026-12-22T02:46:33+00:00] goal-metrics: ❌ [KPI-FAIL] NS2 rolling 30d fee-net = -9.29 (target >=-2.00; baseline -10.32)
+- [2026-12-22T02:46:33+00:00] goal-metrics: ❌ [KPI-FAIL] R1 30d max DD = -9.33 (-125.2% of equity 7.45) (target >=-50% of equity; baseline -76%)
+- [2026-12-22T02:46:33+00:00] goal-metrics: 🛑 [CIRCUIT-BREAKER] FIRED — NS1 -0.0226 < -0.01 AND NS2 -9.29 < -8.00 for 89 consecutive runs — standing recommendation: SHADOW-ONLY to T (alert-only, no auto-action; clears when NS1 >= -0.01). Verdict 20261221T014344Z rule (b): targeted package first, auto-escalation if NS1 still < -0.01 at the 7d read.
+- [2026-12-22T02:46:33+00:00] goal-metrics: ⚠️ [TIER-H] net 24h (fees in): -0.05 over 13T (target >=0) — FAIL x14 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-22T02:46:33+00:00] goal-metrics: ⚠️ [TIER-H] net 72h (fees in): -1.14 over 36T (target >=0 = sustained) — FAIL x88 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-22T02:46:33+00:00] goal-metrics: ⚠️ [TIER-H] fleet payoff 14d: 0.49 (aw +0.057 / al -0.118) over 176T (target >=1.2; baseline ~1.05) — FAIL x189 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-22T02:46:33+00:00] goal-metrics: 🔴 [CRITICAL] equity $7.45 < $10 floor — RECOMMEND kill-switch review to T (report-only: no switch, no flag, no trade path touched)
+
+## TEAM UPDATES
+- [2026-12-22 05:50 UTC] auto_1hr: 🌩️ [STORM-READINESS] window-min -1.83% / at-run -1.83% | blocked 46 (confluence single-type 6, combo_key-stale 6, short-rsi-floor-knife 6, short-continuum 5, rr-engine 5, long-rsi-block 4, token-wr 3, compaction_stale 3, short-regime-gate 2, spike-filter 2, long-midband 1, vol-gate-override 1, oversold-knife 1, delisted 1) | true-starvation 11 RSI>=35 (first-fire dedup of 47 raw) | counterfactual $-0.56 (touch 10/11; SHORT +0.51/4, LONG -1.07/7) NEGATIVE | waiver: SHADOW=True ENFORCE=False (storm-confl-waiver CLOSED #301 — packet log-only, bar not live)
+- [2026-12-22 05:50 UTC] auto_1hr: no change — 0T last hour, 0 open, 24h NET -$0.05 (n=12, WR 50.0%, payoff 0.99), storm packet emitted (cf negative), no boost/revert bar met, chop flag cleared 213th hr
+
+## goal_metrics run 2026-12-22T06:46:34+00:00 (8 action(s))
+- [2026-12-22T06:46:34+00:00] goal-metrics: ❌ [KPI-FAIL] NS1 net $/trade 7d = -0.0229 (target >0) — Tier-N north-star, verdict 20261122T221140Z
+- [2026-12-22T06:46:34+00:00] goal-metrics: ❌ [KPI-FAIL] NS2 rolling 30d fee-net = -9.29 (target >=-2.00; baseline -10.32)
+- [2026-12-22T06:46:34+00:00] goal-metrics: ❌ [KPI-FAIL] R1 30d max DD = -9.33 (-125.5% of equity 7.44) (target >=-50% of equity; baseline -76%)
+- [2026-12-22T06:46:34+00:00] goal-metrics: 🛑 [CIRCUIT-BREAKER] FIRED — NS1 -0.0229 < -0.01 AND NS2 -9.29 < -8.00 for 90 consecutive runs — standing recommendation: SHADOW-ONLY to T (alert-only, no auto-action; clears when NS1 >= -0.01). Verdict 20261221T014344Z rule (b): targeted package first, auto-escalation if NS1 still < -0.01 at the 7d read.
+- [2026-12-22T06:46:34+00:00] goal-metrics: ⚠️ [TIER-H] net 24h (fees in): -0.06 over 12T (target >=0) — FAIL x15 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-22T06:46:34+00:00] goal-metrics: ⚠️ [TIER-H] net 72h (fees in): -1.15 over 35T (target >=0 = sustained) — FAIL x89 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-22T06:46:34+00:00] goal-metrics: ⚠️ [TIER-H] fleet payoff 14d: 0.49 (aw +0.057 / al -0.117) over 173T (target >=1.2; baseline ~1.05) — FAIL x190 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-22T06:46:34+00:00] goal-metrics: 🔴 [CRITICAL] equity $7.44 < $10 floor — RECOMMEND kill-switch review to T (report-only: no switch, no flag, no trade path touched)
+- [2026-12-22 06:52 UTC] auto_1hr: 🌩️ [STORM-READINESS] window-min -1.92% / at-run -0.14% | blocked 51 (short-rsi-floor-knife 12, short-regime-gate 8, confluence single-type 8, combo_key-stale 5, rr-engine 5, compaction_stale 3, long-rsi-block 3, oversold-knife 2, spike-filter 2, delisted 2, short-bb-dead-zone 1, short-rsi-ceiling 1) | true-starvation 14 RSI>=35 (first-fire dedup of 34 raw) | counterfactual $+0.20 (touch 14/14; SHORT +0.30/9, LONG -0.10/5) | waiver: SHADOW=True ENFORCE=False (storm-confl-waiver CLOSED #301 — packet log-only, bar not live)
+- [2026-12-22 06:52 UTC] auto_1hr: no change — 0T last hour, 1 open (ai-trader-auto SHORT 06:04Z unrealized -0.02), 24h NET -$0.05 (n=12, WR 50.0%, payoff 0.99), storm packet emitted (cf +$0.20), no boost/revert bar met, chop flag cleared 214th hr
