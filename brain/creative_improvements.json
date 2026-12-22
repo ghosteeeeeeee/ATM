@@ -15036,5 +15036,34 @@
     "category": "entry sniper",
     "status": "suggested",
     "risk": "medium"
+  },
+  {
+    "date": "2026-12-22T20:50:00Z",
+    "idea": "jup_yolo_mirrored non-NORMAL regime shadow gate (HIGH+EXTREME+FLAT blocked, NORMAL kept)",
+    "rationale": "30d non-NORMAL 47T -$1.51 net and NEGATIVE ALL 4 rolling 7d weeks (-0.58/-0.40/-0.13/-0.32, n=9/12/12/12). 7d save +$0.46, 14d +$0.45, 30d +$1.51 — same sign in every window. Caveat: WR fisher NOT significant (p=0.263/0.878/1.000) and the kept NORMAL cell itself decayed to -$0.20/14d and -$0.28/7d (#417 CLOSED the jup NORMAL amplify cell same day), so this is a partial fix on a signal bleeding in every regime.",
+    "expected_impact": "+~$0.45-1.51/30d if the 4/4-week sign holds; REGIME_CONF_HIGH_MULT=0.50 already penalises HIGH so marginal gain may be smaller",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "medium",
+    "pre_registered_bar": "ship only if next 14d non-NORMAL net stays negative AND fisher p<0.05 on WR AND NORMAL cell recovers to net>0 (else block everything, no point)"
+  },
+  {
+    "date": "2026-12-22T20:50:00Z",
+    "idea": "btc-pump-rider+ non-EXTREME block — MEASURED-REJECT (do not re-propose)",
+    "rationale": "30d rider non-EXTREME 58T -$0.84 vs EXTREME 46T +$1.63 (fisher p=0.009) looks shippable, but OOS fails: rolling 7d weeks non-EXTREME = -0.13/-0.13/-0.54/+0.07 (most recent week POSITIVE — block would have cost), EXTREME edge decays +0.46/+1.22/+0.05/+0.01 and its profit sits in the OLDER 30d half (days16-30 +1.64 vs days1-15 -0.01). All-signal 30d EXTREME WR 53.2% vs other 53.3% = no regime edge in general. Pattern reverses at 7d.",
+    "expected_impact": "n/a — rejected",
+    "category": "entry sniper",
+    "status": "measured-reject",
+    "risk": "n/a"
+  },
+  {
+    "date": "2026-12-22T20:50:00Z",
+    "idea": "ai-trader manual/SL-stop SHORT re-entry-on-recovery (BTC downtrend)",
+    "rationale": "manual_sl_hit 30d 24T -$2.58 ALL ai-trader-* BTC. 11 of 24 are SHORTs stopped at +0.09%..+3.25% adverse inside a BTC move 59866->44679 (-25%) — right direction, stopped on the bounce, re-entered lower. SL dist avg 0.711% vs atr_sl 0.767% (so NOT too tight in aggregate — the 3.25% outlier #17237 is the bleed). Prior art already names the fix: exit deep-dive 2026-10-31 'level-widening is NOT the constraint... any future attempt needs a ride/re-entry design, not wider stops'.",
+    "expected_impact": "unknown — needs the ride/re-entry design built and walked first",
+    "category": "exit",
+    "status": "suggested",
+    "risk": "medium",
+    "attach": "attach to 12-26 unc-fam TAT read + manual_sl_hit CEO-owed item"
   }
 ]

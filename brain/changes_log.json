@@ -6729,5 +6729,16 @@
     "after": "detail adds \"Split: SHORT reach 65.7% vs LONG 50.0% — the LONG side drives the gap.\" when spread >=10pp",
     "rationale": "Aggregate hides that SHORT mfe-reach is AT break-even (65.7%) while LONG (50.0%, n=142) drives the -12.3pp gap — PM/CEO need the side named to steer arm/stall work at the right cohort",
     "impact": "monitoring only, zero trading behavior; selfcheck PASS 7 suites; live-verified 16:46Z; bug_hunter SHIP (0 must-fix)"
+  },
+  {
+    "timestamp": "2026-12-22T20:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #418: arm-KPI steer low-reach cohort detail — collect_arm_kpi signal x direction cohorts (n>=8, reach<55%, worst-net first, cap 4) + analyze_arm_kpi \"Low-reach cohorts\" sentence",
+    "type": "config",
+    "file": "scripts/trade_watchdog.py",
+    "before": "arm steer detail ended at direction split (\"Split: SHORT reach 64.7% vs LONG 49.6% — the LONG side drives the gap.\")",
+    "after": "appends \"Low-reach cohorts (n>=8, reach<55%): jup_yolo_mirrored LONG reach 53% (n=32, -0.60). warrior-sr-confirm+ LONG reach 22% (n=9, -0.59). atr-trend- SHORT reach 50% (n=8, -0.27). bb-squeeze+ LONG reach 47% (n=15, +0.00).\"",
+    "rationale": "#415->#417 arc named the KPI then the side; the arm/stall stack (the only remaining lever per steer-003) still had no named targets. Display-only, auto_executable False, zero trading impact.",
+    "impact": "Steer now names the 4 chop-entry cohorts driving the -12.8pp arm gap; selfcheck 6->20 fixtures, all 7 suites PASS, bug_hunter SHIP-WITH-FIXES -> both fixes landed (OverflowError guard, NULL-label skip), dry-run 5 steers exit 0."
   }
 ]

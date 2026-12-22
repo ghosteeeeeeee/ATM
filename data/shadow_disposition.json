@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-21T05:00:00Z",
+  "updated": "2026-12-22T20:50:00Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -394,7 +394,9 @@
       "owner": "brain_auditor weekly run",
       "note_20261103_tuesday": "Light screen (not formal weekly — Mon 11-02 met the bar): 30d n>=10 net>0 cells = 4 VALIDATED (pc+ EXTREME / bb-squeeze NORMAL / vb- HIGH / r2v2 NORMAL already in set) + 3 check-cells all previously why-not'd or in-flight (pc- NORMAL SHORT OOS-unstable, pc-,v6- EXTREME sign-flip, jup HIGH SHORT covered by amplify-jup-short-walk). 0 NEW proposals. stop-tighten-probe-080 (this run's assigned amplify) blocked on CEO label. Flip-KPI: 0 new conversions; in-flight watch-contrarian 11-10, storm-waiver 11-12.",
       "note_20261106_friday": "Light screen #227 (Fri): 30d n>=10 net>0 = identical 6 cells, ALL in-flight (mult-150/hml-profile/clonehunt/jup-walk/pc-dormant/pc-contrarian) → 0 NEW cell proposals; 1 NEW proposal amplify-bbsqueeze-chop-exempt (type a, validated cell × chop-gate, log-reparse bar). Flip-KPI 0 conversions this week (Mon 11-02→Fri 11-06): every shadow->live candidate has an open in-flight entry (harvest 11-07, fade-ctx+winner-cell-125 11-10, watch-contrarian 11-11, xmirror 11-18) — why-not logged.",
-      "note_20261120_friday": "Light screen #282 (Fri): 30d n>=10 net>0 cells = 6, ALL claimed/in-flight (ai-trader NORMAL SHORT 11-22 / bb-squeeze rsi-reband 11-21 / vb- HIGH validated+clonehunt done / atr-trend floored no-op / jup-short-walk 11-21 / pc- LONG +0.15 below materiality); n>=5 net>=+$0.40 screen = same 3 top cells -> 0 NEW proposals, 2nd consecutive light run. Formal weekly falls Mon 11-23. Flip-KPI: 0 conversions this week (fade candidate FAIL-fk; scope-widen walk FAIL limb i this run). Offense serviced: scope-widen walk delivered (REVERT-RISK escalation to CEO), rider-fade follow-on pre-registered."
+      "note_20261120_friday": "Light screen #282 (Fri): 30d n>=10 net>0 cells = 6, ALL claimed/in-flight (ai-trader NORMAL SHORT 11-22 / bb-squeeze rsi-reband 11-21 / vb- HIGH validated+clonehunt done / atr-trend floored no-op / jup-short-walk 11-21 / pc- LONG +0.15 below materiality); n>=5 net>=+$0.40 screen = same 3 top cells -> 0 NEW proposals, 2nd consecutive light run. Formal weekly falls Mon 11-23. Flip-KPI: 0 conversions this week (fade candidate FAIL-fk; scope-widen walk FAIL limb i this run). Offense serviced: scope-widen walk delivered (REVERT-RISK escalation to CEO), rider-fade follow-on pre-registered.",
+      "note_20261222_tuesday": "Light screen (not formal weekly — Mon 12-21 formal weekly was #412): 30d n>=10 net>0 cells = identical 6 — 4 owned/CLOSED (rider EXTREME $0.0354/T claimed 12-24 / jup NORMAL CLOSED #417 / atr-trend+ boost in-flight / bb-squeeze+ HIGH owned 12-25), 2 below-bar FAIL $0.0186 (atr-trend- NORMAL $0.0107, atr-trend- HIGH $0.0064) -> 0 NEW cell proposals. Offense queue already full: 9 open amplify entries through 12-28 (maker-pilot, aitrader-extreme, rider-clonehunt, bbsqueeze-clonehunt, grind-breakout, unc-fam-TAT, continuation-HIGH, vb-HIGH, jup-short). Flip-KPI 0 this week (window opened 12-21). Why-not: every validated cell is claimed or closed; the two runner-up cells are under the fee bar.",
+      "updated_by": "brain_auditor #418"
     },
     {
       "id": "fade-volgate-split-analysis",
