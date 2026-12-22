@@ -9558,3 +9558,6 @@
 
 ## Error Alerts — 2026-12-22 07:47 UTC
 - **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-22 08:14 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)

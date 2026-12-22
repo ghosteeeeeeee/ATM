@@ -36,6 +36,7 @@ import gzip
 import shutil
 import sqlite3
 import argparse
+import re
 import subprocess
 from datetime import datetime, timezone
 
@@ -50,6 +51,7 @@ SIGNALS_DB = os.path.join(HERMES_DATA, 'signals_hermes.db')
 DISK_WARN_PCT = 85            # df -u warn threshold
 PRICE_STALE_WARN_SEC = 300    # 5 min — price_history too old
 LOG_COMPRESS_AGE_DAYS = 7     # compress *.log older than this when disk high
+JOURNAL_VACUUM_MB = 300       # journald cap applied when disk high (was 1.2G uncapped)
 PRICE_TOKEN_MIN = 1           # 0 tokens with fresh prices = WARN
 
 # Data-feed timers that must stay armed. Pipeline/watchdog are EXCLUDED on
@@ -203,8 +205,21 @@ def compress_old_logs():
                 freed += size
             except Exception:
                 continue
-        if compressed:
-            return ('WARN', f'compressed {compressed} old logs, freed {freed/1e6:.1f}MB (disk {used_pct:.0f}%)')
+        # journald has no SystemMaxUse set — it grew to 1.2G. Cap it when disk high.
+        vac = 0
+        try:
+            r = subprocess.run(['journalctl', '--vacuum-size', f'{JOURNAL_VACUUM_MB}M'],
+                               capture_output=True, text=True, timeout=120)
+            m = re.search(r'freed (\d+(?:\.\d+)?[MG])', (r.stdout or '') + (r.stderr or ''))
+            if m:
+                vac = m.group(1)
+        except Exception:
+            pass
+        if compressed or vac:
+            msg = f'compressed {compressed} old logs, freed {freed/1e6:.1f}MB'
+            if vac:
+                msg += f'; journal vacuum -> {JOURNAL_VACUUM_MB}M (freed {vac})'
+            return ('WARN', f'{msg} (disk {used_pct:.0f}%)')
         return ('OK', f'disk {used_pct:.0f}%, nothing to compress')
     except Exception as e:
         return ('OK', f'log compression skipped: {e}')

@@ -1,4 +1,4 @@
-# CURRENT — brain_auditor #416 (2026-12-22 01:00 UTC) · base: #415 12-21 21:10 · orchestrator 08:20 UTC
+# CURRENT — brain_auditor #416 (2026-12-22 01:00 UTC) · base: #415 12-21 21:10 · orchestrator 08:20 UTC (1 L1 ops fix: disk/journal vacuum)
 
 > **🔴 EQUITY FLOOR BREACH — AWAITING T, NOW STEERED LIVE** — equity $7.63 < $10 floor. R1 30d DD -129.8%, NS2 -8.98, health 4/10. Escalated 12-21 08:20Z, still pending. **#416 shipped the missing visibility: watchdog steer-006 fires every cycle with brake state (size-reduce 0.25x INERT, HL min #293) + "T's decision is the only engaged brake".**
 
@@ -24,7 +24,8 @@
 **SESSION BRAIN 25 queries / 45 hits / 4 cited. No prior art for the equity steer itself.** DEGRADED (topic-index since #360).
 
 ## READINESS (01:00Z)
-- **1 open: SOL SHORT #17520 jup_yolo_mirrored — regime condition CHANGED: continuum flipped ABOVE EMA300 at 00:47Z (15m SHORT_BIAS, trend UP, vol LOW). The 00:17Z hold condition ("reassess if continuum flips ABOVE and holds") is now triggered — PM/watchdog own the reassessment.**
+- **2 open (08:15Z): SEI atr-trend- SHORT +0.01 (07:37Z) + BTC ai-trader-auto SHORT -0.05 (06:04Z)** — prior SOL #17520 hold condition (continuum ABOVE) still with PM/watchdog
+- **08:20Z orchestrator: disk WARN FIXED** — journald uncapped 1.2G → vacuum 300M in health_monitor (disk 86%→85%, self-capping hourly). Side-find: 01:13Z 1-cycle hyperliquid_exchange IndentationError (mid-edit race) self-healed.
 - chop protocol: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first; size 0.25x file truth (inert — now steered every cycle)
 - regime: 15m SHORT_BIAS · continuum ABOVE (00:47Z) · vol LOW · velocity SLOW · accel POSITIVE · trend UP · market CALM / wyckoff ACCUMULATION
 
@@ -43,4 +44,4 @@
 - **12-26:** unc-fam TAT · grind-breakout walk · pc-short-giveback
 - **12-27:** eval-long-rsi-ceiling-70-remeasure · btc-pump-rider-hold · volume-buildup clonehunt
 - **12-28:** **kill-vacuum 3rd read (ESCALATE if refill CONFIRMED)** · hotset-pin 4th-ext · be-arm-peak · breaker-escalation-clock · jup-short clonehunt
-- **STANDING:** contrarian/floor joins hand-run · session_brain topic-index repair · pump-chain+ T-ack stale · disk 88% (health WARN)
+- **STANDING:** contrarian/floor joins hand-run · session_brain topic-index repair · pump-chain+ T-ack stale · ~~disk 88%~~ disk FIXED 08:20Z (journal vacuum self-cap in health_monitor)

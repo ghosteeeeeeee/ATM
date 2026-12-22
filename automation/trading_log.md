@@ -54219,3 +54219,21 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL flag already on kanban (goal-metrics, report-only)
 
 BY: auto_1hr
+
+## [2026-12-22 08:20 UTC] Daily Orchestrator
+
+**Task:** 1 L1 FIX (ops) — **disk WARN 85-86% (health) root-caused: journald uncapped at 1.2G.**
+- `scripts/health_monitor.py`: added `JOURNAL_VACUUM_MB=300` + `journalctl --vacuum-size` call inside the existing disk-gated `compress_old_logs()` step (regex reads stderr — journalctl prints "freed X" to stderr, first draft matched stdout only and silently no-oped; self-check asserts both).
+- Result: journal 1.2G → 289.7M (~900MB freed), disk 86% → 85% (below WARN on re-run: "all checks OK"). 0 constants, 0 trading-path changes, hourly timer now self-caps whenever disk ≥85%.
+
+**Sweep:** health anomaly-only · auditor-verify OK hourly · 0 live Tracebacks (see side-find) · signal_report 0 inversions · blacklist experiment COMPLETE (77 tokens 0 KEEP) · plans: none new since 12-20 (price_history_retention already shipped) · timers active · openmemory up (401) · git clean except watchdog_recommendations.json (runtime state).
+
+**Pipeline:** 2 open / 10 closed 24h, +0.11 USDT gross · size 0.25x file truth · equity <$10 floor still awaiting T (steer-006 visible every cycle).
+
+**Side-find (RESOLVED, no action):** 01:13:34Z one-cycle IndentationError in hyperliquid_exchange.py:1307 (mid-edit race during trendline gate work) failed decider_run + position_manager for exactly 1 cycle; file syntax-OK now, 164/165 cycles rc=0 since 01:00. No recurrence.
+
+**Queue:** 12-22 items all dispositioned by brain_auditor #416 (confirmation-deferral NO-SHIP CLOSED, kill-vacuum → 12-28, NS1 cancelled). Next due: 12-23 jup NORMAL remeasure.
+
+**0 trading constants. 0 kills. 0 trade actions. 0 CEO_PROTECTED touched.**
+
+BY: daily_orchestrator
