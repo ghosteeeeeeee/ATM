@@ -58,7 +58,7 @@ def candles(n=240):
             for r in rows]
 
 
-def levels_and_state():
+def levels_and_state(price=None):
     """Both-side bands + session bookkeeping + open trade, reusing the
     live trader's own functions (single source of truth)."""
     import turtle_trader as tt
@@ -67,12 +67,25 @@ def levels_and_state():
     last = rows[-1][0] if rows else None
     now = int(time.time())
     cur_start = bts.session_start_epoch(now)
+    from hermes_constants import TURTLE_ATR_MULT
+    atr = sts['long'].atr
+    le, se = sts['long'].entry_level, sts['short'].entry_level
+    # derived chart levels (single source: API computes, page only draws)
+    # planned stops   = where the 2xATR stop WOULD sit at each entry
+    # ATR channel     = live price +/- 2*ATR — the noise band that follows price
+    # mid             = Donchian range midpoint
     lvl = {
-        'long_entry': sts['long'].entry_level,
-        'short_entry': sts['short'].entry_level,
+        'long_entry': le,
+        'short_entry': se,
         'long_exit': sts['long'].exit_level,
         'short_exit': sts['short'].exit_level,
-        'atr': sts['long'].atr,
+        'atr': atr,
+        'atr_mult': TURTLE_ATR_MULT,
+        'planned_stop_long': (le - TURTLE_ATR_MULT * atr) if le and atr else None,
+        'planned_stop_short': (se + TURTLE_ATR_MULT * atr) if se and atr else None,
+        'atr_upper': (price + TURTLE_ATR_MULT * atr) if price and atr else None,
+        'atr_lower': (price - TURTLE_ATR_MULT * atr) if price and atr else None,
+        'mid': ((le + se) / 2) if le and se else None,
         'sessions': len(rows),
         'last_session': last,
         'current_session': cur_start,
@@ -155,7 +168,7 @@ def last_event():
 
 def main():
     price, age = live_price()
-    lvl, state = levels_and_state()
+    lvl, state = levels_and_state(price)
     trades, stats = trades_and_stats()
     payload = {
         'updated': time.time(),

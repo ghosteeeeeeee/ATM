@@ -74,8 +74,11 @@ tr:hover td { background:#181824; }
         <span><i style="border-color:var(--red)"></i>20d low — short entry</span>
         <span><i style="border-color:var(--orange)"></i>10d low — long exit line</span>
         <span><i style="border-color:var(--yellow)"></i>10d high — short exit line</span>
+        <span><i style="border-color:#ab47bc"></i>ATR ±2 · follows price</span>
+        <span><i style="border-color:#78909c"></i>range mid</span>
         <span><i style="border-color:var(--accent)"></i>price</span>
         <span><i style="border-color:#e0e0e0"></i>stop (open trade)</span>
+        <span><i style="border-color:#555"></i>planned stops at entry</span>
       </span>
       <span class="badge" id="rng-label">1h · 240 bars</span>
     </div>
@@ -160,14 +163,21 @@ function drawChart(d) {
   if (!c.length) return;
   const L = d.levels || {};
   const lines = [
-    {v: L.long_entry,  c:'#26a69a', dash:[]},
-    {v: L.short_entry, c:'#ef5350', dash:[]},
-    {v: L.long_exit,   c:'#ff9800', dash:[6,4]},
-    {v: L.short_exit,  c:'#fdd835', dash:[6,4]},
-    {v: d.price,       c:'#4fc3f7', dash:[]},
+    {v: L.long_entry,  c:'#26a69a', dash:[],    label:'20d-high'},
+    {v: L.short_entry, c:'#ef5350', dash:[],    label:'20d-low'},
+    {v: L.long_exit,   c:'#ff9800', dash:[6,4], label:'10d-low'},
+    {v: L.short_exit,  c:'#fdd835', dash:[6,4], label:'10d-high'},
+    {v: d.price,       c:'#4fc3f7', dash:[],    label:'price'},
   ];
+  // derived levels (API-computed): planned entry stops, ATR channel that
+  // follows live price, Donchian midpoint
+  if (L.planned_stop_long  != null) lines.push({v: L.planned_stop_long,  c:'#26a69a', dash:[2,4], label:'stop@long', a:.55});
+  if (L.planned_stop_short != null) lines.push({v: L.planned_stop_short, c:'#ef5350', dash:[2,4], label:'stop@short', a:.55});
+  if (L.atr_upper != null) lines.push({v: L.atr_upper, c:'#ab47bc', dash:[3,5], label:'ATR+2', a:.8});
+  if (L.atr_lower != null) lines.push({v: L.atr_lower, c:'#ab47bc', dash:[3,5], label:'ATR-2', a:.8});
+  if (L.mid != null) lines.push({v: L.mid, c:'#78909c', dash:[1,6], label:'mid', a:.8});
   const t = d.state && d.state.trade;
-  if (t) lines.push({v: t.stop, c:'#e0e0e0', dash:[3,3]});
+  if (t) lines.push({v: t.stop, c:'#e0e0e0', dash:[3,3], label:'stop'});
   let lo = Math.min(...c.map(x=>x.l)), hi = Math.max(...c.map(x=>x.h));
   for (const ln of lines) if (ln.v != null) { lo = Math.min(lo, ln.v); hi = Math.max(hi, ln.v); }
   const pad = (hi-lo)*0.04 || 1; lo -= pad; hi += pad;
@@ -190,16 +200,26 @@ function drawChart(d) {
     const y1 = Y(Math.max(x.o,x.c)), y2 = Y(Math.min(x.o,x.c));
     ctx.fillRect(xc-bw/2, y1, bw, Math.max(1, y2-y1));
   });
-  // level lines + labels
-  lines.forEach(ln => {
+  // level lines + labels (collision-push so near levels never overlap)
+  let prevLabelY = -1e9;
+  lines.slice().sort((a,b)=>(b.v??-1e9)-(a.v??-1e9)).forEach(ln => {
     if (ln.v == null) return;
     const y = Y(ln.v);
+    ctx.globalAlpha = ln.a ?? 1;
     ctx.strokeStyle = ln.c; ctx.setLineDash(ln.dash.map(x=>x*devicePixelRatio));
-    ctx.lineWidth = (ln.c==='#4fc3f7'?2:1.4)*devicePixelRatio;
+    ctx.lineWidth = (ln.c==='#4fc3f7'?2:1.2)*devicePixelRatio;
     ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
-    ctx.setLineDash([]); ctx.fillStyle = ln.c;
-    ctx.fillText(ln.v.toFixed(2), W-64*devicePixelRatio, y-4*devicePixelRatio);
+    ctx.setLineDash([]);
+    let ly = y - 4*devicePixelRatio;
+    // sorted top->bottom, so labels only ever need a nudge DOWNWARD when
+    // they'd overlap the label already placed above them
+    if (ly < prevLabelY + 12*devicePixelRatio) ly = prevLabelY + 12*devicePixelRatio;
+    prevLabelY = ly;
+    ctx.fillStyle = ln.c;
+    ctx.fillText(`${ln.label ?? ''} ${ln.v.toFixed(2)}`.trim(),
+      W - 128*devicePixelRatio, ly);
   });
+  ctx.globalAlpha = 1;
 }
 
 function render(d) {
