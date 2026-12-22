@@ -194,8 +194,6 @@ LONG_BLACKLIST = {
     # TRUMP added 2026-08-08 — political meme coin, high volatility
     # PROVE re-blacklisted 2026-08-10 — 25% WR, -0.25% avg PnL, -$0.22 total
     'BOME', 'USTC', 'RSR',
-    # SOL added 2026-12-21 (T directive 'SOL + jup-yolo should be blocked', confirmed net-negative): SOL ALL signals 30d 55T 60%WR net -$2.20 | 90d 145T 62%WR net -$2.36 — NEVER net-positive on any window. SOL already in SHORT_BLACKLIST (both directions now blocked). SOL is BROAD_MARKET_TOKENS so the price feed survives SKIP (HYPE lesson). REVERT = remove this entry.
-    'SOL',
     # 2026-04-24: REZ, HMSTR, BNB — block both directions
     'REZ', 'HMSTR', 'BNB',
     # 2026-07-21: 48h/72h signal quality analysis — worst performing tokens
@@ -549,8 +547,6 @@ SIGNAL_SOURCE_BLACKLIST = {
     # confluence 12-13 (SYRUP). Soft kill line (not ENABLED=False — CEO chose 'can re-fire').
     # Revert = remove this entry.
     'r2v2-long3',
-    # jup_yolo_mirrored added 2026-12-21 (T directive, confirmed): ALL 30d 77T 64%WR gross -0.96 fees 1.12 net -$2.08 | 7d 19T net -$0.99 | 94% of its bleed is SOL (SOL x jup 30d net -$1.95, all-time127T gross +0.31 fees1.96 net -1.65). Soft kill: validate_source blocks solo AND combos (r2v2 precedent); mirror producer (jup-yolo-mirror.service) keeps running but signals die at the hotset gate. T is the directive owner (signal ships-enabled per his 10-31 rule — he is now ordering the block). REVERT = remove this entry.
-    'jup_yolo_mirrored',
     'accel-300-v4-short-',
     # 2026-08-12: BLOCK hzscore+ standalone — 13T -$0.20 38.5% WR (7d), 6T -$0.09 33% WR (24h).
     # Combos unaffected: hzscore+,return_exhaustion_long 58.3%, hzscore+,mover+ 80%,

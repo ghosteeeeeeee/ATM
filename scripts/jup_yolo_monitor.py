@@ -111,7 +111,10 @@ def load_wallets(quiet: bool = False) -> dict:
 # FIX (bug_hunter M1): ZEC removed — blacklisted BOTH directions in
 # hermes_constants (SHORT_BLACKLIST + LONG_BLACKLIST). It was a dead path
 # that logged "MIRRORED" while add_signal silently returned None.
-TRADEABLE_MARKETS = {'BTC', 'SOL', 'ETH', 'HYPE'}
+TRADEABLE_MARKETS = {'BTC', 'ETH', 'HYPE'}  # SOL removed 2026-12-21 (T: 'only this coin signal pair' — pair-scoped block:
+    # SOL x jup_yolo_mirrored 30d 50T 60%WR gross -1.12 fees 0.83 net -$1.95 = 94% of jup's bleed;
+    # all-time127T gross +0.31 net -1.65. SOL stays tradeable by ALL other signals; jup stays live
+    # on BTC/ETH/HYPE. REVERT = add 'SOL' back (mirror daemon needs restart — loaded at import).
 
 
 def _fetch(url, timeout=10):
