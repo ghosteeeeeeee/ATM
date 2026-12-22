@@ -54765,3 +54765,39 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL flag already on kanban (goal-metrics, report-only)
 
 BY: auto_1hr
+
+## [2026-12-22 23:55 UTC] Hourly Analysis
+
+**Trades:** 1 closed (1 win, 0 losses) — BTC ai-trader-auto LONG manual_trail_hit net +0.14 (pnl_pct +13.03); 1 open (BTC ai-trader-auto LONG -0.03, open 23:33Z)
+**PnL NET:** hour +$0.14 | 24h NET -0.60 (n=14, WR 42.9%, gross -0.46, fees 0.14, payoff 0.54) | 7d NET -2.38 (n=95) | 14d NET -4.85 (n=178)
+
+**Storm:** 🌩️ DUMP — window-min -1.75% / at-run -1.13% (gate FIRES on window-min <= -1.5). Packet emitted to kanban: blocked 120, true-starvation 25 RSI>=35 (104 raw), cf LONG -$2.52 / SHORT +$0.33 / total -$2.18 (touch 24/25). Waiver SHADOW=True ENFORCE=False; storm-confl-waiver CLOSED 11-26 — needs fresh CEO label. NEGATIVE cf, no streak progress.
+
+**Changes:**
+1. None — no bar met.
+
+**No Change Needed:**
+- **Boost:** NO NEW BOOST — n>=5 candidate list empty (best rider 5T 60% net -0.16 fails net limb).
+- **Boost-revert:** NO REVERT — rider post-pin (open>=12-17 13:55Z) 20T 60.0% net -0.50 (WR limb 60.0>55 keep); control other-LONG post-pin 35T 48.6% net -0.64 fell too (tape); atr-trend+ post-boost (open>=12-20 08:55Z) 3T 0% net -0.27 n<10 not evaluable (control 19T 42.1% -1.08); 12-06 PHANTOM skipped. Live weights verified: rider 1.5, pump-chain+ 1.2, bb-squeeze+ 1.0, atr-trend+ 1.4, atr-trend- 1.3, continuation+ 1.3, warrior-sr-confirm+ 0.6, warrior-sr-confirm- 1.0.
+- **SL behavior:** atr_sl_hit 2/14 = 14.3% < 40% → tpsl deployed; hard_max_loss 5/14 = 35.7% dominant-loss class; profitable: profit-monster-trail 4T net +0.10, manual_trail_hit 1T +0.14, mfe_exit 1T +0.01
+- **Arm rate:** unarmed 9/14 = 64.3% < 70% → chop flag cleared 231st consecutive hour (report-only); unarmed 11.1% WR net -0.84 vs armed 5T 100% WR net +0.24
+- **Entry quality:** hour's only close was a trail winner; 24h winners all trail/mfe exits
+- **Signal quality 24h net:** atr-trend- 2T 0% -0.21; btc-pump-rider+ 5T 60.0% -0.16; continuum-trend- 1T 0% -0.12; continuation+ 1T 0% -0.10; continuum-osc+,jup_yolo_mirrored 1T 0% -0.10; jup_yolo_mirrored 2T 100% +0.05; ai-trader-auto 2T 50.0% +0.04
+- **Streak/freq:** 19 -0.11, 20/21/22 no closes, 23 +0.14 — not 3-consec-neg; regime 48h NOT NEUTRAL (NORMAL 17T 52.9% -0.24 / HIGH 8T 37.5% -0.31 / EXTREME 1T 0% -0.12) → no size action (already 0.25x); freq 1 close/hr (bar 20)
+- **Signal inversion:** 0 mismatches (24h)
+- **0%-WR n>=3 (true WR=0):** EMPTY (both 1h and 24h); guardian_orphan 0 (non-signal marker)
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 67.3%/104/+4.38; bb-squeeze+ 87.5%/32/+0.65; atr-trend+ 62.5%/40/+1.36; atr-trend- 65.6%/32/+1.22 — collect only, no boost
+- **Kill policy:** pump-chain family kills executed 12-21; pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 71 : SHORT 24 = 3.0:1 — LONG net -1.17, SHORT net -1.20
+- **PG-NETTED:** 0 lines in current pipeline.log → no new signatures, silent
+
+**Open Questions:**
+- 24h net -0.60 at WR 42.9% payoff 0.54 — improving vs 22:50 (-0.72/0.35); payoff still <1.0
+- storm cf NEGATIVE -2.18 this run — no streak progress possible, waiver still CLOSED
+- rider post-pin net -0.50 at n=20 (WR 60.0% keeps it alive; control also down)
+- atr-trend+ post-boost 3T 0% net -0.27 — n<10, revert unevaluable; watch
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- equity < $10 floor — CRITICAL flag already on kanban (goal-metrics, report-only)
+
+BY: auto_1hr
