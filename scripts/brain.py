@@ -735,14 +735,25 @@ def add_trade(token: str, side_type: str, amount_usdt: float, entry_price: float
     conn_check = get_db_connection()
     cur_check = conn_check.cursor()
     cur_check.execute(
-        "SELECT id FROM trades WHERE token=%s AND server=%s AND status='open' "
-        "AND (signal IS NULL OR signal NOT LIKE '%%-hedge')", (token, server))
+        "SELECT id, direction FROM trades WHERE token=%s AND server=%s AND status='open' "
+        "AND (signal IS NULL OR signal NOT LIKE '%%-hedge') ORDER BY id DESC LIMIT 1",
+        (token, server))
     dup_row = cur_check.fetchone()
-    if dup_row and not force and not (dup_exempt and dup_exempt in (signal or '')):
+    # the exemption is scoped THREE ways (the re-audit): the SAME direction
+    # (an opposite open on HL's netted book would flip the position), the
+    # source seen EITHER as the signal (signal_type wins the insert race and
+    # is often foreign on merged rows — live evidence jup_yolo_long) OR the
+    # strategy (Hermes-{source} always carries the merged source), and only
+    # for the trendline substring.
+    _dup_exempt_hit = bool(dup_row and dup_exempt
+                           and (dup_row[1] or '').upper() == (direction or '').upper()
+                           and (dup_exempt in (signal or '')
+                                or dup_exempt in (strategy or '')))
+    if dup_row and not force and not _dup_exempt_hit:
         print(f"[brain.py] ❌ REJECTED: {token} {direction} — DUPLICATE: open trade exists in PostgreSQL (id={dup_row[0]})")
         cur_check.close(); conn_check.close()
         return None
-    if dup_row and dup_exempt and dup_exempt in (signal or ''):
+    if _dup_exempt_hit:
         print(f"[brain.py] ➕ DUP-EXEMPT ({dup_exempt}): second {direction} row on {token} allowed alongside open trade id={dup_row[0]} (the trendline add)")
     if dup_row and force:
         print(f"[brain.py] ⚠️ FORCE: second tranche on {token} alongside open trade id={dup_row[0]} (CEO --force)")

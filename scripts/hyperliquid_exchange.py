@@ -743,11 +743,54 @@ def place_order(name, side, sz, price=None, order_type="Limit", tif="Gtc",
         return {"success": False, "error": str(e)}
 
 
-def close_position(name, slippage=0.02):
+def close_position(name, slippage=0.02, direction=None,
+                   exclude_trade_id=None, exclude_signal=None):
     """
+
+    # the sibling gate (the choke point — see the docstring)
+    try:
+        from psycopg2 import connect as _pgc
+        _sc = _pgc(host='/var/run/postgresql', database='brain', user='postgres')
+        _scu = _sc.cursor()
+        _q = ("SELECT COUNT(*) FROM trades WHERE token=%s AND status='open' "
+              "AND (signal IS NULL OR signal NOT LIKE '%%-hedge')")
+        _p = [name.upper()]
+        if direction:
+            _q += " AND direction=%s"
+            _p.append(direction.upper())
+        if exclude_trade_id is not None:
+            _q += " AND id<>%s"
+            _p.append(exclude_trade_id)
+        if exclude_signal:
+            _q += " AND (signal IS NULL OR signal NOT LIKE '%%' || %s || '%%')"
+            _p.append(exclude_signal)
+        _scu.execute(_q, tuple(_p))
+        _siblings = _scu.fetchone()[0]
+        _scu.close(); _sc.close()
+    except Exception as _se:
+        # fail-open to the old behavior: the single-row case is the norm and
+        # a rare DB error must not strand the exchange position
+        print(f"[HYPE] sibling check failed ({_se}) — closing as before")
+        _siblings = 0
+    if _siblings > 0:
+        print(f"[HYPE] DEFERRED close {direction or '?'} {name}: {_siblings} sibling row(s) still open — the merged position stays (the last-out closes it)")
+        return {"success": False, "deferred": True,
+                "message": f"{_siblings} sibling rows open — HL close deferred"}
+
     Close an open position via /exchange.
     Gets position size from /info (separate pool), then places reduce-only
     GTC limit at current mid price (properly rounded to tick size).
+
+    The sibling-row gate (bug_hunter finding 4, the CEO's add directive):
+    multiple DB rows can share ONE merged HL position (the trendline adds)
+    and this call flattens 100% of the exchange position — a per-row exit
+    would strip the sibling rows' real exposure. Close only when this is
+    the LAST open row for this token[+direction] (the last-out closes).
+    Returns {"success": False, "deferred": True, ...} when deferred; the
+    direction/exclude params exist so a caller's OWN open row never counts
+    as its own sibling. The gate is HERE (not in mirror_close) so the
+    direct callers — guardian's emergency hard-stops and continuum — are
+    covered too.
 
     Args:
         name: token symbol
@@ -1552,7 +1595,9 @@ def mirror_open_batch(token_infos: list, prices: dict = None) -> dict:
         return {"success": False, "results": [], "errors": [str(e)]}
 
 
-def mirror_close(token: str, direction: str, exit_price: float = None) -> dict:
+def mirror_close(token: str, direction: str, exit_price: float = None,
+                 exclude_signal: str = None) -> dict:
+    _exclude_signal = exclude_signal
     """
     Close a real Hyperliquid position mirroring a paper close.
     BLOCKED if live trading constant is disabled.
@@ -1567,33 +1612,11 @@ def mirror_close(token: str, direction: str, exit_price: float = None) -> dict:
     if not LIVE_TRADING_ENABLED:
         raise RuntimeError(f"mirror_close({token}): live trading constant disabled")
 
-    # the sibling-row gate (bug_hunter finding 4, the CEO's add directive):
-    # multiple DB rows can share ONE merged HL position (the trendline adds)
-    # and this call closes 100% of the exchange position — a per-row exit
-    # would strip the sibling rows' real exposure (the DB/HL divergence the
-    # 15 historical overlapping pairs show). Close only when this is the
-    # LAST open row for this token+direction (the last-out closes).
-    try:
-        from psycopg2 import connect as _pgc
-        _sc = _pgc(host='/var/run/postgresql', database='brain', user='postgres')
-        _scu = _sc.cursor()
-        _scu.execute(
-            "SELECT COUNT(*) FROM trades WHERE token=%s AND direction=%s AND status='open'",
-            (token.upper(), direction.upper()))
-        _siblings = _scu.fetchone()[0]
-        _scu.close(); _sc.close()
-    except Exception as _se:
-        # fail-open to the current behavior: the single-row case is the norm
-        # and a rare DB error must not strand the exchange position
-        # (hype-sync/guardian reconcile divergence)
-        print(f"[HYPE Mirror] sibling check failed ({_se}) — closing on HL as before")
-        _siblings = 0
-    if _siblings > 0:
-        print(f"[HYPE Mirror] DEFERRED close {direction} {token}: {_siblings} sibling row(s) still open — the merged position stays for them (the last-out closes it)")
-        return {"success": False, "deferred": True,
-                "message": f"{_siblings} sibling rows open — HL close deferred"}
+    result = close_position(token, direction=direction,
+                            exclude_signal=_exclude_signal)
 
-    result = close_position(token)
+    if isinstance(result, dict) and result.get("deferred"):
+        return result   # the sibling gate deferred it — not a failure
 
     if result.get("success"):
         # BUG-17 fix: poll HL fills up to 3 times with 2s delay (was single query).

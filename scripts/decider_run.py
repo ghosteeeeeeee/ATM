@@ -4068,7 +4068,8 @@ def _run_hot_set():
                 continue
 
             if ((is_position_open(token)
-                 and 'ai-trader-trend' not in (hot_sig.get('source') or ''))
+                 and ('ai-trader-trend' not in (hot_sig.get('source') or '')
+                      or not _same_direction_open(token, direction)))
                     or get_position_count() >= MAX_POS):
                 continue
 
@@ -4672,6 +4673,27 @@ def _fade_crash_postflip_shadow(token, source, pre_direction, live_verdict, cras
 
 
 # ─── Main Run ────────────────────────────────────────────────────
+
+def _same_direction_open(token: str, direction: str) -> bool:
+    """True when an open DB row exists for THIS token+direction (the
+    trendline add exemption's scope — the opposite direction must keep
+    the original skip: HL nets one position per coin, an opposite open
+    would flip it while the DB records two opposing rows). DB errors
+    return True = no exemption (fail-closed)."""
+    try:
+        from psycopg2 import connect as _pgc
+        _c = _pgc(host='/var/run/postgresql', database='brain', user='postgres')
+        _cu = _c.cursor()
+        _cu.execute(
+            "SELECT 1 FROM trades WHERE token=%s AND direction=%s AND status='open' "
+            "AND (signal IS NULL OR signal NOT LIKE '%%-hedge') LIMIT 1",
+            (token.upper(), direction.upper()))
+        _row = _cu.fetchone()
+        _cu.close(); _c.close()
+        return _row is not None
+    except Exception:
+        return True
+
 
 def run(dry_run=False):
     paper = not is_live_trading_enabled()
@@ -5282,17 +5304,21 @@ def run(dry_run=False):
 
         # Check if already open
         # the CEO's add directive (2026-12-21): a trendline break ADDS to an
-        # existing same-direction position — this gate (direction-agnostic
-        # is_position_open) is what actually blocks it before execute_trade
-        # is ever reached, so the exemption lives HERE (source read from the
-        # sig dict; `source` is not yet bound at this point)
-        if (is_position_open(token)
-                and 'ai-trader-trend' not in (sig.get('source') or '')):
-            log(f'SKIP: {token} already open')
-            if sig_id:
-                mark_signal_executed(token, direction, 'SKIPPED', signal_id=sig_id)
-            skipped += 1
-            continue
+        # existing position IN THE SAME DIRECTION — this gate (direction-
+        # agnostic is_position_open) is what actually blocks it before
+        # execute_trade is reached, so the exemption lives HERE, SCOPED TO
+        # THE SAME DIRECTION: an opposite-direction row keeps the original
+        # skip (on HL's netted book an opposite open would flip the position
+        # while the DB records two opposing rows). The DB error path keeps
+        # the original skip (fail-closed for the exemption).
+        if is_position_open(token):
+            _tl_add = 'ai-trader-trend' in (sig.get('source') or '')
+            if not _tl_add or not _same_direction_open(token, direction):
+                log(f'SKIP: {token} already open')
+                if sig_id:
+                    mark_signal_executed(token, direction, 'SKIPPED', signal_id=sig_id)
+                skipped += 1
+                continue
 
         # ── Guardian closing race-condition gate ───────────────────────────────
         # Guardian writes a marker before closing an orphan position. The marker

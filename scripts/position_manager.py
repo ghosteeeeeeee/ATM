@@ -1677,6 +1677,13 @@ def close_paper_position(trade_id: int, reason: str, exit_detail: str = None) ->
         # Bug-3 fix: check success key explicitly, not dict truthiness (empty dict is falsy).
         # Bug-F fix: wrap in try/finally to prevent connection leak on partial failure.
         hl_exit_price_used = None  # Track HL exit price for signal_outcomes
+        # (bug_hunter finding 5, noted): a DEFERRED row closes with paper pnl
+        # and hype_realized_pnl=NULL, while the LAST row's close backfills the
+        # WHOLE merged position's HL realized pnl onto itself — group sums
+        # overstate by the deferred row's share, and the #391 netted-sibling
+        # reconcile only pairs rows closing within 15s (deferral-separated
+        # exits won't meet it). Exposure safety wins; widen #391's pairing
+        # window or allocate by notional when the adds become frequent.
         if hl_exit_info and hl_exit_info.get('success') and hl_exit_info.get('hl_realized_pnl') is not None:
             try:
                 conn2 = get_db_connection()

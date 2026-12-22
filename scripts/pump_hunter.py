@@ -795,7 +795,8 @@ def check_pump_exits():
             # Close via Hyperliquid
             if LIVE_MODE:
                 try:
-                    close_result = mirror_close(token, direction, cur_price)
+                    close_result = mirror_close(token, direction, cur_price,
+                                               exclude_signal='pump_hunter')
                     log(f"  mirror_close: {close_result}", "CLOSE")
                 except RuntimeError as e:
                     # HL TP/SL likely already closed the position — verify via HL API

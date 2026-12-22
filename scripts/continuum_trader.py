@@ -258,14 +258,18 @@ def place_hl_order(side: str, size_usd: float, token: str = 'BTC') -> dict:
         traceback.print_exc()
         return {'success': False, 'error': str(e)}
 
-def close_hl_position(token: str = 'BTC') -> dict:
-    """Close HL position for this token."""
+def close_hl_position(token: str = 'BTC', direction: str = None) -> dict:
+    """Close HL position for this token (direction scopes the sibling
+    gate — the deferred result means another row still holds the merged
+    position; the caller logs it and returns without forcing)."""
     try:
         import sys as _sys
         _sys.path.insert(0, '/root/.hermes/scripts')
         from hyperliquid_exchange import close_position
         print(f"[TRADER] Closing {token} position on HL (slippage=2%)...")
-        result = close_position(token, slippage=0.02)
+        result = close_position(token, slippage=0.02, direction=direction)
+        if isinstance(result, dict) and result.get('deferred'):
+            print(f"[TRADER] CLOSE DEFERRED: {result.get('message')}")
         if result.get('success'):
             print(f"[TRADER] POSITION CLOSED SUCCESSFULLY")
         else:
@@ -455,7 +459,7 @@ class ContinuumTrader:
                                     pnl = (state.price - pos['entry_price']) * (1 if pos['side'] == 'LONG' else -1)
                                     print(f"[TRADER] Closing {pos['side']} @ entry ${pos['entry_price']:.1f} | PnL: {pnl:+.2f}%")
                                     if not PAPER_MODE:
-                                        result = close_hl_position()
+                                        result = close_hl_position(direction=pos['side'])
                                         if result.get('success') or 'No open position' in str(result.get('message', '')):
                                             track_exit(pos['entry_price'], state.price, pnl)
                                     else:
@@ -475,7 +479,7 @@ class ContinuumTrader:
                             pnl = (state.price - pos['entry_price']) * (1 if pos['side'] == 'LONG' else -1)
                             print(f"[TRADER] Closing {pos['side']} @ entry ${pos['entry_price']:.1f} | PnL: {pnl:+.2f}%")
                             if not PAPER_MODE:
-                                result = close_hl_position()
+                                result = close_hl_position(direction=pos['side'])
                                 if result.get('success') or 'No open position' in str(result.get('message', '')):
                                     track_exit(pos['entry_price'], state.price, pnl)
                             else:
@@ -493,7 +497,7 @@ class ContinuumTrader:
                     pnl = (state.price - pos['entry_price']) * (1 if pos['side'] == 'LONG' else -1)
                     print(f"[TRADER] Closing orphaned {pos['side']} @ entry ${pos['entry_price']:.1f}")
                     if not PAPER_MODE:
-                        result = close_hl_position()
+                        result = close_hl_position(direction=pos['side'])
                         err = (result.get('error') or result.get('message') or '')
                         if result.get('success'):
                             print(f"[TRADER] Orphaned position closed")
@@ -726,7 +730,7 @@ class ContinuumTrader:
                     print("[TRADER] Live trading disabled (kill switch)")
                     return
                 
-                result = close_hl_position()
+                result = close_hl_position(direction=pos['side'])
                 if result.get('success'):
                     print(f"[TRADER] POSITION CLOSED: PnL ${pnl:+.2f}")
                     track_exit(pos['entry_price'], state.price, pnl)
