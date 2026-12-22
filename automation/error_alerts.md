@@ -9552,3 +9552,9 @@
 
 ## Error Alerts — 2026-12-22 07:00 UTC
 - **[WARN]** (freq_deviation_shadow): `btc-pump-rider+`: FREQ DEVIATION UNDER source=btc-pump-rider+ baseline=0.125/h current=0.000/h ratio=0.00 n_base=42 n_cur=0
+
+## Error Alerts — 2026-12-22 07:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2026-12-22 07:47 UTC
+- **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
