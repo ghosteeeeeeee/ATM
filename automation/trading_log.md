@@ -55149,3 +55149,77 @@ BY: daily_orchestrator
 - equity < $10 floor — CRITICAL flag already on kanban (goal-metrics, report-only)
 
 BY: auto_1hr
+
+## [2026-12-23 09:50 UTC] Hourly Analysis
+
+**Trades:** 0 closed (0 wins, 0 losses) | 1 open (BTC ai-trader-auto SHORT 0.01 open 01:37Z)
+**PnL NET:** hour $0.00 | 24h NET -0.63 (n=12, gross -0.51, fees 0.12, payoff 0.66, WR 33.3%) | 7d NET -2.50 (n=91, WR 50.5%) | 14d NET -4.51 (n=174, WR 48.9%)
+
+**Storm:** no storm (window-min -0.32% / at-run -0.20%)
+
+**Changes:**
+1. None — no bar met.
+
+**No Change Needed:**
+- **CHOP FLAG FIRES (1st hr this cycle):** unarmed 9/12 = 75.0% > 70% (WR 11.1% net -0.83 vs armed 3T 100% net +0.20) — report-only, stall stack owns the fix, no new gate.
+- **Boost:** NO NEW BOOST — n>=5 candidate list empty.
+- **Boost-revert:** NO REVERT — rider post-pin (open>=12-17 13:55Z) 20T 60.0% net -0.50 (WR limb 60>55 keeps; control other-LONG post-pin 37T 45.9% net -0.83 fell too = tape); atr-trend+ strict post-boost (open>=12-20 08:55Z) 3T 0% net -0.27 n<10 not evaluable; 12-06 PHANTOM skipped. Live weights verified: rider 1.5, atr-trend+ 1.4, atr-trend- 1.3, bb-squeeze+ 1.0, pump-chain+ 1.2, continuation+ 1.3, warrior-sr-confirm+ 0.6, jup_yolo_mirrored 1.25, ai-trader-auto 1.0.
+- **SL behavior:** atr_sl_hit 2/12 = 16.7% < 40% → tpsl deployed; hard_max_loss 4/12 = 33.3% dominant; manual_sl_hit 2/12 = 16.7%; profitable: profit-monster-trail 2T net +0.06, manual_trail_hit 1T +0.14, mfe_exit 1T +0.01
+- **Entry quality:** 0 closes this hour; 24h winners all trail/mfe exits
+- **Signal quality 24h net:** continuation+ 1T 0% -0.10; atr-trend- 1T 0% -0.11; continuum-osc+,jup_yolo_mirrored 1T 0% -0.10; continuum-trend- 1T 0% -0.12; ai-trader-auto 3T 33.3% -0.05; btc-pump-rider+ 4T 50.0% -0.16; jup_yolo_mirrored 1T 100% +0.01
+- **Streak/freq:** 00 -0.19, 01-09 no closes — not 3-consec-neg; freq 0 closes/hr (bar 20)
+- **Signal inversion:** 0 mismatches (24h)
+- **0%-WR n>=3:** EMPTY (24h, excluding guardian_orphan); guardian_orphan 0
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 67.3%/104/+4.38; bb-squeeze+ 87.1%/31/+0.71; atr-trend+ 62.5%/40/+1.36; atr-trend- 65.6%/32/+1.22 — collect only, no boost
+- **Kill policy:** pump-chain family kills executed 12-21; pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 69 : SHORT 22 = 3.1:1 — LONG net -1.39, SHORT net -1.10
+- **PG-NETTED:** 0 lines in current pipeline.log → no new signatures, silent
+- **Regime 48h:** NORMAL 16T 50.0% -0.26 / HIGH 7T 28.6% -0.39 / EXTREME 1T 0% -0.12 — NOT NEUTRAL, no size action (already 0.25x)
+
+**Open Questions:**
+- 24h net -0.63 at WR 33.3% payoff 0.66 — payoff improved from 0.55, WR flat-to-down
+- CHOP FLAG back on at 75.0% unarmed (cleared last hour at 69.2%)
+- rider post-pin net -0.50 at n=20 (WR 60.0% keeps it alive; control also down)
+- atr-trend+ post-boost strict n=3 (n<10) — wait for n>=10
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- equity < $10 floor — CRITICAL flag already on kanban (goal-metrics, report-only)
+
+BY: auto_1hr
+
+## [2026-12-23 10:50 UTC] Hourly Analysis
+
+**Trades:** 0 closed (0 wins, 0 losses) | 1 open (BTC ai-trader-auto SHORT -0.01 open 01:37Z)
+**PnL NET:** hour $0.00 | 24h NET -0.52 (n=11, gross -0.41, fees 0.11, payoff 0.66, WR 36.4%) | 7d LONG 69 : SHORT 22 = 3.1:1 (LONG net -1.39, SHORT net -1.10)
+
+**Storm:** no storm (window-min -0.05% / at-run +0.17%)
+
+**Changes:**
+1. None — no bar met.
+
+**No Change Needed:**
+- **CHOP FLAG FIRES (8th hr this cycle):** unarmed 8/11 = 72.7% > 70% (WR 12.5% net -0.72 vs armed 3T 100% net +0.20) — report-only, stall stack owns the fix, no new gate.
+- **Boost:** NO NEW BOOST — n>=5 candidate list empty.
+- **Boost-revert:** NO REVERT — rider post-pin (open>=12-17 13:55Z) 20T 60.0% net -0.50 (WR limb 60>55 keeps; control other-LONG post-pin 37T 45.9% net -0.83 fell too = tape); atr-trend+ strict post-boost (open>=12-20 08:55Z) 3T 0% net -0.27 n<10 not evaluable; 12-06 PHANTOM skipped. Live weights verified: rider 1.5, atr-trend+ 1.4, atr-trend- 1.3, bb-squeeze+ 1.0, pump-chain+ 1.2, continuation+ 1.3, warrior-sr-confirm+ 0.6, jup_yolo_mirrored 1.25.
+- **SL behavior:** atr_sl_hit 1/11 = 9.1% < 40% → tpsl deployed; hard_max_loss 4/11 = 36.4% dominant; manual_sl_hit 2/11 = 18.2%; profitable: profit-monster-trail 2T net +0.06, manual_trail_hit 1T +0.14, mfe_exit 1T +0.01
+- **Entry quality:** 0 closes this hour; 24h winners all trail/mfe exits
+- **Signal quality 24h net:** continuum-trend- 1T 0% -0.12; continuation+ 1T 0% -0.10; continuum-osc+,jup_yolo_mirrored 1T 0% -0.10; btc-pump-rider+ 4T 50.0% -0.16; ai-trader-auto 3T 33.3% -0.05; jup_yolo_mirrored 1T 100% +0.01
+- **Streak/freq:** last 6h 0 closes — not 3-consec-neg; freq 0 closes/hr (bar 20)
+- **Signal inversion:** 0 mismatches (24h)
+- **0%-WR n>=3:** EMPTY (last hour, excluding guardian_orphan); guardian_orphan 24h 0
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 67.3%/104/+4.38; bb-squeeze+ 86.2%/29/+0.84; atr-trend+ 62.5%/40/+1.36; atr-trend- 65.6%/32/+1.22 — collect only, no boost
+- **Kill policy:** pump-chain family kills executed 12-21; pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 69 : SHORT 22 = 3.1:1 — LONG net -1.39, SHORT net -1.10
+- **PG-NETTED:** 0 lines in current pipeline.log → no new signatures, silent (17426/17428 already in kanban)
+- **Regime 48h:** NORMAL 15T 46.7% -0.13 / HIGH 7T 28.6% -0.31 / EXTREME 1T 0% -0.11 — NOT NEUTRAL, no size action (already 0.25x)
+
+**Open Questions:**
+- 24h net -0.52 at WR 36.4% payoff 0.66 — improving from -0.63; payoff still <1.0
+- CHOP FLAG 8th hr at 72.7% unarmed
+- rider post-pin net -0.50 at n=20 (WR 60.0% keeps it alive; control also down)
+- atr-trend+ post-boost strict n=3 (n<10) — wait for n>=10
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- equity < $10 floor — CRITICAL flag already on kanban (goal-metrics, report-only)
+
+BY: auto_1hr
