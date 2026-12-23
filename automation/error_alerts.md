@@ -9580,3 +9580,87 @@
 ## Error Alerts — 2026-12-22 13:22 UTC
 - **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
 - **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB (disk 85%)
+
+## Error Alerts — 2026-12-22 14:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-22 15:00 UTC
+- **[WARN]** (freq_deviation_shadow): `atr-trend+`: FREQ DEVIATION UNDER source=atr-trend+ baseline=0.030/h current=0.000/h ratio=0.00 n_base=10 n_cur=0
+
+## Error Alerts — 2026-12-22 15:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 0 old logs, freed 0.0MB; journal vacuum -> 300M (freed 86.3M) (disk 85%)
+
+## Error Alerts — 2026-12-22 15:47 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-22 16:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-22 16:47 UTC
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum +N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-22 17:00 UTC
+- **[WARN]** (freq_deviation_shadow): `jup_yolo_mirrored`: FREQ DEVIATION UNDER source=jup_yolo_mirrored baseline=0.113/h current=0.042/h ratio=0.37 n_base=38 n_cur=1
+
+## Error Alerts — 2026-12-22 17:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-22 17:47 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+NEUTRAL+TOK, allowing despite TOK filter`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-22 18:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-22 19:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-22 19:47 UTC
+- **REPEATED** (9x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] ME TOK — continuum says DECLINING+LEAN_BULL+AT, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-22 20:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-22 20:47 UTC
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
+- **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   [TS] [TOK] pending order btc-auto-ladder-long-N: momentum confirm data missing — fill deferred (TOK-safe)`
+
+## Error Alerts — 2026-12-22 21:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 0 old logs, freed 0.0MB; journal vacuum -> 300M (freed 85.3M) (disk 85%)
+
+## Error Alerts — 2026-12-22 22:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-22 22:47 UTC
+- **REPEATED** (8x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+TOK+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-22 23:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-22 23:47 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [TS] [TOK] pending order btc-auto-ladder-N: momentum confirm data missing — fill deferred (TOK-safe)`
+- **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] CC TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-23 00:00 UTC
+- **[WARN]** (freq_deviation_shadow): `ai-trader-auto`: FREQ DEVIATION OVER source=ai-trader-auto baseline=0.054/h current=0.125/h ratio=2.33 n_base=18 n_cur=3
+
+## Error Alerts — 2026-12-23 00:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-23 00:47 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-23 01:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-23 01:47 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] AR TOK BLOCKED — WARNING — MOMENTUM`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] AR TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-23 02:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-23 02:47 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MULTI_ALT`

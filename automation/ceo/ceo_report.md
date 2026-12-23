@@ -2966,3 +2966,27 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 12T -0.14 41.7% | 7d 95T -1.44 51.6%
 ### Findings: clean — equity $7.63 still below $10 floor (escalated 12-21, T pending; steer-006 live), disk 85% WARN only. Regime-specialists (14d, n>=5): btc-pump-rider+ wins HIGH 24T 70.8% +0.21 / EXTREME 8T 75.0% +0.19 but loses NORMAL 11T 45.5% -0.48; atr-trend+ NORMAL 10T 60% +0.19. No signal action taken (read-only).
 ### Recommendation: none — equity-floor escalation stays with T; consider HIGH/EXTREME-only conditioning for btc-pump-rider+ in the weekly deep run.
+
+## CEO Status — 20261222T144634Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 15T -0.49 40.0% | 7d 97T -1.47 51.5%
+### Findings: clean — equity $7.63 still below $10 floor (T pending, steer-006 live); disk 85% WARN hourly, journal vacuum self-capping. Regime (rotating Q): 15m SHORT_BIAS, continuum ABOVE EMA300 (flipped 00:47Z), vol LOW, market CALM/Wyckoff ACCUMULATION — mixed signal: 15m says short-bias while continuum says up; chop protocol (trail-or-nothing, no fresh directional entries) remains correct posture. 48h trade regime NOT NEUTRAL (NORMAL/HIGH only), no size action needed.
+### Recommendation: none — equity-floor decision stays with T; weekly deep run should reconcile SHORT_BIAS vs ABOVE-continuum before any directional re-arm.
+
+## CEO Status — 20261222T184635Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 13T -0.48 38.5% | 7d 95T -1.45 51.6%
+### Findings: New-errors question — no new error classes; disk 85% used WARN recurring hourly (16:22/17:22/18:22), jup_yolo_mirrored freq deviation UNDER (0.37x baseline), rest routine momentum block/override spam. DB open_pos=1 vs CURRENT.md "0 open FLAT" at 16:50 — position opened since report, not a discrepancy.
+### Recommendation: Disk usage at 85% threshold — schedule log/data cleanup before it trips 90%+.
+
+## CEO Status — 20261222T224635Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 15T -0.57 40.0% | 7d 94T -1.54 52.1% (DB-verified; 7d drifted from report's 96T/-1.63)
+### Findings: (1) New open pos since 20:56 — BTC LONG ai-trader-auto opened 21:24Z, system was FLAT at last audit; chop-protocol note says no fresh directional entries, worth a look. (2) disk 85% WARN recurring every 2h in error_alerts (journal vacuum freed 85M, still 85%). (3) Equity floor $7.45<$10 still AWAITING T since 12-21. Proactive Q8 (regime): 15m LONG_BIAS vs 4h SHORT_BIAS disagree, continuum ABOVE, vol NORMAL → chop protocol UPHELD; regime.db still 0 bytes (standing gap).
+### Recommendation: T to rule on the BTC LONG entered during chop + equity-floor decision (both await T); disk cleanup at weekly deep run.
+
+## CEO Status — 20261223T024636Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 15T -0.68 33.3% | 7d 94T -1.50 51.1%
+### Findings: disk 85% used (3x WARN, hourly); equity $7.45 < $10 floor still AWAITING T since 12-21; regime-specialist Q: btc-pump-rider+ HIGH is the only clear winner cell (18T +0.19 72.2%), jup_yolo_mirrored HIGH worst (10T -0.51 40%)
+### Recommendation: T to resolve equity-floor decision; check disk usage growth before it hits 90%

@@ -1,9 +1,9 @@
 # Signal Performance Report
-**Generated:** 2026-12-22 12:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-23 00:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,403 | **WR:** 51.9% | **PnL:** -149.85%
-- **Date range:** 2026-07-29 → 2026-12-22
+- **Total trades (all time):** 4,410 | **WR:** 51.8% | **PnL:** -152.88%
+- **Date range:** 2026-07-29 → 2026-12-23
 
 ---
 
@@ -23,9 +23,8 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| atr-trend- | SHORT | 3 | 33.3% | -1.41 | ❓ | Needs more data |
-| btc-pump-rider+ | LONG | 4 | 50.0% | +0.18 | ❓ | Needs more data |
-| ai-trader-auto | SHORT | 2 | 50.0% | +1.66 | ❓ | Needs more data |
+| btc-pump-rider+ | LONG | 5 | 40.0% | -0.77 | ❓ | Borderline |
+| ai-trader-auto | LONG | 3 | 33.3% | -0.57 | ❓ | Needs more data |
 
 ---
 
@@ -43,9 +42,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] atr-trend- SHORT** — WR=33.3%, PnL=-1.41% over 3 trades. Monitor next cycle.
-2. **[WATCH] btc-pump-rider+ LONG** — WR=50.0%, PnL=+0.18% over 4 trades. Monitor next cycle.
-3. **[WATCH] ai-trader-auto SHORT** — WR=50.0%, PnL=+1.66% over 2 trades. Monitor next cycle.
+1. **[WATCH] btc-pump-rider+ LONG** — WR=40.0%, PnL=-0.77% over 5 trades. Monitor next cycle.
+2. **[WATCH] ai-trader-auto LONG** — WR=33.3%, PnL=-0.57% over 3 trades. Monitor next cycle.
 
 ---
 
