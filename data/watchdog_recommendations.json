@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-23T18:28:37.364332+00:00",
+  "timestamp": "2026-12-23T19:28:37.857480+00:00",
   "steers": [
     {
       "severity": "urgent",
       "category": "health",
       "title": "Losing streak: 14/20 recent trades lost",
-      "detail": "Win rate 25% over last 20 trades. Total PnL: -1.11 USDT. 13/14 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: hard_max_loss x6, manual_sl_hit x4, atr_sl_hit x4.",
+      "detail": "Win rate 25% over last 20 trades. Total PnL: -1.11 USDT. 13/14 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: hard_max_loss x6, atr_sl_hit x4, manual_sl_hit x4.",
       "auto_executable": false,
       "id": "steer-001"
     },
@@ -13,7 +13,7 @@
       "severity": "warning",
       "category": "health",
       "title": "Signal 'ai-trader-auto' losing streak: 4 consecutive losses",
-      "detail": "Net -0.24 USDT over last 20 trades (window losses: -0.39). MONITOR, not disable \u2014 windows green: 7d +0.33 (n=13, WR 31%), 14d +0.37 (n=21). Last-N window absorbed an old losing cluster.",
+      "detail": "Net -0.24 USDT over last 20 trades (window losses: -0.39). MONITOR, not disable \u2014 windows green: 7d +0.43 (n=12, WR 33%), 14d +0.37 (n=21). Last-N window absorbed an old losing cluster.",
       "auto_executable": false,
       "id": "steer-002"
     },
@@ -36,8 +36,8 @@
     {
       "severity": "warning",
       "category": "health",
-      "title": "Arm rate 52.8% below break-even 66.0% (14d)",
-      "detail": "94 trades reached +0.4% momentum (+4.70 USDT) vs 84 stalled (-8.14). At current per-trade economics the book needs 66.0% of trades to reach momentum; actual 52.8% (gap -13.2pp). Split: SHORT reach 63.9% vs LONG 50.0% \u2014 the LONG side drives the gap. Low-reach cohorts (n>=8, reach<55%): jup_yolo_mirrored LONG reach 50% (n=30, -0.76). warrior-sr-confirm+ LONG reach 25% (n=8, -0.46). bb-squeeze+ LONG reach 41% (n=17, -0.28). atr-trend- SHORT reach 50% (n=8, -0.27). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
+      "title": "Arm rate 53.1% below break-even 65.6% (14d)",
+      "detail": "94 trades reached +0.4% momentum (+4.70 USDT) vs 83 stalled (-7.92). At current per-trade economics the book needs 65.6% of trades to reach momentum; actual 53.1% (gap -12.5pp). Split: SHORT reach 63.9% vs LONG 50.4% \u2014 the LONG side drives the gap. Low-reach cohorts (n>=8, reach<55%): jup_yolo_mirrored LONG reach 50% (n=30, -0.76). warrior-sr-confirm+ LONG reach 25% (n=8, -0.46). bb-squeeze+ LONG reach 41% (n=17, -0.28). atr-trend- SHORT reach 50% (n=8, -0.27). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
       "id": "steer-005"
     },
@@ -54,20 +54,16 @@
   "regime": {
     "btc_15m": "LONG_BIAS",
     "btc_4h": "LONG_BIAS",
-    "continuum": "AT",
+    "continuum": "ABOVE",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "POS",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
+    "acceleration_state": "FLAT",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.5,
+    "linreg_alignment": 0.75,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "CALM",
-    "trend_quality": "UP"
+    "market_phase": "DECLINING",
+    "trend_quality": "STRONG_UP"
   },
-  "open_count": 0,
-  "deep_analysis": "ONDO LONG passes precheck. Writing analysis and merging into recommendations.\n```\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\nTRADE WATCHDOG \u2014 CRITICAL\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nOpen Trades: 1 (0 long, 1 short)\nUnrealized PnL: -0.15 USDT\nRegime: bull (LONG_BIAS/AT/STRONG_UP) | Volatility: LOW\nEquity: $6.65 below $10 floor (health 5/10)\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udd34 [urgent] BTC SHORT #17542 wrong side \u2014 entered meta_rsi 9.16 (oversold short) into resolving LONG_BIAS/STRONG_UP; price +1.4% against, SL 47112 ~0.47% away. Exit if 1m holds above EMA300 15-30m or SL tags. Fresh-today = would not re-open. age=<re-test this cycle, condition HOLDS>\n\ud83d\udd34 [urgent] Chop-bleed 7d 92.0% of gross loss (45T, NULL-mfe 0, net -$1.33) \u2014 at entry-quality-deterioration threshold; arm rate 53.4% vs 65.6% breakeven\n\ud83d\udfe1 [warning] Equity $6.65 < $10 floor \u2014 size-reduce inert; keep/pause/kill = T's decision (escalated 12-21)\n\ud83d\udfe1 [warning] Last-20 7W/13L net -$0.71 \u2014 armed 9T +$0.33 vs unarmed 11T -$1.04 = arm-gap, not wrong-signal kills\n\ud83d\udfe1 [warning] BTC 15m flips 28/24h \u2265 p95(26) \u2014 direction state unstable; condition-based steers only\n\ud83d\udfe2 [info] ai-trader-auto 7d +$0.53 / 14d +$0.57 both green \u2014 MONITOR, no kill (steer-003 windows verified)\n\ud83d\udfe2 [info] Dead signals warrior-sr-confirm+/oversold-bounce+/volume-breakout-long+/doji-bottom-long: 0 trades 7d, already killed \u2014 NO action\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nThe lone open short is on the wrong side twice: RSI 9.16 oversold entry (BANANA SHORT pattern) and regime already LONG_BIAS/STRONG_UP. Winning side this window = armed btc-pump-rider+ LONG trails (NEAR/DOT/ICP all profit-monster-trail). Mirror image losses: ai-trader oversold LONGs at meta_rsi ~29 also hit manual_sl \u2014 oscillator-extreme entries losing on BOTH sides; only mid-band (50-57) armed trails win. Chop-bleed at 92% (7d) means the fix is arm/stall + entry quality, not exit tweaks or signal kills (entry filters measured-rejected #412-414).\n\n\u2500\u2500 Recommendations \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n1. Act on #17542: exit-condition steer above; no averaging down\n2. No new shorts while aggregate LONG_BIAS + STRONG_UP; prefer LONG at meta_rsi 50-60\n3. No size increase while equity < floor + chop-bleed \u226592%; T owns keep/pause/kill\n4. PUSH arm/stall stack work (unarmed bleed owns the fix) \u2014 not signal disables\n5. AI pick: ONDO LONG rsi=57.3 \u2014 PICK (watchlist only \u2014 AI_TRADER_ENABLED=False, will NOT execute)\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n```\n",
-  "agent_timestamp": "2026-12-23T17:34:07.828535+00:00",
-  "regime_context": "Source: watchdog regime_summary + continuum_data (17:27Z) + 15m_regime.log.\nBTC 15m LONG_BIAS, BTC 4h LONG_BIAS, continuum AT (price ~46893 vs EMA300 ~46905, 10 bars consecutive AT), volatility LOW, volume LOW, velocity SLOW, acceleration POSITIVE, linreg LEAN_BULL, trend_quality STRONG_UP, market_phase CALM, zscore POS.\nAggregate tape: 37 long_bias / 12 short_bias / 73 neutral of 122 scanned = LONG_BIAS.\nFlip rate 24h: aggregate 14 (normal), BTC 28 (p95-unstable) \u2014 BTC 15m direction churning above the 26-flip p95 line; snapshot directional prose is cheap for BTC specifically this cycle, condition-based wording only.\nImplication: portfolio is 1 short / 0 long against a LONG_BIAS STRONG_UP tape. The lone open position fights the regime; recent money was made by armed LONG trails (btc-pump-rider+), not shorts. No blanket regime kill proposed \u2014 but new entries this cycle should prefer LONG-side alignment, and the open BTC short needs an explicit exit condition (below).",
-  "pattern_alerts": "VERIFIED (PG, queried this cycle):\n\n1) CHOP-BLEED at threshold \u2014 7d dollar share 92.0% (45 losers, NULL-mfe 0, net -$1.33); 14d 91.0% (87 losers, NULL-mfe 3, net -$3.15); same-day arm rate 50.0% (14 closes). Measure = dollar share sum_loss(mfe<0.40)/sum_all_loss. >=92% means entry quality deteriorating \u2014 push arm/stall and entry-quality work, not exit tweaks. Winning side = the 9 armed last-20 trades (+$0.33); we were not on it because 11/20 entries stalled below +0.40% MFE and never gave trail a chance.\n\n2) Arm-rate gap (14d): actual 53.4% vs breakeven 65.6% (gap -12.2pp). LONG reach 50.4% (n=141) vs SHORT reach 65.7% (n=35). Low-reach cohorts n>=8: jup_yolo_mirrored LONG 50% (n=30, -$0.76), warrior-sr-confirm+ LONG 25% (n=8, -$0.46 \u2014 0 trades 7d, already killed 12-14, stale window NO action), atr-trend- SHORT 50% (n=8, -$0.27), bb-squeeze+ LONG 43.8% (n=16, -$0.16). Winning side = armed trail cohort; fix belongs to arm/stall stack (entry-side filters measured-rejected #412-414).\n\n3) Payoff traps already surfaced by auto steers (7d/14d windows green per steer-003): btc-pump-rider+ 14d 47T WR 63.8% net -$0.16 (armed 31T +1.51 vs unarmed 16T -1.67); bb-squeeze+ 16T WR 56.2% -$0.16; jup_yolo_mirrored 37T WR 59.5% -$0.81. Not disable-candidates \u2014 arm-gap bleed. ai-trader-auto 7d 12T +$0.53 / 14d 20T +$0.57 (both net positive) \u2014 MONITOR only, no kill.\n\n4) Open-trade wrong-side pattern: #17542 BTC SHORT entered meta_rsi 9.16 (extreme oversold short). Entry stamp btc_ema300_position=BELOW, btc_regime=NULL; current regime LONG_BIAS/AT/STRONG_UP. Winning side = LONG (same-window btc-pump-rider+ LONG trails all positive). Not re-openable as a fresh short: oversold RSI short into resolving LONG_BIAS is the wrong side on both the oscillator and the regime.\n\n5) DEAD-SIGNAL CHECK \u2014 warrior-sr-confirm+ / oversold-bounce+ / volume-breakout-long+ / doji-bottom-long: 0 trades in 7d, already killed (dates in brain), stale 14d windows, NO action, not brain-auditor work.\n\nEntry-time regime attribution for 24h losers (own _signal_metadata stamps, not current regime): BTC #17541 LONG opened btc_regime=BEAR_TREND/ema300 BELOW/coin SHORT_BIAS (wrong side of a bear tape that then bounced); MET #17539 RANGING/AT/LONG_BIAS; IMX #17538 RANGING_BULL/AT/LONG_BIAS; RUNE #17540 RANGING/BELOW/SHORT_BIAS; ALGO #17532 RANGING_BULL/AT/LONG_BIAS. The two ai-trader BTC LONGs #17534/#17535 opened meta_rsi ~29 (oversold longs) and hit manual_sl \u2014 mirror-image of the open oversold short: entries at oscillator extremes are losing on BOTH sides this window. Mid-band (meta_rsi 50-57) armed trail LONGs are the only consistent winners."
+  "open_count": 0
 }

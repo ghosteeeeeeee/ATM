@@ -9720,3 +9720,6 @@
 
 ## Error Alerts — 2026-12-23 17:47 UTC
 - **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-23 19:00 UTC
+- **[WARN]** (freq_deviation_shadow): `bb-squeeze+`: FREQ DEVIATION OVER source=bb-squeeze+ baseline=0.051/h current=0.125/h ratio=2.47 n_base=17 n_cur=3
