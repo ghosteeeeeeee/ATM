@@ -3008,3 +3008,9 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 12T -0.58 25.0% | 7d 94T -1.36 50.0%
 ### Findings: Equity floor breach still AWAITING T ($6.6-7.5 < $10, since 12-21); 5 dispositions due 12-24. Regime-specialists Q (23 mod 14 = row 9): HIGH best at 46T -0.04 54.3% vs NORMAL -1.17 45.2% / EXTREME -0.15; specialist = btc-pump-rider+ LONG HIGH 17T +0.36 76.5% (counter-signal jup_yolo_mirrored LONG HIGH 9T -0.42); atr-trend+ LONG NORMAL 11T +0.16. Side-find: confluence-block hot sources ichimoku+ (2723) and ema-reclaim-long (814) — single-type, not in standalone bypass. Alerts: IO/MOMENTUM/BTC_LEVEL blocks + disk 86% WARN (now 83%, cleared).
 ### Recommendation: T to resolve equity-floor decision; weekly deep run should review ichimoku+/ema-reclaim-long standalone-bypass eligibility.
+
+## CEO Status — 20261223T184637Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 16T -0.73 31.3% | 7d 98T -1.65 49.0%
+### Findings: Rotating Q (regime-specialists, 14d n>=5): btc-pump-rider+ is regime-specialist — HIGH 28T 71.4% +0.35 vs NORMAL 10T 40.0% -0.59 (pump-chip+ kill already ratified); ai-trader-auto HIGH 14T 21.4% +0.02 bleeds win-rate but nets flat. Open pos 0 (BTC SHORT #17542 closed since 08:25Z headline). error_alerts: recurring signal-rollback + BTC-LEVEL blocks, no new failure class.
+### Recommendation: none — snapshot btc-pump-rider+ HIGH-regime params per regime-specialist playbook at weekly deep run; equity-floor decision still AWAITING T.
