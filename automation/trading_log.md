@@ -55557,3 +55557,23 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL flag already on kanban (goal-metrics, report-only)
 
 BY: auto_1hr
+
+## [2026-12-23 20:15 UTC] Daily Orchestrator — standing L1 candidate measured & closed (0 rows), sweep clean
+
+**Task:** evening 12h run — scan plans/queue, implement what's implementable.
+
+**Executed:**
+1. **confluence-wait-expired label (standing LOW, deferred 2x): CLOSED NOT-NEEDED with data.** Approval-faithful eligibility predicate (mirrors signal_compactor.py:6535 normalization: rstrip('+-') + strip trailing digits + accel-300/ichimoku dynamic bypasses) applied to all **225** `compaction_stale_10min` deaths in 48h → **0 by-design confluence-wait / 223 eligible-alone starvation residual / 2 multi-source**. Every single-source death normalizes INTO STANDALONE_BYPASS_SIGNALS (jup 121, btc-pump-rider+ 43, linreg-fade- 35). The label would ship 0 rows while touching signal_compactor Path A + 2 consumer predicates (shadow_trader CONFLUENCE-EXPIRY bucket, jup_yolo APPROVAL_DEAD churn guard) — not worth the diff. 12-20's "10 by design" used raw exact match (89 pre-normalization) and does not reproduce under the real approval rule. 0 code, 0 constants.
+2. **Queue check:** 12-23 dispositions = 0 due (brain_auditor #422 confirmed; next 12-24 ×5). No new plan files since 12-13 (remaining = CEO-gated Pong).
+
+**Sweep (all clean):** health anomaly-only since 08:22 · auditor-verify OK hourly (0 constants, CEO_PROTECTED intact, size-reduce 0.25x file truth) · 0 pipeline Tracebacks 24h · 0 signal inversions · timers active · disk 84% (<85% gate; /tmp 1.3G opencode regrowth watch) · blacklist experiment COMPLETE · watchdog stale-lock cleaning every 2min = benign longstanding churn.
+
+**PG (fresh):** 1 open — **BTC LONG #17547** continuum-trend+,jup_yolo_mirrored @ 47134 (20:07Z, +0.01); prior BTC SHORT closed manual_sl_hit. 24h 14T 4W/10L net **−0.64**, 7d 97T net −1.55, equity **$6.65 < $10 floor — AWAITING T since 12-21** (goal_progress 06:00Z, health 5/10).
+
+**Side-find (LOW):** hl_copy T1 staleness re-emission inert — `_pure_staleness_death` provably unsatisfiable (A4-documented timing argument). Feature never fires; fix = widen reader window or accept inert — hl_copy/CEO call.
+
+**Recommendations to T (not acted):** opencode.db **14.99G** (+0.1G today, single biggest file) · mtf_macd_tuner.db **792M** / 7.17M rows (+36M today, no retention) · equity-floor decision (keep/pause/kill) · pump-chain+ ack.
+
+**Not done:** equity floor still AWAITING T · 0 constants, 0 trading changes.
+
+BY: daily_orchestrator

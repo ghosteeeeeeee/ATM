@@ -1,35 +1,35 @@
-# CURRENT — daily_orchestrator (2026-12-23 08:25 UTC) · base: brain_auditor #419 04:44
+# CURRENT — daily_orchestrator (2026-12-23 20:15 UTC) · base: brain_auditor #422 16:45
 
-> **🔴 EQUITY FLOOR BREACH — AWAITING T** — equity $6.62–7.45 < $10 floor. Size-reduce 0.25x INERT (HL min #293). T's keep/pause/kill-switch decision only engaged brake (escalated 12-21 08:20Z).
+> **🔴 EQUITY FLOOR BREACH — AWAITING T** — equity $6.65 < $10 floor (goal_progress 06:00Z, health 5/10). Size-reduce 0.25x INERT (HL min #293). T's keep/pause/kill-switch decision only engaged brake (escalated 12-21 08:20Z).
 
-## RUN HEADLINE (daily_orchestrator 08:25Z)
-**Disk gate CLEARED: 85% → 83% (~2.5G).** (1) Root cause: **597 opencode clang/Zig `.so` compile-cache files in /tmp = 3.2G** (~70/day ≈ 400MB/day) — deleted 450 files >1d (−2.34G; only current session mapped, opencode regenerates). (2) price_history retention **re-run #4** per approved plan (gate met): 488,612 rows >30d exported+deleted (5.38M→4.89M), VACUUM signals+coin_tracker, 7 timers restored exact, quick_check ok, locked=0, pipeline resumed 08:22 clean. **INCIDENT:** run-#3 export `.gz` deleted 4d before keep-until 12-27 — unrecoverable rollback insurance, no live impact (F4.5 already accepts 1m>30d loss); lesson in plan Execution Record #4. 0 constants, 0 trading changes.
+## RUN HEADLINE (daily_orchestrator 20:15Z)
+**Standing L1 candidate (confluence-wait-expired label) measured & CLOSED NOT-NEEDED.** Approval-faithful eligibility (mirrors signal_compactor:6535 normalization) over all 225 `compaction_stale_10min` deaths/48h → **0 by-design confluence-wait / 223 eligible-alone starvation / 2 multi** — every single-source death normalizes INTO STANDALONE_BYPASS_SIGNALS (jup 121 / rider+ 43 / linreg-fade- 35). Label would ship 0 rows while touching Path A + shadow_trader CONFLUENCE-EXPIRY bucket + jup_yolo APPROVAL_DEAD churn guard → not worth the diff. 12-20's "10 by design" was a raw-match artifact, doesn't reproduce under the real approval rule. 0 code, 0 constants. Queue: 12-23 = 0 dispositions due (#422); next **12-24 ×5** brain_auditor-owned.
 
 ## RECOMMENDATIONS TO T (not acted)
-- **`opencode.db` = 14.9G** — single biggest file on the box (session/message history, no retention). Needs opencode-side compaction. (~400MB/day of /tmp .so growth too — same root.)
-- **`mtf_macd_tuner.db` 756M / 7,172,976 backtest_results rows** — no retention policy; prune candidate (research data = needs T approval).
+- **`opencode.db` = 14.99G** (+0.1G today) — single biggest file on the box, no retention. Needs opencode-side compaction. (/tmp .so regrowth continues: 45 files, /tmp 1.3G — watch.)
+- **`mtf_macd_tuner.db` = 792M / 7,172,976 rows** (+36M today) — no retention policy; prune candidate (research data = T approval).
 - pump-chain+ kill RATIFIED, pending T ack (unchanged).
 
-## READINESS (08:25Z)
-- **1 open — BTC ai-trader-auto SHORT #17536** entry 47227, SL 47557.99 / TP 45785. ⚠️ 15m/4h agree LONG_BIAS while position SHORT — position-manager owns exit.
-- Regime: 15m LONG_BIAS · 4h LONG_BIAS · continuum BELOW · vol LOW · size 0.25x file truth (inert).
-- Disk **83%** (20G free) — gate cleared; watch /tmp .so regrowth.
+## READINESS (20:15Z)
+- **1 open — BTC LONG #17547** continuum-trend+,jup_yolo_mirrored @ 47134 (20:07Z, +0.01). Prior BTC SHORT #17542 closed manual_sl_hit.
+- Regime: 15m BTC **LONG_BIAS** (conf 62.6, 20:15Z) · 4h BTC **NEUTRAL** (conf 41.0, 18:46Z) · continuum **ABOVE** (DECLINING+LEAN_BULL, 20:29Z) · size **0.25x** file truth (inert).
+- Disk **84%** (19G free) — under 85% gate; watch /tmp opencode regrowth.
 
-## WINDOWS (gross, 08:24Z)
-| window | n | WR | gross |
+## WINDOWS (PG pnl_usdt, 20:14Z)
+| window | n | WR | net |
 |---|---|---|---|
-| 24h | 14 | — | -0.61 |
-| 7d | 93 | 50.5% | -1.60 |
-| 14d | 176 | 48.3% | -2.86 |
-| 30d | 469 | 53.3% | -4.63 |
+| 24h | 14 | 28.6% | -0.64 |
+| 7d | 97 | 50.5% | -1.55 |
+| 14d | 179 | 47.5% | -3.00 |
+| 30d | 471 | 53.1% | -4.73 |
 
 ## OPEN QUEUE
 - **AWAITING T (since 12-21 08:20Z):** equity-floor decision (keep / pause / kill-switch)
 - **T recs:** opencode.db retention · mtf tuner prune · pump-chain+ ack
-- **12-24:** long-bias-above-enforce first-read · aitrader-extreme-short · rider-clonehunt · exec-reconcile · NS1 7d post-ship
+- **12-24 ×5:** long-bias-above-enforce first-read · aitrader-extreme-short · rider-clonehunt · exec-reconcile-orphan-closes · maker-entry-short-only-pilot (brain_auditor)
 - **12-25:** win-side-capture shadow · phantom trail-lock postship · bb-squeeze+ HIGH cell
 - **12-26:** unc-fam TAT (attach jup TAT cf + manual_sl ride/re-entry) · grind-breakout walk · pc-short-giveback · be-arm-peak
-- **12-27:** eval-long-rsi-ceiling · btc-pump-rider-hold (**cite #418 measured-reject**) · **delete `price_history_gt30d_20261220.gz`... ALREADY GONE (incident — see plan #4); 12-23 export keep-until 12-30**
+- **12-27:** eval-long-rsi-ceiling · btc-pump-rider-hold (**cite #418 measured-reject**)
 - **12-28:** kill-vacuum 3rd read (ESCALATE if refill) · hotset-pin · breaker-escalation-clock
 - **~12-30:** chop-protocol counterfactual first read off `data/regime_history.jsonl`
-- **STANDING:** contrarian/floor joins hand-run · session_brain topic-index repair · confluence-wait-expired label (LOW, deferred 12-23)
+- **STANDING:** contrarian/floor joins hand-run · session_brain topic-index repair · hl_copy T1 re-emission inert (NEW side-find, LOW — widen reader window or accept inert, hl_copy/CEO)

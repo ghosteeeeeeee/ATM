@@ -1574,3 +1574,60 @@ health: disk WARN was the finding (now cleared) · auditor-verify OK hourly · 0
 3. mtf_macd_tuner 7.1M rows retention — RECOMMEND to T (research data, needs approval)
 4. confluence-wait-expired label (LOW, deferred from this run)
 5. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+
+## Session 2026-12-23 20:15 UTC — daily_orchestrator
+
+**Scope:** evening run — standing L1 candidate evaluated with data, sweep, queue check.
+
+### Plan / queue evaluations
+| Item | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| confluence-wait-expired label (standing LOW, deferred 2x) | L1 (code) | LOW | ❌ CLOSED NOT-NEEDED | **Measured 0/225 rows would match** — see below |
+| 12-23 queue (long-bias/aitrader/clonehunt/exec-reconcile/NS1) | — | MED | ✅ not due | brain_auditor #422: 0 dispositions due 12-23; next 12-24 ×5 |
+| new plan files since 12-13 | — | — | none | only CEO-gated Pong items remain |
+| opencode.db 14.99G retention | L? | MED | ⏸️ RECOMMEND to T | +0.1G since morning run; outside orchestrator authority |
+| mtf_macd_tuner.db 792M / 7.17M rows | L? | MED | ⏸️ RECOMMEND to T | +36M since morning; research data = T approval |
+
+### confluence-wait label — MEASURED KILL (YAGNI with evidence)
+Candidate: distinct `confluence-wait-expired` decision_reason for by-design
+confluence-wait deaths at the 10-min sweep (signal_compactor.py:2728).
+
+1. **Consumer trace (3 live readers found):** shadow_trader.gate_name_from_reason
+   (`'compaction_stale' in reason` → CONFLUENCE-EXPIRY bucket), jup_yolo_monitor
+   `_APPROVAL_MARKERS` (APPROVAL_DEAD = permanent no-re-mirror churn guard),
+   hl_copy._pure_staleness_death (exact-match, provably unsatisfiable per A4).
+2. **Approval-faithful eligibility** (mirrors signal_compactor.py:6535:
+   `re.sub(r'\d+$','',source.rstrip('+-'))` + accel-300/ichimoku dynamic bypasses)
+   applied to ALL 225 `compaction_stale_10min` deaths in 48h:
+   **0 confluence-wait / 223 eligible-alone (starvation residual) / 2 multi-source.**
+   Every observed single-source death normalizes INTO STANDALONE_BYPASS_SIGNALS
+   (jup_yolo_mirrored 121, btc-pump-rider+ 43, linreg-fade- 35, …).
+3. **12-20's "10 by design" not reproducible** under the real eligibility rule —
+   that count used raw exact source match (89 "non-bypass" before normalization).
+4. Verdict: label would ship **0 rows** while touching signal_compactor Path A +
+   2 consumer predicates + test + bug_hunter round. Not worth it. CLOSED.
+
+### Side-find (LOW, report-only)
+hl_copy T1 staleness re-emission is **inert**: `_pure_staleness_death` predicate
+provably unsatisfiable (A4 comment documents: sweep stamps age>10min, reader
+requires age<10min, created_at never updated — time argument holds). CEO
+2026-10-31 option-B feature never fires. Fix = widen reader window to (10,25]min
+or accept inert — hl_copy/CEO call, not orchestrator.
+
+### Sweep (all clean)
+health anomaly-only clean since 08:22 (last disk WARN 07:22 pre-fix) ·
+auditor-verify OK hourly, size-reduce 0.25x INFO, 0 constants ·
+pipeline 0 Tracebacks 24h · signal_report 0 inversions · timers active ·
+disk **84%** (19G free, <85% gate; /tmp 1.3G w/ 45 opencode files — regrowth
+continues, watch) · blacklist experiment COMPLETE (77/0 KEEP) ·
+watchdog stale-lock cleaning every 2min (951/7d) = longstanding benign churn,
+no action · plans none new since 12-13.
+
+### Success rate: 1/1 (evaluated, correct no-op) · Cumulative: 23/23 since Oct 22
+### Next candidates (priority order)
+1. **12-24 ×5 queue** (long-bias-above-enforce first-read · aitrader-extreme-short
+   · rider-clonehunt · exec-reconcile-orphan-closes · maker-entry-short-only-pilot)
+   — brain_auditor-owned, due tomorrow
+2. opencode.db / mtf tuner retention — RECOMMEND to T (report only)
+3. 12-25+ queue (win-side-capture shadow · phantom trail-lock · bb-squeeze+ HIGH)
+4. Pong items 1–6 / dead systemd units — BLOCKED on CEO
