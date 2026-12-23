@@ -55613,3 +55613,38 @@ BY: daily_orchestrator
 - equity < $10 floor — CRITICAL flag already on kanban (goal-metrics, report-only)
 
 BY: auto_1hr
+
+## [2026-12-23 22:55 UTC] Hourly Analysis
+
+**Trades:** 0 closed (0 wins, 0 losses); 1 open (BIGTIME btc-pump-rider+ LONG 0.00, open 22:15Z)
+**PnL NET:** $0.00 hour / 24h NET -$0.76 (gross -$0.62, fees $0.14, payoff 0.55, WR 33.3%, n=15)
+
+**Changes:**
+1. None — no bar met.
+
+**No Change Needed:**
+- **CHOP FLAG CLEARED 6th hr:** unarmed 9/15 = 60% < 70% (unarmed WR 0% net -0.97 vs armed 6T 83.3% net +0.22) — report-only, no new gate.
+- **Boost:** NO NEW BOOST — candidate list empty (max n=5 ai-trader-auto WR 20% net -0.29).
+- **Boost-revert:** NO REVERT — rider post-pin (open>=12-17 13:55Z) 23T 60.9% net -0.46 (WR limb keeps >55%); control other-LONG post-pin 44T 43.2% net -1.34 fell too = tape excluded; atr-trend+ strict post-boost 4T 0% net -0.30 n<10 not evaluable; 12-06 PHANTOM skipped. Live weights verified prior hour.
+- **SL behavior:** atr_sl_hit 3/15 = 20% < 40% → tpsl deployed; manual_sl_hit 4/15 = 26.7% dominant net -0.43; profit-monster-trail 5T net +0.08 winner
+- **Entry quality:** 24h payoff 0.55 (<1.0), WR 33.3% — unarmed cohort all the damage (0% WR)
+- **Signal quality 24h net:** ai-trader-auto 5T 20% -0.29; bb-squeeze+ 3T 33% -0.25; continuation+ 1T 0% -0.13; jup_yolo_mirrored 1T 0% -0.10; atr-trend+ 1T 0% -0.03; btc-pump-rider+ 3T 67% +0.04
+- **Signal inversion:** 0 mismatches (24h)
+- **0%-WR n>=3:** EMPTY (24h, excluding guardian_orphan); guardian_orphan 0
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 68.2%/107/+4.44; bb-squeeze+ 80.6%/31/+0.87; atr-trend+ 61.0%/41/+1.36; atr-trend- 65.6%/32/+1.22 — collect only, no boost
+- **Kill policy:** pump-chain family kills executed 12-21; pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 75 : SHORT 20 = 3.8:1 — LONG net -1.75, SHORT net -0.85
+- **PG-NETTED:** 0 lines in current pipeline.log → no new signatures, silent
+- **Storm:** no storm (window-min -0.64% / at-run +0.23%)
+- **Regime 48h:** NOT NEUTRAL (NORMAL 15T 40.0% -0.71 / HIGH 14T 35.7% -0.64 / EXTREME 1T 0% -0.12) → no size action (already 0.25x)
+
+**Open Questions:**
+- 24h net -0.76 at WR 33.3% payoff 0.55
+- CHOP FLAG cleared 6th hr (60% unarmed) but unarmed WR 0% — armed cohort only earner
+- rider post-pin net -0.46 at n=23 (WR 60.9% keeps alive; control also down)
+- atr-trend+ post-boost strict n=4 (n<10) — wait for n>=10
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- equity < $10 floor — CRITICAL flag already on kanban (report-only)
+
+BY: auto_1hr

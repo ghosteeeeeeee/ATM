@@ -3014,3 +3014,9 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 16T -0.73 31.3% | 7d 98T -1.65 49.0%
 ### Findings: Rotating Q (regime-specialists, 14d n>=5): btc-pump-rider+ is regime-specialist — HIGH 28T 71.4% +0.35 vs NORMAL 10T 40.0% -0.59 (pump-chip+ kill already ratified); ai-trader-auto HIGH 14T 21.4% +0.02 bleeds win-rate but nets flat. Open pos 0 (BTC SHORT #17542 closed since 08:25Z headline). error_alerts: recurring signal-rollback + BTC-LEVEL blocks, no new failure class.
 ### Recommendation: none — snapshot btc-pump-rider+ HIGH-regime params per regime-specialist playbook at weekly deep run; equity-floor decision still AWAITING T.
+
+## CEO Status — 20261223T224639Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 15T -0.62 33.3% | 7d 95T -1.64 48.4%
+### Findings: Regime-specialists Q (23 mod 14 = row 9, 14d n>=5): btc-pump-rider+ HIGH 28T +0.35 71.4% vs NORMAL 10T -0.59 40.0% — clear specialist (HIGH/EXTREME positive, NORMAL bleeds); jup_yolo_mirrored nets negative in both HIGH and NORMAL despite >57% WR (payoff <1, arm-gap class). 1 open: BTC LONG #17547. error_alerts: only recurring IO-override/rollback noise + bb-squeeze+ freq-deviation shadow WARN (ratio 2.47, n=3) — no new failure class. Equity floor $6.65<$10 still AWAITING T since 12-21.
+### Recommendation: fold btc-pump-rider+ NORMAL-regime bleed into the existing 12-27 disposition (already cites #418); no action this run.
