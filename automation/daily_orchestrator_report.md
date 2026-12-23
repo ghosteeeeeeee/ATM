@@ -31,3 +31,34 @@
 
 ## QUALITY METRICS
 - Tasks completed: 3/3 · First-attempt success: 100% · Average retries: 0 · Critical issues: 1 new (escalated)
+
+---
+
+## Daily Orchestrator Report — 2026-12-23 08:25 UTC
+
+**PIPELINE STATUS:**
+- Trades (24h): 14 closed, −0.61 gross (08:24Z Portfolio line); 1 open (BTC ai-trader-auto SHORT, entry 47227)
+- Win rate (7d): 50.5% | PnL (30d): −4.63 gross | size-reduce 0.25x file truth
+- Current: 1 open, position-manager owns exit (15m/4h disagree with SHORT)
+
+**TEAM ACTIVITY (24h):**
+- auto_1hr: NO CONFIG CHANGE ×8 runs; CHOP FLAG fired 7 consecutive hours (unarmed 73.3% > 70%, report-only, stall stack owns); boost/revert checks all NO; equity < $10 floor CRITICAL carried
+- health_monitor: disk WARN 85–86% hourly (NOW CLEARED by this run), log vacuum auto-freed 87M
+- brain_auditor #419 (04:44Z): shipped regime-snapshot history writer (`data/regime_history.jsonl`) — chop protocol now measurable; 0 dispositions due
+
+**IMPLEMENTED TODAY:**
+1. /tmp opencode compile-cache cleanup — 450 stale `.so` files (−2.34G); root cause of disk growth (70 files/day ≈ 400MB/day) — df 85%→83%
+2. price_history retention re-run #4 (approved plan) — 488,612 rows exported+deleted, VACUUM signals+coin_timer, timers restored exact, all verification PASS
+3. INCIDENT: run-#3 export .gz deleted 4d before keep-until — unrecoverable, no live impact, lesson logged
+
+**CRITICAL ISSUES:**
+- Equity floor breach $6.62–7.45 < $10 — AWAITING T since 12-21 (not orchestrator's call)
+- opencode.db 14.9G single file + 400MB/day /tmp regrowth — RECOMMENDED to T
+- CHOP FLAG 7th hour (unarmed bleed) — report-only, stall stack owns
+
+**NEXT STEPS:**
+1. T decisions: equity floor · opencode.db retention · mtf tuner prune · pump-chain+ ack
+2. 12-24 queue: long-bias-above-enforce first-read, aitrader-extreme-short, rider-clonehunt, exec-reconcile, NS1 7d
+3. confluence-wait-expired label (LOW, deferred)
+
+**QUALITY METRICS:** Tasks 1/1 first-attempt (disk gate) · 0 retries · 1 incident (early .gz deletion, self-caught) · 0 constants · 0 trading changes

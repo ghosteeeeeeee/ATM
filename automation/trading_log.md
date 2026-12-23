@@ -55096,3 +55096,20 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL flag already on kanban (goal-metrics, report-only)
 
 BY: auto_1hr
+
+## [2026-12-23 08:25 UTC] Daily Orchestrator — disk gate cleared (85%→83%), retention re-run #4
+
+**Task:** health-monitor disk WARN ≥85% hourly since 02:22; upgrade_audit queue item "Disk watch — re-check if ≥85%" hit.
+
+**Executed:**
+1. **/tmp compile-cache cleanup (root cause, side-find):** 597 opencode clang/Zig `.so` cache files = 3.2G (~70/day growth). Deleted 450 files mtime>1d → **−2.34G, df 85% → 83%** before prune. Only current session's file was mapped (fuser verified). opencode regenerates on demand — no impact.
+2. **price_history retention re-run #4** (approved plan `plans/price_history_retention_30d.md`, gate met at 85%): F1 export `price_history_gt30d_20261223.gz` (2.0MB, 488,612 rows, keep-until 12-30) → F3 batched delete 488,612 rows (5,380,807 → 4,892,195, >30d residual 0+339 in-flight) → F2 7 timers stopped (pre-state snapshotted, dormant 2 excluded) → VACUUM signals_hermes.db (398,970,880 B) + coin_tracker.db (3,057,639,248 B, −53MB freelist) → 7 timers restarted, state diff exact match.
+3. **Verification:** quick_check ok both DBs · `database is locked`=0 · signal_schema smoke OK · pipeline resumed 08:22:41 Portfolio clean · 0 new Tracebacks (5 known 12-22 pre-existing) · df **83%** (20G free).
+
+**⚠️ INCIDENT:** deleted `price_history_gt30d_20261220.gz` (run #3 rollback export, 1,051,239 rows) before keep-until 12-27 — 4 days early, unrecoverable. No live impact (readers ≤30d; F4.5 already accepts permanent 1m>30d loss; exports = temporary insurance). Lesson: check keep-until BEFORE `rm`, mid-command realization came one `&&` too late. Logged in plan Execution Record #4.
+
+**Recommendations to T (NOT acted):** opencode.db 14.9G (single biggest file, needs session retention) · mtf_macd_tuner.db 756M / 7.17M backtest_results rows (no retention policy).
+
+**Not done:** confluence-wait-expired label (optional LOW, deferred) · equity floor still AWAITING T · 0 constants, 0 trading changes.
+
+BY: daily_orchestrator

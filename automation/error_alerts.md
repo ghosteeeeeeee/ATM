@@ -9688,3 +9688,6 @@
 
 ## Error Alerts — 2026-12-23 06:47 UTC
 - **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BEAR+AT, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-23 07:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)

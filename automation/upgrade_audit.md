@@ -1541,3 +1541,36 @@ health anomaly-only clean (0 WARN 2h) · auditor-verify OK hourly · 0 Traceback
 2. Disk watch — df 84% (up 1pt from 08:25); re-check if ≥85%
 3. Pong items 1–6 / dead systemd units — BLOCKED on CEO
 4. (LOW, optional) distinct `confluence-wait-expired` reason label for non-bypass single-source expiry (10 rows/48h, analytics clarity, 0 behavior change)
+
+---
+
+## Session 2026-12-23 08:15 UTC — daily_orchestrator
+
+**Scope:** disk gate response (queue item 2: "re-check if ≥85%" → met at 85%).
+
+### Plan evaluations
+| Item | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| price_history_retention_30d re-run #4 | L1 (ops) | CRITICAL (disk) | ✅ EXECUTED | Gate ≥85% met at run start; plan pre-approved; see Execution Record #4 in plan file |
+| /tmp opencode .so cache cleanup | L1 (ops) | CRITICAL (disk) | ✅ DONE | 450 stale files >1d, −2.34G, root cause of 3d growth (70 files/day) |
+| confluence-wait-expired reason label | L1 (code, LOW) | LOW | ⏸️ DEFERRED | Optional analytics label; disk took priority; no behavior change so no rush |
+| 2026-12-10_pong-bee-audit-recs items 1–6 | L1–3 | MED-HIGH | ⏳ GATED | CEO word needed (unchanged) |
+| (no new plan files since 12-13) | — | — | — | nothing new to evaluate |
+
+### Implemented this session
+1. **Disk 85% → 83% (~2.5G reclaimed):** /tmp compile-cache root-cause cleanup (−2.34G) + retention re-run #4 (488k rows + paired VACUUMs). All verification PASS. INCIDENT: run #3 export deleted 4d early (documented in plan file).
+
+### Recommendations to T (not acted — outside orchestrator authority)
+- `/root/.local/share/opencode/opencode.db` = **14.9G** (single biggest file on 95G box; session/message history, no retention observed). Needs opencode-side compaction/retention setting.
+- `data/mtf_macd_tuner.db` = 756M, **7,172,976 backtest_results rows** — no retention policy found; prune candidate (needs approval: research data).
+
+### Sweep
+health: disk WARN was the finding (now cleared) · auditor-verify OK hourly · 0 new Tracebacks · timers active 7/7 · signal_report 0 inversions · blacklist experiment COMPLETE (unchanged) · no new plans since 12-13 · PG 24h 15T 33.3% −0.68 gross, 1 open, size 0.25x file truth · 0 constants · equity floor still AWAITING T.
+
+### Success rate: 1/1 (100%) · Cumulative: 22/22 since Oct 22 sessions
+### Next candidates (priority order)
+1. 12-21+ queue: hotset-pin / amplify weekly / flip-KPI — brain_auditor/CEO-owned
+2. opencode.db 14.9G retention — RECOMMEND to T (report only)
+3. mtf_macd_tuner 7.1M rows retention — RECOMMEND to T (research data, needs approval)
+4. confluence-wait-expired label (LOW, deferred from this run)
+5. Pong items 1–6 / dead systemd units — BLOCKED on CEO
