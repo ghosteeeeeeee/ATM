@@ -1,219 +1,159 @@
 {
-  "timestamp": "2026-12-23T12:50:18Z",
-  "run": 421,
+  "timestamp": "2026-12-23T16:45:00Z",
+  "run": 422,
   "session_brain_stats": {
     "queries": 11,
-    "hits_approx": 50,
-    "cited": 4,
-    "degraded": "topic-index since #360 (ai-trader mega-session crowds hits)"
+    "approx_hits": 40,
+    "cited": 5,
+    "note": "run-derived only; native kwargs (since_days/chunk_types/topic) pushed into KNN"
   },
   "questions_asked": [
     {
-      "question": "what did we say about btc-pump-rider+ payoff trap avg win avg loss",
+      "question": "what did we say about shorting into oversold RSI while BTC regime is LONG_BIAS",
+      "results_found": 5,
+      "cited": true
+    },
+    {
+      "question": "have we tried blocking trades when BTC 15m and 4h regime disagree with trade direction",
+      "results_found": 5,
+      "cited": true
+    },
+    {
+      "question": "what did we say about arm rate gap unarmed bleed fix",
       "results_found": 5,
       "cited": false
     },
     {
-      "question": "have we tried fixing payoff ratio widening trail or tp",
+      "question": "have we tried mfe-based entry filter to skip trades that will not arm",
+      "results_found": 5,
+      "cited": true
+    },
+    {
+      "question": "what did we say about chop flag report only becoming a gate",
+      "results_found": 5,
+      "cited": false
+    },
+    {
+      "question": "why did ai-trader open short at oversold RSI 9 SHORT_RSI_FLOOR bypass",
+      "results_found": 3,
+      "cited": true
+    },
+    {
+      "question": "what did we say about ai-trader-auto oversold short entry RSI floor enforcement",
+      "results_found": 3,
+      "cited": true
+    },
+    {
+      "question": "have we tried shadow gate to hold entries during chop flag armed percent",
+      "results_found": 5,
+      "cited": false
+    },
+    {
+      "question": "have we tried fixing regime alignment steer neutral continuum AT fall through",
+      "results_found": 5,
+      "cited": true
+    },
+    {
+      "question": "what did we say about open trade against BTC bias monitor steer",
+      "results_found": 5,
+      "cited": true
+    },
+    {
+      "question": "prearmed level order knife RSI skip CEO ladder rung",
       "results_found": 4,
-      "cited": true
-    },
-    {
-      "question": "what did we say about oversold long dip buys RSI 25-30 cluster losses",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "have we tried RSI floor filter long entries knife buy",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "jup_yolo_mirrored losing pattern what did we decide",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "chop flag unarmed threshold watchdog steer",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "structure governed exit doctrine ai-trader",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "arm rate reach momentum gap LONG side fix",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "have we tried UGB-PT giveback protection for ai-trader-auto",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "ai-trader-auto giveback MFE structure exit profit lock",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "UGB-PT bypass PM trail pump-chain false fire",
-      "results_found": 5,
       "cited": true
     }
   ],
   "trade_summary_24h": {
-    "closed": 8,
-    "wins": 2,
-    "wr": 25.0,
-    "net_gross": -0.33,
-    "losers": [
-      {
-        "id": 17536,
-        "sig": "ai-trader-auto SHORT BTC",
-        "pnl": -0.02,
-        "exit": "manual_sl_hit",
-        "rsi": 15.55,
-        "mfe": 0.96,
-        "note": "BANANA oversold-chase short; structure SL owned; 10.6h hold; UGB-PT bypassed (PM-bypass + CEO trade)"
-      },
-      {
-        "id": 17535,
-        "sig": "ai-trader-auto LONG BTC",
-        "pnl": -0.09,
-        "exit": "manual_sl_hit",
-        "rsi": 28.33,
-        "mfe": 0.15
-      },
-      {
-        "id": 17534,
-        "sig": "ai-trader-auto LONG BTC",
-        "pnl": -0.08,
-        "exit": "manual_sl_hit",
-        "rsi": 29.68,
-        "mfe": 0.07
-      },
-      {
-        "id": 17532,
-        "sig": "btc-pump-rider+ LONG ALGO",
-        "pnl": -0.11,
-        "exit": "hard_max_loss",
-        "rsi": 50.0,
-        "mfe": 0.11,
-        "regime": "EXTREME"
-      },
-      {
-        "id": 17530,
-        "sig": "continuum-trend- SHORT BTC",
-        "pnl": -0.11,
-        "exit": "hard_max_loss",
-        "rsi": 64.43,
-        "mfe": 0.22
-      },
-      {
-        "id": 17528,
-        "sig": "continuum-osc+,jup LONG BTC",
-        "pnl": -0.09,
-        "exit": "atr_sl_hit",
-        "rsi": 29.84,
-        "mfe": 0.08
-      }
-    ],
-    "winners": [
-      {
-        "id": 17533,
-        "sig": "ai-trader-auto LONG BTC",
-        "pnl": 0.15,
-        "exit": "manual_trail_hit",
-        "rsi": 64.43,
-        "mfe": 3.65,
-        "armed": true
-      },
-      {
-        "id": 17531,
-        "sig": "jup_yolo_mirrored LONG BTC",
-        "pnl": 0.02,
-        "exit": "mfe_exit",
-        "rsi": 54.41,
-        "mfe": 0.47
-      }
-    ],
-    "pattern": "6/6 losers never armed (max MFE 0.96 on #17536 but trail never engaged — PM-bypass); 2 winners = momentum LONGs. Oversold dip-buy cluster (RSI 26-30) + oversold short chase (RSI 15.6). Winning side = armed momentum + short tape."
+    "n": 14,
+    "wr_pct": 35.7,
+    "gross": -0.41,
+    "losers": 8,
+    "losers_unarmed": 8,
+    "losers_max_mfe": 0.97,
+    "winners": 5,
+    "winners_armed": 4,
+    "winner_notes": "4 trail-armed + 1 mfe_exit (mfe 0.47)",
+    "open": "BTC #17542 ai-trader-auto SHORT entry 46286 @14:35Z, entry_rsi 9.16 (prearmed rung fill, known --prearmed knife skip), now -0.12, SL 46982.6/TP 45304, regime flipped LONG_BIAS/LONG_BIAS — new steer-002 surfaces it; position-manager owns exit"
   },
   "windows_gross": {
-    "24h": {
-      "n": 8,
-      "wr": 25.0,
-      "net": -0.33
-    },
-    "7d": {
-      "n": 91,
-      "wr": 50.5,
-      "net": -1.28
-    },
-    "14d": {
-      "n": 174,
-      "wr": 48.3,
-      "net": -2.72
-    },
-    "30d": {
-      "n": 464,
-      "wr": 53.4,
-      "net": -4.32
-    }
+    "24h": "14T 35.7% -0.41",
+    "7d": "96T 50.0% -1.33",
+    "14d": "180T 47.2% -3.15",
+    "30d": "469T 53.3% -4.41"
   },
   "shadow_analysis": {
-    "contrarian": "join refreshed 12:30:53Z mandate — flip 48.9% n=6644 blanket DO-NOT, per-signal only (pump-chain- heterogeneous p=2.5e-05)",
-    "floor_admit": "join refreshed 12:30:55Z — n>=200 PASS (4305) but 30d same-sign FAIL = NO-SHIP stands",
-    "oscillator": "ARCHIVED 2026-10-27 fossil — not analyzed",
-    "wyckoff": "PENDING join, no outcome column",
-    "rr_shadow": "ORPHANED (no producer, mtime stale) — not cited",
-    "shadow_trader": "EXIT A/B: pm_trail +42.5k vs hard_max -58.1k = TRAIL-OR-NOTHING. HML analyze run. Peak-buyers: ai-trader- SHORT n=30 giveback +1.16 (corroborates giveback class).",
-    "overall": "3/6 answerable (contrarian, floor, shadow_trader). Contrarian+floor refreshed this run."
+    "contrarian": "join re-ran 16:30:44Z (mandate, unconditional): flip 49.0% n=6654 (3241W/3377L/36 shallow) — blanket DO-NOT, per-signal only; pump-chain- heterogeneous chi2 p=2.5e-05",
+    "floor_admit": "join re-ran 16:30:46Z: n=4320 PASS n>=200 bar, 30d same-sign FAIL -> NO-SHIP stands",
+    "oscillator": "ARCHIVED 2026-10-27 fossil — not answerable",
+    "wyckoff": "PENDING join, no outcome column — not answerable",
+    "rr_shadow": "ORPHANED (no producer, 24d+ stale) — not answerable",
+    "shadow_trader": "16:39Z report: pm_trail +42,574 vs hard_max -58,185 = TRAIL-OR-NOTHING corroborated; peak-buyers still show giveback class (ai-trader- SHORT n=30 giveback +1.16)",
+    "overall": "3/6 answerable; both mandate joins fresh this run"
   },
   "drift_findings": [
-    "PAYOFF TRAPS DECOMPOSED: both rider and jup are armed-positive/unarmed-negative across 7d/14d/30d (rider armed 28T +1.45 / unarmed 16T -1.67 at 14d; 30d net +0.79 POSITIVE). The steer's 'avg win < avg loss' framing routed to exit ownership; truth is arm-gap ownership. SHIPPED arm-split into steer detail this run.",
-    "UGB-PT giveback gap on PM-bypass signals: 14d giveback losers (mfe>=0.4, pnl<0, non-trail exit) n=9 net -0.73; PM-bypass subset n=7 -0.61 (ai-trader 3T -0.16 cf-save +0.28, pump-chain family 4T -0.45 = kill-ratified). ai-trader-auto is PM-trail-bypassed AND CEO-trade (MFE live giveback gated by is_ceo_trade) AND UGB-PT skipped by 10-31 bypass fix → zero live giveback protection. Structure SL owns exits per CEO doctrine 11-21.",
-    "trailing_activated is exit-reason-based (PG trigger), NOT arm-state — 14/85 unarmed 14d trades have mfe>=0.40 (bug_hunter side-find #421). Arm KPI uses mfe basis; chop-flag + payoff arm-split use trailing_activated basis. Bases documented but diverge.",
-    "regime_history writer LIVE #419: 34 rows, last 12:30Z, ~96/day pace ✓",
-    "chop-flag steer LIVE #420: silent correctly this run (24h closes n=8 < MIN_N=10); code + constants present ✓"
+    {
+      "finding": "analyze_regime_alignment per-trade misalignment check was DEAD whenever continuum=='AT' (truthy neutral short-circuits the `or` chain before normalization) — open BTC SHORT vs 15m/4h both LONG_BIAS surfaced no steer",
+      "evidence": "watchdog 16:28Z continuum=AT, btc_15m=LONG_BIAS, btc_4h=LONG_BIAS, 1 open SHORT, zero regime steers; code trade_watchdog.py:868 pre-fix",
+      "status": "FIXED this run (fall-through to agreeing TFs when continuum neutral)",
+      "impact": "monitoring gap only (auto_executable=False); wrong-side open trades invisible in neutral-continuum regimes — the most common state"
+    },
+    {
+      "finding": "prearmed ladder fills intentionally SKIP the BANANA knife (<35) / RSI hard floor at brain.py:522 — #17536 (RSI 15.55) and #17542 (RSI 9.16) both filled through it",
+      "evidence": "brain.py:522 'PREARMED ... knife/floor RSI gate skipped'; [ai-trader chop 12-08] 'ladder fills use --prearmed which SKIPS the knife/floor gates'; all-time prearmed/rung SHORT RSI<35 n=3 net +0.24 (50% WR)",
+      "status": "KNOWN DOCTRINE (CEO D2.3 structure/SL govern) — not a bug; monitor via creative (3)",
+      "impact": "n=3 all-time, net positive — insufficient data to challenge; the new regime steer now surfaces the wrong-side case"
+    },
+    {
+      "finding": "entry-side filters remain measured-rejected (#412-414); MFE is retrospective [ugb_pt exit 10-31] — arm/stall stack (#415-#418) is still the only live lever; arm KPI 53.4% vs 65.6% BE gap -12.2pp UNCHANGED since #421",
+      "status": "no change (carried)",
+      "impact": "chop-bleed continues: 14d unarmed 89T -8.57 vs armed 91T +5.42"
+    }
   ],
   "recurring_problems": [
-    "Arm gap / chop-bleed: 14d armed 89T +5.47 vs unarmed 85T -8.19; chop-bleed dollar share 90.9% (0.3pt from 92% tripwire); arm KPI 54.1% vs 64.9% BE (gap -10.8pp), LONG 51.1% drives it. Entry filters measured-rejected #412-414. Owned by arm/stall stack (#415/#417/#418).",
-    "Oversold dip-buy LONG cluster (RSI 26-30) in SHORT_BIAS/CHOP tape — repeats across runs; prior art [signal analyst 10-24] LONG sweet spot RSI 55-65; CEO lowered LONG_RSI_FLOOR 30→20 (09-29); knife-buy rec NO SHIP #321 (n=53 WR 54.7% fails <45% bar). NOT re-proposed.",
-    "Equity floor breach $6.65<$10 awaiting T since 12-21 — size-reduce 0.25x INERT (HL min #293)."
+    "Arm-rate gap (53.4% vs 65.6% BE) — 4th consecutive run at ~50-54%; owned by #415/#417/#418, low-reach cohorts now include ai-trader-auto LONG 37.5% (n=8, net +0.37 — positive, monitor only)",
+    "Payoff traps decompose to arm-gap not exit ownership (#421) — steer detail now carries the split live",
+    "Equity floor $6.65 < $10 — AWAITING T since 12-21 (steer-008); size-reduce 0.25x INERT (HL min #293)"
   ],
   "missing_implementations": [
-    "UGB-PT (or equivalent giveback lock) for ai-trader-auto — CEO doctrine question, not unilateral: n=3/14d would-save +0.28, prior art UGB-PT n=179 candle OOS validated, but CEO 11-21 ruled structure-governed trades not profit-locked on zero-drawdown; UGB-PT is drawdown-triggered (different mechanism). ESCALATE as question, monitor.",
-    "Win-capture shadow join data (win_capture_join.json mtime 12-15) stale relative to mandate sources — not blocking."
+    "allow-list cross-check selfcheck (bug_hunter MEDIUM #422): assert _norm_side maps LIVE regime JSON directional values — prevents the #347/#422 dead-code class from returning silently when a scanner changes vocab",
+    "prearmed-oversold fill counter in watchdog (creative 3 below)",
+    "session_brain topic-index repair (standing since #360, DEGRADED)"
   ],
   "creative_improvements": [
     {
-      "date": "2026-12-23T12:50:18Z",
-      "idea": "Payoff-trap steer arm-split decomposition (SHIPPED)",
-      "rationale": "Both live traps are armed+/unarmed- across all windows; 'avg win < avg loss' mis-routed ownership to exits. Steer now carries the split and classifies arm-gap.",
-      "expected_impact": "Correct diagnosis for watchdog LLM consumers; no trading impact",
+      "date": "2026-12-23T16:45:00Z",
+      "idea": "Regime-alignment fall-through fix (SHIPPED #422) — neutral continuum now uses agreeing 15m/4h for per-trade misalignment steers",
+      "rationale": "continuum=AT is the common state; the `or` chain made the whole per-trade check dead code exactly when both TFs agreed a direction",
+      "expected_impact": "wrong-side open trades (e.g. #17542 SHORT vs LONG_BIAS) now surface as display-only warning steers",
       "category": "monitoring",
       "status": "shipped",
       "risk": "low"
     },
     {
-      "date": "2026-12-23T12:50:18Z",
-      "idea": "CEO consult: UGB-PT giveback protection for structure-governed ai-trader-auto",
-      "rationale": "3T/14d rode MFE 0.69-0.96% all the way to manual_sl (-0.16 total, cf-save +0.28). PM-trail bypassed + is_ceo_trade gates MFE live + 10-31 bypass fix skips UGB-PT = zero live giveback. UGB-PT is drawdown-triggered (fires after 0.45% giveback), not the zero-drawdown mfe_exit CEO ruled against 11-21. Prior art: UGB-PT candle OOS n=179 +85pp sign-p 0.00000 (unarmed half).",
-      "expected_impact": "+$0.28/14d at current rate; protects against full-peak round-trips",
-      "category": "exit protection",
-      "status": "suggested-ceo",
-      "risk": "medium (doctrine)"
+      "date": "2026-12-23T16:45:00Z",
+      "idea": "Vocab cross-check selfcheck for _norm_side vs live regime JSONs",
+      "rationale": "bug_hunter MEDIUM: two hardcoded vocab lists in one function; a scanner vocab change silently kills BOTH steers while all 7 fixtures keep passing",
+      "expected_impact": "prevents recurrence of the dead-detector class",
+      "category": "monitoring",
+      "status": "suggested",
+      "risk": "low"
     },
     {
-      "date": "2026-12-23T12:50:18Z",
-      "idea": "Arm-KPI per-cohort week-over-week reach delta (carried #419)",
-      "rationale": "Static census cannot show if #417/#418 owned fixes are working; regime_history now exists to pair with.",
-      "expected_impact": "Faster feedback on arm-gap cohort fixes",
+      "date": "2026-12-23T16:45:00Z",
+      "idea": "Prearmed-oversold fill visibility counter (monitor, not gate)",
+      "rationale": "the accepted --prearmed knife skip is silent; n=3 all-time RSI<35 rung SHORT fills (+0.24 net) — count them in the arm-KPI steer so the accepted risk stays visible as n grows",
+      "expected_impact": "none on trading; early warning if the skip cohort turns negative",
       "category": "monitoring",
+      "status": "suggested",
+      "risk": "low"
+    },
+    {
+      "date": "2026-12-23T16:45:00Z",
+      "idea": "Arm-KPI per-cohort WoW reach delta (carried #419)",
+      "rationale": "static census can't show if owned fixes work; regime_history.jsonl now at exact 96/day pace to pair",
+      "expected_impact": "measures #415-#418 efficacy",
+      "category": "measurement",
       "status": "carried",
       "risk": "low"
     }
@@ -221,39 +161,63 @@
   "config_changes_applied": [
     {
       "file": "scripts/trade_watchdog.py",
+      "change": "#422 regime-alignment fall-through: neutral continuum -> agreeing 15m/4h derives _side for per-trade misalignment steers; +2 selfcheck fixtures (f,g)",
       "type": "monitoring",
-      "change": "payoff-trap steer arm-split detail + collect_signal_performance armed/unarmed columns + selfcheck a2",
-      "behavior": "display-only auto_executable=False",
-      "verify": "py_compile PASS, 7/7 selfchecks PASS, live render PASS, dry-run exit 0, bug_hunter SHIP (0 MED+), hermes_constants EMPTY diff"
+      "trading_impact": "none (display-only auto_executable=False)",
+      "verified": "py_compile PASS; selfcheck 8/8 groups PASS incl regime-alignment 7 (a-g); live dry-run exit 0, steer-002 'BTC SHORT in bull regime' fires for #17542; bug_hunter subagent SHIP (0 HIGH, 1 pre-existing MEDIUM carried, differential test 56k cases 0 directional-continuum flips)"
     }
   ],
   "changes_from_last_run": [
     {
+      "run": 421,
+      "change": "payoff-trap arm-split steer",
+      "verified": "LIVE — rider armed 31T +1.51/unarmed 16T -1.67, bb-squeeze 12 +0.36/4 -0.52, jup 19 +0.98/18 -1.79 in steer detail; independent PG matches exactly"
+    },
+    {
       "run": 420,
-      "change": "chop-flag steer STEER_CHOP_FLAG_PCT=70.0 in trade_watchdog",
-      "verified": "code present; live collect chop_24h silent correctly (n=8<MIN_N=10); auto_1hr independent window fired 9 straight hours through 11:50Z confirming the underlying condition; steer path exercised in dry-run"
+      "change": "chop-flag steer (unarmed>70%)",
+      "verified": "LIVE — fired 13 consecutive hours through 15:55Z (81.8% unarmed), report-only as designed"
     },
     {
       "run": 419,
-      "change": "regime_history.jsonl writer in 15m_regime_scanner",
-      "verified": "34 rows live, last 2026-12-23T12:30:07, ~96/day pace — PASS"
+      "change": "regime_history writer",
+      "verified": "LIVE — 50 rows, latest 16:30Z, exact 96/day pace"
     },
     {
       "run": 418,
-      "change": "arm-KPI low-reach cohort sentence",
-      "verified": "live steer detail lists jup/warrior/atr-trend-/bb-squeeze cohorts matching independent PG query — PASS"
+      "change": "low-reach cohort detail in arm steer",
+      "verified": "LIVE — steer-007 lists cohorts matching independent PG"
     }
   ],
   "amplify": {
-    "new_this_run": 0,
-    "reason": "Wednesday light screen; formal weekly was Mon 12-21 (#412). 13 open offense entries queued through 12-28+; flip-KPI window (opened 12-21) at 0; no cell cleared a new bar this screen (6 n>=10 net>0 30d cells all owned/CLOSED/below bar)."
+    "screen": "Wednesday light screen (formal weekly Mon 12-21 #412)",
+    "new_proposals": 0,
+    "reason": "same 6 n>=10 net>0 30d cells as #421, all owned/CLOSED/below-bar: rider EXTREME LONG 46T +1.63 claimed 12-24; jup NORMAL CLOSED #417; atr-trend+ NORMAL boost in-flight; bb-squeeze+ HIGH owned 12-25; atr-trend- NORMAL/HIGH SHORT cells avg $0.0107/$0.0064 below $0.0186 bar. 13 open offense entries through 12-28+. Flip-KPI window (opened 12-21) at 0 — formal weekly Mon 12-28 owns the next conversion push.",
+    "cells_ranked_30d": [
+      "btc-pump-rider+ EXTREME LONG 46T +1.63 78.3% (claimed 12-24)",
+      "bb-squeeze+ HIGH LONG 19T +0.34 52.6% (owned 12-25)",
+      "atr-trend+ NORMAL LONG 20T +0.33 55.0% (boost in-flight)",
+      "jup_yolo_mirrored NORMAL LONG 20T +0.21 70.0% (CLOSED #417)",
+      "atr-trend- NORMAL SHORT 15T +0.16 (below bar)",
+      "atr-trend- HIGH SHORT 14T +0.09 (below bar)"
+    ]
   },
-  "dispositions_due_today": 0,
+  "dispositions_due_today": "0 (12-23) — next 12-24 x5",
+  "watchdog_steers_dispositioned": [
+    "steer-001 losing streak 12/20 -> MONITOR chop cohort (11/12 unarmed; arm/stall stack #415-418 owns)",
+    "steer-002 NEW BTC SHORT in bull regime -> SHIPPED this run; open #17542 wrong-side watch, position-manager owns exit, no trade action",
+    "steer-003 ai-trader-auto 3-loss streak -> MONITOR (7d/14d windows green per steer)",
+    "steer-004 rider payoff -> arm-gap decomposed #421, 30d +0.79 structural, hold 12-27 cite #418",
+    "steer-005 bb-squeeze payoff -> arm-gap, low-reach cohort owned 12-25",
+    "steer-006 jup payoff -> arm-gap, 30d -1.08 persists, #417 CLOSED/#418 in flight",
+    "steer-007 arm KPI 53.4% vs 65.6% -> #415-418 live; new low-reach ai-trader-auto LONG 37.5% n=8 net +0.37 monitor",
+    "steer-008 equity $6.65<$10 -> AWAITING T since 12-21 (escalated, CEO decision only)"
+  ],
   "next_actions": [
     "12-24 x5: long-bias-above-enforce first-read, aitrader-extreme-short, rider-clonehunt, exec-reconcile-orphan-closes, maker-entry-short-only-pilot",
-    "CEO: equity-floor decision (PENDING since 12-21), UGB-PT-for-ai-trader consult (new), pump-chain+ T-ack, hotset-pin BINARY",
-    "~12-30: chop-protocol counterfactual first read off regime_history.jsonl",
-    "Monitor: chop-bleed 14d 90.9% (0.3pt from 92% tripwire); MET LONG bb-squeeze+ #17537 open (low-reach cohort, owned 12-25)"
+    "CEO owed: equity-floor decision (PENDING since 12-21) · UGB-PT-for-ai-trader consult · pump-chain+ T-ack · hotset-pin BINARY · floor_admit NO-EDGE ack · manual_sl_hit bleed",
+    "Carry: vocab cross-check selfcheck (bug_hunter MEDIUM) · arm-KPI WoW reach delta · prearmed-oversold fill counter",
+    "Verify next run: steer-002 still correct when continuum flips directional (old path must not double-fire)"
   ],
-  "readiness": "1 open: MET LONG bb-squeeze+ #17537 entry 0.15603 SL 0.15369 TP 0.15915 conf 44.5 regime HIGH opened 12:40Z. Chop protocol: trail-family first. Size 0.25x file truth (inert). Regime: 15m/4h LONG_BIAS (agree as of 12:30Z), continuum ABOVE, vol LOW."
+  "readiness": "1 open — BTC SHORT #17542 wrong-side watch (regime LONG_BIAS both TFs, entry RSI 9.16 prearmed fill, -0.12); chop protocol trail-family first; size 0.25x file truth (inert); equity floor breach awaiting T"
 }

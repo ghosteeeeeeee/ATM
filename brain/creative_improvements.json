@@ -15146,5 +15146,32 @@
     "category": "monitoring",
     "status": "carried",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-23T16:45:00Z",
+    "idea": "Regime-alignment fall-through fix (SHIPPED #422)",
+    "rationale": "continuum=AT short-circuit made per-trade misalignment steers dead code; agreeing 15m/4h now derive _side",
+    "expected_impact": "wrong-side open trades surface as display-only warnings",
+    "category": "monitoring",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-23T16:45:00Z",
+    "idea": "Vocab cross-check selfcheck for _norm_side vs live regime JSONs",
+    "rationale": "bug_hunter MEDIUM: two hardcoded vocab lists; scanner vocab change silently kills both steers while fixtures pass",
+    "expected_impact": "prevents dead-detector recurrence",
+    "category": "monitoring",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-23T16:45:00Z",
+    "idea": "Prearmed-oversold fill visibility counter (monitor not gate)",
+    "rationale": "accepted --prearmed knife skip is silent; n=3 all-time RSI<35 rung SHORT fills +0.24 net",
+    "expected_impact": "early warning if skip cohort turns negative",
+    "category": "monitoring",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

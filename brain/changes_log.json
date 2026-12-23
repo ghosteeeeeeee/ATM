@@ -6773,5 +6773,16 @@
     "after": "detail appends \"Arm split: armed XT +A vs unarmed YT -B — arm-gap (unarmed bleed), not exit ownership\"",
     "rationale": "Both live traps decompose to armed-positive/unarmed-negative across all windows; old text routed ownership to exits, truth is arm-gap (trail-or-nothing)",
     "impact": "display-only auto_executable=False; 7/7 selfchecks PASS; bug_hunter SHIP 0 MED+; hermes_constants untouched"
+  },
+  {
+    "timestamp": "2026-12-23T16:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #422: regime-alignment fall-through — neutral continuum now uses agreeing 15m/4h for per-trade misalignment steers (dead-path root fix) + fixtures f/g",
+    "type": "monitoring",
+    "file": "scripts/trade_watchdog.py",
+    "before": "`continuum or btc_4h or btc_15m` stopped at first truthy value; continuum=\"AT\" -> _side=None -> per-trade SHORT/LONG-in-regime check never ran",
+    "after": "normalize continuum first; if neutral, use 15m/4h only when they agree (disagreement = existing TF-disagreement steer); detail prints source pair",
+    "rationale": "open BTC SHORT #17542 vs LONG_BIAS/LONG_BIAS surfaced nothing in the most common (AT) regime state; captain mandate = do not fight the trend, surface wrong-side immediately",
+    "impact": "display-only warning steers (auto_executable=False); no trading path touched; bug_hunter SHIP, selfcheck 8/8, live steer-002 fires"
   }
 ]
