@@ -9701,3 +9701,7 @@
 
 ## Error Alerts — 2026-12-23 11:00 UTC
 - **[WARN]** (freq_deviation_shadow): `btc-pump-rider+`: FREQ DEVIATION UNDER source=btc-pump-rider+ baseline=0.131/h current=0.042/h ratio=0.32 n_base=44 n_cur=1
+
+## Error Alerts — 2026-12-23 12:47 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] FARTCOIN TOK BLOCKED — WARNING — BTC_LEVEL`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] FARTCOIN TOK BLOCKED — WARNING: TOK level: -N.N% from high, +N.N% from low — blocking TOK entries`

@@ -6762,5 +6762,16 @@
     "after": "deterministic warning steer, auto_executable False, fires when 24h trailing-unarmed share > 70% with n>=10",
     "rationale": "#419 creative (2) deferred by change cap; chop flag is the fast-window arm/stall tripwire; bug_hunter SHIP-WITH-FIXES -> both MEDIUMs fixed (coupling + gross/net label) before final",
     "impact": "monitoring only, zero trading impact; hermes_constants.py EMPTY diff; selfcheck 7 suites PASS, dry-run exit 0"
+  },
+  {
+    "timestamp": "2026-12-23T12:50:27Z",
+    "agent": "brain_auditor",
+    "change": "Audit #421: payoff-trap steer arm-split — collect_signal_performance armed/unarmed columns + detail sentence classifying arm-gap vs exit ownership + selfcheck a2",
+    "type": "monitoring",
+    "file": "trade_watchdog.py",
+    "before": "payoff detail = \"avg win < avg loss (payoff < 1)\" only",
+    "after": "detail appends \"Arm split: armed XT +A vs unarmed YT -B — arm-gap (unarmed bleed), not exit ownership\"",
+    "rationale": "Both live traps decompose to armed-positive/unarmed-negative across all windows; old text routed ownership to exits, truth is arm-gap (trail-or-nothing)",
+    "impact": "display-only auto_executable=False; 7/7 selfchecks PASS; bug_hunter SHIP 0 MED+; hermes_constants untouched"
   }
 ]

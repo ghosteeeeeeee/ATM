@@ -616,7 +616,15 @@ def collect_signal_performance():
                    COUNT(*) as total,
                    SUM(CASE WHEN pnl_usdt > 0 THEN 1 ELSE 0 END) as wins,
                    SUM(pnl_usdt) as total_pnl,
-                   AVG(pnl_usdt) as avg_pnl
+                   AVG(pnl_usdt) as avg_pnl,
+                   COUNT(*) FILTER (WHERE trailing_activated) as armed_n,
+                   COALESCE(SUM(pnl_usdt) FILTER (WHERE trailing_activated), 0)
+                       as armed_pnl,
+                   COUNT(*) FILTER (WHERE NOT COALESCE(trailing_activated, false))
+                       as unarmed_n,
+                   COALESCE(SUM(pnl_usdt)
+                            FILTER (WHERE NOT COALESCE(trailing_activated, false)), 0)
+                       as unarmed_pnl
             FROM trades
             WHERE close_time IS NOT NULL
               AND close_time > NOW() - INTERVAL '14 days'
@@ -627,14 +635,19 @@ def collect_signal_performance():
 
         perf = {}
         for row in rows:
-            sig, total, wins, total_pnl, avg_pnl = row
+            (sig, total, wins, total_pnl, avg_pnl,
+             armed_n, armed_pnl, unarmed_n, unarmed_pnl) = row
             if sig:
                 perf[sig] = {
                     "total": total,
                     "wins": wins or 0,
                     "wr": round((wins / total * 100) if total > 0 else 0, 1),
                     "total_pnl": round(float(total_pnl or 0), 2),
-                    "avg_pnl": round(float(avg_pnl or 0), 2)
+                    "avg_pnl": round(float(avg_pnl or 0), 2),
+                    "armed_n": int(armed_n or 0),
+                    "armed_pnl": round(float(armed_pnl or 0), 2),
+                    "unarmed_n": int(unarmed_n or 0),
+                    "unarmed_pnl": round(float(unarmed_pnl or 0), 2),
                 }
 
         log(f"Collected performance for {len(perf)} signals")
@@ -1457,15 +1470,27 @@ def analyze_signal_quality(signal_perf, btc_regime):
         # miss this class — jup_yolo_mirrored 14d 59.5% WR net -0.54 tripped
         # neither. elif so a cold signal doesn't double-fire.
         elif perf["total"] >= 10 and perf["wr"] >= 55 and perf["total_pnl"] < 0:
+            # #421: arm-split decomposition — both live traps (rider, jup) are
+            # armed-positive/unarmed-negative across 7/14/30d; "avg win < avg
+            # loss" routes to exit ownership, the truth is arm-gap ownership.
+            _detail = (f"{perf['total']} trades at {perf['wr']}% WR still net "
+                       f"{perf['total_pnl']:+.2f} USDT in last 14 days — avg win "
+                       f"< avg loss (payoff < 1). High WR hides it from the "
+                       f"kill screen.")
+            _an, _un = perf.get("armed_n", 0), perf.get("unarmed_n", 0)
+            if _an and _un:
+                _ap = perf.get("armed_pnl", 0)
+                _up = perf.get("unarmed_pnl", 0)
+                _cls = ("arm-gap (unarmed bleed), not exit ownership"
+                        if _up < 0 <= _ap else "see arm KPI for ownership")
+                _detail += (f" Arm split: armed {_an}T {_ap:+.2f} vs "
+                            f"unarmed {_un}T {_up:+.2f} — {_cls}.")
             steers.append({
                 "severity": "warning",
                 "category": "health",
                 "title": f"Signal '{sig}' payoff trap: {perf['wr']}% WR but "
                          f"{perf['total_pnl']:+.2f} USDT",
-                "detail": f"{perf['total']} trades at {perf['wr']}% WR still net "
-                          f"{perf['total_pnl']:+.2f} USDT in last 14 days — avg win "
-                          f"< avg loss (payoff < 1). High WR hides it from the "
-                          f"kill screen.",
+                "detail": _detail,
                 "auto_executable": False
             })
 
@@ -4144,6 +4169,19 @@ def _selfcheck_payoff_trap():
     t = [s for s in st if "payoff trap" in s["title"]]
     assert len(t) == 1 and t[0]["severity"] == "warning", st
     assert "jup_yolo_mirrored" in t[0]["title"], t
+    # no arm fields -> detail stays base (back-compat)
+    assert "Arm split" not in t[0]["detail"], t[0]["detail"]
+    # (a2) #421 arm-split: armed+/unarmed- -> arm-gap classification
+    perf = {"rider": {"total": 44, "wins": 28, "wr": 63.6,
+                      "total_pnl": -0.22, "avg_pnl": -0.005,
+                      "armed_n": 28, "armed_pnl": 1.45,
+                      "unarmed_n": 16, "unarmed_pnl": -1.67}}
+    st = analyze_signal_quality(perf, {})
+    t = [s for s in st if "payoff trap" in s["title"]]
+    assert len(t) == 1, st
+    d = t[0]["detail"]
+    assert "Arm split: armed 28T +1.45 vs unarmed 16T -1.67" in d, d
+    assert "arm-gap" in d and "not exit ownership" in d, d
     # (b) cold signal (pnl<-2) does NOT double-fire the trap (elif)
     perf = {"sig-cold": {"total": 20, "wins": 12, "wr": 60.0,
                          "total_pnl": -3.10, "avg_pnl": -0.155}}
@@ -4155,7 +4193,7 @@ def _selfcheck_payoff_trap():
               {"total": 9, "wr": 80.0, "total_pnl": -0.30, "avg_pnl": -0.03}):
         st = analyze_signal_quality({"sig-x": dict(p, wins=1)}, {})
         assert not [s for s in st if "payoff trap" in s["title"]], (p, st)
-    print("SELFCHECK PASS: payoff-trap 4 fixtures (a-c)")
+    print("SELFCHECK PASS: payoff-trap 5 fixtures (a-a2-c)")
 
 
 def _selfcheck_arm_kpi():

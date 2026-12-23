@@ -15119,5 +15119,32 @@
     "category": "monitoring",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-23T12:50:27Z",
+    "idea": "Payoff-trap steer arm-split decomposition (SHIPPED #421)",
+    "rationale": "rider/jup both armed+/unarmed- across 7/14/30d; avg-win framing mis-routed to exit ownership",
+    "expected_impact": "correct diagnosis, zero trading impact",
+    "category": "monitoring",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-23T12:50:27Z",
+    "idea": "CEO consult: UGB-PT giveback lock for structure-governed ai-trader-auto",
+    "rationale": "3T/14d rode MFE 0.69-0.96 to SL (-0.16, cf +0.28); PM-bypass+is_ceo_trade+10-31 fix = zero live giveback; UGB-PT is drawdown-triggered not the zero-drawdown mfe_exit CEO ruled on",
+    "expected_impact": "+0.28/14d",
+    "category": "exit protection",
+    "status": "suggested-ceo",
+    "risk": "medium"
+  },
+  {
+    "date": "2026-12-23T12:50:27Z",
+    "idea": "Arm-KPI per-cohort WoW reach delta (carried #419)",
+    "rationale": "static census can't show if owned fixes work; regime_history now available to pair",
+    "expected_impact": "faster arm-gap feedback",
+    "category": "monitoring",
+    "status": "carried",
+    "risk": "low"
   }
 ]
