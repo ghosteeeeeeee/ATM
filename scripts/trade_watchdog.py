@@ -844,6 +844,24 @@ def collect_equity_floor():
 # ANALYSIS ENGINE
 # ============================================================
 
+# #423 vocab cross-check (carried #422 creative 2 / bug_hunter MEDIUM):
+# module-level so selfcheck can assert live scanner vocab against the SAME
+# tables the detectors use — a scanner rename fails selfcheck, not silently
+# as dead code (the #347/#422 dead-detector class).
+REGIME_TF_BIAS = ("LONG_BIAS", "SHORT_BIAS")   # scanners' directional `overall`
+REGIME_NEUTRAL = ("NEUTRAL", "AT", "UNKNOWN", "NONE")  # "" excluded: blank writer = fail
+
+
+def norm_regime_side(t):
+    """Map a live regime vocab token to 'bull'/'bear'/None (None = neutral)."""
+    t = str(t).upper()
+    if t in ("ABOVE", "LONG_BIAS", "BULL", "EXPANSION", "RISING"):
+        return "bull"
+    if t in ("BELOW", "SHORT_BIAS", "BEAR", "CONTRACTION", "FALLING"):
+        return "bear"
+    return None
+
+
 def analyze_regime_alignment(open_trades, btc_regime):
     """Check if open trades are aligned with current BTC regime."""
     steers = []
@@ -854,7 +872,7 @@ def analyze_regime_alignment(open_trades, btc_regime):
     # surface it as a dashboard info-steer whenever15m and 4h biases conflict.
     b15 = str(btc_regime.get("btc_15m") or "").upper()
     b4 = str(btc_regime.get("btc_4h") or "").upper()
-    _bias = ("LONG_BIAS", "SHORT_BIAS")
+    _bias = REGIME_TF_BIAS
     if b15 in _bias and b4 in _bias and b15 != b4:
         steers.append({
             "severity": "info",
@@ -874,13 +892,7 @@ def analyze_regime_alignment(open_trades, btc_regime):
     # continuum was neutral (live: BTC SHORT #17542 vs 15m/4h both LONG_BIAS
     # surfaced nothing). Fall through: neutral continuum -> use 15m/4h ONLY when
     # they agree; disagreement is already covered by the TF-disagreement steer.
-    def _norm_side(t):
-        t = str(t).upper()
-        if t in ("ABOVE", "LONG_BIAS", "BULL", "EXPANSION", "RISING"):
-            return "bull"
-        if t in ("BELOW", "SHORT_BIAS", "BEAR", "CONTRACTION", "FALLING"):
-            return "bear"
-        return None
+    _norm_side = norm_regime_side  # #423 hoisted to module level (selfcheck)
 
     btc_trend = btc_regime.get("continuum") or btc_regime.get("btc_4h") or btc_regime.get("btc_15m", "unknown")
     _side = _norm_side(btc_regime.get("continuum"))
@@ -4189,7 +4201,65 @@ def _selfcheck_regime_alignment():
     assert not [s for s in st if s["severity"] == "warning"], st
     assert len([s for s in st if "timeframes disagree" in s["title"]]) == 1, st
 
-    print("SELFCHECK PASS: regime-alignment 7 fixtures (a-g)")
+    # (h) #423 live-vocab cross-check (carried #422 creative 2 / bug_hunter
+    # MEDIUM): every token the live scanners/continuum actually emit must be
+    # either a known neutral or map through norm_regime_side — and TF `overall`
+    # values must also be in REGIME_TF_BIAS (or neutral), else the TF-disagree
+    # and misalignment detectors silently die on a scanner rename.
+    # bug_hunter fixes: reuse collect_btc_regime (single path/key truth, its own
+    # per-source try) instead of re-reading files; key-rename detection = source
+    # file exists but collector saw None/"unknown" (the #347 structural class);
+    # history read is per-line so one bad row can't mask the rest. Floor
+    # `>0` is deliberate: on a live box 0 sources means paths moved.
+    _neutral = set(REGIME_NEUTRAL)
+    _reg = collect_btc_regime()
+    _live = [  # (label, field_kind, field, source_path)
+        ("regime_5m.overall", "tf", "btc_15m", os.path.join(WWW_DATA, "regime_5m.json")),
+        ("regime_4h.overall", "tf", "btc_4h", REGIME_4H_FILE),
+        ("continuum.ema300_position", "side", "continuum",
+         os.path.join(WWW_DATA, "continuum_data.json")),
+    ]
+    _sources = []
+    for _label, _kind, _field, _path in _live:
+        if not os.path.exists(_path):
+            continue
+        _val = _reg.get(_field)
+        assert _val not in (None, "unknown"), (
+            f"vocab cross-check FAIL: {_path} exists but collect_btc_regime "
+            f"got {_field}={_val!r} — key/path rename (dead-detector class)")
+        _sources.append((_label, _kind, _val))
+    _ph = os.path.join(HERMES_DATA, "regime_history.jsonl")
+    if os.path.exists(_ph):
+        with open(_ph) as _f:
+            for _line in _f:
+                if not _line.strip():
+                    continue
+                try:
+                    _r = json.loads(_line)
+                except Exception:
+                    continue  # one bad row must not mask the other checks
+                _sources.append(("hist.btc_15m", "tf", _r.get("btc_15m")))
+                _sources.append(("hist.btc_4h", "tf", _r.get("btc_4h")))
+                _sources.append(("hist.continuum", "side", _r.get("continuum")))
+    _checked = 0
+    for _label, _kind, _val in _sources:
+        if _val is None:
+            continue
+        _v = str(_val).upper()
+        if _kind == "tf":
+            assert (_v in REGIME_TF_BIAS or _v in _neutral), (
+                f"vocab cross-check FAIL: {_label}={_val!r} not in "
+                f"REGIME_TF_BIAS={REGIME_TF_BIAS} nor neutral={sorted(_neutral)}")
+        else:
+            assert (_v in _neutral or norm_regime_side(_val) is not None), (
+                f"vocab cross-check FAIL: {_label}={_val!r} unmapped by "
+                f"norm_regime_side and not neutral")
+        _checked += 1
+    assert _checked > 0, (
+        "vocab cross-check FAIL: 0 live regime sources readable — "
+        "collect_btc_regime paths moved? (regime_5m/regime_4h/continuum/regime_history)")
+
+    print(f"SELFCHECK PASS: regime-alignment 8 fixtures (a-h, h checked {_checked} live tokens)")
 
 
 def _selfcheck_payoff_trap():

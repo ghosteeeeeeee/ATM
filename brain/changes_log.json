@@ -6784,5 +6784,16 @@
     "after": "normalize continuum first; if neutral, use 15m/4h only when they agree (disagreement = existing TF-disagreement steer); detail prints source pair",
     "rationale": "open BTC SHORT #17542 vs LONG_BIAS/LONG_BIAS surfaced nothing in the most common (AT) regime state; captain mandate = do not fight the trend, surface wrong-side immediately",
     "impact": "display-only warning steers (auto_executable=False); no trading path touched; bug_hunter SHIP, selfcheck 8/8, live steer-002 fires"
+  },
+  {
+    "timestamp": "2026-12-23T20:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #423: regime-vocab cross-check selfcheck — hoist norm_regime_side + REGIME_TF_BIAS/REGIME_NEUTRAL to module level; fixture (h) asserts live collect_btc_regime tokens + regime_history rows map correctly; file-exists-but-unknown = key-rename FAIL; per-line history read",
+    "type": "monitoring",
+    "file": "scripts/trade_watchdog.py",
+    "before": "nested _norm_side closure; no live-vocab assertion (bug_hunter MEDIUM dual-vocab-list fragility carried from #422)",
+    "after": "module-level norm_regime_side + constants; selfcheck fixture (h) checks 202 live tokens; fixtures a-g untouched",
+    "rationale": "scanner vocab rename would silently kill TF-disagree + misalignment detectors (dead-detector class #347/#422)",
+    "impact": "selfcheck-only; live steers verified identical (dry-run 6 steers same set); display-only, zero trading path"
   }
 ]

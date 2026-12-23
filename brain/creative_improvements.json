@@ -15173,5 +15173,32 @@
     "category": "monitoring",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-23T20:50:00Z",
+    "idea": "Regime-vocab cross-check selfcheck fixture (h) SHIPPED #423",
+    "rationale": "kills #347/#422 dead-detector class on scanner rename",
+    "expected_impact": "selfcheck fails loudly on vocab drift",
+    "category": "monitoring",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-23T20:50:00Z",
+    "idea": "Chop-flag-fired-window entry census steer SUGGESTED #423",
+    "rationale": "8 entries during 13h chop-flag fire = -0.48 at 37.5% WR; impact only in auto_1hr prose",
+    "expected_impact": "deterministic cost-of-chop-entry visibility",
+    "category": "monitoring",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-23T20:50:00Z",
+    "idea": "arm-KPI WoW reach delta CARRIED (#419)",
+    "rationale": "measures arm/stall stack effectiveness on low-reach cohorts",
+    "expected_impact": "WoW reach delta per cohort",
+    "category": "monitoring",
+    "status": "carried",
+    "risk": "low"
   }
 ]
