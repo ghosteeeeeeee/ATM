@@ -78,6 +78,13 @@ STEER_ARM_DIR_SPREAD_PP = 10.0
 STEER_ARM_LOW_REACH_N = 8          # min trades in the cohort to list it
 STEER_ARM_LOW_REACH_PCT = 55.0     # mfe-reach below this = low-reach cohort
 STEER_ARM_LOW_REACH_MAX = 4        # max cohorts appended to the detail
+# brain_auditor #420: 24h chop flag — the auto_1hr "unarmed >70%" tripwire
+# folded out of LLM prose (recent_changes.log only; fired 7 straight hours
+# 01:50-07:50Z 2026-12-23 with no steer) into the deterministic watchdog.
+# Unarmed = trailing_activated IS NOT TRUE (auto_1hr's exact definition).
+# Display-only, never auto-exec; the arm/stall stack owns any fix.
+STEER_CHOP_FLAG_PCT = 70.0         # 24h trailing-unarmed share above this = flag
+STEER_CHOP_FLAG_MIN_N = 10         # min 24h closes to mean anything
 
 # Mode: "recommend" or "autopilot"
 # Auto-switches after DEPLOY_TIME + AUTOPILOT_DELAY_HOURS
@@ -654,8 +661,35 @@ def collect_arm_kpi(days=14):
     conn = get_db()
     if not conn:
         return None
+    chop_24h = None  # defined before try so failure paths can still carry it
     try:
         cur = conn.cursor()
+        # #420: 24h chop flag — auto_1hr's exact tripwire (trailing_activated
+        # IS NOT TRUE = unarmed; mfe<0.40 basis reads 66.7% on the same
+        # window and would never have fired the 7-hour streak). All closes,
+        # winners and losers together. Runs FIRST: must survive even when the
+        # 14d census below is degenerate or fails (bug_hunter #420 MEDIUM).
+        try:
+            cur.execute("""
+                SELECT COUNT(*),
+                       COUNT(*) FILTER (WHERE trailing_activated IS NOT TRUE),
+                       COALESCE(SUM(pnl_usdt)
+                                FILTER (WHERE trailing_activated IS NOT TRUE), 0),
+                       COALESCE(SUM(pnl_usdt)
+                                FILTER (WHERE trailing_activated IS TRUE), 0)
+                FROM trades
+                WHERE status = 'closed'
+                  AND close_time > NOW() - INTERVAL '24 hours'
+            """)
+            n24, un24, gross_un, gross_ar = cur.fetchone()
+            n24, un24 = int(n24 or 0), int(un24 or 0)
+            if n24 >= STEER_CHOP_FLAG_MIN_N:
+                chop_24h = {"n": n24, "unarmed": un24,
+                            "unarmed_pct": 100.0 * un24 / n24,  # raw; render rounds
+                            "gross_unarmed": round(float(gross_un or 0), 2),
+                            "gross_armed": round(float(gross_ar or 0), 2)}
+        except Exception:
+            chop_24h = None  # display-only; never fail the KPI
         cur.execute("""
             SELECT COUNT(*) FILTER (WHERE mfe_pct >= %s),
                    COUNT(*) FILTER (WHERE mfe_pct < %s),
@@ -673,7 +707,9 @@ def collect_arm_kpi(days=14):
         avg_r, avg_s = float(avg_r or 0), float(avg_s or 0)
         total = n_r + n_s
         if total == 0 or avg_r <= 0 or avg_s >= 0:
-            return None  # no cohort split or stalls not bleeding — nothing to say
+            # nothing to say on the 14d KPI — but carry the #420 chop flag
+            # if it collected (analyze_arm_kpi is silent on a partial dict)
+            return {"chop_24h": chop_24h} if chop_24h else None
         breakeven = abs(avg_s) / (abs(avg_s) + avg_r)
         actual = n_r / total
         # #417 direction split — which side drives the reach gap
@@ -742,6 +778,7 @@ def collect_arm_kpi(days=14):
             "gap_pp": round((actual - breakeven) * 100, 1),
             "by_direction": by_dir,
             "low_reach": low_reach,
+            "chop_24h": chop_24h,
         }
         log(f"Arm KPI {days}d: reached {n_r} ({kpi['actual_pct']}%) vs "
             f"breakeven {kpi['breakeven_pct']}% (gap {kpi['gap_pp']:+.1f}pp, "
@@ -749,7 +786,8 @@ def collect_arm_kpi(days=14):
         return kpi
     except Exception as e:
         log(f"Error collecting arm KPI: {e}", "ERROR")
-        return None
+        # carry whatever the #420 chop query already collected (it runs first)
+        return {"chop_24h": chop_24h} if chop_24h else None
     finally:
         conn.close()
 
@@ -1510,6 +1548,51 @@ def analyze_arm_kpi(kpi):
                    f"Trail-or-nothing: the lever is the arm/stall stack — "
                    f"entry-side filters measured-rejected (#412-414), signal "
                    f"kills re-route bleed (kill-vacuum 2/3)."),
+        "auto_executable": False,
+    }]
+
+
+def analyze_chop_flag(kpi):
+    """#420 24h chop flag — auto_1hr's unarmed>70% tripwire, deterministic.
+
+    The flag fired 7 straight hours (2026-12-23 01:50-07:50Z, 11/15=73.3%
+    trailing-unarmed) living only in recent_changes.log LLM prose — the
+    watchdog steer feed never saw it. Fires when the share of last-24h closes
+    that never armed the trail (trailing_activated IS NOT TRUE — auto_1hr's
+    exact definition; the mfe<0.40 basis reads 66.7% on the same window)
+    exceeds STEER_CHOP_FLAG_PCT with n >= STEER_CHOP_FLAG_MIN_N.
+    Display-only, never auto-exec: it names the same arm/stall lever as the
+    14d arm KPI but on the fast window, so a chop day surfaces in hours
+    instead of waiting for the 14d census to move. Independent of
+    analyze_arm_kpi (different window, can fire alone).
+    """
+    if not kpi or not isinstance(kpi, dict):
+        return []
+    c = kpi.get("chop_24h")
+    if not isinstance(c, dict):
+        return []
+    try:
+        n = int(c.get("n") or 0)
+        un = int(c.get("unarmed") or 0)
+        pct = float(c.get("unarmed_pct"))
+        gross_un = float(c.get("gross_unarmed") or 0)
+        gross_ar = float(c.get("gross_armed") or 0)
+    except (TypeError, ValueError, OverflowError):
+        return []
+    if not math.isfinite(pct) or n < STEER_CHOP_FLAG_MIN_N \
+            or pct <= STEER_CHOP_FLAG_PCT:
+        return []
+    return [{
+        "severity": "warning",
+        "category": "health",
+        "title": (f"Chop flag: {pct:.1f}% of last 24h closes never armed "
+                  f"({n} trades)"),
+        "detail": (f"{un}/{n} closes never armed the trail "
+                   f"(gross {gross_un:+.2f} USDT) vs {n - un} armed "
+                   f"({gross_ar:+.2f}) — chop entries dominating the fast window "
+                   f"(bar {STEER_CHOP_FLAG_PCT:g}%). Report-only: the arm/stall "
+                   f"stack owns the fix, no new gate. Flag source: auto_1hr "
+                   f"chop flag, folded into steers by brain_auditor #420."),
         "auto_executable": False,
     }]
 
@@ -3278,6 +3361,7 @@ def analyze_all(data):
     steers.extend(analyze_recent_losses(data["recent_closed"]))
     steers.extend(analyze_signal_quality(data["signal_performance"], data["btc_regime"]))
     steers.extend(analyze_arm_kpi(data.get("arm_kpi")))
+    steers.extend(analyze_chop_flag(data.get("arm_kpi")))
     steers.extend(analyze_equity_floor(data.get("equity_floor")))
     steers.extend(analyze_coin_heat(data["open_trades"], data["coin_tracker"]))
 
@@ -3702,6 +3786,7 @@ def main():
         _selfcheck_payoff_trap()
         _selfcheck_stale_structure()
         _selfcheck_arm_kpi()
+        _selfcheck_chop_flag()
         _selfcheck_equity_floor()
         return
 
@@ -4167,6 +4252,52 @@ def _selfcheck_arm_kpi():
     assert "STEER_ARM_LOW_REACH_N" in _src and "STEER_ARM_LOW_REACH_PCT" in _src, \
         "low-reach thresholds must use the named constants"
     print("SELFCHECK PASS: arm-kpi 20 fixtures (0-f2)")
+
+
+def _selfcheck_chop_flag():
+    """Fixtures for the #420 24h chop-flag steer."""
+    import inspect
+    _src = inspect.getsource(collect_arm_kpi)
+    assert "STEER_CHOP_FLAG_MIN_N" in _src, \
+        "chop-flag min-n must use the named constant"
+    assert "STEER_CHOP_FLAG_PCT" in inspect.getsource(analyze_chop_flag), \
+        "chop-flag bar must use the named constant"
+    assert "STEER_ARMED_MFE_PCT" in _src, "arm band must use the named constant"
+    # (a) the 07:50Z 2026-12-23 shape: 11/15=73.3% trailing-unarmed -> fires
+    k = {"chop_24h": {"n": 15, "unarmed": 11, "unarmed_pct": 73.3,
+                      "gross_unarmed": -0.90, "gross_armed": 0.18}}
+    st = analyze_chop_flag(k)
+    assert len(st) == 1 and st[0]["severity"] == "warning", st
+    assert "73.3%" in st[0]["title"] and "11/15" in st[0]["detail"], st
+    assert "gross" in st[0]["detail"] and "net " not in st[0]["detail"], st
+    assert st[0]["auto_executable"] is False, st
+    # (a2) raw fire: 70.04% rounds to 70.0 for display but must still fire
+    st_a2 = analyze_chop_flag({"chop_24h": dict(k["chop_24h"],
+                                                unarmed_pct=70.04)})
+    assert len(st_a2) == 1 and "70.0%" in st_a2[0]["title"], st_a2
+    # (b) at the bar exactly -> silent (strictly-greater bar)
+    assert analyze_chop_flag({"chop_24h": dict(k["chop_24h"],
+                                               unarmed_pct=70.0)}) == []
+    # (c) n below min -> silent (noise guard)
+    assert analyze_chop_flag({"chop_24h": dict(k["chop_24h"], n=9,
+                                               unarmed=8,
+                                               unarmed_pct=88.9)}) == []
+    # (d) None / missing / hostile shapes -> silent, never raise
+    assert analyze_chop_flag(None) == []
+    assert analyze_chop_flag({}) == []
+    assert analyze_chop_flag({"chop_24h": None}) == []
+    assert analyze_chop_flag({"chop_24h": "bad"}) == []
+    assert analyze_chop_flag({"chop_24h": {"n": 15, "unarmed": 11,
+                                           "unarmed_pct": float("inf"),
+                                           "gross_unarmed": 0,
+                                           "gross_armed": 0}}) == []
+    # (e) fires independently of the 14d arm-KPI steer shape (no other keys)
+    assert len(analyze_chop_flag({"chop_24h": k["chop_24h"]})) == 1
+    # (f) source guard — collect must run the chop query FIRST so a degenerate
+    #     14d census cannot suppress it (bug_hunter #420 MEDIUM)
+    assert _src.index("STEER_CHOP_FLAG_MIN_N") < _src.index("make_interval"), \
+        "chop query must run before the 14d census"
+    print("SELFCHECK PASS: chop-flag 10 fixtures (0-f)")
 
 
 def _selfcheck_equity_floor():

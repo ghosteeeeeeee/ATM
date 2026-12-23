@@ -6751,5 +6751,16 @@
     "after": "regime_history.jsonl appends 1 row/15m scan; 2 rows verified live (04:39Z, scanner exit 0)",
     "rationale": "queued missing-implementation from #418; unblocks chop-protocol gate counterfactual after ~7d; data collection only, zero trading impact",
     "impact": "none on trades; first counterfactual read ~2026-12-30"
+  },
+  {
+    "timestamp": "2026-12-23T09:06:13Z",
+    "agent": "brain_auditor",
+    "change": "Audit #420: 24h chop-flag steer — auto_1hr unarmed>70% tripwire folded into deterministic watchdog (STEER_CHOP_FLAG_PCT=70.0, STEER_CHOP_FLAG_MIN_N=10, chop_24h query runs FIRST in collect_arm_kpi so degenerate 14d census cannot suppress it, analyze_chop_flag wired into analyze_all, 10 selfcheck fixtures)",
+    "type": "config",
+    "file": "scripts/trade_watchdog.py",
+    "before": "chop flag existed only as auto_1hr LLM prose in recent_changes.log (fired 7 straight hours 01:50-07:50Z 12-23, no steer)",
+    "after": "deterministic warning steer, auto_executable False, fires when 24h trailing-unarmed share > 70% with n>=10",
+    "rationale": "#419 creative (2) deferred by change cap; chop flag is the fast-window arm/stall tripwire; bug_hunter SHIP-WITH-FIXES -> both MEDIUMs fixed (coupling + gross/net label) before final",
+    "impact": "monitoring only, zero trading impact; hermes_constants.py EMPTY diff; selfcheck 7 suites PASS, dry-run exit 0"
   }
 ]

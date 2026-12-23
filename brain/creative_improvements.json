@@ -15092,5 +15092,32 @@
     "category": "monitoring",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-23T09:06:13Z",
+    "idea": "24h chop-flag steer (auto_1hr unarmed>70% folded into trade_watchdog, trailing basis, display-only)",
+    "rationale": "flag fired 7 straight hours 01:50-07:50Z living only in LLM prose; deterministic watchdog never saw it",
+    "expected_impact": "chop days surface in hours instead of 14d census drift",
+    "category": "monitoring",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-23T09:06:13Z",
+    "idea": "thesis-inversion deterministic steer (re-test open trade entry condition vs current tape)",
+    "rationale": "#17536 ema300 flipped 06:59Z; 'thesis dead' analysis exists only in LLM agent prose",
+    "expected_impact": "earlier wrong-side visibility on open trades",
+    "category": "wrong-side early warning",
+    "status": "suggested",
+    "risk": "medium"
+  },
+  {
+    "date": "2026-12-23T09:06:13Z",
+    "idea": "watchdog prompt: structure-governed 8h = doctrine report, not a predicted close",
+    "rationale": "agent prose 'hits 8h staleness at 09:37Z' reads as a safety net that does not exist (exemption verified)",
+    "expected_impact": "removes misleading closure implication",
+    "category": "monitoring",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
