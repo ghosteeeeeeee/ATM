@@ -2990,3 +2990,9 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 15T -0.68 33.3% | 7d 94T -1.50 51.1%
 ### Findings: disk 85% used (3x WARN, hourly); equity $7.45 < $10 floor still AWAITING T since 12-21; regime-specialist Q: btc-pump-rider+ HIGH is the only clear winner cell (18T +0.19 72.2%), jup_yolo_mirrored HIGH worst (10T -0.51 40%)
 ### Recommendation: T to resolve equity-floor decision; check disk usage growth before it hits 90%
+
+## CEO Status — 20261223T064636Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 15T -0.68 33.3% | 7d 93T -1.60 50.5%
+### Findings: Equity floor breach still AWAITING T ($7.45 < $10, escalated 12-21); disk 86% WARN; 24h losers = unarmed stall/chop class per #419 autopsy (hard_max_loss 0% WR by construction — not a finding); regime memory stale 73d (last 2026-10-11, bar 7d).
+### Recommendation: T to resolve equity floor decision; refresh signal_regime_memory.json from DB (>73d stale, blocks regime-specialist analysis).

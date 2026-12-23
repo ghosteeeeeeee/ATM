@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23T05:28:27.849243+00:00",
+  "timestamp": "2026-12-23T06:58:28.353666+00:00",
   "steers": [
     {
       "severity": "warning",
@@ -20,16 +20,16 @@
     {
       "severity": "warning",
       "category": "health",
-      "title": "Arm rate 53.5% below break-even 64.6% (14d)",
-      "detail": "92 trades reached +0.4% momentum (+4.83 USDT) vs 80 stalled (-7.66). At current per-trade economics the book needs 64.6% of trades to reach momentum; actual 53.5% (gap -11.1pp). Split: SHORT reach 64.7% vs LONG 50.7% \u2014 the LONG side drives the gap. Low-reach cohorts (n>=8, reach<55%): jup_yolo_mirrored LONG reach 53% (n=30, -0.58). warrior-sr-confirm+ LONG reach 25% (n=8, -0.46). atr-trend- SHORT reach 50% (n=8, -0.27). bb-squeeze+ LONG reach 47% (n=15, +0.00). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
+      "title": "Arm rate 53.8% below break-even 64.6% (14d)",
+      "detail": "92 trades reached +0.4% momentum (+4.83 USDT) vs 79 stalled (-7.57). At current per-trade economics the book needs 64.6% of trades to reach momentum; actual 53.8% (gap -10.8pp). Split: SHORT reach 64.7% vs LONG 51.1% \u2014 the LONG side drives the gap. Low-reach cohorts (n>=8, reach<55%): jup_yolo_mirrored LONG reach 53% (n=30, -0.58). warrior-sr-confirm+ LONG reach 25% (n=8, -0.46). atr-trend- SHORT reach 50% (n=8, -0.27). bb-squeeze+ LONG reach 47% (n=15, +0.00). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
       "id": "steer-003"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Equity $7.45 below $10 floor (health 5/10)",
-      "detail": "R1 30d DD -125.2% of equity \u00b7 NS1 7d -0.0226 \u00b7 snapshot 2026-12-22T06:00:06.220032+00:00. Brake state: size-reduce 0.25x is INERT (floors to HL min $11, #293) \u2014 keep / pause entries / kill-switch is T's decision (escalated 2026-12-21 08:20Z); no trade path touched by this steer.",
+      "title": "Equity $6.65 below $10 floor (health 5/10)",
+      "detail": "R1 30d DD -144.5% of equity \u00b7 NS1 7d -0.0279 \u00b7 snapshot 2026-12-23T06:00:03.882082+00:00. Brake state: size-reduce 0.25x is INERT (floors to HL min $11, #293) \u2014 keep / pause entries / kill-switch is T's decision (escalated 2026-12-21 08:20Z); no trade path touched by this steer.",
       "auto_executable": false,
       "id": "steer-004"
     }
@@ -38,16 +38,16 @@
   "regime": {
     "btc_15m": "LONG_BIAS",
     "btc_4h": "LONG_BIAS",
-    "continuum": "BELOW",
+    "continuum": "AT",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "POS",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
+    "acceleration_state": "FLAT",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.5,
+    "linreg_alignment": 0.0,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "RECOVERY",
-    "trend_quality": "STRONG_DOWN"
+    "market_phase": "DECLINING",
+    "trend_quality": "STRONG_UP"
   },
   "open_count": 1
 }
