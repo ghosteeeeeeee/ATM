@@ -55113,3 +55113,39 @@ BY: auto_1hr
 **Not done:** confluence-wait-expired label (optional LOW, deferred) · equity floor still AWAITING T · 0 constants, 0 trading changes.
 
 BY: daily_orchestrator
+
+## [2026-12-23 08:50 UTC] Hourly Analysis
+
+**Trades:** 0 closed (0 wins, 0 losses) | 1 open (BTC ai-trader-auto SHORT 0.00 open 01:37Z)
+**PnL NET:** hour $0.00 | 24h NET -0.63 (n=13, gross -0.50, fees 0.13, payoff 0.55, WR 38.5%) | 7d NET -2.50 (n=91, WR 50.5%) | 14d NET -4.51 (n=174, WR 48.9%)
+
+**Storm:** no storm (window-min -0.27% / at-run -0.20%)
+
+**Changes:**
+1. None — no bar met.
+
+**No Change Needed:**
+- **Chop flag CLEARED (8th hour check):** unarmed 9/13 = 69.2% < 70% (WR 11.1% net -0.83 vs armed 4T 100% net +0.20) — flag no longer fires this hour.
+- **Boost:** NO NEW BOOST — n>=5 candidate list empty (best rider 5T 60% net -0.16 fails net limb).
+- **Boost-revert:** NO REVERT — rider post-pin (open>=12-17 13:55Z) 20T 60.0% net -0.50 (WR limb 60>55 keeps; control other-LONG post-pin 37T 45.9% net -0.83 fell too = tape); atr-trend+ strict post-boost (open>=12-20 08:55Z) 3T 0% net -0.27 n<10 not evaluable; 12-06 PHANTOM skipped. Live weights verified: rider 1.5, atr-trend+ 1.4, atr-trend- 1.3, bb-squeeze+ 1.0, pump-chain+ 1.2, continuation+ 1.3, warrior-sr-confirm+ 0.6, jup_yolo_mirrored 1.25, ai-trader-auto 1.0.
+- **SL behavior:** atr_sl_hit 2/13 = 15.4% < 40% → tpsl deployed; hard_max_loss 4/13 = 30.8% dominant; manual_sl_hit 2/13 = 15.4%; profitable: profit-monster-trail 3T net +0.06, manual_trail_hit 1T +0.14, mfe_exit 1T +0.01
+- **Entry quality:** 0 closes this hour; 24h winners all trail/mfe exits
+- **Signal quality 24h net:** continuation+ 1T 0% -0.10; atr-trend- 1T 0% -0.11; continuum-osc+,jup_yolo_mirrored 1T 0% -0.10; continuum-trend- 1T 0% -0.12; ai-trader-auto 3T 33.3% -0.05; btc-pump-rider+ 5T 60.0% -0.16; jup_yolo_mirrored 1T 100% +0.01
+- **Streak/freq:** 00 -0.19, 01-08 no closes — not 3-consec-neg; freq 0 closes/hr (bar 20)
+- **Signal inversion:** 0 mismatches (24h)
+- **0%-WR n>=3:** EMPTY (24h, excluding guardian_orphan); guardian_orphan 0
+- **ARM-BOOST-SHADOW (log-only):** btc-pump-rider+ 67.3%/104/+4.38; bb-squeeze+ 87.1%/31/+0.71; atr-trend+ 62.5%/40/+1.36; atr-trend- 65.6%/32/+1.22 — collect only, no boost
+- **Kill policy:** pump-chain family kills executed 12-21; pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+- **Direction mix 7d (report-only):** LONG 69 : SHORT 22 = 3.1:1 — LONG net -1.39, SHORT net -1.10
+- **PG-NETTED:** 0 lines in current pipeline.log → no new signatures, silent
+- **Regime 48h:** NORMAL 16T 50.0% -0.26 / HIGH 7T 28.6% -0.39 / EXTREME 1T 0% -0.12 — NOT NEUTRAL, no size action (already 0.25x)
+
+**Open Questions:**
+- 24h net -0.63 at WR 38.5% payoff 0.55 — improving from -0.83; payoff still <1.0
+- rider post-pin net -0.50 at n=20 (WR 60.0% keeps it alive; control also down)
+- atr-trend+ post-boost strict n=3 (n<10) — wait for n>=10
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- equity < $10 floor — CRITICAL flag already on kanban (goal-metrics, report-only)
+
+BY: auto_1hr
