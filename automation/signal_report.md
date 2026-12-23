@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-23 06:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-23 12:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,410 | **WR:** 51.8% | **PnL:** -152.88%
+- **Total trades (all time):** 4,411 | **WR:** 51.8% | **PnL:** -153.06%
 - **Date range:** 2026-07-29 → 2026-12-23
 
 ---
@@ -23,7 +23,6 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| btc-pump-rider+ | LONG | 5 | 40.0% | -0.77 | ❓ | Borderline |
 | ai-trader-auto | LONG | 3 | 33.3% | -0.57 | ❓ | Needs more data |
 
 ---
@@ -42,8 +41,7 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] btc-pump-rider+ LONG** — WR=40.0%, PnL=-0.77% over 5 trades. Monitor next cycle.
-2. **[WATCH] ai-trader-auto LONG** — WR=33.3%, PnL=-0.57% over 3 trades. Monitor next cycle.
+1. **[WATCH] ai-trader-auto LONG** — WR=33.3%, PnL=-0.57% over 3 trades. Monitor next cycle.
 
 ---
 
@@ -55,6 +53,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-23 | b6b6b43 | Daily trading system update (2026-12-23) |
 | 2026-12-22 | 0ac8698 | scripts: Turtle SHORT twin (CEO 'make sure the short version... |
 | 2026-12-22 | bfe974e | scripts: SOL+jup PAIR-ONLY block (T correction) — SOL out of... |
 | 2026-12-22 | 405be49 | scripts: Turtle Breakout system LIVE on SOL (2026-12-21) — e... |
@@ -64,6 +63,5 @@ None found. Top performers are already enabled.
 | 2026-12-21 | 8e7dcb4 | Daily: equity-floor CRITICAL escalation to CEO + runtime swe... |
 | 2026-12-21 | 96934dc | signals: confirmation-deferral SHADOW producer (registry sha... |
 | 2026-12-21 | 067a257 | trendline: CORRECTION to 6a6409fa — that commit's message cl... |
-| 2026-12-21 | 99632f4 | trendline: FLIPPED LIVE (the CEO: 'make it live, let's see s... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

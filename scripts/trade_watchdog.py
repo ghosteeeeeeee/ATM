@@ -865,17 +865,32 @@ def analyze_regime_alignment(open_trades, btc_regime):
             "auto_executable": False,
         })
 
-    btc_trend = btc_regime.get("continuum") or btc_regime.get("btc_4h") or btc_regime.get("btc_15m", "unknown")
     # #347 side-find fix: the checks below test 'bull'/'bear'/'rising'... but the
     # live sources print ABOVE/BELOW (continuum ema300) or LONG_BIAS/SHORT_BIAS —
     # the misalignment detector never fired (dead code). Normalize first.
-    _t = str(btc_trend).upper()
-    if _t in ("ABOVE", "LONG_BIAS", "BULL", "EXPANSION", "RISING"):
-        _side = "bull"
-    elif _t in ("BELOW", "SHORT_BIAS", "BEAR", "CONTRACTION", "FALLING"):
-        _side = "bear"
-    else:
-        _side = None
+    # #422 root-cause: the old `continuum or btc_4h or btc_15m` chain stopped at
+    # the FIRST truthy value — continuum="AT" (neutral, common) is truthy, so
+    # _side stayed None and the per-trade misalignment check NEVER ran whenever
+    # continuum was neutral (live: BTC SHORT #17542 vs 15m/4h both LONG_BIAS
+    # surfaced nothing). Fall through: neutral continuum -> use 15m/4h ONLY when
+    # they agree; disagreement is already covered by the TF-disagreement steer.
+    def _norm_side(t):
+        t = str(t).upper()
+        if t in ("ABOVE", "LONG_BIAS", "BULL", "EXPANSION", "RISING"):
+            return "bull"
+        if t in ("BELOW", "SHORT_BIAS", "BEAR", "CONTRACTION", "FALLING"):
+            return "bear"
+        return None
+
+    btc_trend = btc_regime.get("continuum") or btc_regime.get("btc_4h") or btc_regime.get("btc_15m", "unknown")
+    _side = _norm_side(btc_regime.get("continuum"))
+    if _side is None:
+        _s15 = _norm_side(btc_regime.get("btc_15m"))
+        _s4 = _norm_side(btc_regime.get("btc_4h"))
+        if _s15 is not None and _s15 == _s4:
+            _side = _s15
+            btc_trend = (f"{btc_regime.get('btc_15m')}/{btc_regime.get('btc_4h')}"
+                         f" (continuum {btc_regime.get('continuum') or 'n/a'})")
 
     if _side is None:
         return steers
@@ -4157,7 +4172,24 @@ def _selfcheck_regime_alignment():
                                           "continuum": "AT"})
     assert not [s for s in st if s["severity"] == "warning"], st
 
-    print("SELFCHECK PASS: regime-alignment 5 fixtures (a-e)")
+    # (f) #422: neutral continuum AT + BOTH TFs LONG_BIAS + SHORT open ->
+    # misalignment warning MUST fire (pre-fix: dead path, no warning)
+    trade = [{"direction": "short", "coin": "BTC", "id": 4}]
+    st = analyze_regime_alignment(trade, {"btc_15m": "LONG_BIAS", "btc_4h": "LONG_BIAS",
+                                          "continuum": "AT"})
+    w = [s for s in st if "SHORT in bull regime" in s["title"]]
+    assert len(w) == 1, st
+    assert "LONG_BIAS/LONG_BIAS" in w[0]["detail"], st
+
+    # (g) #422: neutral continuum + TF DISAGREEMENT + SHORT open ->
+    # no misalignment warning (TF-disagreement info steer already covers it)
+    trade = [{"direction": "short", "coin": "BTC", "id": 5}]
+    st = analyze_regime_alignment(trade, {"btc_15m": "LONG_BIAS", "btc_4h": "SHORT_BIAS",
+                                          "continuum": "AT"})
+    assert not [s for s in st if s["severity"] == "warning"], st
+    assert len([s for s in st if "timeframes disagree" in s["title"]]) == 1, st
+
+    print("SELFCHECK PASS: regime-alignment 7 fixtures (a-g)")
 
 
 def _selfcheck_payoff_trap():
