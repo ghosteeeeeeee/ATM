@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23T02:28:26.555630+00:00",
+  "timestamp": "2026-12-23T04:28:27.113405+00:00",
   "steers": [
     {
       "severity": "warning",
@@ -12,16 +12,16 @@
     {
       "severity": "warning",
       "category": "health",
-      "title": "Signal 'jup_yolo_mirrored' payoff trap: 63.2% WR but -0.52 USDT",
-      "detail": "38 trades at 63.2% WR still net -0.52 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
+      "title": "Signal 'jup_yolo_mirrored' payoff trap: 62.2% WR but -0.63 USDT",
+      "detail": "37 trades at 62.2% WR still net -0.63 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen.",
       "auto_executable": false,
       "id": "steer-002"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Arm rate 53.4% below break-even 64.4% (14d)",
-      "detail": "93 trades reached +0.4% momentum (+4.94 USDT) vs 81 stalled (-7.79). At current per-trade economics the book needs 64.4% of trades to reach momentum; actual 53.4% (gap -11.0pp). Split: SHORT reach 64.7% vs LONG 50.7% \u2014 the LONG side drives the gap. Low-reach cohorts (n>=8, reach<55%): jup_yolo_mirrored LONG reach 55% (n=31, -0.47). warrior-sr-confirm+ LONG reach 25% (n=8, -0.46). atr-trend- SHORT reach 50% (n=8, -0.27). bb-squeeze+ LONG reach 47% (n=15, +0.00). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
+      "title": "Arm rate 53.5% below break-even 64.6% (14d)",
+      "detail": "92 trades reached +0.4% momentum (+4.83 USDT) vs 80 stalled (-7.66). At current per-trade economics the book needs 64.6% of trades to reach momentum; actual 53.5% (gap -11.1pp). Split: SHORT reach 64.7% vs LONG 50.7% \u2014 the LONG side drives the gap. Low-reach cohorts (n>=8, reach<55%): jup_yolo_mirrored LONG reach 53% (n=30, -0.58). warrior-sr-confirm+ LONG reach 25% (n=8, -0.46). atr-trend- SHORT reach 50% (n=8, -0.27). bb-squeeze+ LONG reach 47% (n=15, +0.00). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
       "id": "steer-003"
     },
@@ -32,26 +32,30 @@
       "detail": "R1 30d DD -125.2% of equity \u00b7 NS1 7d -0.0226 \u00b7 snapshot 2026-12-22T06:00:06.220032+00:00. Brake state: size-reduce 0.25x is INERT (floors to HL min $11, #293) \u2014 keep / pause entries / kill-switch is T's decision (escalated 2026-12-21 08:20Z); no trade path touched by this steer.",
       "auto_executable": false,
       "id": "steer-004"
+    },
+    {
+      "severity": "info",
+      "category": "regime",
+      "title": "BTC timeframes disagree \u2014 chop protocol",
+      "detail": "15m=SHORT_BIAS vs 4h=LONG_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
+      "auto_executable": false,
+      "id": "steer-005"
     }
   ],
   "portfolio_health": "warning",
   "regime": {
     "btc_15m": "SHORT_BIAS",
-    "btc_4h": "SHORT_BIAS",
+    "btc_4h": "LONG_BIAS",
     "continuum": "BELOW",
     "volatility": "LOW",
-    "zscore_tier": "STRONG_NEG",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
+    "acceleration_state": "POSITIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 1.0,
-    "wyckoff_phase": "MARKDOWN",
-    "market_phase": "RECOVERY",
-    "trend_quality": "STRONG_DOWN"
+    "linreg_alignment": 0.5,
+    "wyckoff_phase": "UNKNOWN",
+    "market_phase": "DECLINING",
+    "trend_quality": "STRONG_UP"
   },
-  "open_count": 1,
-  "deep_analysis": "MARKET: BTC is in a confirmed downtrend tape \u2014 15m and 4h both SHORT_BIAS, continuum BELOW EMA300 (47382, 54 consecutive 1m bars, cross ~01:33Z), trend_quality STRONG_DOWN, zscore NEG, volume LOW, acceleration POSITIVE (bounce pressure building). All four sources agree on SHORT_BIAS/BELOW \u2014 no source disagreement this cycle. BTC 15m direction flipped 28 times/24h (\u2265 p95 26 = unusually unstable state; aggregate 12 flips/24h is normal). Volatility LOW: no coin in the market is trending hard enough to matter except INIT/WLFI/RESOLV (ATR 0.6-1.0%), and INIT fails the price-data gate.\n\nOPEN TRADE #17536 BTC SHORT (opened 01:37Z @47227, ~flat at 47223, 0.4h): regime-aligned (entry stamp ema300 BELOW, opened 4 min after the cross \u2014 correct side). But meta_rsi at entry was 15.6 \u2014 deep oversold, outside the 45-65 short band. The trade is on the RIGHT side of the trend and entered at the WRONG edge of the band: the dump had already happened, so bounce risk is elevated (acceleration POSITIVE). Session low since open 47082 = 0.31% MFE, just under the 0.40% trail-arm threshold. SL 48844 (+3.42% = 34% at 10x) is wide but consistent with LOW vol; TP 45785 (-3.05%) gives planned R:R ~0.89. HOLD while 1m closes hold below EMA300; the condition to watch is the EMA300 reclaims, not the PnL.\n\nPATTERN \u2014 last 20 closes (meta_rsi, verified in PG): 9 winners / 11 losers. Every one of the 9 winners entered at meta_rsi 42-68 (mid-band). LONG entries below RSI 35: 0 for 5 (BTC 28.3, BTC 29.7, BTC 29.8, SEI 25.9, CAKE 8.3 \u2014 all never-armed, mfe<0.24, hard_max_loss/atr_sl). The WINNING side of those five oversold LONGs was SHORT / standing aside \u2014 the dump kept going; three of them carried entry stamps of ema300 ABOVE and died when BTC crossed below at ~01:33. We were long into a roll-over. Conversely the auto-trader book confirms the money side: shorts +$3.31 (51.9% WR, n=54) vs longs -$0.46 (31.8% WR, n=44).\n\nCHOP-BLEED KPI (dollar share, NULL-companion pinned): 7d 85.2% (45 losers, 0 NULL mfe) \u2014 at the 84.1% baseline; 14d 91.4% (87 losers, 3 NULL) \u2014 0.6pp under the 92% entry-deterioration threshold, worth watching but not breached. Same-day arm 5/15 = 33.3% (companion reading only per #196, not a forecast). 7d by direction: LONG -$0.64 (72T, -94.8% of LONG loss is never-armed) vs SHORT -$0.96 (24T, -64.7%) \u2014 both negative, LONG bleed is entry-quality, SHORT bleed is round-trip.\n\nWHAT TO DO: (1) keep the BTC short on the EMA300 condition below; (2) no new LONG fills while meta_rsi<35 AND continuum BELOW \u2014 0/5 in the last 24h, re-test each cycle; (3) route the two payoff traps (exact-match windows below) to the brain auditor; (4) watchlist-only INJ SHORT pick written \u2014 AI_TRADER_ENABLED=False so it will NOT execute.",
-  "agent_timestamp": "2026-12-23T02:05:55.766169+00:00",
-  "regime_context": "SHORT-BIAS TREND TAPE, unstable at the 15m grain. Sources (all agree): 15m aggregate SHORT_BIAS (long_bias 2 / short_bias 90 / neutral 33 of 125 tokens), BTC 15m SHORT_BIAS, BTC 4h SHORT_BIAS, continuum BELOW EMA300 (54 bars, last cross ~01:33Z), linreg LEAN_BEAR, trend_quality STRONG_DOWN, market_phase CALM, volume LOW. Flip rates/24h: aggregate 12 (normal, p50=19), BTC 15m 28 (\u2265p95 26 = unusually unstable). Meaning: direction is bearish and aligned across sources, but the 15m grain churns hard \u2014 snapshot directional prose must carry the flip count. LONGs fight the tape; shorts are aligned but oversold-chase risk is real (current open entered RSI 15.6). Equity floor breach ($7.45 < $10, health 5/10, size-reduce 0.25x inert) remains escalated to T since 2026-12-21 \u2014 entry pause vs keep is T's call, not touched by this steer.",
-  "pattern_alerts": "VERIFIED (PG, exact-match, meta_rsi source):\n\n1) OVERSOLD-LONG BLEED \u2014 n=5 in last 24h, 0 wins (0%). LONG entries at meta_rsi<35: #17535 BTC 28.3 (-0.09), #17534 BTC 29.7 (-0.08), #17528 BTC 29.8 (-0.09), #17529 SEI 25.9 (-0.09), #17515 CAKE 8.3 (-0.05). All never-armed (mfe<0.24), exit hard_max_loss/atr_sl. Entry stamps: 17534/17535/17528 ema300=ABOVE (longed the roll-over before the 01:33Z cross), 17529 BULL_TREND/ABOVE. WINNING SIDE: SHORT or no position \u2014 the dump continued; every one of these would have paid on the other side. Why weren't we on it? The oscillator said oversold and we bought it while the structure (EMA300 cross pending, 15m SHORT_BIAS) said down. Winners the same 24h all entered meta_rsi 42-68.\n\n2) PAYOFF TRAPS (exact signal match, both windows net \u22640 at write time \u2014 #374 guard satisfied; brain-auditor candidates, NOT disable recommendations from this seat):\n   - btc-pump-rider+: 7d 28T -$0.28 WR 64.3% \u00b7 14d 46T -$0.29 WR 63.0%\n   - jup_yolo_mirrored: 7d 19T -$0.74 WR 57.9% \u00b7 14d 39T -$0.65 WR 61.5%\n   High WR, payoff<1 \u2014 avg win smaller than avg loss. Route to brain auditor for payoff/exit-ratio review.\n\n3) STALE WINDOW, NO ACTION: warrior-sr-confirm+ has 0 trades in 7d (14d 8T -$0.46 is pre-kill traffic; killed 2026-12-14 per #408). Do not re-flag.\n\n4) ENTRY-STAMP NOTE: 24h losers' _signal_metadata shows btc_ema300_position ABOVE for the three BTC longs \u2014 they were opened in the old tape and died in the new one. Regime attribution for pattern claims uses trade entry stamps, not current regime (#412)."
+  "open_count": 1
 }

@@ -15065,5 +15065,32 @@
     "status": "suggested",
     "risk": "medium",
     "attach": "attach to 12-26 unc-fam TAT read + manual_sl_hit CEO-owed item"
+  },
+  {
+    "date": "2026-12-23T04:44:33Z",
+    "idea": "chop-protocol gate counterfactual off new regime_history.jsonl (TF-agree vs TF-disagree at trade open)",
+    "rationale": "steer-005 advisory-only, never measurable; [signal analyst 10-24] 'chop detector needs to apply here too'; no prior art found",
+    "expected_impact": "unblocks data-backed gate proposal; first read ~12-30",
+    "category": "regime gate",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-23T04:44:33Z",
+    "idea": "fold auto_1hr CHOP FLAG (unarmed>70%) into watchdog steers feed",
+    "rationale": "fired 3 straight hours 01:50-03:55 but only lives in recent_changes.log",
+    "expected_impact": "visibility only, zero trading impact",
+    "category": "monitoring",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-23T04:44:33Z",
+    "idea": "arm-KPI per-cohort week-over-week reach delta",
+    "rationale": "#418 named 4 low-reach cohorts but census is static — no trend per cohort to see if owned fixes work",
+    "expected_impact": "measures whether jup/bb-squeeze reach recovers post-fix",
+    "category": "monitoring",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

@@ -1,410 +1,284 @@
 {
-  "timestamp": "2026-12-22T20:56:04Z",
-  "run": 418,
+  "timestamp": "2026-12-23T04:44:14Z",
+  "run": 419,
   "session_brain_stats": {
-    "queries": 14,
-    "hits": 70,
-    "cited": 4,
-    "degraded": true,
-    "note": "topic-index broken since #360 — most hits land in ai-trader BTC sessions; run-derived phrasing helped (2 regime-scoped hits on target). Standing repair still queued."
+    "queries": 9,
+    "hits": 38,
+    "cited": 3,
+    "note": "DEGRADED (topic-index since #360) — ai-trader BTC session dominates hits; run-derived queries still surface signal-analyst/exit-asymmetry priors"
   },
   "questions_asked": [
     {
-      "question": "what did we say about btc-pump-rider+ payoff trap high win rate negative pnl",
+      "question": "what did we say about unarmed stall exits hard_max_loss chop entries",
       "results_found": 5,
+      "cited": true
+    },
+    {
+      "question": "what did we say about bb-squeeze+ LONG arm reach momentum",
+      "results_found": 5,
+      "cited": false
+    },
+    {
+      "question": "what did we say about warrior-sr-confirm low reach cohort",
+      "results_found": 5,
+      "cited": false
+    },
+    {
+      "question": "have we tried a chop flag gate blocking entries when unarmed rate high",
+      "results_found": 5,
+      "cited": true
+    },
+    {
+      "question": "what did we say about ai-trader manual_sl_hit re-entry on recovery",
+      "results_found": 5,
+      "cited": true
+    },
+    {
+      "question": "what did we say about arm KPI break-even gap LONG side",
+      "results_found": 5,
+      "cited": false
+    },
+    {
+      "question": "have we tried widening hard_max_loss or reducing it to exit chop faster",
+      "results_found": 5,
+      "cited": true
+    },
+    {
+      "question": "have we tried recording regime snapshot history to backtest chop protocol gate",
+      "results_found": 3,
       "cited": false,
-      "note": "off-topic ai-trader BTC hits"
+      "note": "no prior art — hits off-topic (calwndar, ATR-60 spec)"
     },
     {
-      "question": "have we tried a momentum gate to stop unarmed chop entries before",
-      "results_found": 5,
-      "cited": true,
-      "citation": [
-        "exit asymmetry",
-        "2026-10-31",
-        "Two separate chop systems: BTC-CHOP-GATE (compactor) working; CHOP detector still blocking MOMENTUM signals"
-      ]
-    },
-    {
-      "question": "have we tried reducing size or pausing entries during low arm rate",
-      "results_found": 5,
-      "cited": true,
-      "citation": [
-        "calwndar",
-        "2026-10-31",
-        "WR-based pause prevents recovery. Fixing: change it to write a size-reduction flag instead of pausing"
-      ]
-    },
-    {
-      "question": "have we tried blocking a signal by volatility regime before",
-      "results_found": 5,
-      "cited": true,
-      "citation": [
-        "signal analyst",
-        "2026-10-24",
-        "remember we had that chat about not blanket disabling signals, about only disabling them in the volatility regime they are not performing well in"
-      ]
-    },
-    {
-      "question": "ride re-entry design after stop loss hit instead of wider stops",
-      "results_found": 5,
-      "cited": true,
-      "citation": [
-        "exit asymmetry",
-        "2026-10-31",
-        "the exit system lets losses run and cuts winners short. The entry is not the problem"
-      ]
-    },
-    {
-      "question": "manual_sl_hit losses ai-trader BTC stop",
-      "results_found": 5,
+      "question": "regime history jsonl time series recorder idea",
+      "results_found": 1,
       "cited": false,
-      "citation": [
-        "ai-trader btc live trades (3)",
-        "2026-11-23",
-        "manual exit system built, tested 15/15, live — manual_sl_hit loss-side tagging"
-      ]
-    },
-    {
-      "question": "jup_yolo regime gate HIGH block rejected",
-      "results_found": 5,
-      "cited": false,
-      "note": "off-topic"
-    },
-    {
-      "question": "which signals fail to reach trail activation arm rate low",
-      "results_found": 5,
-      "cited": false,
-      "note": "off-topic"
-    },
-    {
-      "question": "jup_yolo LONG arm reach low what did we discuss",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "warrior-sr-confirm kill low reach",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "LONG arm rate gap break-even what did we say",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "24h losers never armed entry quality what did we say",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "bb-squeeze+ LONG reach 47 percent chop entry",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "trail activation reach momentum entry filter",
-      "results_found": 5,
-      "cited": false
+      "note": "no prior art"
     }
   ],
   "trade_summary_24h": {
-    "closed": 15,
-    "wr_pct": 40.0,
-    "gross_pnl": -0.57,
-    "losers": 8,
-    "winners": 6,
-    "flat": 1,
-    "losers_armed": 0,
-    "losers_max_mfe": 0.34,
-    "winners_armed": 6,
-    "winners_all_pm_trail": true,
-    "by_signal_direction": {
-      "atr-trend- SHORT": [
-        3,
-        -0.15,
-        33.3
+    "pg_gross": {
+      "24h": "15T 33.3% -0.68",
+      "7d": "93T 50.5% -1.60",
+      "14d": "176T 48.3% -2.86",
+      "30d": "469T 53.3% -4.63"
+    },
+    "by_signal_direction": [
+      [
+        "atr-trend-",
+        "SHORT",
+        2,
+        -0.19,
+        0.0
       ],
-      "btc-pump-rider+ LONG": [
+      [
+        "continuum-trend-",
+        "SHORT",
+        1,
+        -0.11,
+        0.0
+      ],
+      [
+        "btc-pump-rider+",
+        "LONG",
         5,
         -0.11,
         60.0
       ],
-      "continuum-trend- SHORT": [
-        1,
-        -0.11,
-        0.0
-      ],
-      "ai-trader-auto SHORT": [
+      [
+        "ai-trader-auto",
+        "SHORT",
         1,
         -0.09,
         0.0
       ],
-      "continuation+ LONG": [
+      [
+        "continuation+",
+        "LONG",
         1,
         -0.09,
         0.0
       ],
-      "continuum-osc+,jup_yolo_mirrored LONG": [
+      [
+        "continuum-osc+,jup_yolo_mirrored",
+        "LONG",
         1,
         -0.09,
         0.0
       ],
-      "jup_yolo_mirrored LONG": [
+      [
+        "ai-trader-auto",
+        "LONG",
+        3,
+        -0.02,
+        33.3
+      ],
+      [
+        "jup_yolo_mirrored",
+        "LONG",
         1,
         0.02,
         100.0
-      ],
-      "jup_yolo_mirrored SHORT": [
-        1,
-        0.05,
-        100.0
       ]
-    },
-    "windows_gross": {
-      "24h": [
-        15,
-        40.0,
-        -0.57
-      ],
-      "7d": [
-        96,
-        51.0,
-        -1.63
-      ],
-      "14d": [
-        179,
-        47.5,
-        -3.38
-      ],
-      "30d": [
-        473,
-        53.3,
-        -4.97
-      ]
-    },
-    "exit_14d": {
-      "profit-monster-trail": [
-        77,
-        94.8,
-        4.21
-      ],
-      "manual_trail_hit": [
-        8,
-        75.0,
-        1.31
-      ],
-      "atr_sl_hit": [
-        33,
-        0.0,
-        -3.73
-      ],
-      "hard_max_loss": [
-        24,
-        0.0,
-        -2.41
-      ],
-      "hard_sl": [
-        6,
-        0.0,
-        -1.12
-      ],
-      "manual_sl_hit": [
-        8,
-        0.0,
-        -0.7
-      ],
-      "cut-loser-CL-T1": [
-        4,
-        0.0,
-        -0.6
-      ]
-    },
-    "arm_kpi_14d": {
-      "actual_pct": 52.6,
-      "breakeven_pct": 65.3,
-      "gap_pp": -12.8,
-      "by_direction": {
-        "LONG": [
-          141,
-          70,
-          49.6
-        ],
-        "SHORT": [
-          34,
-          22,
-          64.7
-        ]
-      },
-      "trailing_true": [
-        90,
-        90.0,
-        5.49
-      ],
-      "trailing_false": [
-        89,
-        4.5,
-        -8.87
-      ]
-    },
-    "direction_x_armed_14d": {
-      "LONG_unarmed": [
-        67,
-        -6.88
-      ],
-      "LONG_armed": [
-        74,
-        4.35
-      ],
-      "SHORT_unarmed": [
-        22,
-        -1.99
-      ],
-      "SHORT_armed": [
-        16,
-        1.14
-      ]
-    }
+    ],
+    "chop_mandate_419th": "14d armed 90T 90.0% +5.53 vs unarmed 86T 4.7% -8.39 | arm KPI 53.5% vs BE 64.6% (gap -11.1pp) split LONG 50.7% (n=138) vs SHORT 64.7% (n=34) | 24h 10/10 losers NEVER armed (max MFE 0.34); 4/5 winners armed",
+    "autopsy_24h": "10 losers: 5 hard_max_loss, 3 ai-trader BTC manual_sl_hit cluster, 2 atr_sl — all trailing_activated=False. Root cause: unarmed stall/chop class. Entry features NOT separable (#418 RSI loser 51.2 vs winner 51.3). Wrong-side refuted (#61 p=0.116, #84 t=-0.04). No filter shipped — would-block check moot (none proposed).",
+    "kill_screen_14d": "EMPTY of new: warrior-sr-confirm+ 8T -0.46 (killed; 1 close 12-14 itself, 0 since), atr-trend- 8T -0.27 n<20, jup 37T -0.63 structural, rider 46T -0.29 structural, bb-squeeze+ 15T 0.00 owned 12-25"
   },
   "shadow_analysis": {
-    "contrarian_join": "2026-12-22T20:30:48Z (re-ran unconditionally) — flip_wr 49.1% n=6535, blanket DO-NOT, per-signal only; btc-pump-rider+ BELOW tape37.0% n=327, pump-chain- BELOW 74.4% n=169",
-    "floor_join": "2026-12-22T20:30:49Z — floor_only 49.1% vs always_admit ~50%, BAR CHECK: n>=200 PASS (4275) but 30d same-sign FAIL = NO-SHIP stands",
-    "oscillator": "ARCHIVED 2026-10-27 (fossil) — none",
-    "wyckoff": "PENDING JOIN (345 rows, no outcome column) — none",
-    "rr_shadow": "ORPHANED (no producer, mtime 24d) — none",
-    "shadow_trader_report": "20:31Z — pm_trail family +41.8k vs hard_max -57.4k = TRAIL-OR-NOTHING (418th run). Blocked-stream top: grind-breakout- 34T 97.1% +1.12 (clone-hunt owned 12-26), wyckoff- 18T 88.9% +0.39 (collector KILLED — polarity corrected), ai-trader+ 9T 100% +0.56. Peak-buyers: grind-breakout+ LONG 35T 42.9% giveback +1.99%.",
-    "hml_analyze": "14d HML worst: hh-hl- SHORT 91T 27.5%, bb-squeeze+,pump-chain+,pump-chain-v6+ LONG 36T 25.0%",
-    "overall": "contrarian + floor joins are the only live outcome-joined shadow streams; both refreshed this run. oscillator/wyckoff/rr remain dead or pending. shadow_trader exit-comparison continues to be the strongest shadow signal (trail-vs-hard_max)."
+    "contrarian": "join re-ran 04:30:37Z — flip 48.9% n=6609, blanket DO-NOT, per-signal only (pump-chain- BELOW 74.4% n=169)",
+    "floor_admit": "join re-ran 04:30:40Z — n>=200 PASS (4292) but 30d same-sign FAIL = NO-SHIP stands",
+    "oscillator": "ARCHIVED 2026-10-27 (fossil) — not analyzed",
+    "wyckoff": "PENDING JOIN — no outcome column",
+    "rr_shadow": "ORPHANED (24d stale, no producer) — do not cite",
+    "shadow_trader": "04:31Z report: pm_trail +42.3k vs hard_max -57.7k = TRAIL-OR-NOTHING; gate justification all gates would_win 43-53% avg_pnl negative = gates justified",
+    "overall": "contrarian + floor + shadow_trader generating useful data; oscillator/wyckoff/rr dead"
   },
   "drift_findings": [
     {
-      "finding": "kills verified enforced: warrior-sr-confirm+ 0 closes since 12-14 kill, pump-chain+ / pump-chain-v6+ 0 closes since 12-14",
-      "severity": "info",
-      "action": "verified, no action"
+      "finding": "chop-protocol steer (TF-disagreement) is advisory-only and was unmeasurable — data/regime.db 0 bytes, no regime time-series anywhere in codebase",
+      "status": "FIXED THIS RUN: regime_history.jsonl writer shipped (15m cadence)",
+      "severity": "medium"
     },
     {
-      "finding": "steer-003 claims 'entry-side filters measured-rejected (#412-414)' — consistent with session [signal analyst 2026-10-24] regime-scoped-not-blanket doctrine; no drift",
-      "severity": "info",
-      "action": "none"
+      "finding": "auto_1hr CHOP FLAG (unarmed>70%, fired 3 straight hours 01:50-03:55) lives only in recent_changes.log, not in watchdog steers feed",
+      "status": "monitor — not shipped (1 change cap used)",
+      "severity": "low"
     },
     {
-      "finding": "watchdog 'chop protocol' steer (TF disagreement) is ADVISORY ONLY — no gate in decider_run enforces 'no fresh directional entries until a side sustains 15-30m with volume'. analyze_regime_alignment exists only in trade_watchdog.py",
-      "severity": "low",
-      "action": "documented; regime-history DB is empty (data/regime.db 0 bytes) so the protocol cannot be backtested yet — needs a regime snapshot writer before any gate proposal"
+      "finding": "session brain DEGRADED since #360 — ai-trader BTC session crowds out signal/trade queries",
+      "status": "STANDING: topic-index repair queued",
+      "severity": "medium"
     }
   ],
   "recurring_problems": [
-    {
-      "problem": "trail-or-nothing / arm gap — 418 consecutive runs. 14d 52.6% reach vs 65.3% BE; LONG 49.6% (n=141) vs SHORT 64.7% (n=34)",
-      "status": "owned by arm/stall stack; KPI #415 + side split #417 + cohort targets #418 all shipped",
-      "note": "entry-side filters measured-rejected, signal kills re-route bleed (kill-vacuum 2/3, 3rd read 12-28)"
-    },
-    {
-      "problem": "payoff traps (high WR, negative net) — btc-pump-rider+ 63%/-0.29 and jup_yolo_mirrored 61.5%/-0.65 keep firing as steers",
-      "status": "rider STRUCTURAL (30d +0.79 68%, hold adjudication 12-27); jup PERSISTS (30d -1.01, NORMAL cell CLOSED #417, HIGH cell monitored)"
-    },
-    {
-      "problem": "manual_sl_hit bleed — 30d 24T -$2.58, 100% ai-trader-* BTC, CEO-owed since ~11-23",
-      "status": "unowned; prior art names ride/re-entry design, not wider stops (exit deep-dive 10-31) — routed to 12-26 unc-fam TAT read"
-    },
-    {
-      "problem": "session_brain topic-index DEGRADED since #360",
-      "status": "standing; 14 queries this run, ~half off-topic"
-    }
+    "arm/stall gap: LONG reach 50.7% vs SHORT 64.7% — 419th run; entry filters measured-rejected #412-414; lever is exit/arm stack",
+    "payoff traps rider/jup — STRUCTURAL/PERSISTS (30d +0.79 / -1.08 verified this run)",
+    "manual_sl_hit bleed ai-trader BTC — 24h cluster of 3, attached to 12-26 TAT read"
   ],
   "missing_implementations": [
     {
-      "idea": "regime-snapshot history writer (15m/4h/continuum at each trade open)",
-      "why": "chop-protocol steer cannot be backtested or gated — regime_5m.json / regime_4h.json are point-in-time snapshots, data/regime.db is 0 bytes, so 'entries during TF disagreement' has never been measurable",
-      "status": "new finding this run — not previously queued"
+      "item": "regime-snapshot history writer",
+      "status": "SHIPPED THIS RUN (#419)"
     },
     {
-      "idea": "jup_yolo_mirrored non-NORMAL shadow gate",
-      "why": "4/4 rolling 7d weeks negative but WR fisher ns and NORMAL cell also bleeding — needs counterfactual collection before any live block",
-      "status": "creative #1 this run, pre-registered bar"
+      "item": "session_brain topic-index repair",
+      "status": "standing since #360"
+    },
+    {
+      "item": "fold auto_1hr chop flag into watchdog steers",
+      "status": "suggested, not shipped"
     }
   ],
   "creative_improvements": [
     {
-      "date": "2026-12-22T20:56:04Z",
-      "idea": "jup_yolo_mirrored non-NORMAL regime shadow gate",
+      "date": "2026-12-23T04:44:14Z",
+      "idea": "chop-protocol gate counterfactual using new regime_history.jsonl (join trade opens: TF-agree vs TF-disagree WR/net)",
+      "rationale": "steer-005 has never been measurable; [signal analyst 10-24] 'chop kills them before they can run ... chop detector needs to apply here too'; no prior art found for a regime-history recorder (codebase grep + 2 brain queries)",
+      "expected_impact": "unblocks a data-backed gate proposal; first read ~2026-12-30 after 7d of rows",
+      "category": "regime gate",
       "status": "suggested",
-      "risk": "medium",
-      "evidence": "30d 47T -$1.51; rolling 7d -0.58/-0.40/-0.13/-0.32 (4/4 negative, n=9/12/12/12); 7d/14d/30d save +0.46/+0.45/+1.51 same-sign. Fisher WR p=0.263/0.878/1.000 NOT significant. NORMAL cell itself -$0.20/14d.",
-      "prior_art": [
-        "signal analyst 2026-10-24: 'not blanket disabling signals, only in the volatility regime they are not performing well in'"
-      ],
-      "bar": "ship only if next 14d non-NORMAL net stays negative AND fisher p<0.05 AND NORMAL recovers net>0"
+      "risk": "low",
+      "sample": "0 rows today, 96/day expected"
     },
     {
-      "date": "2026-12-22T20:56:04Z",
-      "idea": "btc-pump-rider+ non-EXTREME block — MEASURED-REJECT",
-      "status": "measured-reject",
-      "evidence": "30d looks shippable (non-EXTREME 58T -0.84 vs EXTREME 46T +1.63, fisher p=0.009) but rolling 7d non-EXTREME = -0.13/-0.13/-0.54/+0.07 (latest week POSITIVE); EXTREME edge decays +0.46/+1.22/+0.05/+0.01 and sits in the OLDER 30d half (days16-30 +1.64 vs days1-15 -0.01); all-signal 30d EXTREME WR 53.2% vs other 53.3% = no general regime edge.",
-      "note": "logged so nobody re-derives it — the 30d fisher p=0.009 is the trap"
+      "date": "2026-12-23T04:44:14Z",
+      "idea": "fold auto_1hr CHOP FLAG (unarmed>70% share) into watchdog steers so it appears in watchdog.json steers feed",
+      "rationale": "flag fired 3 consecutive hours (01:50-03:55) but only visible in recent_changes.log; watchdog is the mandated first-read surface",
+      "expected_impact": "visibility only, zero trading impact",
+      "category": "monitoring",
+      "status": "suggested",
+      "risk": "low"
     },
     {
-      "date": "2026-12-22T20:56:04Z",
-      "idea": "ai-trader manual/SL SHORT re-entry-on-recovery (BTC downtrend)",
+      "date": "2026-12-23T04:44:14Z",
+      "idea": "arm-KPI cohort week-over-week reach delta (is jup LONG reach improving after #417 NORMAL-cell close?)",
+      "rationale": "#418 named the 4 low-reach cohorts but the steer is a static census — no trend per cohort",
+      "expected_impact": "tells the arm/stall stack whether owned fixes are working",
+      "category": "monitoring",
       "status": "suggested",
-      "risk": "medium",
-      "evidence": "manual_sl_hit 30d 24T -$2.58 all ai-trader-* BTC; 11/24 SHORTs stopped at +0.09%..+3.25% adverse inside BTC 59866->44679 (-25%). SL dist avg 0.711% vs atr_sl 0.767% = not too tight in aggregate; outlier #17237 (3.25% dist, -$0.40) is the bleed.",
-      "prior_art": [
-        "exit deep-dive 2026-10-31: 'level-widening is NOT the constraint... any future attempt needs a ride/re-entry design, not wider stops'",
-        "exit asymmetry 2026-10-31: 'the exit system lets losses run and cuts winners short. The entry is not the problem'"
-      ],
-      "attach": "12-26 unc-fam TAT read + manual_sl_hit CEO-owed item"
+      "risk": "low"
     }
+  ],
+  "citations": [
+    [
+      "signal analyst",
+      "2026-10-24",
+      "hard_max_loss is too tight for chop — 7/7 trades hit hard stopped ... add bear-phase confluence relaxation"
+    ],
+    [
+      "signal analyst",
+      "2026-10-24",
+      "chop kills them before they can run. The only thing saving LONG is PM Trail (90.5% WR) ... to the chop detector needs to apply here too"
+    ],
+    [
+      "signal analyst",
+      "2026-10-24",
+      "widening STALE_LOSER_MAX_LOSS (flagged by verifiers as still cutting before -1.00%) — prior art for faster stall cuts, so NO new exit-cut proposed this run"
+    ],
+    [
+      "ai-trader (chop) btc live trades",
+      "2026-12-08",
+      "manual/SL recovery work — prior art for re-entry-on-recovery, already attached to 12-26 TAT read (#418 creative 3)"
+    ]
   ],
   "config_changes_applied": [
     {
-      "file": "scripts/trade_watchdog.py",
-      "what": "arm-KPI steer low-reach cohort detail (#418)",
-      "before": "detail ended at direction split",
-      "after": "+ 'Low-reach cohorts (n>=8, reach<55%): jup_yolo_mirrored LONG 53% (n=32, -0.60). warrior-sr-confirm+ LONG 22% (n=9, -0.59). atr-trend- SHORT 50% (n=8, -0.27). bb-squeeze+ LONG 47% (n=15, +0.00).'",
-      "constants": "STEER_ARM_LOW_REACH_N=8, STEER_ARM_LOW_REACH_PCT=55.0, STEER_ARM_LOW_REACH_MAX=4 (in-file, STEER_* convention; hermes_constants.py untouched)",
-      "selfcheck": "arm-kpi 6 -> 20 fixtures; all 7 suites PASS",
-      "bug_hunter": "SHIP-WITH-FIXES -> MUST/SHOULD fixes landed: OverflowError in never-raise guard, NULL-label row skip + SQL IS NOT NULL filter",
-      "live_verified": "collect+analyze direct call 20:43Z; --dry-run exit 0, 5 steers, arm steer carries the cohort sentence",
-      "trading_impact": "NONE — display-only, auto_executable False",
-      "commit": "497e8d1c"
+      "file": "scripts/15m_regime_scanner.py",
+      "change": "append_regime_history() + call after OUTPUT_FILE write — regime_history.jsonl (data collection only)",
+      "type": "monitoring",
+      "trading_impact": "none"
     }
   ],
   "changes_from_last_run": [
     {
-      "run": 417,
-      "change": "STEER_ARM_DIR_SPREAD_PP + by_direction in collect_arm_kpi + Split sentence",
-      "verified": "PASS — live steer 20:17Z reads 'Split: SHORT reach 64.7% vs LONG 49.6% — the LONG side drives the gap.'"
+      "change": "#418 STEER_ARM_LOW_REACH cohort detail (trade_watchdog.py)",
+      "verified": "LIVE — steer detail lists all 4 cohorts (jup LONG 53% n=30 -0.58 / warrior-sr-confirm+ LONG 25% n=8 -0.46 / atr-trend- SHORT 50% n=8 -0.27 / bb-squeeze+ LONG 47% n=15 +0.00), matches independent PG query exactly",
+      "result": "WORKING"
+    }
+  ],
+  "dispositions": {
+    "due_today_2026-12-23": 0,
+    "note": "12-23 jup remeasure already done/closed; next 12-24 x5 (long-bias-above-enforce first-read, aitrader-extreme-short, rider-clonehunt, exec-reconcile, NS1 7d)"
+  },
+  "amplify": {
+    "new_proposals": 0,
+    "stated": "Wednesday light screen — formal weekly was Mon 12-21 (#412). Re-ranked identical 6 n>=10 net>0 30d cells this run: 4 owned/CLOSED (rider EXTREME claimed 12-24, jup NORMAL CLOSED #417, atr-trend+ boost in-flight, bb-squeeze+ HIGH owned 12-25), 2 below the $0.0186 fee bar (atr-trend- NORMAL $0.0107, atr-trend- HIGH $0.0064). flip-KPI 0 this week (window opened 12-21). Offense queue has 9 open entries through 12-28."
+  },
+  "watchdog_steers_dispositioned": [
+    {
+      "id": "steer-001",
+      "title": "rider payoff trap",
+      "disposition": "STRUCTURAL — 30d +0.79 n=104 WR 67.3% verified; hold adjudication 12-27 (cite #418 measured-reject before acting on EXTREME split)"
     },
     {
-      "run": 416,
-      "change": "STEER_EQUITY_FLOOR_USD + collect_equity_floor + analyze_equity_floor",
-      "verified": "PASS — steer-004 live every cycle: 'Equity $7.45 below $10 floor (health 5/10)' with size-reduce 0.25x inert spelled out"
+      "id": "steer-002",
+      "title": "jup payoff trap",
+      "disposition": "PERSISTS — 30d -1.08 n=77; NORMAL cell CLOSED #417, HIGH monitored, non-NORMAL shadow gate pre-registered (#418 creative 1)"
     },
     {
-      "run": 415,
-      "change": "collect_arm_kpi + analyze_arm_kpi break-even KPI",
-      "verified": "PASS — 'Arm rate 52.6% below break-even 65.3% (14d)' firing; n=175 mfe non-null, 92/83 split reproduces"
+      "id": "steer-003",
+      "title": "arm rate 53.5% < BE 64.6%",
+      "disposition": "#415+#417+#418 all live; low-reach cohort sentence verified working this run"
     },
     {
-      "run": 417,
-      "change": "amplify-jup-normal-long-cell-remeasure CLOSED early",
-      "verified": "PASS — jup NORMAL 7d -0.28 / 14d -0.20 both still negative, close was correct"
+      "id": "steer-004",
+      "title": "equity $7.45 < $10 floor",
+      "disposition": "AWAITING T since 12-21 08:20Z — keep/pause/kill-switch is T's decision; size-reduce 0.25x inert (#293)"
     },
     {
-      "run": "kills",
-      "change": "warrior-sr-confirm+ KILL (12-14), pump-chain family KILL (12-21)",
-      "verified": "PASS — 0 closes for any killed signal since 12-14/12-21; warrior-sr-confirm- (SHORT) correctly still active (kill was + only)"
+      "id": "steer-005",
+      "title": "chop protocol TF-disagreement",
+      "disposition": "UPHELD (0 open, FLAT) — and this run ships the regime-history writer that makes the protocol measurable for the first time"
     }
   ],
   "next_actions": [
-    "AWAITING T (since 12-21 08:20Z): equity-floor decision keep/pause/kill-switch — steer-004 visible every cycle, nothing else to do",
-    "12-24 x5: long-bias-above-enforce first-read · aitrader-extreme-short · rider-clonehunt · exec-reconcile · NS1 7d post-ship",
-    "12-25 x2: win-side-capture shadow · phantom trail-lock postship",
-    "12-26 x4: unc-fam TAT (ATTACH jup TAT@90 cf +$0.16/14d AND manual_sl_hit ride/re-entry data) · grind-breakout walk · pc-short-giveback · be-arm-peak",
-    "12-27 x2: eval-long-rsi-ceiling · btc-pump-rider-hold (rider EXTREME/non-EXTREME split read — cite the #418 measured-reject before acting)",
-    "12-28: kill-vacuum 3rd read (ESCALATE if refill) · hotset-pin · breaker-escalation-clock",
-    "STANDING: contrarian/floor joins hand-run · session_brain topic-index repair · pump-chain+ T-ack stale · NEW: regime-snapshot history writer (unblocks chop-protocol backtest)",
-    "monitor: low-reach cohort list now surfaces on every arm-KPI steer — if a cohort drops below n=8 or clears 55% reach it auto-vanishes from the detail"
+    "12-24 x5: long-bias-above-enforce first-read, aitrader-extreme-short, rider-clonehunt, exec-reconcile, NS1 7d post-ship",
+    "12-25 x2: win-side-capture shadow, phantom trail-lock postship, bb-squeeze+ HIGH cell",
+    "12-26 x4: unc-fam TAT (attach jup TAT cf + manual_sl ride/re-entry), grind-breakout walk, pc-short-giveback, be-arm-peak",
+    "12-27 x2: eval-long-rsi-ceiling, btc-pump-rider-hold (cite #418 measured-reject)",
+    "12-28: kill-vacuum 3rd read (ESCALATE if refill), hotset-pin, breaker-escalation-clock",
+    "~12-30: first chop-protocol counterfactual read off regime_history.jsonl (7d of rows)",
+    "CEO owed: equity-floor decision (STILL PENDING since 12-21 08:20Z), hotset-pin BINARY, pump-chain+ T-ack, floor_admit NO-EDGE ack, rr/pump-exit profit-lock, manual_sl_hit bleed"
   ]
 }

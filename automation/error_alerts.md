@@ -9664,3 +9664,10 @@
 
 ## Error Alerts — 2026-12-23 02:47 UTC
 - **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MULTI_ALT`
+
+## Error Alerts — 2026-12-23 03:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 0 old logs, freed 0.0MB; journal vacuum -> 300M (freed 87.4M) (disk 86%)
+
+## Error Alerts — 2026-12-23 04:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)

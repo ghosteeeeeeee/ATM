@@ -7,6 +7,7 @@ Adds regime bias to signal weight calculation (faster response than 15m).
 """
 import requests
 import json
+import os
 import sys
 import time
 import sqlite3
@@ -314,6 +315,25 @@ def write_to_brain_cache(results):
     except Exception as e:
         log(f"Brain momentum_cache write error: {e}")
 
+def append_regime_history():
+    """Append one multi-TF regime snapshot to data/regime_history.jsonl (15m cadence).
+
+    ponytail: data collection only — no gate reads this yet. Unblocks the
+    chop-protocol (TF-disagreement) gate counterfactual once ~7d accumulates.
+    """
+    try:
+        from trade_watchdog import collect_btc_regime
+        r = collect_btc_regime()
+        row = {"ts": datetime.now().isoformat()}
+        for k in ("btc_15m", "btc_4h", "continuum", "zscore_tier",
+                  "velocity_state", "volatility", "trend_quality"):
+            row[k] = r.get(k)
+        with open(os.path.join(HERMES_DATA, "regime_history.jsonl"), "a") as f:
+            f.write(json.dumps(row) + "\n")
+        log(f"regime_history: appended {row['ts']}")
+    except Exception as e:
+        log(f"regime_history append error: {e}")
+
 def main():
     log("=== 15m Regime Scanner Started ===")
 
@@ -349,6 +369,13 @@ def main():
     with open(OUTPUT_FILE, "w") as f:
         json.dump(output, f, indent=2)
     log(f"Wrote {OUTPUT_FILE}")
+
+    # Audit #419: append multi-TF regime snapshot history (data collection only).
+    # trades.volatility_regime covers vol-at-entry, but nothing records BTC
+    # 15m/4h/continuum state over time — the chop-protocol steer (TF-disagreement)
+    # has never been measurable or backtestable. Reuses trade_watchdog's reader
+    # so path knowledge stays in one place.
+    append_regime_history()
 
     # Write per-token regime to PostgreSQL brain momentum_cache
     write_to_brain_cache(results)

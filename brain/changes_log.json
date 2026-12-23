@@ -6740,5 +6740,16 @@
     "after": "appends \"Low-reach cohorts (n>=8, reach<55%): jup_yolo_mirrored LONG reach 53% (n=32, -0.60). warrior-sr-confirm+ LONG reach 22% (n=9, -0.59). atr-trend- SHORT reach 50% (n=8, -0.27). bb-squeeze+ LONG reach 47% (n=15, +0.00).\"",
     "rationale": "#415->#417 arc named the KPI then the side; the arm/stall stack (the only remaining lever per steer-003) still had no named targets. Display-only, auto_executable False, zero trading impact.",
     "impact": "Steer now names the 4 chop-entry cohorts driving the -12.8pp arm gap; selfcheck 6->20 fixtures, all 7 suites PASS, bug_hunter SHIP-WITH-FIXES -> both fixes landed (OverflowError guard, NULL-label skip), dry-run 5 steers exit 0."
+  },
+  {
+    "timestamp": "2026-12-23T04:44:33Z",
+    "agent": "brain_auditor",
+    "change": "Audit #419: regime-snapshot history writer — append_regime_history() in 15m_regime_scanner.py appends {ts,btc_15m,btc_4h,continuum,zscore_tier,velocity_state,volatility,trend_quality} to data/regime_history.jsonl every 15m scan (reuses trade_watchdog.collect_btc_regime)",
+    "type": "monitoring",
+    "file": "scripts/15m_regime_scanner.py",
+    "before": "no regime time-series anywhere (data/regime.db 0 bytes); chop-protocol TF-disagreement steer never measurable or backtestable",
+    "after": "regime_history.jsonl appends 1 row/15m scan; 2 rows verified live (04:39Z, scanner exit 0)",
+    "rationale": "queued missing-implementation from #418; unblocks chop-protocol gate counterfactual after ~7d; data collection only, zero trading impact",
+    "impact": "none on trades; first counterfactual read ~2026-12-30"
   }
 ]
