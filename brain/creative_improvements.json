@@ -15281,5 +15281,32 @@
     "category": "monitor",
     "status": "suggested",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-24T20:50:00Z",
+    "idea": "Payoff-trap arm split moved to momentum basis (mfe_pct >= STEER_ARMED_MFE_PCT) with selfcheck source guard + basis label in steer text",
+    "rationale": "trailing_activated is an exit-reason flag (profit_monster #162 documented 25/25 trail_arm_timeout rows read as armed); arm splits were misstating which trades reached momentum",
+    "expected_impact": "correct arm-gap attribution for payoff steers + 12-25 bb-squeeze disposition read; no trade behavior change",
+    "category": "measurement integrity",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-24T20:50:00Z",
+    "idea": "Deprioritize chase-run-up as a bleed fix: 15m pre-entry run-up >=0.40% cohort = 15/84 14d losers (18%), net -$1.41 of -$8.17 total loser bleed; 13/15 unarmed",
+    "rationale": "#427 refuted run-up as a WINNER-vs-LOSER discriminator (n=465); this loser-side census shows the class is a minority even of the bleed — unarmed stall (mfe<0.40, -7.93) owns it",
+    "expected_impact": "stops a minority-class filter from consuming runs; monitor to n=20 only for completeness",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-24T20:50:00Z",
+    "idea": "Chop-flag armed-share overstatement noted, NO change: trail_arm_timeout rows count as armed on the auto_1hr-matching exit-reason basis (deliberate #420)",
+    "rationale": "up to 6 rows/14d (~3pp); unarmed share currently 15-50%, far from the 70% tripwire — distortion cannot flip the flag today; changing basis diverges from auto_1hr and needs its own eval",
+    "expected_impact": "knowledge only; revisit only if flag sits near 70% with a trail_arm_timeout in the window",
+    "category": "monitor",
+    "status": "monitor",
+    "risk": "none"
   }
 ]

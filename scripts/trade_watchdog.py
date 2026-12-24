@@ -1592,7 +1592,8 @@ def analyze_signal_quality(signal_perf, btc_regime):
                 _cls = ("arm-gap (unarmed bleed), not exit ownership"
                         if _up < 0 <= _ap else "see arm KPI for ownership")
                 _detail += (f" Arm split: armed {_an}T {_ap:+.2f} vs "
-                            f"unarmed {_un}T {_up:+.2f} — {_cls}.")
+                            f"unarmed {_un}T {_up:+.2f} — {_cls} "
+                            f"(mfe>={STEER_ARMED_MFE_PCT:g}% basis).")
             steers.append({
                 "severity": "warning",
                 "category": "health",

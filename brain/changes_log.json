@@ -6817,5 +6817,16 @@
     "after": "pointer to shadow_disposition.json (kind in amplify/flip AND status=open) + 12-24 snapshot of 8 open amplify entries",
     "rationale": "Stale prompt list causes future runs to chase closed work or miss live offense entries; file-truth pattern already used for size-reduce",
     "impact": "AMPLIFY step services live entries; no trading behavior change"
+  },
+  {
+    "timestamp": "2026-12-24T20:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #428: payoff-trap arm-split basis trailing_activated -> mfe_pct >= STEER_ARMED_MFE_PCT (+ source guard, basis label)",
+    "type": "config",
+    "file": "scripts/trade_watchdog.py",
+    "before": "COUNT/SUM FILTER (WHERE trailing_activated) — exit-reason flag files trail_arm_timeout stall-cuts as armed (26/26 at 30d)",
+    "after": "FILTER (WHERE mfe_pct >= STEER_ARMED_MFE_PCT), NULL mfe = unarmed; selfcheck asserts momentum basis; steer text labels basis",
+    "rationale": "trail_arm_timeout never-armed stall-cuts were counted armed in payoff arm-splits; bb-squeeze 14d read 14T vs 8T on momentum basis; aligns with collect_arm_kpi basis",
+    "impact": "monitoring-only, zero trade behavior; rider/jup arm-gap classification unchanged on both bases; bug_hunter SHIP"
   }
 ]
