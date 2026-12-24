@@ -1383,6 +1383,7 @@ def _close_trade_impl(trade_id, exit_price, pnl_usdt, notes, close_reason, skip_
             hype_pnl_pct  = %s,
             status        = 'closed',
             close_time    = NOW(),
+            trade_duration = EXTRACT(EPOCH FROM (NOW()::timestamp - open_time)),
             close_reason  = %s,
             exit_reason   = %s,
             exit_conditions = COALESCE(%s, exit_conditions),

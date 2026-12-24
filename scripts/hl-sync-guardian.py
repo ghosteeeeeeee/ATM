@@ -4186,6 +4186,7 @@ def _check_and_close_breached_trades(hl_pos: dict, prices: dict, db_trades: list
                             UPDATE trades SET
                                 status='closed',
                                 close_time=NOW(),
+                                trade_duration=EXTRACT(EPOCH FROM (NOW()::timestamp - open_time)),
                                 close_reason=%s,
                                 exit_reason=%s,
                                 guardian_closed=TRUE,
@@ -4358,6 +4359,7 @@ def _check_and_close_breached_trades(hl_pos: dict, prices: dict, db_trades: list
                         UPDATE trades SET
                             status='closed',
                             close_time=NOW(),
+                            trade_duration=EXTRACT(EPOCH FROM (NOW()::timestamp - open_time)),
                             close_reason=%s,
                             exit_reason=%s,
                             guardian_closed=TRUE,

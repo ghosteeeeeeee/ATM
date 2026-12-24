@@ -426,6 +426,7 @@ def _close_brain_record(token: str, reason: str, pnl_pct: float):
             UPDATE trades
             SET status = 'closed',
                 close_time = NOW(),
+                trade_duration = EXTRACT(EPOCH FROM (NOW()::timestamp - open_time)),
                 exit_price = %s,
                 pnl_pct = %s,
                 exit_reason = %s,

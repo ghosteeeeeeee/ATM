@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-24T07:58:47.349716+00:00",
+  "timestamp": "2026-12-24T10:28:49.277346+00:00",
   "steers": [
     {
       "severity": "warning",
       "category": "health",
       "title": "Signal 'ai-trader-auto' losing streak: 4 consecutive losses",
-      "detail": "Net -0.24 USDT over last 20 trades (window losses: -0.39). MONITOR, not disable \u2014 windows green: 7d +0.43 (n=12, WR 33%), 14d +0.53 (n=20). Last-N window absorbed an old losing cluster.",
+      "detail": "Net -0.24 USDT over last 20 trades (window losses: -0.39). MONITOR, not disable \u2014 windows green: 7d +0.43 (n=11, WR 36%), 14d +0.53 (n=20). Last-N window absorbed an old losing cluster.",
       "auto_executable": false,
       "id": "steer-001"
     },
@@ -28,8 +28,8 @@
     {
       "severity": "warning",
       "category": "health",
-      "title": "Arm rate 55.4% below break-even 66.5% (14d)",
-      "detail": "97 trades reached +0.4% momentum (+4.66 USDT) vs 78 stalled (-7.44). At current per-trade economics the book needs 66.5% of trades to reach momentum; actual 55.4% (gap -11.1pp). Split: SHORT reach 67.6% vs LONG 52.2% \u2014 the LONG side drives the gap. Low-reach cohorts (n>=8, reach<55%): jup_yolo_mirrored LONG reach 54% (n=28, -0.53). warrior-sr-confirm+ LONG reach 25% (n=8, -0.46). bb-squeeze+ LONG reach 41% (n=17, -0.28). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
+      "title": "Arm rate 55.7% below break-even 66.5% (14d)",
+      "detail": "97 trades reached +0.4% momentum (+4.66 USDT) vs 77 stalled (-7.33). At current per-trade economics the book needs 66.5% of trades to reach momentum; actual 55.7% (gap -10.7pp). Split: SHORT reach 67.6% vs LONG 52.6% \u2014 the LONG side drives the gap. Low-reach cohorts (n>=8, reach<55%): jup_yolo_mirrored LONG reach 54% (n=28, -0.53). bb-squeeze+ LONG reach 41% (n=17, -0.28). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
       "id": "steer-004"
     },
@@ -47,14 +47,14 @@
     "btc_15m": "LONG_BIAS",
     "btc_4h": "LONG_BIAS",
     "continuum": "ABOVE",
-    "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "volatility": "NORMAL",
+    "zscore_tier": "STRONG_POS",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
-    "volume_regime": "LOW",
+    "acceleration_state": "POSITIVE",
+    "volume_regime": "NORMAL",
     "linreg_alignment": 0.5,
-    "wyckoff_phase": "DISTRIBUTION",
-    "market_phase": "CALM",
+    "wyckoff_phase": "UNKNOWN",
+    "market_phase": "DECLINING",
     "trend_quality": "STRONG_UP"
   },
   "open_count": 0

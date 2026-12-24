@@ -97,7 +97,7 @@ def _remove_from_paper_db(order_id):
         conn = psycopg2.connect(**BRAIN_DB_DICT)
         cur = conn.cursor()
         # Use subquery — PostgreSQL doesn't support ORDER BY/LIMIT in UPDATE
-        cur.execute("UPDATE trades SET status = 'closed', close_time = NOW() WHERE id = (SELECT id FROM trades WHERE signal = 'continuum_engine' AND status = 'open' ORDER BY id DESC LIMIT 1)")
+        cur.execute("UPDATE trades SET status = 'closed', close_time = NOW(), trade_duration = EXTRACT(EPOCH FROM (NOW()::timestamp - open_time)) WHERE id = (SELECT id FROM trades WHERE signal = 'continuum_engine' AND status = 'open' ORDER BY id DESC LIMIT 1)")
         conn.commit()
         cur.close()
         conn.close()

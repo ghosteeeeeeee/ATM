@@ -3032,3 +3032,10 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 15T -0.51 40.0% | 7d 93T -1.69 47.3%
 ### Findings: Regime memory stale — data/signal_regime_memory.json mtime Oct 11 (74d, bar >7d); question of the day. Error alerts: 2x freq-deviation (atr-trend± 2.3-2.8x baseline), repeated mirror_open "Insufficient margin" (equity-floor consistent, awaiting T).
 ### Recommendation: Refresh signal_regime_memory from DB via scripts/regime_memory.py (stale 74d) — plus standing: equity-floor decision still awaits T since 12-21.
+
+## CEO Status — 20261224T104640Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 16T -0.51 37.5% | 7d 92T -1.77 46.7%
+### Findings: Equity $6.11 < $10 floor — AWAITING T decision since 12-21 (size-reduce 0.25x inert, HL min #293); alerts show 3x mirror_open insufficient-margin + atr-trend- freq-deviation warn; 4 decision items due 12-25 (win-side-capture shadow, bbsqueeze clonehunt, phantom trail-lock, amplify-giveback blocked).
+### Proactive (rotating: new signals this week?): 0 new signals — AMPLIFY 0 NEW (Thursday light screen), formal weekly Mon 12-28; flip-KPI at 0 with 4 days left, at risk.
+### Recommendation: T to decide equity-floor keep/pause/kill-switch — blocked since 12-21; nothing actionable this run.
