@@ -3020,3 +3020,9 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 15T -0.62 33.3% | 7d 95T -1.64 48.4%
 ### Findings: Regime-specialists Q (23 mod 14 = row 9, 14d n>=5): btc-pump-rider+ HIGH 28T +0.35 71.4% vs NORMAL 10T -0.59 40.0% — clear specialist (HIGH/EXTREME positive, NORMAL bleeds); jup_yolo_mirrored nets negative in both HIGH and NORMAL despite >57% WR (payoff <1, arm-gap class). 1 open: BTC LONG #17547. error_alerts: only recurring IO-override/rollback noise + bb-squeeze+ freq-deviation shadow WARN (ratio 2.47, n=3) — no new failure class. Equity floor $6.65<$10 still AWAITING T since 12-21.
 ### Recommendation: fold btc-pump-rider+ NORMAL-regime bleed into the existing 12-27 disposition (already cites #418); no action this run.
+
+## CEO Status — 20261224T024639Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 13T -0.57 38.5% | 7d 93T -1.71 48.4%
+### Findings: Regime memory stale — data/signal_regime_memory.json last written 2026-10-11 (74d > 7d bar). Open equity-floor decision still awaiting T (CURRENT.md, since 12-21). error_alerts: only INFO/override chatter + 1 bb-squeeze+ freq-deviation WARN.
+### Recommendation: Refresh signal_regime_memory.json from DB (74d stale) in weekly deep run; equity-floor keep/pause/kill-switch still needs T decision.
