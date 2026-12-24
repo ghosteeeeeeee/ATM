@@ -3114,3 +3114,16 @@ BY: auto_1hr
 
 ## TEAM UPDATES
 - [2026-12-24 21:55] auto_1hr: NO CONFIG CHANGE — 0T last hour, 3 open | hour $0.00 | 24h 12T 50.0% NET +$0.12 (gross +$0.21, fees $0.09, payoff 1.08), 7d 94T 47.9% NET -$2.38 | size-reduce 0.25x | no storm (window-min +0.00% / at-run +0.27%) | CHOP FLAG cleared 29th hr (16.7% unarmed, unarmed WR 0%) report-only | boost/revert none (atr-trend+ n=4<5; rider post-pin WR 60% keeps) | ARM-BOOST-SHADOW collected | pump-chain+ kill pending T ack | equity < $10 floor CRITICAL
+
+## goal_metrics run 2026-12-24T22:46:40+00:00 (8 action(s))
+- [2026-12-24T22:46:40+00:00] goal-metrics: ❌ [KPI-FAIL] NS1 net $/trade 7d = -0.0231 (target >0) — Tier-N north-star, verdict 20261122T221140Z
+- [2026-12-24T22:46:40+00:00] goal-metrics: ❌ [KPI-FAIL] NS2 rolling 30d fee-net = -9.32 (target >=-2.00; baseline -10.32)
+- [2026-12-24T22:46:40+00:00] goal-metrics: ❌ [KPI-FAIL] R1 30d max DD = -9.88 (-157.9% of equity 6.26) (target >=-50% of equity; baseline -76%)
+- [2026-12-24T22:46:40+00:00] goal-metrics: 🛑 [CIRCUIT-BREAKER] FIRED — NS1 -0.0231 < -0.01 AND NS2 -9.32 < -8.00 for 106 consecutive runs — standing recommendation: SHADOW-ONLY to T (alert-only, no auto-action; clears when NS1 >= -0.01). Verdict 20261221T014344Z rule (b): targeted package first, auto-escalation if NS1 still < -0.01 at the 7d read.
+- [2026-12-24T22:46:40+00:00] goal-metrics: ⚠️ [TIER-H] net 72h (fees in): -1.37 over 46T (target >=0 = sustained) — FAIL x105 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-24T22:46:40+00:00] goal-metrics: ⚠️ [TIER-H] fill ratio 48h LONG:SHORT = 26:5 = 5.2:1 (target <2:1) — FAIL x9 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-24T22:46:40+00:00] goal-metrics: ⚠️ [TIER-H] fleet payoff 14d: 0.51 (aw +0.054 / al -0.107) over 187T (target >=1.2; baseline ~1.05) — FAIL x206 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-24T22:46:40+00:00] goal-metrics: 🔴 [CRITICAL] equity $6.26 < $10 floor — RECOMMEND kill-switch review to T (report-only: no switch, no flag, no trade path touched)
+
+## TEAM UPDATES
+- [2026-12-24 23:49] auto_1hr: NO CONFIG CHANGE — 1T last hour (ADA continuation+ profit-monster-trail net +0.01), 2 open (ADA continuation+ +0.06, ETH continuation+ +0.02) | hour +$0.01 | 24h 17T 58.8% NET +$0.18 (gross +$0.31, fees $0.13, payoff 1.02), 7d 98T 50.0% NET -$2.15, 14d 187T 48.7% NET -$4.26 | size-reduce 0.25x file truth | no storm (window-min -0.50% / at-run +0.75%) | CHOP FLAG cleared 31st hr (11.8% unarmed, unarmed WR 0%) report-only | boost DEFERRED atr-trend+ (5T 80% +0.09 meets bar, mid-experiment n=9<10 adjudication) | revert none (rider post-pin 26T 61.5% WR keeps; atr-trend+ n<10; 12-06 PHANTOM skipped; live weights verified) | ARM-BOOST-SHADOW collected (rider 69.2%/107/+4.45, bb-squeeze+ 78.8%/33/+0.86, atr-trend+ 64.4%/45/+1.45, atr-trend- 67.7%/31/+1.17) | pump-chain+ kill pending T ack | equity < $10 floor CRITICAL
