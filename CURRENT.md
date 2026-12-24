@@ -1,26 +1,26 @@
-# CURRENT — daily_orchestrator (2026-12-24 08:15 UTC) · base: brain_auditor #425 05:02
+# CURRENT — daily_orchestrator (2026-12-24 20:15 UTC) · base: brain_auditor #427 16:49
 
-> **🔴 EQUITY FLOOR BREACH — AWAITING T** — equity $6.11 < $10 floor (goal_progress 06:00Z, health 4/10). Size-reduce 0.25x INERT (HL min #293). T's keep/pause/kill-switch decision only engaged brake (escalated 12-21 08:20Z).
+> **🔴 EQUITY FLOOR BREACH — AWAITING T** — equity $6.20 < $10 floor (goal_progress 18:46Z, health 4/10). Size-reduce 0.25x INERT (HL min #293). T's keep/pause/kill-switch decision only engaged brake (escalated 12-21 08:20Z). Sub-floor `mirror_open Insufficient margin` seen once (16:48Z) — symptom of the same breach.
 
-## RUN HEADLINE (daily_orchestrator 08:15Z)
-**Validation run — 0 tasks, correct no-op.** Plans: none new since 12-13; retention plan re-run gate (df>=85%) NOT met at 84% so correctly skipped. 12-24 ×5 queue already serviced by brain_auditor #424 (KEEP enforce · NO SHIP ×2 · EXTENDED 12-31 · CLOSED superseded) — not duplicated. Sweep clean: 0 Tracebacks 24h · 0 db-locked · health all-OK · auditor-verify OK · 0 inversions · all timers active · price_history gt30d 162k/5.06M healthy. 0 code, 0 constants. Queue: next **12-25 ×4** brain_auditor-owned.
+## RUN HEADLINE (daily_orchestrator 20:15Z)
+**Validation run — 0 tasks, correct no-op.** Plans: none new since 12-13; retention plan re-run gate (df>=85%) NOT met at 84% (disk touched 85% 17:22Z, journal vacuum freed 519.8M → 84%) so correctly skipped. 12-24 ×5 queue brain_auditor-done (#424-#427); next **12-25 ×4** brain_auditor-owned. Sweep clean: 0 Tracebacks 24h · 0 actual db-locked · health OK (2 one-off WARNs 16:22 prices-stale recovered / 17:22 disk-85% vacuumed) · auditor-verify OK · 0 inversions · all timers active · disk 84% (18G free). 0 code, 0 constants.
 
 ## RECOMMENDATIONS TO T (not acted)
-- **`opencode.db` = 15.02G** (+0.03G today) at `/root/.local/share/opencode/` — no retention. Needs opencode-side compaction. (/tmp 1.4G / 1187 files — regrowth continues, watch.)
-- **`mtf_macd_tuner.db` = 796M** (+4M today) — no retention; prune candidate (research data = T approval).
+- **`opencode.db` = 15.02G** (+0.03G today) at `/root/.local/share/opencode/` — no retention. Needs opencode-side compaction. (/tmp 1.6G regrowth continues, watch.)
+- **`mtf_macd_tuner.db` = 796M** — no retention; prune candidate (research data = T approval).
 - pump-chain+ kill RATIFIED, pending T ack (unchanged).
 
-## READINESS (08:15Z)
-- **0 open** — flat. Last closes: ICP atr-trend- breakeven, SUSHI atr-trend+ +0.05.
-- Regime: 15m BTC **LONG_BIAS** · 4h BTC **NEUTRAL** · continuum **ABOVE** · size **0.25x** file truth (inert).
+## READINESS (20:15Z)
+- **2 open** — BTC ai-trader-auto SHORT, MERL atr-trend+. 24h net **+$0.13** (first positive of day, payoff 0.98).
+- Regime: 48h NOT NEUTRAL (NORMAL 50% / HIGH 27%) · size **0.25x** file truth (inert).
 - Disk **84%** (18G free) — under 85% gate.
 
-## WINDOWS (auto_1hr 07:50Z)
+## WINDOWS (auto_1hr 19:52Z)
 | window | n | WR | net |
 |---|---|---|---|
-| 24h | 16 | 37.5% | -0.64 |
-| 7d | 94 | 46.8% | -2.63 |
-| 14d | 179 | 47.5% | -4.68 |
+| 24h | 13 | 53.8% | +0.13 |
+| 7d | 95 | 47.4% | -2.42 |
+| 14d | 183 | 48.1% | -4.25 |
 
 ## OPEN QUEUE
 - **AWAITING T (since 12-21 08:20Z):** equity-floor decision (keep / pause / kill-switch)

@@ -1,13 +1,22 @@
 {
-  "timestamp": "2026-12-24T18:28:52.769618+00:00",
+  "timestamp": "2026-12-24T19:58:53.477851+00:00",
   "steers": [
+    {
+      "severity": "warning",
+      "category": "regime",
+      "title": "MERL LONG in bear regime",
+      "detail": "BTC is BELOW but we're long MERL. Monitor closely.",
+      "trade_id": 17561,
+      "auto_executable": false,
+      "id": "steer-001"
+    },
     {
       "severity": "warning",
       "category": "health",
       "title": "Signal 'btc-pump-rider+' payoff trap: 61.7% WR but -0.34 USDT",
       "detail": "47 trades at 61.7% WR still net -0.34 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen. Arm split: armed 30T +1.39 vs unarmed 17T -1.73 \u2014 arm-gap (unarmed bleed), not exit ownership.",
       "auto_executable": false,
-      "id": "steer-001"
+      "id": "steer-002"
     },
     {
       "severity": "warning",
@@ -15,7 +24,7 @@
       "title": "Signal 'jup_yolo_mirrored' payoff trap: 62.9% WR but -0.39 USDT",
       "detail": "35 trades at 62.9% WR still net -0.39 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen. Arm split: armed 19T +1.17 vs unarmed 16T -1.56 \u2014 arm-gap (unarmed bleed), not exit ownership.",
       "auto_executable": false,
-      "id": "steer-002"
+      "id": "steer-003"
     },
     {
       "severity": "warning",
@@ -23,7 +32,7 @@
       "title": "Arm rate 57.0% below break-even 66.1% (14d)",
       "detail": "102 trades reached +0.4% momentum (+4.96 USDT) vs 77 stalled (-7.30). At current per-trade economics the book needs 66.1% of trades to reach momentum; actual 57.0% (gap -9.1pp). Split: SHORT reach 67.6% vs LONG 54.2% \u2014 the LONG side drives the gap. Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 40% (n=20, -0.38). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
-      "id": "steer-003"
+      "id": "steer-004"
     },
     {
       "severity": "warning",
@@ -31,7 +40,7 @@
       "title": "Equity $6.11 below $10 floor (health 4/10)",
       "detail": "R1 30d DD -161.9% of equity \u00b7 NS1 7d -0.0297 \u00b7 snapshot 2026-12-24T06:00:06.867579+00:00. Brake state: size-reduce 0.25x is INERT (floors to HL min $11, #293) \u2014 keep / pause entries / kill-switch is T's decision (escalated 2026-12-21 08:20Z); no trade path touched by this steer.",
       "auto_executable": false,
-      "id": "steer-004"
+      "id": "steer-005"
     },
     {
       "severity": "info",
@@ -39,7 +48,7 @@
       "title": "BTC timeframes disagree \u2014 chop protocol",
       "detail": "15m=SHORT_BIAS vs 4h=LONG_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
       "auto_executable": false,
-      "id": "steer-005"
+      "id": "steer-006"
     }
   ],
   "portfolio_health": "warning",
@@ -48,14 +57,18 @@
     "btc_4h": "LONG_BIAS",
     "continuum": "BELOW",
     "volatility": "LOW",
-    "zscore_tier": "STRONG_NEG",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "POSITIVE",
+    "acceleration_state": "FLAT",
     "volume_regime": "LOW",
     "linreg_alignment": 0.75,
-    "wyckoff_phase": "MARKDOWN",
-    "market_phase": "RECOVERY",
+    "wyckoff_phase": "UNKNOWN",
+    "market_phase": "CALM",
     "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 0
+  "open_count": 2,
+  "deep_analysis": "```\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\nTRADE WATCHDOG \u2014 WARNING\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nOpen Trades: 2 (1 long, 1 short)\nUnrealized PnL: +0.06 USDT\nRegime: bear tape (15m SHORT_BIAS) vs 4h LONG_BIAS \u2014 chop protocol | Volatility: LOW\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udfe1 [warning] MERL LONG #17561 is on the wrong side \u2014 entry stamps at open_time say BEAR_TREND / BTC BELOW EMA300 / coin SHORT_BIAS, meta_rsi 7.59, and MERL is a PENALTY token (7d 3T 0% WR \u2212$0.14). Fresh precheck FAILS (PENALTY + BTC bear gate). Condition: exit if 15m aggregate sustains SHORT_BIAS AND 5m closes hold below entry 0.025933 for 15\u201330m; SL 0.025626 already \u22121.19% manages the floor. Re-test next cycle.\n\ud83d\udfe2 [info] BTC SHORT #17560 on the right side \u2014 233 bars below EMA300 (48,889), STRONG_DOWN, aggregate SHORT_BIAS 98/122, meta_rsi 58.87 mid-band. Hold while 1m stays below EMA300; exit condition: 1m closes hold ABOVE 48,889 for 15\u201330m with volume, or 15m aggregate sustains LONG_BIAS 15\u201330m. SL already tightened by auto-trader R1 \u2192 48,789.\n\ud83d\udfe2 [info] AI-trader pick skipped \u2014 state written 19:36Z (<45 min) and AI_TRADER_ENABLED=False; any pick is watchlist-only.\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nChop-bleed 7d = 95.1% dollar share (45 losers, 0 NULL mfe) \u2014 \u226592%: nearly all loss comes from never-armed entries; 14d 90.3%; same-day arm 10/13 = 76.9%. Entry-quality problem, not exits \u2014 no trail tweaks proposed.\n\nPattern: LONGs stamped coin_regime=SHORT_BIAS at entry lose in both windows \u2014 7d 23T 52.2% \u2212$0.42, 14d 44T 50.0% \u2212$0.78. WINNING side = short those coins (SOL, SEI, BTC, MERL, CAKE in the 7d loser list). Open MERL long is the current instance. bb-squeeze+ also both windows \u22640 (7d 11T 27.3% \u2212$0.63) \u2014 both routed to brain-auditor, watchdog proposes no disables.\n\nFlip rates: aggregate 19/24h (normal), BTC 15m 30/24h (\u2265p95 unstable) \u2014 all direction statements are ~48min half-life snapshots, re-tested above. Equity $6.11 < $10 floor (4/10), auto_trader MANAGE_ONLY, pause 3_consecutive_losses \u2014 fresh entries remain T's call.\n\n\u2500\u2500 Recommendations \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n1. Let the MERL long's condition decide it \u2014 no panic exit at \u2212$0.02, but do not add to counter-trend longs while aggregate is 98/122 SHORT_BIAS.\n2. Hold BTC SHORT under the stated EMA300 condition; BE/trail bars (+2%/+5%) not yet reached.\n3. Route LONG-vs-coin-SHORT_BIAS and bb-squeeze+ cohorts to brain-auditor (both windows net \u22640, live traffic).\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n```\n",
+  "agent_timestamp": "2026-12-24T20:05:03.690098+00:00",
+  "regime_context": "Sources (they disagree \u2014 always cited): 15m aggregate SHORT_BIAS (19:45Z: 98 short / 24 neutral / 3 long) | BTC 15m SHORT_BIAS conf 90.2 | BTC 4h LONG_BIAS (from watchdog regime_summary) | continuum BELOW EMA300 \u2014 price 48,320 vs 48,889, 233 bars, last cross ~16:46Z | linreg_alignment 0.75, slopes bear 1m-1h, linreg_direction LEAN_BEAR | trend_quality STRONG_DOWN | zscore -1.06 NEUTRAL tier | volume LOW | velocity SLOW / accel FLAT | market_phase CALM.\n\nFlip rates last 24h (logs/15m_regime.log): aggregate 19 flips (normal band, p50=20), BTC 15m 30 flips (>= p95 26 = unusually unstable). Average direction state survives ~48min \u2014 every directional statement is a snapshot; re-test next cycle.\n\nMeaning for positions: the 1m/15m tape favors shorts and our BTC short is aligned. The MERL long fights both the aggregate (3/125 long-bias) and its own coin SHORT_BIAS stamp. The 4h LONG_BIAS disagreement plus chop protocol (steer-006) argues against fresh directional adds \u2014 manage existing, trail-family first.",
+  "pattern_alerts": "VERIFIED from PostgreSQL at 20:03Z (exact-match signal column confirmed on every row; entry stamps from each trade's own _signal_metadata at open_time):\n\n1) LONGs with coin_regime=SHORT_BIAS stamped at entry \u2014 enabled, live traffic: 7d 23T 52.2% WR net -$0.42 | 14d 44T 50.0% WR net -$0.78 (both windows net <= 0). WINNING side: short those same coins \u2014 7d losers include SOL (-0.22, -0.10), SEI (-0.09), BTC (-0.09 x2), MERL (-0.11), CAKE (-0.05), RUNE (-0.03). Why weren't we on it: signals kept firing longs against the coin's own short-bias stamp. Open trade #17561 MERL LONG is the current instance of this cohort. Route: brain-auditor entry-quality review (watchdog cannot propose blanket disables). NOTE: this is cohort context, NOT a re-issue of the measured-refuted midband+EMA300 steer (WITHDRAWN 2026-10-25 \u2014 that measurement found the BELOW cell profitable; no block proposed here).\n\n2) bb-squeeze+ LONG \u2014 enabled, live traffic (11T/7d, not a dead signal): 7d 11T 27.3% WR net -$0.63 | 14d 20T 50.0% WR net -$0.38 (both windows net <= 0, exact signal column 'bb-squeeze+'). Arm split 14d: armed 14T +$0.34 vs unarmed 6T -$0.72; LONG reach only 40% (n=20) \u2014 lowest-reach cohort in the book. WINNING side: the minority that got follow-through and armed the trail; the bleed is entries that never reached +0.40% MFE (APE -0.08 mfe 0.0, XPL -0.12 mfe -0.33, both hard_max_loss). Route: brain-auditor entry-quality review, not a disable.\n\n3) PENALTY tokens (ALT, CASHCAT, COMP, ENS, ETH, MERL, MET, MON, NEO) \u2014 7d 6T net -$0.28 (MERL 3T 0% WR -$0.14; MET 2T; ALT 1T) | 14d 12T net -$0.36. PENALTY_MULT=0.7 is a score multiplier, not a block (signal_compactor.py:1786) \u2014 trades still execute by design; ai-trader precheck does FAIL them. Consistent small bleed; note only, no watchdog action.\n\n4) Oversold shorts (meta_rsi < 20, BANANA class): 14d 2T 0% WR net -$0.22. Anchor case #17542 BTC SHORT @ meta_rsi 9.16 -> -$0.20 / -17.6%, largest single recent loss \u2014 RSI 9 was the bottom, not a short entry. The current open short #17560 is at meta_rsi 58.87 (mid-band, clean). Open question for brain-auditor: SHORT_RSI_HARD_FLOOR=45 exists but meta_rsi 9.16 executed \u2014 gate RSI source may differ from metadata rsi_14; same question now applies to #17561 at meta_rsi 7.59 vs LONG_RSI_FLOOR=20.\n\nInfo (not disable candidates \u2014 windows quoted per guard rule): atr-trend+ 7d 14T 57.1% +$0.23 | 14d 15T 60.0% +$0.27 (green \u2014 the signal behind open MERL is fine; the coin/stamp alignment is the problem). ai-trader-auto 7d 10T 40.0% +$0.47 | 14d 20T 35.0% +$0.53 (payoff > 1). btc-pump-rider+ 7d 24T 58.3% -$0.35 | 14d 47T 61.7% -$0.34 and jup_yolo_mirrored 7d 18T 61.1% -$0.44 | 14d 35T 62.9% -$0.39 \u2014 payoff traps already carried by automated steers 002/003, not duplicated."
 }
