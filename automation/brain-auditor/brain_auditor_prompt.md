@@ -644,9 +644,16 @@ is the fix. EVERY weekly run MUST end with the AMPLIFY step, after the kill anal
 3. **Flip-KPI (pre-registered at audit #86, now with a floor): >=1 shadow->live
    conversion per week**, reported in the CEO status consult. A run that proposes
    nothing must say why in the kanban (e.g., "no cell cleared the bar this week").
-4. Existing in-flight offense entries to service (do not duplicate):
-   fade-ctx-exempt (11-10), winner-cell-size-125 (11-10), bb-squeeze-hml-entry-profile
-   (11-17), eval-midband-long-4564 (11-03).
+4. Existing in-flight offense entries to service (do not duplicate): read them
+   from `data/shadow_disposition.json` — entries with `kind` in (amplify, flip)
+   and `status: open` (the file is truth; a hardcoded list rots — the previous
+   list here named 4 entries that had all closed months earlier, caught by
+   audit #426 2026-12-24). As of #426 the open amplify set was:
+   capture-leaderboard-giveback (12-25), bbsqueeze-high-long-clonehunt (12-25),
+   grind-breakout-short-midband-walk (12-26), unc-fam-tat-decision (12-26),
+   continuation-high-long-early (12-26), volume-buildup-high-short-clonehunt
+   (12-27), jup-short-blocked-clonehunt (12-28), structure-flip-early-exit
+   (2027-01-20).
 
 ### Log to kanban:
 ```markdown

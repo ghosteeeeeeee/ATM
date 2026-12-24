@@ -56138,3 +56138,39 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL flag already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2026-12-24 12:49 UTC] Hourly Analysis
+
+**Trades:** 0 closed (0 wins, 0 losses), 1 open (APE bb-squeeze+ LONG -0.03 open 12:43Z)
+**PnL NET:** $0.00 (gross $0.00, fees $0.00, payoff —, WR: —)
+**24h:** 15T WR 40.0% NET -$0.61 (gross -$0.49, fees $0.12, payoff 0.30) | 7d 92T 46.7% NET -$2.69 | 14d 176T 47.7% NET -$4.54
+**Size-reduce:** 0.25x (file truth)
+
+**Changes:**
+1. None — no trigger met this hour.
+
+**No Change Needed:**
+- Storm: no storm (window-min -0.29% / at-run +0.45%)
+- atr_sl_hit 3/15 = 20% < 40% → tpsl deployed; profit-monster-trail 9T net +0.15 dominant winner
+- Signal inversion: 0 mismatches (24h)
+- 0%-WR n>=3 (1h): EMPTY; guardian_orphan 0 (24h)
+- Boost: NO NEW BOOST — empty candidate list (best btc-pump-rider+ 4T 75% net +0.06 but n=4 < 5 bar)
+- Boost-revert: NO REVERT — rider post-pin strict (open>=12-17 13:55) 24T 62.5% net -0.44 (WR limb >55 keeps); control other-LONG same window 45T 44.4% -1.29 fell too = tape; atr-trend+ strict post-boost (open>=12-20 08:55) 5T 20% -0.25 n<10 not evaluable (control other-LONG 31T 41.9% -1.68 also fell); 12-06 PHANTOM skipped. Live combo weights verified: rider 1.5, atr-trend+ 1.4, atr-trend- 1.3, bb-squeeze+ 0.6, pump-chain+ 1.2, continuation+ 1.3, warrior-sr-confirm+ 0.6.
+- Arm rate: unarmed 6/15 = 40.0% < 70% (CHOP FLAG cleared 20th hr) — unarmed WR 0% net -0.75 vs armed 9T 66.7% +0.15; report-only, no new gate
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ 69.5%/105/+4.43; bb-squeeze+ 80.6%/31/+0.87; atr-trend+ 61.9%/42/+1.42; atr-trend- 69.7%/33/+1.22
+- Trade frequency: 0 close/hr < 20 → not overtrading
+- Regime 48h: NOT NEUTRAL (NORMAL 12T 41.7% -0.33 / HIGH 10T 30.0% -0.56 / EXTREME 1T 0% -0.12) → no size action (already 0.25x)
+- Direction mix 7d (report-only): LONG 70 : SHORT 22 = 3.2:1 — LONG net -1.84, SHORT net -0.85
+- PG-NETTED: 0 lines in pipeline.log → no new signatures, silent
+- Kill policy: pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+
+**Open Questions:**
+- 24h net -0.61 at WR 40.0% payoff 0.30 — slight improvement vs 11:50, payoff still <1
+- CHOP FLAG cleared 20th hr (40% unarmed) but unarmed WR 0% — armed cohort is the only earner
+- rider post-pin net -0.44 at n=24 (WR 62.5% keeps alive; control also down)
+- atr-trend+ post-boost strict n=5 (n<10) — wait for n>=10
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- equity < $10 floor — CRITICAL flag already on kanban (report-only)
+
+BY: auto_1hr
