@@ -170,6 +170,10 @@ def run(prices_dict=None):
                     # vetoing gen29-bottom/gen30-top auto primaries at n=4)
                     if f.get('method') != 'auto' and (f.get('n') or 0) < 5:
                         continue
+                    # a fit whose line touches NOTHING (the 0-touch ols that
+                    # fired twice on gen48) is not a trendline — no fire
+                    if (f.get('touches') or 0) < 1:
+                        continue
                     fits.append(f)          # the primary fit first, then the others
             if not fits:
                 continue
@@ -241,8 +245,11 @@ def run(prices_dict=None):
                         f", ts={time.strftime('%Y-%m-%d %H:%M', time.gmtime(ts))}"
                         f" a={fit.get('a'):.1f} b={fit.get('b'):.4f}"
                         f" t0={fit.get('t0')})")
+                # the would-fire line logs in BOTH modes — the shadow
+                # dataset keeps collecting with or without live trades
+                # (the CEO's expectation; the replay parses these)
+                _log(head)
                 if TRENDLINE_SHADOW:
-                    _log(head)
                     if not fired:       # the first fit owns the wiggle state
                         state[state_key] = {'fired_ts': ts, 'method': fit['method'],
                                             'a': fit['a'], 'b': fit['b'], 't0': fit['t0']}
@@ -251,7 +258,8 @@ def run(prices_dict=None):
                     emitted += 1
                 else:
                     # live: ONE emission per event (the primary fit), the standard
-                    # merge-by-direction machinery dedups any later re-breaks
+                    # merge-by-direction machinery dedups any later re-breaks;
+                    # the would-fire head is already logged above
                     try:
                         from signal_schema import add_signal
                         # timeframe = the generation's OWN TF (BUG-137)

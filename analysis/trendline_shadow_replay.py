@@ -38,6 +38,11 @@ FIRE_PAT = re.compile(
     r"TRENDLINE-SHADOW gen(\d+) (LONG|SHORT) would-fire \[\w+\] "
     r"close ([\d,.]+) vs knit ([\d,.]+)"
     r"(?:.*?ts=(\d{4}-\d{2}-\d{2} \d{2}:\d{2}))?")
+# the LIVE-mode emissions (the flip->now gap): "[trendline] LIVE gen48 SHORT
+# emitted at 47,177 (knit 47,211, ols, touches=2)" — no ts, same fields
+LIVE_PAT = re.compile(
+    r"\[trendline\] LIVE gen(\d+) (LONG|SHORT) emitted at ([\d,.]+) "
+    r"\(knit ([\d,.]+),")
 CANCEL_PAT = re.compile(
     r"TRENDLINE-SHADOW gen(\d+) (LONG|SHORT) would-CANCEL")
 
@@ -82,11 +87,12 @@ def main():
     fires, log_order = [], []          # log_order: ('f', i) / ('c', gen, dir)
     with open(LOG, errors='replace') as f:
         for line in f:
-            m = FIRE_PAT.search(line)
+            m = FIRE_PAT.search(line) or LIVE_PAT.search(line)
             if m:
                 fires.append({'gen': int(m.group(1)), 'dir': m.group(2),
                               'close': float(m.group(3).replace(',', '')),
-                              'log_ts': m.group(5)})
+                              'log_ts': (m.group(5) if len(m.groups()) >= 5
+                                         and m.group(5) else None)})
                 log_order.append(('f', len(fires) - 1))
                 continue
             m = CANCEL_PAT.search(line)
