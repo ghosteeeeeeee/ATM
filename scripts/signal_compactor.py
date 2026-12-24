@@ -2727,6 +2727,16 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
         # ── FIX (2026-04-25): Expire PENDING signals older than 10 minutes ─────────
         # Signals older than 10 mins that haven't achieved confluence must not fish for
         # late-arriving second sources. Increased from 5min to match staleness decay.
+        # EXEMPTION (2026-12-24, the CEO's zero-fills investigation): the
+        # ai-trader-trend signals are ONE-SHOT break events (rare, high-
+        # evidence — the 103-episode shadow) while this staleness rule is
+        # designed for the CONTINUOUS sources whose pendings self-refresh
+        # every minute. The trendline's lone pending always expired ~2 min
+        # BEFORE the ~hourly pending-approve that would have passed it (the
+        # 14:59 pending died at 15:09, the approve ran 15:11). The trendline
+        # waits for the approve instead; the decider's own gap/staleness
+        # guards still apply at execution, so a stale entry price cannot slip
+        # through. Revert = remove the NOT LIKE clause.
         c.execute("""
             UPDATE signals
             SET decision = 'EXPIRED',
@@ -2740,6 +2750,7 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
             WHERE decision = 'PENDING'
               AND executed = 0
               AND created_at < datetime('now', '-10 minutes')
+              AND source NOT LIKE '%ai-trader-trend%'
         """)
         expired_count = c.rowcount
         if expired_count > 0:
