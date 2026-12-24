@@ -9762,3 +9762,12 @@
 ## Error Alerts — 2026-12-24 10:47 UTC
 - **REPEATED** (5x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] AR TOK — continuum says TOK+LEAN_BULL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-24 14:48 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-24 15:00 UTC
+- **[WARN]** (freq_deviation_shadow): `ai-trader-auto`: FREQ DEVIATION UNDER source=ai-trader-auto baseline=0.054/h current=0.000/h ratio=0.00 n_base=18 n_cur=0
+
+## Error Alerts — 2026-12-24 15:48 UTC
+- **[WARN]** (gate_shadow_health): 24h capture ratio=0.90 (db=1254, log-dedup=1397); capture ratio 0.90 < 0.9 (db=1254 vs log-dedup=1397 over 24h)
