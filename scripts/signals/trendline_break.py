@@ -134,6 +134,54 @@ def run(prices_dict=None):
         for direction, side in (('long', +1), ('short', -1)):
             # a generation's TOP breaks up = LONG; its BOTTOM breaks down = SHORT
             entry = TL._gen_side(g, 'top' if direction == 'long' else 'bottom', ts)
+            # ── the state lifecycle FIRST (the expiry + the wiggle): it
+            # must never sit behind the line-eligibility gates — with the
+            # gates above it, an expired/filtered fit starved the expiry
+            # and the state stuck forever (gen48:long sat 7h+ past its
+            # wiggle window, silencing every further emission from that
+            # side while the re-fires piled up as would-fires only)
+            state_key = f'g{gen_id}:{direction}'
+
+            # ── the wiggle: a fired break re-crossed inside the window = the
+            # fake-out (evaluated against the knit that ACTUALLY fired) ──
+            st = state.get(state_key)
+            # the expiry IS the generation's wiggle window (WIGGLE_BARS x the
+            # bar minutes) — a hardcoded 15 swallowed the 5m pair's re-breaks
+            # 3x and the 1m pair's 15x longer than their window (BUG-128)
+            if st and (ts - int(st.get('fired_ts', 0))) / 60.0 > TL.WIGGLE_BARS * nscale * tf_min:
+                # the break SURVIVED its wiggle window = CONFIRMED. Only the
+                # REVERSAL side ends the generation: a declining pair (the
+                # top line sloping down) ends on its TOP breaking up; a
+                # rising pair ends on its BOTTOM breaking down. The
+                # continuation side (a decline's fresh lows) is the trend
+                # ACCELERATING — the event logged above stands, but the pair
+                # stays open tracking the trend (the red/green wrongly
+                # closed this way before this fix).
+                top_entry = TL._gen_side(g, 'top', ts)
+                top_slope = top_entry.get('slope_pts_h')
+                reversal = ('long' if (top_slope is not None and top_slope < 0)
+                            else 'short')
+                if direction == reversal:
+                    # the new-trend detection (the CEO's directive: "as soon
+                    # as a new trend is detected ... they show up and are
+                    # actively tracked"). Idempotent on re-confirmation.
+                    TL.close_generation(gen_id, int(st.get('fired_ts', 0)))
+                state.pop(state_key, None)
+                _save_state(state)
+                st = None
+            st_knit = {'a': st['a'], 'b': st['b'], 't0': st['t0']} if st else None
+            if st and TL.wiggle_cancelled(st_knit, close, atr, ts,
+                                          int(st.get('fired_ts', 0)), direction,
+                                          tf_min=tf_min, scale=nscale):
+                _log(f"TRENDLINE-SHADOW gen{gen_id} {direction.upper()} "
+                     f"would-CANCEL (wiggle): close {close:,.0f} re-crossed the "
+                     f"knit {TL.line_value(st_knit, ts):,.0f} within "
+                     f"{TL.WIGGLE_BARS} bars — the fake-out, state cleared")
+                state.pop(state_key, None)
+                _save_state(state)
+                st = None
+
+
             # a side with NO line (the pine-invalid direction — the auto
             # found no falling-resistance/rising-support line) cannot fire
             if entry.get('line_now') is None:
@@ -177,47 +225,6 @@ def run(prices_dict=None):
                     fits.append(f)          # the primary fit first, then the others
             if not fits:
                 continue
-            state_key = f'g{gen_id}:{direction}'
-
-            # ── the wiggle: a fired break re-crossed inside the window = the
-            # fake-out (evaluated against the knit that ACTUALLY fired) ──
-            st = state.get(state_key)
-            # the expiry IS the generation's wiggle window (WIGGLE_BARS x the
-            # bar minutes) — a hardcoded 15 swallowed the 5m pair's re-breaks
-            # 3x and the 1m pair's 15x longer than their window (BUG-128)
-            if st and (ts - int(st.get('fired_ts', 0))) / 60.0 > TL.WIGGLE_BARS * nscale * tf_min:
-                # the break SURVIVED its wiggle window = CONFIRMED. Only the
-                # REVERSAL side ends the generation: a declining pair (the
-                # top line sloping down) ends on its TOP breaking up; a
-                # rising pair ends on its BOTTOM breaking down. The
-                # continuation side (a decline's fresh lows) is the trend
-                # ACCELERATING — the event logged above stands, but the pair
-                # stays open tracking the trend (the red/green wrongly
-                # closed this way before this fix).
-                top_entry = TL._gen_side(g, 'top', ts)
-                top_slope = top_entry.get('slope_pts_h')
-                reversal = ('long' if (top_slope is not None and top_slope < 0)
-                            else 'short')
-                if direction == reversal:
-                    # the new-trend detection (the CEO's directive: "as soon
-                    # as a new trend is detected ... they show up and are
-                    # actively tracked"). Idempotent on re-confirmation.
-                    TL.close_generation(gen_id, int(st.get('fired_ts', 0)))
-                state.pop(state_key, None)
-                _save_state(state)
-                st = None
-            st_knit = {'a': st['a'], 'b': st['b'], 't0': st['t0']} if st else None
-            if st and TL.wiggle_cancelled(st_knit, close, atr, ts,
-                                          int(st.get('fired_ts', 0)), direction,
-                                          tf_min=tf_min, scale=nscale):
-                _log(f"TRENDLINE-SHADOW gen{gen_id} {direction.upper()} "
-                     f"would-CANCEL (wiggle): close {close:,.0f} re-crossed the "
-                     f"knit {TL.line_value(st_knit, ts):,.0f} within "
-                     f"{TL.WIGGLE_BARS} bars — the fake-out, state cleared")
-                state.pop(state_key, None)
-                _save_state(state)
-                st = None
-
             # ── an ACTIVE break is an event, not a state (the anti-spam guard)
             if st:
                 continue

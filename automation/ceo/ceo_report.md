@@ -3045,3 +3045,9 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 13T -0.18 53.8% | 7d 94T -1.70 47.9%
 ### Findings: 🔴 EQUITY $6.11 < $10 floor — AWAITING T decision since 12-21 (keep/pause/kill-switch); size-reduce 0.25x inert (HL min). Alerts clean (no tracebacks; mirror_open margin retries + freq_deviation atr-trend- watch only). Rotating Q — new signals this week: 0 AMPLIFY NEW (Thursday light screen; formal weekly 12-28, flip-KPI at 0 AT RISK).
 ### Recommendation: T: resolve equity-floor decision today; brain_auditor weekly 12-28 must land ≥1 flip or state why.
+
+## CEO Status — 20261224T184640Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 13T +0.23 53.8% | 7d 96T -1.52 46.9%
+### Findings: Proactive Q10 — signal_regime_memory.json STALE 74d (mtime 2026-10-11, bar >7d); disk hit 85% WARN 17:22Z; equity floor breach still AWAITING T (since 12-21).
+### Recommendation: Refresh signal_regime_memory.json from DB next deep run; escalate equity-floor decision to T — no other action.

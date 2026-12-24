@@ -9771,3 +9771,21 @@
 
 ## Error Alerts — 2026-12-24 15:48 UTC
 - **[WARN]** (gate_shadow_health): 24h capture ratio=0.90 (db=1254, log-dedup=1397); capture ratio 0.90 < 0.9 (db=1254 vs log-dedup=1397 over 24h)
+
+## Error Alerts — 2026-12-24 16:00 UTC
+- **[WARN]** (freq_deviation_shadow): `btc-pump-rider+`: FREQ DEVIATION UNDER source=btc-pump-rider+ baseline=0.137/h current=0.042/h ratio=0.30 n_base=46 n_cur=1
+
+## Error Alerts — 2026-12-24 16:22 UTC
+- **[WARN]** (health_monitor): `prices`: prices stale 465s (>300s), 114 tokens
+
+## Error Alerts — 2026-12-24 16:48 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: Insufficient margin to place order. asset=N | .1s total, retrying (throttled: N line/60s)`
+- **REPEATED** (23x): `Dec N N:N:N python3[TOK]: TS   [TS] [TOK] pending order btc-auto-ladder-long-N: momentum confirm data missing — fill deferred (TOK-safe)`
+
+## Error Alerts — 2026-12-24 17:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB; journal vacuum -> 300M (freed 519.8M) (disk 85%)
+
+## Error Alerts — 2026-12-24 18:48 UTC
+- **REPEATED** (9x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
