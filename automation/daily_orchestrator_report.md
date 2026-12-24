@@ -1,64 +1,35 @@
-# Daily Orchestrator Report — 2026-12-21 08:20 UTC
+# Daily Orchestrator Report — 2026-12-24 08:15 UTC
 
 ## PIPELINE STATUS
-- Trades (24h): 12 closed, 1 open (BTC #17505 ai-trader-auto SHORT structure-governed +0.20 — CEO-domain)
-- PnL: 24h net -$0.81 → -$0.78 gross at 08:17Z (WR 33.3% n=12 per auto_1hr 07:50)
-- 7d: 87T 52.9% -$1.34 gross · 30d: 490T 53.7% -$3.64 gross
-- Size: **0.25x file truth** · regime: 15m NEUTRAL / 4h SHORT_BIAS
+- Trades (24h): 16 closed, 0 open (pipeline 08:11Z)
+- PnL: 24h net -$0.64, payoff 0.34, WR 37.5% (auto_1hr 07:50) · pipeline basis -$0.51
+- 7d: 94T 46.8% -$2.63 · 14d: 179T 47.5% -$4.68
+- Equity: **$6.11 < $10 floor** (goal_progress 06:00Z, health 4/10) — AWAITING T since 12-21
+- Size: **0.25x file truth** (inert) · Regime: 15m LONG_BIAS / 4h NEUTRAL / continuum ABOVE
 
-## TEAM ACTIVITY
-- **auto_1hr:** NO CONFIG CHANGE all 24h — no boost, no revert, 0 inversions; 2 rider hard_max_loss closes; chop flag cleared 192nd consecutive hour; **fired equity-floor CRITICAL 4x (report-only)**
-- **health_monitor:** anomaly-only clean — 0 WARN 8h
-- **brain_auditor:** #413 (04:50Z) — structure-governed doctrine note shipped (stale-steer fix), coin_regime gate MEASURED REJECTED (Fisher p=0.43), amplify 0 NEW
-- **auditor-verify:** OK hourly — constants-diff = FAVORITES_LONG auto-update (normal pre-commit), CEO_PROTECTED untouched
+## TEAM ACTIVITY (24h)
+- **auto_1hr:** NO CONFIG CHANGE all 16 runs — no boost, no revert, no inversion; CHOP FLAG cleared 15th hr (report-only); profit-monster-trail 9T +0.15 dominant winner
+- **health_monitor:** all-OK anomaly-only every hour since 00:22 — no WARN written
+- **brain_auditor:** #424 01:01Z — 12-24 ×5 dispositions all delivered (KEEP enforce / NO SHIP ×2 / EXTENDED 12-31 / CLOSED superseded); #425 04:35-05:02Z — guardian_orphan carve-out fix shipped (profit_monster.py + hl-sync-guardian.py, committed eb2b3cc8); hit 1 permission auto-reject on /etc read, recovered
+- **auditor-verify:** all checks OK hourly, 0 constants changes
+- **blacklist-tester:** experiment COMPLETE (77 tokens / 0 KEEP) — no run needed
 
 ## IMPLEMENTED TODAY
-1. **🔴 Equity-floor CRITICAL escalated to CEO kanban** — equity $7.52 < $10 floor (new, first fire 02:01Z), R1 -129.8% of equity, NS2 -8.98, health 4/10. Report-only; NO switch, flag, or trade path touched (CEO-domain).
-2. **Pending runtime diffs committed + pushed** (8e7dcb48) — FAVORITES_LONG=DOT auto-update, watchdog/error_alerts/signal_research/bollinger candidate regen. 0 trading constants.
-3. **Plan scan: 0 implementable** — no new plans since 12-13 (remaining CEO-gated); 12-21 queue served by brain_auditor #412/#413; skipped LOW optional `confluence-wait-expired` label (analytics-only, 10 rows/48h).
-
-## SWEEP
-- pipeline.log: 0 Tracebacks, 0 db-locks · signal_report: 0 inversions · blacklist experiment COMPLETE (77 tokens 0 KEEP) · disk **84%** (<85% gate, watch) · timers active
+1. None — validation run, correct no-op (plans none new; retention re-run gate df>=85% NOT met at 84%; 12-24 queue already brain_auditor-done)
 
 ## CRITICAL ISSUES
-1. **Equity floor breach** ($7.52 < $10) — awaiting T decision: keep trading / pause entries / kill-switch review
-2. pump-chain+ kill RATIFIED 12-08 — still pending T ack (two-key)
+- **Equity floor breach $6.11 < $10** — AWAITING T since 12-21 08:20Z (keep/pause/kill-switch), report-only
+- **opencode.db 15.02G** (+0.03G/24h, no retention) — RECOMMENDED to T
+- **/tmp 1.4G / 1187 files** regrowth continues — watch
+- pump-chain+ kill RATIFIED, pending T ack
 
 ## NEXT STEPS
-1. **12-22 queue:** kill-vacuum + confirmation-deferral BUILD + trigger-sweep + NS1 GOAL DEADLINE
-2. T decision on equity floor + hotset-pin BINARY (owed 27d) + Pong items 1-6 (all CEO-blocked)
-3. Disk watch at 85%
+1. T decisions: equity floor · opencode.db retention · mtf tuner prune (796M) · pump-chain+ ack
+2. 12-25 queue (brain_auditor): win-side-capture shadow · capture-leaderboard-giveback · bbsqueeze-high-long-clonehunt · phantom trail-lock postship
+3. 12-26+ queue per shadow registry (be-arm-peak, grind-breakout walk, unc-fam TAT, pc-short-giveback)
 
 ## QUALITY METRICS
-- Tasks completed: 3/3 · First-attempt success: 100% · Average retries: 0 · Critical issues: 1 new (escalated)
-
----
-
-## Daily Orchestrator Report — 2026-12-23 08:25 UTC
-
-**PIPELINE STATUS:**
-- Trades (24h): 14 closed, −0.61 gross (08:24Z Portfolio line); 1 open (BTC ai-trader-auto SHORT, entry 47227)
-- Win rate (7d): 50.5% | PnL (30d): −4.63 gross | size-reduce 0.25x file truth
-- Current: 1 open, position-manager owns exit (15m/4h disagree with SHORT)
-
-**TEAM ACTIVITY (24h):**
-- auto_1hr: NO CONFIG CHANGE ×8 runs; CHOP FLAG fired 7 consecutive hours (unarmed 73.3% > 70%, report-only, stall stack owns); boost/revert checks all NO; equity < $10 floor CRITICAL carried
-- health_monitor: disk WARN 85–86% hourly (NOW CLEARED by this run), log vacuum auto-freed 87M
-- brain_auditor #419 (04:44Z): shipped regime-snapshot history writer (`data/regime_history.jsonl`) — chop protocol now measurable; 0 dispositions due
-
-**IMPLEMENTED TODAY:**
-1. /tmp opencode compile-cache cleanup — 450 stale `.so` files (−2.34G); root cause of disk growth (70 files/day ≈ 400MB/day) — df 85%→83%
-2. price_history retention re-run #4 (approved plan) — 488,612 rows exported+deleted, VACUUM signals+coin_timer, timers restored exact, all verification PASS
-3. INCIDENT: run-#3 export .gz deleted 4d before keep-until — unrecoverable, no live impact, lesson logged
-
-**CRITICAL ISSUES:**
-- Equity floor breach $6.62–7.45 < $10 — AWAITING T since 12-21 (not orchestrator's call)
-- opencode.db 14.9G single file + 400MB/day /tmp regrowth — RECOMMENDED to T
-- CHOP FLAG 7th hour (unarmed bleed) — report-only, stall stack owns
-
-**NEXT STEPS:**
-1. T decisions: equity floor · opencode.db retention · mtf tuner prune · pump-chain+ ack
-2. 12-24 queue: long-bias-above-enforce first-read, aitrader-extreme-short, rider-clonehunt, exec-reconcile, NS1 7d
-3. confluence-wait-expired label (LOW, deferred)
-
-**QUALITY METRICS:** Tasks 1/1 first-attempt (disk gate) · 0 retries · 1 incident (early .gz deletion, self-caught) · 0 constants · 0 trading changes
+- Tasks completed: 1/1 evaluated (correct no-op)
+- First-attempt success: 100% · Average retries: 0
+- Constants changes: 0 · Trading changes: 0 · Tracebacks: 0
+- Cumulative no-op correctness: 24/24 since Oct 22
