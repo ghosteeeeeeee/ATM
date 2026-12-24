@@ -611,7 +611,15 @@ def collect_pipeline_status():
 
 
 def collect_signal_performance():
-    """Get per-signal performance from recent trades."""
+    """Get per-signal performance from recent trades.
+
+    Arm split (brain_auditor #428): mfe_pct >= STEER_ARMED_MFE_PCT — the SAME
+    basis collect_arm_kpi uses. trailing_activated is an exit-reason flag
+    (PG trigger ILIKE '%trail%', see profit_monster #162): it files
+    trail_arm_timeout stall-cuts as ARMED (26/26 at 30d, 0 pm_armed_at) and
+    misses armed-but-stopped trades — bb-squeeze+ 14d read 14T armed on the
+    exit-reason basis vs 8T on the momentum basis. NULL mfe = unarmed.
+    """
     conn = get_db()
     if not conn:
         return {}
@@ -624,20 +632,20 @@ def collect_signal_performance():
                    SUM(CASE WHEN pnl_usdt > 0 THEN 1 ELSE 0 END) as wins,
                    SUM(pnl_usdt) as total_pnl,
                    AVG(pnl_usdt) as avg_pnl,
-                   COUNT(*) FILTER (WHERE trailing_activated) as armed_n,
-                   COALESCE(SUM(pnl_usdt) FILTER (WHERE trailing_activated), 0)
+                   COUNT(*) FILTER (WHERE mfe_pct >= %s) as armed_n,
+                   COALESCE(SUM(pnl_usdt) FILTER (WHERE mfe_pct >= %s), 0)
                        as armed_pnl,
-                   COUNT(*) FILTER (WHERE NOT COALESCE(trailing_activated, false))
+                   COUNT(*) FILTER (WHERE NOT COALESCE(mfe_pct >= %s, false))
                        as unarmed_n,
                    COALESCE(SUM(pnl_usdt)
-                            FILTER (WHERE NOT COALESCE(trailing_activated, false)), 0)
+                            FILTER (WHERE NOT COALESCE(mfe_pct >= %s, false)), 0)
                        as unarmed_pnl
             FROM trades
             WHERE close_time IS NOT NULL
               AND close_time > NOW() - INTERVAL '14 days'
             GROUP BY signal
             ORDER BY total_pnl DESC
-        """)
+        """, (STEER_ARMED_MFE_PCT,) * 4)
         rows = cur.fetchall()
 
         perf = {}
@@ -4356,6 +4364,14 @@ def _selfcheck_regime_alignment():
 
 def _selfcheck_payoff_trap():
     """Fixtures for the #410 payoff-trap steer (#409 pre-registered)."""
+    # (0) source guard — arm split must stay on the momentum basis (#428);
+    #     trailing_activated (exit-reason flag) files stall-cuts as armed
+    import inspect as _insp
+    _src = _insp.getsource(collect_signal_performance)
+    assert "STEER_ARMED_MFE_PCT" in _src, (
+        "payoff arm split must use STEER_ARMED_MFE_PCT (momentum basis)")
+    assert "FILTER (WHERE trailing_activated)" not in _src, (
+        "payoff arm split regressed to trailing_activated exit-reason flag")
     # (a) jup-class: n>=10, WR>=55, net<0 -> fires
     perf = {"jup_yolo_mirrored": {"total": 37, "wins": 22, "wr": 59.5,
                                   "total_pnl": -0.54, "avg_pnl": -0.015}}
