@@ -969,12 +969,30 @@ def _hl_has_position(coin: str) -> bool:
         return True  # fail-closed: assume still open so we retry
 
 
+def _btc_continuum_exempt(token: str, reason: str) -> bool:
+    """True = this BTC close must NOT happen (continuum manages BTC).
+
+    Orphan carve-out (brain_auditor #425): reason 'guardian_orphan' means an HL
+    position with NO open DB row — by definition not continuum-managed, because
+    continuum records its own BTC trades in `trades` (strategy='continuum').
+    Without the carve-out a BTC residue can never be cleaned: guardian retries
+    forever and the closing marker blocks every new BTC entry. Live case
+    2026-12-23 20:49Z: trade #17547 trail-exit deferred the HL close (missing
+    exclude_trade_id — see profit_monster fix), leaving BTC LONG 0.00024 @47134
+    unmanaged; guardian then looped 458x and signal_compactor blocked 1,296 BTC
+    compactions over 8h. Mirrors the reason carve-out on the paper-close path
+    (reason not in ('HL_CLOSED', 'guardian_missing')).
+    """
+    return token.upper() == 'BTC' and reason != 'guardian_orphan'
+
+
 def close_position_hl(coin: str, reason: str) -> bool:
     """Close a position on HL. Returns True on success.
     SDK market_close returns None when coin not in positions (already flat) —
     that is SUCCESS, not rate-limit. Retry once on real failures."""
     # CONTINUUM EXEMPTION: Never close BTC positions managed by the continuum engine
-    if coin.upper() == 'BTC':
+    # (orphan closes carved out — see _btc_continuum_exempt)
+    if _btc_continuum_exempt(coin, reason):
         log(f'  ⛔ CONTINUUM: skipping HL close for {coin} ({reason}) — continuum manages BTC', 'WARN')
         return False
     log(f'  → close_position_hl({coin}, reason={reason}) — initiating HL market close')
@@ -3490,7 +3508,8 @@ def _close_orphan_paper_trade_by_id(trade_id, token, direction, entry_px, lev, r
     computed at orphan-close time before DB INSERT creates the record.
     """
     # CONTINUUM EXEMPTION: Never close BTC trades managed by the continuum engine
-    if token.upper() == 'BTC':
+    # (orphan closes carved out — see _btc_continuum_exempt)
+    if _btc_continuum_exempt(token, reason):
         log(f'  ⛔ CONTINUUM: skipping orphan close for {token} ({reason}) — continuum manages BTC', 'WARN')
         return False
     if DRY:

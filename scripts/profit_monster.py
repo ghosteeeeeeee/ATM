@@ -228,7 +228,18 @@ def close_position(trade_id, token, direction, pnl_pct, current_price, dry_run, 
         # protective exits must always mirror to HL or DB/HL diverge
         from hyperliquid_exchange import LIVE_TRADING_ENABLED, close_position as hl_close
         if LIVE_TRADING_ENABLED:
-            result = hl_close(token.upper())
+            # FIX (brain_auditor #425): pass exclude_trade_id so the sibling-row
+            # gate never counts THIS row as its own sibling. Without it every
+            # trail exit deferred the HL close ("1 sibling rows open") while the
+            # DB row was closed anyway (--skip-hl) -> an HL orphan every time
+            # (11 defers / 19 orphan creations in the 2026-12-22..24 log; the
+            # BTC case could never be cleaned by guardian and blocked all BTC
+            # entries for 8h). Real siblings (merged-position adds) still defer.
+            try:
+                _excl = int(trade_id)
+            except (TypeError, ValueError):
+                _excl = None  # fail-open to the old gate behavior, never crash the exit
+            result = hl_close(token.upper(), exclude_trade_id=_excl)
             if result.get("success"):
                 log(f"  [{tier}] HL close OK: {token}", "PASS")
                 try:

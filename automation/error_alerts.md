@@ -9739,3 +9739,14 @@
 
 ## Error Alerts — 2026-12-24 03:47 UTC
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] MELANIA TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-24 04:47 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: ess=False, size=None, total_sz=None, notional_usdt=None, entry_price=None`
+
+## Error Alerts — 2026-12-24 05:47 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: Insufficient margin to place order. asset=N`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   [brain.py] ❌ TOK rc=N: stderr_tail=[TOK-TOK] info_rate: waited N.1s total, retrying (throttled: N line/60s)`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: Insufficient margin to place order. asset=N | [TOK-TOK] info_rate: waited N.1s total, retrying (throttled: N line/60s)`
+
+## Error Alerts — 2026-12-24 06:00 UTC
+- **[WARN]** (freq_deviation_shadow): `atr-trend-`: FREQ DEVIATION OVER source=atr-trend- baseline=0.030/h current=0.083/h ratio=2.80 n_base=10 n_cur=2
