@@ -6806,5 +6806,16 @@
     "after": "steer detail appends \"Entries opened since fire (sinceZ): N, closed C, armed A, net $X\" while firing; state file data/chop_flag_state.json tracks firing_since",
     "rationale": "#423 carried creative (2): flag fired 13h on 12-23 yet 8 entries still opened inside the window (37.5% WR -0.48); close-time tripwire lags live entries",
     "impact": "display-only auto_executable=False; hermes_constants untouched; selfcheck all 8 suites PASS; dry-run exit 0 steers unchanged; corrupt-state self-heal verified live; bug_hunter SHIP-WITH-FIXES -> all 3 MEDs fixed pre-commit"
+  },
+  {
+    "timestamp": "2026-12-24T12:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #426: AMPLIFY in-flight list staleness — brain_auditor_prompt.md item 4 hardcoded 4-entry offense list (all status=done since Nov) replaced with shadow_disposition.json file-truth pointer + current open-amplify snapshot",
+    "type": "monitoring",
+    "file": "automation/brain-auditor/brain_auditor_prompt.md",
+    "before": "fade-ctx-exempt (11-10), winner-cell-size-125 (11-10), bb-squeeze-hml-entry-profile (11-17), eval-midband-long-4564 (11-03)",
+    "after": "pointer to shadow_disposition.json (kind in amplify/flip AND status=open) + 12-24 snapshot of 8 open amplify entries",
+    "rationale": "Stale prompt list causes future runs to chase closed work or miss live offense entries; file-truth pattern already used for size-reduce",
+    "impact": "AMPLIFY step services live entries; no trading behavior change"
   }
 ]

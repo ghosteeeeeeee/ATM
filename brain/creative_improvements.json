@@ -15227,5 +15227,32 @@
     "category": "monitoring",
     "status": "monitor",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-24T12:55:00Z",
+    "idea": "AMPLIFY in-flight list -> file-truth pointer in brain_auditor_prompt.md",
+    "rationale": "Hardcoded 4-entry offense list rots: all 4 (fade-ctx-exempt, winner-cell-size-125, bb-squeeze-hml-entry-profile, eval-midband-long-4564) status=done since Nov; file is truth per size-reduce precedent",
+    "expected_impact": "future auditor runs service live open amplify entries, not ghosts",
+    "category": "process",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-24T12:55:00Z",
+    "idea": "15m pre-entry run-up cohort monitor (XPL +0.49% / IMX +0.45% chased into stall 12-23)",
+    "rationale": "CHASE_GAP_MAX_PCT=2.0 measures EMA distance not run-up velocity; n=2 << 20 bar so monitor only; prior art [exit asymmetry 10-31] chase-filter bottleneck",
+    "expected_impact": "if n>=20 same-sign, evaluate run-up cap via automatic-implementation",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-24T12:55:00Z",
+    "idea": "arm-sweep evidence logged: btc_pump_rider_long hold-monotone to 180m (+0.525% avg), squeeze_cross flat-negative all timeouts",
+    "rationale": "500-row shadow sweeps this run; time-based stall cuts would hurt the trend signal and cannot fix squeeze entries",
+    "expected_impact": "kills time-stop proposals with data before raised; feeds 12-25 bb-squeeze disposition",
+    "category": "analysis",
+    "status": "suggested",
+    "risk": "none"
   }
 ]
