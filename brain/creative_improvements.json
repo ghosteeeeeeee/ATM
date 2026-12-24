@@ -15254,5 +15254,32 @@
     "category": "analysis",
     "status": "suggested",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-24T16:47:00Z",
+    "idea": "Pre-entry 15m run-up filter REFUTED at n=465 (all 30d closed trades x candles.db) — carried #424/#426 chase-velocity monitor CLOSED",
+    "rationale": "winners mean fav run-up +0.487% vs losers +0.585% (t=-1.53 ns); arm reach flat 55-62% across run-up buckets; blocking fav>=0.6% would destroy 66 winners (+$6.63) to save $0.97. The XPL/IMX/APE n=2-3 observation does not generalize.",
+    "expected_impact": "prevents a catastrophic entry filter from shipping; closes a monitor that would otherwise be re-derived every run",
+    "category": "verification",
+    "status": "refuted",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-24T16:47:00Z",
+    "idea": "eval-long-rsi-ceiling (due 12-27) pre-registration: re-measure MUST show band-split 65-70/70-75 AND 14d vs d14-30 halves before any 75->70 presentation",
+    "rationale": "LONG 65-75 30d 41T -$1.41 looks ship-worthy but splits d14-30 36T -$1.45 (33.3% WR) vs last14d 9T +$0.03 (66.7% WR) — old-half decay, new-half positive; a 30d-only read would wrongly push ceiling tightening. CEO already ruled 'NOT 70' on 2026-10-09.",
+    "expected_impact": "blocks a repeat of the OOS-reversal ship class (pattern reverses in recent window = don't ship)",
+    "category": "pre-registration",
+    "status": "suggested",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-24T16:47:00Z",
+    "idea": "ACE #17558 (bb-squeeze+ LONG) micro-read at close: append armed/unarmed outcome to the 12-25 clonehunt disposition evidence",
+    "rationale": "watchdog routed bb-squeeze LONG arm-gap review; this run completed it (armed 8T +0.41 vs unarmed 11T -0.75, reach 42%); ACE is the live member of the cohort — one more data point at n=20",
+    "expected_impact": "strengthens the 12-25 disposition with a fresh live close",
+    "category": "monitor",
+    "status": "suggested",
+    "risk": "none"
   }
 ]
