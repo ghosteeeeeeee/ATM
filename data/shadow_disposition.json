@@ -3357,7 +3357,7 @@
       "id": "amplify-maker-entry-short-only-pilot",
       "kind": "amplify",
       "amplify_type": "fee-axis (a) counterfactual -> shadow-first pilot; NOT a winner-cell, NOT a size change, NOT time-based",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-11-28T00:55:00Z",
       "created_by": "brain_auditor #311 weekly AMPLIFY emit",
       "deadline": "2026-12-24T00:00:00Z",
@@ -3448,7 +3448,11 @@
         "verdict": "CANNOT ADJUDICATE on pre-fix data — n-clock resets at fix",
         "action": "EXTEND to 2026-12-15, bar unchanged (>=80% fill on >=30 post-fix attempts)",
         "side_find": "missed lines log None fields (total_sz=None, notional_usdt=None, entry_price=None) — log hygiene LOW, no behavior impact"
-      }
+      },
+      "verdict": "CLOSED — superseded by CEO revert 2026-12-14 (MAKER_SHORT_ENTRY_ENABLED=False)",
+      "read_20261224": "Deadline read 2026-12-24 run #424: the pilot's enforce path ALREADY shipped and was REVERTED by CEO 20261214T171942Z — hermes_constants.py:4953 MAKER_SHORT_ENTRY_ENABLED=False with the recorded failure (0/65 filled, ~90% maker_rejected at placement: tick-size + post-only-would-cross + insufficient-margin; fresh-fill race -> ghost HL positions -> 5 guardian_orphans in 2d; miss-log NULL fields). The shadow 93.6% was candle-touch sim, blind to exactly those rejections. This disposition's premise ('shadow first until CEO signs') is therefore MOOT — the CEO signed, it broke, he reverted with explicit RE-GO conditions (a)-(d) in the constants comment: real miss-log message, pxDecimals tick rounding from meta, post-fill verify retries, live canary n>=10 >=80% REST AND RECORDED. NO-SHIP default fires; the RE-GO conditions in hermes_constants.py are the live gate for any revival. Fee axis remains the offense book's biggest lever (+$0.70-3.50/30d vs <=$0.085 for any winner-cell 1.25x) — worth re-proposing ONLY via the RE-GO path, not a new shadow pilot.",
+      "dispositioned_at": "2026-12-24T00:59:08Z",
+      "dispositioned_by": "brain_auditor #424"
     },
     {
       "id": "zscore-long-gate-deadcode",
@@ -4564,7 +4568,7 @@
       "id": "amplify-aitrader-extreme-short-early",
       "kind": "amplify",
       "amplify_type": "(b) winner-cell notional early watch + clone-hunt seed — NOT a gate, NOT time-based",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-12-11T12:48:53Z",
       "created_by": "brain_auditor #369",
       "deadline": "2026-12-24T00:00:00Z",
@@ -4585,7 +4589,11 @@
           "kill bottom quintile cells / select WHICH combos fire"
         ]
       ],
-      "risk": "low (watch only, no behavior)"
+      "risk": "low (watch only, no behavior)",
+      "verdict": "NO SHIP (default fired — n=8 < 15, 8/8 single-token BTC)",
+      "read_20261224": "Deadline read 2026-12-24 run #424: cell signal=ai-trader-auto x EXTREME x SHORT 30d still n=8 (unchanged since 12-11), net +0.56 (+0.0700/trade, still > $0.0185 fee bar), tokens=1 (BTC only), 14d 1T +0.24, 7d 0T. Bar (i) n>=15 FAIL, bar (ii) non-BTC clone FAIL. Default NO SHIP fires exactly as written. Note net/trade fell from +0.137 to +0.070 as the cohort aged — the cell is decaying toward the fee bar, not strengthening. No new action; ai-trader domain is CEO's.",
+      "dispositioned_at": "2026-12-24T00:59:08Z",
+      "dispositioned_by": "brain_auditor #424"
     },
     {
       "id": "amplify-atr-trend-plus-normal-long-early",
@@ -4699,7 +4707,7 @@
       "status": "open",
       "created_at": "2026-12-14T09:05:54Z",
       "created_by": "brain_auditor #384",
-      "deadline": "2026-12-24T00:00:00Z",
+      "deadline": "2026-12-31T00:00:00Z",
       "owner": "decider_run/brain.py execution path + hl-sync-guardian owner (joint)",
       "proposal_type": "ROOT-CAUSE FIX (not shipped this run — money path, needs owner + bug_hunter): after `brain.py trade add` fails/times out, RECONCILE HL before declaring no-trade-opened — if an open HL position exists for token+direction, ADOPT it (write the PG row with the real signal) instead of leaving it for the guardian to discover and market-close.",
       "evidence": "2026-12-14 ATOM SHORT: 02:22:48 mark_signal_executed(1788963) -> 02:22:51 brain.py trade add -> 02:23:06 mirror_open FAILED maker_rejected (post-only would-cross) -> 02:24:35 2nd trade add EXEC -> 02:28:35 decider reports FAILED at exactly +4:00 (subprocess timeout) with stdout_tail ending at the '-> mirror_open(...)' echo (NO maker_ string, so the benign maker-miss release branch decider_run.py:6889 did NOT match) -> signal marked FAILED, no PG row -> 02:28:25 guardian census 'HL: 0 positions' (same window has repeated [hl_info] HTTP 429) -> 02:31:26 guardian sees ATOM HL SHORT sz=11.3 @0.9832 with no DB record -> creates guardian_orphan #17418 -> market-closes it 11s later, net -$0.017. Same pattern 5x/24h: ALT, NXPC, BLUR, ARB, ATOM — all SHORT, all ~$11 notional, all ~14s holds, 0% WR, 14d n=5 net -$0.05 gross / -$0.10 net-of-fee. Upstream: guardian_recently_opened.json marker (brain.py:795) has a fixed 60s TTL stamped BEFORE an order attempt that can take minutes under 429 rate-limiting, so it cannot cover a late fill. steer-001 'guardian_orphan losing streak' is this artifact, NOT a signal (watchdog already withdrew steer-002 on the same grounds).",
@@ -4707,7 +4715,10 @@
       "default_action": "NO CHANGE — monitor orphan count daily; escalate if >5/24h again",
       "not_a_duplicate_of": "guardian mfe/mae stamping gap (data-quality, watchdog side-find) / pg-netted double-count (opposite failure: TWO rows for ONE position)",
       "extend_20261217": "EXTENDED 12-17 -> 12-24 (#392): bar (i) \"7d orphan-closes == 0 AFTER fix\" NOT EVALUABLE — fix still unshipped (no reconcile code in execution path). Status: 5 orphans in 7d ALL 12-13/12-14, ZERO since 12-14 02:31Z (3d clean) = trigger conditions (HTTP 429 + mirror_open fails) quiet, NOT fix-verified. Default NO CHANGE holds. ESCALATED: owner (decider_run/brain.py + hl-sync-guardian) + bug_hunter sign-off owed — 3 days no action on a money-path bug. Re-escalate CEO if >5/24h again.",
-      "updated": "2026-12-17T00:45:00Z"
+      "updated": "2026-12-17T00:45:00Z",
+      "extend_20261224": "EXTENDED 12-24 -> 12-31 (#424): bar (i) '7d orphan-closes == 0 AFTER fix' still NOT EVALUABLE — fix still unshipped (no reconcile code in execution path; grep confirms). Orphan census re-verified this run: guardian_orphan 7d = 0 rows; the single row with close_time > 2026-12-14 02:31 is #17418 itself (open 02:31:36 / close 02:31:48 = the last cited orphan, not a new one). So ZERO orphans in 10 days = trigger conditions (HTTP 429 + mirror_open fails) quiet, NOT fix-verified. Default NO CHANGE holds. RE-ESCALATION (2nd): owner (decider_run/brain.py execution path + hl-sync-guardian) + bug_hunter sign-off owes a root-cause fix on a money-path bug — 10 days with no action. Escalate to CEO if no owner by 12-31 or if >5/24h orphans recur.",
+      "dispositioned_at": "2026-12-24T00:59:08Z",
+      "dispositioned_by": "brain_auditor #424"
     },
     {
       "id": "amplify-why-not-2026-12-14",
@@ -4860,7 +4871,7 @@
       "id": "amplify-rider-long-clonehunt-reopen",
       "kind": "amplify",
       "proposal_type": "c (clone-hunt: mine gate_shadow for BLOCKED rider-LONG setups, counterfactual walk)",
-      "status": "open",
+      "status": "done",
       "created": "2026-12-17",
       "created_by": "brain_auditor #393",
       "deadline": "2026-12-24T00:00:00Z",
@@ -4878,7 +4889,11 @@
       "not_a_duplicate_of": "amplify-rider-extreme-clonehunt (CLOSED 12-14, bar i unreachable at that deadline) / amplify-rider-extreme-clonehunt-preread-378 (CLOSED, source of this pre-reg) / amplify-rider-high-widen-counterfactual (REJECTED 12-09, entry-side not gate-side) / rider-high-vol-shadow (REGIME block, different axis, due 12-20) / pc-rsi-override-leak (pump-chain scope, due 2027-01-31)",
       "why_new": "Only unclaimed offense slot this run: the parent explicitly pre-registered a fresh-window re-open and no open entry covers it. All n>=10 30d winner cells are claimed/forbidden/dead/sub-bar (see audit_recommendations.json cell screen) — this is the type-(c) path the AMPLIFY rule allows when no cell clears.",
       "prior_art": "session brain (4 queries, 2026-12-17): no direct prior on a rider-LONG blocked-cohort re-open; nearest hits are gate/CHOP-filter wiring sessions [Spec and backtest ATR-60 momentum signal, 2026-11-06] and [yolo dash, 2026-11-02] — neither proposes this. Disposition prior art = the two closed parent entries above.",
-      "next_action": "At deadline (or earlier if tok_n>=50 + walk runnable): run the 1m candle walk on the CONFLUENCE/RR-ENGINE/SPIKE-FILTER cohorts in pnl_usdt units, measure fk, adjudicate. Ship only if all four parent bars pass."
+      "next_action": "At deadline (or earlier if tok_n>=50 + walk runnable): run the 1m candle walk on the CONFLUENCE/RR-ENGINE/SPIKE-FILTER cohorts in pnl_usdt units, measure fk, adjudicate. Ship only if all four parent bars pass.",
+      "verdict": "NO SHIP (deadline read 2026-12-24, run #424)",
+      "read_20261224": "Deadline read: bars (i) CONFLUENCE-GATE-BLOCK tok_n=80>=50 PASS (all other preread gates fail bar i: SPIKE 43 / RR 38 / RSI-CEILING 25 / PUMP-CHAIN-RSI-MAX 25 / BTC-CRASH 19); (ii) fwd_4h split-half SAME-SIGN POSITIVE (older +0.401 / newer +0.042) but newer half decayed to near-zero; (iii) 1m/5m candle walk pnl_usdt units (brain/analysis/rider_long_clonehunt_walk_2026-12-24.py, selfcheck PASS): n=320 arm 53.8% 7d $+0.15 / 14d $-0.53 / 30d $+1.15 -> 30d clears the $1.00 bar but 14d window is NEGATIVE (sign flip inside the money bar); (iv) fk=0 admit-only PASS. VERDICT: NO SHIP — the entry's own instability label pre-registers 'a flip-back at the deadline read = NO SHIP', and the walk 14d window flipped back negative while the newer fwd half decayed +0.401 -> +0.042 (edge decaying). Also: relaxing CONFLUENCE globally is NOT on the table — all-LONG blocked cohort is net-negative (7165T avg_fwd -0.118 sum_wp -18.85); only the rider-LONG subset is positive, so any future proposal must be rider-scoped. RE-OPEN TRIGGER: fresh read if 30d walk >= +$1.00 AND 14d walk window same-sign positive.",
+      "dispositioned_at": "2026-12-24T00:59:08Z",
+      "dispositioned_by": "brain_auditor #424"
     },
     {
       "id": "amplify-bbsqueeze-rsi-reband-r2",
@@ -4948,7 +4963,7 @@
     {
       "id": "long-bias-above-enforce-first-read",
       "kind": "eval",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-12-18T04:45:00Z",
       "deadline": "2026-12-24T00:00:00Z",
       "owner": "brain_auditor #396",
@@ -4958,7 +4973,11 @@
       "notes": "Precedent: every enforce ship gets a pre-registered first read (REGIME_CONF_HIGH_MULT #300 pattern). Registered #396 because no read existed for this ship — governance gap closed.",
       "evidence": {
         "early_read_2026-12-19": "EARLY FIRST-READ (run #401, formal read still 2026-12-24): enforce LIVE since 2026-12-17 23:45Z — 259 [LONG-BIAS-ABOVE] blocked lines in pipeline.log (shadow WOULD-BLOCK lines = 259 too, both firing). Independent reconstruction (trades.entry_regime_4h x continuum_states BTC ema300_position at open_time): cell = 62T 35.5% WR -$3.46, 38/62 never-armed (61%) over 30d — matches the packet. Coverage gap measured: AT subset 16T -0.54 WR 56.2%, BELOW subset 26T -1.03 WR 50.0% -> NO EXTENSION (below materiality bar). 2 cell-matching trades still opened post-ship (SUSHI ema300-breakthrough 12-18 00:48Z, SOL jup_yolo 12-18 01:52Z, both -0.25 total) because BTC ema300 was AT not ABOVE — gate correctly inert for its own definition."
-      }
+      },
+      "verdict": "KEEP enforce (REVERT bars not met) — monitor cell, n post-ship too small to judge improvement",
+      "read_20261224": "FORMAL FIRST READ 2026-12-24 (run #424, deadline hit; n post-ship blocked = 898 >= 10 so read was due either way). BLOCKED COHORT (gate_shadow LONG-BIAS-ABOVE, gate live since 2026-12-18 14:49Z = 6-day window, not 30d): 898 events / 85 tokens / 796 with fwd_4h; avg_fwd +0.038 (flat), would_win 11.1%; fwd split-half older +0.606 / newer -0.530 (fresh window NEGATIVE); 5m-arm + pm_trail candle walk in pnl_usdt units, dedup token|day n=109: net +$0.08 after fees (flat, gross +$1.44 - fees $1.36) — the KEEP bar's 'net<0' is met only in the FRESH half, not overall. WINNER-KILL BAR: would_win 11.1% <= 20% -> REVERT limb NOT triggered. CELL READ (LONG x entry_regime_4h=LONG_BIAS x btc_ema300_position=ABOVE): post-ship since 12-17 23:45Z n=1 net +0.50 WR 100% arm 100% vs pre-ship 30d same definition n=55 net -3.04 WR 36.4% arm 41.8% (packet baseline 60T -2.33 WR 38.3% arm 36.7%) -> cell NOT worsened (n=1, directionally better). VERDICT: KEEP — neither REVERT limb fired (ww not >20%, cell not worsened). CAVEATS: (a) blocked cohort is flat-to-slightly-positive overall, so the gate is currently blocking ~flat trades (value comes from fees saved + the negative fresh half); (b) cell n=1 post-ship = insufficient to claim improvement, monitor; (c) one-variable rule held — no other LONG-side gate shipped in the read window. Next read at 12-31 or if cell n reaches 10.",
+      "dispositioned_at": "2026-12-24T00:59:08Z",
+      "dispositioned_by": "brain_auditor #424"
     },
     {
       "id": "amplify-bbsqueeze-high-long-clonehunt",

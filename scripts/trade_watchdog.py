@@ -85,6 +85,13 @@ STEER_ARM_LOW_REACH_MAX = 4        # max cohorts appended to the detail
 # Display-only, never auto-exec; the arm/stall stack owns any fix.
 STEER_CHOP_FLAG_PCT = 70.0         # 24h trailing-unarmed share above this = flag
 STEER_CHOP_FLAG_MIN_N = 10         # min 24h closes to mean anything
+# brain_auditor #424: fire-window entry census (carried creative #423). When
+# the flag is firing, count trades OPENED since the fire started — the close-
+# time flag undercounts the bleed because still-open entries aren't closes yet
+# (2026-12-23: flag fired 13h, 8 entries still opened inside the window ->
+# 37.5% WR -0.48, invisible to the close-time tripwire). State file tracks
+# firing_since; display-only, never auto-exec.
+STEER_CHOP_FLAG_STATE = os.path.join(HERMES_DATA, "chop_flag_state.json")
 
 # Mode: "recommend" or "autopilot"
 # Auto-switches after DEPLOY_TIME + AUTOPILOT_DELAY_HOURS
@@ -696,11 +703,77 @@ def collect_arm_kpi(days=14):
             """)
             n24, un24, gross_un, gross_ar = cur.fetchone()
             n24, un24 = int(n24 or 0), int(un24 or 0)
+            pct24 = (100.0 * un24 / n24) if n24 else None
             if n24 >= STEER_CHOP_FLAG_MIN_N:
                 chop_24h = {"n": n24, "unarmed": un24,
-                            "unarmed_pct": 100.0 * un24 / n24,  # raw; render rounds
+                            "unarmed_pct": pct24,  # raw; render rounds
                             "gross_unarmed": round(float(gross_un or 0), 2),
                             "gross_armed": round(float(gross_ar or 0), 2)}
+            # #424 fire-window entry census: track when the flag started
+            # firing and count entries opened since. Runs whenever the chop
+            # query succeeded (not only when the flag is set) so a quiet 24h
+            # clears a stale window instead of spanning the gap
+            # (bug_hunter #424 LOW-1). Display-only: never fails the KPI.
+            try:
+                firing = bool(pct24 is not None
+                              and n24 >= STEER_CHOP_FLAG_MIN_N
+                              and pct24 > STEER_CHOP_FLAG_PCT)
+                state = {}
+                if os.path.exists(STEER_CHOP_FLAG_STATE):
+                    try:
+                        with open(STEER_CHOP_FLAG_STATE) as fh:
+                            state = json.load(fh) or {}
+                    except (json.JSONDecodeError, OSError, ValueError):
+                        state = {}  # corrupt file self-heals on the persist
+                        log(f"chop-flag state unreadable, resetting: "
+                            f"{STEER_CHOP_FLAG_STATE}", "WARN")
+                since = state.get("firing_since") if isinstance(
+                    state, dict) else None
+                if since:  # never let a tampered value reach SQL
+                    try:
+                        datetime.strptime(since, "%Y-%m-%d %H:%M:%S")
+                    except (TypeError, ValueError):
+                        log(f"chop-flag firing_since invalid ({since!r}), "
+                            f"restamping", "WARN")
+                        since = None
+                if firing and not since:
+                    # UTC wall-clock, no offset — PG timestamp-without-tz
+                    # column stores UTC and parses this form unambiguously
+                    since = datetime.now(timezone.utc).strftime(
+                        "%Y-%m-%d %H:%M:%S")
+                elif not firing:
+                    since = None
+                if firing and since and chop_24h is not None:
+                    try:
+                        cur.execute("""
+                            SELECT COUNT(*),
+                                   COUNT(*) FILTER (WHERE status='closed'),
+                                   COUNT(*) FILTER (WHERE status='closed'
+                                              AND trailing_activated IS TRUE),
+                                   COALESCE(SUM(pnl_usdt)
+                                    FILTER (WHERE status='closed'), 0)
+                            FROM trades WHERE open_time > %s
+                        """, (since,))
+                        en, ec, ea, ep = cur.fetchone()
+                        chop_24h["fire_window"] = {
+                            "since": since, "opened": int(en or 0),
+                            "closed": int(ec or 0), "armed": int(ea or 0),
+                            "net": round(float(ep or 0), 2)}
+                    except Exception as e:
+                        # a failed SELECT aborts the pg transaction — roll
+                        # back or the 14d census below dies too
+                        # (bug_hunter #424 MEDIUM-2)
+                        try:
+                            conn.rollback()
+                        except Exception:
+                            pass
+                        log(f"chop-flag fire-window census skipped: {e}",
+                            "WARN")
+                atomic_write_json(STEER_CHOP_FLAG_STATE, {
+                    "firing_since": since,
+                    "updated": datetime.now(timezone.utc).isoformat()})
+            except Exception as e:
+                log(f"chop-flag fire-window state skipped: {e}", "WARN")
         except Exception:
             chop_24h = None  # display-only; never fail the KPI
         cur.execute("""
@@ -1634,17 +1707,36 @@ def analyze_chop_flag(kpi):
     if not math.isfinite(pct) or n < STEER_CHOP_FLAG_MIN_N \
             or pct <= STEER_CHOP_FLAG_PCT:
         return []
+    detail = (f"{un}/{n} closes never armed the trail "
+              f"(gross {gross_un:+.2f} USDT) vs {n - un} armed "
+              f"({gross_ar:+.2f}) — chop entries dominating the fast window "
+              f"(bar {STEER_CHOP_FLAG_PCT:g}%). Report-only: the arm/stall "
+              f"stack owns the fix, no new gate. Flag source: auto_1hr "
+              f"chop flag, folded into steers by brain_auditor #420.")
+    fw = c.get("fire_window")
+    if isinstance(fw, dict):
+        # #424: entries OPENED inside the fire window — the close-time
+        # tripwire undercounts while trades are still open
+        try:
+            opened, closed, armed = int(fw["opened"]), int(fw["closed"]), \
+                int(fw["armed"])
+            net = float(fw["net"])
+            since = str(fw.get("since") or "")
+            if not math.isfinite(net) or not since:
+                raise ValueError("non-finite net / empty since")
+        except (KeyError, TypeError, ValueError, OverflowError):
+            opened = -1  # OverflowError: int(float('inf')) — bug_hunter #424 M3
+        if opened >= 0:
+            detail += (f" Entries opened since fire ({since}Z): {opened}, "
+                       f"closed {closed}, armed {armed}, net {net:+.2f} USDT "
+                       f"— close-time flag lags live entries "
+                       f"(brain_auditor #424).")
     return [{
         "severity": "warning",
         "category": "health",
         "title": (f"Chop flag: {pct:.1f}% of last 24h closes never armed "
                   f"({n} trades)"),
-        "detail": (f"{un}/{n} closes never armed the trail "
-                   f"(gross {gross_un:+.2f} USDT) vs {n - un} armed "
-                   f"({gross_ar:+.2f}) — chop entries dominating the fast window "
-                   f"(bar {STEER_CHOP_FLAG_PCT:g}%). Report-only: the arm/stall "
-                   f"stack owns the fix, no new gate. Flag source: auto_1hr "
-                   f"chop flag, folded into steers by brain_auditor #420."),
+        "detail": detail,
         "auto_executable": False,
     }]
 
@@ -4433,11 +4525,36 @@ def _selfcheck_chop_flag():
                                            "gross_armed": 0}}) == []
     # (e) fires independently of the 14d arm-KPI steer shape (no other keys)
     assert len(analyze_chop_flag({"chop_24h": k["chop_24h"]})) == 1
+    # (g) #424 fire-window census renders when present
+    st_g = analyze_chop_flag({"chop_24h": dict(
+        k["chop_24h"], fire_window={"since": "2026-12-23 02:00:00",
+                                    "opened": 8, "closed": 7,
+                                    "armed": 3, "net": -0.48})})
+    assert len(st_g) == 1 and "Entries opened since fire" in st_g[0]["detail"], st_g
+    assert "opened 8" not in st_g[0]["detail"] and "8," in st_g[0]["detail"], st_g
+    assert "-0.48" in st_g[0]["detail"], st_g
+    # (h) hostile fire_window -> steer still fires, census line omitted
+    for bad in (None, "x", {}, {"since": "t"}, {"opened": "NaN"},
+                {"opened": float("inf"), "closed": 1, "armed": 1,
+                 "net": 0.0, "since": "2026-12-23 00:00:00"},
+                {"opened": 5, "closed": 5, "armed": 5,
+                 "net": float("nan"), "since": "2026-12-23 00:00:00"}):
+        st_h = analyze_chop_flag({"chop_24h": dict(k["chop_24h"],
+                                                   fire_window=bad)})
+        assert len(st_h) == 1 and "Entries opened" not in st_h[0]["detail"], \
+            (bad, st_h)
     # (f) source guard — collect must run the chop query FIRST so a degenerate
     #     14d census cannot suppress it (bug_hunter #420 MEDIUM)
     assert _src.index("STEER_CHOP_FLAG_MIN_N") < _src.index("make_interval"), \
         "chop query must run before the 14d census"
-    print("SELFCHECK PASS: chop-flag 10 fixtures (0-f)")
+    # (i) #424 source guard — fire state written through the existing atomic
+    #     helper (reused, not reimplemented) and census failure rolls back
+    assert "STEER_CHOP_FLAG_STATE" in _src, "fire-window state file required"
+    assert "atomic_write_json(STEER_CHOP_FLAG_STATE" in _src, \
+        "state write must go through atomic_write_json"
+    assert "conn.rollback()" in _src, \
+        "census failure must roll back so the 14d census still runs"
+    print("SELFCHECK PASS: chop-flag 16 fixtures (0-i)")
 
 
 def _selfcheck_equity_floor():

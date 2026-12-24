@@ -15200,5 +15200,32 @@
     "category": "monitoring",
     "status": "carried",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-24T01:01:52Z",
+    "idea": "chop-flag fire-window entry census SHIPPED (#424) — deterministic Entries-opened-since-fire line in the chop-flag steer",
+    "rationale": "#423 measured manually: flag fired 13h on 12-23 but 8 entries still opened inside the window (37.5% WR, -0.48) — invisible to the close-time tripwire because open trades aren't closes yet",
+    "expected_impact": "every future fire episode shows its live entry cost in the steer, no LLM prose needed",
+    "category": "monitoring",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-24T01:01:52Z",
+    "idea": "chop-fire trail-family vs non-trail-family counterfactual (shadow-first gate candidate)",
+    "rationale": "watchdog doctrine says 'trail-family first' during chop protocol but nothing enforces or measures it; once the #424 census accumulates fire-window entries, split their PnL by trail-family to see whether non-trail entries are the whole bleed",
+    "expected_impact": "if non-trail bleeds during fire windows and trail-family doesn't, a shadow gate (automatic-implementation staggered rollout) has pre-registered evidence instead of a hunch",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-24T01:01:52Z",
+    "idea": "ai-trader EXTREME SHORT cell decay watch (net/trade +0.137 -> +0.070 at constant n=8)",
+    "rationale": "cell is aging toward the $0.0185 fee bar without adding trades; if it crosses under, the 12-11 amplify entry dies on its own metrics",
+    "expected_impact": "avoids re-proposing a cell that has already decayed",
+    "category": "monitoring",
+    "status": "monitor",
+    "risk": "low"
   }
 ]

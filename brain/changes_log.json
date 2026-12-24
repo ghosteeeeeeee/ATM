@@ -6795,5 +6795,16 @@
     "after": "module-level norm_regime_side + constants; selfcheck fixture (h) checks 202 live tokens; fixtures a-g untouched",
     "rationale": "scanner vocab rename would silently kill TF-disagree + misalignment detectors (dead-detector class #347/#422)",
     "impact": "selfcheck-only; live steers verified identical (dry-run 6 steers same set); display-only, zero trading path"
+  },
+  {
+    "timestamp": "2026-12-24T01:01:52Z",
+    "agent": "brain_auditor",
+    "change": "Audit #424: chop-flag fire-window entry census — STEER_CHOP_FLAG_STATE const; fire-state tracking + open_time census in collect_arm_kpi (atomic_write_json, conn.rollback on SQL fail, corrupt-file self-heal with WARN, since validated via strptime before SQL); census line rendered in analyze_chop_flag detail; selfcheck chop-flag 10->16 fixtures (g/h/i incl inf+nan hostile)",
+    "type": "monitoring",
+    "file": "scripts/trade_watchdog.py",
+    "before": "chop-flag steer showed close-time unarmed share only — entries opened during a fire window were invisible until they closed",
+    "after": "steer detail appends \"Entries opened since fire (sinceZ): N, closed C, armed A, net $X\" while firing; state file data/chop_flag_state.json tracks firing_since",
+    "rationale": "#423 carried creative (2): flag fired 13h on 12-23 yet 8 entries still opened inside the window (37.5% WR -0.48); close-time tripwire lags live entries",
+    "impact": "display-only auto_executable=False; hermes_constants untouched; selfcheck all 8 suites PASS; dry-run exit 0 steers unchanged; corrupt-state self-heal verified live; bug_hunter SHIP-WITH-FIXES -> all 3 MEDs fixed pre-commit"
   }
 ]

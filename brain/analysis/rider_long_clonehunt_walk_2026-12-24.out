@@ -1,0 +1,23 @@
+rider-LONG blocked events 30d: 908
+
+=== bar (i) tok_n dedup gate|token|dir|day (need >=50) ===
+  CONFLUENCE-GATE-BLOCK: tok_n=80 PASS
+  RR-ENGINE: tok_n=38 fail
+  SPIKE-FILTER: tok_n=43 fail
+  LONG-RSI-CEILING: tok_n=25 fail
+  PUMP-CHAIN-RSI-MAX: tok_n=25 fail
+  BTC-CRASH: tok_n=19 fail
+
+=== bar (ii) split-half fwd_4h same-sign ===
+  CONFLUENCE-GATE-BLOCK: older n=160 fwd=+0.401 / newer n=160 fwd=+0.042 -> SAME-SIGN
+  RR-ENGINE: older n=91 fwd=+0.977 / newer n=91 fwd=+0.378 -> SAME-SIGN
+  SPIKE-FILTER: older n=52 fwd=+1.523 / newer n=53 fwd=+0.003 -> SAME-SIGN
+  LONG-RSI-CEILING: older n=44 fwd=+1.961 / newer n=45 fwd=+1.355 -> SAME-SIGN
+  PUMP-CHAIN-RSI-MAX: older n=65 fwd=+0.676 / newer n=65 fwd=+2.818 -> SAME-SIGN
+  BTC-CRASH: older n=41 fwd=+1.571 / newer n=41 fwd=-0.148 -> FAIL
+
+=== bar (iii) 1m/5m candle walk, pnl_usdt units ===
+  CONFLUENCE-GATE-BLOCK: n=320 arm_rate=53.8% 7d 99T $+0.15 / 14d 175T $-0.53 / 30d 320T $+1.15 | exits {'arm_stop': 148, 'trail': 171, 'timeout': 1}
+    bars: {'i_tok_n>=50': True, 'ii_same_sign': False, 'iii_net30>=$1.00': True, 'iv_fk<20': True} -> NO SHIP
+
+OVERALL: NO SHIP (default fires)
