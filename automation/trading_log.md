@@ -56581,3 +56581,40 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL flag already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2026-12-25 00:50 UTC] Hourly Analysis
+
+**Trades:** 2 closed (2 wins, 0 losses) — ADA continuation+ profit-monster-trail net +0.03, ADA guardian_orphan marker net +0.03 (bookkeeping, not a signal); 2 open (ME atr-trend+ 0.00, ETH continuation+ 0.00)
+**PnL NET:** hour +$0.06; 24h 18T 61.1% NET +$0.22 (gross +$0.36, fees $0.14, payoff 1.02) | 7d 100T 51.0% NET -$2.09 | 14d 189T 49.2% NET -$4.20
+**Size-reduce:** 0.25x (file truth)
+**Storm:** no storm (window-min -0.18% / at-run +0.19%)
+
+**Changes:**
+1. None — no trigger met this hour. atr-trend+ again crossed the boost bar (5T 80% net +0.09, 3 tokens) but DEFERRED: mid-experiment on the 12-20 08:55Z boost, post-boost strict 9T 44.4% net -0.21 (n=9 < 10, 1 trade from adjudication — and both evaluable limbs currently FAIL: WR 44.4% <= 55, net <= 0), control other-LONG same window 40T 47.5% -1.55 also fell = tape. Stacking a second boost on a currently-failing experiment destroys REVERT attribution. Re-evaluate next hour.
+
+**No Change Needed:**
+- Entry quality: 24h winners avg MAE 0.241% (max 0.743%) < 0.5% → OK
+- atr_sl_hit 0/18 = 0% < 40% → tpsl deployed; profit-monster-trail 13T net +0.43 dominant winner; hard_max_loss 1T -0.09, stale_exit 1T -0.07, trail_arm_timeout 1T -0.05, manual_trail_hit 1T -0.03
+- Signal quality 24h (net, excl guardian_orphan): atr-trend+ 5T 80% +0.09; jup_yolo_mirrored 2T 100% +0.27; continuation+ 2T 100% +0.04; atr-trend- 2T 0% 0.00; btc-pump-rider+ 2T 50% -0.05; bb-squeeze+ 3T 33.3% -0.13; ai-trader-auto 1T 0% -0.03
+- Signal inversion: 0 mismatches (24h)
+- 0%-WR n>=3 (24h): EMPTY; guardian_orphan 1 (1h marker, excluded from signal tables per #386)
+- Boost: DEFERRED atr-trend+ (see Changes) — no other candidate (n<5)
+- Boost-revert: NO REVERT — rider post-pin strict (open>=12-17 13:55) 26T 61.5% net -0.49 (WR limb >55 keeps; control other-LONG same window 56T 50.0% -1.06 fell too = tape); atr-trend+ strict post-boost (open>=12-20 08:55) 9T 44.4% -0.21 n<10 not evaluable, control 40T 47.5% -1.55 also fell; 12-06 PHANTOM skipped. Live combo weights verified via _get_source_weight: rider 1.5, atr-trend+ 1.4, atr-trend- 1.3, bb-squeeze+ 0.6, pump-chain+ 1.2, continuation+ 1.3, jup_yolo_mirrored 1.25, ai-trader-auto 1.0, continuum-trend+ 1.3, warrior-sr-confirm+ 0.6
+- Arm rate: unarmed 2/17 = 11.8% < 70% (CHOP FLAG cleared 32nd hr, excl guardian_orphan) — unarmed WR 0% net -0.16 vs armed 15T 66.7% +0.35; report-only, no new gate
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ 69.2%/107/+4.45; bb-squeeze+ 78.8%/33/+0.86; atr-trend+ 64.4%/45/+1.45; atr-trend- 67.7%/31/+1.17
+- Trade frequency: 2 close/hr < 20 → not overtrading
+- Regime 48h: NOT NEUTRAL (HIGH 14T 57.1% -0.28 / NORMAL 17T 47.1% -0.18) → no size action (already 0.25x)
+- Direction mix 7d (report-only): LONG 78 : SHORT 22 = 3.5:1 — LONG net -1.36, SHORT net -0.73
+- PG-NETTED: 0 lines in pipeline.log → no new signatures, silent
+- Kill policy: pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+
+**Open Questions:**
+- 24h payoff 1.02 at net +0.22 — fourth consecutive hour >1, WR 61.1% best of day; watch sustainability
+- CHOP FLAG cleared 32nd hr (11.8% unarmed) but unarmed WR still 0% — armed cohort is the only earner
+- atr-trend+ post-boost strict n=9 (n<10) — adjudicates next trade; boost-bar crossing deferred (both limbs failing at n=9)
+- rider post-pin net -0.49 at n=26 (WR 61.5% keeps; control also down)
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- equity < $10 floor — CRITICAL flag already on kanban (report-only)
+
+BY: auto_1hr

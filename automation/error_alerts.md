@@ -9792,3 +9792,12 @@
 
 ## Error Alerts — 2026-12-24 20:48 UTC
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   [TOK-TOK] TOK: skip TOK — hebbian n=N < N (insufficient data, TOK-open)`
+
+## Error Alerts — 2026-12-24 21:48 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-24 22:48 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: Insufficient margin to place order. asset=N | TOK] info_rate: waited N.1s total, retrying (throttled: N line/60s)`
+
+## Error Alerts — 2026-12-25 00:48 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: Command '['/usr/bin/python3', '/root/.hermes/scripts/brain.py', 'trade', 'add',`

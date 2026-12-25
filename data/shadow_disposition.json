@@ -1659,7 +1659,7 @@
       "kind": "shadow",
       "status": "open",
       "started": "2026-11-08",
-      "deadline": "2026-12-25T00:00:00Z",
+      "deadline": "2027-01-01T00:00:00Z",
       "threshold": "MFE_EXIT_GIVEBACK_PCT 0.30→0.20 and/or PM_TRAIL_DISTANCE_PCT 0.002→0.003 SHADOW: prove no ATR-SL race first — constants:1967 says DO NOT WIDEN 'ATR SL beats wider trails'; ship only if capture 0.57→0.70 improves net30 ≥ +$0.10/day with fk<20%",
       "default_action": "no change (winners capture 56.7% of MFE price today)",
       "owner": "CEO",
@@ -1721,17 +1721,24 @@
         "note": "cohort_b (whatif-only = additional captures the 0.30 would miss) is 0 — all measured value comes from cohort_a (earlier exit on trades that 0.30 would also exit). If cohort_b stays 0 through 11-25 the mechanism is 'less giveback on same trades', not 'new captures'."
       },
       "statused_by": "brain_auditor #287",
-      "disposition": "PACE READ 2026-11-25 (audit #298): 10 distinct YES ids over 6.4d = 1.56/day; 40-id bar ETA ~12-21 (misses 12-01 deadline at current pace). Collector verified alive (lines 11-19..11-24, 9/10 joined winners). NO config change. If still n<40 at 12-01: either (a) CEO accepts partial read (n>=20 + same pace math), or (b) widen YES definition to include whatif-only additional-capture lines already in the read protocol. Do NOT lower the net30 +$0.10/day or fk<20% bars without CEO. | 12-01 READ (brain_auditor #325): n=16 distinct would-capture=YES trade_ids (16980..17154) vs bar 40 FAIL; cohort capture mean 0.565 vs bar 0.70 FAIL; book 30d winners capture baseline 0.580 (n=276); pace 16/12d = 1.33/day -> ETA n=40 ≈ 2026-12-19 = EXTEND. PREMISE DRIFT NOTE: live MFE_EXIT_GIVEBACK_PCT is now 0.50 (CEO directive 2026-11-25), not 0.30 — what-if WIN_CAPTURE_SHADOW_GIVEBACK=0.30 is a 0.50->0.30 tightening test, read must restate live baseline. Default no change stands.",
-      "updated": "2026-12-01T00:45:00Z",
+      "disposition": "12-25 DEADLINE READ (brain_auditor #429, analysis/win_capture_join.py, join file data/win_capture_join.json): CURRENT pair 50->30 decided n=32 vs bar 40 -> FAIL (binding limb); capture book 30d 0.5652 vs 0.70 -> FAIL (see semantics flag); net30 +$0.47/30d vs bar +$0.10 -> PASS on the script's coded reading, but the entry text's literal '+$0.10/day' = +$3/30d would FAIL (+$0.016/day) — ambiguity flagged, bar NOT lowered, both readings fail ALL_BARS anyway; fk 5/32=15.6% <20% PASS (close). Historical pair 30->20 (12 decided, net +0.22, fk 8.3%) never summed (two-intervention landmine #341). Pace 32/28.89d=1.11/day -> ETA n=40 ~2027-01-01 = EXTEND deadline 12-25 -> 2027-01-01. CAPTURE-LIMB SEMANTICS FLAG for CEO/formal-weekly 12-28: as coded the capture bar measures LIVE book capture (0.5652 vs baseline 0.567 = unmoved) which the what-if intervention cannot change — the what-if cohort capture is 0.70 by construction (peak*(1-0.30)). Circular-as-written; needs CEO ruling on whether the limb means book-capture-under-live (unreachable) or cohort-capture-under-what-if (definitional). Do NOT self-lower. Collector healthy (1596 lines, 44 distinct ids, unparsed=0). Default no change stands.",
+      "updated": "2026-12-25T00:49:17+00:00",
       "stale_baseline_flag_20261214": "#385 SIDE-FIND: disposition threshold quotes 'capture 0.57->0.70' = the 0.50->0.30 giveback step, but CEO moved LIVE MFE_EXIT_GIVEBACK_PCT to 0.50 on 2026-11-25 ('make MFE 50%') AFTER this entry was written (11-08), and WIN_CAPTURE_SHADOW_GIVEBACK was moved 0.20->0.30 on 11-25 to 'shadow the OLD live value'. So what-if 0.30 is no longer an improvement proposal, it is the OLD live vs NEW live. Baseline capture must be re-derived from live 0.50 at the 12-19 read or the limb is void. ALSO: only 8 [WIN-CAPTURE-SHADOW] would-capture lines exist all-time (7 pipeline + 1 watchdog) since the 11-18 BUILD, because MFE_EXIT_SIGNALS=('jup_yolo',) is the whole scope — win_capture_shadow.json still has NO producer; a read can grep pipeline.log directly, do NOT build a JSON join for 8 lines.",
-      "due": "2026-12-25T00:00:00Z",
+      "due": "2027-01-01T00:00:00Z",
       "audit_trail": [
         {
           "at": "2026-12-18T08:45:55Z",
           "by": "brain_auditor #397",
           "extend": "n=34 distinct would-capture=YES trade_ids vs bar 40 (rotation-safe grep: pipeline.log + archive/*.gz). Pace 10->34 over 23d = 1.04/day, ETA n=40 ~12-24 -> deadline 12-19 -> 12-25. Binding limb remains n; collector healthy (34/34 YES)."
+        },
+        {
+          "at": "2026-12-25T00:49:17+00:00",
+          "by": "brain_auditor #429",
+          "note": "12-25 read: n32/40 binding, capture limb flagged circular, EXTEND to 2027-01-01"
         }
-      ]
+      ],
+      "disposition_at": "2026-12-25T00:49:17+00:00",
+      "disposition_by": "brain_auditor #429"
     },
     {
       "id": "hml-vol-atr-mult-shadow",
@@ -2592,7 +2599,7 @@
       "proposal_type": "(a) param-widen counterfactual on a validated cohort (MFE_EXIT_GIVEBACK_PCT 0.30->0.20, per-signal)",
       "status": "open",
       "created_at": "2026-11-22T00:45:00Z",
-      "deadline": "2026-12-25T00:00:00Z",
+      "deadline": "2027-01-01T00:00:00Z",
       "owner": "brain_auditor #287 AMPLIFY (weekly emit)",
       "evidence": "30d PG capture ratio on WINNERS (exit_move/peak_mfe, mfe>=0.30), n>=10 signals: pump-chain- 0.519 (n=13) | pump-chain+ 0.525 (n=16) | volume-buildup- 0.538 (n=37) | atr-trend- 0.558 (n=30) | bb-squeeze+ 0.559 (n=36) | warrior-sr-confirm+ 0.564 (n=10) | r2v2-long3 0.593 (n=10) | btc-pump-rider+ 0.587 (n=9) | jup_yolo_mirrored 0.626 (n=112) | ai-trader-pending 0.810 (n=18, non-PM-trail exits). Book baseline stated 0.567; bar 0.70. The global 0.30->0.20 giveback read (win-side-capture-shadow, due 11-25) is the MECHANISM proof; this entry adds the TARGETING so a global flip is not applied uniformly to signals already at 0.63-0.81.",
       "threshold": "BLOCKED until win-side-capture-shadow reaches its 11-25 read bar (n>=40 distinct trade_ids AND pace >= +$0.10/day AND fk<20%). Then SHIP only if ALL: (i) per-signal 1m giveback walk on that signal's own armed winners gives net >= +$0.50/30d pnl_usdt UNITS GUARD (#193); (ii) fk <=20% of that signal's 30d winners; (iii) 7d/14d/30d same-sign; (iv) does NOT touch PM_TRAIL_DISTANCE_PCT (CEO_PROTECTED). Priority order by (0.70-capture)*n*avg_fav: volume-buildup- first (largest n in the bottom quartile), then atr-trend-, then bb-squeeze+.",
@@ -2602,16 +2609,23 @@
       "requires": "review-queue sign-off before enforce (standing bar)",
       "not_a_duplicate_of": "win-side-capture-shadow (GLOBAL giveback read, mechanism proof), amplify-ugb-bypass-armgap (done), amplify-structure-flip-early-exit (different exit lever)",
       "created_by": "brain_auditor #287",
-      "disposition": "11-25 READ BAR FAILED (audit #298): win-side-capture-shadow distinct would-capture=YES trade_ids = n=10 (16989,16994,16999,17007,17013,17018,17039,17053,17060,17093) vs bar n>=40. Pace 10/6.4d = 1.56/day → ETA n=40 ≈ 25.6d ≈ 2026-12-21, PAST win-side deadline 12-01. Per threshold 'BLOCKED until win-side reaches 11-25 bar': NO SHIP, extend deadline to 2026-12-01 to align with win-side-capture-shadow, then re-read. 9/10 joined rows are wins (pnl_usdt +0.00..+0.20) — collector healthy, sample simply thin (armed-winner giveback touches are rare). Units: joined on trade_id, pnl_usdt only (#193). Default NO CHANGE stands. Priority order (volume-buildup- → atr-trend- → bb-squeeze+) unchanged. | 12-01 RE-READ (brain_auditor #325): win-side bar still FAIL (n=16/40) => BLOCKED limb unmet, NO SHIP; deadline aligned to win-side EXTEND 12-19. Default NO CHANGE stands.",
-      "updated": "2026-12-01T00:45:00Z",
-      "due": "2026-12-25T00:00:00Z",
+      "disposition": "12-25 RE-READ (brain_auditor #429): BLOCKED limb unchanged — win-side-capture-shadow current-pair n=32<40 (and capture limb FAIL) => cannot fire. NO SHIP, deadline aligned to win-side EXTEND 2027-01-01. Default NO CHANGE stands. Priority order (volume-buildup- -> atr-trend- -> bb-squeeze+) unchanged — NOTE volume-buildup- HIGH SHORT cell traffic is now n=1/30d (dead), so by the 12-25 read the leaderboard priority queue may need re-ranking on live traffic when the mechanism bar clears. Per-signal delta decomposition of the current-pair shadow (NEW evidence #429): jup_yolo_mirrored carries +0.378 of the +0.456 total (n=22, fk 1/22) — complements this entry's capture-ranking targeting; does not unblock it.",
+      "updated": "2026-12-25T00:49:17+00:00",
+      "due": "2027-01-01T00:00:00Z",
       "audit_trail": [
         {
           "at": "2026-12-18T08:45:55Z",
           "by": "brain_auditor #397",
           "extend": "BLOCKED limb unchanged (win-side-capture n=34<40) -> extends with it to 12-25. Per-signal walk NOT run (cannot fire before mechanism bar)."
+        },
+        {
+          "at": "2026-12-25T00:49:17+00:00",
+          "by": "brain_auditor #429",
+          "note": "BLOCKED limb unmet (win-side n32/40), aligned EXTEND 2027-01-01"
         }
-      ]
+      ],
+      "disposition_at": "2026-12-25T00:49:17+00:00",
+      "disposition_by": "brain_auditor #429"
     },
     {
       "id": "prearm-enforce-day7-read",
@@ -4983,7 +4997,7 @@
       "id": "amplify-bbsqueeze-high-long-clonehunt",
       "kind": "amplify",
       "proposal_type": "(c) clone-hunt — mine gate_shadow/compaction-blocked setups against the bb-squeeze+|HIGH|LONG winner profile; NOT a notional-mult change, NOT time-based",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-12-18T12:54:56Z",
       "created_by": "brain_auditor #398",
       "deadline": "2026-12-25T00:00:00Z",
@@ -5000,15 +5014,36 @@
       "threshold": "SHIP a clone-hunt finding only if: (i) >=20 gate_shadow/compaction-blocked bb-squeeze+ HIGH LONG setups found in 30d; (ii) counterfactual walk (candle path) of those blocked setups nets > +$0.50/30d on pnl_usdt basis; (iii) fk <=20% of the 30d cell's winners; (iv) 7d/14d/30d same-sign on the walked cohort. Else CLOSE NO-SHIP. Any subsequent NOTIONAL change additionally requires n>=20 AND net>=+$0.25 (the parent watch's bar).",
       "measurement": "grep -a 'blocked@approval' / gate_shadow for bb-squeeze; walk via analysis/long_maker_fill_walk.py pattern on the HIGH-LONG cohort",
       "not_a_duplicate_of": "amplify-bbsqueeze-high-long-cell-watch CLOSED 2026-12-16 NO-SHIP (that entry tested the NOTIONAL-VALIDATE axis, bar n>=20 AND net>=+0.25; this entry asks the DIFFERENT question — were good setups BLOCKED). Parent monitor monitor-bbsqueeze-long-after-reband CLOSED healed this run #397. Formal weekly amplify-why-not-2026-12-18 (due 12-21) re-ranks the same cells — it must consume or supersede this entry, not duplicate it.",
-      "risk": "low — zero behavior while no constant is touched; WINNER_CELL_SIZE_MULT stays 1.0"
+      "risk": "low — zero behavior while no constant is touched; WINNER_CELL_SIZE_MULT stays 1.0",
+      "disposition": "CLOSE NO-SHIP at 12-25 deadline (brain_auditor #429). Bars on gate_shadow token-day-dedup cohort (bb-squeeze+ LONG blocked, would_pnl decided, 30d): (i) n=42 >=20 PASS (all-vol superset — gate_shadow has NO vol-regime column so HIGH subset not isolable; superset used, labeled); (ii) 30d walk net +0.53 > +0.50 PASS (would_pnl verified = pnl_usdt units, spot-joined 8/8 exact match vs PG); (iii) fk 15/42=35.7% >20% FAIL; (iv) same-sign FAIL — 7d -0.56 / 14d -0.40 vs 30d +0.53, split-half +1.05 -> -0.52 sign-flip. Two limbs FAIL -> default 'if no blocked cohort clears the bars by deadline, close' fires. No constants touched (WINNER_CELL_SIZE_MULT stays 1.0). Re-open only on: 7d+14d both positive AND fk<20% on a fresh read.",
+      "updated": "2026-12-25T00:49:17+00:00",
+      "disposition_at": "2026-12-25T00:49:17+00:00",
+      "disposition_by": "brain_auditor #429",
+      "audit_trail": [
+        {
+          "at": "2026-12-25T00:49:17+00:00",
+          "by": "brain_auditor #429",
+          "note": "CLOSE NO-SHIP: fk 35.7% FAIL + same-sign FAIL (7d/14d negative, half-flip)"
+        }
+      ]
     },
     {
       "id": "phantom-allow-trail-lock-postship",
       "kind": "eval",
-      "status": "open",
+      "status": "done",
       "deadline": "2026-12-25T00:00:00Z",
       "created_by": "brain_auditor #399",
-      "disposition": "POST-SHIP READ for PHANTOM-WRITE trail-lock carve-out (position_manager._phantom_trail_lock_ok, live 2026-12-18 #399). Bars: (i) n>=3 [PHANTOM-ALLOW] lines with full trade outcomes by deadline (else EXTEND, sample is rare: dead-band ~4T/14d); (ii) NO allow-write trade exits at a loss WORSE than its stale-stop counterfactual (replay 1m from peak); (iii) armed trades with allows show exit unchanged (PM-trail race inertness). Default if any bar fails: REVERT (drop _is_trail_lock branch, one hunk). Evidence base: GOAT #17471 37 blocked writes -> -0.27% actual vs -0.04% trail (peak 1.163%); CFX #17445 -0.29 same class; 14d band losers 2T -0.32; fresh-entry phantom class (peak<0.40) still blocked by construction."
+      "disposition": "POST-SHIP READ PASS — KEEP carve-out (brain_auditor #429). Bars: (i) n=5 distinct allow trade_ids >=3 PASS (17480 AVAX, 17527 SEI, 17550 ATOM, 17555 BTC, 17562 ETH — rotation-safe grep pipeline.log+archive, 20 dedup lines); (ii) zero allow-write losses at all (pnl_usdt +0.12/+0.04/0.00/+0.23/+0.06, none <0) -> PASS trivially, no stale-stop counterfactual replay needed (nothing to beat); (iii) all 5 exited profit-monster-trail with mfe 1.07-3.00 (armed) = normal armed trail path unchanged, PM-trail race inert -> PASS. Verdict: KEEP _phantom_trail_lock_ok branch, no revert. Monitor note: ATOM 17550 flat 0.00 and allow-writes fire repeatedly on the same trade (ETH 17562 x12 lines) — log-volume only, no behavior issue.",
+      "updated": "2026-12-25T00:49:17+00:00",
+      "disposition_at": "2026-12-25T00:49:17+00:00",
+      "disposition_by": "brain_auditor #429",
+      "audit_trail": [
+        {
+          "at": "2026-12-25T00:49:17+00:00",
+          "by": "brain_auditor #429",
+          "note": "ALL 3 BARS PASS (n=5, zero losses, armed exits unchanged) -> KEEP, closed"
+        }
+      ]
     },
     {
       "id": "amplify-grind-breakout-short-midband-walk",
@@ -5240,6 +5275,6 @@
       "evidence": "Mechanisms: SOL -> LONG_BLACKLIST entry (SHORT already present; SOL is BROAD_MARKET_TOKENS so price feed survives SKIP — HYPE lesson applied, verified not in SKIP_TOKENS). jup_yolo_mirrored -> SIGNAL_SOURCE_BLACKLIST entry (solo+combos blocked via validate_source, r2v2 precedent; mirror service keeps running, signals die at hotset gate). Both one-line reverts. Open jup trade left to the exit engine. NOT in CEO_PROTECTED."
     }
   ],
-  "updated_at": "2026-12-21T20:50:00Z",
-  "updated_by": "brain_auditor #416"
+  "updated_at": "2026-12-25T00:49:17+00:00",
+  "updated_by": "brain_auditor #429"
 }

@@ -3051,3 +3051,9 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 13T +0.23 53.8% | 7d 96T -1.52 46.9%
 ### Findings: Proactive Q10 — signal_regime_memory.json STALE 74d (mtime 2026-10-11, bar >7d); disk hit 85% WARN 17:22Z; equity floor breach still AWAITING T (since 12-21).
 ### Recommendation: Refresh signal_regime_memory.json from DB next deep run; escalate equity-floor decision to T — no other action.
+
+## CEO Status — 20261224T224640Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 16T +0.29 56.3% | 7d 97T -1.22 49.5%
+### Findings: Rotating Q (24%14=10) — regime memory STALE: data/signal_regime_memory.json updated 2026-10-11 (74d old, bar is 7d), last_updated=None per signal; CURRENT.md's 2-open at 20:15Z now 0 in DB (closed since, not a discrepancy). Equity floor breach still AWAITING T since 12-21 (unchanged, escalated elsewhere).
+### Recommendation: Re-run scripts/regime_memory.py from DB to refresh signal_regime_memory.json (read-only run deferred to weekly deep run).
