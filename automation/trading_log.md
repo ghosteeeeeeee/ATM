@@ -57211,3 +57211,37 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL flag already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2026-12-25 17:50 UTC] Hourly Analysis
+
+**Trades:** 0 closed (0 wins, 0 losses), 0 open
+**PnL NET:** hour $0.00 · 24h 25T NET -$0.25 (gross -$0.07, fees $0.18, payoff 0.70, WR: 40.0%); 7d 104T NET -$2.42; 14d 200T NET -$4.89
+
+**Changes:** none
+
+**No Change Needed:**
+- no storm (window-min -0.15% / at-run -0.06%)
+- Entry quality: winners 24h avg MAE 0.168% max 0.486% < 0.5% OK; losers avg 0.602%
+- atr_sl_hit 4/25 = 16.0% < 40% → tpsl deployed; profit-monster-trail 16T net +0.35 dominant winner
+- Signal quality 24h (net): continuation+ 4T 75% +0.08; jup_yolo_mirrored 3T 66.7% +0.01; bb-squeeze+ 1T 0% 0.00; ai-trader-auto 1T 0% -0.03; grind-breakout-v2+ 1T 0% -0.07; btc-pump-rider+ 5T 20% -0.07; atr-trend+ 9T 33.3% -0.20
+- Signal inversion: 0 mismatches (24h)
+- 0%-WR n>=3 (1h): EMPTY (0 closes); guardian_orphan 1 in 24h (bookkeeping, excluded)
+- Boost: NO CANDIDATE (continuation+ 4T / jup_yolo 3T n<5; atr-trend+ 9T 33.3% fails WR bar)
+- Boost-revert: NO REVERT — atr-trend+ limb-3 FAILED (control fell): post-boost strict (open>=12-20 08:55) 16T 37.5% net -0.42 both numeric limbs, control other-LONG same window 50T 44.0% -1.61 vs 7d-pre 69T 53.6% -1.02 also fell → tape, report not revert; rider post-pin strict (open>=12-17 13:55) 29T 55.2% net -0.51 WR limb 55.2>55 → KEEP 1.5; 12-06 PHANTOM skipped; live weights verified rider 1.5, atr-trend+ 1.4, atr-trend- 1.3, bb-squeeze+ 0.6, pump-chain+ 1.2, continuation+ 1.3, jup_yolo_mirrored 1.18, ai-trader-auto 1.0, continuum-trend+ 1.3, warrior-sr-confirm+ 0.6, grind-breakout-v2+ 1.0
+- Arm rate: unarmed 8/25 = 32.0% < 70% (CHOP FLAG cleared 49th hr) — unarmed WR 12.5% net -0.57 vs armed 17T 52.9% +0.32; report-only, no new gate
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ 67.6%/105/+3.93; bb-squeeze+ 79.4%/34/+0.86; atr-trend+ 63.5%/52/+1.61; atr-trend- 66.7%/27/+1.10
+- Trade frequency: 0 close/hr < 20 → not overtrading
+- Hour-nets: 16:50 $0.00, 17:50 $0.00 — negative streak (12-15h, -$0.44) broken; regime 48h NOT NEUTRAL (HIGH 13T 53.8% +0.04 / NORMAL 25T 40.0% -0.43) → no size action (already 0.25x)
+- Direction mix 7d (report-only): LONG 84 : SHORT 20 = 4.2:1 — LONG net -1.67, SHORT net -0.74
+- PG-NETTED: 0 lines in pipeline.log → no new signatures, silent
+- Kill policy: pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+
+**Open Questions:**
+- 24h NET -$0.25, WR 40.0%, payoff 0.70 — net-negative 24h; 7 zeroed closes still deflating WR
+- pnl_usdt numeric(15,2) precision still zeroing 24h closes — schema fix on kanban, report-only
+- atr-trend+ both numeric limbs failing, control soft = tape → stays boosted at 1.4; re-check next hour
+- rider post-pin net -0.51 (WR limb 55.2 barely keeps) — watch, one more loser flips WR limb
+- size-reduce **0.25x** (file truth)
+- equity < $10 floor — CRITICAL flag already on kanban (report-only)
+
+BY: auto_1hr
