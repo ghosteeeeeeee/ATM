@@ -310,14 +310,15 @@
       ],
       "symptom": "NOT LONG orphan trade \u2014 HL order sent, DB write killed by 30s timeout. Same pattern as W LONG incident.",
       "root_cause": "Two subprocess.run calls in decider_run.py: line 574 (delayed entries) and line 1491 (main trade path). Only line 574 was fixed initially. Line 1491 still had timeout=30.",
-      "fix": "Changed both subprocess.run calls to timeout=60.",
-      "verified_by": "Bug hunter audit: confirmed both timeouts fixed, no other subprocess timeout=30 in trade execution paths.",
+      "fix": "Changed both subprocess.run calls to timeout=60 (2026-08-16) \u2014 INSUFFICIENT: ADA 2026-12-25 00:05 proved SIGKILL after HL fill but before trades INSERT still orphans (result-4 RCA). REAL FIX 2026-12-25 commit 9f4ee81d: execute_trade TimeoutExpired handler closes row-less HL position at kill time (helper _is_orphan_position; fail-safe never closes on unknown; guardian race safe via status='open' dup row + sibling gate). REMAINING GAP: process_delayed_entries site (decider_run.py:1264) still uncovered \u2014 see BUG-142.",
+      "verified_by": "Bug hunter audit 2026-08-16 (timeouts); subagent review + bug_hunter verification 2026-12-25 (handler order AST-checked, predicate unit-tested, contract preserved, guardian 3-layer race safe, import smoke OK)",
       "date_found": "2026-08-16",
-      "date_fixed": "2026-08-16",
+      "date_fixed": "2026-12-25",
       "found_by": "agent",
-      "git_commit": "75ab631",
+      "git_commit": "9f4ee81d",
       "related_bugs": [
-        "BUG-017"
+        "BUG-017",
+        "BUG-142"
       ]
     },
     {
@@ -2514,6 +2515,26 @@
       "found_by": "bug_hunter (turtle fix verification)",
       "git_commit": null,
       "related_bugs": []
+    },
+    {
+      "id": "BUG-142",
+      "title": "process_delayed_entries brain.py timeout has no orphan recovery (same class as BUG-017 main site)",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "files": [
+        "scripts/decider_run.py"
+      ],
+      "symptom": "decider_run.py:1264 runs brain.py trade add with timeout=60; TimeoutExpired swallowed by generic except at :1281 (log DELAYED ERROR + still_pending retry). If HL fill landed before SIGKILL, row-less position orphaned AND retry may re-add size to the same netted position. Identical money class to ADA 2026-12-25 orphan fixed at main site (9f4ee81d).",
+      "root_cause": "Second brain.py subprocess site never got the TimeoutExpired recovery the main execute_trade path got 2026-12-25. Path is currently DORMANT (0 delayed exec in pipeline.log lifetime) so exposure is theoretical until it revives.",
+      "fix": "Extract main-site recovery into shared helper and wire delayed path with retry-semantics: on orphan-closed do NOT retry (position was closed clean); on no-orphan keep current retry. Do not copy-paste \u2014 retry interaction differs from main site.",
+      "verified_by": "",
+      "date_found": "2026-12-25",
+      "date_fixed": null,
+      "found_by": "bug_hunter (daily_orchestrator verification of 9f4ee81d)",
+      "git_commit": null,
+      "related_bugs": [
+        "BUG-017"
+      ]
     }
   ],
   "schema": {

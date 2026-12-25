@@ -3082,3 +3082,17 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 27T +0.23 44.4% | 7d 110T -1.07 48.2%
 ### Findings: Equity floor breach still AWAITING T (since 12-21); 1 open = RENDER LONG #17580 bracketed; errors = margin/insufficient + FARTCOIN hotset floor refusals only. Rotating Q (new signals this week): AMPLIFY 0 NEW, Flip-KPI at 0 — AT RISK, formal weekly 12-28 must land ≥1 or state why.
 ### Recommendation: T to decide equity-floor keep/pause/kill-switch; bb-squeeze early-kill option already flagged (condition (a) met) — no action this run.
+
+## CEO Status — 20261225T184642Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 23T -0.01 43.5% | 7d 104T -1.46 45.2%
+### Findings: clean — near-breakeven 24h, no new error classes (alerts are knife-floor/continuum-override noise); EQUITY FLOOR BREACH still AWAITING T since 12-21 (size-reduce inert).
+### Recommendation: T to decide keep/pause/kill-switch on the equity floor (standing, escalated 12-21); 12-26 ×5 dispositions due tomorrow.
+
+Proactive Q (25 mod 14 = row 11: new signals this week): 0 AMPLIFY new this week — Friday light screen, formal weekly Mon 12-28 owns it (kanban #432).
+
+## CEO Status — 20261225T224643Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 19T -0.09 36.8% | 7d 101T -1.39 45.5%
+### Findings: clean-ish — near-flat PnL, alerts = routine continuum-override/knife-floor noise + one freq-deviation warn (ai-trader-auto 0.000/h); EQUITY FLOOR BREACH still AWAITING T since 12-21 (size-reduce inert). Rotating Q (regime-specialists, 14d n≥5): NO specialist rescues — bleeds are cross-regime (bb-squeeze+ NORMAL/HIGH both -, jup both -, rider NORMAL -0.62/EXTREME -0.10) → regime filter won't fix them; kill-bbsqueeze eval stays 12-28.
+### Recommendation: T to decide equity-floor keep/pause/kill-switch (standing, escalated 12-21); 12-26 ×5 dispositions due tomorrow.

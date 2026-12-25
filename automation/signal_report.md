@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-25 12:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-25 18:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,454 | **WR:** 52.0% | **PnL:** -149.05%
+- **Total trades (all time):** 4,457 | **WR:** 51.9% | **PnL:** -151.79%
 - **Date range:** 2026-07-29 → 2026-12-25
 
 ---
@@ -11,8 +11,7 @@
 
 | Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
 |--------|-----|------|-------|--------|-------|--------|---------|--------|
-| atr-trend+ | LONG | 3 | 66.7% | +1.39 | 9 | 88.9% | +3.16 | ❓ |
-| btc-pump-rider+ | LONG | 3 | 66.7% | +1.00 | 5 | 60.0% | +0.38 | ❓ |
+| atr-trend+ | LONG | 2 | 0.0% | -1.97 | 8 | 62.5% | +0.28 | ❓ |
 
 ---
 
@@ -24,9 +23,7 @@ None found.
 
 ## MARGINAL (30-50% WR)
 
-| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
-|--------|-----|-------|--------|---------|--------|------|
-| bb-squeeze+ | LONG | 4 | 50.0% | -0.09 | ENABLED | Needs more data |
+None found.
 
 ---
 
@@ -44,8 +41,7 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] bb-squeeze+ LONG** — WR=50.0%, PnL=-0.09% over 4 trades. Monitor next cycle.
-2. **[KEEP] 2 winning combos** — atr-trend+, btc-pump-rider+. LONG side dominant.
+1. **[KEEP] 1 winning combos** — atr-trend+. LONG side dominant.
 
 ---
 
@@ -57,6 +53,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-25 | 705ae7a | signals: exec-time gap-floor gate shadow mode (MoE panel #3)... |
 | 2026-12-23 | b6b6b43 | Daily trading system update (2026-12-23) |
 | 2026-12-22 | 0ac8698 | scripts: Turtle SHORT twin (CEO 'make sure the short version... |
 | 2026-12-22 | bfe974e | scripts: SOL+jup PAIR-ONLY block (T correction) — SOL out of... |
@@ -66,6 +63,5 @@ None found. Top performers are already enabled.
 | 2026-12-21 | 4e60a66 | shadow: WIN-CAPTURE gets its own signal scope (WIN_CAPTURE_S... |
 | 2026-12-21 | 8e7dcb4 | Daily: equity-floor CRITICAL escalation to CEO + runtime swe... |
 | 2026-12-21 | 96934dc | signals: confirmation-deferral SHADOW producer (registry sha... |
-| 2026-12-21 | 067a257 | trendline: CORRECTION to 6a6409fa — that commit's message cl... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

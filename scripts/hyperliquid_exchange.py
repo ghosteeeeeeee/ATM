@@ -770,6 +770,7 @@ def close_position(name, slippage=0.02, direction=None,
     """
 
     # the sibling gate (the choke point — see the docstring)
+    _sc = _scu = None
     try:
         from psycopg2 import connect as _pgc
         _sc = _pgc(host='/var/run/postgresql', database='brain', user='postgres')
@@ -788,12 +789,20 @@ def close_position(name, slippage=0.02, direction=None,
             _p.append(exclude_signal)
         _scu.execute(_q, tuple(_p))
         _siblings = _scu.fetchone()[0]
-        _scu.close(); _sc.close()
     except Exception as _se:
         # fail-open to the old behavior: the single-row case is the norm and
         # a rare DB error must not strand the exchange position
         print(f"[HYPE] sibling check failed ({_se}) — closing as before")
         _siblings = 0
+    finally:
+        # always release — the except path used to leak the conn/cursor
+        # (long-lived callers: hl-sync-guardian loop, position_manager)
+        for _c in (_scu, _sc):
+            try:
+                if _c is not None:
+                    _c.close()
+            except Exception:
+                pass
     if _siblings > 0:
         print(f"[HYPE] DEFERRED close {direction or '?'} {name}: {_siblings} sibling row(s) still open — the merged position stays (the last-out closes it)")
         return {"success": False, "deferred": True,
