@@ -225,13 +225,27 @@ def _get_pos_candle_count(token: str, candles: int = 3) -> int:
 
 def _persist_sl(trade_id: int, new_sl: float) -> None:
     """Persist trailing SL to brain DB."""
+    # phase-1 could widen the SL over an ATR-based persist, racing the position manager.
     conn = None
     try:
         import psycopg2
         from _secrets import BRAIN_DB_DICT
         conn = psycopg2.connect(**BRAIN_DB_DICT)
         cur = conn.cursor()
-        cur.execute("UPDATE trades SET stop_loss = %s WHERE id = %s", (new_sl, trade_id))
+        cur.execute("SELECT direction, stop_loss FROM trades WHERE id=%s AND status='open'", (trade_id,))
+        row = cur.fetchone()
+        if not row:
+            log(f"[RIDE-IT] persist skipped: no open trade id={trade_id}", 'INFO')
+            return
+        direction, cur_sl = row
+        if cur_sl is not None:
+            if direction == 'LONG' and new_sl > cur_sl:
+                log("[RIDE-IT] persist skipped: would widen SL", 'WARN')
+                return
+            if direction == 'SHORT' and new_sl < cur_sl:
+                log("[RIDE-IT] persist skipped: would widen SL", 'WARN')
+                return
+        cur.execute("UPDATE trades SET stop_loss = %s WHERE id = %s AND status = 'open'", (new_sl, trade_id))
         conn.commit()
     except Exception as e:
         log(f"[RIDE-IT] Persist SL error: {e}", 'WARN')
