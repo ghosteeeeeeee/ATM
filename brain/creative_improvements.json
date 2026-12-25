@@ -15380,5 +15380,14 @@
     "category": "arm/stall stack",
     "status": "monitor",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-25T12:45:00+00:00",
+    "idea": "rider TAT shadow ATTEMPTED then REVERTED same run (#432) — caught #431 morning NO-SHIP (n 11<15 starved, 60m fk-heavy: 12/16 armed winners not armed at 60m); lesson: prior-art greps must include ceo_kanban.md",
+    "rationale": "steer-002: rider armed 30T +1.28 vs unarmed 19T -1.72 (14d, mfe basis); 30d unarmed 43T -3.27 with catchable 45-150m stall cohort 10T -0.82; TAT shadow A/B prior: trail_arm_timeout 52.7% WR avg -0.13 vs hard_max 0% -0.95",
+    "expected_impact": "None — #431 screen stands; re-screen only with new data (n>=15 fires)",
+    "category": "exit engine / stall stack",
+    "status": "REVERTED (re-proposed rejected work)",
+    "risk": "none (reverted, 0 side effects)"
   }
 ]

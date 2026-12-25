@@ -6861,5 +6861,16 @@
     "after": "pre-registered read entry with independent-verification + materiality bars, default KEEP SHADOW",
     "rationale": "governance gap closed; no unadjudicated arm/stall lever left unnamed; 0 constants touched",
     "impact": "zero trade behavior; formal weekly 12-28 gets an independent verify task"
+  },
+  {
+    "timestamp": "2026-12-25T12:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #432 ATTEMPT+REVERT: rider TAT shadow (BTC_PUMP_RIDER_TRAIL_ARM_TIMEOUT_SHADOW/MIN=60) written then REVERTED same run — caught #431 kanban NO-SHIP (08:53Z: n 11<15 starved + 60m variant fk-heavy, 12/16 armed winners not yet armed at 60m). Zero pipeline side effects (0 [SHADOW] rider lines, no rider stall open in the ~10min window). Prior-art net missed ceo_kanban.md — grepped changes_log/dispositions/session_brain only.",
+    "type": "kill",
+    "file": "hermes_constants.py + position_manager.py",
+    "before": "jup/vb TAT shadow only — rider had no TAT branch (30d mfe-basis unarmed 43T -$3.27)",
+    "after": "REVERTED (git checkout both files) — constants back to jup/vb-only TAT shadow",
+    "rationale": "Anti-pattern caught: re-proposing same-morning NO-SHIP with weaker proxy (avg-hold) vs #431 per-trade snapshot analysis. Revert = honoring pre-registered screen.",
+    "impact": "None — no behavior ever changed in production (0 rider TAT log lines); #431 NO-SHIP stands"
   }
 ]

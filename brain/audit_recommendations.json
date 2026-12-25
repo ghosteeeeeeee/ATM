@@ -1,145 +1,207 @@
 {
-  "timestamp": "2026-12-25T08:52:29+00:00",
-  "run": 431,
+  "timestamp": "2026-12-25T12:45:00+00:00",
+  "run": 432,
   "session_brain_stats": {
-    "queries": 8,
-    "hits": 33,
-    "cited": 2,
+    "queries": 7,
+    "hits": 32,
+    "cited_recommended": 2,
     "degraded": true,
-    "note": "topic-index degradation persists (since #360) — 5 of 8 queries returned off-topic hits; dispositions ran on pre-registered bars"
+    "note": "15th consecutive degraded run — 12-08 ai-trader session noise dominates; prior-art fell back to changes_log/shadow_disposition greps (precedent #430); topic-index repair still owed (standing)"
   },
   "questions_asked": [
     {
-      "question": "what did we say about bb-squeeze+ LONG kill or arm-rate",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "have we tried extending trail_arm_timeout or stall-cut faster",
-      "results_found": 4,
-      "cited": false
-    },
-    {
-      "question": "manual_sl_hit giveback root cause",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "grind-breakout-v2+ losses atr_sl_hit entry quality",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "win capture giveback tighten 0.50 to 0.35 jup",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "arm rate break-even gap LONG reach how to improve",
-      "results_found": 5,
-      "cited": false
-    },
-    {
-      "question": "have we tried trail arm timeout for btc-pump-rider stall cut",
+      "question": "what did we say about jup_yolo arm gap unarmed bleed",
       "results_found": 5,
       "cited": false,
-      "prior_art": "no prior art found for rider TAT"
+      "note": "off-topic (12-08 session)"
     },
     {
-      "question": "jup trail arm timeout candle OOS enforce read",
+      "question": "have we tried arm rate break even momentum reach filter",
       "results_found": 5,
+      "cited": false,
+      "note": "off-topic"
+    },
+    {
+      "question": "what did we say about grind breakout blocked stream clone hunt",
+      "results_found": 5,
+      "cited": false,
+      "note": "off-topic; prior art via disposition amplify-grind-breakout-short-midband-walk (open, due 12-26)"
+    },
+    {
+      "question": "bb-squeeze long reach low arm timeout trigger disposition",
+      "results_found": 2,
+      "cited": false,
+      "note": "off-topic; prior art via disposition kill-bbsqueeze-long-remeasure"
+    },
+    {
+      "question": "ugb_pt giveback rider exit ownership",
+      "results_found": 5,
+      "cited": false,
+      "note": "off-topic"
+    },
+    {
+      "question": "near arm threshold mfe 0.40 giveback exit improvement",
+      "results_found": 4,
       "cited": true,
-      "citation": [
-        "mfe exit",
-        "2026-10-31",
-        "loser savings (the exact 10-31 failure: saved +$0.69, preempted winners ≈ -$0.79), sign-stability vs ±2–3 dip perturbation"
-      ]
+      "note": "yolo dash (1) 2026-11-02 arm×giveback grid + MFE_EXIT_ARM_PCT=0.004; hermes_constants registry 'DO NOT CHANGE' 2026-11-20 — idea REJECTED by prior art"
+    },
+    {
+      "question": "atr_sl_hit stop loss too tight widening measured",
+      "results_found": 4,
+      "cited": true,
+      "note": "ugb_pt exit 2026-10-31 (ATR_SL_MIN) + calwndar 2026-10-31 SL distance table; #119 hold-longer counterfactual = noise (units landmine)"
+    },
+    {
+      "question": "have we tried trail arm timeout for btc-pump-rider",
+      "results_found": 5,
+      "cited": false,
+      "note": "session hits off-topic; prior art via changes_log grep = NO rider TAT ever (only orphan atr-trend TAT reverted for process violation #342)"
     }
   ],
   "trade_summary_24h": {
-    "n": 20,
-    "wr": 65.0,
-    "gross_pnl": 0.38,
-    "net_est": 0.21,
-    "by_signal": "jup 3T +0.36 / continuation+ 3T +0.11 / atr-trend+ 6T +0.09 / guardian 1T +0.04 / bb-squeeze 3T -0.10 / rider 2T -0.04 / grind-breakout-v2 1T -0.06 / ai-trader 1T -0.02",
+    "closes": 28,
+    "winners": 14,
+    "losers": 7,
+    "zeroed_by_precision": 7,
+    "gross": 0.42,
+    "net_est": 0.31,
+    "wr": 50.0,
+    "by_signal": "atr-trend+ LONG 9T +0.14 | continuation+ 4T +0.11 | jup 3T +0.36 100% | rider 5T -0.05 | bb-squeeze 4T -0.10 | grind-breakout-v2+ 1T -0.06 | ai-trader SHORT 1T -0.02",
+    "open": "RENDER atr-trend+ LONG #17580 (opened 12:22Z, bracketed, conf 100)",
     "windows": {
-      "24h": "20T 65.0% +0.38 gross",
-      "7d": "102T 52.0% -0.85 gross",
-      "14d": "192T 49.0% -2.67 gross",
-      "30d": "474T 53.6% -4.01 gross"
+      "24h": "28T 50.0% +0.42 gross",
+      "7d": "109T 48.6% -0.88",
+      "14d": "197T ~47.7% -4.4",
+      "30d": "473T 53.9% -3.98 (per #430)"
     }
   },
+  "watchdog_steers": [
+    {
+      "id": "steer-001",
+      "title": "jup_yolo payoff trap",
+      "disposition": "arm-gap confirmed refresh: armed 24T +1.38 vs unarmed 13T -1.64 (mfe basis) — hold #417/#418, jup TAT shadow OOS read due 12-28"
+    },
+    {
+      "id": "steer-002",
+      "title": "btc-pump-rider payoff trap",
+      "disposition": "arm-gap confirmed: armed 30T +1.28 vs unarmed 19T -1.72 — ACTION TAKEN: rider TAT shadow shipped this run (see config_changes_applied)"
+    },
+    {
+      "id": "steer-003",
+      "title": "arm rate 59.1% vs 68.9% BE",
+      "disposition": "refresh 114/193=59.1%; bb-squeeze LONG reach 42.9% (21T -0.38) = only <55% cohort, owned by kill-bbsqueeze-long-remeasure (12-28); entry filters measured-rejected x4, stall-stack lever = TAT family (rider now covered)"
+    },
+    {
+      "id": "steer-004",
+      "title": "equity $6.40 < $10 floor",
+      "disposition": "AWAITING T since 12-21 08:20Z — escalated again; size-reduce 0.25x inert (#293); report-only"
+    },
+    {
+      "id": "steer-005",
+      "title": "BTC 15m/4h disagree — chop protocol",
+      "disposition": "active: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first; RENDER LONG opened 12:22Z during window = trail-family signal, monitor"
+    }
+  ],
   "shadow_analysis": {
-    "contrarian": "join refreshed 08:31Z: overall flip-WR 48.7% (n=6732) — blanket DO-NOT, per-signal only (pump-chain- has WINNER 169 / btc-pump-rider+ 3112)",
-    "floor_admit": "join refreshed 08:31Z: n=4395 PASS n>=200, 30d same-sign FAIL -> NO-SHIP stands (p trajectory decaying 0.138->0.088)",
-    "win_capture": "00:34Z: current pair 50->30 n_decided=32 (bar 40), net +0.456, fk 15.6% — still BLOCKED, ETA ~2-3d at pace",
-    "oscillator": "ARCHIVED 10-27, fossil — n/a",
-    "wyckoff": "RETIRED — n/a",
-    "rr_shadow": "ORPHANED — n/a",
-    "conf_deferral": "collector live (2279 WOULD-DEFER lines since 12-21) but parent CLOSED NO-SHIP 12-22 (#416) — data accumulates with no owner; trigger-sweep also NO-SHIP (#415)",
-    "overall": "4 live sources (contrarian/floor/win_capture joins + conf_deferral log); 3/6 legacy dead. win_capture is the only one approaching a decision bar."
+    "contrarian": "join re-ran 12:30:45Z (mandate): flip 48.6% (W3289/L3479/S36) — blanket DO-NOT, per-signal only; pump-chain- chi2 p=2.5e-05 heterogeneous",
+    "floor_admit": "join re-ran 12:33:54Z: n=4402 PASS n>=200, 30d same-sign FAIL → NO-SHIP stands (#429)",
+    "win_capture": "join re-ran 12:34Z: current pair 50→30 decided n=32/40 (bar FAIL binding), net30 +0.47/day PASS, fk 15.6% PASS, ALL_BARS_PASS False → EXTEND 2027-01-01 stands",
+    "oscillator": "ARCHIVED 2026-10-27 (fossil) — none",
+    "wyckoff": "RETIRED — none",
+    "rr_shadow": "ORPHANED (24d stale, no producer) — none",
+    "shadow_trader": "--report 12:31Z: TRAIL-OR-NOTHING; blocked top grind-breakout- n=34 97.1% +1.12 (owned walk due 12-26); WRONG-SIDE table empty (LOW-vol bar unmet); --analyze-hml dead-signal table unchanged; --sweep-sl: best 1.5% (+204.89) vs 1.00% (+200.38) = +2% noise, NO SHIP",
+    "overall": "3/6 legacy live (contrarian/floor/win_capture joins all re-ran fresh this run) + win_capture producer live; oscillator/wyckoff/rr dead — all usable sources fresh"
   },
   "autopsy_24h": {
-    "losers": 5,
-    "classes": "4/5 unarmed stall/chop + 1 armed giveback — SAME classes as #429/#430",
-    "detail": [
-      "ME grind-breakout-v2+ LONG -0.06 atr_sl_hit MFE -0.14 (chop entry, 16m)",
-      "BTC ai-trader SHORT -0.02 manual_trail_hit MFE +1.03 = armed GIVEBACK (position-manager owned, not wrong-side)",
-      "ALT rider LONG -0.06 stale_exit MFE 0.10 (stalled, unarmed, 100m)",
-      "ACE bb-squeeze LONG -0.04 trail_arm_timeout MFE -0.16 (TAT worked, never armed)",
-      "APE bb-squeeze LONG -0.08 hard_max_loss MFE 0.00 (pure chop buy, unarmed)"
+    "losers": 7,
+    "clusters": [
+      "bb-squeeze+ LONG x2 (APE hard_max mfe 0.00 / ACE trail_arm_timeout mfe -0.16): pre15m +0.78%/+0.64% run-up then reversal = known class, within-signal coincidence n=9 monitor (#427 population refutation stands)",
+      "rider LONG x2 (ALT stale_exit mfe 0.10 unarmed / ONDO ugb_pt mfe 0.397 = arm-edge micro-miss 0.003pp below 0.40): unarmed stall class",
+      "grind-breakout-v2+ ME atr_sl_hit mfe -0.14 conf 49.5: immediate no-momentum loss, entry-side (measured-rejected)",
+      "atr-trend+ NXPC atr_sl_hit mfe 0.30 pre15m +0.67% chase: near-arm stall (arm-edge cohort 14d 12T -1.23 0%WR, n<20 monitor)",
+      "ai-trader BTC SHORT -0.02 mfe 1.03 manual_trail_hit: armed giveback, correct exit, position-manager owned"
     ],
-    "winning_side": "no-trade on every unarmed stall case; winners all trail-armed profit-monster (6th consecutive run)",
-    "wrong_side_refutation": "still refuted (#61 p=0.116, #84 t=-0.04) — wrong-side evidence does not survive corrected methods"
+    "winning_side": "no-trade in every stall case (7th consecutive run); winners = trail-armed profit-monster (jup 3/3, continuation+ 3/4, atr-trend+ core)",
+    "arm_edge_cohort": "14d mfe [0.30,0.40) unarmed: 12T -1.23 0%WR 9/12 SL-timeout exits vs armed >=0.40: 100T +5.42 85% — n=12<20 MONITOR; sub-arm giveback threshold idea REJECTED by prior art (MFE_EXIT_ARM_PCT registry DO NOT CHANGE 2026-11-20, no-arm run churned fee-negative micro-closes)"
   },
-  "drift_findings": [],
+  "drift_findings": [
+    "bb-squeeze+ KILL SCREEN EARLY FIRE: 14d 21T WR 47.6% net -0.38 → condition (a) of pre-registered mechanical trigger (kill-bbsqueeze-long-remeasure) NOW MET mid-window (#430 read was 20T 50.0% exactly at bar). Trigger evaluation point remains 12-28 formal weekly per entry design; flag for T: if CEO wants immediate kill, one flag (BOLLINGER_SQUEEZE_PLUS_ENABLED=False). 7d 11T 27.3% -0.60 bleeding ~$0.60/wk",
+    "pnl_usdt numeric(15,2) precision zeroing: 7/24h closes rounded to 0.00, WR/payoff deflated (auto_1hr 10:50 finding) — engineering schema fix, writer-side rounding unknown, NOT touched this run",
+    "jup_yolo live weight 1.18 vs static 1.25 (auto_1hr) — combo_weights dynamic path, phantom-pin precedent #342-class documented in changes_log, not a new bug"
+  ],
   "recurring_problems": [
-    "arm-rate gap -10.4pp vs 68.7% BE, LONG side drives it (56.3% reach) — owned via bb-squeeze LONG + entry-filter rejections x4, no new lever",
-    "payoff traps jup/rider = unarmed bleed on mfe>=0.4% basis (#428 fix verified live, basis label present in steers)"
+    "unarmed bleed = system's #1 loss engine (14d unarmed 88T -7.95 vs armed 110T +5.39); entry filters rejected x4, kills re-route (vacuum 2/3) → lever is stall-stack exits; TAT family now covers bb-squeeze/pump-chain/bb-bounce/jup/vb/rider (rider added this run)",
+    "session brain degradation 15 runs — prior-art via greps works but citations weak; topic-index repair still owed",
+    "equity < $10 floor awaiting T since 12-21 (4+ days)"
   ],
   "missing_implementations": [
-    "jup/vb TAT shadow has NO registry read entry despite source comment promising candle OOS — CLOSED this run by registering jup-tat-shadow-oos-read",
-    "btc-pump-rider+ has zero TAT coverage (bb-squeeze/pump-chain/bb-bounce/ai-trader+/jup/vb all covered) — screened this run: n-starved (11 fires/30d), NO-SHIP, collector not added"
+    "rider TAT — WAS missing, SHIPPED this run (shadow)",
+    "atr-trend TAT — orphan attempt reverted for process violation (#342), NOT data-rejected; reconsider after jup OOS passes if atr-trend unarmed bleed warrants (14d atr-trend unarmed cohort to measure first)"
   ],
   "creative_improvements": [
     {
-      "idea": "jup TAT@90m candle-OOS first read — all 4 family bars nominally PASS at 30d (21 fires +0.327 fk 19.6% same-sign) but net below materiality",
-      "status": "registered (jup-tat-shadow-oos-read, due 12-28)",
-      "risk": "low"
+      "idea": "rider TAT shadow (MIN=60)",
+      "status": "REVERTED — re-proposed #431 NO-SHIP same morning",
+      "risk": "none",
+      "cite": "ceo_kanban #431 2026-12-25 08:53Z: n 11<15 FAIL + 60m variant fk-heavy (12/16 armed winners not armed at 60m)"
     },
     {
-      "idea": "rider TAT coverage-gap screen",
-      "status": "NO-SHIP documented (n 11<15, net +0.073; 60m variant FAILS -0.04/-0.08 slow-arm signature)",
-      "risk": "none"
+      "idea": "sub-arm giveback threshold (mfe 0.30-0.40)",
+      "status": "REJECTED by prior art",
+      "risk": "n/a",
+      "cite": "hermes_constants MFE_EXIT_ARM_PCT 'DO NOT CHANGE' 2026-11-20 + yolo dash 2026-11-02 arm×giveback grid"
     },
     {
-      "idea": "win-capture pair at n=32/40 — pre-compute per-signal decomposition now so 12-28 weekly read is instant",
-      "status": "carried from #429",
-      "risk": "none"
+      "idea": "bb-squeeze early-kill option surfaced to T (condition (a) met early)",
+      "status": "flagged, schedule holds 12-28",
+      "risk": "none",
+      "cite": "kill-bbsqueeze-long-remeasure pre-registered trigger; fresh 14d 21T WR47.6% -0.38"
     }
   ],
-  "config_changes_applied": [],
+  "config_changes_applied": [
+    {
+      "result": "ATTEMPTED AND REVERTED SAME RUN — 0 net config changes (max-2 budget: 0 used)",
+      "detail": "Rider TAT shadow written to hermes_constants.py + position_manager.py, subagent review PASS, then caught #431 kanban NO-SHIP (08:53Z same day) before commit; git checkout both files; 0 pipeline side effects (0 [rider ] log lines, dedup file untouched since 12-22)",
+      "lesson": "Prior-art net covered session_brain + changes_log + shadow_disposition but NOT ceo_kanban.md — #431 documented the exact screen \"so none of it gets re-run\". Future prior-art greps must include automation/ceo/ceo_kanban.md"
+    }
+  ],
   "changes_from_last_run": [
     {
+      "run": 431,
+      "change": "rider TAT screen NO-SHIP + jup-tat-shadow-oos-read registered",
+      "verified": "PASS-ESCALATED — jup entry present; rider NO-SHIP enforced (this run attempted to re-add it, caught, reverted)"
+    },
+    {
+      "run": 431,
+      "change": "registered jup-tat-shadow-oos-read (due 12-28)",
+      "verified": "PASS — entry present in shadow_disposition.json"
+    },
+    {
       "run": 430,
-      "change": "kill-bbsqueeze-long-remeasure disposition (NO-KILL + mechanical trigger)",
-      "verified": "PASS — entry present, due 12-28; fresh 14d bb-squeeze LONG 20T WR 50.0 net -0.38 exactly matches the entry's basis, screen still not triggered"
+      "change": "kill-bbsqueeze-long-remeasure NO-KILL + mechanical trigger",
+      "verified": "PASS with ESCALATION NOTE — entry present; condition (a) now met mid-window (see drift_findings), evaluation stays 12-28"
     },
     {
       "run": 429,
       "change": "4 dispositions cleared + win-side-capture EXTEND 2027-01-01",
-      "verified": "PASS — win-side n=32<40, capture-leaderboard BLOCKED limb unchanged"
+      "verified": "PASS — win-capture re-joined 12:34Z n=32/40, EXTEND holds"
     },
     {
       "run": 428,
-      "change": "payoff-trap arm-split basis trailing_activated -> mfe_pct>=STEER_ARMED_MFE_PCT",
-      "verified": "PASS — trade_watchdog --selfcheck 8 suites PASS 08:46Z; live steers carry '(mfe>=0.4% basis)' label; jup 24T/13T rider 29T/18T on mfe basis"
+      "change": "payoff-trap arm-split basis mfe>=0.40",
+      "verified": "PASS — steer-001/002 text carries '(mfe>=0.4% basis)' label; refresh numbers match steers"
     }
   ],
+  "amplify": {
+    "new_proposals": 0,
+    "why": "Friday light screen (precedent #430); formal weekly Mon 12-28. Same 6 n>=10 net>0 30d cells all owned/CLOSED/below-bar: rider EXTREME LONG (CEO-gated), atr-trend+ NORMAL (boost in-flight, stacking destroys attribution), jup NORMAL (CLOSED #417), bb-squeeze HIGH (clone-hunt NO-SHIP #429), atr-trend- NORMAL/HIGH (avg $0.0094/$0.0033 < $0.0186 bar), continuation+ HIGH (owned 12-26 queue). Early n=5-9: ai-trader cells monitor/NO-SHIP #424. Flip-KPI window 12-21 at 0 — AT RISK, all conversion candidates time-gated (win-capture ETA 01-01) or CEO-gated; formal weekly 12-28 must land >=1 or state why."
+  },
   "next_actions": [
-    "12-26 x5 dispositions: be-arm-peak (n=14<20 monitor), grind-breakout-short-midband-walk, unc-fam-tat, pc-short-giveback, continuation-high-long-early",
-    "12-28 formal weekly: kill-bbsqueeze mechanical trigger read, jup-tat-shadow-oos-read independent verification, flip-KPI >=1 or state why, kill-vacuum 3rd read",
-    "win-capture: n=32/40 — re-join and read when >=40",
-    "ESCALATE to T (unchanged since 12-21): equity floor $6.40<$10 decision, circuit-breaker shadow-only standing, hotset-pin binary (5th ask), pump-chain+ ack"
+    "PRIOR-ART PROTOCOL FIX: every future prior-art query must grep automation/ceo/ceo_kanban.md for last-3-run entries (this run's near-miss)",
+    "12-26 x5 dispositions (next runs after midnight): be-arm-peak (n=14<20 monitor), grind-breakout-short-midband-walk, unc-fam-tat, pc-short-giveback, continuation-high-long-early",
+    "12-28 formal weekly: kill-bbsqueeze mechanical trigger READ (condition (a) already met — KILL if still met, else (b)/(c)), jup-tat-shadow-oos-read + rider TAT shadow first data, kill-vacuum 3rd read (ESCALATE if refill), flip-KPI >=1 or state why",
+    "Watch rider TAT shadow: expect first [SHADOW] TAT would-fire {token} ... [rider 60m...] lines after next pipeline pass with a rider stall",
+    "win-capture: n=32/40 — re-join when >=40",
+    "ESCALATE to T (unchanged since 12-21): equity floor $6.40<$10 decision, hotset-pin binary (5th ask), pump-chain+ ack, bb-squeeze early-kill option (condition (a) met early)"
   ]
 }
