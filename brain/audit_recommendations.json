@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-25T00:50:37+00:00",
+  "timestamp": "2026-12-25T00:52:03+00:00",
   "run": "#429",
   "session_brain_stats": {
     "queries": 6,
@@ -12,41 +12,163 @@
       "question": "what did we say about win capture giveback shadow bars",
       "results_found": 5,
       "cited": true,
-      "citation": "[ai-trader btc live trades (1), 2026-11-20, assistant] 'MFE_EXIT_SIGNALS=(jup_yolo,) — entire MFE-giveback block including win-capture shadow only ever sees jup_yolo trades' (scope since widened to WIN_CAPTURE_SHADOW_SIGNALS=(jup_yolo,ai-trader))"
+      "citation": "[ai-trader btc live trades (1), 2026-11-20, assistant] MFE_EXIT_SIGNALS=(jup_yolo,) scope-gap note (since widened to WIN_CAPTURE_SHADOW_SIGNALS=(jup_yolo,ai-trader))"
     },
     {
       "question": "have we tried tightening MFE_EXIT_GIVEBACK before",
       "results_found": 5,
       "cited": true,
-      "citation": "[yolo dash (1), 2026-11-02, user] 'mfe-exit block audited end-to-end... live since 18:15 UTC... backtest +78pp sign-p=0.00000' + [ai-trader (chop) btc live trades, 2026-12-08, assistant] 'mfe_exit... locks a giveback at 30%' (root cause: disabled design, CEO then moved live to 0.50)"
+      "citation": "[yolo dash (1), 2026-11-02, user] mfe-exit audited end-to-end, backtest +78pp sign-p=0.00000 + [ai-trader (chop) btc live trades, 2026-12-08, assistant] mfe_exit giveback 30% root-cause note (CEO moved live to 0.50 on 11-25)"
     },
     {
       "question": "phantom trail lock carve-out postship results",
       "results_found": 5,
       "cited": false,
-      "citation_note": "hits were BE-lock/manual-trail context, no direct phantom carve-out prior art — postship read carried from pre-registered entry #399 evidence base"
+      "citation_note": "hits were BE-lock/manual-trail context; postship read carried from pre-registered entry #399 evidence base"
     },
     {
       "question": "bb-squeeze blocked clone hunt gate shadow",
       "results_found": 5,
       "cited": false,
-      "citation_note": "off-topic hits; disposition ran on pre-registered bars + fresh gate_shadow query instead"
+      "citation_note": "off-topic hits; disposition ran on pre-registered bars + fresh gate_shadow query"
     },
     {
       "question": "why LONG arm reach lower than SHORT arm reach",
       "results_found": 5,
       "cited": false,
-      "citation_note": "degraded index returned trade-execution chatter; arm-gap attribution already established by watchdog steer-003 (mfe basis) and #428"
+      "citation_note": "degraded index returned execution chatter; arm-gap attribution from watchdog steer-003 (mfe basis)"
     },
     {
       "question": "what did we say about continuation+ small sample monitor",
       "results_found": 5,
       "cited": false,
-      "citation_note": "hits all Turtle-spec noise; continuation+ stays monitor per #424 (n=4/6 far below bar)"
+      "citation_note": "hits all Turtle-spec noise; continuation+ stays monitor per #424"
     }
   ],
   "trade_summary_24h": {
     "closes": 18,
     "wr_pct": 61.1,
     "net_gross": 0.36,
-    "by_signal": 
+    "by_signal": [
+      "jup_yolo_mirrored LONG +0.29 (2T 100%)",
+      "atr-trend+ LONG +0.13 (5T 80%)",
+      "continuation+ LONG +0.06 (2T 100%)",
+      "guardian_orphan +0.04",
+      "atr-trend- SHORT 0.00 (2T)",
+      "ai-trader-auto SHORT -0.02 (1T)",
+      "btc-pump-rider+ LONG -0.04 (2T)",
+      "bb-squeeze+ LONG -0.10 (3T 33%)"
+    ],
+    "losers_4": [
+      "BTC ai-trader SHORT #17560 manual_trail_hit mfe 1.03 (armed giveback, not wrong-side)",
+      "ALT rider+ LONG #17559 stale_exit mfe 0.10 (stalled unarmed)",
+      "ACE bb-squeeze+ LONG #17558 trail_arm_timeout mfe -0.16 (never positive, unarmed)",
+      "APE bb-squeeze+ LONG #17552 hard_max_loss mfe 0.00 (chop buy, unarmed)"
+    ],
+    "windows": {
+      "24h": "18T 61.1% +0.36 gross",
+      "7d": "100T 51.0% -1.12",
+      "14d": "189T 49.2% -2.27",
+      "30d": "473T 53.7% -4.12"
+    },
+    "chop_mandate_14d": {
+      "trailing_true": "103T 85.4% +5.62",
+      "trailing_false": "86T 5.8% -7.89",
+      "exit_families_losing": "atr_sl_hit 31T 0% -3.42 / hard_max_loss 24T 0% -2.26 / manual_sl_hit 11T -0.93 / hard_sl 5T -0.90",
+      "exit_families_winning": "profit-monster-trail 87T 90.8% +4.25 / manual_trail_hit 10T +1.44 / mfe_exit 4T +0.10",
+      "arm_kpi": "107/189 = 56.6% reached vs 66.9% BE (gap -10.3pp), armed +5.02 vs stalled -7.29",
+      "reach_by_dir": "LONG 55.1% (81/147) vs SHORT 61.9% (26/42)",
+      "low_reach_cohort": "bb-squeeze+ LONG reach 40% (n=20, -0.38) — only cohort <55%"
+    },
+    "wrong_side_refuted": "#61 p=0.116, #84 t=-0.04 (standing)"
+  },
+  "shadow_analysis": {
+    "contrarian": "join re-ran 00:30Z — flip 48.8% overall, per-signal only (pump-chain- 64.6% LIVE), blanket DO-NOT",
+    "floor_admit": "join re-ran 00:31Z — n=4386 PASS n>=200, 30d same-sign FAIL = NO-SHIP stands",
+    "wyckoff": "source RETIRED 10-31 — not answerable",
+    "oscillator": "ARCHIVED 10-27 fossil — not answerable",
+    "rr_shadow": "ORPHANED (no producer, 24d stale) — not answerable",
+    "win_capture": "NEW producer run analysis/win_capture_join.py: current pair 50->30 n=32 decided, net +0.456, fk 15.6%, net30 +0.47/30d, capture book 0.565 — ALL_BARS_PASS False (n, capture fail)",
+    "blocked_stream": "grind-breakout- n=34 97.1% +1.12 top (owned 12-26); WRONG-SIDE table empty = LOW-vol bar legitimately unmet",
+    "overall": "3/6 legacy sources answerable; win_capture_join now the richest live counterfactual (44 ids, producer shipped)"
+  },
+  "drift_findings": [
+    {
+      "finding": "win-capture capture-limb is circular as coded",
+      "detail": "bar measures LIVE book capture (0.565 vs baseline 0.567, unmoved) while the what-if cohort capture is 0.70 by construction; entry text '+$0.10/day' vs script '+$0.10/30d' units ambiguity",
+      "action": "flagged for CEO/formal-weekly 12-28, bar NOT lowered"
+    },
+    {
+      "finding": "gate_shadow has no vol-regime column",
+      "detail": "clone-hunt bars requiring HIGH-vol subsets can only run on all-vol superset",
+      "action": "noted in bbsqueeze disposition; superset used and labeled"
+    }
+  ],
+  "recurring_problems": [
+    "arm-gap (never-armed stall bleed) — 14d stalled -7.29 vs armed +5.02; entry filters rejected x4 (#412-414), arm/stall stack owns; 5th consecutive autopsy run same pattern",
+    "equity $6.11 < $10 floor AWAITING T since 12-21 (escalated again this run)",
+    "hotset-pin CEO binary decision owed since 11-24 (27+ days, 4th extension cycle)"
+  ],
+  "missing_implementations": [
+    "win-capture per-signal delta decomposition NOT wired into the n=40 read protocol (proposed this run as creative #2)",
+    "gate_shadow vol-regime stamp (would make HIGH/LOW clone-hunt bars directly answerable)"
+  ],
+  "creative_improvements": [
+    {
+      "idea": "win-capture capture-limb semantics ruling (circular bar + units ambiguity)",
+      "category": "governance",
+      "status": "suggested",
+      "risk": "none"
+    },
+    {
+      "idea": "per-signal win-capture delta decomposition at n=40 read — jup carries +0.378 of +0.456 (n=22, fk 4.5%): pre-register jup-scoped giveback-tighten limb as type-(a) fallback",
+      "category": "exit param",
+      "status": "suggested",
+      "risk": "low"
+    },
+    {
+      "idea": "volume-buildup- HIGH SHORT validated cell traffic dead (n=1/30d) — leaderboard priority needs live-traffic re-rank when mechanism bar clears",
+      "category": "amplify targeting",
+      "status": "monitor",
+      "risk": "none"
+    }
+  ],
+  "config_changes_applied": [],
+  "dispositions_12_25": [
+    "win-side-capture-shadow -> EXTEND to 2027-01-01 (n=32/40 binding, capture limb flagged, fk 15.6% PASS, net30 PASS)",
+    "amplify-capture-leaderboard-giveback -> EXTEND aligned 2027-01-01 (BLOCKED limb unmet)",
+    "amplify-bbsqueeze-high-long-clonehunt -> CLOSE NO-SHIP (fk 35.7% FAIL, same-sign FAIL 7d/14d -0.56/-0.40, half-flip)",
+    "phantom-allow-trail-lock-postship -> KEEP + DONE (all 3 bars pass: n=5, zero losses, armed exits unchanged)"
+  ],
+  "changes_from_last_run": [
+    {
+      "run": "#428",
+      "change": "payoff-trap arm-split basis trailing_activated -> mfe_pct >= STEER_ARMED_MFE_PCT",
+      "verified": "PASS — selfcheck 8/8 suites green 00:48Z; live steers carry (mfe>=0.4% basis) label; jup 23T/13T and rider 29T/18T splits consistent with dry-run (+1 armed close drift)"
+    },
+    {
+      "run": "#427",
+      "change": "run-up loser-census deprioritize (monitor to n=20)",
+      "verified": "PASS — no re-proposal, monitor stays closed"
+    },
+    {
+      "run": "#426",
+      "change": "AMPLIFY prompt file-truth pointer",
+      "verified": "PASS — prompt line 648 points at shadow_disposition.json; 19 open entries found"
+    },
+    {
+      "run": "#424",
+      "change": "chop-flag fire-window census",
+      "verified": "PASS — state firing_since null, updated 00:28Z, census dormant (flag clear 31h)"
+    }
+  ],
+  "amplify_0_new_rationale": "Formal weekly screen due Mon 12-28. Full 30d winner-cell screen this run: 7 n>=10 net>0 cells ALL owned/in-flight/prior-art-closed (rider EXTREME LONG validated+CEO-gated mult; atr-trend+ NORMAL boost in-flight 12-20; jup NORMAL LONG CLOSED 12-22 #417 decay + SOL pair-block 12-21; bb-squeeze HIGH notional bar FAIL + clone-hunt closed NO-SHIP this run; atr-trend- NORMAL/HIGH avg $0.0094/$0.0033 < $0.0186 bar; continuation+ HIGH owned 12-26). Early n=5-9: ai-trader NORMAL SHORT 6T +0.92 monitor / EXTREME SHORT NO-SHIP #424 / HIGH LONG 6T 16.7% WR not a winner profile. Clone-hunt screen: jup LONG prior-art NO-SHIP x2 (provenance suspect), rider LONG NO-SHIP #424 (half-flip), atr-trend+ blocked 30d net -0.00 (7d/14d positive but 30d fails same-sign), volume-buildup- blocked LONG n=0, pump-chain+/r2v2/warrior negative. volume-buildup- validated cell traffic n=1/30d dead. NO CELL CLEARED THE BAR — formal weekly 12-28 re-runs the screen.",
+  "flip_kpi": "window opened 12-21, at 0 — AT RISK; conversion candidates all time-gated (win-capture n=32/40 ETA 01-01) or CEO-gated (hotset-pin binary owed since 11-24); formal weekly 12-28 must land >=1 or state why",
+  "next_actions": [
+    "Formal weekly AMPLIFY screen Mon 12-28 (flip-KPI >=1 or state why)",
+    "12-26 x5: be-arm-peak read · grind-breakout walk · unc-fam TAT · pc-short-giveback · continuation-high-long-early",
+    "win-capture n=40 read ETA ~2027-01-01 (include per-signal delta decomposition + capture-limb ruling)",
+    "hotset-pin CEO binary — 5th escalation in kanban",
+    "equity-floor decision AWAITING T (since 12-21)"
+  ]
+}

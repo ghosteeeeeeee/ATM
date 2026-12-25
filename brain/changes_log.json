@@ -6828,5 +6828,16 @@
     "after": "FILTER (WHERE mfe_pct >= STEER_ARMED_MFE_PCT), NULL mfe = unarmed; selfcheck asserts momentum basis; steer text labels basis",
     "rationale": "trail_arm_timeout never-armed stall-cuts were counted armed in payoff arm-splits; bb-squeeze 14d read 14T vs 8T on momentum basis; aligns with collect_arm_kpi basis",
     "impact": "monitoring-only, zero trade behavior; rider/jup arm-gap classification unchanged on both bases; bug_hunter SHIP"
+  },
+  {
+    "timestamp": "2026-12-25T00:52:03+00:00",
+    "agent": "brain_auditor",
+    "change": "Audit #429 dispositions: win-side-capture EXTEND 2027-01-01 (+capture-limb semantics flag), amplify-capture-leaderboard EXTEND aligned, bbsqueeze-clonehunt CLOSE NO-SHIP, phantom-trail-lock KEEP+DONE; win_capture_join producer run (44 ids)",
+    "type": "monitoring",
+    "file": "data/shadow_disposition.json",
+    "before": "4 entries due 12-25 status=open",
+    "after": "2 EXTEND (01-01), 1 CLOSED NO-SHIP, 1 DONE KEEP",
+    "rationale": "Pre-registered deadline reads; bars measured, not lowered",
+    "impact": "Zero trading behavior; offense queue honest"
   }
 ]

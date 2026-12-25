@@ -15308,5 +15308,32 @@
     "category": "monitor",
     "status": "monitor",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-25T00:52:03+00:00",
+    "idea": "win-capture capture-limb semantics ruling — as coded the 0.70 bar measures LIVE book capture (0.5652, unmoved from 0.567 baseline) which the what-if cannot change; what-if cohort capture is 0.70 by construction. Also entry text '+$0.10/day' vs script '+$0.10/30d' units ambiguity. Flagged for CEO/formal-weekly 12-28, bar NOT lowered.",
+    "rationale": "All-bars verdict unaffected (n and capture both fail) but the limb is unwinnable-as-written and will keep blocking a +$0.47/30d, fk-15.6% counterfactual forever.",
+    "expected_impact": "Unblocks a pre-registered path to a real exit-param ship once n=40",
+    "category": "governance",
+    "status": "suggested",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-25T00:52:03+00:00",
+    "idea": "Per-signal win-capture delta decomposition at the n=40 read — current pair: jup_yolo_mirrored +0.378 of +0.456 total (n=22, fk 1/22=4.5%), ai-trader +0.070 (n=3). Pre-register a jup-scoped giveback-tighten (0.50->0.35) as type-(a) fallback limb if the global bar keeps stalling.",
+    "rationale": "83% of the what-if value concentrates in one signal with fk 4.5% — a signal-scoped first ship is strictly smaller blast radius than a global flip; complements amplify-capture-leaderboard's capture-ranking targeting (different basis: delta vs capture-ratio).",
+    "expected_impact": "Path to +$0.40/30d on jup exits without waiting for the book-wide capture bar",
+    "category": "exit param",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-25T00:52:03+00:00",
+    "idea": "volume-buildup- HIGH SHORT leaderboard priority is dead — validated cell traffic n=1/30d; when win-side mechanism bar clears, re-rank amplify-capture-leaderboard priority queue on LIVE traffic not the 11-22 capture snapshot.",
+    "rationale": "Priority order volume-buildup- -> atr-trend- -> bb-squeeze+ was frozen at 11-22; volume-buildup- no longer trades, so first-walk would starve.",
+    "expected_impact": "Avoids a starving walk on the top-priority signal",
+    "category": "amplify targeting",
+    "status": "suggested",
+    "risk": "none"
   }
 ]
