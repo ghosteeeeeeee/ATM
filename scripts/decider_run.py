@@ -2887,6 +2887,16 @@ def _maker_short_limit_px(direction, price, source=''):
         return None
 
 
+def _is_orphan_position(has_hl_position, has_open_db_row):
+    """True when an HL position exists with no open trades row (kill-gap orphan).
+
+    Pure predicate for the TimeoutExpired recovery path: brain.py SIGKILLed by
+    subprocess.run(timeout=...) after the HL fill but before the trades INSERT
+    committed — the in-brain rollback (brain.py:1122-1171) never runs.
+    """
+    return bool(has_hl_position) and not bool(has_open_db_row)
+
+
 def execute_trade(token, direction, price, confidence, source,
                   signal_type=None,  # actual signal_type from DB (not merged source tags)
                   leverage=10, paper=False, sl_pct=0.02,
@@ -3715,6 +3725,66 @@ def execute_trade(token, direction, price, confidence, source,
                 _mk = _mk or _msg.split("|")[0][:160]
                 _maker_short_line(f'{token} {direction}: offset=0.05% missed — {_mk[-240:]}')
             return False, _msg
+    except subprocess.TimeoutExpired as te:
+        # FIX (guardian RCA Phase 0, 2026-12-25): subprocess.run SIGKILLs brain.py
+        # on timeout. If the HL fill landed but the trades INSERT never committed,
+        # the in-brain rollback (brain.py:1122-1171) cannot run → unmanaged HL
+        # position. Real case: ADA 2026-12-25 00:05 (fill 85 sz @ 0.13088 ≈
+        # $11.12), self-healed ~2min later by hl-sync-guardian. Recovery failure
+        # must NEVER change the (bool, str) contract — the orphan outcome is only
+        # appended to the timeout message.
+        _msg = str(te)[:80]
+        try:
+            from hyperliquid_exchange import get_open_hype_positions, close_position
+            # Detection bounded ≤10s wall-clock: helper's internal curl timeout is
+            # 15s, so run it in a daemon thread with join(10). On timeout the dict
+            # stays empty → "no orphan" (fail-safe: never close on unknown).
+            _hl_pos = {}
+
+            def _q_hl():
+                try:
+                    _hl_pos.update(get_open_hype_positions() or {})
+                except Exception:
+                    pass
+
+            import threading
+            _th = threading.Thread(target=_q_hl, daemon=True)
+            _th.start()
+            _th.join(10)
+            _p = _hl_pos.get(token.upper()) or {}
+            _has_hl = bool(_p) and float(_p.get('size') or 0) != 0
+            # DB check: same brain/pg pattern as the dup guard above (~line 3496)
+            _has_row = False
+            from psycopg2 import connect as pg_connect
+            _oc = pg_connect(host='/var/run/postgresql', database='brain',
+                             user='postgres', connect_timeout=5)
+            try:
+                _ocur = _oc.cursor()
+                _ocur.execute(
+                    "SELECT id FROM trades WHERE token=%s AND status='open' LIMIT 1",
+                    (token.upper(),))
+                _has_row = _ocur.fetchone() is not None
+                _ocur.close()
+            finally:
+                _oc.close()
+            if _is_orphan_position(_has_hl, _has_row):
+                # Same close the in-brain rollback uses (brain.py:1143-1144).
+                # close_position's sibling gate defers if a row appeared meanwhile.
+                _rc = close_position(token.upper())
+                _ok = isinstance(_rc, dict) and bool(_rc.get('success'))
+                if _ok:
+                    log(f'  [GAP] orphan-rollback token={token} closed HL position with no trades row (timeout)')
+                    _msg = _msg + ' | orphan closed'
+                else:
+                    log(f'  [GAP] orphan-rollback token={token} close FAILED: {str(_rc)[:120]}', 'WARN')
+                    _msg = _msg + f' | orphan close failed: {str(_rc)[:40]}'
+            else:
+                log(f'  [GAP] brain.py timeout token={token} — no orphan (hl={_has_hl} open_row={_has_row})')
+                _msg = _msg + ' | no orphan'
+        except Exception as _rec_e:
+            log(f'  [GAP] orphan recovery errored token={token}: {_rec_e}', 'WARN')
+            _msg = _msg + f' | orphan-check error: {str(_rec_e)[:40]}'
+        return False, _msg
     except Exception as e:
         return False, str(e)[:80]
 
