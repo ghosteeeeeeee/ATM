@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-25T08:15:00.129940+00:00
-registry: 230 entries (open=18)
+# Shadow disposition report — 2026-12-25T08:51:31.625781+00:00
+registry: 231 entries (open=19)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -240,3 +240,4 @@ registry: 230 entries (open=18)
 - DONE pump-chain-family-kill-2026-12-21: SHIPPED (2026-12-21)
 - DONE sol-jup-block-2026-12-21: SCOPE CORRECTED 2026-12-21 (T: 'only this coin signal pair'): PAIR-ONLY block via jup_yolo_monitor.TRADEABLE_MARKETS — 'SOL' removed (mirror emits only BTC/ETH/HYPE now; service restarted, loaded at import). SOL stays tradeable by ALL other signals; jup_yolo_mirrored stays live on BTC/ETH/HYPE. The two OVER-BLOCKS from the first pass (SOL in LONG_BLACKLIST, jup in SIGNAL_SOURCE_BLACKLIST) REVERTED same session — validate_source('jup_yolo_mirrored') clean, SOL out of LONG_BL (SOL in SHORT_BL = PRE-EXISTING, untouched). Pair evidence stands: SOL x jup 30d 50T net -$1.95 = 94% of jup bleed. Open trade noted by T: SOL SHORT jup_yolo_mirrored opened 2026-12-21 23:27 (+0.87% at report) — left to the exit engine (T did not order it closed). (2026-12-21)
 - OPEN kill-bbsqueeze-long-remeasure: deadline=? | (no parseable source)
+- OPEN jup-tat-shadow-oos-read: deadline=? | (no parseable source)

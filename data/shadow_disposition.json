@@ -5282,8 +5282,22 @@
       "desc": "bb-squeeze+ LONG kill evaluation (watchdog pattern_alert age=2, run #430): NO-KILL VERDICT this run. Formal kill screen (14d n>=15 AND WR<50 AND net<0) NOT MET (20T WR 50.0% net -0.38 — WR exactly at bar); 30d net +0.01 positive; weekly series oscillates around zero (-0.03/-0.09/+0.25/+0.26/-0.28/-0.32, 2 consecutive neg weeks = dip not decay); kill-vacuum 2/3 (trade_watchdog.py:1684); all tune paths exhausted (reband NO-SHIP #344, RSI-reband-r2 dead, chop/neutral-exempt done, clone-hunt NO-SHIP #429, entry filters rejected x4 #412-414/#427, arm-rate axis p=0.102 fails p<0.05 bar #194); weight already 0.6. MECHANICAL KILL TRIGGER for 12-28 formal weekly re-measure: KILL BOLLINGER_SQUEEZE_PLUS_ENABLED=False if ANY of (a) formal screen fires (14d WR<50 with n>=15 and net<0), (b) 30d net<=0, (c) 3rd consecutive negative week closes. Else EXTEND. Data: 7d 10T -0.60 WR30 arm 3/10; 14d 20T -0.38 WR50 arm 8/20 (40% reach, only <55% cohort); 30d 33T +0.01. Autopsy: 3/4 recent losers = +0.6-1.0% pre-entry run-up then reversal (population run-up filter refuted #427 n=465, fk 66 winners — stays closed).",
       "created_by": "brain_auditor #430",
       "created_at": "2026-12-25T04:45:00Z"
+    },
+    {
+      "id": "jup-tat-shadow-oos-read",
+      "kind": "eval",
+      "status": "open",
+      "due": "2026-12-28T00:00:00Z",
+      "created_by": "brain_auditor #431",
+      "created_at": "2026-12-25T08:51:31+00:00",
+      "owner": "brain_auditor",
+      "stream": "jup/vb TAT shadow candle-OOS first read (governance gap: collector live since #214/#417, ZERO registry entry — same class as jup-atrsl-shadow-parity retro-reg #303)",
+      "desc": "First-pass candle walk of JUP_TRAIL_ARM_TIMEOUT_SHADOW (90m) + VB_TRAIL_ARM_TIMEOUT_SHADOW (45m) + rider coverage-gap screen (NO collector exists). Method: full population (NOT outcome-conditioned), exit-at-T at candles_1m close for every trade with hold>T, guard = live_pnl<T-arm (shadow's own fire rule), pnl_usdt units, 1m close granularity (poll-time approximation). RESULTS 2026-12-25: jup@90 — 7d 5 fires +0.032 fk 21.4% / 14d 12 fires +0.133 fk 22.2% / 30d 21 fires +0.327 fk 19.6%, all windows same-sign positive, n_fires 21>=15 PASS, fk 19.6%<20% PASS (edge) => all 4 family bars nominally PASS at 30d but net thin (+$0.011/trade < $0.0186 materiality). rider@90 (screen only, no collector): 30d 11 fires +0.073 fk 6.6% — n 11<15 FAIL, NO-SHIP, collector NOT added (n-starved cohorts get no collectors). vb@45: 0 fires / pop 5 — traffic dead, moot. 60m rider ALSO screened FAIL (net -0.04 lt_arm / -0.08 lt_zero — 12/16 rider armed winners not yet at 0.4% at 60m, slow-arm signature forbids short timeouts on rider).",
+      "threshold": "SHIP enforce (JUP_TRAIL_ARM_TIMEOUT_SHADOW True->ENABLED, bug_hunter reviewed, automatic-implementation) only if ALL: (i) INDEPENDENT re-derivation by separate agent (own parser, own candles walk) reproduces 30d n_fires>=15 AND net>0 AND fk<20% AND 7/14/30 same-sign; (ii) net >= +$0.50/30d materiality (family precedent: bb-squeeze TAT verdict was +$1.48/30d); (iii) bug_hunter review of the enforce branch. Else KEEP SHADOW (default). Bars are the family's pre-existing TAT bars + the house materiality floor — NOT invented this run post-data (family source: position_manager 7b verdict comments, constants:2170-2183).",
+      "default_action": "KEEP SHADOW — first-pass net +$0.327/30d is below materiality and fk 19.6% sits on the 20% edge; a single flipped winner fails the bar. Do NOT enforce off one agent's walk (post-change / independent-auditor doctrine).",
+      "notes": "Prior art: stall-stack-deadline-adjudication (done 12-17) adjudicated TAT age-widen (#258 net30 -0.51) + MFE-CUT (#259 fk 40.2%) but NEVER the jup/vb TAT shadow read — the collector's own source comment says 'logs would-fires for candle OOS before any enforce (pump-chain TAT OOS lesson: trades-level overstates, fk was 36.8%)' with no read owner. This entry closes that gap. Session-brain prior-art query 'jup trail arm timeout candle OOS enforce read' (90d, 5 hits) returned only the [mfe exit 10-31] failure-lesson hit — no adjudication found. Rider leg documented here so the coverage-gap screen is never re-run."
     }
   ],
-  "updated_at": "2026-12-25T00:49:17+00:00",
-  "updated_by": "brain_auditor #429"
+  "updated_at": "2026-12-25T08:51:31+00:00",
+  "updated_by": "brain_auditor #431"
 }
