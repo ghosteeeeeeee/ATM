@@ -9823,3 +9823,10 @@
 
 ## Error Alerts — 2026-12-25 06:48 UTC
 - **REPEATED** (13x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-25 07:22 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 0 old logs, freed 0.0MB; journal vacuum -> 300M (freed 85.6M) (disk 85%)
+
+## Error Alerts — 2026-12-25 07:48 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`

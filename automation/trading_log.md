@@ -56875,3 +56875,28 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL flag already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2026-12-25 08:25 UTC] Daily Orchestrator — retention re-run #5 executed (disk 85%→84%), sweep clean
+
+**Task:** morning 12h run — intelligence sweep, plans scan, implement what's implementable.
+
+**Executed:**
+1. **price_history_retention_30d re-run #5 (L1 ops, CRITICAL):** gate df≥85% met at 08:14 (health WARNs 02:22/07:22). Export `price_history_gt30d_20261225.gz` (324,988 rows, keep ≥2027-01-01) → batched delete 324,988 (5,219,945 → 4,895,185) → 7 timers stopped, pipeline drained 20s, VACUUM signals −25MB + coin_tracker −58MB, timers restored 7/7 (dormant 2 untouched) → /tmp stale compile-cache 216 files >1d deleted **−1,157M** (re-accumulated since #4 watch). **Disk 85% → 84%** (~1.24GB reclaimed). 12-23 export untouched (keep-until 12-30, #4 incident lesson applied). Verification all PASS: quick_check ok both DBs, freelist 0, locked-baseline 0, 0 new Tracebacks, pipeline resumed 08:19 clean, smoke OK. Full detail: Execution Record #5 in plan file. 0 constants, 0 trading changes.
+
+**Plans scan:** no new plan files since 12-23 (price_history handled above). 12-25 ×4 queue = brain_auditor-owned, served by #428 (selfcheck all suites PASS) / #429 (dispositions PASS).
+
+**Sweep (all clean):** health 2 disk WARNs (addressed by this run), else anomaly-only · auditor-verify OK hourly, 0 constants · 0 pipeline Tracebacks 24h · 0 db-locked · signal_report 0 inversions · timers active · blacklist experiment COMPLETE (77/0 KEEP) · watchdog churn benign.
+
+**PG (fresh):** 3 open | 20 closed 24h | **+$0.37** (auto_1hr 07:52Z: 24h 20T 65.0% NET +$0.21, payoff 0.95; 7d 102T -$1.83; 14d 192T -$4.62). size-reduce 0.25x file truth. Regime 48h NOT NEUTRAL.
+
+**Equity:** < $10 floor — CRITICAL, **AWAITING T since 12-21** (keep/pause/kill-switch). Report-only, nothing touched.
+
+**Recommendations to T (not acted):** opencode.db **15.02G** (root cause of ~2-week retention cadence vs plan's ~2-month expectation; needs opencode-side compaction) · /tmp .so regrowth ~70/day (opencode-side cache-retention = durable fix) · mtf_macd_tuner.db 763M (research, needs approval) · pump-chain+ kill RATIFIED pending ack.
+
+**Side-find (LOW):** pipeline.log holds 5 pre-existing 12-22 Tracebacks (decider_run/breakout_engine) — known, self-healed, no action.
+
+**Not done:** equity floor still AWAITING T · 0 code, 0 constants, 0 trading changes beyond the approved retention plan.
+
+**Success rate:** 1/1 (executed) · Cumulative: 24/24 since Oct 22
+
+BY: daily_orchestrator

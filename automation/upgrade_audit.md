@@ -1631,3 +1631,53 @@ no action · plans none new since 12-13.
 2. opencode.db / mtf tuner retention — RECOMMEND to T (report only)
 3. 12-25+ queue (win-side-capture shadow · phantom trail-lock · bb-squeeze+ HIGH)
 4. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+
+---
+
+# UPGRADE AUDIT — daily_orchestrator run 2026-12-25 08:14 UTC
+
+## Plans scan
+No new plan files since `price_history_retention_30d.md` (12-23). All other
+plans CEO-gated or closed. 12-25 ×4 queue (capture-leaderboard-giveback ·
+bbsqueeze-high-long-clonehunt · win-side-capture shadow · phantom trail-lock
+postship) = brain_auditor-owned, served by #428/#429 (selfcheck all suites
+PASS, dispositions PASS).
+
+## Executed this run
+
+| Plan | Level | Value | Verdict | Result |
+|---|---|---|---|---|
+| price_history_retention_30d re-run #5 | L1 (ops) | CRITICAL (disk) | ✅ EXECUTED | Gate ≥85% met at run start; plan pre-approved; see Execution Record #5 in plan file |
+
+1. **Disk 85% → 84% (~1.24GB reclaimed):** price_history prune 324,988 rows
+   (export `price_history_gt30d_20261225.gz`, keep ≥2027-01-01) + paired
+   VACUUMs (signals −25MB, coin_tracker −58MB) + /tmp stale compile-cache
+   −1,157M (216 files >1d, re-accumulated since #4 watch). All verification
+   PASS: quick_check ok both DBs, locked-baseline 0, 0 new tracebacks,
+   pipeline resumed clean 08:19, timers 7/7 active, dormant 2 untouched.
+   0 constants, 0 trading changes.
+
+## Recommendations to T (report only, unchanged)
+- `opencode.db` = **15.02G** (no retention; drives disk creep — root cause of
+  ~2-week re-run cadence vs plan's ~2-month expectation). Needs opencode-side
+  compaction.
+- `/tmp` opencode `.*.so` regrowth ~70/day ≈ 400MB/day — durable fix is
+  opencode-side cache-retention; orchestrator cleans stale >1d files each run.
+- `mtf_macd_tuner.db` = 763M (research data, prune needs approval).
+- pump-chain+ kill RATIFIED, pending T ack (unchanged).
+
+## Sweep (all clean)
+health: 2 disk WARNs (02:22, 07:22) — addressed by this run's prune, else
+anomaly-only · auditor-verify OK hourly, 0 constants · pipeline 0 Tracebacks
+24h, 0 db-locked · signal_report 0 inversions · timers active · blacklist
+experiment COMPLETE (77/0 KEEP) · equity $6.20 < $10 floor = AWAITING T
+(report-only, escalated 12-21).
+
+### Success rate: 1/1 (executed) · Cumulative: 24/24 since Oct 22
+### Next candidates (priority order)
+1. **12-26 ×5 queue** (unc-fam TAT · grind-breakout walk · pc-short-giveback
+   · be-arm-peak · continuation-high-long-early) — brain_auditor-owned
+2. opencode.db / mtf tuner retention — RECOMMEND to T (report only)
+3. 12-27 ×3 queue (eval-long-rsi-ceiling · btc-pump-rider-hold cite #418 ·
+   volume-buildup-high-short-clonehunt)
+4. Pong items 1–6 / dead systemd units — BLOCKED on CEO
