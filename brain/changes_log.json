@@ -6850,5 +6850,16 @@
     "after": "kill-bbsqueeze-long-remeasure open due 12-28",
     "rationale": "Formal kill screen not met (WR 50.0), 30d +0.01, oscillating series, kill-vacuum 2/3, all tune paths exhausted — kill premature but age=2 flag needs mechanical close",
     "impact": "Next read 12-28 formal weekly is mechanical; zero trading behavior this run"
+  },
+  {
+    "timestamp": "2026-12-25T08:52:29+00:00",
+    "agent": "brain_auditor",
+    "change": "Audit #431 disposition: registered jup-tat-shadow-oos-read (eval, due 2026-12-28) — first-pass candle OOS of JUP/VB TAT shadows (jup 30d 21 fires +0.327 fk 19.6% same-sign, all family bars nominally PASS, net below materiality) + rider coverage-gap screen documented NO-SHIP (n 11<15)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "jup/vb TAT shadow collector live since #214/#417 with NO registry read entry",
+    "after": "pre-registered read entry with independent-verification + materiality bars, default KEEP SHADOW",
+    "rationale": "governance gap closed; no unadjudicated arm/stall lever left unnamed; 0 constants touched",
+    "impact": "zero trade behavior; formal weekly 12-28 gets an independent verify task"
   }
 ]

@@ -15362,5 +15362,23 @@
     "category": "arm/stall stack",
     "status": "monitor",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-25T08:52:29+00:00",
+    "idea": "jup TAT@90m candle-OOS first read: 30d 21 fires +$0.327 fk 19.6% same-sign = all 4 family bars nominally PASS but net below $0.50 materiality; registered jup-tat-shadow-oos-read for independent verify at 12-28",
+    "rationale": "Collector live since #214 with zero registry read (governance gap); stall-stack adjudication never covered it; largest unadjudicated arm/stall lever left",
+    "expected_impact": "if independently reproduced >=$0.50/30d: enforce cuts ~21 stalls/30d, saves ~$0.33-0.80/30d",
+    "category": "arm/stall stack",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-25T08:52:29+00:00",
+    "idea": "rider TAT coverage-gap screen CLOSED NO-SHIP: 30d 11 fires +$0.073 (n<15), 60m variant net NEGATIVE (rider armed winners slow to arm — 12/16 not at 0.4% at 60m)",
+    "rationale": "rider owns the largest unarmed bleed (18T -1.71 14d, 0% TAT) but the cohort cannot clear the family bars; documents the screen so it is never re-run",
+    "expected_impact": "none (documentation)",
+    "category": "arm/stall stack",
+    "status": "monitor",
+    "risk": "none"
   }
 ]
