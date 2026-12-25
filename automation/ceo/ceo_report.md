@@ -3057,3 +3057,15 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 16T +0.29 56.3% | 7d 97T -1.22 49.5%
 ### Findings: Rotating Q (24%14=10) — regime memory STALE: data/signal_regime_memory.json updated 2026-10-11 (74d old, bar is 7d), last_updated=None per signal; CURRENT.md's 2-open at 20:15Z now 0 in DB (closed since, not a discrepancy). Equity floor breach still AWAITING T since 12-21 (unchanged, escalated elsewhere).
 ### Recommendation: Re-run scripts/regime_memory.py from DB to refresh signal_regime_memory.json (read-only run deferred to weekly deep run).
+
+## CEO Status — 20261225T024641Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 20T +0.43 65.0% | 7d 100T -0.80 53.0%
+### Findings: Rotating Q (25%14=11) — new signals this week = 0 (AMPLIFY 0 NEW, formal weekly screen Mon 12-28; flip-KPI at 0 AT RISK, deadline 12-28). Alerts clean (disk 85% WARN vacuumed to 85%, 0 Tracebacks). Equity floor breach still AWAITING T (unchanged).
+### Recommendation: None — weekly AMPLIFY screen 12-28 must land >=1 conversion or state why; disk watch at 85%.
+
+## CEO Status — 20261225T064641Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 20T +0.44 65.0% | 7d 101T -0.79 52.5%
+### Findings: clean — both services active, no new errors beyond known freq-deviation WARN. Rotating Q (regime specialists, 14d n>=6): btc-pump-rider+ is HIGH-regime specialist (28T +0.29 WR71.4) vs NORMAL -0.62 WR41.7; atr-trend+ NORMAL specialist (18T +0.31 WR61.1). Equity floor breach still AWAITING T since 12-21.
+### Recommendation: none — equity-floor keep/pause/kill decision remains T's; HIGH/NORMAL specialist split already owned (rider EXTREME LONG gated, atr-trend+ boost in-flight).
