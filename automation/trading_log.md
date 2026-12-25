@@ -56803,3 +56803,39 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL flag already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2026-12-25 06:50 UTC] Hourly Analysis
+
+**Trades:** 0 closed last hour; 1 open (ME grind-breakout-v2+ LONG -0.05)
+**PnL NET:** hour $0.00 | 24h 20T 65.0% NET +$0.28 (gross +$0.44, fees $0.16, payoff 0.98) | 7d 101T 52.5% NET -$1.76 | 14d 191T 49.2% NET -$4.55
+**Size-reduce:** 0.25x (file truth, R2-TIER R1 -50.5%)
+**Storm:** no storm (window-min -0.11% / at-run +0.02%)
+
+**Changes:**
+1. None — no trigger met this hour.
+
+**No Change Needed:**
+- Entry quality: 24h winners avg MAE 0.177% (max 0.486%) < 0.5% OK; losers avg 0.654%
+- atr_sl_hit 0/20 = 0% < 40% → tpsl deployed; profit-monster-trail 15T net +0.49 dominant; hard_max_loss 1T -0.09, manual_trail_hit 1T -0.03, stale_exit 1T -0.07, trail_arm_timeout 1T -0.05, guardian_orphan 1T +0.03 marker
+- Signal quality 24h (net, excl guardian_orphan): jup_yolo_mirrored 3T 100% +0.33; continuation+ 3T 100% +0.08; atr-trend+ 6T 66.7% +0.05; btc-pump-rider+ 2T 50.0% -0.05; bb-squeeze+ 3T 33.3% -0.13; atr-trend- 1T 0% 0.00; ai-trader-auto 1T 0% -0.03
+- Signal inversion: 0 mismatches (24h)
+- 0%-WR n>=3 (1h): EMPTY; guardian_orphan 0 in 1h (1 in 24h marker)
+- Boost: NO CANDIDATE — best atr-trend+ 6T 66.7% net +0.05 fails strict net >$0.05 AND is mid-experiment (12-20 08:55Z boost); stacking destroys REVERT attribution
+- Boost-revert: NO REVERT — atr-trend+ limb-3 FAILED (control fell): post-boost strict 11T 45.5% net -0.20 (n>=10, both numeric limbs fail) but control other-LONG same window 42T 50.0% -1.45 vs matched 7d-pre 69T 53.6% -1.02 and 14d-pre 163T 50.3% -3.89 also soft → report, not revert (prior LOO p=0.304 ns). rider post-pin strict (open>=12-17 13:55) 26T 61.5% net -0.49 → WR limb 61.5>55 → KEEP 1.5; control other-LONG same window 60T 51.7% -0.96. 12-06 PHANTOM skipped. Live weights via _get_source_weight: rider 1.5, atr-trend+ 1.4, atr-trend- 1.3, bb-squeeze+ 0.6, pump-chain+ 1.2, continuation+ 1.3, jup_yolo_mirrored 1.18 (combo file — prior log lines quoting 1.25 read the STATIC fallback, live is 1.18), ai-trader-auto 1.0, continuum-trend+ 1.3, warrior-sr-confirm+ 0.6
+- Arm rate: unarmed 3/20 = 15.0% < 70% (CHOP FLAG cleared 38th hr) — unarmed WR 33.3% net -0.13 vs armed 17T 70.6% +0.41; report-only, no new gate
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ 69.2%/107/+4.45; bb-squeeze+ 78.8%/33/+0.86; atr-trend+ 66.0%/47/+1.47; atr-trend- 64.3%/28/+1.10
+- Trade frequency: 0 close/hr < 20 → not overtrading
+- Regime 48h: NOT NEUTRAL (HIGH 16T 62.5% -0.18 / NORMAL 19T 47.4% -0.17) → no size action (already 0.25x)
+- Direction mix 7d (report-only): LONG 80 : SHORT 21 = 3.8:1 — LONG net -0.98, SHORT net -0.78
+- PG-NETTED: 0 lines in pipeline.log → no new signatures, silent
+- Kill policy: pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+
+**Open Questions:**
+- 24h payoff 0.98 (<1) despite WR 65.0% — wins still smaller than losses
+- atr-trend+ revert: both numeric limbs failing, control soft on both matched windows → stays boosted at 1.4; re-check next hour whether control recovers
+- jup_yolo_mirrored live weight 1.18 vs static 1.25 — auto-tuner/combo divergence, report-only
+- pump-chain+ kill RATIFIED, awaiting T ack
+- size-reduce **0.25x** (file truth, R2-TIER R1 -50.5%)
+- equity < $10 floor — CRITICAL flag already on kanban (report-only)
+
+BY: auto_1hr
