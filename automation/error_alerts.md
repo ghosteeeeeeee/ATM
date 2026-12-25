@@ -9834,3 +9834,13 @@
 ## Error Alerts — 2026-12-25 08:48 UTC
 - **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+TOK+AT, allowing despite TOK filter`
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] CC TOK — continuum says TOK+LEAN_BULL+AT, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-25 09:48 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: FARTCOIN TOK — signal TOK rolled back (prevents retry loop)`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): FARTCOIN TOK — TOK floor: N.N < N`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: TOK floor: N.N < N`
+
+## Error Alerts — 2026-12-25 10:48 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: cess=False, size=None, total_sz=None, notional_usdt=None, entry_price=None`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   [brain.py] ❌ mirror_open TOK for TOK: Insufficient margin to place order. asset=N | N rate-limited, attempt N/N, waiting 1s...`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+TOK+TOK, allowing despite TOK filter`

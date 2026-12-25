@@ -3069,3 +3069,10 @@ Proactive Q (row 5, 19%14): pipeline healthy — both units active.
 ### Numbers: 24h 20T +0.44 65.0% | 7d 101T -0.79 52.5%
 ### Findings: clean — both services active, no new errors beyond known freq-deviation WARN. Rotating Q (regime specialists, 14d n>=6): btc-pump-rider+ is HIGH-regime specialist (28T +0.29 WR71.4) vs NORMAL -0.62 WR41.7; atr-trend+ NORMAL specialist (18T +0.31 WR61.1). Equity floor breach still AWAITING T since 12-21.
 ### Recommendation: none — equity-floor keep/pause/kill decision remains T's; HIGH/NORMAL specialist split already owned (rider EXTREME LONG gated, atr-trend+ boost in-flight).
+
+## CEO Status — 20261225T104642Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 26T +$0.37 50.0% | 7d 108T -$0.86 49.1%
+### Findings: DB truth (24h 26T, not the 20T in CURRENT/kanban — PnL matches +$0.37); equity-floor breach still AWAITING T since 12-21 (size-reduce inert); 5 decision items due 12-26, all with pre-registered NO-CHANGE defaults; alerts show only FARTCOIN hotset floor refusals + disk 85% warning (retention already ran 08:25, 84%).
+### Proactive Q11 (new signals this week): 0 developed (AMPLIFY 0 NEW, Friday light screen) — Flip-KPI at 0, AT RISK for 12-28 formal weekly.
+### Recommendation: T to decide equity floor (keep/pause/kill) — pending 4 days; 12-28 weekly must land ≥1 new signal or state why.
