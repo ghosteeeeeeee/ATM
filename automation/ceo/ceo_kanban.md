@@ -3278,3 +3278,16 @@ BY: auto_1hr
 
 ## TEAM UPDATES
 - [2026-12-25 16:50] auto_1hr: NO CONFIG CHANGE — 0T last hour, 0 open | 24h 25T 40.0% NET -$0.25 (gross -0.07, fees 0.18, payoff 0.70) | no storm (window-min +0.00% / at-run +0.22%) | CHOP cleared 48th hr (unarmed 32.0%<70%) | 4 consecutive negative hour-nets (12-15h, -0.44) but regime NOT NEUTRAL -> no size change (already 0.25x) | boost NO CANDIDATE; revert NO REVERT (atr-trend+ control fell = tape; rider WR limb 55.2 barely keeps) | ARM-BOOST-SHADOW collect: btc-pump-rider+ 68.5%/108/+4.43, bb-squeeze+ 79.4%/34/+0.86, atr-trend+ 63.5%/52/+1.61, atr-trend- 64.3%/28/+1.10 | PG-NETTED 0 lines | pump-chain+ kill pending T ack | equity < $10 CRITICAL
+
+## goal_metrics run 2026-12-25T18:46:42+00:00 (9 action(s))
+- [2026-12-25T18:46:42+00:00] goal-metrics: ❌ [KPI-FAIL] NS1 net $/trade 7d = -0.0245 (target >0) — Tier-N north-star, verdict 20261122T221140Z
+- [2026-12-25T18:46:42+00:00] goal-metrics: ❌ [KPI-FAIL] NS2 rolling 30d fee-net = -9.75 (target >=-2.00; baseline -10.32)
+- [2026-12-25T18:46:42+00:00] goal-metrics: ❌ [KPI-FAIL] R1 30d max DD = -10.05 (-166.7% of equity 6.03) (target >=-50% of equity; baseline -76%)
+- [2026-12-25T18:46:42+00:00] goal-metrics: 🛑 [CIRCUIT-BREAKER] FIRED — NS1 -0.0245 < -0.01 AND NS2 -9.75 < -8.00 for 111 consecutive runs — standing recommendation: SHADOW-ONLY to T (alert-only, no auto-action; clears when NS1 >= -0.01). Verdict 20261221T014344Z rule (b): targeted package first, auto-escalation if NS1 still < -0.01 at the 7d read.
+- [2026-12-25T18:46:42+00:00] goal-metrics: ⚠️ [TIER-H] net 24h (fees in): -0.24 over 23T (target >=0) — FAIL x2 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-25T18:46:42+00:00] goal-metrics: ⚠️ [TIER-H] net 72h (fees in): -1.04 over 52T (target >=0 = sustained) — FAIL x110 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-25T18:46:42+00:00] goal-metrics: ⚠️ [TIER-H] fill ratio 48h LONG:SHORT = 33:3 = 11.0:1 (target <2:1) — FAIL x14 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-25T18:46:42+00:00] goal-metrics: ⚠️ [TIER-H] fleet payoff 14d: 0.47 (aw +0.050 / al -0.106) over 199T (target >=1.2; baseline ~1.05) — FAIL x211 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
+- [2026-12-25T18:46:42+00:00] goal-metrics: 🔴 [CRITICAL] equity $6.03 < $10 floor — RECOMMEND kill-switch review to T (report-only: no switch, no flag, no trade path touched)
+## TEAM UPDATES
+- [2026-12-25 18:50] auto_1hr: NO config change — 0T last hour; 24h 23T 43.5% NET -$0.18 (payoff 0.69); no storm; CHOP FLAG cleared 50th hr (unarmed 30.4%); boost no candidate; no revert (atr-trend+ control fell = tape); rider KEEP 1.5 (WR limb 55.2); size-reduce 0.25x
