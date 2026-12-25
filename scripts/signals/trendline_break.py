@@ -268,15 +268,80 @@ def run(prices_dict=None):
                     # merge-by-direction machinery dedups any later re-breaks;
                     # the would-fire head is already logged above
                     try:
-                        from signal_schema import add_signal
+                        from signal_schema import add_signal, mark_signal_executed
                         # timeframe = the generation's OWN TF (BUG-137)
                         # confidence 80 (was 65): the pipeline's unproven-
                         # family quality gate wants >=75 in the NORMAL vol
                         # regime ("need>=75 or proven family" — the PG has no
                         # ai-trader-trend history yet); the regime/score/rep
                         # multipliers stack on top of this, unchanged
-                        add_signal('BTC', direction.upper(), SOURCE, SOURCE,
-                                   confidence=80, price=close, timeframe=tf)
+                        sig_id = add_signal('BTC', direction.upper(), SOURCE, SOURCE,
+                                            confidence=80, price=close, timeframe=tf)
+                        # ── the piggyback (the CEO 2026-12-25: "re-use, no new
+                        # machinery — it should piggy back on the existing
+                        # ai-trader setup"): the confirmed break opens through
+                        # the SAME brain.py flow the ai-trader family uses —
+                        # the precheck (the doctrine: never buy oversold /
+                        # short overbought — a FAIL BLOCKS an automated trade
+                        # and is reported), the explicit levels (the structure
+                        # stop = the break's own line, the 2:1 target), the
+                        # house size + 5x. On success the signal is marked
+                        # executed so the compactor's queue (which ate every
+                        # one-shot at its seams) never fires it a second time;
+                        # on rejection the queue keeps it as the fallback.
+                        import subprocess
+                        _scripts = os.path.dirname(os.path.abspath(__file__))
+                        _pre = subprocess.run(
+                            [sys.executable,
+                             os.path.join(_scripts, 'ai_trader_precheck.py'),
+                             'BTC', direction.upper()],
+                            capture_output=True, text=True, timeout=60,
+                            cwd=_scripts)
+                        _pre_out = ((_pre.stdout or '') + (_pre.stderr or '')).strip()
+                        _log(f"[trendline] precheck rc={_pre.returncode}: {_pre_out[-400:]}")
+                        if _pre.returncode != 0:
+                            _log(f"[trendline] precheck FAIL — the doctrine blocks "
+                                 f"this {direction.upper()} (reported, not hidden); "
+                                 f"no trade, the signal stays queued")
+                        else:
+                            _risk = abs(close - line) or (atr or 100.0) * 0.5
+                            _sl = line
+                            _tgt = (close + 2 * _risk if direction == 'long'
+                                    else close - 2 * _risk)
+                            from hermes_constants import LIVE_TRADING_ENABLED
+                            _mode = ['--real'] if LIVE_TRADING_ENABLED else ['--paper']
+                            _cmd = ([sys.executable,
+                                    os.path.join(_scripts, 'brain.py'),
+                                    'trade', 'add', 'BTC', direction.lower(),
+                                    '11.20', str(round(close, 6)),
+                                    '--exchange', 'Hyperliquid',
+                                    '--strategy', f'Hermes-{SOURCE}',
+                                    '--signal', SOURCE,
+                                    '--confidence', '80',
+                                    '--leverage', '5',
+                                    '--sl', str(round(_sl, 6)),
+                                    '--target', str(round(_tgt, 6))]
+                                   + _mode)
+                            _r = subprocess.run(_cmd, capture_output=True,
+                                                text=True, timeout=120,
+                                                cwd=_scripts)
+                            _out = ((_r.stdout or '') + (_r.stderr or '')).strip()
+                            _log(f"[trendline] brain add rc={_r.returncode}: {_out[-500:]}")
+                            if _r.returncode == 0 and 'REJECTED' not in _out:
+                                _log(f"[trendline] TRADE OPENED gen{gen_id} "
+                                     f"{direction.upper()} at {close:,.0f} "
+                                     f"sl={_sl:,.0f} target={_tgt:,.0f} "
+                                     f"(the ai-trader piggyback)")
+                                if sig_id:
+                                    try:
+                                        mark_signal_executed(
+                                            'BTC', direction.upper(), 'EXECUTED',
+                                            signal_id=sig_id)
+                                    except Exception:
+                                        pass
+                            else:
+                                _log(f"[trendline] brain add REJECTED/failed — the "
+                                     f"queue keeps the signal as the fallback path")
                         _log(f"[trendline] LIVE gen{gen_id} {direction.upper()} "
                              f"emitted at {close:,.0f} (knit {line:,.0f}, "
                              f"{fit['method']}, touches={touches})")
