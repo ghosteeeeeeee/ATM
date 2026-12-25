@@ -1904,6 +1904,16 @@ PUMP_CHAIN_SHORT_DEAD_GAP_MIN = -0.5 # brain_auditor 2026-10-16: death-gap band.
 PUMP_CHAIN_SHORT_DEAD_GAP_MAX = 0.2
 PUMP_CHAIN_SHORT_DEAD_GAP_BLOCK_ENABLED = True  # Revert: set False. Exec-time in decider_run.py (mirror of PUMP_CHAIN_LONG_MAX_ENTRY_GAP).
 
+# ── exec-time GAP-FLOOR (MoE panel #3) ──────────────────────────────────────
+# CEO 2026-12-25: trades since 2026-11-19 with |gap_at_entry| < 1.0% at exec =
+# 375T net-of-fee -$9.79 of the total -$11.50 bleed (MoE panel #3 evidence).
+# Exec-time in decider_run.py (beside PUMP-CHAIN-GAP-BLOCK hooks). Shadow first:
+# logs would-block counterfactuals to gap_floor_shadow.jsonl; ENFORCE must stay
+# False until soak review — flipping it ON is a CEO call (BUG-068 inversion class).
+EXEC_GAP_FLOOR_MIN_PCT = 1.0        # CEO 2026-12-25: block |gap_at_entry| < 1.0% at exec (MoE panel #3, -$9.79/375T)
+EXEC_GAP_FLOOR_SHADOW = True        # log would-block counterfactual to gap_floor_shadow.jsonl
+EXEC_GAP_FLOOR_ENFORCE = False      # MUST stay False — shadow only (BUG-068 gate-inversion class)
+
 # ── SHORT Continuum Phase Filter ─────────────────────────────────────────────
 # plans/continuum-filter-analysis.md 2026-10-01 — 338T/14d
 # SHORT by continuum state: extreme bearish (score<5, z=STRONG_NEG) 27T 48.1% (best);

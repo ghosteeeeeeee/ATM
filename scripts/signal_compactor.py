@@ -6615,7 +6615,7 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                         c.execute("""
                             UPDATE signals
                             SET decision = 'EXPIRED',
-                                decision_reason = %s,
+                                decision_reason = ?,
                                 expired_at = CURRENT_TIMESTAMP,
                                 updated_at = CURRENT_TIMESTAMP
                             WHERE id = ?

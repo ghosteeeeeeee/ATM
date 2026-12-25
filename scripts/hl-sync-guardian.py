@@ -560,6 +560,26 @@ def _retry_phantom_close_fills():
             pass
 
 
+def backfill_pnl_clobber_guard(total_pnl, amount_usdt, hl_raw_move_pct):
+    """True when the HL closed_pnl sum is safe to write over the computed row.
+
+    ponytail: one-sided guard for the observed failure only — a dust/race close
+    fill sums to ~0 while the price move (same function, wavg_exit vs entry)
+    is material. Writing that pair stores pnl_usdt=0.00 against a material
+    pnl_pct, which every WR/kill screen then counts as a non-win.
+    Upgrade path: also reject material-total vs ~0-implied if that ever shows.
+    """
+    try:
+        if total_pnl is None or amount_usdt is None or hl_raw_move_pct is None:
+            return True
+        if abs(float(total_pnl)) >= 0.005:
+            return True
+        implied = float(amount_usdt) * float(hl_raw_move_pct) / 100.0
+        return abs(implied) < 0.011
+    except (TypeError, ValueError):
+        return True
+
+
 def _backfill_hl_pnl_recent_closes():
     """
     FIX (2026-08-21): Position_manager closes trades BEFORE guardian runs,
@@ -629,6 +649,17 @@ def _backfill_hl_pnl_recent_closes():
                 hl_raw_move = ((wavg_exit - entry_px) / entry_px) * 100
             lev = float(leverage) if leverage else 10
             hl_pnl_pct = round(hl_raw_move * lev, 4)
+
+            # Audit #433: dust/race close fills sum to ~0 closed_pnl while the
+            # price move above is material — writing both halves stores
+            # pnl_usdt=0.00 against a material pnl_pct (STX#17579 12-25:
+            # closed_pnl +0.0006 vs price-implied +0.0914), which flips the
+            # bb-squeeze+ kill screen WR 52.4% -> 47.6%. Keep the computed row.
+            if not backfill_pnl_clobber_guard(total_pnl, amount_usdt, hl_raw_move):
+                log(f'  {token}#{trade_id} HL PNL backfill SKIPPED: closed_pnl '
+                    f'{total_pnl:+.4f} vs price-implied '
+                    f'{float(amount_usdt) * hl_raw_move / 100.0:+.4f} — keeping computed', 'WARN')
+                continue
 
             # PG-NETTED sibling rule (bug_hunter #391 finding 2): netted-group
             # rows all map to ONE HL close — only the group leader (lower id)

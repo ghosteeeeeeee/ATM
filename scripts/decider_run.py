@@ -6790,6 +6790,65 @@ def run(dry_run=False):
         except ImportError:
             pass
 
+        # ── exec-time GAP-FLOOR shadow gate (MoE panel #3, CEO 2026-12-25) ──
+        # Trades since 2026-11-19 with |gap_at_entry| < 1.0% at exec = 375T
+        # net-of-fee -$9.79 of the total -$11.50 bleed. Shadow: every would-block
+        # counterfactual appends to gap_floor_shadow.jsonl. NEVER blocks while
+        # EXEC_GAP_FLOOR_ENFORCE=False (BUG-068 gate-inversion class: shipping a
+        # gate that blocks when it should only log is the known failure — do not
+        # repeat it). Revert: ENFORCE stays False; no constant needs flipping to
+        # disable logging (EXEC_GAP_FLOOR_SHADOW=False).
+        try:
+            from hermes_constants import (
+                EXEC_GAP_FLOOR_MIN_PCT,
+                EXEC_GAP_FLOOR_SHADOW,
+                EXEC_GAP_FLOOR_ENFORCE,
+            )
+            if _gap_at_entry is not None and abs(_gap_at_entry) < EXEC_GAP_FLOOR_MIN_PCT:
+                # volatility regime: signal-time stamp first (sig['volatility_regime']
+                # set by vol-gate v2), else live reclass (same pattern as winner-cell).
+                _gfd_regime = sig.get('volatility_regime')
+                if not _gfd_regime:
+                    try:
+                        from volatility_gate_v2 import get_atr_pct as _gfd_get_atr, classify_volatility as _gfd_cls
+                        _gfd_regime = _gfd_cls(_gfd_get_atr(token))
+                    except Exception:
+                        _gfd_regime = None
+                _gfd = _gap_floor_decision(
+                    _gap_at_entry, direction, _gfd_regime,
+                    EXEC_GAP_FLOOR_ENFORCE, EXEC_GAP_FLOOR_SHADOW,
+                    EXEC_GAP_FLOOR_MIN_PCT,
+                )
+                if _gfd['should_log']:
+                    # Shadow log must NEVER block or crash a real fill — catch
+                    # everything around the write (requirement: fail-silent).
+                    try:
+                        _gfd_rec = {
+                            'ts': time.time(),
+                            'token': token,
+                            'signal_type': sig.get('signal_type'),
+                            'source': source,
+                            'direction': direction,
+                            'gap_at_entry': _gap_at_entry,
+                            'volatility_regime': _gfd_regime,
+                            'would_block_full': _gfd['would_block_full'],
+                            'would_block_cell': _gfd['would_block_cell'],
+                            'enforced': EXEC_GAP_FLOOR_ENFORCE,
+                        }
+                        with open(os.path.join(HERMES_DATA, 'gap_floor_shadow.jsonl'), 'a') as _gfd_f:
+                            _gfd_f.write(json.dumps(_gfd_rec) + '\n')
+                            _gfd_f.flush()
+                    except Exception as _gfd_e:
+                        log(f'  [GAP-FLOOR-SHADOW] err {token}: {_gfd_e}')
+                if _gfd['blocked']:
+                    log(f'  🎯 [GAP-FLOOR-BLOCK] {token} {direction} BLOCKED — |gap|={abs(_gap_at_entry):.2f}%<{EXEC_GAP_FLOOR_MIN_PCT}% (375T -$9.79 since 2026-11-19)')
+                    if sig_id:
+                        release_signal_claim(sig_id, 'SKIPPED', reason='post-claim block: GAP-FLOOR |gap_at_entry| below floor at execution')
+                    skipped += 1
+                    continue
+        except ImportError:
+            pass
+
         # ── atr-trend wrong-side regime block (brain_auditor #316, 2026-11-29) ──
         # Block atr-trend- SHORT against low-conf LONG_BIAS coin regime. Watchdog
         # pattern: LDO #17156 conf16 / APT #17157 conf45 hard_max_loss shorts while
@@ -7040,6 +7099,26 @@ def run(dry_run=False):
     _update_decider_heartbeat()
 
     return entered, skipped
+
+
+def _gap_floor_decision(gap, direction, regime, enforce, shadow, min_pct):
+    """Pure exec-time gap-floor decision (MoE panel #3, CEO 2026-12-25).
+
+    would_block_full: gap is not None and |gap| < min_pct.
+    would_block_cell: full hit AND regime=='HIGH' AND direction LONG —
+                      counterfactual dimension recorded in the shadow log.
+    should_log:       full hit and (shadow or enforce) — writes the jsonl line.
+    blocked:          enforce AND full hit — shadow mode (enforce=False) NEVER
+                      blocks (BUG-068 gate-inversion class: a gate that blocks
+                      when it should only log is the known failure).
+    """
+    full = gap is not None and abs(float(gap)) < min_pct
+    return {
+        'would_block_full': full,
+        'would_block_cell': full and regime == 'HIGH' and str(direction or '').upper() == 'LONG',
+        'should_log': full and bool(shadow or enforce),
+        'blocked': bool(enforce) and full,
+    }
 
 
 if __name__ == '__main__':

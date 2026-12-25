@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-25 06:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-25 12:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,445 | **WR:** 51.9% | **PnL:** -151.94%
+- **Total trades (all time):** 4,454 | **WR:** 52.0% | **PnL:** -149.05%
 - **Date range:** 2026-07-29 → 2026-12-25
 
 ---
@@ -11,7 +11,8 @@
 
 | Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
 |--------|-----|------|-------|--------|-------|--------|---------|--------|
-| atr-trend+ | LONG | 2 | 100.0% | +0.64 | 6 | 100.0% | +1.77 | ❓ |
+| atr-trend+ | LONG | 3 | 66.7% | +1.39 | 9 | 88.9% | +3.16 | ❓ |
+| btc-pump-rider+ | LONG | 3 | 66.7% | +1.00 | 5 | 60.0% | +0.38 | ❓ |
 
 ---
 
@@ -25,8 +26,7 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| bb-squeeze+ | LONG | 3 | 33.3% | -0.95 | ENABLED | Needs more data |
-| btc-pump-rider+ | LONG | 2 | 50.0% | -0.62 | ❓ | Needs more data |
+| bb-squeeze+ | LONG | 4 | 50.0% | -0.09 | ENABLED | Needs more data |
 
 ---
 
@@ -44,9 +44,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] bb-squeeze+ LONG** — WR=33.3%, PnL=-0.95% over 3 trades. Monitor next cycle.
-2. **[WATCH] btc-pump-rider+ LONG** — WR=50.0%, PnL=-0.62% over 2 trades. Monitor next cycle.
-3. **[KEEP] 1 winning combos** — atr-trend+. LONG side dominant.
+1. **[WATCH] bb-squeeze+ LONG** — WR=50.0%, PnL=-0.09% over 4 trades. Monitor next cycle.
+2. **[KEEP] 2 winning combos** — atr-trend+, btc-pump-rider+. LONG side dominant.
 
 ---
 
