@@ -6839,5 +6839,16 @@
     "after": "2 EXTEND (01-01), 1 CLOSED NO-SHIP, 1 DONE KEEP",
     "rationale": "Pre-registered deadline reads; bars measured, not lowered",
     "impact": "Zero trading behavior; offense queue honest"
+  },
+  {
+    "timestamp": "2026-12-25T04:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #430 disposition: registered kill-bbsqueeze-long-remeasure (eval, due 2026-12-28) — NO-KILL verdict on bb-squeeze+ LONG with mechanical kill trigger (formal screen OR 30d net<=0 OR 3rd neg week); watchdog age=2 kill-candidate flag discharged with data",
+    "type": "monitoring",
+    "file": "data/shadow_disposition.json",
+    "before": "no bb-squeeze kill-eval disposition",
+    "after": "kill-bbsqueeze-long-remeasure open due 12-28",
+    "rationale": "Formal kill screen not met (WR 50.0), 30d +0.01, oscillating series, kill-vacuum 2/3, all tune paths exhausted — kill premature but age=2 flag needs mechanical close",
+    "impact": "Next read 12-28 formal weekly is mechanical; zero trading behavior this run"
   }
 ]

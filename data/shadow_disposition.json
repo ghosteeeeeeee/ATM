@@ -5273,6 +5273,15 @@
       "threshold": "CONFIRMED NEGATIVE before blocking: SOL ALL signals 30d 55T 60%WR net -$2.20 | 90d 145T 62%WR net -$2.36 (never positive any window; both directions negative: LONG 90d -1.41/102T, SHORT -0.96/43T). jup_yolo ALL 30d 77T 64%WR gross -0.96 fees 1.12 net -$2.08; 7d -$0.99; 94% of bleed = SOL (SOL x jup 30d -$1.95; all-time127T gross +0.31 fees1.96 net -1.65). Counterpoint noted: jup on NON-SOL 30d 27T 70%WR net -$0.13 = breakeven — the pair is the poison, but T ordered both full blocks.",
       "default_action": "pair-only block; one-line revert = add SOL back to TRADEABLE_MARKETS + mirror restart",
       "evidence": "Mechanisms: SOL -> LONG_BLACKLIST entry (SHORT already present; SOL is BROAD_MARKET_TOKENS so price feed survives SKIP — HYPE lesson applied, verified not in SKIP_TOKENS). jup_yolo_mirrored -> SIGNAL_SOURCE_BLACKLIST entry (solo+combos blocked via validate_source, r2v2 precedent; mirror service keeps running, signals die at hotset gate). Both one-line reverts. Open jup trade left to the exit engine. NOT in CEO_PROTECTED."
+    },
+    {
+      "id": "kill-bbsqueeze-long-remeasure",
+      "kind": "eval",
+      "status": "open",
+      "due": "2026-12-28T00:00:00Z",
+      "desc": "bb-squeeze+ LONG kill evaluation (watchdog pattern_alert age=2, run #430): NO-KILL VERDICT this run. Formal kill screen (14d n>=15 AND WR<50 AND net<0) NOT MET (20T WR 50.0% net -0.38 — WR exactly at bar); 30d net +0.01 positive; weekly series oscillates around zero (-0.03/-0.09/+0.25/+0.26/-0.28/-0.32, 2 consecutive neg weeks = dip not decay); kill-vacuum 2/3 (trade_watchdog.py:1684); all tune paths exhausted (reband NO-SHIP #344, RSI-reband-r2 dead, chop/neutral-exempt done, clone-hunt NO-SHIP #429, entry filters rejected x4 #412-414/#427, arm-rate axis p=0.102 fails p<0.05 bar #194); weight already 0.6. MECHANICAL KILL TRIGGER for 12-28 formal weekly re-measure: KILL BOLLINGER_SQUEEZE_PLUS_ENABLED=False if ANY of (a) formal screen fires (14d WR<50 with n>=15 and net<0), (b) 30d net<=0, (c) 3rd consecutive negative week closes. Else EXTEND. Data: 7d 10T -0.60 WR30 arm 3/10; 14d 20T -0.38 WR50 arm 8/20 (40% reach, only <55% cohort); 30d 33T +0.01. Autopsy: 3/4 recent losers = +0.6-1.0% pre-entry run-up then reversal (population run-up filter refuted #427 n=465, fk 66 winners — stays closed).",
+      "created_by": "brain_auditor #430",
+      "created_at": "2026-12-25T04:45:00Z"
     }
   ],
   "updated_at": "2026-12-25T00:49:17+00:00",

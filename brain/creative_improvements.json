@@ -15335,5 +15335,32 @@
     "category": "amplify targeting",
     "status": "suggested",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-25T04:45:00+00:00",
+    "idea": "bb-squeeze+ NO-KILL with pre-registered mechanical kill trigger (kill-bbsqueeze-long-remeasure due 12-28)",
+    "rationale": "Formal kill screen NOT met (14d WR 50.0 exactly, not <50); 30d net +0.01; weekly series oscillates around zero (2 up 2 down = dip not decay); kill-vacuum 2/3; all 6 tune paths dead (reband/RSI-reband/exempts/clone-hunt/entry-filters x4/arm-axis p=0.102). Killing at the bottom of a mean-reverting series is the exact noise-kill the screen exists to prevent — but age=2 watchdog flag needs a mechanical close, not another punt.",
+    "expected_impact": "Next read is mechanical: kill if formal screen fires OR 30d net<=0 OR 3rd consecutive negative week; else extend. Removes evaluation latency without shipping an unverified kill.",
+    "category": "kill discipline",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-25T04:45:00+00:00",
+    "idea": "chop-bleed concentration map — owner-alignment check instead of a new entry gate",
+    "rationale": "7d unarmed bleed -3.87 decomposes to rider LONG 25% + bb-squeeze LONG 18% + jup LONG 13% = 56% in exactly 3 signals that all have live owners (#417/#418 + new bbsqueeze disposition); tail 44% spread across 8 signals none >$0.30. Entry filters measured-rejected x4, stall-stack adjudicated NO SHIP. The right move is verifying owner coverage, not inventing gate #12.",
+    "expected_impact": "Zero new gates; confirms 100% of material chop-bleed has a named owner with a deadline",
+    "category": "entry quality",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-25T04:45:00+00:00",
+    "idea": "per-signal ARM-RATE AXIS: first raw-trigger candidate measured and FAILED the significance bar",
+    "rationale": "#194 pre-registered axis (live signal, 14d n>=15, arm%<50, net<0, p<0.05, fk<20% -> confidence dampen). bb-squeeze LONG hits every limb except p: 8/20=40% vs system 56.6%, one-sided binom p=0.102. Not shippable at n=20.",
+    "expected_impact": "Axis stays pre-registered; re-test bb-squeeze at n>=25 or next signal crossing trigger with significance. Prevents the n=20 noise-ship the verification rules exist to catch.",
+    "category": "arm/stall stack",
+    "status": "monitor",
+    "risk": "low"
   }
 ]
