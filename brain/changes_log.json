@@ -6905,5 +6905,16 @@
     "after": "deleted",
     "rationale": "confusion hazard for shadow inventories; no repo code path opens it",
     "impact": "zero trading impact"
+  },
+  {
+    "timestamp": "2026-12-26T12:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #436: registered prearmed-knife-band-ceo-question disposition (eval, due 2026-12-28) — knife-band <35 ladder SHORT fills 6T -0.51 vs 35-45 band 5T +1.07; CEO 11-20 prearmed skip is the mechanism; NOT shipped (n<20 + CEO ruling)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "no entry",
+    "after": "open eval due 12-28",
+    "rationale": "BANANA knife doctrine vs CEO prearmed exception — surface the measured cost to CEO at formal weekly",
+    "impact": "tracking only, zero trading behavior"
   }
 ]

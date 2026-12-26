@@ -15470,5 +15470,33 @@
     "category": "hygiene",
     "status": "shipped",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-26T12:45:00Z",
+    "idea": "PREARMED KNIFE-BAND CEO QUESTION: restore only the hard knife floor (RSI<35) on --prearmed fills, keep soft floor (45) skipped",
+    "rationale": "CEO 2026-11-20 directive skips BOTH RSI gates on prearmed ladder fills; BANANA doctrine says knife dead on EVERY path. Measurement: knife-band (<35) ai-trader SHORT ladder fills 30d 6T -0.51 16.7% vs 35-45 band 5T +1.07 — the exception is the losing limb. #17585 filled RSI 11.80 with zero EXEC-RSI-FLOOR line.",
+    "expected_impact": "avoid ~$0.51/30d knife-band bleed, keep CEO's catch-the-shorts fills in 35-45 band",
+    "category": "entry sniper",
+    "status": "presented-to-CEO",
+    "risk": "low",
+    "sample": "n=6 < 20 bar — monitor/CEO question, NOT shipped"
+  },
+  {
+    "date": "2026-12-26T12:45:00Z",
+    "idea": "CHOP-FLAG CALIBRATION: measure chop-flag (unarmed>=70%) -> next-4h arm-rate/net as watchdog portfolio_health input (not a gate)",
+    "rationale": "flag fired 67 consecutive hours report-only and predicts nothing because nobody reads it; #390 carried 'arm-rate as primary health input' still not adopted; entry gates rejected x4 so this is a readout lever, not a filter",
+    "expected_impact": "health score stops reading OK during 90%+ chop-bleed windows",
+    "category": "process",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-26T12:45:00Z",
+    "idea": "Stamp entry-RSI band (knife<35 / soft 35-45 / clean>=45) into rung_fill_governor ab_results attribution",
+    "rationale": "A/B param ladder (creek_mode/escape_bypass/cont_escape/z_cooloff) walks blind to fill-time RSI; v3_takeoff net +0.20/14d hides a -0.51 knife subset",
+    "expected_impact": "zero behavior; future arm judgments see band composition",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

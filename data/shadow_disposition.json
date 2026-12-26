@@ -5318,8 +5318,22 @@
       "due": "2026-12-28T00:00:00Z",
       "created_by": "brain_auditor #433",
       "notes": "ROOT CAUSE (audit #433, 2026-12-25): scripts/hl-sync-guardian.py _backfill_hl_pnl_recent_closes() sums HL fill closed_pnl over a trailing 5-min window and writes it to pnl_usdt, while pnl_pct in the SAME UPDATE is derived independently from wavg_exit vs entry_px. When the close fills found are dust/race residue the two halves contradict: STX#17579 closed_pnl +0.0006 vs price-implied +0.0914 -> row stores pnl_usdt=0.00 / pnl_pct=4.1160.\nEVIDENCE: 45/332 \"HL PNL backfill\" writes in logs/pipeline.log wrote |total|<0.005; 22/480 30d closed rows fail the accounting_reconciliation arith bar (|pnl_usdt - price_move*COALESCE(hl_notional_usdt,amount_usdt)| >= 0.011); 6 armed profit-monster-trail winners on 2026-12-25 alone stored 0.00 (STX/PENGU/CFX/PENGU/SOL/AVAX). 24h WR reads 40.0% on pnl_usdt vs 64.0% on pnl_pct sign. 30d net understated.\nSHIPPED THIS RUN: one-sided guard backfill_pnl_clobber_guard() + 9/9 self-check (scripts/test_backfill_pnl_guard.py) + py_compile OK. Guard skips the write when |closed_pnl|<0.005 but price-implied >=0.011, keeping the position_manager-computed row. Service restart pending; bug_hunter review invoked.\nSTILL OPEN (needs T / 12-28): (1) historical repair of the 22 corrupted rows — derive from entry/exit/amount, do NOT rewrite unilaterally; (2) why HL closed_pnl is dust for these fills (5-min window picking a residual close fill after the trail/orphan double-close race seen at 10:37:45-10:37:54 on STX); (3) numeric(15,2) scale cannot represent sub-cent pnl at all — column widen is a separate T decision.\nPRIOR ART: session_brain no prior art found for this specific clobber (queries run 2026-12-25). Related but different: 2026-11-20 pnl_usdt drift / --skip-hl inflated rows."
+    },
+    {
+      "id": "prearmed-knife-band-ceo-question",
+      "kind": "eval",
+      "status": "open",
+      "created_at": "2026-12-26T12:45:00Z",
+      "created_by": "brain_auditor #436",
+      "deadline": "2026-12-28T00:00:00Z",
+      "owner": "CEO",
+      "stream": "--prearmed skips BOTH RSI gates on pending ladder fills (CEO 2026-11-20, trade_watchdog.py:3316-3322) — knife-band cost measurement",
+      "evidence": "PG 30d: ai-trader-auto SHORT entry_rsi<35 = 6T -0.51 16.7% WR (all rung_fill_governor:v3_takeoff ladder fills; #17585 filled RSI 11.80 with zero EXEC-RSI-FLOOR line) vs entry_rsi 35-45 = 5T +1.07. Session brain cit [ai-trader chop 2026-12-08]: floors-not-catching-ai-trader-shorts investigated; bear-override fixed; remaining gap is the deliberate prearmed skip.",
+      "threshold": "CEO question only — restore hard knife floor (35) on --prearmed while keeping soft floor (45) skipped? SHIP only if CEO approves AND n grows >=10 with knife band still negative. Default: NO CHANGE (CEO 11-20 ruling stands, n=6 < 20 bar).",
+      "default_action": "NO CHANGE — CEO ruling stands unless CEO reopens",
+      "notes": "Presented at formal weekly 12-28 alongside kill-bbsqueeze/flip-KPI. Not a pattern ship: sample below bar, doctrine tension only."
     }
   ],
-  "updated_at": "2026-12-25T08:51:31+00:00",
-  "updated_by": "brain_auditor #431"
+  "updated_at": "2026-12-26T12:45:00Z",
+  "updated_by": "brain_auditor #436"
 }
