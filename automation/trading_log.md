@@ -57737,3 +57737,30 @@ BY: auto_1hr
 - equity $5.89 (goal_progress, verified) < $10 floor — CRITICAL already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2026-12-26 08:25 UTC] Daily Orchestrator — retention re-run #6 executed (disk 85%→84%), sweep clean
+
+**Task:** 12h daily-orchestrator run. Intelligence sweep → 1 actionable item (retention gate met at 85%), executed.
+
+**IMPLEMENTED:**
+1. **price_history_retention_30d re-run #6 (L1 ops):** gate df≥85% met 08:14. Export `price_history_gt30d_20261226.gz` (162,720 rows, keep ≥2027-01-02) → batched delete 162,720 (5,059,345 → 4,896,625) → 7 timers stopped, 0 in-flight, VACUUMs signals −13MB / coin −55MB, timers restored 7/7 (dormant 2 untouched) → /tmp stale .so 70 files >1d deleted −372M (/tmp 1,042M → 670M). **Disk 85% → 84%** (19G free). All verification PASS: count 4,896,853 / >30d residual 226 (in-flight), quick_check ok both DBs, freelist 0, db-locked 0, smoke OK, pipeline resumed 08:16:55 clean through 08:22:29, 0 new Tracebacks (5 known pre-existing), timers exact-match pre-state. 0 constants, 0 trading changes. Detail: Execution Record #6 in plan file.
+
+**SWEEP (all clean):**
+- health-monitor: all OK hourly (anomaly-only, no WARN since 07:23)
+- auditor-verify: OK hourly, 0 constants changes
+- pipeline: 0 Tracebacks 24h, 0 db-locked, Portfolio clean 08:22
+- auto-1hr: NO CONFIG CHANGE ×7 (07:50 latest: 24h 13T 15.4% NET -$0.45, equity $5.89 < $10 floor CRITICAL)
+- signal_report: 0 inversions; watchdog recommendations regenerated hourly (runtime churn, benign)
+- brain_auditor #434 (04:49): LONG_RSI_CEILING 75→70 re-measure bars all met early, CEO package presented, shipped nothing (CEO-gated); 12-26 queue closed by #433
+- timers: active (79 hermes units listed); shadow-disposition next 08:15 daily
+- Tracebacks 24h: all transient ad-hoc query errors inside brain_auditor/auto_1hr agent sessions (sqlite/psycopg2 one-liners, self-retried) — no system regressions; pipeline.log holds only 5 known 12-22 pre-existing
+
+**PLANS:** none new since 12-23 (`price_history_retention_30d.md` only, now at Execution Record #6). 12-26 ×5 queue served by brain_auditor #433/#434.
+
+**CRITICAL (report-only, unchanged):** equity $5.89 < $10 floor — AWAITING T since 12-21 (keep/pause/kill-switch). Size-reduce 0.25x INERT (HL min #293).
+
+**RECOMMENDATIONS TO T (not acted):** opencode.db 15G retention · /tmp .so cache-retention · mtf tuner 763M prune · pump-chain+ ack · LONG_RSI_CEILING 75→70 package (brain_auditor #434).
+
+**NEXT:** retention gate df≥85% again (1d cadence, opencode.db-driven) · 12-27 ×3 queue (brain_auditor) · 12-28 formal weekly (kill-vacuum 3rd read, hotset-pin, bb-squeeze eval) · standing T items.
+
+BY: daily_orchestrator
