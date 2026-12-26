@@ -15443,5 +15443,32 @@
     "category": "arm/stall",
     "status": "monitor",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-26T08:41:00Z",
+    "idea": "ZEROED-POSITIVE trades count as non-wins in every WR formula (pnl_usdt>0) — 14d WR_all 45.9% vs decided-only 50.0% (11 zeroed-pos at $11 notional)",
+    "rationale": "sub-$0.005 moves round pnl_usdt to 0.00; kill screens/steers understate WR by ~4pp; no kill eval flips (bb-squeeze decided 47.1% still <50)",
+    "expected_impact": "measurement accuracy only; changing kill-bar semantics is CEO-gated (makes kills harder)",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-26T08:41:00Z",
+    "idea": "AMPLIFY 7d-leg veto executed with data — all 6 n>=10 net>0 30d winner cells fail fresh 7d legs (rider -0.11 / jup -0.07 / bb-squeeze -0.30 / atr-trend+ -0.14 / atr-trend- -0.21 / continuation+ -0.01)",
+    "rationale": "implements #404 creative; 0 NEW amplify is the rule output; formal weekly 12-28 re-ranks",
+    "expected_impact": "prevents shipping30d cells that are already bleeding this week",
+    "category": "process",
+    "status": "documented",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-26T08:41:00Z",
+    "idea": "orphan data/gate_shadow.db deleted (2nd time — recreated 12-24 after prior close); real DB brain/gate_shadow.db health OK capture 0.99",
+    "rationale": "confusion hazard for clone-hunt inventories; no repo code path opens data/ path; if recurrence, trace with inotify",
+    "expected_impact": "cleaner shadow source inventories",
+    "category": "hygiene",
+    "status": "shipped",
+    "risk": "none"
   }
 ]

@@ -6894,5 +6894,16 @@
     "after": "done — bars met, CEO presentation delivered in kanban #434",
     "rationale": "Pre-registered re-measure bars all pass on fresh PG; early-serve pattern; sub-band split (65-70 healthy +0.12/14d vs 70-75 rot -0.56/14d) makes the 70 cut surgical",
     "impact": "CEO decision pending: if approved, blocks ~14d 11T -0.56 band at detection for Grade B/Neutral LONGs; 30d winner cost upper bound +$0.30"
+  },
+  {
+    "timestamp": "2026-12-26T08:41:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #435: deleted 0-byte orphan data/gate_shadow.db (recreated 12-24 after prior close; producers write brain/gate_shadow.db, health capture 0.99); 0 trading-constant changes",
+    "type": "tweak",
+    "file": "data/gate_shadow.db",
+    "before": "0-byte orphan present",
+    "after": "deleted",
+    "rationale": "confusion hazard for shadow inventories; no repo code path opens it",
+    "impact": "zero trading impact"
   }
 ]
