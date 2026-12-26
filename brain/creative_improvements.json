@@ -15416,5 +15416,32 @@
     "category": "governance",
     "status": "shipped",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-26T04:45:00Z",
+    "idea": "Surgical LONG RSI ceiling 75->70 — sub-band split proves 65-70 healthy (+0.12/14d WR66.7) vs 70-75 rot (-0.56/14d WR18.2, 7d 12.5%); Grade-A detection ceiling 80 preserves exceptional R:R; all pre-registered bars met early (n=25, -1.30, both halves negative)",
+    "rationale": "eval-long-rsi-ceiling-70-remeasure bars met a day early; resolves #430's 65-75 sign-flip confound — rot is isolated to 70-75",
+    "expected_impact": "blocks 14d 11T -0.56 band at detection for Grade B/Neutral; winner cost upper bound +$0.30/30d",
+    "category": "entry sniper",
+    "status": "presented-to-CEO",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-26T04:45:00Z",
+    "idea": "Grade-A ceiling asymmetry: detection ceiling 80 vs exec SIGNAL_FILTER_RSI_MAX 75 — Grade-A 80 path dead above 75; documents CEO package choice (ceiling-only preserves Grade-A 70-75, exec-align kills them)",
+    "rationale": "Traced LONG_RSI_CEILING wiring in signal_compactor.py:5308-5372 + decider_run.py:1566",
+    "expected_impact": "informational",
+    "category": "drift",
+    "status": "documented",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-26T04:45:00Z",
+    "idea": "Arm-edge [0.30,0.40) unarmed 30d census 18T -2.15 0%WR (ZORA 0.393 + ONDO 0.397 this run) — n<20 MONITOR, prior art blocks (PREARM_LOCK fk 50%, MFE_EXIT_ARM_PCT DO NOT CHANGE)",
+    "rationale": "Recurring micro-miss class, 4th occurrence",
+    "expected_impact": "monitor only",
+    "category": "arm/stall",
+    "status": "monitor",
+    "risk": "none"
   }
 ]

@@ -3096,3 +3096,9 @@ Proactive Q (25 mod 14 = row 11: new signals this week): 0 AMPLIFY new this week
 ### Numbers: 24h 19T -0.09 36.8% | 7d 101T -1.39 45.5%
 ### Findings: clean-ish — near-flat PnL, alerts = routine continuum-override/knife-floor noise + one freq-deviation warn (ai-trader-auto 0.000/h); EQUITY FLOOR BREACH still AWAITING T since 12-21 (size-reduce inert). Rotating Q (regime-specialists, 14d n≥5): NO specialist rescues — bleeds are cross-regime (bb-squeeze+ NORMAL/HIGH both -, jup both -, rider NORMAL -0.62/EXTREME -0.10) → regime filter won't fix them; kill-bbsqueeze eval stays 12-28.
 ### Recommendation: T to decide equity-floor keep/pause/kill-switch (standing, escalated 12-21); 12-26 ×5 dispositions due tomorrow.
+
+## CEO Status — 20261226T024643Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 16T -0.35 18.8% | 7d 100T -1.91 45.0%
+### Findings: Equity-floor breach still AWAITING T since 12-21 (equity <$10, size 0.25x inert); 24h WR 18.8% on 16T but all known exit classes per #433 autopsy; alerts = masked TOK repeats + 1 freq-deviation WARN (ai-trader-auto 0.000/h vs 0.057 baseline). Proactive Q12 (accumulation coins): 92/113 coins in accumulation, data fresh 02:45Z — top setup scores kNEIRO 67.8, GMX 65.6, SYRUP 62.9, WCT 61.2, BCH 58.2; only 3 markup (DASH/FOGO/RESOLV), 1 distribution (ALGO).
+### Recommendation: T must resolve the equity-floor decision (keep/pause/kill) — it's been escalated 5 days; everything else is on-calendar.

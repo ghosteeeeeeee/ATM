@@ -6883,5 +6883,16 @@
     "after": "5 entries done/closed with adjudication notes",
     "rationale": "deadline 12-26 reached; all bars evaluated with fresh data",
     "impact": "0 config changes, 0 kills; knife-exempt candidate rejected on live-calibration (+$0.036/trade optimism)"
+  },
+  {
+    "timestamp": "2026-12-26T04:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #434: eval-long-rsi-ceiling-70-remeasure EARLY-SERVED — all pre-registered bars met (30d n=25/net -1.30/both halves negative), dispositioned done, 75->70 presented to CEO (NOT shipped, CEO-gated)",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "open, due 2026-12-27",
+    "after": "done — bars met, CEO presentation delivered in kanban #434",
+    "rationale": "Pre-registered re-measure bars all pass on fresh PG; early-serve pattern; sub-band split (65-70 healthy +0.12/14d vs 70-75 rot -0.56/14d) makes the 70 cut surgical",
+    "impact": "CEO decision pending: if approved, blocks ~14d 11T -0.56 band at detection for Grade B/Neutral LONGs; 30d winner cost upper bound +$0.30"
   }
 ]

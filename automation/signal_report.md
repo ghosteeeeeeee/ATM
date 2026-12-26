@@ -1,5 +1,5 @@
 # Signal Performance Report
-**Generated:** 2026-12-25 18:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-26 00:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
 - **Total trades (all time):** 4,457 | **WR:** 51.9% | **PnL:** -151.79%
@@ -11,7 +11,7 @@
 
 | Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
 |--------|-----|------|-------|--------|-------|--------|---------|--------|
-| atr-trend+ | LONG | 2 | 0.0% | -1.97 | 8 | 62.5% | +0.28 | ❓ |
+| atr-trend+ | LONG | — | —% | — | 7 | 57.1% | +0.06 | ❓ |
 
 ---
 
@@ -23,7 +23,9 @@ None found.
 
 ## MARGINAL (30-50% WR)
 
-None found.
+| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
+|--------|-----|-------|--------|---------|--------|------|
+| jup_yolo_mirrored | LONG | 2 | 50.0% | -0.18 | ❓ | Needs more data |
 
 ---
 
@@ -41,7 +43,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[KEEP] 1 winning combos** — atr-trend+. LONG side dominant.
+1. **[WATCH] jup_yolo_mirrored LONG** — WR=50.0%, PnL=-0.18% over 2 trades. Monitor next cycle.
+2. **[KEEP] 1 winning combos** — atr-trend+. LONG side dominant.
 
 ---
 
