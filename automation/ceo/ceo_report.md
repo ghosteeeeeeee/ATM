@@ -3102,3 +3102,9 @@ Proactive Q (25 mod 14 = row 11: new signals this week): 0 AMPLIFY new this week
 ### Numbers: 24h 16T -0.35 18.8% | 7d 100T -1.91 45.0%
 ### Findings: Equity-floor breach still AWAITING T since 12-21 (equity <$10, size 0.25x inert); 24h WR 18.8% on 16T but all known exit classes per #433 autopsy; alerts = masked TOK repeats + 1 freq-deviation WARN (ai-trader-auto 0.000/h vs 0.057 baseline). Proactive Q12 (accumulation coins): 92/113 coins in accumulation, data fresh 02:45Z — top setup scores kNEIRO 67.8, GMX 65.6, SYRUP 62.9, WCT 61.2, BCH 58.2; only 3 markup (DASH/FOGO/RESOLV), 1 distribution (ALGO).
 ### Recommendation: T must resolve the equity-floor decision (keep/pause/kill) — it's been escalated 5 days; everything else is on-calendar.
+
+## CEO Status — 20261226T064644Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 14T -0.42 14.3% | 7d 99T -1.93 44.4%
+### Findings: 24h/7d both red (24h WR 14.3%); error_alerts only momentum-block/override noise, no crashes. Proactive Q (26%14=12, accumulation coins): ALL 85/85 coin_tracker tables read wyckoff_phase='accumulation' (fresh <3d) — metric saturated, phase field is effectively a default, not signal. Equity-floor breach still AWAITING T since 12-21.
+### Recommendation: none (status run) — equity-floor decision still pending T; separately, consider making coin_tracker wyckoff_phase emit discriminating values or drop the field from analysis.

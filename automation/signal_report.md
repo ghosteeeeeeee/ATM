@@ -1,17 +1,15 @@
 # Signal Performance Report
-**Generated:** 2026-12-26 00:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-26 06:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,457 | **WR:** 51.9% | **PnL:** -151.79%
-- **Date range:** 2026-07-29 → 2026-12-25
+- **Total trades (all time):** 4,459 | **WR:** 51.9% | **PnL:** -152.61%
+- **Date range:** 2026-07-29 → 2026-12-26
 
 ---
 
 ## WINNERS (WR > 55%, PnL > 0)
 
-| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
-|--------|-----|------|-------|--------|-------|--------|---------|--------|
-| atr-trend+ | LONG | — | —% | — | 7 | 57.1% | +0.06 | ❓ |
+None found.
 
 ---
 
@@ -25,7 +23,8 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| jup_yolo_mirrored | LONG | 2 | 50.0% | -0.18 | ❓ | Needs more data |
+| atr-trend+ | LONG | 6 | 33.3% | -1.62 | ❓ | Borderline |
+| jup_yolo_mirrored | LONG | 2 | 50.0% | -0.55 | ❓ | Needs more data |
 
 ---
 
@@ -43,8 +42,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] jup_yolo_mirrored LONG** — WR=50.0%, PnL=-0.18% over 2 trades. Monitor next cycle.
-2. **[KEEP] 1 winning combos** — atr-trend+. LONG side dominant.
+1. **[WATCH] atr-trend+ LONG** — WR=33.3%, PnL=-1.62% over 6 trades. Monitor next cycle.
+2. **[WATCH] jup_yolo_mirrored LONG** — WR=50.0%, PnL=-0.55% over 2 trades. Monitor next cycle.
 
 ---
 
