@@ -15389,5 +15389,32 @@
     "category": "exit engine / stall stack",
     "status": "REVERTED (re-proposed rejected work)",
     "risk": "none (reverted, 0 side effects)"
+  },
+  {
+    "date": "2026-12-26T01:00:00Z",
+    "idea": "Knife-gate portfolio walk across all 834 short-rsi-floor-knife blocked SHORT rows",
+    "rationale": "grind walk (-$0.67) suggested per-signal exempt hunting; generalize to find over-blocking pockets",
+    "expected_impact": "n/a — REJECTED: gross +$5.28 but walk engine +$0.036/trade optimistic vs 38 live SHORTs (sim +0.04 vs actual -1.34); bias-corrected negative. Gate stands, no exempt.",
+    "category": "gate validation",
+    "status": "rejected-with-data",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-26T01:00:00Z",
+    "idea": "Walk-engine calibration harness — mandatory sim-vs-actual delta bar for every counterfactual walk",
+    "rationale": "This run proved a plausible-looking +$5.28 walk pocket was simulation optimism; every prior walk (bbsqueeze/jup/struct-flip) shipped without a live-calibration check",
+    "expected_impact": "Prevents false SHIPs on future clone-hunt/exempt walks; one query on last-14d live trades",
+    "category": "verification",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-26T01:00:00Z",
+    "idea": "be-arm-peak revert review executed at n=22 — first full adjudication of the CEO 11-22 BE ruling",
+    "rationale": "Registry bar (i) finally met after 5 reads",
+    "expected_impact": "Closure: BE_ARM_PEAK_PCT=0.025 confirmed, no more reads",
+    "category": "governance",
+    "status": "shipped",
+    "risk": "low"
   }
 ]

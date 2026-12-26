@@ -6872,5 +6872,16 @@
     "after": "REVERTED (git checkout both files) — constants back to jup/vb-only TAT shadow",
     "rationale": "Anti-pattern caught: re-proposing same-morning NO-SHIP with weaker proxy (avg-hold) vs #431 per-trade snapshot analysis. Revert = honoring pre-registered screen.",
     "impact": "None — no behavior ever changed in production (0 rider TAT log lines); #431 NO-SHIP stands"
+  },
+  {
+    "timestamp": "2026-12-26T01:00:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #433: 5 dispositions due 12-26 ALL adjudicated (be-arm-peak CLOSED revert-rejected, pc-short-giveback CLOSED n=5, grind-knife-walk CLOSED NO-SHIP net -0.67, continuation-early CLOSED dedup n=8, unc-fam-tat CLOSED NO-SHIP); new walk script analysis/amplify_walks_2026-12-26.py",
+    "type": "creative",
+    "file": "data/shadow_disposition.json + analysis/amplify_walks_2026-12-26.py",
+    "before": "5 entries open",
+    "after": "5 entries done/closed with adjudication notes",
+    "rationale": "deadline 12-26 reached; all bars evaluated with fresh data",
+    "impact": "0 config changes, 0 kills; knife-exempt candidate rejected on live-calibration (+$0.036/trade optimism)"
   }
 ]
