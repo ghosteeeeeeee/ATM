@@ -348,8 +348,7 @@ def run(prices_dict=None):
                             # PLUS the wiggle band — the trade only stops
                             # after the price crosses the line and the fake-
                             # out band (the signal's own exit semantics).
-                            # The distance floor keeps brain's 0.1% validate
-                            # from rejecting ~25% of fires (the audit).
+                            # (The distance floor lives below, at 0.12%.)
                             _band = TL.WIGGLE_ATR * TL.noise_scale(tf) * (atr or 0)
                             _sl = (line - _band if direction == 'long'
                                    else line + _band)
@@ -408,9 +407,8 @@ def run(prices_dict=None):
                         _log(f"[trendline] LIVE gen{gen_id} {direction.upper()} "
                              f"emitted at {close:,.0f} (knit {line:,.0f}, "
                              f"{fit['method']}, touches={touches})")
-                        state[state_key] = {'fired_ts': ts, 'method': fit['method'],
-                                            'a': fit['a'], 'b': fit['b'], 't0': fit['t0']}
-                        _save_state(state)
+                        # (the state was already armed before the precheck —
+                        # the single write; this used to be a redundant copy)
                         emitted += 1
                         break
                     except Exception as e:
