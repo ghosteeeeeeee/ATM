@@ -307,6 +307,12 @@ def run(prices_dict=None):
                         # one-shot at its seams) never fires it a second time;
                         # on rejection the queue keeps it as the fallback.
                         import subprocess
+                        # arm BEFORE any subprocess: a precheck TimeoutExpired
+                        # must not escape with the state unarmed (the per-cycle
+                        # burn) while the except claims 'state armed'
+                        state[state_key] = {'fired_ts': ts, 'method': fit['method'],
+                                            'a': fit['a'], 'b': fit['b'], 't0': fit['t0']}
+                        _save_state(state)
                         # the signal lives in scripts/signals/ — the precheck
                         # and brain.py are one level UP in scripts/ (the first
                         # wire used dirname(__file__) once and every emission
@@ -330,12 +336,6 @@ def run(prices_dict=None):
                         # wire) must block, since brain applies no doctrine
                         # gates of its own
                         _pre_blocked = '✅ PASS — safe to pick' not in _pre_out
-                        # arm BEFORE the subprocesses: a crash/timeout must
-                        # not leave the state unarmed (the per-cycle burn:
-                        # 4 sides x 180s > the 300s step timeout)
-                        state[state_key] = {'fired_ts': ts, 'method': fit['method'],
-                                            'a': fit['a'], 'b': fit['b'], 't0': fit['t0']}
-                        _save_state(state)
                         _log(f"[trendline] precheck rc={_pre.returncode} "
                              f"verdict={'FAIL' if _pre_blocked else 'PASS'}: "
                              f"{_pre_out[-400:]}")
@@ -354,7 +354,12 @@ def run(prices_dict=None):
                             _sl = (line - _band if direction == 'long'
                                    else line + _band)
                             _dist = abs(close - _sl)
-                            _min_dist = close * 0.001
+                            # 0.12%, not 0.1%: the floor must clear
+                            # validate_levels' sl > entry*0.999 boundary by
+                            # ~10pts — at exactly 0.1% the 1e-6 rounding
+                            # makes the check a coin flip (47.5% reject in
+                            # the audit's replay; 3.5% of fires overall)
+                            _min_dist = close * 0.0012
                             if _dist < _min_dist:
                                 _sl = (close - _min_dist if direction == 'long'
                                        else close + _min_dist)

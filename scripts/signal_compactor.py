@@ -2750,7 +2750,8 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
             WHERE decision = 'PENDING'
               AND executed = 0
               AND created_at < datetime('now', '-10 minutes')
-              AND source NOT LIKE '%ai-trader-trend%'
+              AND (source NOT LIKE '%ai-trader-trend%'
+                   OR created_at < datetime('now', '-60 minutes'))
         """)
         expired_count = c.rowcount
         if expired_count > 0:
