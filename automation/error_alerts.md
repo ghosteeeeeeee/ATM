@@ -9904,3 +9904,7 @@
 ## Error Alerts — 2026-12-26 18:23 UTC
 - **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
 - **[WARN]** (health_monitor): `logs`: compressed 0 old logs, freed 0.0MB; journal vacuum -> 300M (freed 516.6M) (disk 85%)
+
+## Error Alerts — 2026-12-26 19:48 UTC
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+LEAN_BULL+AT, allowing despite TOK filter`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK level: -N.N% from high, +N.N% from low — blocking TOK entries`

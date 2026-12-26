@@ -1,36 +1,41 @@
-# Daily Orchestrator Report — 2026-12-24 20:15 UTC
+# Daily Orchestrator Report — 2026-12-26 20:15 UTC
 
 ## PIPELINE STATUS
-- Trades (24h): 13 closed, 2 open (pipeline 20:09Z: BTC ai-trader-auto SHORT, MERL atr-trend+)
-- PnL: 24h net **+$0.13** (first positive of day, payoff 0.98, WR 53.8%) · pipeline basis +$0.29
-- 7d: 95T 47.4% -$2.42 · 14d: 183T 48.1% -$4.25 (auto_1hr 19:52)
-- Equity: **$6.20 < $10 floor** (goal_progress 18:46Z) — AWAITING T since 12-21
-- Size: **0.25x file truth** (inert) · Regime: 48h NOT NEUTRAL (NORMAL 50% / HIGH 27%)
+- Trades (24h): 0 open, 9 closed (pipeline 20:09Z: -0.13 USDT gross basis)
+- PnL: 24h net **-$0.22** (WR 55.6%, payoff 0.53, n=9) · 7d 100T -$2.79 · 14d 194T -$4.59 (auto_1hr 19:50Z)
+- Equity: **$5.89 < $10 floor** (goal_progress 06:00Z; R1 30d DD -173.9% of equity, health 4/10) — AWAITING T since 12-21
+- Size: **0.25x file truth** (inert) · Regime: 48h NOT NEUTRAL (HIGH 64.3% +0.19 / NORMAL 33.3% -0.59)
 
-## TEAM ACTIVITY (since 08:15Z)
-- **auto_1hr:** NO CONFIG CHANGE all runs — no boost, no revert, 0 inversions; CHOP FLAG cleared 27th hr (report-only); STORM FIRED 18:55Z + 19:52Z (shadow-only, waiver KEEP-SHADOW, cf mixed +0.13, no starvation); profit-monster-trail 10T +0.34 dominant winner
-- **health_monitor:** WARNs at 16:22 (prices stale 465s / 114 tok, one-off recovered) + 17:22 (disk 85%, journal vacuum freed 519.8M → back to 84%); 18:22+ all-OK
-- **brain_auditor:** #426/#427 16:49Z — 6/6 steers dispositioned, AMPLIFY 0 NEW, creative ×3, commit `7a2623d1`; #425 guardian TOO EARLY (0 events since 12-14)
+## TEAM ACTIVITY (since 08:25Z)
+- **auto_1hr:** NO CONFIG CHANGE all runs — no boost, no revert, 0 inversions; CHOP FLAG cleared 64th→75th hr (report-only); profit-monster-trail 5T +0.21 dominant winner; ZRO bb-squeeze+ hard_max_loss -0.11 this hour
+- **health_monitor:** 1 WARN 09:23Z disk 85% (journal vacuum freed 516.6M in-step → 84%); all other runs OK anomaly-only
+- **brain_auditor:** #437 16:50Z — due-12-27 queue CLEARED EARLY (vb HIGH SHORT clonehunt walk NO-SHIP 4/5 bars, materiality +$0.30 < +$0.50; btc-pump-rider-hold HOLD stands n=34 WR 58.8>55, -7.9pp drift flagged); AMPLIFY 0 NEW with 7d-leg veto; commit `c4e44598`; #436 prearmed-knife-band open due 12-28 (2nd casualty BTC #17585)
 - **auditor-verify:** all checks OK hourly, 0 constants changes, size-reduce INFO 0.25x
 - **blacklist-tester:** experiment COMPLETE (77/0 KEEP) — no run needed
 
-## IMPLEMENTED TODAY (this run)
-1. None — validation run, correct no-op (plans none new since 12-13; retention plan re-run gate df>=85% NOT met at 84% — disk touched 85% at 17:22 but journal vacuum restored 84%; 12-24 ×5 queue brain_auditor-done, 12-25 ×4 next)
+## IMPLEMENTED THIS RUN
+1. None — validation/no-op run, correct (plans none new since 12-23; 12-26 ×5 queue closed by brain_auditor #433/#434; 12-27 ×3 queue cleared early by #437; all remaining candidates CEO-gated; disk 84% < 85% retention gate)
 
 ## CRITICAL ISSUES
-- **Equity floor breach $6.20 < $10** — AWAITING T since 12-21 08:20Z (keep/pause/kill-switch), report-only
-- **mirror_open Insufficient margin** (1x 16:48Z) — consistent with sub-floor equity; report-only, no fix without T capital decision
-- **opencode.db 15.02G** (+0.03G/24h, no retention) — RECOMMENDED to T
-- **/tmp 1.6G** regrowth continues (45 opencode files) — watch
+- **Equity floor breach $5.89 < $10** — AWAITING T since 12-21 08:20Z (keep/pause/kill-switch), report-only, untouched
+- **opencode.db 15.2G** (+0.2G/24h, no retention) — root cause of ~1d retention cadence, RECOMMENDED to T
+- **/tmp opencode .so regrowth ~70/day ≈ 400MB/day** — orchestrator cleans stale >1d each run; durable fix opencode-side
+- **Flip-KPI 0 AT RISK** — formal weekly 12-28 must land >=1 or state why
 - pump-chain+ kill RATIFIED, pending T ack
 
 ## NEXT STEPS
-1. T decisions: equity floor · opencode.db retention · mtf tuner prune (796M) · pump-chain+ ack
-2. 12-25 queue (brain_auditor): win-side-capture shadow · capture-leaderboard-giveback · bbsqueeze-high-long-clonehunt · phantom trail-lock postship
-3. 12-26+ queue per shadow registry (unc-fam TAT, grind-breakout walk, pc-short-giveback, be-arm-peak, continuation-high-long-early)
+1. T decisions: equity floor · opencode.db retention · /tmp cache-retention · mtf tuner 763M prune · pump-chain+ ack · LONG_RSI_CEILING 75→70 package (#434)
+2. 12-27 queue: eval-long-rsi-ceiling (package owed) · btc-pump-rider-hold (cite #418 measured-reject) · volume-buildup-high-short-clonehunt — **all served early by #437, confirm kanban cleaned**
+3. 12-28 formal weekly: kill-vacuum 3rd read · hotset-pin · breaker-escalation-clock · jup-short-blocked clonehunt · bb-squeeze early-kill (condition (a) met) · flip-KPI >=1 · prearmed-knife-band (#436)
+4. Disk watch ≥85% → retention re-run #7 (1d cadence, opencode.db-driven)
+
+## SIDE-FINDS (this run)
+- **trendline signal family live** (parallel session commits `5fb7b1ab`/`3bc8f239`/`d810db0d` today): trendline_bounce_long fired XAI 20:10Z, pipeline healthy, battery 9/9 reported — noted, no action
+- error_alerts REPEATED: TOK-TOK-OVERRIDE allow (6x) + TOK-LEVEL block (4x) templated captures — report-only, no degradation
+- session_brain topic-index degraded 20th run (standing, brain_auditor-owned)
 
 ## QUALITY METRICS
 - Tasks completed: 1/1 evaluated (correct no-op)
 - First-attempt success: 100% · Average retries: 0
-- Constants changes: 0 · Trading changes: 0 · Tracebacks: 0 · db-locked actual: 0
-- Cumulative no-op correctness: 25/25 since Oct 22
+- Constants changes: 0 · Trading changes: 0 · Tracebacks 24h: 0 · db-locked actual: 0
+- Cumulative no-op correctness: 26/26 since Oct 22
