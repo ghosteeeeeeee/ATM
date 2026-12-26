@@ -6610,6 +6610,12 @@ def run_compaction(dry=False, verbose=False, purge_executed=False):
                     from hermes_constants import SIGNAL_EXPIRY_MINUTES
                     if age_m < SIGNAL_EXPIRY_MINUTES:
                         still_pending_ids.append(sid)
+                    elif 'ai-trader-trend' in (merged_source or ''):
+                        # the one-shot exemption (the Step-1 sweep's twin —
+                        # the audit's finding 8: the original clause covered
+                        # only the >10min sweep, and this 15min per-row
+                        # expiry still killed the trendline's lone pendings)
+                        still_pending_ids.append(sid)
                     else:
                         # age_m >= threshold: no new firing → EXPIRED
                         c.execute("""

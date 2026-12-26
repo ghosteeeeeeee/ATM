@@ -169,6 +169,11 @@ def run(prices_dict=None):
                 state.pop(state_key, None)
                 _save_state(state)
                 st = None
+                # a reversal-side expiry CLOSED the generation (in-memory g
+                # still has end=None) — do not fall through to a fresh
+                # emission on the just-closed generation this run
+                if direction == reversal:
+                    break
             st_knit = {'a': st['a'], 'b': st['b'], 't0': st['t0']} if st else None
             if st and TL.wiggle_cancelled(st_knit, close, atr, ts,
                                           int(st.get('fired_ts', 0)), direction,
@@ -277,6 +282,18 @@ def run(prices_dict=None):
                         # multipliers stack on top of this, unchanged
                         sig_id = add_signal('BTC', direction.upper(), SOURCE, SOURCE,
                                             confidence=80, price=close, timeframe=tf)
+                        if not sig_id:
+                            # the signal itself was gated (blacklist/regime/…):
+                            # no record, no queue fallback, no trade — arm so
+                            # the cycle does not re-run the subprocesses
+                            _log(f"[trendline] add_signal returned no id "
+                                 f"(gated) — no trade for gen{gen_id} "
+                                 f"{direction.upper()}, state armed")
+                            state[state_key] = {'fired_ts': ts, 'method': fit['method'],
+                                                'a': fit['a'], 'b': fit['b'], 't0': fit['t0']}
+                            _save_state(state)
+                            emitted += 1
+                            break
                         # ── the piggyback (the CEO 2026-12-25: "re-use, no new
                         # machinery — it should piggy back on the existing
                         # ai-trader setup"): the confirmed break opens through
@@ -299,7 +316,7 @@ def run(prices_dict=None):
                         _pre = subprocess.run(
                             [sys.executable,
                              os.path.join(_scripts, 'ai_trader_precheck.py'),
-                             'BTC', direction.upper()],
+                             'BTC', direction.upper(), '80', SOURCE],
                             capture_output=True, text=True, timeout=60,
                             cwd=_scripts)
                         _pre_out = ((_pre.stdout or '') + (_pre.stderr or '')).strip()
@@ -307,8 +324,18 @@ def run(prices_dict=None):
                         # exit-1 paths are only the hard blocks) — the
                         # verdict is the last line: '❌ FAIL — will likely
                         # be blocked' vs '✅ PASS — safe to pick'
-                        _pre_blocked = ('❌ FAIL' in _pre_out
-                                        and '✅ PASS — safe to pick' not in _pre_out)
+                        # fail-CLOSED (the audit's finding 1): proceed ONLY
+                        # on the explicit PASS marker — a crashed/missing
+                        # precheck (rc=2 file-not-found happened 12x on this
+                        # wire) must block, since brain applies no doctrine
+                        # gates of its own
+                        _pre_blocked = '✅ PASS — safe to pick' not in _pre_out
+                        # arm BEFORE the subprocesses: a crash/timeout must
+                        # not leave the state unarmed (the per-cycle burn:
+                        # 4 sides x 180s > the 300s step timeout)
+                        state[state_key] = {'fired_ts': ts, 'method': fit['method'],
+                                            'a': fit['a'], 'b': fit['b'], 't0': fit['t0']}
+                        _save_state(state)
                         _log(f"[trendline] precheck rc={_pre.returncode} "
                              f"verdict={'FAIL' if _pre_blocked else 'PASS'}: "
                              f"{_pre_out[-400:]}")
@@ -317,8 +344,21 @@ def run(prices_dict=None):
                                  f"this {direction.upper()} (reported, not hidden); "
                                  f"no trade, the signal stays queued")
                         else:
-                            _risk = abs(close - line) or (atr or 100.0) * 0.5
-                            _sl = line
+                            # phase-2 stop (the docstring's spec): the line
+                            # PLUS the wiggle band — the trade only stops
+                            # after the price crosses the line and the fake-
+                            # out band (the signal's own exit semantics).
+                            # The distance floor keeps brain's 0.1% validate
+                            # from rejecting ~25% of fires (the audit).
+                            _band = TL.WIGGLE_ATR * TL.noise_scale(tf) * (atr or 0)
+                            _sl = (line - _band if direction == 'long'
+                                   else line + _band)
+                            _dist = abs(close - _sl)
+                            _min_dist = close * 0.001
+                            if _dist < _min_dist:
+                                _sl = (close - _min_dist if direction == 'long'
+                                       else close + _min_dist)
+                            _risk = abs(close - _sl) or (atr or 100.0) * 0.5
                             _tgt = (close + 2 * _risk if direction == 'long'
                                     else close - 2 * _risk)
                             from hermes_constants import LIVE_TRADING_ENABLED
@@ -350,8 +390,13 @@ def run(prices_dict=None):
                                         mark_signal_executed(
                                             'BTC', direction.upper(), 'EXECUTED',
                                             signal_id=sig_id)
-                                    except Exception:
-                                        pass
+                                    except Exception as _me:
+                                        # a failed mark leaves the row claimable
+                                        # by the queue (the dup-exempt add) —
+                                        # never swallow this silently
+                                        _log(f"[trendline] mark_signal_executed "
+                                             f"FAILED ({_me}) — the queue may "
+                                             f"re-fire this signal")
                             else:
                                 _log(f"[trendline] brain add REJECTED/failed — the "
                                      f"queue keeps the signal as the fallback path")
@@ -364,7 +409,10 @@ def run(prices_dict=None):
                         emitted += 1
                         break
                     except Exception as e:
-                        _log(f"[trendline] LIVE emit failed (non-blocking): {e}")
+                        # the state was armed before the subprocesses — a
+                        # failure here must not retry within this cycle
+                        _log(f"[trendline] LIVE wire failed (non-blocking, "
+                             f"state armed): {e}")
                         break
     return emitted
 
