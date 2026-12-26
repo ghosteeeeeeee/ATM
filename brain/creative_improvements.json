@@ -15525,5 +15525,32 @@
     "category": "process",
     "status": "executed",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-26T20:40:40Z",
+    "idea": "Arm-edge census: measure 14d trades with mfe in [0.30,0.40) — 18T net -1.24 WR 22.2% sit just below the 0.40 arm line (atr-trend+ 3 / rider 3 / jup 4 / bb-squeeze 3). Quantify near-miss vs never-armed share of stall bleed via existing arm-KPI; if large, arm-threshold sensitivity becomes an explicit TAT question.",
+    "rationale": "RUNE mfe 0.369, ZORA 0.393, NXPC 0.301 — three atr-trend+ atr_sl exits died within 0.1pp of arming. Measurement-only, units guard pnl_usdt (#193).",
+    "expected_impact": "decision input for arm/stall stack TAT — no behavior change",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-26T20:40:40Z",
+    "idea": "Pre-register atr-trend+ trail-arm-timeout walk as the next TAT after the 12-28 jup/vb reads — 4/5 of the 48h NEVER-recover cohort is atr-trend+ LONG and its atr_sl cohort avg_mfe 0.301 is arm-edge dominated.",
+    "rationale": "If arm-timeout proves positive on jup/vb (due 12-28), atr-trend+ is the highest-bleed signal that fits the same shape (14d atr_sl 7T avg_mfe 0.301 -0.66).",
+    "expected_impact": "extends in-flight exit work to the worst unarmed-stall signal",
+    "category": "exit engineering",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-26T20:40:40Z",
+    "idea": "Watchdog streak steers (e.g. steer-001 'consider disabling') should include the control-cohort comparison auto_1hr already computes — control-LONG fell alongside atr-trend+ in the same window, so the streak is tape not signal.",
+    "rationale": "Advisory steer text without control context invites rash disable recommendations; #435/#436/#437 all had to manually rebut it.",
+    "expected_impact": "prevents false disable pressure on tape-driven streaks; zero trade-path behavior change",
+    "category": "process",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
