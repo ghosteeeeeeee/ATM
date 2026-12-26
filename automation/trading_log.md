@@ -58181,3 +58181,38 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2026-12-26 20:50 UTC] Hourly Analysis
+
+**Trades:** 0 closed (0 wins, 0 losses); 0 open
+**PnL NET:** hour $0.00 | 24h NET -$0.22 (gross -$0.13, fees $0.09, payoff 0.53, WR 55.6%, n=9); 7d 100T NET -$2.79; 14d 194T NET -$4.59
+
+**Changes:** none — NO CONFIG CHANGE
+
+**No Change Needed:**
+- Storm: no storm (window-min -0.17% / at-run -0.06%)
+- Close reason 24h: profit-monster-trail 5T net +0.21 dominant winner; hard_max_loss 2T net -0.24; atr_sl_hit 1/9 = 11.1% < 40% → tpsl deployed
+- CHOP FLAG CLEARED 76th hr: unarmed 4/9 = 44.4% < 70% (unarmed WR 0% net -0.43 vs armed 5T 100% +0.21) — report-only, stall stack owns fix
+- Entry quality: winners adverse excursion avg 0.455% < 0.5%, max 0.695% (n=5) — max still >0.5% watch
+- Signal inversion: 0 mismatches (24h)
+- 0%-WR n>=3: EMPTY (1h+24h); guardian_orphan 0 in 24h
+- Boost: NO CANDIDATE (max n=3 in 24h)
+- Boost-revert: NO REVERT — atr-trend+ post-boost (open>=12-20 08:55) 18T 33.3% net -0.66 both limbs fail BUT control other-LONG same window 55T 47.3% -1.54 vs pre-window 7d 69T 53.6% -1.02 also fell → tape, report not revert; rider post-pin (open>=12-17 13:55) 29T 55.2% net -0.51, WR limb 55.2 > 55 → KEEP 1.5; 12-06 PHANTOM skipped; live weights verified rider 1.5, atr-trend+ 1.4, bb-squeeze+ 0.6, pump-chain+ 1.2, warrior-sr-confirm+ 0.6, continuation+ 1.3, jup_yolo_mirrored 1.18, atr-trend- 1.3, continuum-trend+ 1.3, grind-breakout-v2+ 1.0, chain_fire+ 1.0, ai-trader-auto 1.0
+- ARM-BOOST-SHADOW (log-only): btc-pump-rider+ 67.0%/103/+3.82; bb-squeeze+ 75.0%/32/+0.79; pump-chain+ 60.0%/45/+1.58; atr-trend+ 60.8%/51/+1.57; atr-trend- 65.4%/26/+1.06; continuation+ 73.3%/15/+0.43
+- Trade frequency: 0 close/hr < 20 → not overtrading
+- Hour-nets: 13:00 +0.06, 16:00 -0.11, 18:00 +0.07, 19:00 -0.11 → no 3-consecutive-negative streak
+- Regime 48h NOT NEUTRAL (HIGH 14T 64.3% +0.19 / NORMAL 18T 33.3% -0.59) → no size action (already 0.25x)
+- Direction mix 7d (report-only): LONG 80 : SHORT 20 = 4.0:1 — LONG net -2.02, SHORT net -0.77
+- PG-NETTED: 0 lines in pipeline.log → no new signatures, silent
+- Kill policy: pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14
+
+**Open Questions:**
+- 24h NET -$0.22, WR 55.6%, payoff 0.53 (n=9 thin)
+- unarmed WR still 0% (0/4) watch
+- winners MAE max 0.695% > 0.5% — watch (n=5)
+- rider post-pin WR limb 55.2 barely keeps 1.5
+- pnl_usdt numeric(15,2) precision still zeroing closes — schema fix on kanban, report-only
+- size-reduce **0.25x** (file truth)
+- equity < $10 floor — CRITICAL already on kanban (report-only)
+
+BY: auto_1hr
