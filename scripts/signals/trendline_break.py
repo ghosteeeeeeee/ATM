@@ -290,7 +290,12 @@ def run(prices_dict=None):
                         # one-shot at its seams) never fires it a second time;
                         # on rejection the queue keeps it as the fallback.
                         import subprocess
-                        _scripts = os.path.dirname(os.path.abspath(__file__))
+                        # the signal lives in scripts/signals/ — the precheck
+                        # and brain.py are one level UP in scripts/ (the first
+                        # wire used dirname(__file__) once and every emission
+                        # died at 'file not found' in the precheck branch)
+                        _scripts = os.path.dirname(
+                            os.path.dirname(os.path.abspath(__file__)))
                         _pre = subprocess.run(
                             [sys.executable,
                              os.path.join(_scripts, 'ai_trader_precheck.py'),
@@ -298,8 +303,16 @@ def run(prices_dict=None):
                             capture_output=True, text=True, timeout=60,
                             cwd=_scripts)
                         _pre_out = ((_pre.stdout or '') + (_pre.stderr or '')).strip()
-                        _log(f"[trendline] precheck rc={_pre.returncode}: {_pre_out[-400:]}")
-                        if _pre.returncode != 0:
+                        # the precheck exits 0 even on its soft FAIL (the
+                        # exit-1 paths are only the hard blocks) — the
+                        # verdict is the last line: '❌ FAIL — will likely
+                        # be blocked' vs '✅ PASS — safe to pick'
+                        _pre_blocked = ('❌ FAIL' in _pre_out
+                                        and '✅ PASS — safe to pick' not in _pre_out)
+                        _log(f"[trendline] precheck rc={_pre.returncode} "
+                             f"verdict={'FAIL' if _pre_blocked else 'PASS'}: "
+                             f"{_pre_out[-400:]}")
+                        if _pre_blocked:
                             _log(f"[trendline] precheck FAIL — the doctrine blocks "
                                  f"this {direction.upper()} (reported, not hidden); "
                                  f"no trade, the signal stays queued")
