@@ -15498,5 +15498,32 @@
     "category": "measurement",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-26T16:50:05Z",
+    "idea": "vb HIGH SHORT clone-hunt WALKED: 4/5 bars pass, materiality fails (+$0.30 vs +$0.50/30d) -> CLOSE NO-SHIP served early",
+    "rationale": "63 blocked HIGH setups, 60.3% WR, same-sign 7/14/30d, fk 0% — pool is directionally healthy but sub-material at $11.10 notional; knife-gate exemption remains CEO-gated anyway",
+    "expected_impact": "disposition due 12-27 closed with data; no behavior change",
+    "category": "amplify",
+    "status": "executed",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-26T16:50:05Z",
+    "idea": "Arm-rate by entry-RSI band measured (diagnostic only): LONG 14d mid-band 45-65 arms 61.5% vs <30 47.1% / 65-75 44.4% / 75+ 25.0%",
+    "rationale": "Extremes start momentum less often — quantifies the chase/knife entry-quality story WITHOUT proposing a filter (entry filters rejected x4; extreme-band n small: 17/9/4)",
+    "expected_impact": "none (measurement); informs future entry-quality work",
+    "category": "measurement",
+    "status": "logged",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-26T16:50:05Z",
+    "idea": "btc-pump-rider-hold re-eval SERVED EARLY: post-12-17 n=34 (>=20 trigger) WR 58.8% > 55 => HOLD stands, boost 1.5 pin stays; flag -7.9pp WR drift (66.7 -> 58.8) for next weekly",
+    "rationale": "deadline 12-27, bars measurable today",
+    "expected_impact": "disposition closed, no config change",
+    "category": "process",
+    "status": "executed",
+    "risk": "none"
   }
 ]

@@ -6916,5 +6916,27 @@
     "after": "open eval due 12-28",
     "rationale": "BANANA knife doctrine vs CEO prearmed exception — surface the measured cost to CEO at formal weekly",
     "impact": "tracking only, zero trading behavior"
+  },
+  {
+    "timestamp": "2026-12-26T16:50:05Z",
+    "agent": "brain_auditor",
+    "change": "Audit #437: served 2 dispositions early (amplify-volume-buildup-high-short-clonehunt CLOSE NO-SHIP via new walk analysis/vb_high_short_clonehunt_2026-12-26.py; btc-pump-rider-hold HOLD stands n=34 WR 58.8>55); 0 trading-constant changes",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "both open (due 12-27)",
+    "after": "both done with evidence",
+    "rationale": "bars measurable today; walk materiality bar missed (+0.30 < +0.50)",
+    "impact": "no trading behavior change; due-tomorrow queue cleared"
+  },
+  {
+    "timestamp": "2026-12-26T16:50:05Z",
+    "agent": "brain_auditor",
+    "change": "Audit #437: added analysis/vb_high_short_clonehunt_2026-12-26.py (read-only 1m candle walk, pnl_usdt units, AMOUNT=11.10)",
+    "type": "creative",
+    "file": "analysis/vb_high_short_clonehunt_2026-12-26.py",
+    "before": "n/a (new)",
+    "after": "walk script + brain/vb_high_short_clonehunt_result.json",
+    "rationale": "clone-hunt bar (ii)-(v) measurement for volume-buildup HIGH SHORT blocked pool",
+    "impact": "disposition adjudicated; script reusable for future clone-hunts"
   }
 ]

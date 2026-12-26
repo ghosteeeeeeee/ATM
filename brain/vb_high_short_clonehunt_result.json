@@ -1,0 +1,35 @@
+{
+  "cohort_raw": 63,
+  "n_decided": 63,
+  "nocandle": 0,
+  "net30": 0.3,
+  "wins": 38,
+  "wr": 60.3,
+  "win_7d": 0.04,
+  "win_14d": 0.27,
+  "exits": {
+    "hard_max_loss": 25,
+    "profit-monster-trail": 37,
+    "tp_hit": 1
+  },
+  "n_tokens": 40,
+  "fk_n": 0,
+  "live_winners": 3,
+  "fk_pct": 0.0,
+  "live_n": 5,
+  "live_net": -0.51,
+  "bars": {
+    "i_n_ge_20": true,
+    "ii_net_gt_0_50": false,
+    "iii_wr_ge_55": true,
+    "iv_fk_le_20": true,
+    "v_same_sign": [
+      true,
+      true,
+      true
+    ]
+  },
+  "all_pass": false,
+  "verdict": "CLOSE NO-SHIP",
+  "timestamp": "2026-12-26T16:48:00.468503+00:00"
+}

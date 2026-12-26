@@ -1,193 +1,193 @@
 {
-  "run": 436,
-  "timestamp": "2026-12-26T12:45:00Z",
-  "session_lock": "absent",
+  "run": 437,
+  "timestamp": "2026-12-26T16:50:05Z",
+  "session_lock": false,
   "session_brain_stats": {
     "queries": 6,
+    "hits": 30,
     "with_hits": 6,
-    "citable_hits": 2,
-    "cited": 2,
-    "status": "DEGRADED 19th run (topic-index repair standing — hits dominated by ai-trader 12-08 session + Turtle 12-22 noise)",
-    "prior_art_protocol": "kanban-grep of last 3 runs applied (#432 protocol) + code-comment prior art (trade_watchdog prearmed directive)"
+    "cited": 3,
+    "status": "DEGRADED 20th run (ai-trader 12-08 + Turtle noise dominate; topic-index repair still standing)",
+    "usable_citations": [
+      [
+        "exit asymmetry",
+        "2026-10-31",
+        "chop kills them before they can run; only PM Trail (90.5% WR) saves LONG — supports trail-or-nothing"
+      ],
+      [
+        "calwndar",
+        "2026-10-31",
+        "Preserved entries skip pre-filter, so oversold SHORT signals leak — supports prearmed knife-band disposition (#436)"
+      ],
+      [
+        "ai-trader (chop)",
+        "2026-12-08",
+        "oversold bounces are knife catches; 1m RSI AT THE ENTRY decides the side — supports BTC #17585 autopsy class"
+      ]
+    ]
   },
   "questions_asked": [
     {
-      "question": "what did we say about arm edge micro miss mfe 0.4 trades",
+      "question": "what did we say about atr-trend+ arm-gap unarmed losers",
       "results_found": 5,
-      "cited": false,
-      "note": "noise (Turtle spec), no arm-edge art"
+      "cited": false
     },
     {
-      "question": "have we tried stopping unarmed trades earlier or faster exit",
+      "question": "have we tried prearmed knife-band oversold short filter",
       "results_found": 5,
-      "cited": false,
-      "note": "calwndar/pong noise, no direct art; entry-side filters already measured-rejected #412-414"
+      "cited": true
     },
     {
-      "question": "btc-pump-rider-hold decision measured reject",
+      "question": "what did we say about overbought long chase RSI entry",
       "results_found": 5,
-      "cited": false,
-      "note": "ai-trader session noise; disposition due 12-27 cites #418 directly"
+      "cited": true
     },
     {
-      "question": "volume-buildup-high-short clone hunt blocked",
+      "question": "chop-bleed entry quality never armed tripwire",
       "results_found": 5,
-      "cited": false,
-      "note": "noise; disposition due 12-27 owns it"
+      "cited": false
     },
     {
-      "question": "ai-trader-auto short oversold RSI floor bypass",
+      "question": "have we tried LONG RSI ceiling 70 what happened",
       "results_found": 5,
-      "cited": true,
-      "citation": [
-        "ai-trader (chop) btc live trades",
-        "2026-12-08",
-        "'Those RSI<40 shorts are live trades (paper=False)... The floors exist in constants but aren't catching them' + 'Fixed. The bearish override was the hole' — prior art: floor-coverage of ai-trader shorts investigated 12-08; the remaining gap is the DELIBERATE --prearmed skip (CEO 2026-11-20), not the bear override"
-      ]
+      "cited": true
     },
     {
-      "question": "rung_fill_governor takeoff experiment A/B results",
+      "question": "bb-squeeze+ kill evaluation decision",
       "results_found": 5,
-      "cited": true,
-      "citation": [
-        "ai-trader (chop) btc live trades",
-        "2026-12-08",
-        "rung/ladder fill mechanics discussed (first_break rung, band add-only) — prior art for the ladder-fill path; no prior art on entry-RSI band attribution for the governor"
-      ]
+      "cited": false
     }
   ],
   "trade_summary_24h": {
-    "source": "PG gross (pnl_usdt)",
-    "trades": 8,
-    "wr_pct": 37.5,
-    "net": -0.39,
-    "losers": 5,
-    "winners": 3,
-    "zeroed": 0,
+    "closes": 6,
+    "wins": 4,
+    "wr": 66.7,
+    "net_gross": -0.01,
+    "losers": [
+      {
+        "id": 17585,
+        "coin": "BTC",
+        "signal": "ai-trader-auto",
+        "dir": "SHORT",
+        "pnl": -0.07,
+        "entry_rsi": 11.8,
+        "mfe": 0.296,
+        "exit": "manual_sl_hit",
+        "root_cause": "oversold-short knife fill via --prearmed RSI-gate skip (BANANA-SHORT class); winning side = LONG the bounce",
+        "owner": "prearmed-knife-band-ceo-question (due 12-28, #436)"
+      },
+      {
+        "id": 17584,
+        "coin": "APT",
+        "signal": "atr-trend+",
+        "dir": "LONG",
+        "pnl": -0.12,
+        "entry_rsi": 73.3,
+        "mfe": 0.056,
+        "exit": "hard_max_loss",
+        "root_cause": "overbought chase at RSI 73.3, never armed (unarmed stall); in the 70-75 band the LONG_RSI_CEILING 75->70 package (#434, CEO-gated) would have blocked",
+        "owner": "CEO package #434"
+      }
+    ],
+    "winners": "4/4 armed profit-monster-trail (mfe 0.31-0.95)",
     "windows": {
-      "7d": "98T 44.9% -1.91",
-      "30d": "465T 51.6% -4.72"
+      "24h": "6T 66.7% -0.01",
+      "7d": "97T 45.4% -1.76",
+      "14d": "193T 46.6% -2.83",
+      "30d": "466T 51.7% -4.65"
     },
-    "losers_detail": [
-      "BTC ai-trader-auto SHORT manual_sl -0.07 mfe 0.296 entry_rsi 11.80 (prearmed ladder fill, rung_fill_governor:v3_takeoff)",
-      "APT atr-trend+ LONG hard_max -0.12 mfe 0.056 RSI 73.3 (unarmed stall)",
-      "BTC jup_yolo LONG atr_sl -0.09 mfe -0.086 (never favorable)",
-      "ZORA atr-trend+ LONG atr_sl -0.12 mfe 0.393 (arm-edge micro-miss, carried)",
-      "RENDER atr-trend+ LONG hard_max -0.10 mfe 0.183 (unarmed stall)"
-    ],
-    "winners_detail": [
-      "IO bb-squeeze+ pm_trail +0.03 mfe 0.72",
-      "BTC jup pm_trail +0.05 mfe 0.70",
-      "BTC jup pm_trail +0.03 mfe 0.31"
-    ],
-    "pattern": "5/5 losers unarmed; 3/3 winners armed profit-monster-trail — 11th consecutive run, winning side in every stall = no-trade"
+    "arm_kpi_14d": "58.0% (109/184) vs 69.2% BE, gap -11.2pp; reached +4.53 vs stalled -7.36",
+    "chop_bleed_7d": "92.9% (39/42 losers never armed mfe<0.40) = AT/above 92% tripwire",
+    "trail_7d": "armed 56T 75.0% +2.28 vs unarmed 41T 4.9% -4.04"
   },
   "shadow_analysis": {
-    "contrarian": "join re-ran 12:30:48Z (mandate) — flip 48.6% (W3316/L3501/S36, n=6853) blanket DO-NOT, per-signal only; pump-chain- heterogeneous chi2 p=2.48e-05",
-    "floor_admit": "join re-ran 12:30:48Z — n=4438 PASS n>=200, 30d same-sign FAIL = NO-SHIP stands, CEO verdict still owed",
-    "win_capture": "join re-ran 12:36:59Z — 32/40 decided, net30 +0.47/day PASS, fk 15.6% PASS, capture 0.6045<0.70 FAIL, n<40 FAIL -> ALL_BARS_PASS False -> EXTEND 01-01 stands",
-    "oscillator": "ARCHIVED 10-27 (fossil) — no data",
-    "wyckoff": "RETIRED — no outcome join",
-    "rr_shadow": "ORPHANED (mtime 24d, no producer) — do not cite",
-    "shadow_trader": "--report 12:31Z TRAIL-OR-NOTHING (pm_trail +43913 vs hard_max -60251); --analyze-hml 12:31Z WRONG-SIDE table EMPTY; blocked grind-breakout- 34T 97.1% +1.12 = walk CLOSED NO-SHIP (#433)",
-    "overall": "3/6 usable (contrarian/floor/win_capture), all 3 refreshed this run"
+    "contrarian": "join re-ran 16:30:56Z (mandate) — flip 48.6% (W3316/L3501/S36) blanket DO-NOT, per-signal only; pump-chain- het chi2 p=2.48e-05",
+    "floor_admit": "join re-ran 16:30Z — n=4442 PASS n>=200 but 30d same-sign FAIL = NO-SHIP stands (CEO verdict still owed)",
+    "oscillator": "ARCHIVED 2026-10-27 (fossil) — none",
+    "wyckoff": "RETIRED — none",
+    "rr_shadow": "ORPHANED — none",
+    "shadow_trader": "16:30Z report+HML: TRAIL-OR-NOTHING (pm_trail dominant, hard_max 0% WR), WRONG-SIDE table EMPTY; blocked grind-breakout- 34T 97.1% = walk already CLOSED NO-SHIP #433",
+    "win_capture": "EXTEND 01-01 stands (last read 12-36Z)",
+    "overall": "3/6 usable (contrarian/floor/win_capture + shadow_trader), all refreshed this run"
   },
   "drift_findings": [
-    "No new drift: LONG_RSI_CEILING=75 still correct pending CEO package (#434), SIGNAL_FILTER_RSI_MAX=75 aligned, SHORT_RSI_FLOOR=45/HARD=45 aligned, constants git-clean",
-    "PREARMED RSI-GATE SKIP is BY DESIGN not drift — trade_watchdog.py:3316-3322 documents CEO 2026-11-20: 'the knife/floor RSI gates veto every rung in a knife... brain skips ONLY those two RSI gates for --prearmed'. Measured consequence this run (creative #1)."
+    "watchdog deep_analysis cites 'guard #374 prohibits disable' but #375's CODE rule (the operative one) fired correctly today via the 7d n>=15 WR<50 limb for atr-trend+ (7d 20T 45%). Outcome (monitor) still right for a flat signal (14d +0.02, 30d -0.14), but the prose citation is wrong — LOW, no action",
+    "LONG_RSI_CEILING package (#434) fresh confirmation on entry_rsi_14 basis: 30d [70,75) 15T net -$0.61 (6 winners +$0.38); APT #17584 @73.3 -0.12 is an in-band casualty the package would have blocked. CEO package unchanged (ceiling-only vs exec-align choice still owed)"
   ],
   "recurring_problems": [
-    "Arm-gap / unarmed stall bleed — 14d arm KPI 57.7% (109/189) vs 69.4% BE (gap -11.7pp); reached +4.49 vs stalled -7.46; LONG reach 55.8% drives (SHORT 65.7%)",
-    "Trail-or-nothing exits — 14d armed True 106T 81.1% +5.15 vs False 88T 4.5% -8.12; every stop family 0% WR",
-    "Equity $5.89 < $10 floor — AWAITING T since 12-21, size-reduce 0.25x inert (HL min #293)",
-    "Session brain degraded 19 consecutive runs — topic-index repair still standing"
+    "arm-gap owns the book (20th+ run): every stop family 0% WR 7d; trail family only earning cohort; entry-side filters measured-rejected x4 (#412-414)",
+    "session-brain degraded 20th run — topic-index repair still standing",
+    "equity $5.89 < $10 floor — AWAITING T since 12-21 (escalated, size-reduce 0.25x inert at HL floor #293)"
   ],
   "missing_implementations": [
-    "entry-RSI band attribution on rung_fill_governor ab_results (A/B loop cannot see knife-band bleed — creative #3)",
-    "chop-flag (unarmed>=70%) as predictive watchdog health input — 67h firing report-only, never calibrated (creative #2, extends #390 carried)"
+    "prearmed knife-band hard floor (35) on --prearmed — CEO question registered #436 due 12-28; BTC #17585 second casualty since registration",
+    "LONG_RSI_CEILING 75->70 — package owed to CEO since #434 (bars met early)"
   ],
   "creative_improvements": [
     {
-      "idea": "PREARMED KNIFE-BAND CEO QUESTION: --prearmed skips BOTH RSI gates (CEO 2026-11-20). Knife-band (<35) ladder SHORT fills 30d = 6T -0.51 16.7% WR vs 35-45 band 5T +1.07. Restore ONLY the hard knife floor (35, BANANA 'no override ever') on prearmed fills, keep soft floor (45) skipped so the CEO's catch-the-shorts intent survives. n=6 < 20 bar -> NOT shipped; CEO question + monitor.",
-      "rationale": "BANANA doctrine says knife is dead on EVERY path; CEO directive created the one exception; measurement shows the exception is the losing limb",
-      "expected_impact": "avoid ~$0.51/30d knife-band bleed while keeping 35-45 band fills",
-      "category": "entry sniper",
-      "status": "presented-to-CEO",
-      "risk": "low",
-      "evidence": "PG: ai-trader-auto SHORT entry_rsi<35 30d 6T -0.51 16.7% (all rung_fill_governor:v3_takeoff) vs entry_rsi 35-45 5T +1.07; #17585 filled at RSI 11.80 via AUTO-EXEC --prearmed with zero EXEC-RSI-FLOOR line"
-    },
-    {
-      "idea": "CHOP-FLAG CALIBRATION: CHOP FLAG (unarmed>=70%) has fired 67 consecutive hours report-only. Measure flag->next-4h arm-rate + net as watchdog portfolio_health input (not a gate — entry gates rejected x4).",
-      "rationale": "flag currently predicts nothing because nobody reads it; #390 already proposed arm-rate as health input (still not adopted)",
-      "expected_impact": "if flag->arm-rate correlation holds, health score stops reading 'good' during 90%+ chop-bleed windows",
-      "category": "process",
-      "status": "suggested",
+      "date": "2026-12-26T16:50:05Z",
+      "idea": "vb HIGH SHORT clone-hunt WALKED: 4/5 bars pass, materiality fails (+$0.30 vs +$0.50/30d) -> CLOSE NO-SHIP served early",
+      "rationale": "63 blocked HIGH setups, 60.3% WR, same-sign 7/14/30d, fk 0% — pool is directionally healthy but sub-material at $11.10 notional; knife-gate exemption remains CEO-gated anyway",
+      "expected_impact": "disposition due 12-27 closed with data; no behavior change",
+      "category": "amplify",
+      "status": "executed",
       "risk": "low"
     },
     {
-      "idea": "STAMP entry-RSI band (knife <35 / soft 35-45 / clean >=45) into rung_fill_governor ab_results so the A/B param ladder stops optimizing through the knife-band bleed blind.",
-      "rationale": "governor walks creek_mode/escape_bypass/cont_escape/z_cooloff with no view of fill-time RSI; the v3_takeoff arm's net (+0.20/14d) hides a -0.51 knife subset",
-      "expected_impact": "zero behavior (attribution only); future arms can be judged on band composition",
+      "date": "2026-12-26T16:50:05Z",
+      "idea": "Arm-rate by entry-RSI band measured (diagnostic only): LONG 14d mid-band 45-65 arms 61.5% vs <30 47.1% / 65-75 44.4% / 75+ 25.0%",
+      "rationale": "Extremes start momentum less often — quantifies the chase/knife entry-quality story WITHOUT proposing a filter (entry filters rejected x4; extreme-band n small: 17/9/4)",
+      "expected_impact": "none (measurement); informs future entry-quality work",
       "category": "measurement",
-      "status": "suggested",
-      "risk": "low"
+      "status": "logged",
+      "risk": "none"
+    },
+    {
+      "date": "2026-12-26T16:50:05Z",
+      "idea": "btc-pump-rider-hold re-eval SERVED EARLY: post-12-17 n=34 (>=20 trigger) WR 58.8% > 55 => HOLD stands, boost 1.5 pin stays; flag -7.9pp WR drift (66.7 -> 58.8) for next weekly",
+      "rationale": "deadline 12-27, bars measurable today",
+      "expected_impact": "disposition closed, no config change",
+      "category": "process",
+      "status": "executed",
+      "risk": "none"
     }
   ],
   "config_changes_applied": [],
   "changes_from_last_run": [
-    {
-      "run": 435,
-      "change": "deleted 0-byte orphan data/gate_shadow.db",
-      "verified": "PASS — data/gate_shadow.db still absent at 12:40Z; brain/gate_shadow.db alive 41MB 12:00"
-    },
-    {
-      "run": 435,
-      "change": "0 trading-constant changes",
-      "verified": "PASS — hermes_constants.py git diff EMPTY vs HEAD"
-    },
-    {
-      "run": 434,
-      "change": "eval-long-rsi-ceiling-70-remeasure early-served, disposition done",
-      "verified": "PASS — disposition status=done, LONG_RSI_CEILING still 75 (CEO-gated, correct)"
-    },
-    {
-      "run": 433,
-      "change": "5 dispositions due 12-26 all adjudicated",
-      "verified": "PASS — 0 open entries with deadline <= 12-26"
-    }
+    "#436 PASS: prearmed-knife-band-ceo-question registered (open, due 12-28) ✓; audit_recommendations #436 present (12:45Z) ✓; creative +3 ✓; changes_log +1 ✓",
+    "#435 PASS re-verified: gate_shadow.db still absent ✓; constants git diff scripts/ EMPTY ✓",
+    "0 pending intraday checkpoints in registry ✓; session lock absent ✓"
   ],
   "watchdog_steers": [
-    "steer-001 atr-trend+ 4-loss streak = boost-experiment control-fell tape (14d 24T +0.02 WR50; auto_1hr owns hourly revert check) — no action",
-    "steer-002 btc-pump-rider+ payoff trap = arm-gap mfe basis (armed 14d +1.25 vs unarmed -1.50); #431 TAT NO-SHIP stands; hold disposition due 12-27",
-    "steer-003 jup_yolo_mirrored payoff trap = same arm-gap (armed 22T +1.33 vs unarmed 15T -1.70); TAT read due 12-28",
-    "steer-004 arm 57.7% vs 69.4% BE = bb-squeeze+ LONG reach 40% (n=20 -0.49) only <55% cohort; kill eval due 12-28",
-    "steer-005 equity $5.89 < $10 = AWAITING T since 12-21 (escalated; report-only)"
+    "steer-001 RUNE LONG bear-regime → MONITOR: watchdog condition-keyed arm-or-exit at 19:37Z (MFE<+0.40% + BTC volume flat); entry RSI 25 bounce OK, TP +1.91 unreachable at ATR 0.13%/h — watchdog owns the check",
+    "steer-002 atr-trend+ 4-loss streak → MONITOR (guard #375 windows: 14d +0.02, 30d -0.14 flat; all 8 7d losers unarmed = arm-gap; boost-experiment control-fell tape, auto_1hr owns)",
+    "steer-003 rider payoff trap → arm-gap; HOLD disposition SERVED EARLY this run (above)",
+    "steer-004 jup payoff trap → arm-gap; jup TAT shadow read due 12-28 owns",
+    "steer-005 arm 58.0% vs 69.2% BE → low-reach cohorts bb-squeeze+ LONG 40% / jup LONG 55% — kill-bbsqueeze eval due 12-28 owns",
+    "steer-006 equity $5.89 < $10 → AWAITING T since 12-21, report-only, nothing touched"
   ],
-  "dispositions_due_today": 0,
+  "dispositions_due_today": [],
+  "dispositions_served_early": [
+    "amplify-volume-buildup-high-short-clonehunt → CLOSE NO-SHIP (walk: 4/5 bars, net +$0.30 < +$0.50)",
+    "btc-pump-rider-hold → HOLD stands (n=34, WR 58.8 > 55)"
+  ],
   "amplify": {
-    "new": 0,
-    "reason": "fresh 7d legs of all 6 n>=10 net>0 30d winner cells NEGATIVE (rider EXTREME 1T -0.11 / jup NORMAL 8T -0.02 / bb-squeeze HIGH 7T -0.27 / atr-trend+ NORMAL 21T -0.16 / atr-trend- NORMAL 8T -0.21 / continuation+ HIGH 5T -0.01) — 7d-leg veto from #435 re-confirmed 4h later; formal weekly 12-28 owns the flip-KPI",
-    "flip_kpi": "0 this window — AT RISK, formal weekly 12-28 must land >=1 or state why"
-  },
-  "wrong_side_census": {
-    "method": "recovery_replay adverse-first (selfcheck rc=0)",
-    "48h": "n=12 = 2 never-adverse / 6 recovered / 4 NEVER (33% vs 17.5% baseline; n small)",
-    "never_detail": "APT/ZORA/RENDER/ME — all unarmed stalls mfe<0.40 = chop entries; winning side = no-trade (11th consecutive run)",
-    "verdict": "wrong-side still refuted (#61 p=0.116, #84 t=-0.04; WRONG-SIDE shadow table empty 11th run)"
+    "new_this_run": 0,
+    "why": "30d n>=5 net>0 screen = 10 cells; 7d-leg veto: 5/6 n>=10 cells FAIL fresh 7d leg (rider EXTREME n7=1, jup NORMAL -0.02, bb-squeeze HIGH -0.27, atr-trend+ NORMAL -0.05, atr-trend- NORMAL -0.21); only continuation+ HIGH LONG passes (+0.06 n=6) but CLOSED #433; early n=5-9 cells all claimed/done (ai-trader NORMAL/EXTREME SHORT done 11-22/12-24). Formal weekly 12-28 owns the >=1 flip-KPI push (0 this week, AT RISK)."
   },
   "next_actions": [
-    "12-27: btc-pump-rider-hold (cite #418 measured-reject) + volume-buildup-high-short-clonehunt",
-    "12-28 FORMAL WEEKLY: kill-bbsqueeze trigger read (condition (a) fresh 20T 45.0% -0.49 STILL MET) + jup TAT independent verify + kill-vacuum 3rd + flip-KPI >=1 or why + hotset-pin BINARY + breaker-escalation-clock + jup-short-blocked-clonehunt + pnl-usdt-hl-backfill-clobber + prearmed-knife-band CEO question (NEW)",
+    "12-27: eval-long-rsi-ceiling package already served #434 — confirm kanban queue cleaned",
+    "12-28 FORMAL WEEKLY: kill-bbsqueeze read (condition (a) fresh 20T 45% -0.49 still met) · jup TAT OOS read · kill-vacuum 3rd · flip-KPI >=1 or state why · hotset-pin BINARY · breaker-clock (NS1 read) · prearmed-knife-band CEO question · jup-short-blocked-clonehunt · pnl-usdt-hl-backfill",
     "12-31: exec-reconcile-orphan-closes (2nd escalation)",
-    "STANDING: contrarian/floor/win_capture joins hand-run each audit · session_brain topic-index repair (degraded 19th) · equity-floor decision AWAITING T · LONG_RSI_CEILING 75->70 package owed to CEO (#434)"
+    "STANDING: contrarian/floor joins hand-run each run · session_brain topic-index repair · RUNE arm-or-exit 19:37Z (watchdog) · equity-floor decision AWAITING T"
   ],
   "ceo_owed": [
-    "equity-floor decision (keep/pause/kill-switch) — since 12-21",
-    "LONG_RSI_CEILING 75->70 package (#434, i-vs-ii)",
-    "prearmed knife-band question (NEW this run, creative #1)",
-    "bb-squeeze early-kill option",
-    "hotset-pin (5th ask)",
-    "pump-chain+ T-ack",
-    "floor_admit verdict (NO-SHIP stands, mature window)"
+    "equity-floor keep/pause/kill-switch (since 12-21)",
+    "LONG_RSI_CEILING 75->70 package (#434, fresh entry_rsi_14 confirmation this run)",
+    "prearmed knife-band question (#436, due 12-28; 2nd casualty BTC #17585)",
+    "bb-squeeze early-kill option (eval 12-28)",
+    "hotset-pin trial-enable-or-close (5th ask, deadline 12-28)",
+    "pump-chain+ T-ack (two-key)",
+    "floor_admit verdict (n=4442, 30d same-sign FAIL stands)"
   ]
 }

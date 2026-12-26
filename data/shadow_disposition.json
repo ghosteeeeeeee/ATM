@@ -5148,7 +5148,7 @@
       "id": "amplify-volume-buildup-high-short-clonehunt",
       "kind": "amplify",
       "proposal_type": "(c) clone-hunt — mine gate_shadow/blocked volume-buildup- HIGH SHORT setups against the VALIDATED winner profile; NOT a notional-mult change, NOT time-based",
-      "status": "open",
+      "status": "done",
       "created_at": "2026-12-20T04:49:35Z",
       "created_by": "brain_auditor #407",
       "deadline": "2026-12-27T00:00:00Z",
@@ -5166,7 +5166,9 @@
       "measurement": "sqlite3 brain/shadow_trades.db \"SELECT gate_name, COUNT(*) FROM shadow_trades WHERE (source LIKE 'volume-buildup%' OR signal_type LIKE 'volume-buildup%') AND gate_blocked=1 AND created_at > datetime('now','-30 days')\"; filter context.vol_regime='HIGH'; walk each setup's forward path on 1m candles from data/candles.db",
       "prior_art": "session-brain 2026-12-20 'have we tried widening volume-buildup short entry' (5 hits): closest = [volume-break cluster, 2026-10-11] 'proposed fixes for the volume-buildup LONG side ... CEO approved rejecting disabling the 4 LONG signal, and held the -side fixes, SHORT exit config' (LONG-side, different axis) and [exit asymmetry, 2026-10-31] bare_source bypass-list suffix mismatch for volume-buildup+/- (a bypass bug, not a knife-gate exemption). amplify-why-not-2026-12-18 (#395) rejected a GLOBAL SHORT-RSI-HARD-FLOOR widen on BANANA-doctrine grounds — this entry is CELL-SCOPED and walks first. NO prior art found for a volume-buildup HIGH SHORT blocked-cohort CF walk.",
       "not_a_duplicate_of": "amplify-why-not-2026-12-18 (due 12-21) re-ranks LIVE trades_net cells; this entry asks the DIFFERENT question — was the VALIDATED cell's volume BLOCKED before it could fire. The formal weekly 12-21 must consume or supersede this entry, not duplicate it. Also distinct from amplify-bbsqueeze-high-long-clonehunt (12-25), which mines a different cell.",
-      "risk": "low — zero behavior while no constant is touched; WINNER_CELL_SIZE_MULT stays 1.0; the only code touched by a SHIP would be a cell-scoped gate carve-out, and that is CEO-gated"
+      "risk": "low — zero behavior while no constant is touched; WINNER_CELL_SIZE_MULT stays 1.0; the only code touched by a SHIP would be a cell-scoped gate carve-out, and that is CEO-gated",
+      "disposition": "CLOSE NO-SHIP (brain_auditor #437, early 12-26 vs 12-27 deadline). Walk executed: analysis/vb_high_short_clonehunt_2026-12-26.py -> brain/vb_high_short_clonehunt_result.json. Cohort: shadow_trades vol_regime=HIGH blocked 63/63 walked (0 nocandle), 40 tokens, $11.10 notional, live-exit proxy (ATR SL/HML/PM-trail, pnl_usdt). BARS: (i) n=63>=20 PASS | (ii) net30 +$0.30 vs +$0.50 FAIL (binding) | (iii) WR 60.3%>=55 PASS | (iv) fk 0/3 live winners=0% PASS | (v) same-sign +0.04/+0.27/+0.30 PASS. Verdict 4/5, materiality bar missed -> CLOSE per threshold default. Exits: pm_trail 37 / hard_max 25 / tp 1. Note: directionally healthy pool (knife-gate exemption would still be CEO-gated per BANANA doctrine) but sub-material at live notional; reopen only if AMOUNT basis or bar changes with CEO label.",
+      "closed_at": "2026-12-26T16:50:00Z"
     },
     {
       "id": "amplify-jup-short-blocked-clonehunt",
@@ -5249,15 +5251,16 @@
     {
       "id": "btc-pump-rider-hold",
       "kind": "eval",
-      "disposition": "HOLD",
-      "status": "open",
+      "disposition": "HOLD stands (brain_auditor #437, early 12-26 vs 12-27 deadline). Re-eval trigger n>=20 MET: post-12-17 slice fresh PG 34T 58.8% net -$0.13 (strict exact-signal). WR limb: 58.8 > 55 => revert clock NOT tripped. Net limb negative but control-flat clause from registration unchanged; per threshold \"Re-eval at n>=20 or WR<=55\" — WR<=55 is the trip and it did not trip. boost 1.5 pin stays. Watch WR: 66.7% (12-21) -> 58.8% (today), -7.9pp drift; next re-eval auto at next formal weekly or WR<=55.",
+      "status": "done",
       "started": "2026-12-21",
       "deadline": "2026-12-27T00:00:00Z",
       "owner": "CEO",
       "stream": "rider revert-clock adjudication (post-12-17 slice)",
       "threshold": "HOLD stands: post-12-17 slice 12T -0.28, net-WR 66.7% > 55 => revert clock NOT tripped (net limb ok, control other-LONG -0.09 flat, WR limb fails). Re-eval at n>=20 or WR<=55. Underperforms control by -0.19 — flag, don't kill.",
       "default_action": "HOLD (boost 1.5 pin stays)",
-      "evidence": "CEO 20261221T014344Z Q3"
+      "evidence": "CEO 20261221T014344Z Q3",
+      "closed_at": "2026-12-26T16:50:00Z"
     },
     {
       "id": "pump-chain-family-kill-2026-12-21",
