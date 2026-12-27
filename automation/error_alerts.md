@@ -9939,3 +9939,32 @@
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] USELESS TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
 - **NEW** (2x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] USELESS TOK BLOCKED — WARNING — BTC_LEVEL`
 - **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ← mark_signal_executed returned: N (N=failed/already-claimed, N=success)`
+
+## Error Alerts — 2026-12-27 10:00 UTC
+- **[WARN]** (freq_deviation_shadow): `atr-trend+`: FREQ DEVIATION OVER source=atr-trend+ baseline=0.086/h current=0.208/h ratio=2.41 n_base=29 n_cur=5
+
+## Error Alerts — 2026-12-27 10:00 UTC
+- **[WARN]** (freq_deviation_shadow): `bb-squeeze+`: FREQ DEVIATION OVER source=bb-squeeze+ baseline=0.060/h current=0.125/h ratio=2.10 n_base=20 n_cur=3
+
+## Error Alerts — 2026-12-27 12:48 UTC
+- **REPEATED** (13x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BULL+AT, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-27 13:00 UTC
+- **[WARN]** (freq_deviation_shadow): `continuation+`: FREQ DEVIATION UNDER source=continuation+ baseline=0.030/h current=0.000/h ratio=0.00 n_base=10 n_cur=0
+
+## Error Alerts — 2026-12-27 13:48 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: TOK TOK — signal TOK rolled back (prevents retry loop)`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🏷️ signal N marked TOK (executed=N, no trade opened) — analytics-safe terminal state`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): TOK TOK — TOK bypass blocked in SHORT_BIAS (LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK_ENABLED)`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: TOK bypass blocked in SHORT_BIAS (LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK_ENABLED)`
+- **REPEATED** (7x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] GRIFFAIN TOK BLOCKED — WARNING — CONTAGION+MULTI_ALT+MOMENTUM+BTC_LEVEL`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — CONTAGION+MULTI_ALT+MOMENTUM+BTC_LEVEL`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-27 14:48 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+TOK+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-27 16:48 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BULL+TOK, allowing despite TOK filter`

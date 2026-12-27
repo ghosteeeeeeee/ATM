@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-27T08:15:00.064173+00:00
-registry: 233 entries (open=13)
+# Shadow disposition report — 2026-12-27T16:47:04.931341+00:00
+registry: 234 entries (open=14)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -244,3 +244,4 @@ registry: 233 entries (open=13)
 - OPEN jup-tat-shadow-oos-read: deadline=? | (no parseable source)
 - OPEN pnl-usdt-hl-backfill-clobber: deadline=? | (no parseable source)
 - OPEN prearmed-knife-band-ceo-question: deadline=2026-12-28T00:00:00Z | (no parseable source)
+- OPEN gapfloor-soak-read: deadline=? | (no parseable source)
