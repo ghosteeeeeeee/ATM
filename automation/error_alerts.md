@@ -9914,3 +9914,11 @@
 
 ## Error Alerts — 2026-12-26 22:48 UTC
 - **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+LEAN_BEAR+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-27 02:48 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ← mark_signal_executed returned: N (N=failed/already-claimed, N=success)`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: TOK TOK — signal TOK rolled back (prevents retry loop)`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🏷️ signal N marked TOK (executed=N, no trade opened) — analytics-safe terminal state`
+
+## Error Alerts — 2026-12-27 04:00 UTC
+- **[WARN]** (freq_deviation_shadow): `ai-trader-auto`: FREQ DEVIATION UNDER source=ai-trader-auto baseline=0.060/h current=0.000/h ratio=0.00 n_base=20 n_cur=0

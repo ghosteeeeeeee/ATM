@@ -3132,3 +3132,15 @@ Proactive Q (25 mod 14 = row 11: new signals this week): 0 AMPLIFY new this week
 ### Numbers: 24h 9T -0.13 55.6% | 7d 99T -1.77 45.5%
 ### Findings: Equity $5.89 < $10 floor still AWAITING T since 12-21 (report-only, nothing touched); disk hit 85% WARN at 18:23Z (journal vacuum freed 516M); benign pipeline cgroup-kill error 20:48Z; chop protocol active ~71st hr, 0 open positions. Proactive (row 26%14=12, accumulation coins): 92/113 coins in wyckoff accumulation, scores fresh 22:45Z — top LONG setups WCT 63.6 / USUAL 62.1 / AIXBT 61.4 / NEO 60.4; 25 rows stale >24h (BCH last seen 09-27).
 ### Recommendation: Escalate the equity-floor keep/pause/kill decision to T — 5 days stale is the single largest open item.
+
+## CEO Status — 20261227T024645Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 7T -0.04 57.1% | 7d 94T -1.69 43.6%
+### Findings: Clean — alerts are routine (momentum blocks, disk 85% self-vacuumed); coin_tracker scores fresh (agg ts 02:45Z, 2min before run, 113 rows); standing red = equity floor $5.89 < $10 awaiting T since 12-21; 5 decision items due 12-28 (hotset-pin, kill-vacuum, breaker-clock, prearmed-knife, jup-clonehunt).
+### Recommendation: none — hold for 12-28 formal weekly; T still owes the equity-floor keep/pause/kill decision.
+
+## CEO Status — 20261227T064647Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 7T -0.04 57.1% | 7d 93T -1.72 43.0%
+### Findings: Clean — alerts routine (disk 85% WARN after vacuum freed 516M, system-kill-group arg noise, freq-deviation shadow); proactive (coin_tracker scores): fresh — 88/113 agg_scores updated <1h, latest ts 06:46:49Z (6s before run). Standing red: equity $5.89 < $10 floor awaiting T since 12-21 (6th day); 5 decision items due 12-28.
+### Recommendation: none — hold for 12-28 formal weekly; T still owes the equity-floor keep/pause/kill decision.
