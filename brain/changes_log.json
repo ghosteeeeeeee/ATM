@@ -6960,5 +6960,16 @@
     "after": "pin removed; combo_weights.json 1.18 (prior live); static 1.18",
     "rationale": "boost license lapsed — post-boost cohort inverted its own admission bar while control improved (signal-specific, not tape)",
     "impact": "rider scoring weight 1.5->1.18 (live verified via _get_source_weight); re-boost bar n>=20 post-revert AND WR>=55 AND net>+$0.05 AND multi-token"
+  },
+  {
+    "timestamp": "2026-12-27T20:46:09Z",
+    "agent": "brain_auditor",
+    "change": "Audit #443: registered atrws-long-mirror-n20 disposition (ATR-TREND-WRONG-SIDE LONG mirror realized counterfactual, day-1 n=6 would-win 33.3% net-if-blocked +0.30, bar n>=20 unchanged) + wrote audit_recommendations.json #443 + creative_improvements.json (+3)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "no LONG-mirror measurement item",
+    "after": "open eval due 2027-01-10 with method + day-1 baseline",
+    "rationale": "LONG mirror has been log-only since #316 on an n<20 bar; first realized counterfactual now exists and direction matches the SHORT-side backtest",
+    "impact": "gives the log-only shadow a pre-registered FLIP bar so future audits read it instead of re-deriving"
   }
 ]
