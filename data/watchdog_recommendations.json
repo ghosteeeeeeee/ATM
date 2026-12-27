@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T09:29:21.612614+00:00",
+  "timestamp": "2026-12-27T12:29:22.795274+00:00",
   "steers": [
     {
       "severity": "warning",
@@ -11,11 +11,27 @@
     },
     {
       "severity": "warning",
+      "category": "cluster",
+      "title": "Portfolio heavily long (3 trades)",
+      "detail": "3 long positions. One BTC dump hits all of them.",
+      "auto_executable": false,
+      "id": "steer-002"
+    },
+    {
+      "severity": "warning",
+      "category": "health",
+      "title": "Signal 'bb-squeeze+' losing streak: 3 consecutive losses",
+      "detail": "Net -0.20 USDT over last 20 trades (window losses: -0.23). Consider disabling or tuning this signal.",
+      "auto_executable": false,
+      "id": "steer-003"
+    },
+    {
+      "severity": "warning",
       "category": "health",
       "title": "Signal 'btc-pump-rider+' payoff trap: 61.9% WR but -0.10 USDT",
       "detail": "42 trades at 61.9% WR still net -0.10 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen. Arm split: armed 28T +1.22 vs unarmed 14T -1.32 \u2014 arm-gap (unarmed bleed), not exit ownership (mfe>=0.4% basis).",
       "auto_executable": false,
-      "id": "steer-002"
+      "id": "steer-004"
     },
     {
       "severity": "warning",
@@ -23,15 +39,15 @@
       "title": "Signal 'jup_yolo_mirrored' payoff trap: 64.9% WR but -0.22 USDT",
       "detail": "37 trades at 64.9% WR still net -0.22 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen. Arm split: armed 22T +1.20 vs unarmed 15T -1.42 \u2014 arm-gap (unarmed bleed), not exit ownership (mfe>=0.4% basis).",
       "auto_executable": false,
-      "id": "steer-003"
+      "id": "steer-005"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Arm rate 58.7% below break-even 68.7% (14d)",
-      "detail": "111 trades reached +0.4% momentum (+4.62 USDT) vs 78 stalled (-7.13). At current per-trade economics the book needs 68.7% of trades to reach momentum; actual 58.7% (gap -10.0pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 37% (n=19, -0.66). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
+      "title": "Arm rate 58.1% below break-even 68.6% (14d)",
+      "detail": "111 trades reached +0.4% momentum (+4.62 USDT) vs 80 stalled (-7.26). At current per-trade economics the book needs 68.6% of trades to reach momentum; actual 58.1% (gap -10.4pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 33% (n=21, -0.79). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
-      "id": "steer-004"
+      "id": "steer-006"
     },
     {
       "severity": "warning",
@@ -39,7 +55,7 @@
       "title": "Equity $5.83 below $10 floor (health 4/10)",
       "detail": "R1 30d DD -167.3% of equity \u00b7 NS1 7d -0.0287 \u00b7 snapshot 2026-12-27T06:00:03.474576+00:00. Brake state: size-reduce 0.25x is INERT (floors to HL min $11, #293) \u2014 keep / pause entries / kill-switch is T's decision (escalated 2026-12-21 08:20Z); no trade path touched by this steer.",
       "auto_executable": false,
-      "id": "steer-005"
+      "id": "steer-007"
     },
     {
       "severity": "info",
@@ -47,23 +63,27 @@
       "title": "BTC timeframes disagree \u2014 chop protocol",
       "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
       "auto_executable": false,
-      "id": "steer-006"
+      "id": "steer-008"
     }
   ],
   "portfolio_health": "warning",
   "regime": {
     "btc_15m": "LONG_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "ABOVE",
+    "continuum": "AT",
     "volatility": "LOW",
-    "zscore_tier": "STRONG_POS",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
     "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.75,
-    "wyckoff_phase": "DISTRIBUTION",
-    "market_phase": "DECLINING",
-    "trend_quality": "STRONG_UP"
+    "linreg_alignment": 0.5,
+    "wyckoff_phase": "MARKUP",
+    "market_phase": "RECOVERY",
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 2
+  "open_count": 3,
+  "deep_analysis": "\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\nTRADE WATCHDOG \u2014 WARNING\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nOpen Trades: 3 (3 long, 0 short)\nUnrealized PnL: -0.07 USDT\nRegime: chop (15m LONG_BIAS vs 4h SHORT_BIAS) | Volatility: LOW | Volume: LOW\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udd34 [urgent/health] **Chop-bleed dollar share 7d = 96.5%** (45 losers, 0 NULL mfe; 14d 90.1%, 3 NULL; today arm rate 45.5% = 5/11). \u226592% tripwire breached \u2014 nearly all loss is never-armed entries. Lever = entry/arm-gap, not exits. Quote: dollar share measure.\n\ud83d\udfe1 [warning/cluster] **3/3 long while BTC sits AT EMA300** (49721.5 vs 49724.1 1m, zscore -1.09, accel NEGATIVE, trend STRONG_DOWN). Condition: if 1m closes hold **below 49724 for 15-30m** with 4h SHORT_BIAS intact, the longs are on the wrong side \u2014 cut to \u22642 longs on that trigger. Regime flips 23/24h = normal p50 standing state (source: 15m_regime.log aggregate).\n\ud83d\udfe1 [warning/health] **bb-squeeze+ disable-vs-tune \u2192 brain-auditor**: 7d 12T 25% WR **-$0.56** \u00b7 14d 21T 33.3% **-$0.79** \u00b7 arm reach 33.3% both windows. Both \u22640 (guard #374 OK), flag live with 12T/7d \u2014 not dead, not stale. Armed 7T +0.26 vs unarmed 14T -1.05.\n\ud83d\udfe1 [warning/health] **btc-pump-rider+** (open YGG): 7d 20T 45% **-$0.49** \u00b7 14d 42T 61.9% **-$0.10**, both \u22640. Arm split armed 28T +1.22 / unarmed 14T -1.32 \u2014 arm-gap, not exit ownership.\n\ud83d\udfe1 [warning/health] **jup_yolo_mirrored**: 7d 17T 64.7% **-$0.11** \u00b7 14d 37T **-$0.22**, both \u22640. Same arm-gap signature (armed +1.20 / unarmed -1.42).\n\ud83d\udfe1 [warning/stale] **ZEN LONG** entered `coin_regime=SHORT_BIAS`, meta_rsi 32 \u2014 long against the coin's own tape; -0.22%, only 0.40% of stop left, 3.3h open. Exit if 5m regime stays SHORT_BIAS **and** 5m closes below 3.285.\n\ud83d\udfe1 [warning/health] **YGG LONG** burned -1.03% in 30 min \u2014 0.48% above SL (70% consumed), entered coin SHORT_BIAS. Exit if 1m stays below entry 0.018068 for another 30m.\n\ud83d\udfe2 [info] **atr-trend+**: 7d 20T -$0.29 but **14d 27T +$0.14 \u2014 positive, monitor only, NOT a disable candidate** (guard #374). 2 of 3 open trades.\n\ud83d\udfe2 [info] **ETC LONG healthy**: entry stamp BULL_TREND/ABOVE/coin LONG_BIAS meta_rsi 57.1, -0.05%, 0.60% stop room.\n\ud83d\udfe2 [info] Equity **$5.83 < $10 floor**, health 4/10 \u2014 size-reduce 0.25x inert; keep/pause/kill-switch remains T's call (steer-007).\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nThe book is bleeding at entry, not exit: 96.5% of 7d loss comes from trades that never reached +0.40% MFE. All 24h losers were never-armed (mfe -0.09 to 0.37, trailing False) dying in 7-38 min. Direction was right (long) but we entered on someone else's exhaustion in the mid band \u2014 recent winners all clustered at meta_rsi 25-50 (bounce-side: NEO 27, GOAT 30, BTC 34-39). ZEN and YGG both carry entry stamps of `coin_regime=SHORT_BIAS` \u2014 longs fighting their own coin's tape while BTC balances on EMA300. Three high-WR signals (bb-squeeze+, btc-pump-rider+, jup_yolo_mirrored) are all net negative in BOTH 7d and 14d with identical armed-profitable/unarmed-bleeding splits \u2014 the arm-gap class, brain-auditor territory for disable-vs-tune. Flip rate 23/24h is standing chop (p50), not an anomaly.\n\n\u2500\u2500 Recommendations \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n1. **No fresh directional entries** until one side sustains 15-30m with volume \u2014 chop protocol, timeframes disagree.\n2. **Watch 49724 (BTC 1m EMA300):** close-and-hold below 15-30m \u2192 trim to \u22642 longs; all 3 longs are on the wrong side if it fails.\n3. **Route bb-squeeze+ / btc-pump-rider+ / jup_yolo_mirrored to brain-auditor** \u2014 both windows net \u22640 with live traffic; armed/unarmed splits say fix arm-gap, not exits.\n4. **T decision pending (since 12-21):** equity below floor \u2014 keep / pause entries / kill-switch.\n5. **AI trader pick: NONE this cycle** (AI_TRADER_ENABLED=False anyway \u2192 watchlist-only). Chop + LOW volume + equity floor \u2014 nothing worth forcing. Prior pick ME SHORT 05:05Z stands.\n\nNo SL/TP breach claims made \u2014 SL timelines not reconstructed this cycle (rule: monitor, not breach).\n\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n",
+  "regime_context": "BTC 15m LONG_BIAS vs 4h SHORT_BIAS \u2014 timeframes disagree, chop protocol in force (no fresh directional entries until one side sustains 15-30m WITH volume). Continuum AT (price 49721.5 vs EMA300 49724.1 on 1m), zscore -1.09 NEUTRAL, velocity SLOW, acceleration NEGATIVE, volume LOW, linreg LEAN_BULL (alignment 0.5 = mixed), wyckoff MARKUP / market phase RECOVERY, trend_quality STRONG_DOWN. Regime flip rate: aggregate 23/24h, BTC 18/24h \u2014 both near p50 (19-22), i.e. the standing chop state, NOT an anomaly (p95 anomaly line is >=26). Direction-flavored watch: all 3 open trades are longs; they are right only if BTC holds/reclaims EMA300 49724 on 1m \u2014 if 1m closes hold below 49724 for 15-30m with the 4h SHORT_BIAS intact, the longs are on the wrong side of the tape. Source of the LONG_BIAS reading: 15m_regime.log aggregate + regime_5m (17L/14S/95N); source of SHORT_BIAS: 4h regime scanner; continuum says AT, i.e. neither.",
+  "pattern_alerts": "VERIFIED (PostgreSQL, exact signal match, queried 2026-12-27 12:3xZ):\n\n1) chop-bleed dollar share 7d = 96.5% (45 losers, 0 NULL mfe) / 14d = 90.1% (88 losers, 3 NULL mfe); today arm rate 45.5% (5/11). >=92% on 7d = entry quality deteriorating \u2014 nearly all loss comes from trades that never reached +0.40%. Actionable lever is entry/arm-gap, NOT exits. Measure: dollar share (sum loss mfe<0.40 / sum all loss), not count share.\n\n2) bb-squeeze+ \u2014 7d 12T 25.0% WR net -$0.56 \u00b7 14d 21T 33.3% WR net -$0.79 \u00b7 arm reach 33.3% both windows. Both windows net <=0 (guard #374 satisfied), flag still live (BOLLINGER_SQUEEZE_PLUS_ENABLED=True) with 12 trades/7d \u2014 NOT a dead signal, not a stale window. Losers today: ENA (-0.07, mfe 0.31, never armed), RUNE (-0.06, hard_max_loss 7min), ZRO (-0.10, hard_max_loss). WINNING side: armed squeeze longs (7T +0.26 armed vs 14T -1.05 unarmed) \u2014 the trade works when it reaches momentum quickly; we keep entering squeezes that stall below +0.40% and bleed to hard_max_loss. Route to brain-auditor for disable-vs-tune decision (watchdog cannot disable signals).\n\n3) btc-pump-rider+ \u2014 7d 20T 45.0% WR net -$0.49 \u00b7 14d 42T 61.9% WR net -$0.10. Both windows net <=0, enabled, 20 trades/7d live. Arm split 14d: armed 28T +1.22 vs unarmed 14T -1.32 \u2014 payoff trap hides behind high WR; bleed is the unarmed tail. Open trade YGG is this signal. Same arm-gap class as bb-squeeze+.\n\n4) jup_yolo_mirrored \u2014 7d 17T 64.7% WR net -$0.11 \u00b7 14d 37T 64.9% WR net -$0.22. Both <=0, live (JUP_YOLO_CLUSTER_ENABLED=True). Arm split 14d: armed 22T +1.20 vs unarmed 15T -1.42. High WR, negative net \u2014 identical arm-gap signature.\n\n5) atr-trend+ \u2014 7d 20T 40.0% WR net -$0.29 \u00b7 14d 27T 51.9% WR net +$0.14. 14d POSITIVE -> info/monitor only, NOT a disable candidate (per #374 guard). 2 of 3 open trades are atr-trend+. Watch its 7d window next cycle; if it flips <=0 on both windows, escalate.\n\n6) 7d direction split: LONG 80T -1.37 (46.3% WR), SHORT 19T -0.53 (31.6% WR). Recent 15 winners are ALL longs at meta_rsi 25-50 \u2014 bounce-side entries win; the long bleed is mid-band (52-62) squeeze/chase entries that never arm. n=20 window \u2014 observation, not a gate proposal.\n\nWINNING-side answers for the 24h losers: every one was a LONG that stalled below +0.40% MFE and died to atr_sl/hard_max_loss within 7-38 min. The winning side was either (a) not in the trade (stay flat in chop \u2014 the armed/unarmed split proves entries, not exits, lose the money), or (b) the bounce-side long at RSI 25-40 that did arm (NEO +0.07, GOAT +0.15, BTC +0.08). We were on the right direction (long) but entered on someone else's exhaustion in the mid band instead of at the washout.",
+  "agent_timestamp": "2026-12-27T12:35:38.779032+00:00"
 }

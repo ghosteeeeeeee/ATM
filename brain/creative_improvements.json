@@ -15639,5 +15639,32 @@
     "category": "diagnostic",
     "status": "logged",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-27T12:40:19Z",
+    "idea": "Re-entry-after-loss census (measured -> NO EDGE)",
+    "rationale": "30d reenter_after_loss 74T 51.4% -0.18 vs after_win 208T 51.9% -2.64 vs after_loss_late 82T 46.3% -1.00 — no exploitable tilt; logged so it is never re-discovered as a new idea",
+    "expected_impact": "none (rejected)",
+    "category": "measurement",
+    "status": "measured-rejected",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-27T12:40:19Z",
+    "idea": "Cluster-risk census for portfolio steer-001 (measured -> report-only)",
+    "rationale": "30d same-signal-same-30m clustered 72T 50.0% -1.70 vs solo 389T 51.2% -3.04; -$0.016/trade delta n=72 not significant — cluster steers stay report-only, no gate",
+    "expected_impact": "none (no edge)",
+    "category": "measurement",
+    "status": "measured-no-edge",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-27T12:40:19Z",
+    "idea": "Pre-register arm-KPI <55% as reach-collapse limb on 12-28 chop-bleed escalation",
+    "rationale": "arm KPI 59.0(#440) -> 56.6(#441) vs 68.6 BE (-12.0pp); if <55% at formal weekly, escalation package gains a reach-collapse limb beyond the 4th consecutive >=92% breach tripwire",
+    "expected_impact": "sharper 12-28 escalation packet",
+    "category": "escalation",
+    "status": "pre-registered",
+    "risk": "low"
   }
 ]
