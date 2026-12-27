@@ -15579,5 +15579,35 @@
     "category": "process",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-27T04:50:00Z",
+    "idea": "Arm-edge near-miss falsification line in autopsy format: 'near-miss != almost-winner'",
+    "rationale": "RUNE mfe 0.369 looked like arm-timing luck; cohort [0.35,0.40) 30d 22T 31.8% -1.30 actual + [0.30,0.40) 14d 17T -1.15 (8/17 atr_sl) + prior-art arm-threshold A/B 0/22 every band = near-misses ARE the chop population; arming earlier would trail them into smaller losses at best",
+    "expected_impact": "kills a recurring false-fix suggestion every time an arm-edge loser appears; zero behavior",
+    "category": "diagnostic",
+    "status": "suggested",
+    "risk": "low",
+    "run": 439
+  },
+  {
+    "date": "2026-12-27T04:50:00Z",
+    "idea": "Trendline first-fill gate diagnosis (monitor, no change)",
+    "rationale": "trendline family live since 12-21, 5+ fires since 12-26 20:33Z (conf 86-88 NXPC/SUSHI) but 0 live trades; gate_shadow 17 NXPC/SUSHI-LONG blocks since 12-26 18:00 = CONFLUENCE x9 + CHOP/CTX/BTC-CRASH + VOL-GATE-BYPASS — expected under chop protocol, not a bug",
+    "expected_impact": "first fill arrives when chop clears + 2nd source; watch, do not relax gates",
+    "category": "monitor",
+    "status": "suggested",
+    "risk": "low",
+    "run": 439
+  },
+  {
+    "date": "2026-12-27T04:50:00Z",
+    "idea": "Pre-register arm-rate x rsi_14-band formal re-read at next weekly (n>=30 per extreme band)",
+    "rationale": "fresh 14d LONG arm-rate by rsi_14: 45-65 arms 63.2% (n=87 +0.26) vs <30 47.1% (17 -0.34) / 30-45 52.9% (34 -0.85) / 65-75 44.4% (9 -0.13) / 75+ 25.0% (4 -0.08); if extremes stay <50% reach at n>=30, package confidence-tilt (NOT block) for CEO",
+    "expected_impact": "diagnostic -> pre-decided lever with sample bar; zero behavior until weekly",
+    "category": "entry sniper",
+    "status": "suggested",
+    "risk": "low",
+    "run": 439
   }
 ]
