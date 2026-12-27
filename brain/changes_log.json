@@ -6949,5 +6949,16 @@
     "after": "staged_change block + fresh bar read + why-not-early rationale appended",
     "rationale": "mechanical trigger bars fire 1 day early; stage so eval-point run executes without re-derivation while pre-registration holds",
     "impact": "bb-squeeze+ (14d 21T -0.59, reach 38%) killed at 12-28 if bars hold; revert = set flag True"
+  },
+  {
+    "timestamp": "2026-12-27T14:00:34Z",
+    "agent": "auto_1hr",
+    "change": "REVERT btc-pump-rider+ combo weight 1.5 -> 1.18 (un-pin): post-pin (open>=2026-12-17 13:55Z) 30T 53.3% net-of-fee -0.60 fails both limbs (WR<=55 at n>=10, net<=0) vs pre-pin matched 30d 97T 68.0% +0.24, fisher 2-sided p=0.204; other-LONG control improved 127T 40.9% -4.70 -> 85T 49.4% -1.58 = tape excluded; n=30 >=20 not EARLY",
+    "type": "revert",
+    "file": "scripts/self_learner.py + data/combo_weights.json + scripts/signal_compactor.py",
+    "before": "PINNED_COMBO_WEIGHTS btc-pump-rider+ 1.5; combo_weights.json 1.5; static 1.5",
+    "after": "pin removed; combo_weights.json 1.18 (prior live); static 1.18",
+    "rationale": "boost license lapsed — post-boost cohort inverted its own admission bar while control improved (signal-specific, not tape)",
+    "impact": "rider scoring weight 1.5->1.18 (live verified via _get_source_weight); re-boost bar n>=20 post-revert AND WR>=55 AND net>+$0.05 AND multi-token"
   }
 ]

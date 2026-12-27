@@ -1132,13 +1132,14 @@ def _is_signal_disabled(signal_type):
 # aggressive than 1.2, but 7d-reactive and it flips back on any green week).
 PINNED_COMBO_WEIGHTS = {
     'pump-chain+': 1.2,  # brain_auditor #348 DECAY 1.16 -> 1.2 (see block above)
-    # auto_1hr boost 2026-12-17 13:55Z: 1.18 -> 1.5 (executes the never-live
-    # 12-06 static boost; prior 3 boosts were PHANTOM = never pinned). 24h bar
-    # passed: 6T 83.3% net +$0.13 across 6 tokens (CRV/FIL/KAS/PENGU/SAND/WLD).
-    # REVERT: remove this entry + restore combo file to 1.18 (prior live) when
-    # post-pin (open>=2026-12-17 13:55Z) WR<=55% at n>=10 AND net<=0 AND
-    # other-LONG control flat-to-better.
-    'btc-pump-rider+': 1.5,
+    # btc-pump-rider+ PIN 1.5 REVERTED 2026-12-27 13:50Z auto_1hr (n=30, not
+    # EARLY): post-pin (open>=2026-12-17 13:55Z) 30T 53.3% net-of-fee -0.60
+    # (both limbs fail: WR<=55, net<=0) vs pre-pin matched 30d 97T 68.0%
+    # +0.24, fisher one-sided p=0.140 / two-sided p=0.204; other-LONG control
+    # DID NOT fall (pre 127T 40.9% -4.70 -> post 85T 49.4% -1.58) = tape
+    # excluded, signal-specific. Restored combo_weights.json 1.5 -> 1.18
+    # (prior live) + static signal_compactor 1.5 -> 1.18. Re-boost bar:
+    # n>=20 post-revert AND WR>=55 AND net>+$0.05 AND multi-token.
     # auto_1hr boost 2026-12-20 08:55Z: live 1.3 -> 1.4. Admission 24h 5T 80%
     # net +$0.23 across 5 tokens (CAKE/DOT/RUNE/SPX W, CC L). CAVEAT: net
     # RUNE-heavy (leave-one-out 4T 75% -$0.06) — WR spread 4 tokens is the
