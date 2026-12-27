@@ -6938,5 +6938,16 @@
     "after": "walk script + brain/vb_high_short_clonehunt_result.json",
     "rationale": "clone-hunt bar (ii)-(v) measurement for volume-buildup HIGH SHORT blocked pool",
     "impact": "disposition adjudicated; script reusable for future clone-hunts"
+  },
+  {
+    "timestamp": "2026-12-27T00:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #438: kill-bbsqueeze-long-remeasure disposition updated with EARLY BAR READ ((a) FIRES 14d 21T 42.9%/47.6% decided both <50 net -0.59; (b) FIRES 30d net -0.16; (c) not fired 2 neg weeks) + STAGED change BOLLINGER_SQUEEZE_PLUS_ENABLED True->False for 12-28 formal weekly + extend-branch TAT-timing note. NOT executed today (pre-registered eval point 12-28; kill-vacuum 3rd read same day; ~$0.06 cost of waiting).",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "notes ended at #433 measurement-basis caveat",
+    "after": "staged_change block + fresh bar read + why-not-early rationale appended",
+    "rationale": "mechanical trigger bars fire 1 day early; stage so eval-point run executes without re-derivation while pre-registration holds",
+    "impact": "bb-squeeze+ (14d 21T -0.59, reach 38%) killed at 12-28 if bars hold; revert = set flag True"
   }
 ]

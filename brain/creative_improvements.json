@@ -15552,5 +15552,32 @@
     "category": "process",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-27T00:55:00Z",
+    "idea": "Dead-signal confounder decomposition as a mandatory line in every band read",
+    "rationale": "45-55 LONG -1.87 was -1.84 warrior (dead); 65-75 -1.55 was -1.50 pump-chain+r2v2 (dead); 70-75 -0.63 was -0.80 dead. #434 package evidence collapsed under one query.",
+    "expected_impact": "prevents shipping filters against populations that no longer exist",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-27T00:55:00Z",
+    "idea": "TAT-vs-death timing census: TAT windows sit AFTER the death time for the majority of the cohort they protect",
+    "rationale": "30d losers: bb-squeeze+ median hold 44.3m vs TAT 60m — 8/14 die BEFORE window opens; pump-chain+ median 29.8m vs TAT 45m — 18/24 die before. hard_max_loss 14d avg 49m, 18/24 before 60m. The timeout is decorative for most of its own bleed.",
+    "expected_impact": "informs kill-vs-extend decision at 12-28 (extend branch = TAT window tune, single variable, fk-guarded per #431/#433 precedent)",
+    "category": "exit engineering",
+    "status": "suggested",
+    "risk": "medium — shortening TAT is fk-heavy on slow-arm winners (#431 rider lesson); measurement only this run, no param change"
+  },
+  {
+    "date": "2026-12-27T00:55:00Z",
+    "idea": "Staged-kill protocol: pre-compute the exact switch change into the disposition at first bar-fire",
+    "rationale": "kill-bbsqueeze bars (a)+(b) fired 1 day early; staging the from/to/execute_at in the disposition means the eval-point run executes without re-derivation and the pre-registration stays intact.",
+    "expected_impact": "faster execution at eval points, no drift between read and action",
+    "category": "process",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
