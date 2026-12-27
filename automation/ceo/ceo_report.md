@@ -3156,3 +3156,9 @@ Proactive Q (25 mod 14 = row 11: new signals this week): 0 AMPLIFY new this week
 ### Numbers: 24h 13T -0.24 46.2% | 7d 97T -1.46 44.3%
 ### Findings: clean — proactive Q (coin_tracker scores updating): YES, agg_scores max ts 2026-12-27 14:46:52Z, 88 rows/24h, live. error_alerts only WARN-level (bb-squeeze freq deviation, continuation+ under-freq) + repeated momentum/BTC_LEVEL block noise, no new errors. Equity floor breach ($5.89<$10) still AWAITING T since 12-21, size 0.25x inert.
 ### Recommendation: none (equity-floor decision stays with T; 12-28 weekly already owns chop-bleed escalation)
+
+## CEO Status — 20261227T184648Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 14T -0.25 50.0% | 7d 99T -1.53 44.4%
+### Findings: clean — both timers active, no new hard errors (alerts are redacted repeat logs of blocked/override entries); equity $5.89 < $10 floor still AWAITING T since 12-21 (report-only, brake engaged, size-reduce inert). Rotating Q "are coin_tracker scores updating?" = YES: agg_scores max ts 167s old, 113 coins fresh.
+### Recommendation: none new — chase T for the 6-day-old equity-floor keep/pause/kill-switch decision.
