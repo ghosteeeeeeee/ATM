@@ -3186,3 +3186,9 @@ Proactive Q (25 mod 14 = row 11: new signals this week): 0 AMPLIFY new this week
 ### Numbers: 24h 11T -$0.54 36.4% | 7d 96T -$1.43 43.8%
 ### Findings: PnL negative both windows (rotating Q: What's the PnL?) — cause already known: unarmed chop losers (bb-squeeze+ killed 04:42Z, kill-vacuum 3/3 escalated, breaker NS1 -0.0228 fired → shadow-only rec to T). Error alerts = repeated TOK momentum block/override noise + 1 freq-deviation WARN on atr-trend+ (n_cur=1, not actionable). Control tower: 0 overdue red; 2 due 12-31 (hotset-pin CEO BINARY, exec-reconcile). Equity $5.50 < $10 floor still AWAITING T since 12-21.
 ### Recommendation: T to clear the standing decision queue (equity floor, breaker shadow-only ack, hotset-pin binary by 12-31) — nothing safe for CEO to change read-only.
+
+## CEO Status — 20261228T144652Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 8T -0.23 37.5% | 7d 95T -1.59 43.2% (DB-verified, gross)
+### Findings: PnL (rotating Q, 28%14=0) — both windows negative but small; bleed is unarmed chop-side exits (per #444 autopsy, 6/7 recent losers unarmed), not a new signal defect; disk crossed 85% gate (WARN 14:23Z) and equity floor breach still awaiting T since 12-21.
+### Recommendation: Run disk retention re-run (gate ≥85% now met); equity-floor/breaker decisions remain T-only — no action from this run.
