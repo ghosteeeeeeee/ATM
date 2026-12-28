@@ -59905,3 +59905,38 @@ BY: daily_orchestrator
 - equity $5.52 < $10 floor — CRITICAL already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2026-12-28 22:50 UTC] Hourly Analysis
+
+**Trades:** 1 closed last hour (0 wins, 1 loss) — ETH warrior-sr-confirm- SHORT hard_max_loss net -$0.11 (-4.49%); 1 open (BTC continuum-osc- SHORT -0.13%, open 17:03Z)
+**PnL NET:** $-0.11 hour; 24h NET -$0.48 (gross -$0.43, fees $0.05, payoff 0.18, WR 16.7%, n=6)
+
+**Changes:**
+1. None — no candidate met a bar.
+
+**No Change Needed:**
+- Storm: no storm (window-min -0.15% / at-run +0.05%)
+- size-reduce **0.25x** (file truth)
+- chop cleared 124th hr: unarmed 4/6=66.7% <70% (unarmed WR 0% net -0.49 vs armed 2T 50% +0.01) — report-only, no new gate
+- atr_sl_hit 2/6=33.3% <40% → tpsl fix deployed, no alert (small-n)
+- entry quality: 1 winner MAE 0.528% (n=1 — noise, prior runs avg 0.279%)
+- inversion 0; freq 1 close/hr (<20); 0%-WR n>=3 EMPTY (1h+24h); guardian_orphan 0
+- boost: NO CANDIDATE — max n=2 in 24h (btc-pump-rider+ 2T 0% net -0.14; needs n>=5, net>+$0.05)
+- revert: NO REVERT — atr-trend+ post (open>=12-20 08:55) 23T 39.1% net -0.73 both limbs fail BUT control other-LONG same window 67T 46.3% net -2.00 also fell → tape; rider post-revert (open>=12-27 13:50) 3T 33.3% net -0.12 across 3 tokens < bar n>=20
+- live weights verified: rider 1.18, atr-trend+ 1.4, atr-trend- 1.17, bb-squeeze+ 0.6, pump-chain+ 1.2, continuation+ 1.3, continuum-trend+ 1.3, jup_yolo_mirrored 1.2
+- [ARM-BOOST-SHADOW] btc-pump-rider+ n=107 arm=66.4% net +3.85; bb-squeeze+ 35/71.4%/+0.81; pump-chain+ 44/61.4%/+1.58; atr-trend+ 44/63.6%/+1.45; atr-trend- 22/63.6%/+0.83; continuation+ 15/73.3%/+0.43 (collect only)
+- PG-NETTED: 0 lines in pipeline.log → no new signatures, silent
+- regime 48h NOT NEUTRAL (NORMAL 14T -0.48 / HIGH 3T -0.15 / EXTREME 2T -0.14 / FLAT 2T +0.03) → no size action (already 0.25x)
+- direction mix 7d (report-only): LONG 78 : SHORT 17 = 4.6:1 — LONG net -1.56, SHORT net -0.94
+- hour-nets: 07 -0.13, 09 -0.11, 13 0.00, 15 -0.13, 21 -0.11 with empty gaps — no 3-consecutive negative streak
+- pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14; bb-squeeze+ steer-004 kill eval 12-28 owns
+- No constants change → no signal_versions entry
+
+**Open Questions:**
+- 24h NET -$0.48, WR 16.7%, payoff 0.18 (n=6) — TIER-H net 24h FAIL
+- unarmed WR still 0% (0/4) watch
+- rider post-revert cohort n=3 — re-boost bar n>=20
+- pnl_usdt numeric(15,2) precision zeroing closes — schema fix on kanban, report-only
+- equity < $10 floor — CRITICAL already on kanban (report-only)
+
+BY: auto_1hr
