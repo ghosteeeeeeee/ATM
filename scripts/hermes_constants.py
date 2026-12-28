@@ -2255,10 +2255,14 @@ MFE_EXIT_SIGNALS = ('jup_yolo',)  # substring scope — mirror book first
 # win-side-capture-shadow; CEO verdict 20261118T224556Z "BUILD now or it
 # fails-closed") ──────────────────────────────────────────────────────────────
 # LOG-ONLY counterfactual: what additional winners would the MFE-giveback exit
-# have captured at WIN_CAPTURE_SHADOW_GIVEBACK (0.20) vs live
-# MFE_EXIT_GIVEBACK_PCT (0.30)?
+# have captured at WIN_CAPTURE_SHADOW_GIVEBACK (0.30) vs live
+# MFE_EXIT_GIVEBACK_PCT (0.50)?
+# (STALE-TEXT FIX brain_auditor #446 2026-12-28: this block still read
+#  "0.20 vs live 0.30" — both numbers predate the CEO's 2026-11-25 directive
+#  that raised live giveback to 0.50 and b0ca5632 that moved the shadow what-if
+#  0.20 -> 0.30. Comment-only, zero behavior.)
 # POLARITY: True = emit [WIN-CAPTURE-SHADOW] log lines ONLY. This flag NEVER
-# touches MFE_EXIT_GIVEBACK_PCT (stays 0.30) and NEVER touches PM_TRAIL_*
+# touches MFE_EXIT_GIVEBACK_PCT (stays 0.50) and NEVER touches PM_TRAIL_*
 # (CEO_PROTECTED — PM_TRAIL block "DO NOT WIDEN — ATR SL beats wider trails").
 # Ship bar (registry): capture 0.57 -> 0.70, net30 >= +$0.10/day, fk<20%.
 # Registry read/deadline: 2026-11-22. Revert: WIN_CAPTURE_SHADOW = False.

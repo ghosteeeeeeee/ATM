@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-28T08:48:04Z",
+  "updated": "2026-12-28T12:55:00Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -5454,8 +5454,34 @@
       "default_action": "MONITOR — no change until n>=40",
       "not_a_duplicate_of": "jup-tat-shadow-oos-read (done KEEP SHADOW #444) / amplify-jup-normal-long-cell (done) / jup cluster+anti-chase+pro-selection (all done)",
       "prior_art": "kill screen queries this run return ONLY bb-squeeze+ (already killed) — no payoff-trap limb exists in the kill screen"
+    },
+    {
+      "id": "amplify-atrtrend-long-blocked-clonehunt",
+      "kind": "amplify",
+      "proposal_type": "(c) clone-hunt — mine brain/shadow_trades.db atr-trend+ LONG rows blocked by quality gates (CONFLUENCE / SHORT-REGIME-class / CTX / BTC-CRASH / VOL-GATE) against the atr-trend+ profit-monster-trail winner profile. NOT notional-mult, NOT time-based, NOT a cell-mult re-raise.",
+      "status": "open",
+      "created_at": "2026-12-28T12:55:00Z",
+      "created_by": "brain_auditor #446",
+      "deadline": "2027-01-04T00:00:00Z",
+      "owner": "brain_auditor",
+      "default": "NO-SHIP — if any bar fails at deadline, close",
+      "stream": "atr-trend+ | LONG | all regimes — UNHUNTED source: only amplify-atr-trend-short-clonehunt (SHORT side, closed 11-18) and amplify-atr-trend-plus-normal-long-early (cell-early label, disposition field EMPTY) exist; no atr-trend+ LONG blocked-walk has ever run.",
+      "evidence_446": "PG 14d exit-family: profit-monster-trail winners by signal = btc-pump-rider+ 30T +1.27 / atr-trend+ 18T +1.06 (avg mfe 1.03 — the HIGHEST mean peak of any trail cohort) / jup_yolo_mirrored 19T +1.02 / continuation+ 7T +0.31. atr-trend+ is the #2 trail contributor, yet its 30d book total is -0.07 (44T, 54.5%) because the unarmed half bleeds -1.41 while the armed half earns +1.34 (reach 65.9%). shadow_trades 14d blocked rows for source atr-trend+ LONG = 626. Thesis: when atr-trend+ arms it produces the best MFE of any family; the blocked cohort is the offense side of that same profile. UNITS GUARD: pnl_usdt only (pnl_pct is LEVERAGED). fk bar carries a NEW pre-registered token-breadth floor (n_tokens>=10) because #444's jup-SHORT walk proved fk is structurally non-diagnostic below breadth (4 tokens -> 86.7% auto-fail). Floor is set BEFORE any walk on this hunt, not moved after data.",
+      "bars": {
+        "i_n": "walkable n >= 20 on 1m candles (cohort_raw and profile-filtered both reported)",
+        "ii_materiality": "net30 >= +$0.50 pnl_usdt UNITS GUARD (never pnl_pct/leverage)",
+        "iii_wr": "WR >= 55%",
+        "iv_fk": "fk <= 20% AND n_tokens >= 10 (token|day dedup) — breadth floor pre-registered here, first use",
+        "v_same_sign": "7d / 14d / 30d counterfactual all same-sign positive",
+        "vi_fee_bar": "avg net/trade >= $0.01247",
+        "vii_impact_on_winners": "clone-hunt walks BLOCKED setups only — zero live winners touched by construction; any gate carve-out is a separate CEO decision",
+        "viii_halves": "split-half same sign (both halves > 0)"
+      },
+      "measurement": "python3 one-off walker over brain/shadow_trades.db rows (source='atr-trend+' or source LIKE 'atr-trend+%' , direction=LONG, gate_blocked=1, gate_name IN quality set — EXCLUDE COMBO-STALE/CONFLUENCE-EXPIRY/HOTSET-EXIT as staleness=correctness) joined to 1m candles in data/candles.db; report n_walkable, n_tokens, net_pnl_usdt, WR, fk, 7/14/30d window signs, split halves; write evidence_note_446 into this entry. Reuse the shape of analysis/jup_short_blocked_clonehunt_2026-12-28.py.",
+      "not_a_duplicate_of": "amplify-atr-trend-short-clonehunt (SHORT side, done 11-18) / amplify-atr-trend-plus-normal-long-early (cell-early label, empty disposition — a winner-cell early label, not a blocked-walk) / amplify-gatesearm-profile-clonehunt (profile-wide, NO-SHIP #346) / kill-vacuum escalation (defense, not offense)",
+      "prior_art": "session_brain queries this run (arm-rate gap / jup unarmed / atr_sl_hit stop-tight) returned only generic ai-trader chop/trendline content — session_brain topic index still DEGRADED (29th run); no prior art found for an atr-trend+ LONG blocked-walk."
     }
   ],
-  "updated_at": "2026-12-28T08:48:04Z",
-  "updated_by": "brain_auditor #445"
+  "updated_at": "2026-12-28T12:55:00Z",
+  "updated_by": "brain_auditor #446"
 }

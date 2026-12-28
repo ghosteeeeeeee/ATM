@@ -15784,5 +15784,31 @@
     "category": "observability",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-28T12:55:00Z",
+    "idea": "ARM-GAP NORTH-STAR: state the arm rate as the single book KPI with a per-cohort attribution line — 30d book is armed 261T +$14.46 (81.2% WR) vs unarmed 191T -$19.78 (9.4% WR); moving reach 57.1% -> 70.8% BE on the same 452 trades swings the 30d book from -$5.31 to ~+$4.05 (+$9.36). Every defense already shipped (kills, entry filters, time blocks, arm-lower) failed; this frames the ONE number that has to move and lets each cohort (jup LONG reach 57.9% n=57, rider LONG reach 60.0% n=105) be scored against it instead of against a WR screen it passes.",
+    "rationale": "Watchdog steer-003 already computes the gap; nothing publishes the dollar value of closing it or attributes it per cohort. 30d armed/unarmed split measured this run in PG (mfe_pct>=0.4 basis).",
+    "expected_impact": "Decision-quality: kills the payoff-trap blindness (rider 61.4% WR / jup 62.9% WR both net-negative pass the WR kill screen) by putting reach in front of WR.",
+    "category": "kpi",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-28T12:55:00Z",
+    "idea": "WIN-CAPTURE-SHADOW stale-text fix shipped (comment-only): hermes_constants.py WIN_CAPTURE block still told readers the counterfactual was 'giveback 0.20 vs live 0.30' when live has been 0.50 since the CEO's 2026-11-25 directive and the shadow what-if has been 0.30 since b0ca5632. Anyone recomputing the capture bar from that comment would analyze the wrong pair.",
+    "rationale": "Verified this run: MFE_EXIT_GIVEBACK_PCT=0.50, WIN_CAPTURE_SHADOW_GIVEBACK=0.30, diff is comment-only (7+/3-), py_compile OK.",
+    "expected_impact": "Prevents a wrong-pair capture analysis on the open win-side-capture-shadow stream (due 2027-01-01).",
+    "category": "meta",
+    "status": "shipped",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-28T12:55:00Z",
+    "idea": "LOG-REJECTED re-check: gate_shadow would_pnl naive SUM is NOT a verdict source — verified this run that report() already dedups by trade_id ('distinct-trade basis, each trade once') and labels it 'NOT avoided/foregone money', and #156 measured 11-23x inflation on the raw sum (8 sample rows all carried trade_id 17585 at -0.07 each). My first aggregation of the 30d blocked book showed ai-trader-auto SHORT +$69.46 — that number is an artifact. fwd_4h (tok_n>=50 rule) is the legitimate basis.",
+    "rationale": "Caught before citing; would have been a fabricated-edge report.",
+    "category": "data-quality",
+    "status": "closed",
+    "risk": "none"
   }
 ]

@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-28T08:48:04.751689+00:00
-registry: 239 entries (open=12)
+# Shadow disposition report — 2026-12-28T13:05:10.589898+00:00
+registry: 240 entries (open=13)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -250,3 +250,4 @@ registry: 239 entries (open=12)
 - DONE amplify-weekly-2026-12-28: ? (?)
 - OPEN kill4-refill-composition: deadline=2027-01-04T00:00:00Z | (no parseable source)
 - OPEN jup-long-reach-killwatch: deadline=2027-01-11T00:00:00Z | (no parseable source)
+- OPEN amplify-atrtrend-long-blocked-clonehunt: deadline=2027-01-04T00:00:00Z | (no parseable source)

@@ -1,17 +1,15 @@
 # Signal Performance Report
-**Generated:** 2026-12-28 06:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-28 12:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,481 | **WR:** 52.0% | **PnL:** -155.07%
-- **Date range:** 2026-07-29 → 2026-12-27
+- **Total trades (all time):** 4,483 | **WR:** 51.9% | **PnL:** -157.26%
+- **Date range:** 2026-07-29 → 2026-12-28
 
 ---
 
 ## WINNERS (WR > 55%, PnL > 0)
 
-| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
-|--------|-----|------|-------|--------|-------|--------|---------|--------|
-| atr-trend+ | LONG | — | —% | — | 5 | 60.0% | +0.12 | ❓ |
+None found.
 
 ---
 
@@ -25,9 +23,8 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| bb-squeeze+ | LONG | 3 | 33.3% | -1.61 | DISABLED | Needs more data |
+| atr-trend+ | LONG | 3 | 33.3% | -2.10 | ❓ | Needs more data |
 | btc-pump-rider+ | LONG | 2 | 50.0% | -1.45 | ❓ | Needs more data |
-| jup_yolo_mirrored | SHORT | 2 | 50.0% | +0.26 | ❓ | Needs more data |
 
 ---
 
@@ -45,10 +42,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] bb-squeeze+ LONG** — WR=33.3%, PnL=-1.61% over 3 trades. Monitor next cycle.
+1. **[WATCH] atr-trend+ LONG** — WR=33.3%, PnL=-2.10% over 3 trades. Monitor next cycle.
 2. **[WATCH] btc-pump-rider+ LONG** — WR=50.0%, PnL=-1.45% over 2 trades. Monitor next cycle.
-3. **[WATCH] jup_yolo_mirrored SHORT** — WR=50.0%, PnL=+0.26% over 2 trades. Monitor next cycle.
-4. **[KEEP] 1 winning combos** — atr-trend+. LONG side dominant.
 
 ---
 
@@ -60,6 +55,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2026-12-28 | 072cecb | signals: bb-squeeze+ KILL EXECUTED (brain_auditor #444 pre-r... |
 | 2026-12-26 | 1f52f16 | Daily trading system update (2026-12-26) |
 | 2026-12-25 | 705ae7a | signals: exec-time gap-floor gate shadow mode (MoE panel #3)... |
 | 2026-12-23 | b6b6b43 | Daily trading system update (2026-12-23) |
@@ -69,6 +65,5 @@ None found. Top performers are already enabled.
 | 2026-12-21 | 96f4deb | Analysis: hourly trade log 2026-12-21 23:49 UTC — no config ... |
 | 2026-12-21 | a809e2d | scripts: pump-chain FAMILY KILL (T directive) — bare pc-, v6... |
 | 2026-12-21 | 4e60a66 | shadow: WIN-CAPTURE gets its own signal scope (WIN_CAPTURE_S... |
-| 2026-12-21 | 8e7dcb4 | Daily: equity-floor CRITICAL escalation to CEO + runtime swe... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

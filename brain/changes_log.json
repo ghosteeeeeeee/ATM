@@ -7004,5 +7004,27 @@
     "after": "239 entries + 1 evidence append",
     "rationale": "queue-prose items rot; payoff-trap kill-screen gap pre-registered before data",
     "impact": "trackable 01-04 refill read; jup LONG kill eval pre-registered at n>=40 (no filter shipped)"
+  },
+  {
+    "timestamp": "2026-12-28T13:09:16Z",
+    "agent": "brain_auditor",
+    "change": "Audit #446: stale-text fix in WIN_CAPTURE_SHADOW comment block (hermes_constants.py) — pair corrected 0.20/0.30 -> 0.30/0.50 with provenance note; comment-only, 0 trading constants changed",
+    "type": "meta",
+    "file": "scripts/hermes_constants.py",
+    "before": "comment said \"captured at WIN_CAPTURE_SHADOW_GIVEBACK (0.20) vs live MFE_EXIT_GIVEBACK_PCT (stays 0.30)\"",
+    "after": "comment says \"(0.30) vs live MFE_EXIT_GIVEBACK_PCT (stays 0.50)\" + STALE-TEXT FIX provenance note",
+    "rationale": "both numbers predate the CEO 2026-11-25 giveback-0.50 directive and commit b0ca5632 (shadow 0.20->0.30); anyone recomputing the open win-side-capture-shadow capture bar from that comment would analyze the wrong pair",
+    "impact": "zero behavior — diff 7+/3- all comments, MFE_EXIT_GIVEBACK_PCT=0.50 and WIN_CAPTURE_SHADOW_GIVEBACK=0.30 unchanged, py_compile PASS"
+  },
+  {
+    "timestamp": "2026-12-28T13:09:16Z",
+    "agent": "brain_auditor",
+    "change": "Audit #446: registered amplify-atrtrend-long-blocked-clonehunt (type (c) clone-hunt, deadline 2027-01-04, default NO-SHIP) + NEW pre-registered fk token-breadth floor n_tokens>=10",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "239 entries, 2 open amplify",
+    "after": "240 entries, 3 open amplify",
+    "rationale": "atr-trend+ is the #2 profit-monster-trail contributor (14d 18T +$1.06, avg mfe 1.03) but 30d net -0.07 from unarmed bleed -1.41; 626 blocked shadow rows/14d and no atr-trend+ LONG blocked-walk has ever run",
+    "impact": "offense pipeline only — zero live behavior; bars pre-registered before any walk"
   }
 ]
