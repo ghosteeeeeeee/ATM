@@ -15760,5 +15760,29 @@
     "status": "closed",
     "risk": "none",
     "run": 444
+  },
+  {
+    "date": "2026-12-28T08:49:31Z",
+    "idea": "kill4-refill-composition disposition with embedded pre-kill baseline + unarmed-stall classification bar",
+    "rationale": "makes queue-prose trackable; pre-registers bars before window opens",
+    "category": "governance",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-28T08:49:31Z",
+    "idea": "jup-long-reach-killwatch — payoff-trap limb the kill screen lacks (WR>=50, net<0, reach<50% at n>=40)",
+    "rationale": "after bb-squeeze kill, jup LONG 48.1% reach is lowest live cohort but invisible to WR-based kill screen",
+    "category": "kill screen gap",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-28T08:49:31Z",
+    "idea": "Log-only WOULD-TRADE line at disabled-signal checks (bollinger_squeeze.py:182) to keep a counterfactual stream for killed signals",
+    "rationale": "post-kill cannot measure what the kill forewent; observability only, zero behavior",
+    "category": "observability",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

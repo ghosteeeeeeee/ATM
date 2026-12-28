@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-28T02:00:00Z",
+  "updated": "2026-12-28T08:48:04Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -5392,7 +5392,11 @@
       "created_by": "brain_auditor #443",
       "created_at": "2026-12-27T20:45:03Z",
       "note": "ATR-TREND-WRONG-SIDE LONG mirror realized counterfactual (log-only shadow since #316 ship 2026-11-29). Method: parse pipeline.log 'ATR-TREND-WRONG-SIDE-SHADOW ... LONG WOULD-BLOCK' events, dedup (ts,token), match to PG trades direction=LONG open_time within +-60s (a WOULD-BLOCK with no matching trade = blocked downstream, EXCLUDE from n). DAY-1 baseline 2026-12-27T20:44Z: 16 log events -> 6 matched -> WIN 2 (SUSHI +0.06, NEO +0.07) / LOSS 2 (ZORA -0.12, ZEN -0.17) / AMBIG 1 (MERL -0.11) / NEVER 1 (RUNE -0.03) = would-win 33.3%, net-if-blocked +$0.30. BAR UNCHANGED from ship: FLIP-CANDIDATE at n>=20 matched AND would-win >=50% -> CEO; else KEEP log-only. Do NOT move the bar post-data. Re-run each audit.",
-      "measurement": "grep pipeline.log ATR-TREND-WRONG-SIDE-SHADOW + PG match (see #443 note)"
+      "measurement": "grep pipeline.log ATR-TREND-WRONG-SIDE-SHADOW + PG match (see #443 note)",
+      "disposition": "| RE-RUN #445 2026-12-28T08:40Z: 0 NEW LONG WOULD-BLOCK events since 12-27 16:44 (log rotated 00:28Z; current-log 2 ATR-TREND-WRONG-SIDE lines are SHORT enforcement BLOCKED, not shadow) -> n stays 6 matched of 16, would-win 33.3%, net-if-blocked +$0.30; bar n>=20 AND >=50% UNCHANGED, COLLECTING.",
+      "updated": "2026-12-28T08:48:04Z",
+      "disposition_at": "2026-12-28T08:48:04Z",
+      "disposition_by": "brain_auditor #445"
     },
     {
       "id": "microtrade-churn-verdict-1228",
@@ -5423,8 +5427,35 @@
       "updated": "2026-12-28T04:54:34Z",
       "disposition_at": "2026-12-28T04:54:34Z",
       "disposition_by": "brain_auditor #444"
+    },
+    {
+      "id": "kill4-refill-composition",
+      "kind": "eval",
+      "status": "open",
+      "created_at": "2026-12-28T08:48:04Z",
+      "created_by": "brain_auditor #445",
+      "deadline": "2027-01-04T00:00:00Z",
+      "owner": "brain_auditor",
+      "stream": "kill-4 refill COMPOSITION test (bb-squeeze+ kill executed 2026-12-28T04:59Z #444): does the bleed refill via OTHER signals, and is the refill the unarmed-stall class?",
+      "threshold": "READ at 2027-01-04 over post-kill window (>=12-28 04:59Z): (i) 7d-net-negative signal map vs PRE-KILL BASELINE below — if refill = top-loss signals switch to atr-trend+/ai-trader-auto/jup/rider with loss $ >= bb-squeeze's freed -0.50, kill-vacuum 4/4; (ii) classify refill losers unarmed-stall (mfe<0.40) vs armed; if >=80% refill loss $ is unarmed-stall = DIRECT PROOF the fix belongs at the arm layer (supports the CEO kill-vacuum escalation, #444); (iii) bars not moved post-data. Units: pnl_usdt only.",
+      "default_action": "NO CHANGE — measurement only; feeds the standing kill-vacuum 3/3 CEO escalation",
+      "pre_kill_baseline": "SNAPSHOT 2026-12-28T08:40Z (7d gross, pre-kill window still fully in 7d): book 96T -1.31 WR44.8; stop-family chop-bleed 42 losers -3.45 of -3.60 = 95.8% (7th consecutive >=92% breach); net-negative signals: bb-squeeze+ 7L -0.50 (last open 12-27 15:38, 0 opens post-kill) / atr-trend+ 10L -0.45 / ai-trader-auto 7L -0.16 / atr-trend- 2L -0.13 / btc-pump-rider+ 5L -0.12 / continuation+ 2L -0.03 / continuum-osc+ -0.02. Kill verified: BOLLINGER_SQUEEZE_PLUS_ENABLED=False, 0 post-kill opens, 0 add_signal BLOCKED attempts (no setups since)."
+    },
+    {
+      "id": "jup-long-reach-killwatch",
+      "kind": "eval",
+      "status": "open",
+      "created_at": "2026-12-28T08:48:04Z",
+      "created_by": "brain_auditor #445",
+      "deadline": "2027-01-11T00:00:00Z",
+      "owner": "brain_auditor",
+      "stream": "jup_yolo_mirrored LONG is now the lowest live arm-reach cohort after the bb-squeeze kill (14d n=27 reach 48.1% net -0.45; armed 19T 100%WR +1.03 vs unarmed 16T 18.8% -1.54 across both dirs) — kill screen BLIND to it because WR 59.3% >= 50 (payoff trap, not WR trap).",
+      "threshold": "RE-MEASURE at n>=40 LONG (14d): KILL-EVAL CANDIDATE only if ALL: (i) reach <50%; (ii) net pnl_usdt < 0; (iii) armed/unarmed split still >=2:1 dollars; (iv) 7d/14d same-sign. Default NO CHANGE — jup TAT NO-SHIP #398/#404, entry-side rejected #412-414, arm-lower #439 all still govern; this is a pre-registered kill-SCREEN gap fill, not a new filter. n=27 < 40 = insufficient data now.",
+      "default_action": "MONITOR — no change until n>=40",
+      "not_a_duplicate_of": "jup-tat-shadow-oos-read (done KEEP SHADOW #444) / amplify-jup-normal-long-cell (done) / jup cluster+anti-chase+pro-selection (all done)",
+      "prior_art": "kill screen queries this run return ONLY bb-squeeze+ (already killed) — no payoff-trap limb exists in the kill screen"
     }
   ],
-  "updated_at": "2026-12-28T04:54:34Z",
-  "updated_by": "brain_auditor #444"
+  "updated_at": "2026-12-28T08:48:04Z",
+  "updated_by": "brain_auditor #445"
 }

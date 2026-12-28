@@ -6993,5 +6993,16 @@
     "after": "kill-vacuum ESCALATED 3/3 · bb-squeeze KILL EXECUTED · jup-TAT KEEP SHADOW · hotset-pin FINAL ext 12-31 · breaker FIRES SHADOW-ONLY-to-T · jup-short-clonehunt CLOSE NO-SHIP · structure-flip interim +delta +1.55/fk 93.3% · pnl-usdt + prearmed extended to 01-04 (T decisions)",
     "rationale": "formal weekly run; every bar re-measured fresh this run",
     "impact": "queue down to 10 open, earliest 12-31"
+  },
+  {
+    "timestamp": "2026-12-28T08:49:31Z",
+    "agent": "brain_auditor",
+    "change": "Audit #445: registered kill4-refill-composition (due 2027-01-04, pre-kill baseline embedded) + jup-long-reach-killwatch (due 2027-01-11); appended atrws re-run evidence (0 new events, n stays 6)",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "237 entries",
+    "after": "239 entries + 1 evidence append",
+    "rationale": "queue-prose items rot; payoff-trap kill-screen gap pre-registered before data",
+    "impact": "trackable 01-04 refill read; jup LONG kill eval pre-registered at n>=40 (no filter shipped)"
   }
 ]
