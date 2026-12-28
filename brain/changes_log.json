@@ -7037,5 +7037,27 @@
     "after": "due=2027-01-04; kill4 entry carries 11.5h refill-map delta (0 bb-squeeze opens, no new destination)",
     "rationale": "stale due fields rot the lookahead; early baseline pre-registers the 01-04 composition read",
     "impact": "zero trading behavior; queue truth corrected"
+  },
+  {
+    "timestamp": "2026-12-28T20:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #448: registered disposition atrtrend-plus-tat-candle-walk (eval, due 2027-01-04) — closes governance gap on the unregistered pre-reg for atr-trend+ trail-arm-timeout candle-OOS walk (jup/vb reads served 12-28 unblocked it)",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "no disposition existed for the pre-registered walk",
+    "after": "open eval due 2027-01-04, default NO ENFORCE, bars pre-stated",
+    "rationale": "governance gap same class as #331 jup TAT; conflicting trades-level NO vs long-bleed class needs candle OOS",
+    "impact": "measurement only — zero behavior"
+  },
+  {
+    "timestamp": "2026-12-28T20:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #448: +3 creative entries (atrtrend TAT walk registration, rider EXTREME cell decay watch, chop-bleed ordinal unpinnable) + audit_recommendations.json #448; 0 trading-constant changes (session lock ABSENT, CEO_PROTECTED untouched, size-reduce 0.25x file truth)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "1656 entries",
+    "after": "1659 entries",
+    "rationale": "mandate creative x3, all measured",
+    "impact": "reporting hygiene + monitor"
   }
 ]

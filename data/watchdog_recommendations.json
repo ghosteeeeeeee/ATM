@@ -1,13 +1,31 @@
 {
-  "timestamp": "2026-12-28T19:59:37.096285+00:00",
+  "timestamp": "2026-12-28T20:29:37.333717+00:00",
   "steers": [
+    {
+      "severity": "warning",
+      "category": "regime",
+      "title": "ETH SHORT in bull regime",
+      "detail": "BTC is ABOVE but we're short ETH. Consider closing or hedging.",
+      "trade_id": 17613,
+      "auto_executable": false,
+      "id": "steer-001"
+    },
+    {
+      "severity": "warning",
+      "category": "regime",
+      "title": "BTC SHORT in bull regime",
+      "detail": "BTC is ABOVE but we're short BTC. Consider closing or hedging.",
+      "trade_id": 17612,
+      "auto_executable": false,
+      "id": "steer-002"
+    },
     {
       "severity": "warning",
       "category": "health",
       "title": "Signal 'btc-pump-rider+' payoff trap: 60.0% WR but -0.18 USDT",
       "detail": "45 trades at 60.0% WR still net -0.18 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen. Arm split: armed 30T +1.25 vs unarmed 15T -1.43 \u2014 arm-gap (unarmed bleed), not exit ownership (mfe>=0.4% basis).",
       "auto_executable": false,
-      "id": "steer-001"
+      "id": "steer-003"
     },
     {
       "severity": "warning",
@@ -15,7 +33,7 @@
       "title": "Signal 'jup_yolo_mirrored' payoff trap: 63.6% WR but -0.43 USDT",
       "detail": "33 trades at 63.6% WR still net -0.43 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen. Arm split: armed 18T +0.96 vs unarmed 15T -1.39 \u2014 arm-gap (unarmed bleed), not exit ownership (mfe>=0.4% basis).",
       "auto_executable": false,
-      "id": "steer-002"
+      "id": "steer-004"
     },
     {
       "severity": "warning",
@@ -23,7 +41,7 @@
       "title": "Arm rate 59.5% below break-even 70.8% (14d)",
       "detail": "110 trades reached +0.4% momentum (+4.29 USDT) vs 75 stalled (-7.08). At current per-trade economics the book needs 70.8% of trades to reach momentum; actual 59.5% (gap -11.3pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 42% (n=19, -0.69). jup_yolo_mirrored LONG reach 48% (n=25, -0.37). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
-      "id": "steer-003"
+      "id": "steer-005"
     },
     {
       "severity": "warning",
@@ -31,21 +49,21 @@
       "title": "Equity $5.52 below $10 floor (health 3/10)",
       "detail": "R1 30d DD -180.8% of equity \u00b7 NS1 7d -0.0231 \u00b7 snapshot 2026-12-28T06:00:07.509086+00:00. Brake state: size-reduce 0.25x is INERT (floors to HL min $11, #293) \u2014 keep / pause entries / kill-switch is T's decision (escalated 2026-12-21 08:20Z); no trade path touched by this steer.",
       "auto_executable": false,
-      "id": "steer-004"
+      "id": "steer-006"
     }
   ],
   "portfolio_health": "warning",
   "regime": {
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "AT",
+    "continuum": "ABOVE",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "STRONG_POS",
     "velocity_state": "SLOW",
     "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.25,
-    "wyckoff_phase": "ACCUMULATION",
+    "linreg_alignment": 0.5,
+    "wyckoff_phase": "MARKUP",
     "market_phase": "DECLINING",
     "trend_quality": "STRONG_UP"
   },

@@ -15840,5 +15840,35 @@
     "status": "evidence-append",
     "risk": "none",
     "evidence": "14d unarmed losers n=72: mfe>=0.25 17T, mfe>=0.30 12T"
+  },
+  {
+    "date": "2026-12-28T20:50:00Z",
+    "run": "#448",
+    "idea": "REGISTERED atrtrend-plus-tat-candle-walk (eval, due 2027-01-04) — atr-trend+ trail-arm-timeout candle-OOS walk, closing an unregistered pre-registration",
+    "rationale": "creative_improvements pre-registered 'atr-trend+ TAT walk as the next TAT after the 12-28 jup/vb reads' but no disposition ever existed (governance gap, same class as #331 jup TAT). jup/vb reads served 12-28 (#444 KEEP SHADOW) = unblocked. Conflicting priors must be settled at candle level: trades-level 'NO' (7/8 never-armed exits die before any timeout) vs long-bleed class (5/11 unarmed 14d losers held >=161m, -0.59 catchable at T60-90m). Prior art honored: rider TAT NO-SHIP x2 not re-proposed; orphan ATR_TREND shadow reverted 12-04.",
+    "expected_impact": "Settles whether the last uncovered high-bleed signal family (atr-trend+ unarmed 14d -1.05) gets TAT coverage; default NO ENFORCE",
+    "category": "exit sniper",
+    "status": "registered",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-28T20:50:00Z",
+    "run": "#448",
+    "idea": "Rider EXTREME LONG cell decay watch — weekly trajectory 4 straight down weeks (+1.22 -> +0.05 -> +0.01 -> -0.11 -> -0.13 in progress), 14d 8T -0.23 / 7d 3T -0.24",
+    "rationale": "The flagship VALIDATED winner cell (30d 41T +0.92) is decaying in real time: #444 already flagged 7d-leg FAIL; fresh weekly series shows the cell has been flat-to-negative for 4 consecutive weeks. Re-raise is below-bar + CEO-gated anyway, but if 30d net drops <=0 the VALIDATED label itself needs a re-read (WINNER_CELLS_VALIDATED hygiene). No action now — leading-indicator log per the weekly cell-trajectory discipline.",
+    "expected_impact": "Early warning before anyone proposes a mult re-raise on a decaying cell",
+    "category": "regime",
+    "status": "monitor",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-28T20:50:00Z",
+    "run": "#448",
+    "idea": "Chop-bleed streak ordinal is unreproducible across runs — pin fresh canonical numbers only (brain/analysis/chop_bleed_kpi.py), stop citing 'Nth consecutive breach' ordinals",
+    "rationale": "#444 declared the count-share streak ENDED at 90.7% while #447 claimed '8th consecutive' on count basis — the ordinal cannot be reconstructed from the record (basis ambiguity the same run pinned). Fresh canonical read 448th run: 7d count 92.7% (38/41) + dollar 98.3% (3.51/3.57) BOTH >=92 = escalate gate; 14d 85.4%/90.1%. Zero-behavior: report the two ratios with n, never the ordinal.",
+    "expected_impact": "Stops contradictory streak claims between runs; gate decision still fires on fresh ratio",
+    "category": "config",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

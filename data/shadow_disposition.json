@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-28T12:55:00Z",
+  "updated": "2026-12-28T20:47:55Z",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -5481,8 +5481,17 @@
       "measurement": "python3 one-off walker over brain/shadow_trades.db rows (source='atr-trend+' or source LIKE 'atr-trend+%' , direction=LONG, gate_blocked=1, gate_name IN quality set — EXCLUDE COMBO-STALE/CONFLUENCE-EXPIRY/HOTSET-EXIT as staleness=correctness) joined to 1m candles in data/candles.db; report n_walkable, n_tokens, net_pnl_usdt, WR, fk, 7/14/30d window signs, split halves; write evidence_note_446 into this entry. Reuse the shape of analysis/jup_short_blocked_clonehunt_2026-12-28.py.",
       "not_a_duplicate_of": "amplify-atr-trend-short-clonehunt (SHORT side, done 11-18) / amplify-atr-trend-plus-normal-long-early (cell-early label, empty disposition — a winner-cell early label, not a blocked-walk) / amplify-gatesearm-profile-clonehunt (profile-wide, NO-SHIP #346) / kill-vacuum escalation (defense, not offense)",
       "prior_art": "session_brain queries this run (arm-rate gap / jup unarmed / atr_sl_hit stop-tight) returned only generic ai-trader chop/trendline content — session_brain topic index still DEGRADED (29th run); no prior art found for an atr-trend+ LONG blocked-walk."
+    },
+    {
+      "id": "atrtrend-plus-tat-candle-walk",
+      "kind": "eval",
+      "deadline": "2027-01-04T00:00:00Z",
+      "due": "2027-01-04T00:00:00Z",
+      "status": "open",
+      "created_by": "brain_auditor #448",
+      "note": "atr-trend+ trail-arm-timeout candle-OOS walk — closes governance gap: pre-registered in creative_improvements ('next TAT after the 12-28 jup/vb reads') but never given a disposition (same class as #331's jup TAT gap). jup/vb reads SERVED 12-28 (#444 KEEP SHADOW) = unblocked. METHOD: candle-level as-coded OOS (pattern analysis/trail_arm_candle_oos_2026-10-17.py), pnl_usdt units guard, fk bar <20% of cohort winners, net > +$0.50/30d, n>=20 fires, split-halves same-sign. CONFLICT TO SETTLE: trades-level 'NO' (7/8 never-armed exits die via atr_sl/hard_max before any timeout) vs long-bleed class (5/11 unarmed 14d losers held >=161m, -0.59 catchable). Prior art honored: rider TAT NO-SHIP x2 (#431/#398) NOT re-proposed; unc-fam-tat CLOSED #438; orphan ATR_TREND_TRAIL_ARM_TIMEOUT_SHADOW reverted 12-04 (unlogged). DEFAULT: NO ENFORCE — walk output only; enforce needs CEO + independent re-derivation. Bar NOT moved post-data."
     }
   ],
-  "updated_at": "2026-12-28T12:55:00Z",
-  "updated_by": "brain_auditor #446"
+  "updated_at": "2026-12-28T20:47:55Z",
+  "updated_by": "brain_auditor #448"
 }
