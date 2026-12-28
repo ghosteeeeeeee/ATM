@@ -11,7 +11,7 @@ Launch Chromium browser on a VNC display (default: `:1`).
 Run chromium on a VNC display, e.g. "open chromium on VNC", "run chromium on display :1".
 
 ## Usage (preferred): the systemd service
-Since 2026-10-15 Chromium runs as `chromium-vnc.service` — auto-starts on boot, auto-restarts on crash, and respects a clean close (no relaunch loop):
+Since 2026-10-15 Chromium runs as `chromium-vnc.service` — auto-starts on boot and auto-restarts on ANY exit (crash, OOM, or clean exit 0) after 10s. Only `systemctl stop` keeps it down:
 
 ```bash
 systemctl start chromium-vnc.service     # launch (no-op if already running)
@@ -53,8 +53,15 @@ Xvfb and x11vnc are **separate systemd units** (`xvfb.service`, `x11vnc.service`
 Fixes in place:
 - `/etc/systemd/system/xvfb.service` — owns Xvfb :1, `Restart=always`
 - `/etc/systemd/system/x11vnc.service` — `Requires=xvfb.service`, only shares the display
-- `/etc/systemd/system/chromium-vnc.service` — Chromium auto-start + crash recovery (`Restart=on-failure`, clean exit respected)
+- `/etc/systemd/system/chromium-vnc.service` — Chromium auto-start + crash recovery (`Restart=always` since 2026-12-28 — see OOM incident below)
 - `/etc/needrestart/conf.d/99-blacklist-vnc.conf` — blacklists Xvfb/x11vnc from needrestart restarts (Xvfb keeps old libs in memory until reboot; harmless for a display server)
+
+### Recurring failure: system-wide OOM (2026-12-28)
+The box (7.8G RAM + 8.5G swap) periodically runs out of memory — `Free swap 216kB` at peak. The kernel OOM killer then picks a victim; chrome renderers run at `oom_score_adj:300`, so they get killed. On 2026-12-28 12:49:52 a renderer was OOM-killed and the browser service exited **status=0**, which the old `Restart=on-failure` ignored → browser stayed dead ~4h until manually noticed.
+
+Fix: `Restart=always` — any exit (signal OR status 0) relaunches after 10s. Explicit `systemctl stop` still stops it permanently (systemd doesn't restart after an explicit stop job).
+
+Same-day OOM victims besides chrome: `sct-bot.service` node (1.35G RSS, killed 12-27 20:15), `sct-launch-watcher.service` node (1.79G RSS, killed 12-28 16:45). If the browser keeps dying, check `journalctl -k | grep -i 'killed process'` first — the root cause may be system memory, not chromium.
 
 If the display dies anyway: `systemctl status xvfb.service x11vnc.service`.
 
