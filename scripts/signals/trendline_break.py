@@ -313,6 +313,21 @@ def run(prices_dict=None):
                         state[state_key] = {'fired_ts': ts, 'method': fit['method'],
                                             'a': fit['a'], 'b': fit['b'], 't0': fit['t0']}
                         _save_state(state)
+                        # the system brake lives in the DECIDER — brain.py
+                        # enforces none of the decider's gates (grep-verified:
+                        # zero DailyFillCap/losers/rep/open-count in brain), so
+                        # the wire checks Cap D itself before anything else
+                        try:
+                            from decider_run import _daily_fill_cap_block
+                            if _daily_fill_cap_block('BTC', direction.upper(), SOURCE):
+                                _log(f"[trendline] DailyFillCap BRAKE — no trade "
+                                     f"(the system-wide cap; the signal stays "
+                                     f"recorded), state armed")
+                                emitted += 1
+                                break
+                        except Exception as _cpe:
+                            _log(f"[trendline] DailyFillCap check failed "
+                                 f"({_cpe}) — proceeding to the precheck")
                         # the signal lives in scripts/signals/ — the precheck
                         # and brain.py are one level UP in scripts/ (the first
                         # wire used dirname(__file__) once and every emission
@@ -330,19 +345,43 @@ def run(prices_dict=None):
                         # exit-1 paths are only the hard blocks) — the
                         # verdict is the last line: '❌ FAIL — will likely
                         # be blocked' vs '✅ PASS — safe to pick'
-                        # fail-CLOSED (the audit's finding 1): proceed ONLY
-                        # on the explicit PASS marker — a crashed/missing
-                        # precheck (rc=2 file-not-found happened 12x on this
-                        # wire) must block, since brain applies no doctrine
-                        # gates of its own
-                        _pre_blocked = '✅ PASS — safe to pick' not in _pre_out
+                        # fail-CLOSED on infra (the audit's finding 1): no
+                        # marker at all (crash/missing precheck — the rc=2
+                        # file-not-found happened 12x on this wire) blocks.
+                        # The FAIL verdict is split by CLASS (the CEO: "how
+                        # does ai-trader-auto do it??" — it runs no precheck
+                        # at all; even its RSI extreme is a -10 penalty, not
+                        # a veto, and the pipeline treats coin_shame/RR as
+                        # SCORE MULTIPLIERS): the score-class FAIL lines are
+                        # advisory (logged loudly, trade proceeds), the
+                        # doctrine-class FAIL lines (losers list, extremes,
+                        # structure) block.
+                        _SCORE_CLASS = ('coin_shame', '30d WR', 'RR PENALTY',
+                                        'RR engine')
+                        _fail_lines = [ln for ln in _pre_out.splitlines()
+                                       if '❌' in ln
+                                       and 'will likely be blocked' not in ln]
+                        if '✅ PASS — safe to pick' in _pre_out:
+                            _pre_blocked = False      # the explicit PASS
+                        elif not _fail_lines:
+                            _pre_blocked = True       # no marker = the crash
+                        else:
+                            _pre_blocked = any(
+                                not any(k in ln for k in _SCORE_CLASS)
+                                for ln in _fail_lines)
                         _log(f"[trendline] precheck rc={_pre.returncode} "
                              f"verdict={'FAIL' if _pre_blocked else 'PASS'}: "
                              f"{_pre_out[-400:]}")
                         if _pre_blocked:
-                            _log(f"[trendline] precheck FAIL — the doctrine blocks "
-                                 f"this {direction.upper()} (reported, not hidden); "
-                                 f"no trade, the signal stays queued")
+                            _log(f"[trendline] precheck FAIL (doctrine-class: "
+                                 f"{[ln.strip()[:80] for ln in _fail_lines if not any(k in ln for k in _SCORE_CLASS)]}) "
+                                 f"— blocks this {direction.upper()} (reported, "
+                                 f"not hidden); no trade, the signal stays queued")
+                        elif _fail_lines:
+                            _log(f"[trendline] precheck score-class only "
+                                 f"({[ln.strip()[:80] for ln in _fail_lines]}) — "
+                                 f"advisory per the pipeline/auto semantics, "
+                                 f"trade proceeds")
                         else:
                             # phase-2 stop (the docstring's spec): the line
                             # PLUS the wiggle band — the trade only stops
