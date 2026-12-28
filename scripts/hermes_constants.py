@@ -3735,7 +3735,7 @@ SQUEEZE_CROSS_MINUS_ENABLED = False    # squeeze_cross- SHORT — DISABLED 2026-
 # ── Bollinger Squeeze Signal ─────────────────────────────────────────────────
 # bollinger_squeeze.py — BB squeeze + breakout from price_history ticks
 BOLLINGER_SQUEEZE_ENABLED = True   # CEO 2026-10-01 — RE-ENABLED. Research PASS 805T 70.8%WR +0.77% avg. Prior kill (Aug 1) was 4-trade tiny sample (-$2.41). LONG only this run.
-BOLLINGER_SQUEEZE_PLUS_ENABLED  = True     # bb-squeeze+ LONG — 74.1%WR 436T research. ON.
+BOLLINGER_SQUEEZE_PLUS_ENABLED  = False    # KILL EXECUTED 2026-12-28 brain_auditor #444 (pre-registered mechanical trigger, kill-bbsqueeze-long-remeasure #430/#438): bars (a)+(b) FIRE on BOTH measurement bases — 14d 19T WR 36.8% stored / 42.1% pnl_pct-sign, net -$0.69, n>=15 | 30d 35T 42.9% net -$0.27 | (c) 3rd-neg-week NOT fired (12-14 -0.28, 12-21 -0.50). All tune paths exhausted (reband NO-SHIP #344, clone-hunt NO-SHIP #429, entry filters rejected x4 #412-414, arm-axis p=0.102 #194), weight already 0.6, arm reach 40% = only <55% cohort. REVERT = True (one line) — recheck bar 30d net > +0.50 AND 2 consecutive positive weeks AND n>=25. NOTE: kill-vacuum KPI 3rd read same run CONFIRMED 3/3 (refill bb-squeeze+ -0.50 in kill-3 window) = CEO escalation: kills alone re-route bleed, arm-rate/chop is the systemic lever. This kill stands on its own bars.
 BOLLINGER_SQUEEZE_MINUS_ENABLED = False    # bb-squeeze- SHORT — 66.9%WR 369T research. OFF: SHORT side -$1.16/7d, keep off until SHORT R:R fixed.
 BOLLINGER_SQUEEZE_PERIOD       = 20       # SMA window for Bollinger Bands
 BOLLINGER_SQUEEZE_MULT         = 2.0      # stddev multiplier
