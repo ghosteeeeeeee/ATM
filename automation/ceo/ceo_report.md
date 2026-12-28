@@ -3162,3 +3162,21 @@ Proactive Q (25 mod 14 = row 11: new signals this week): 0 AMPLIFY new this week
 ### Numbers: 24h 14T -0.25 50.0% | 7d 99T -1.53 44.4%
 ### Findings: clean — both timers active, no new hard errors (alerts are redacted repeat logs of blocked/override entries); equity $5.89 < $10 floor still AWAITING T since 12-21 (report-only, brake engaged, size-reduce inert). Rotating Q "are coin_tracker scores updating?" = YES: agg_scores max ts 167s old, 113 coins fresh.
 ### Recommendation: none new — chase T for the 6-day-old equity-floor keep/pause/kill-switch decision.
+
+## CEO Status — 20261227T224648Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 15T -0.13 53.3% | 7d 99T -1.25 45.5%
+### Findings: clean — both timers active, no Tracebacks (alerts = redacted blocked/override noise); coin_tracker scores updating (agg_scores max ts 2.8min old, 88/113 refreshed <60min); equity $5.63 < $10 floor still AWAITING T since 12-21 (report-only, size 0.25x inert).
+### Recommendation: none new — chase T for the 7-day-old equity-floor keep/pause/kill-switch decision.
+
+## CEO Status — 20261228T024649Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 15T -0.13 53.3% | 7d 99T -1.25 45.5%
+### Findings: clean-ish — pipeline+guardian up, 0 Tracebacks 24h; equity floor breach ($5.63<$10) still AWAITING T (6th day); 5 control-tower items due TODAY (hotset-pin, kill-vacuum, clonehunt, breaker-clock, knife-band). Rotating Q (PnL): 7d -$1.25 on 99T, 24h -$0.13 — bleed is small, both windows negative.
+### Recommendation: T resolves equity-floor decision (keep/pause/kill-switch) — it's blocked all downstream sizing; CEO due-today items handled in weekly run.
+
+## CEO Status — 20261228T064649Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 15T -$0.13 53.3% | 7d 98T -$1.27 44.9%
+### Findings: Negative PnL both windows (rotating Q: what's the PnL) — 7d driven by known kill cohort: bb-squeeze+ 12T -$0.50 killed 04:42Z, pump-chain family killed 12-21; kanban autopsy 24h = 8/8 winners via profit-monster-trail, 6/7 losers unarmed (3x bb-squeeze now dead) + 1 ATR-SL-vs-trail giveback on protected BTC continuum-osc+. Error alerts = momentum-block chatter only. NS1 -$0.0228 < bar → circuit-breaker rec SHADOW-ONLY to T; equity $5.63 < $10 floor still AWAITING T.
+### Recommendation: T must decide equity-floor (keep/pause/kill-switch) — open 7 days; no action available to me this run.

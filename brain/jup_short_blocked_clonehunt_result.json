@@ -1,0 +1,56 @@
+{
+  "cohort_raw": 1621,
+  "profile_filtered": 515,
+  "n_decided": 1106,
+  "nocandle": 0,
+  "net30": 18.21,
+  "wins": 772,
+  "wr": 69.8,
+  "avg_net_per_trade": 0.01646,
+  "win_7d": 4.44,
+  "win_14d": 11.54,
+  "halves": {
+    "early": 8.31,
+    "late": 9.9
+  },
+  "exits": {
+    "profit-monster-trail": 712,
+    "hard_max_loss": 295,
+    "tp_hit": 49,
+    "time_exit": 50
+  },
+  "by_gate": {
+    "SHORT-RSI-FLOOR-KNIFE": 181,
+    "SHORT-REGIME-GATE": 682,
+    "OVERSOLD-KNIFE": 84,
+    "SHORT-CONTINUUM": 159
+  },
+  "n_tokens": 4,
+  "tokens": [
+    "BTC",
+    "ETH",
+    "HYPE",
+    "SOL"
+  ],
+  "fk_n": 13,
+  "live_winners": 15,
+  "fk_pct": 86.7,
+  "live_n": 22,
+  "live_net": -0.39,
+  "bars": {
+    "i_n_ge_20": true,
+    "ii_net_gt_0_50": true,
+    "iii_wr_ge_55": true,
+    "iv_fk_le_20": false,
+    "v_same_sign": [
+      true,
+      true,
+      true
+    ],
+    "vi_fee_bar": true,
+    "vii_no_live_winners_touched": true
+  },
+  "all_pass": false,
+  "verdict": "CLOSE NO-SHIP",
+  "timestamp": "2026-12-28T04:44:51.981453+00:00"
+}

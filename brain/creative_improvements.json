@@ -15720,5 +15720,45 @@
     "category": "measurement",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-28T04:59:26Z",
+    "idea": "Token-breadth floor for clone-hunt fk bars (n_tokens>=10 else fk=N/A + dedup bucket)",
+    "rationale": "jup-short walk 1106 setups across only 4 tokens -> fk 86.7% is near-guaranteed token|day overlap, not a real winner-kill signal; the bar fired for a structural reason and burned a full walk (5 of 6 other bars PASSED)",
+    "expected_impact": "prevents false NO-SHIP on narrow sources; adopts floor_admit dedup_bucket_min=5 precedent",
+    "category": "process guard",
+    "status": "suggested",
+    "risk": "low",
+    "run": 444
+  },
+  {
+    "date": "2026-12-28T04:59:26Z",
+    "idea": "Kill-4 refill COMPOSITION test (bb-squeeze window closes 2027-01-04): classify refill as unarmed-stall (mfe<0.40) vs armed",
+    "rationale": "kill-vacuum escalated 3/3 that bleed re-routes after kills; if 100% of refill is the same never-armed stall class that is direct proof the fix belongs at the arm layer, not signal identity",
+    "expected_impact": "turns an escalated KPI into a mechanism test with a 7-day clock",
+    "category": "diagnostic",
+    "status": "suggested",
+    "risk": "low",
+    "run": 444
+  },
+  {
+    "date": "2026-12-28T04:59:26Z",
+    "idea": "Pin chop-bleed KPI basis = count-share, always report dollar-share alongside",
+    "rationale": "prior runs used both bases interchangeably (#438-#442 headline=count, #443 headline=dollar) and reached different verdicts on identical windows; this run count 90.7% = streak ends vs dollar 95.3% = still breaching",
+    "expected_impact": "removes a metric ambiguity the packaged escalation depends on",
+    "category": "process guard",
+    "status": "suggested",
+    "risk": "low",
+    "run": 444
+  },
+  {
+    "date": "2026-12-28T04:59:26Z",
+    "idea": "LOGGED-REJECTED: lowering PM_TRAIL_ACTIVATE_PCT 0.40->0.35 would LOSE money",
+    "rationale": "14d counterfactual: >=0.35 cohort net +$3.74 vs >=0.40 net +$4.47 = the [0.35,0.40) band nets -$0.73; near-arm band is only 8.6% of book (16/185)",
+    "expected_impact": "none — recorded so nobody re-derives it (also CEO_PROTECTED MUST BE 0.40%)",
+    "category": "measured-rejected",
+    "status": "closed",
+    "risk": "none",
+    "run": 444
   }
 ]
