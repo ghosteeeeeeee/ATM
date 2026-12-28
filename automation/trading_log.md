@@ -59839,3 +59839,34 @@ BY: auto_1hr
 - equity $5.52 < $10 floor — CRITICAL already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2026-12-28 20:15 UTC] Daily Orchestrator — correct no-op (0 implementations), /tmp stale-.so cleanup 187M, sweep clean
+
+**Task:** 12h daily-orchestrator run. Intelligence sweep → 0 implementable items (plans none new, disk gate not met, 0 dispositions due), 1 routine maintenance executed.
+
+**IMPLEMENTED:**
+1. **/tmp stale .so cleanup (routine L1 ops):** 35 opencode compile-cache files >1d deleted, −187M (/tmp 1.3G → 1.2G). Disk stays **84%** (19G free) — retention gate df≥85% NOT met → **no** price_history_retention_30d re-run #7. Note: health monitor hit 85% WARN at 14:23, self-mitigated via journal vacuum −602.5M → back to 84% before this run.
+
+**PLANS:** none new since `price_history_retention_30d.md` (12-26, disk-gated at Execution Record #6). 12-28 weekly ×9 served by brain_auditor #444; intraday #447 16:45Z served (0 dispositions due today — next open due 01-01+). 0 implementations (correct no-op, **cumulative 29/29**).
+
+**SWEEP (all clean):**
+- Tracebacks 24h: **0** (pipeline.log + journal both 0) · db-locked 0
+- auditor-verify: OK hourly (19:23 latest — 0 constants, CEO_PROTECTED intact, size-reduce 0.25x INFO)
+- health-monitor: anomaly-only; 2 WARNs at 14:23 (disk 85% + logs) both self-mitigated same run, else all-OK
+- signal_report: 0 inversions · timers active (80 hermes units; blacklist-tester next 00:00, daily-orchestrator fired 20:11)
+- git: `scripts/hermes_constants.py` diff **EMPTY**; only runtime churn `data/watchdog_recommendations.json` (benign, hourly regen)
+- blacklist experiment: COMPLETE (77/0 KEEP) — no batch 6 (conclusive)
+- shadow_disposition: 0 due 12-28; open items all 01-01+ or None (brain_auditor/CEO-owned)
+
+**STATUS (PG truth, run-time query):**
+- **2 open:** ETH SHORT warrior-sr-confirm- @19:52Z (entry 1548.50, −0.03 unreal) · BTC SHORT continuum-osc- @17:03Z (entry 48600.00, −0.02 unreal)
+- 24h closed: 7T 2W 28.6% gross **−$0.31** fee-net −$0.37 (payoff 0.32) · 7d 94T gross −$1.58 (fee-net −$2.39) · 14d 186T gross −$2.75 (fee-net −$4.52)
+- size **0.25x** file truth (INERT, HL min #293) · regime: 15m/4h both SHORT_BIAS (aligned) per #447, chop protocol ACTIVE ~122nd hr
+
+**CRITICAL (report-only, unchanged):** equity **$5.19 < $10 floor — AWAITING T since 12-21 (8th day)** (keep/pause/kill-switch = T's call only). goal-metrics 18:46Z: NS1 −0.0269, NS2 −10.39, breaker FIRED 129 consecutive runs → SHADOW-ONLY standing rec to T; TIER-H fails x8–x229 (24h/72h net, fill ratio 6.0:1, payoff 0.44, HML 15).
+
+**RECOMMENDATIONS TO T (not acted):** opencode.db 15.2G retention · /tmp .so regrowth ~70/day (durable fix = opencode-side cache-retention; this run cleaned 35) · mtf_macd_tuner.db 763M prune · pump-chain+ kill ack · LONG_RSI_CEILING 75→70 package (#434) · breaker SHADOW-ONLY ack · kill-vacuum 3/3 escalation · bb-squeeze kill ack.
+
+**NEXT:** disk watch ≥85% → retention re-run #7 (likely next run, ~1d cadence opencode.db-driven) · 12-29 blacklist-tester 00:00 · 12-30 chop-protocol counterfactual first read · 12-31 hotset-pin CEO BINARY (final) + exec-reconcile 2nd esc + gapfloor soak · standing T items.
+
+BY: daily_orchestrator
