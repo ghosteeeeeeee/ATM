@@ -3743,3 +3743,14 @@ BY: auto_1hr
 
 ## TEAM UPDATES
 - [2026-12-28 00:50] auto_1hr: NO CONFIG CHANGE — 0T last hour, 0 open | 24h 15T 53.3% NET -$0.27 (payoff 0.65) | no storm (window-min -0.75% / at-run -0.36%) | unarmed 7/15=46.7% (WR 0%) report-only | no boost/revert candidate; rider post-revert n=1 < bar | [ARM-BOOST-SHADOW] btc-pump-rider+ 66.7%/105/+3.85, bb-squeeze+ 71.4%/35/+0.81, pump-chain+ 61.4%/44/+1.58, atr-trend+ 61.7%/47/+1.47, atr-trend- 68.0%/25/+1.06, continuation+ 73.3%/15/+0.43 (collect only) | size-reduce 0.25x | equity < $10 floor CRITICAL
+
+## shadow_disposition run 2026-12-28T01:36:37.061309+00:00 (6 action(s))
+- [2026-12-28T01:36:37.061309+00:00] shadow-disposition: ⏰ DEFAULT FIRES hotset-pin-approved-shadow — deadline 2026-12-28T00:00:00Z passed with no disposition. Default action: stay pinned-off. 24h CEO clock to override with a decision+evidence.
+- [2026-12-28T01:36:37.061309+00:00] shadow-disposition: ⏰ DEFAULT FIRES kill-vacuum-kpi — deadline 2026-12-28T00:00:00Z passed with no disposition. Default action: report-only KPI, no behavior. 24h CEO clock to override with a decision+evidence.
+- [2026-12-28T01:36:37.061309+00:00] shadow-disposition: ⏰ DEFAULT FIRES amplify-jup-short-blocked-clonehunt — deadline 2026-12-28T00:00:00Z passed with no disposition. Default action: (registry missing default_action). 24h CEO clock to override with a decision+evidence.
+- [2026-12-28T01:36:37.061309+00:00] shadow-disposition: ⏰ DEFAULT FIRES breaker-escalation-clock — deadline 2026-12-28T00:00:00Z passed with no disposition. Default action: continue targeted package until the 7d read. 24h CEO clock to override with a decision+evidence.
+- [2026-12-28T01:36:37.061309+00:00] shadow-disposition: ⏰ DEFAULT FIRES prearmed-knife-band-ceo-question — deadline 2026-12-28T00:00:00Z passed with no disposition. Default action: NO CHANGE — CEO ruling stands unless CEO reopens. 24h CEO clock to override with a decision+evidence.
+- [2026-12-28T01:36:37.061309+00:00] shadow-disposition: 📅 LOOKAHEAD 2026-W53 — 3 item(s) due <=7d: exec-reconcile-orphan-closes (12-31, decider_run/brain.py executi), win-side-capture-shadow (01-01, CEO), amplify-capture-leaderboard-giveback (01-01, brain_auditor #287 AMPLIFY (). Full view: automation/ceo/control_tower.md
+
+## TEAM UPDATES
+- [2026-12-28 01:50] auto_1hr: NO CONFIG CHANGE — 0T last hour | hour $0.00 | 24h 15T 53.3% NET -$0.27 (payoff 0.65) | no storm (window-min -0.57% / at-run -0.57%) | chop cleared 104th hr (unarmed 46.7%) | atr_sl_hit 20% <40% | inversion 0 | boost/revert none | ARM-BOOST-SHADOW: btc-pump-rider+ 66.7%/105/+3.85, bb-squeeze+ 71.4%/35/+0.81, pump-chain+ 61.4%/44/+1.58, atr-trend+ 61.7%/47/+1.47, atr-trend- 68.0%/25/+1.06, continuation+ 73.3%/15/+0.43 (collect only) | size-reduce 0.25x
