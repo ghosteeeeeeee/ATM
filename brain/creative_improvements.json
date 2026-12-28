@@ -15810,5 +15810,35 @@
     "category": "data-quality",
     "status": "closed",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-28T16:42:34Z",
+    "idea": "Kill-4 refill early micro-read (11.5h): no new bleed destination emerged post bb-squeeze kill",
+    "rationale": "kill-vacuum KPI proved kills re-route bleed 3/3; the 01-04 kill4-refill-composition read gets a 11.5h early sample: 0 bb-squeeze opens since 04:59Z kill, refill map delta shows no signal jumped onto the map that was not already there (atr-trend+ -0.86, ai-trader -0.57, rider -0.48; jup improving -0.52 -> -0.32).",
+    "expected_impact": "arms the 01-04 composition read with a pre-registered early baseline; if a NEW destination appears >= -$0.50 before 01-04 it is refill confirmation at 4x speed",
+    "category": "kill-vacuum KPI",
+    "status": "measured",
+    "risk": "none",
+    "evidence": "appended to kill4-refill-composition entry"
+  },
+  {
+    "date": "2026-12-28T16:42:34Z",
+    "idea": "Chop-bleed basis-sensitivity disclosure: unarmed-mfe count 92.9% vs stop-family count 88.1% on the SAME 7d window",
+    "rationale": "#444 pinned count-share (unarmed mfe<0.40) primary after finding prior runs flipped bases. This run measures both: 39/42=92.9% unarmed vs 37/42=88.1% stop-family; dollar 98.3%. The >=92% breach exists ONLY on the pinned basis — stop-family basis would NOT breach. Disclosing both every run prevents another basis-flip argument.",
+    "expected_impact": "stops metric drift in the chop-bleed escalation thread",
+    "category": "measurement hygiene",
+    "status": "measured",
+    "risk": "none",
+    "evidence": "7d losers 42T -$3.62: unarmed 39 (-$3.56), stop-family 37"
+  },
+  {
+    "date": "2026-12-28T16:42:34Z",
+    "idea": "Near-arm round-trip census feeding win-side-capture (NOT a new proposal): 12/72 unarmed 14d losers reached mfe>=0.30 before dying",
+    "rationale": "The arm-gap fix paths are all measured-rejected (arm-lower x3, entry-side #412-414, PM_TRAIL 0.40->0.35 logged-rejected #444). What remains is banked-giveback capture for the near-arm band, which win-side-capture-shadow already owns (due 2027-01-01). This census sizes the population: 16.7% of unarmed losers were within 0.10pp of arming and round-tripped to SL.",
+    "expected_impact": "evidence for the 01-01 win-side-capture verdict; zero new surface",
+    "category": "exit economics",
+    "status": "evidence-append",
+    "risk": "none",
+    "evidence": "14d unarmed losers n=72: mfe>=0.25 17T, mfe>=0.30 12T"
   }
 ]

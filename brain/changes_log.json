@@ -7026,5 +7026,16 @@
     "after": "240 entries, 3 open amplify",
     "rationale": "atr-trend+ is the #2 profit-monster-trail contributor (14d 18T +$1.06, avg mfe 1.03) but 30d net -0.07 from unarmed bleed -1.41; 626 blocked shadow rows/14d and no atr-trend+ LONG blocked-walk has ever run",
     "impact": "offense pipeline only — zero live behavior; bars pre-registered before any walk"
+  },
+  {
+    "timestamp": "2026-12-28T16:42:34Z",
+    "agent": "brain_auditor",
+    "change": "Audit #447: disposition hygiene — pnl-usdt-hl-backfill-clobber due field stale 2026-12-28 aligned to deadline 2027-01-04 (#444 already extended) + kill4-refill-composition 11.5h early micro-read evidence appended",
+    "type": "meta",
+    "file": "data/shadow_disposition.json",
+    "before": "due=2026-12-28 (stale, lookahead re-flagging); kill4 entry no post-kill data",
+    "after": "due=2027-01-04; kill4 entry carries 11.5h refill-map delta (0 bb-squeeze opens, no new destination)",
+    "rationale": "stale due fields rot the lookahead; early baseline pre-registers the 01-04 composition read",
+    "impact": "zero trading behavior; queue truth corrected"
   }
 ]
