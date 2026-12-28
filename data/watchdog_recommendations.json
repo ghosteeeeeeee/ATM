@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28T08:29:31.598058+00:00",
+  "timestamp": "2026-12-28T09:29:32.379333+00:00",
   "steers": [
     {
       "severity": "warning",
@@ -20,8 +20,8 @@
     {
       "severity": "warning",
       "category": "health",
-      "title": "Arm rate 59.5% below break-even 70.8% (14d)",
-      "detail": "110 trades reached +0.4% momentum (+4.36 USDT) vs 75 stalled (-7.22). At current per-trade economics the book needs 70.8% of trades to reach momentum; actual 59.5% (gap -11.4pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 42% (n=19, -0.69). jup_yolo_mirrored LONG reach 48% (n=27, -0.45). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
+      "title": "Arm rate 59.1% below break-even 70.8% (14d)",
+      "detail": "110 trades reached +0.4% momentum (+4.36 USDT) vs 76 stalled (-7.32). At current per-trade economics the book needs 70.8% of trades to reach momentum; actual 59.1% (gap -11.7pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 42% (n=19, -0.69). jup_yolo_mirrored LONG reach 48% (n=27, -0.45). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
       "id": "steer-003"
     },
@@ -32,22 +32,30 @@
       "detail": "R1 30d DD -180.8% of equity \u00b7 NS1 7d -0.0231 \u00b7 snapshot 2026-12-28T06:00:07.509086+00:00. Brake state: size-reduce 0.25x is INERT (floors to HL min $11, #293) \u2014 keep / pause entries / kill-switch is T's decision (escalated 2026-12-21 08:20Z); no trade path touched by this steer.",
       "auto_executable": false,
       "id": "steer-004"
+    },
+    {
+      "severity": "info",
+      "category": "regime",
+      "title": "BTC timeframes disagree \u2014 chop protocol",
+      "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
+      "auto_executable": false,
+      "id": "steer-005"
     }
   ],
   "portfolio_health": "warning",
   "regime": {
-    "btc_15m": "SHORT_BIAS",
+    "btc_15m": "LONG_BIAS",
     "btc_4h": "SHORT_BIAS",
-    "continuum": "BELOW",
+    "continuum": "ABOVE",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "STRONG_POS",
     "velocity_state": "SLOW",
     "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.5,
+    "linreg_alignment": 0.75,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "CALM",
+    "market_phase": "DECLINING",
     "trend_quality": "STRONG_UP"
   },
-  "open_count": 1
+  "open_count": 0
 }
