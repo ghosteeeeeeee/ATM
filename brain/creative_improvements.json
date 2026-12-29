@@ -15927,5 +15927,41 @@
     "category": "kpi",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-29T08:43:47Z",
+    "idea": "Kill-4 refill destination census (early peek): post-kill window 13T -0.57, unarmed 7T -0.49 = 86% of bleed dollars, 0 bb-squeeze opens — kill holding, bleed re-routes to unarmed-stall class",
+    "rationale": "day-1 evidence for the 01-04 kill4-refill-composition disposition; extends kill-vacuum 3/3 escalation",
+    "expected_impact": "measurement only",
+    "category": "diagnostic",
+    "status": "measured",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-29T08:43:47Z",
+    "idea": "Chop-bleed count basis 2nd consecutive below 92% gate (89.1%) vs dollar 94.2% breaching — gate status under #444 pinned count-share primary",
+    "rationale": "prevents basis-shopping; extends #450 first-divergence flag",
+    "expected_impact": "reporting hygiene",
+    "category": "metric governance",
+    "status": "logged",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-29T08:43:47Z",
+    "idea": "ARM-BOOST-SHADOW threshold blind spot: jup 59.5% arm misses HAVING>=60 by 0.5pp while owning largest single-signal unarmed bleed (-1.50 14d) — record for 01-11 reach read; do NOT boost (amplifies unarmed bleed)",
+    "rationale": "explains absent ARM-BOOST lines for jup; reach is the lever not weight",
+    "expected_impact": "none on trade path",
+    "category": "monitor",
+    "status": "logged",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-29T08:43:47Z",
+    "idea": "LOGGED-REJECTED: ARM-BOOST HAVING threshold 60->55 to admit jup",
+    "rationale": "collect-only line has zero decision value; jup boost would amplify unarmed cohort until reach fix ships",
+    "expected_impact": "zero",
+    "category": "rejected",
+    "status": "rejected",
+    "risk": "low"
   }
 ]
