@@ -15900,5 +15900,32 @@
     "status": "suggested",
     "risk": "low",
     "run": 449
+  },
+  {
+    "date": "2026-12-29T04:45:00Z",
+    "idea": "LOGGED-REJECTED: block SHORT when BTC regime is bull-ish (BULL_TREND/RANGING_BULL/TRANSITIONING)",
+    "rationale": "5/5 overnight SHORT losers prompted the test. Measured 30d SHORT in bull-ish regimes: 26T net -$0.30 WR 50.0% vs not-significant effect; 14d 13T -0.44 WR23.1%; 7d 6T -0.25 WR0% (tiny n). Prior art: hermes_constants:3121 'SHORT|TRANSITIONING 50T -$0.14 WR 58.0% = neutral'; #355 rejected direction gates 4x; SHORT-NEUTRAL gate + SHORT-RSI-FLOOR-OVERRIDE already gate the short side [calwndar 2026-10-31].",
+    "expected_impact": "none — measured dead",
+    "category": "entry sniper",
+    "status": "measured-rejected",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-29T04:45:00Z",
+    "idea": "Regime-flip arm-rate natural experiment (diagnostic, folds into 12-30 chop-protocol read)",
+    "rationale": "Regime flipped overnight from TF-disagreement chop to aligned LONG_BIAS + continuum ABOVE + STRONG_UP + MARKUP (first aligned-up read; chop flag cleared 130th hr). Compare arm-rate for trades opened after first sustained aligned LONG_BIAS+STRONG_UP reading vs the disagreement-chop window — tests whether the stall cohort is regime-conditional before proposing any arm-layer change.",
+    "expected_impact": "measurement only — informs whether arm/stall fix is regime-specific or structural",
+    "category": "diagnostic",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-29T04:45:00Z",
+    "idea": "Chop-bleed count-basis breach ENDS (91.3%) while dollar holds 96.0% — first divergence read under the #444 pinned-basis rule",
+    "rationale": "Count (pinned primary) 42/46 = 91.3% < 92% gate ends whatever streak existed since #445; dollar 3.83/3.99 = 96.0% still breaching. If count stays <92% while dollar stays >92% for 2+ runs, losers are getting fewer-but-larger or stalls are concentrating — either way the escalation gate answer flips by basis and must be stated explicitly, not silently switched (#443/#444 basis ambiguity found).",
+    "expected_impact": "prevents basis-shopping on the escalation gate",
+    "category": "kpi",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
