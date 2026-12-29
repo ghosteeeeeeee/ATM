@@ -10043,3 +10043,16 @@
 
 ## Error Alerts — 2026-12-28 19:48 UTC
 - **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-28 22:00 UTC
+- **[WARN]** (freq_deviation_shadow): `jup_yolo_mirrored`: FREQ DEVIATION UNDER source=jup_yolo_mirrored baseline=0.098/h current=0.042/h ratio=0.42 n_base=33 n_cur=1
+
+## Error Alerts — 2026-12-28 22:23 UTC
+- **[WARN]** (health_monitor): `prices`: prices stale 398s (>300s), 114 tokens
+
+## Error Alerts — 2026-12-28 23:48 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: TOK TOK — signal TOK rolled back (prevents retry loop)`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🏷️ signal N marked TOK (executed=N, no trade opened) — analytics-safe terminal state`
+
+## Error Alerts — 2026-12-29 00:28 UTC
+- **[WARN]** (gate_shadow_health): 24h capture ratio=0.98 (db=1048, log-dedup=1069); note: log tail <24h coverage, ratio not conclusive (db=1048, log-dedup=1069, raw=4283)

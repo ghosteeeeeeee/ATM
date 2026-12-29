@@ -15870,5 +15870,35 @@
     "category": "config",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-29T00:45:00Z",
+    "idea": "LOGGED-REJECTED: BTC-tape SHORT guard (block SHORT when BTC 30m >= +0.10%)",
+    "rationale": "24h autopsy: 3/4 SHORT losers entered BTC 30m up/flat. Measured 30d n=83: BTCup 31T -0.77 vs rest 52T -0.65 (delta -$0.12); 7d/14d sign FLIP (rest worse both); fk 34.3% >> 20%; quartiles non-monotonic.",
+    "expected_impact": "none — measured dead",
+    "category": "entry sniper",
+    "status": "measured-rejected",
+    "risk": "low",
+    "run": 449
+  },
+  {
+    "date": "2026-12-29T00:45:00Z",
+    "idea": "chop-bleed dual-basis divergence flag (count 91.3% below gate vs dollar 96.0% above = first divergence since #444 pin)",
+    "rationale": "Basis ambiguity already bit #443/#444; when bases disagree print DIVERGENCE with both so no run re-litigates which basis gates escalation.",
+    "expected_impact": "reporting hygiene, zero trade-path code",
+    "category": "telemetry",
+    "status": "suggested",
+    "risk": "low",
+    "run": 449
+  },
+  {
+    "date": "2026-12-29T00:45:00Z",
+    "idea": "TF-disagreement entry census (log-only counter) feeding the 12-30 chop-protocol counterfactual read",
+    "rationale": "SAGA #17617 opened during 15m/4h disagreement; the 12-30 read needs a denominator of entries-during-disagreement + arm/outcome split, today hand-reconstructed each run.",
+    "expected_impact": "makes 12-30 read reproducible",
+    "category": "telemetry",
+    "status": "suggested",
+    "risk": "low",
+    "run": 449
   }
 ]

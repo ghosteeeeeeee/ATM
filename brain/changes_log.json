@@ -7059,5 +7059,16 @@
     "after": "1659 entries",
     "rationale": "mandate creative x3, all measured",
     "impact": "reporting hygiene + monitor"
+  },
+  {
+    "timestamp": "2026-12-29T00:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #449: +3 creative entries (BTC-tape SHORT guard measured-rejected fk 34.3%, chop-bleed dual-basis divergence flag, TF-disagreement census for 12-30 read); 0 trading-constant changes",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "2 entries since #448",
+    "after": "+3",
+    "rationale": "mandatory creative step; first idea self-measured and killed before logging",
+    "impact": "none on trade path; prevents re-derivation of rejected SHORT-tape guard"
   }
 ]
