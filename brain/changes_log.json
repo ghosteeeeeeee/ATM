@@ -7125,5 +7125,38 @@
     "after": "3 entries",
     "rationale": "mandate creative x1+; near-arm band quantified for 12-30 arm-layer read; paired-signal kill asymmetry monitored",
     "impact": "diagnostic tracking; no trade path touched"
+  },
+  {
+    "timestamp": "2026-12-29T20:35:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #454: creative — warrior- short tape-direction census (log-only, n=3 < bar 20)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "n/a",
+    "after": "warrior- short tape-direction census (log-only, n=3 < bar 20)",
+    "rationale": "2/2 24h warrior-sr-confirm- shorts entered with price rising over prior 10m (ETH +0.05%, ICP +0.43%) — shorting into upward tape; wrong-side entry shape",
+    "impact": "diagnostic; filter only if n>=20 shows winners/losers separation"
+  },
+  {
+    "timestamp": "2026-12-29T20:35:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #454: creative — continuum-osc giveback quantification for MFE_EXIT scope ruling (report-only)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "n/a",
+    "after": "continuum-osc giveback quantification for MFE_EXIT scope ruling (report-only)",
+    "rationale": "14d armed+atr_sl-lost = 7T -$0.66 (continuum-osc 3T -$0.19); arms constants:2279 scope question with data — ATR-SL widen CEO_PROTECTED DO-NOT-WIDEN",
+    "impact": "CEO decision input, no code change"
+  },
+  {
+    "timestamp": "2026-12-29T20:35:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #454: creative — arm-edge band mfe[0.30,0.40) n=18/14d -$1.19 — 2 trades from pre-reg n>=20 bar",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "n/a",
+    "after": "arm-edge band mfe[0.30,0.40) n=18/14d -$1.19 — 2 trades from pre-reg n>=20 bar",
+    "rationale": "fresh falsification check only at n>=20; prior levers arm-lower #439 / #444 measured-rejected — do not re-propose without new data",
+    "impact": "monitor"
   }
 ]
