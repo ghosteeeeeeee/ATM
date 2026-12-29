@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-29 06:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-29 12:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,494 | **WR:** 51.9% | **PnL:** -161.69%
+- **Total trades (all time):** 4,496 | **WR:** 51.9% | **PnL:** -163.10%
 - **Date range:** 2026-07-29 → 2026-12-29
 
 ---
@@ -24,6 +24,7 @@ None found.
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
 | btc-pump-rider+ | LONG | 5 | 40.0% | -1.19 | ❓ | Borderline |
+| continuation+ | LONG | 2 | 50.0% | -0.49 | ENABLED | Needs more data |
 
 ---
 
@@ -42,6 +43,7 @@ None found. Top performers are already enabled.
 ## RECOMMENDATIONS
 
 1. **[WATCH] btc-pump-rider+ LONG** — WR=40.0%, PnL=-1.19% over 5 trades. Monitor next cycle.
+2. **[WATCH] continuation+ LONG** — WR=50.0%, PnL=-0.49% over 2 trades. Monitor next cycle.
 
 ---
 
