@@ -10073,3 +10073,20 @@
 
 ## Error Alerts — 2026-12-29 06:23 UTC
 - **[WARN]** (health_monitor): `prices`: prices stale 342s (>300s), 114 tokens
+
+## Error Alerts — 2026-12-29 07:23 UTC
+- **[WARN]** (health_monitor): `prices`: prices stale 343s (>300s), 114 tokens
+
+## Error Alerts — 2026-12-29 08:48 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] FARTCOIN TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-29 11:23 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 0 old logs, freed 0.0MB; journal vacuum -> 300M (freed 85.9M) (disk 85%)
+
+## Error Alerts — 2026-12-29 11:48 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] VIRTUAL TOK BLOCKED — WARNING — MOMENTUM`
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] VIRTUAL TOK BLOCKED — WARNING: TOK 30m momentum -N.N% — blocking TOK entries`
+
+## Error Alerts — 2026-12-29 12:23 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)

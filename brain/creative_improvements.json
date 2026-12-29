@@ -15963,5 +15963,32 @@
     "category": "rejected",
     "status": "rejected",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-29T12:37:41Z",
+    "idea": "Near-arm stall census as standing arm-layer diagnostic (mfe 0.30-0.40 losers)",
+    "rationale": "14d 13T mfe 0.30-0.40 losers net -$1.29 = the 'almost armed' band; SAGA continuation+ #17621 mfe 0.396 this run. NOT a threshold change (arm-lower falsified #439) — a measured metric for the 12-30 chop-protocol read.",
+    "expected_impact": "diagnostic only; arms the arm/stall stack work with a quantified near-miss cohort",
+    "category": "arm layer diagnostic",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-29T12:37:41Z",
+    "idea": "warrior-sr-confirm- killwatch (paired-signal asymmetry)",
+    "rationale": "warrior-sr-confirm+ KILLED 12-14; short limb still live: 30d 3T 0% -$0.12 all unarmed stalls, 2/2 this 24h. n=3 << 20 bar = monitor, not kill. Prior art: exit asymmetry 2026-10-31 kill-loser list.",
+    "expected_impact": "if 30d n reaches 10 with same profile, kill eval fires with data",
+    "category": "kill monitor",
+    "status": "monitor",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-29T12:37:41Z",
+    "idea": "LOGGED-REJECTED: re-open arm-threshold 0.40->0.35 via near-arm census",
+    "rationale": "near-arm band looks tempting (-$1.29/14d) but #439 falsified arm-lower and #444 creative measured PM_TRAIL_ACTIVATE 0.40->0.35 LOSES $0.73/14d. Recorded so the census is never misread as a ship signal.",
+    "expected_impact": "none — prevents re-derivation",
+    "category": "logged-rejected",
+    "status": "rejected",
+    "risk": "low"
   }
 ]
