@@ -10070,3 +10070,6 @@
 
 ## Error Alerts — 2026-12-29 05:48 UTC
 - **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
+
+## Error Alerts — 2026-12-29 06:23 UTC
+- **[WARN]** (health_monitor): `prices`: prices stale 342s (>300s), 114 tokens

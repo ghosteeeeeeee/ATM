@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-29 00:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-29 06:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,491 | **WR:** 51.9% | **PnL:** -162.86%
+- **Total trades (all time):** 4,494 | **WR:** 51.9% | **PnL:** -161.69%
 - **Date range:** 2026-07-29 → 2026-12-29
 
 ---
@@ -21,7 +21,9 @@ None found.
 
 ## MARGINAL (30-50% WR)
 
-None found.
+| Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
+|--------|-----|-------|--------|---------|--------|------|
+| btc-pump-rider+ | LONG | 5 | 40.0% | -1.19 | ❓ | Borderline |
 
 ---
 
@@ -39,6 +41,7 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
+1. **[WATCH] btc-pump-rider+ LONG** — WR=40.0%, PnL=-1.19% over 5 trades. Monitor next cycle.
 
 ---
 
@@ -55,7 +58,5 @@ None found. Top performers are already enabled.
 | 2026-12-26 | 1f52f16 | Daily trading system update (2026-12-26) |
 | 2026-12-25 | 705ae7a | signals: exec-time gap-floor gate shadow mode (MoE panel #3)... |
 | 2026-12-23 | b6b6b43 | Daily trading system update (2026-12-23) |
-| 2026-12-22 | 0ac8698 | scripts: Turtle SHORT twin (CEO 'make sure the short version... |
-| 2026-12-22 | bfe974e | scripts: SOL+jup PAIR-ONLY block (T correction) — SOL out of... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

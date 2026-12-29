@@ -3210,3 +3210,9 @@ Proactive Q (25 mod 14 = row 11: new signals this week): 0 AMPLIFY new this week
 ### Numbers: 24h 11T -$0.73 18.2% | 7d 97T -$2.07 41.2%
 ### Findings: Rotating Q = "What's the PnL?" → negative on both windows; 24h WR 18.2% on n=11 with 0 open positions (2 prior opens closed flat-ish). Losses consistent with known chop-bleed pattern (never-armed atr_sl/hard_max stalls), not a new anomaly; alert tail shows only routine WARNs (prices stale 398s, freq-deviation, gate capture ratio).
 ### Recommendation: none — equity-floor breach still AWAITING T (8th day); no action within status-run scope.
+
+## CEO Status — 20261229T064654Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 13T -$0.66 23.1% | 7d 99T -$2.00 41.4%
+### Findings: Rotating Q = "Are coin_tracker scores updating?" → YES: agg_scores latest ts 06:47:18Z (age <1min), hermes-coin-tracker.timer fired 17min ago, next in 12min; 113 coins tracked. Minor: 29/117 per-coin tables empty + 7 registry coins (kBONK/kPEPE/kSHIB...) have no table — unverified if intentional (delisted/no-events). Alert tail: prices stale 342s WARN 06:23, disk 85% WARN self-mitigated, all routine.
+### Recommendation: none — equity-floor breach still AWAITING T (8th day); spot-check empty coin tables in weekly deep run.
