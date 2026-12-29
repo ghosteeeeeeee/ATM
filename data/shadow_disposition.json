@@ -5490,6 +5490,21 @@
       "status": "open",
       "created_by": "brain_auditor #448",
       "note": "atr-trend+ trail-arm-timeout candle-OOS walk — closes governance gap: pre-registered in creative_improvements ('next TAT after the 12-28 jup/vb reads') but never given a disposition (same class as #331's jup TAT gap). jup/vb reads SERVED 12-28 (#444 KEEP SHADOW) = unblocked. METHOD: candle-level as-coded OOS (pattern analysis/trail_arm_candle_oos_2026-10-17.py), pnl_usdt units guard, fk bar <20% of cohort winners, net > +$0.50/30d, n>=20 fires, split-halves same-sign. CONFLICT TO SETTLE: trades-level 'NO' (7/8 never-armed exits die via atr_sl/hard_max before any timeout) vs long-bleed class (5/11 unarmed 14d losers held >=161m, -0.59 catchable). Prior art honored: rider TAT NO-SHIP x2 (#431/#398) NOT re-proposed; unc-fam-tat CLOSED #438; orphan ATR_TREND_TRAIL_ARM_TIMEOUT_SHADOW reverted 12-04 (unlogged). DEFAULT: NO ENFORCE — walk output only; enforce needs CEO + independent re-derivation. Bar NOT moved post-data."
+    },
+    {
+      "id": "amplify-continuation-high-long-clonehunt",
+      "kind": "amplify",
+      "status": "open",
+      "created_at": "2026-12-29T16:47:52Z",
+      "created_by": "brain_auditor #453",
+      "deadline": "2027-01-08T00:00:00Z",
+      "due_at": "2027-01-08T00:00:00Z",
+      "owner": "brain_auditor",
+      "stream": "continuation+ HIGH LONG is the ONLY 30d winner cell (n>=10) holding sign at 14d: 30d 16T +0.07 62.5% / 14d 10T +0.13 60%WR arm 80% (early-signal label, n<25). Top-3 cells all reversed OOS (rider EXTREME LONG 14d -0.24, atr-trend- NORMAL SHORT -0.15, jup NORMAL LONG 0.00) = NO SHIP on those. Clone-hunt: mine gate_blocked continuation+ shadow rows (54/30d; HOTSET-EXIT 19 counterfactual avg -0.016, CTX-GATE 12 +0.001 — currently breakeven) plus near-miss sources against the armed-winner profile (trail-arm reach >=70%, mfe potential >=0.40, HIGH regime LONG) and counterfactual-walk 1m candles.",
+      "threshold": "Live proposal ONLY if candle-walk counterfactual clears BOTH: net >= +$1.00/30d AND fk <= 15%, with n>=15 walked setups and 7d/14d same-sign. Otherwise NO-SHIP at deadline. Blocked-shadow breakeven prior means default is NO-SHIP.",
+      "default_action": "NO-SHIP unless bars met — conservative default per suggestion-quality rules",
+      "prior_art": "no prior art found for this specific cell clone-hunt (session_brain query 2026-12-29, degraded index); NOT a duplicate of amplify-atrtrend-long-blocked-clonehunt (different signal) or jup-long-reach-killwatch (different signal)",
+      "measurement": "brain/analysis/ one-off walker script + PG join on walked outcomes"
     }
   ],
   "updated_at": "2026-12-28T20:47:55Z",

@@ -15990,5 +15990,41 @@
     "category": "logged-rejected",
     "status": "rejected",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-29",
+    "audit": 453,
+    "status": "suggested",
+    "idea": "UGB near-arm race census — quantify D=0.45 below-entry fires vs D=0.30 counterfactual for peaks [0.40,0.75]",
+    "rationale": "UGB_PT_DISTANCE widened 0.30->0.45 on 10-28 without re-backtest (code comment admits); peaks in [0.40,0.45] now fire UGB below entry and race ATR SL (#17437 ugb_pt -0.01, #17516 race-lost -0.11)",
+    "category": "exit quality",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-29",
+    "audit": 453,
+    "status": "suggested",
+    "idea": "Bypass-signal peak-giveback watch — $ given back by PM-bypass signals between mfe>=0.40 and exit",
+    "rationale": "11/15 of 14d giveback cohort are continuum-osc/ai-trader-auto/pump-chain (UGB skipped by 10-31 design); peaks 0.44-1.16% round-trip to ATR SL with zero profit protection — nobody measures this bleed",
+    "category": "diagnostic",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-29",
+    "audit": 453,
+    "status": "suggested",
+    "idea": "Chop-bleed dual-basis dashboard line (count 87.8% vs dollar 93.4%)",
+    "rationale": "Count basis below 92% tripwire while dollar basis AT tripwire — single-basis reading misleads gate disposition (#444 pinned basis needs both legs visible)",
+    "category": "observability",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-29",
+    "audit": 453,
+    "status": "suggested",
+    "idea": "amplify-continuation-high-long-clonehunt registered (only sign-holding 30d winner cell; strict bars net>+$1.00/30d fk<=15%)",
+    "rationale": "AMPLIFY mandate; 3/4 top cells reversed OOS so clone-hunt on the survivor with NO-SHIP default",
+    "category": "amplify",
+    "risk": "low"
   }
 ]
