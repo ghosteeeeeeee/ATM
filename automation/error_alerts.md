@@ -10056,3 +10056,7 @@
 
 ## Error Alerts — 2026-12-29 00:28 UTC
 - **[WARN]** (gate_shadow_health): 24h capture ratio=0.98 (db=1048, log-dedup=1069); note: log tail <24h coverage, ratio not conclusive (db=1048, log-dedup=1069, raw=4283)
+
+## Error Alerts — 2026-12-29 02:48 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: TOK TOK — signal TOK rolled back (prevents retry loop)`
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🏷️ signal N marked TOK (executed=N, no trade opened) — analytics-safe terminal state`

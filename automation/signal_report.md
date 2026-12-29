@@ -1,9 +1,9 @@
 # Signal Performance Report
-**Generated:** 2026-12-28 18:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-29 00:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,486 | **WR:** 51.9% | **PnL:** -158.26%
-- **Date range:** 2026-07-29 → 2026-12-28
+- **Total trades (all time):** 4,491 | **WR:** 51.9% | **PnL:** -162.86%
+- **Date range:** 2026-07-29 → 2026-12-29
 
 ---
 
@@ -57,7 +57,5 @@ None found. Top performers are already enabled.
 | 2026-12-23 | b6b6b43 | Daily trading system update (2026-12-23) |
 | 2026-12-22 | 0ac8698 | scripts: Turtle SHORT twin (CEO 'make sure the short version... |
 | 2026-12-22 | bfe974e | scripts: SOL+jup PAIR-ONLY block (T correction) — SOL out of... |
-| 2026-12-22 | 405be49 | scripts: Turtle Breakout system LIVE on SOL (2026-12-21) — e... |
-| 2026-12-21 | 96f4deb | Analysis: hourly trade log 2026-12-21 23:49 UTC — no config ... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*
