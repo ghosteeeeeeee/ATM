@@ -1,35 +1,36 @@
 {
-  "timestamp": "2026-12-29T12:34:54.363447+00:00",
+  "timestamp": "2026-12-29T15:34:55.412738+00:00",
   "steers": [
     {
-      "severity": "urgent",
-      "category": "health",
-      "title": "Losing streak: 12/20 recent trades lost",
-      "detail": "Win rate 30% over last 20 trades. Total PnL: -0.80 USDT. 9/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x6, hard_max_loss x5, hard_sl x1.",
+      "severity": "warning",
+      "category": "regime",
+      "title": "XAI LONG in bear regime",
+      "detail": "BTC is BELOW but we're long XAI. Monitor closely.",
+      "trade_id": 17624,
       "auto_executable": false,
       "id": "steer-001"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Signal 'btc-pump-rider+' payoff trap: 60.4% WR but -0.18 USDT",
-      "detail": "48 trades at 60.4% WR still net -0.18 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen. Arm split: armed 32T +1.34 vs unarmed 16T -1.52 \u2014 arm-gap (unarmed bleed), not exit ownership (mfe>=0.4% basis).",
+      "title": "Signal 'btc-pump-rider+' payoff trap: 59.6% WR but -0.19 USDT",
+      "detail": "47 trades at 59.6% WR still net -0.19 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen. Arm split: armed 31T +1.33 vs unarmed 16T -1.52 \u2014 arm-gap (unarmed bleed), not exit ownership (mfe>=0.4% basis).",
       "auto_executable": false,
       "id": "steer-002"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Signal 'jup_yolo_mirrored' payoff trap: 59.4% WR but -0.60 USDT",
-      "detail": "32 trades at 59.4% WR still net -0.60 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen. Arm split: armed 16T +0.90 vs unarmed 16T -1.50 \u2014 arm-gap (unarmed bleed), not exit ownership (mfe>=0.4% basis).",
+      "title": "Signal 'jup_yolo_mirrored' payoff trap: 60.6% WR but -0.54 USDT",
+      "detail": "33 trades at 60.6% WR still net -0.54 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen. Arm split: armed 17T +0.96 vs unarmed 16T -1.50 \u2014 arm-gap (unarmed bleed), not exit ownership (mfe>=0.4% basis).",
       "auto_executable": false,
       "id": "steer-003"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Arm rate 58.4% below break-even 71.6% (14d)",
-      "detail": "111 trades reached +0.4% momentum (+4.12 USDT) vs 79 stalled (-7.41). At current per-trade economics the book needs 71.6% of trades to reach momentum; actual 58.4% (gap -13.2pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 42% (n=19, -0.69). ai-trader-auto SHORT reach 50% (n=10, -0.44). jup_yolo_mirrored LONG reach 46% (n=24, -0.41). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
+      "title": "Arm rate 58.9% below break-even 71.4% (14d)",
+      "detail": "112 trades reached +0.4% momentum (+4.19 USDT) vs 78 stalled (-7.29). At current per-trade economics the book needs 71.4% of trades to reach momentum; actual 58.9% (gap -12.5pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 42% (n=19, -0.69). ai-trader-auto SHORT reach 50% (n=10, -0.44). jup_yolo_mirrored LONG reach 48% (n=25, -0.35). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
       "id": "steer-004"
     },
@@ -40,22 +41,34 @@
       "detail": "R1 30d DD -219.7% of equity \u00b7 NS1 7d -0.0303 \u00b7 snapshot 2026-12-29T06:00:06.436636+00:00. Brake state: size-reduce 0.25x is INERT (floors to HL min $11, #293) \u2014 keep / pause entries / kill-switch is T's decision (escalated 2026-12-21 08:20Z); no trade path touched by this steer.",
       "auto_executable": false,
       "id": "steer-005"
+    },
+    {
+      "severity": "info",
+      "category": "regime",
+      "title": "BTC timeframes disagree \u2014 chop protocol",
+      "detail": "15m=SHORT_BIAS vs 4h=LONG_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
+      "auto_executable": false,
+      "id": "steer-006"
     }
   ],
-  "portfolio_health": "critical",
+  "portfolio_health": "warning",
   "regime": {
-    "btc_15m": "LONG_BIAS",
+    "btc_15m": "SHORT_BIAS",
     "btc_4h": "LONG_BIAS",
     "continuum": "BELOW",
     "volatility": "LOW",
-    "zscore_tier": "STRONG_POS",
-    "velocity_state": "SLOW",
-    "acceleration_state": "FLAT",
+    "zscore_tier": "NEUTRAL",
+    "velocity_state": "RISING",
+    "acceleration_state": "POSITIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.0,
-    "wyckoff_phase": "MARKUP",
-    "market_phase": "DECLINING",
-    "trend_quality": "STRONG_UP"
+    "linreg_alignment": 0.75,
+    "wyckoff_phase": "ACCUMULATION",
+    "market_phase": "CALM",
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 0
+  "open_count": 1,
+  "deep_analysis": "```\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\nTRADE WATCHDOG \u2014 WARNING\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nOpen Trades: 1 (1 long, 0 short)\nUnrealized PnL: -0.10 USDT\nRegime: chop (15m SHORT_BIAS vs 4h LONG_BIAS) | Volatility: LOW\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udd34 Exit XAI LONG #17624 \u2014 prior condition FIRED: BTC 1m\n   crossed below EMA300 at 14:59Z, 37+ min continuous\n   below (verified in candles.db; gap -0.28%, low 47950\n   @15:25). Trade never armed (-1.16%, meta_rsi 33.33,\n   entry stamps TRANSITIONING/BELOW). Exit ~0.00426\n   (~-$0.11) vs letting SL 0.00424535 take -$0.16.\n   Reclaim thesis gone.\n\ud83d\udfe1 Chop-pin age=2 unexecuted \u2014 both legs still fail\n   (15m/4h disagree, volume LOW 0.60). Re-test next cycle.\n\ud83d\udfe1 Chop-bleed 7d = 93.6% \u226592% tripwire (37/42 losers,\n   0 NULL, -$3.34) \u2014 entry quality, brain-auditor route.\n\ud83d\udfe2 HYPE SHORT approved in signals.json but coin regime\n   NEUTRAL, not SHORT_BIAS \u2014 pipeline gates decide.\n\ud83d\udfe2 AI Trader: NO pick (AI_TRADER_ENABLED=False, chop-pin\n   fails both legs, equity $4.76 < $10 floor).\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nBTC's 14:51 EMA300 reclaim was a fake-out \u2014 re-crossed\nbelow 14:59Z and never looked back (37 min, widening gap,\nall slopes negative, STRONG_DOWN). regime_5m flipped\nNEUTRAL\u2192SHORT_BIAS at 15:30 (4/28/95). Last-20 shape\nunchanged: 7 winners ALL trail-armed, 11 losers = 8 never\narmed + 3 gave back \u2014 every dollar this week is trail mode.\nFlip rates: aggregate 21 normal, BTC 15m 27 \u2265 p95\nunstable \u2014 direction prose condition-keyed only.\n\n\u2500\u2500 Recommendations \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n1. Execute the XAI exit \u2014 condition met 22 min ago.\n2. Hold chop-pin until 15m/4h agree AND volume \u2265 1 for\n   15-30m \u2014 no fresh directional entries.\n3. Route 93.6% chop-bleed share to brain-auditor\n   (entry/arm-stack ownership).\n4. Equity floor breach stays T's decision \u2014 nothing\n   automated fired this cycle.\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n```\n\nAnalysis merged into `watchdog_recommendations.json`. No AI trader pick written.\nCycle complete \u2014 memory stored. Top action: **exit XAI LONG #17624**, the prior cycle's EMA300 hold condition has been met for 22+ minutes.\n",
+  "agent_timestamp": "2026-12-29T15:42:26.181944+00:00",
+  "regime_context": "Sources named (they disagree \u2014 quote source with any direction claim): continuum 1m (15:34:36Z) = BELOW EMA300, price 48129.5 vs EMA300 48361.9, trend_quality STRONG_DOWN, linreg LEAN_BEAR, volume LOW (ratio 0.60), wyckoff ACCUMULATION, market_phase CALM; cross timeline verified from candles.db: last DOWN-cross 14:59Z, 37+ min continuous below through 15:36 (low 47950 @15:25). regime_5m (15:30Z) aggregate = SHORT_BIAS (4/28/95 of 127) \u2014 flipped from NEUTRAL (16/16/92) at 15:00Z. watchdog regime_summary (15:34Z): btc_15m SHORT_BIAS vs btc_4h LONG_BIAS = timeframe disagreement, chop protocol active. auto_trader: CHOP, scores long 5 / short 45, BRACKET, pause_flag=3_consecutive_losses. Flip rates 24h: aggregate 21 (normal p50\u224819-22); BTC 15m 27 \u2265 p95 26 = unusually unstable \u2014 direction statements are condition-keyed only.\n\nImplication: the reclaim fake-out resolved against the longs \u2014 BTC is back below EMA300 with a widening gap and every slope negative, but the 4h leg still says LONG_BIAS so no clean directional edge is available. The XAI long was opened into this exact disagreement (entry stamps: TRANSITIONING/BELOW) and its hold condition has now fired. Next entry waits for both chop-pin legs; if BTC 1m keeps printing below EMA300 with volume expanding, the 15m SHORT_BIAS + alt short-wave could pull the 4h leg over \u2014 that would align shorts with the trend.",
+  "pattern_alerts": "VERIFIED (PostgreSQL + candles.db, queried 2026-12-29 ~15:36Z):\n\n1. CHOP-BLEED DOLLAR SHARE 7d = 93.6% (never-armed mfe<0.40 loss / all loss; 37 of 42 losers; 0 NULL mfe_pct; gross unarmed loss -$3.34) \u2014 AT/ABOVE the \u226592% tripwire: entry quality is the bleed, route entry/arm-stack (brain-auditor), NOT exit tweaks. 14d = 88.5% (73 of 87 losers, 0 NULL, -$7.39). Same-day arm rate 53.8% (7/13) \u2014 companion reading only, not a forecast. Dollar-share measure, both windows + NULL counts quoted per #194.\n\n2. LAST-20 SHAPE (re-queried): 7 winners, ALL trailing_activated=True, all exit profit-monster-trail, mfe 0.33-0.79. 11 losers: 8 never reached +0.40 MFE or never armed (mfe 0.00-0.396, trailing False: #17621 #17616 #17614 #17615 #17613 #17609 #17608 #17607) + 3 reached +0.40+ but trailing_activated=False then atr_sl_hit gave it back (#17619 mfe 0.78 \u2192 -0.07, #17612 0.44 \u2192 -0.10, #17602 1.03 \u2192 -0.02). WINNING SIDE for the 8 unarmed: not being in them. Every dollar this week came from the trail-armed mode; book needs 71.4% arm rate vs actual 14d 58.9% (steer-004).\n\n3. XAI REPEAT-LOSS (entry stamps, trade's own _signal_metadata): today's LONG #17624 carried btc_regime=TRANSITIONING, btc_ema300_position=BELOW, coin_regime=LONG_BIAS, meta_rsi 33.33; yesterday's LONG #17609 (btc-pump-rider+) lost -$0.13 via atr_sl_hit with mfe 0.00. WINNING SIDE both days: not longing into a BTC-below-EMA300 tape \u2014 or shorting XAI when it prints its own SHORT_BIAS (XAI is NEUTRAL conf 46 now, no clean either-side edge). n=2 on the same coin \u2014 watchlist note, not a filter proposal.\n\n4. GUARD CHECKS: no signal-kill steers proposed (no 7d/14d exact-match window pair run for any family \u2014 kill language banned per #374). No *_ENABLED=False family re-flagged. No dead-signal families. Measured-refuted list checked \u2014 midband 45-64/EMA300 steer NOT re-issued. Steer-001/002 payoff-trap warnings (btc-pump-rider+, jup_yolo_mirrored) are auto-engine outputs, arm-gap class, monitor-only."
 }

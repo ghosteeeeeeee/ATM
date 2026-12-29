@@ -1,14 +1,14 @@
 {
  "consec": {
   "jup share rolling-50": 0,
-  "HML 7d count": 13,
+  "HML 7d count": 14,
   "HML 7d net-of-fees": 0,
-  "net 24h (fees in)": 13,
-  "net 72h (fees in)": 133,
-  "fill ratio 48h LONG": 37,
-  "net $/trade 7d": 134,
-  "fleet payoff 14d": 234,
+  "net 24h (fees in)": 14,
+  "net 72h (fees in)": 134,
+  "fill ratio 48h LONG": 38,
+  "net $/trade 7d": 135,
+  "fleet payoff 14d": 235,
   "cost % notional RT 14d": 0
  },
- "updated_at": "2026-12-29T10:46:54+00:00"
+ "updated_at": "2026-12-29T14:46:54+00:00"
 }
