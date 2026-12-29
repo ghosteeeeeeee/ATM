@@ -10064,3 +10064,9 @@
 ## Error Alerts — 2026-12-29 04:23 UTC
 - **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
 - **[WARN]** (health_monitor): `logs`: compressed 4 old logs, freed 0.0MB; journal vacuum -> 300M (freed 257.2M) (disk 85%)
+
+## Error Alerts — 2026-12-29 05:00 UTC
+- **[WARN]** (freq_deviation_shadow): `continuation+`: FREQ DEVIATION OVER source=continuation+ baseline=0.033/h current=0.083/h ratio=2.55 n_base=11 n_cur=2
+
+## Error Alerts — 2026-12-29 05:48 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — BTC_LEVEL`
