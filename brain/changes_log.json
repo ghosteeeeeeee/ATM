@@ -7246,5 +7246,38 @@
     "after": "",
     "rationale": "",
     "impact": ""
+  },
+  {
+    "timestamp": "2026-12-30T08:40:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #457 creative: stoch-extreme enable checklist: scope independent verification to TRAIL exit only",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "logged",
+    "rationale": "Concurrent signal-lab ship today: backtest 13/135 cells pass; pm-exit cells show 73-78% WR with NEGATIVE net (payoff-trap signature identical to rider/jup steers); only trail-exit cells go positive. S",
+    "impact": "Prevents enabling a payoff-trap variant of the live rider/jup problem"
+  },
+  {
+    "timestamp": "2026-12-30T08:40:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #457 creative: ARM-BE persistence first-fire proof watch",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "logged",
+    "rationale": "#456 dedup persistence code is live since 05:06Z but 0 ARM-BE fires since (last fire 12-29 07:40 pre-fix); arm_be_shadow_logged.json not yet created. One grep after the first post-fix would-fire verif",
+    "impact": "Confirms the 325x inflation fix actually works on first fire"
+  },
+  {
+    "timestamp": "2026-12-30T08:40:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #457 creative: dust-winner census: 12/96 7d trades round to pnl_usdt=0.00 with pnl_pct>0 (12.5%)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "logged",
+    "rationale": "Quantifies the known pnl_usdt precision kanban item: reported WR (pnl_usdt>0 basis) understates directional wins by ~12pp on 7d; dollars unchanged (they are fee-negative after fees anyway). Evidence p",
+    "impact": "Accurate WR diagnostics; no dollar impact"
   }
 ]

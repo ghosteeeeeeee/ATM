@@ -16113,5 +16113,33 @@
     "category": "observability",
     "status": "shipped",
     "risk": "low (log-only, bug_hunter PASS)"
+  },
+  {
+    "date": "2026-12-30T08:40:00Z",
+    "idea": "stoch-extreme enable checklist: scope independent verification to TRAIL exit only",
+    "rationale": "Concurrent signal-lab ship today: backtest 13/135 cells pass; pm-exit cells show 73-78% WR with NEGATIVE net (payoff-trap signature identical to rider/jup steers); only trail-exit cells go positive. Spec already requires independent verification before enable.",
+    "expected_impact": "Prevents enabling a payoff-trap variant of the live rider/jup problem",
+    "category": "signal quality",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-30T08:40:00Z",
+    "idea": "ARM-BE persistence first-fire proof watch",
+    "rationale": "#456 dedup persistence code is live since 05:06Z but 0 ARM-BE fires since (last fire 12-29 07:40 pre-fix); arm_be_shadow_logged.json not yet created. One grep after the first post-fix would-fire verifies single-line logging.",
+    "expected_impact": "Confirms the 325x inflation fix actually works on first fire",
+    "category": "observability",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date: ": "",
+    "date": "2026-12-30T08:40:00Z",
+    "idea": "dust-winner census: 12/96 7d trades round to pnl_usdt=0.00 with pnl_pct>0 (12.5%)",
+    "rationale": "Quantifies the known pnl_usdt precision kanban item: reported WR (pnl_usdt>0 basis) understates directional wins by ~12pp on 7d; dollars unchanged (they are fee-negative after fees anyway). Evidence packet for the T precision decision due 01-04.",
+    "expected_impact": "Accurate WR diagnostics; no dollar impact",
+    "category": "reporting",
+    "status": "suggested",
+    "risk": "low"
   }
 ]
