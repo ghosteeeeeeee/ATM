@@ -623,6 +623,8 @@ SIGNAL_SOURCE_WEIGHTS = {
     ('ema_reclaim_long', 'ema-reclaim-long'):  1.0,  # CEO 2026-10-02 — shadow, no solo trade
     # ema300_dip_long — buy dips to EMA300 during strong uptrends
     ('ema300_dip_long', 'ema300-dip-long'):  1.2,  # SIGNAL REPORTER 2026-09-03 — 20T/24h 70%WR +$0.29, 14 tokens
+    ('stoch_extreme_long',  'stoch-extreme+'):  1.0,  # %K(300)<15 fade — NEW 2026-12-30, shadow-ready (flags OFF), backtest brain/backtests/2026-12-30_stoch-extreme
+    ('stoch_extreme_short', 'stoch-extreme-'):  1.0,  # %K(300)>90 fade — same
     # ema300_dip_short — sell rallies to EMA300 during strong downtrends
     ('ema300_dip_short', 'ema300-dip-short'):  1.2,  # Mirror of LONG signal
     # ema300_breakthrough — price crashes through EMA300 (15m timeframe)

@@ -1,0 +1,78 @@
+{
+  "run": "stoch-extreme grid backtest",
+  "generated_utc": "2026-12-30T08:58:46+00:00",
+  "git_sha": "2a5108a8d99dac2659ff233640538c998f011edb",
+  "script_sha256": "f8fcaecc10fc34b5f28543ef4fa43562665192d3876579a6526be89c8bf9e3cf",
+  "spec": "brain/2026-12-30_stoch-extreme-spec.md",
+  "universe_query": "SELECT token, SUM(close*volume) FROM candles_15m WHERE ts >= 1797410700 GROUP BY token ORDER BY 2 DESC LIMIT 10",
+  "universe": [
+    "BTC",
+    "ETH",
+    "SOL",
+    "ZEC",
+    "XRP",
+    "BNB",
+    "HYPE",
+    "NEAR",
+    "ENA",
+    "DOGE"
+  ],
+  "window_start_ts": 1797410700,
+  "window_end_ts": 1798620300,
+  "window_utc": [
+    "2026-12-16T08:45:00+00:00",
+    "2026-12-30T08:45:00+00:00"
+  ],
+  "tf_window_end_ts": {
+    "1m": 1798620960,
+    "15m": 1798619400,
+    "1h": 1798614000
+  },
+  "grid": {
+    "param_sets": [
+      [
+        300,
+        30
+      ],
+      [
+        250,
+        20
+      ],
+      [
+        500,
+        50
+      ]
+    ],
+    "dwells": [
+      1,
+      2,
+      3,
+      5,
+      10
+    ],
+    "timeframes": [
+      "1m",
+      "15m",
+      "1h"
+    ],
+    "exit_systems": [
+      "pm",
+      "trail",
+      "atr"
+    ],
+    "long_threshold": 15.0,
+    "short_threshold": 90.0
+  },
+  "fees": {
+    "per_side_pct": 0.045,
+    "round_trip_pct": 0.09
+  },
+  "max_hold_hours": 24,
+  "exit_models": {
+    "pm": "ATR stop (clamp(k*ATR14,1.5%,2.5%), k by ATR tier 0.8/1.0/1.5) on the loss side; PM T1 [0.65,2.0]% / T2 [2.0,5.0]% closes; PM trail arms at +0.40% (close-based), tiered giveback 0.20/0.50/0.80/1.20% by peak. Tiers fill at window edge (conservative).",
+    "trail": "Hard SL 1.5%; trailing stop arms at +0.40% close-based, giveback 1.20% from peak; no TP.",
+    "atr": "SL = clamp(k*ATR14,1.5%,2.5%) from entry, profit-lock trail from peak at clamp(k*ATR14,0.30%,1.20%) tighten-only; TP = clamp(2*SL0,1.5%,2.0%) fixed at entry anchor.",
+    "common": "Bar-granular approximation of live ~30-60s wakes; ATR at entry held fixed for the trade; same-bar SL-before-TP (conservative); arming uses bar close; intrabar tier traverse fills at the conservative window edge."
+  },
+  "signal_model": "one fire per episode; entry at NEXT bar open; flat-only (one position per token); full K warmup required before first signal"
+}

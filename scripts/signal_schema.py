@@ -681,7 +681,7 @@ def add_signal(token, direction, signal_type, source, confidence, value=None, pr
             _choch_exempt = signal_type and 'choch' in signal_type.lower()
             _ct_hot_exempt = signal_type and 'coin_tracker_hot' in signal_type.lower()
             _hzscore_exempt = signal_type and signal_type.lower() == 'mtf_zscore'
-            _reversion_exempt = signal_type and ('inverse_accel_300' in signal_type.lower() or 'oversold_bounce' in signal_type.lower())  # mean reversion fires INTO trend
+            _reversion_exempt = signal_type and ('inverse_accel_300' in signal_type.lower() or 'oversold_bounce' in signal_type.lower() or 'stoch_extreme' in signal_type.lower())  # mean reversion fires INTO trend
             _pump_chain_exempt = signal_type and 'pump-chain' in signal_type.lower()  # momentum from pump flow engine
             _ai_trader_exempt = signal_type and 'ai-trader' in signal_type.lower()  # AI trader considers trend when picking
             # CEO 2026-10-09: jup_yolo mirror — top leaderboard wallets (+4000% uPnL) conviction
@@ -859,6 +859,7 @@ def add_signal(token, direction, signal_type, source, confidence, value=None, pr
             MOMENTUM_ENABLED, MOMENTUM_PLUS_ENABLED, MOMENTUM_MINUS_ENABLED,
             VOLMOM_ENABLED, VOLMOM_PLUS_ENABLED, VOLMOM_MINUS_ENABLED,
             VOLBREAK_CONT_ENABLED, VOLBREAK_CONT_PLUS_ENABLED,
+            STOCH_EXTREME_ENABLED, STOCH_EXTREME_PLUS_ENABLED, STOCH_EXTREME_MINUS_ENABLED,
         )
         from hermes_constants import SIGNAL_SOURCE_BLACKLIST as _BL
         # Fast path: if source is blocklisted, blacklist layer already caught it
@@ -913,6 +914,16 @@ def add_signal(token, direction, signal_type, source, confidence, value=None, pr
                 return None
             if _comp == 'atr-trend' and not ATR_TREND_ACCEL_ENABLED:
                 print(f'  DEBUG add_signal BLOCKED: {token} {direction} source="{source}" ATR_TREND_ACCEL_ENABLED=False', flush=True)
+                return None
+            # stoch-extreme (%K extreme fade — spec brain/2026-12-30_stoch-extreme-spec.md)
+            if _comp == 'stoch-extreme+' and not STOCH_EXTREME_PLUS_ENABLED:
+                print(f'  DEBUG add_signal BLOCKED: {token} {direction} source="{source}" STOCH_EXTREME_PLUS_ENABLED=False', flush=True)
+                return None
+            if _comp == 'stoch-extreme-' and not STOCH_EXTREME_MINUS_ENABLED:
+                print(f'  DEBUG add_signal BLOCKED: {token} {direction} source="{source}" STOCH_EXTREME_MINUS_ENABLED=False', flush=True)
+                return None
+            if _comp == 'stoch-extreme' and not STOCH_EXTREME_ENABLED:
+                print(f'  DEBUG add_signal BLOCKED: {token} {direction} source="{source}" STOCH_EXTREME_ENABLED=False', flush=True)
                 return None
             # pct-hermes
             if _comp == 'pct-hermes+' and not PCT_HERMES_PLUS_ENABLED:
@@ -2867,6 +2878,7 @@ def is_component_disabled(component: str) -> bool:
             JUP_LIQ_ENABLED, JUP_LIQ_PLUS_ENABLED, JUP_LIQ_MINUS_ENABLED,
             LINREG_FADE_ENABLED, LINREG_FADE_PLUS_ENABLED, LINREG_FADE_MINUS_ENABLED,
             ATR_TREND_ACCEL_ENABLED, ATR_TREND_ACCEL_PLUS_ENABLED, ATR_TREND_ACCEL_MINUS_ENABLED,
+            STOCH_EXTREME_ENABLED, STOCH_EXTREME_PLUS_ENABLED, STOCH_EXTREME_MINUS_ENABLED,
             PCT_HERMES_ENABLED, PCT_HERMES_PLUS_ENABLED, PCT_HERMES_MINUS_ENABLED,
             VEL_HERMES_ENABLED, VEL_HERMES_PLUS_ENABLED, VEL_HERMES_MINUS_ENABLED,
             HZSCORE_ENABLED, HZSCORE_PLUS_ENABLED, HZSCORE_MINUS_ENABLED,
@@ -2983,6 +2995,10 @@ def is_component_disabled(component: str) -> bool:
     if c in ('atr-trend+', 'atr_trend_accel_long'): return not ATR_TREND_ACCEL_PLUS_ENABLED
     if c in ('atr-trend-', 'atr_trend_accel_short'): return not ATR_TREND_ACCEL_MINUS_ENABLED
     if c == 'atr-trend': return not ATR_TREND_ACCEL_ENABLED
+    # stoch-extreme (%K extreme fade — 2026-12-30)
+    if c in ('stoch-extreme+', 'stoch_extreme_long'): return not STOCH_EXTREME_PLUS_ENABLED
+    if c in ('stoch-extreme-', 'stoch_extreme_short'): return not STOCH_EXTREME_MINUS_ENABLED
+    if c == 'stoch-extreme': return not STOCH_EXTREME_ENABLED
     if c == 'linreg-fade': return not LINREG_FADE_ENABLED
     # pct-hermes
     if c == 'pct-hermes+': return not PCT_HERMES_PLUS_ENABLED

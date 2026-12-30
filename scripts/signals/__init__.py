@@ -67,6 +67,7 @@ from hermes_constants import (
     HMACD_MTF_PLUS_ENABLED, HMACD_MTF_MINUS_ENABLED,
     VOLMOM_ENABLED, VOLBREAK_CONT_ENABLED,
     ATR_TREND_ACCEL_ENABLED, ATR_TREND_ACCEL_PLUS_ENABLED, ATR_TREND_ACCEL_MINUS_ENABLED,
+    STOCH_EXTREME_ENABLED, STOCH_EXTREME_PLUS_ENABLED, STOCH_EXTREME_MINUS_ENABLED,
 )
 
 
@@ -534,6 +535,11 @@ try:
 except Exception:
     _conf_deferral_run = None
 
+try:
+    from signals.stoch_extreme import run as _stoch_extreme_run
+except Exception:
+    _stoch_extreme_run = None
+
 
 # ── Signal Registry ───────────────────────────────────────────────────────────
 # Each entry: {'name': '<name>', 'enabled': <flag>, 'run': <callable>}
@@ -639,6 +645,8 @@ SIGNAL_REGISTRY: list[dict] = [
     # due 2026-12-22; CEO cite 20261221T014344Z Q2) — log-only [CONF-DEFERRAL]
     # WOULD-DEFER counterfactual, zero deny. Revert: delete CONF_DEFERRAL_SHADOW.
     {'name': 'conf_deferral',             'enabled': 'CONF_DEFERRAL_SHADOW',    'run': _conf_deferral_run},
+    # stoch-extreme: %K(300) <15 LONG / >90 SHORT fade — spec brain/2026-12-30_stoch-extreme-spec.md
+    {'name': 'stoch_extreme',             'enabled': 'STOCH_EXTREME_ENABLED',   'run': _stoch_extreme_run},
 ]
 
 # ── Registry sanity check (BUG-048, 2026-10-11) ──────────────────────────────
@@ -672,7 +680,7 @@ _warn_broken_registry_entries()
 
 # Slow signals — scan 191 tokens and take >60s. Run on a 5-min cadence.
 # pump_flow_signal removed — runs every minute to match state file update cadence
-_SLOW_SIGNALS = {'macd_divergence', 'signal_confluence', 'ichimoku_cloud', 'rr_structural', 'rr_structural_v2_long', 'linreg_fade', 'atr_trend_accel'}
+_SLOW_SIGNALS = {'macd_divergence', 'signal_confluence', 'ichimoku_cloud', 'rr_structural', 'rr_structural_v2_long', 'linreg_fade', 'atr_trend_accel', 'stoch_extreme'}
 
 
 def _resolve_enabled(entry):

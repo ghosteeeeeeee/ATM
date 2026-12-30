@@ -35,6 +35,9 @@ REGIME_SIGNALS = {
         # (quiet→expansion is the common case) — regime-split untested;
         # shadow collection must not be exec-gated (jup_liq lesson).
         'atr-trend', 'atr-trend+', 'atr-trend-',
+        # stoch-extreme: %K(300) extreme fade — mean-reversion, admitted ALL 4 regimes
+        # (bug_hunter 2026-12-30: was missing entirely -> every entry SKIPped at exec = dead-on-arrival)
+        'stoch-extreme', 'stoch-extreme+', 'stoch-extreme-',
         # jup-liq: liquidation-cascade follow — structural, works in all regimes (T 2026-11-05)
         'jup-liq', 'jup-liq+', 'jup-liq-',
         # Mean reversion works in range-bound markets
@@ -78,6 +81,9 @@ REGIME_SIGNALS = {
         # (quiet→expansion is the common case) — regime-split untested;
         # shadow collection must not be exec-gated (jup_liq lesson).
         'atr-trend', 'atr-trend+', 'atr-trend-',
+        # stoch-extreme: %K(300) extreme fade — mean-reversion, admitted ALL 4 regimes
+        # (bug_hunter 2026-12-30: was missing entirely -> every entry SKIPped at exec = dead-on-arrival)
+        'stoch-extreme', 'stoch-extreme+', 'stoch-extreme-',
         # jup-liq: liquidation-cascade follow — structural, works in all regimes (T 2026-11-05)
         'jup-liq', 'jup-liq+', 'jup-liq-',
         # pump-catcher REMOVED 2026-10-21 — ENABLED=False since 2026-08-27 CEO kill (NEVER_REENABLE). Dead allowlist entry.
@@ -155,6 +161,9 @@ REGIME_SIGNALS = {
         # (quiet→expansion is the common case) — regime-split untested;
         # shadow collection must not be exec-gated (jup_liq lesson).
         'atr-trend', 'atr-trend+', 'atr-trend-',
+        # stoch-extreme: %K(300) extreme fade — mean-reversion, admitted ALL 4 regimes
+        # (bug_hunter 2026-12-30: was missing entirely -> every entry SKIPped at exec = dead-on-arrival)
+        'stoch-extreme', 'stoch-extreme+', 'stoch-extreme-',
         # jup-liq: liquidation-cascade follow — structural, works in all regimes (T 2026-11-05)
         'jup-liq', 'jup-liq+', 'jup-liq-',
         # Breakout works in big moves
@@ -235,6 +244,9 @@ REGIME_SIGNALS = {
         # (quiet→expansion is the common case) — regime-split untested;
         # shadow collection must not be exec-gated (jup_liq lesson).
         'atr-trend', 'atr-trend+', 'atr-trend-',
+        # stoch-extreme: %K(300) extreme fade — mean-reversion, admitted ALL 4 regimes
+        # (bug_hunter 2026-12-30: was missing entirely -> every entry SKIPped at exec = dead-on-arrival)
+        'stoch-extreme', 'stoch-extreme+', 'stoch-extreme-',
         # jup-liq: liquidation-cascade follow — structural, works in all regimes (T 2026-11-05)
         'jup-liq', 'jup-liq+', 'jup-liq-',
         # Continuation works in storms

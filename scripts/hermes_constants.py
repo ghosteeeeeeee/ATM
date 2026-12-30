@@ -291,6 +291,7 @@ BROAD_MARKET_TOKENS = {'SOL', 'BTC', 'ETH', 'DOGE', 'XRP', 'ADA', 'AVAX', 'DOT',
 # Cross-check: no token in SHORT_BLACKLIST or LONG_BLACKLIST.
 # AUTO-UPDATED daily by favorites_updater.py.
 FAVORITES_LONG = {
+    'ADA',
     'DOT'
 }
 FAVORITES_SHORT = {
@@ -4686,6 +4687,27 @@ RANGE_REVERSION_RSI_OVERSOLD = 42        # LONG: RSI below this (was 35, raised 
 RANGE_REVERSION_RSI_OVERBOUGHT = 65      # SHORT: RSI above this
 RANGE_REVERSION_COOLDOWN_MINUTES = 45    # per token cooldown
 RANGE_REVERSION_MIN_ATR_PCT = 0.08      # min ATR% to avoid noise
+
+# ── Stoch Extreme Signal ─────────────────────────────────────────────────────
+# stoch_extreme.py — fade %K extremes: LONG below 15, SHORT above 90
+# Spec: brain/2026-12-30_stoch-extreme-spec.md
+# Backtest: brain/backtests/2026-12-30_stoch-extreme/ (135 cells, 14d, top-10 coins)
+# SHIPPED OFF 2026-12-30 — flags stay False until CEO approves enable (backtest
+# showed the edge is exit-system dependent: trail exit positive, atr/pm negative
+# on most cells — independent verification required first per AGENTS.md).
+STOCH_EXTREME_ENABLED = False             # master kill-switch
+STOCH_EXTREME_PLUS_ENABLED = False        # LONG direction
+STOCH_EXTREME_MINUS_ENABLED = False       # SHORT direction
+STOCH_EXTREME_K_LENGTH = 300              # %K lookback (chart: 300)
+STOCH_EXTREME_K_SMOOTH = 1                # %K smoothing (chart: 1 = raw)
+STOCH_EXTREME_LONG_THRESHOLD = 15.0       # fire LONG when %K below this
+STOCH_EXTREME_SHORT_THRESHOLD = 90.0      # fire SHORT when %K above this
+STOCH_EXTREME_DWELL_BARS = 1              # consecutive closed bars past threshold before firing (fires once per episode)
+STOCH_EXTREME_TIMEFRAME = '15m'           # chart timeframe the setup was observed on
+STOCH_EXTREME_COOLDOWN_HOURS = 6          # per token+direction cooldown
+STOCH_EXTREME_STALENESS_SEC = 2700        # 15m TF + collector-lag headroom (skill default 1800 was too tight for collector cadence)
+STOCH_EXTREME_CONF_BASE = 70              # base confidence
+STOCH_EXTREME_CONF_CAP = 88               # system ceiling; depth bonus = points past threshold, capped here
 
 # ── Neutral Sniper Signal ───────────────────────────────────────────────────────
 # neutral_sniper.py — Mean-reversion confluence for NEUTRAL regime
