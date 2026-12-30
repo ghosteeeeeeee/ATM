@@ -7158,5 +7158,49 @@
     "after": "arm-edge band mfe[0.30,0.40) n=18/14d -$1.19 — 2 trades from pre-reg n>=20 bar",
     "rationale": "fresh falsification check only at n>=20; prior levers arm-lower #439 / #444 measured-rejected — do not re-propose without new data",
     "impact": "monitor"
+  },
+  {
+    "timestamp": "2026-12-30T00:47:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #455: trade_watchdog analyze_regime_alignment detail now appends ' (15m/4h X/Y)' when side resolves from continuum position (fixes recurring 'BTC is ABOVE' vs regime_summary SHORT_BIAS confusion #448/#454/#455); +2 selfcheck fixtures (d, d2), None-guard n/a",
+    "type": "tweak",
+    "file": "scripts/trade_watchdog.py",
+    "before": "detail: 'BTC is ABOVE but we're short ADA. Consider closing or hedging.'",
+    "after": "detail: 'BTC is ABOVE (15m/4h SHORT_BIAS/SHORT_BIAS) but we're short ADA. Consider closing or hedging.'",
+    "rationale": "steer read as trend call while both TFs said SHORT_BIAS — display-only, no steer count/severity change, bug_hunter PASS, selfcheck 9 fixtures PASS",
+    "impact": "report clarity only; zero trade-path effect"
+  },
+  {
+    "timestamp": "2026-12-30T00:47:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #455 creative: chop-protocol FIRST READ served (due 12-30): NO-GATE — TF-disagree entries directionally BETTER than TF-agree",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "measured",
+    "rationale": "regime_history.jsonl 12-23..12-30 x 89 closed trades: DISAGREE 39T WR51.3% net -0.51 reach61.5% vs AGREE 45T WR37.8% net -0.82 reach57.8% (WR z=1.24 p=0.21; net t=0.34). Block-disagree counterfactual = -0.82 of -1.29 = volume reducer not edge filter. Premise 'disagreement=chop=worse' directionally b",
+    "impact": "chop protocol stays info-steer; no gate ships"
+  },
+  {
+    "timestamp": "2026-12-30T00:47:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #455 creative: TF-class arm-reach split as standing diagnostic — stall stack is STRUCTURAL not regime-conditional",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "suggested",
+    "rationale": "arm-reach disagree 61.5% vs agree 57.8% (neither near BE 71.7%); vol control NORMAL 56.4% / HIGH 63.3%. Folds #1663 regime-flip natural experiment: reach does not improve when TFs agree -> arm-layer fix cannot be regime-gated.",
+    "impact": "kills any future 'gate entries by TF-class' proposal at the data"
+  },
+  {
+    "timestamp": "2026-12-30T00:47:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #455 creative: AGREE-SHORT sub-cell watch: both-TFs-SHORT_BIAS shorts n=16 WR 31.2% net -0.51 = worst sub-cohort of the 89T w",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "suggested",
+    "rationale": "shorting when both TFs already say SHORT_BIAS = chasing the move; n=16 < 20 bar so monitor only, no filter proposed. DISAGREE SHORT n=8 WR 25% even smaller.",
+    "impact": "if n>=20 and still <40% WR, evaluate entry-quality filter for aligned-short entries (not time blocks)"
   }
 ]

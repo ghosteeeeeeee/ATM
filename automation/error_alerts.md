@@ -10137,3 +10137,15 @@
 - **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] ME TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] ME TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-29 23:23 UTC
+- **[WARN]** (health_monitor): `prices`: prices stale 408s (>300s), 114 tokens
+
+## Error Alerts — 2026-12-29 23:48 UTC
+- **REPEATED** (12x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2026-12-30 00:00 UTC
+- **[WARN]** (freq_deviation_shadow): `btc-pump-rider+`: FREQ DEVIATION UNDER source=btc-pump-rider+ baseline=0.134/h current=0.042/h ratio=0.31 n_base=45 n_cur=1
+
+## Error Alerts — 2026-12-30 00:48 UTC
+- **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] USELESS TOK — continuum says DECLINING+LEAN_BEAR+TOK, allowing despite TOK filter`

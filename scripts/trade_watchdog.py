@@ -977,6 +977,12 @@ def analyze_regime_alignment(open_trades, btc_regime):
 
     btc_trend = btc_regime.get("continuum") or btc_regime.get("btc_4h") or btc_regime.get("btc_15m", "unknown")
     _side = _norm_side(btc_regime.get("continuum"))
+    # brain_auditor #455: when the side resolves from continuum POSITION, the
+    # rendered "BTC is ABOVE" reads as a trend call while 15m/4h may both say
+    # SHORT_BIAS (flagged misleading 3 runs: #448/#454/#455). Append the TF
+    # biases so the steer shows both sources instead of one contradicting the
+    # dashboard's own regime_summary.
+    _side_from_continuum = _side is not None
     if _side is None:
         _s15 = _norm_side(btc_regime.get("btc_15m"))
         _s4 = _norm_side(btc_regime.get("btc_4h"))
@@ -994,22 +1000,26 @@ def analyze_regime_alignment(open_trades, btc_regime):
 
         # Bull regime + short = misaligned
         if _side == "bull" and direction == "short":
+            _tf = (f" (15m/4h {btc_regime.get('btc_15m') or 'n/a'}/{btc_regime.get('btc_4h') or 'n/a'})"
+                   if _side_from_continuum else "")
             steers.append({
                 "severity": "warning",
                 "category": "regime",
                 "title": f"{coin} SHORT in bull regime",
-                "detail": f"BTC is {btc_trend} but we're short {coin}. Consider closing or hedging.",
+                "detail": f"BTC is {btc_trend}{_tf} but we're short {coin}. Consider closing or hedging.",
                 "trade_id": trade.get("id"),
                 "auto_executable": False  # Direction changes need human
             })
 
         # Bear regime + long = misaligned
         if _side == "bear" and direction == "long":
+            _tf = (f" (15m/4h {btc_regime.get('btc_15m') or 'n/a'}/{btc_regime.get('btc_4h') or 'n/a'})"
+                   if _side_from_continuum else "")
             steers.append({
                 "severity": "warning",
                 "category": "regime",
                 "title": f"{coin} LONG in bear regime",
-                "detail": f"BTC is {btc_trend} but we're long {coin}. Monitor closely.",
+                "detail": f"BTC is {btc_trend}{_tf} but we're long {coin}. Monitor closely.",
                 "trade_id": trade.get("id"),
                 "auto_executable": False
             })
@@ -4278,6 +4288,18 @@ def _selfcheck_regime_alignment():
                                           "continuum": "ABOVE"})
     w = [s for s in st if "SHORT in bull regime" in s["title"]]
     assert len(w) == 1, st
+    # #455: side resolved from continuum POSITION must render the TF biases too
+    # (the recurring "BTC is ABOVE" vs regime_summary SHORT_BIAS confusion)
+    assert "15m/4h LONG_BIAS/LONG_BIAS" in w[0]["detail"], st
+
+    # (d2) #455 live conflict: continuum ABOVE but 15m/4h both SHORT_BIAS ->
+    # warning still fires (continuum side wins) AND detail shows the conflict
+    trade = [{"direction": "short", "coin": "ADA", "id": 6}]
+    st = analyze_regime_alignment(trade, {"btc_15m": "SHORT_BIAS", "btc_4h": "SHORT_BIAS",
+                                          "continuum": "ABOVE"})
+    w = [s for s in st if "SHORT in bull regime" in s["title"]]
+    assert len(w) == 1, st
+    assert "15m/4h SHORT_BIAS/SHORT_BIAS" in w[0]["detail"], st
 
     # (e) neutral continuum AT + agreeing biases -> no misalignment warnings
     trade = [{"direction": "long", "coin": "ETH", "id": 3}]
@@ -4360,7 +4382,7 @@ def _selfcheck_regime_alignment():
         "vocab cross-check FAIL: 0 live regime sources readable — "
         "collect_btc_regime paths moved? (regime_5m/regime_4h/continuum/regime_history)")
 
-    print(f"SELFCHECK PASS: regime-alignment 8 fixtures (a-h, h checked {_checked} live tokens)")
+    print(f"SELFCHECK PASS: regime-alignment 9 fixtures (a-d2,e-h, h checked {_checked} live tokens)")
 
 
 def _selfcheck_payoff_trap():

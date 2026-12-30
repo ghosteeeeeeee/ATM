@@ -16056,5 +16056,35 @@
     "status": "suggested",
     "risk": "low",
     "run": 454
+  },
+  {
+    "date": "2026-12-30T00:47:00Z",
+    "run": 455,
+    "status": "measured",
+    "category": "regime gate",
+    "idea": "chop-protocol FIRST READ served (due 12-30): NO-GATE — TF-disagree entries directionally BETTER than TF-agree",
+    "rationale": "regime_history.jsonl 12-23..12-30 x 89 closed trades: DISAGREE 39T WR51.3% net -0.51 reach61.5% vs AGREE 45T WR37.8% net -0.82 reach57.8% (WR z=1.24 p=0.21; net t=0.34). Block-disagree counterfactual = -0.82 of -1.29 = volume reducer not edge filter. Premise 'disagreement=chop=worse' directionally backward.",
+    "expected_impact": "chop protocol stays info-steer; no gate ships",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-30T00:47:00Z",
+    "run": 455,
+    "status": "suggested",
+    "category": "diagnostic",
+    "idea": "TF-class arm-reach split as standing diagnostic — stall stack is STRUCTURAL not regime-conditional",
+    "rationale": "arm-reach disagree 61.5% vs agree 57.8% (neither near BE 71.7%); vol control NORMAL 56.4% / HIGH 63.3%. Folds #1663 regime-flip natural experiment: reach does not improve when TFs agree -> arm-layer fix cannot be regime-gated.",
+    "expected_impact": "kills any future 'gate entries by TF-class' proposal at the data",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-30T00:47:00Z",
+    "run": 455,
+    "status": "suggested",
+    "category": "monitor",
+    "idea": "AGREE-SHORT sub-cell watch: both-TFs-SHORT_BIAS shorts n=16 WR 31.2% net -0.51 = worst sub-cohort of the 89T window",
+    "rationale": "shorting when both TFs already say SHORT_BIAS = chasing the move; n=16 < 20 bar so monitor only, no filter proposed. DISAGREE SHORT n=8 WR 25% even smaller.",
+    "expected_impact": "if n>=20 and still <40% WR, evaluate entry-quality filter for aligned-short entries (not time blocks)",
+    "risk": "low"
   }
 ]
