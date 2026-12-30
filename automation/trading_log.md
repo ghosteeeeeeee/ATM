@@ -61003,3 +61003,38 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2026-12-30 05:53 UTC] Hourly Analysis
+
+**Trades:** 2 closed (1 win, 1 loss); 2 open (FARTCOIN rider +0.27%, W rider 0.00%)
+**PnL NET:** hour -$0.05; 24h NET -$0.19 (gross -$0.10, fees $0.09, payoff 0.53, WR 55.6%, n=9); 7d NET -$2.21 (n=93); 14d NET -$4.77 (n=186)
+
+**Changes:**
+1. None — no candidate met a bar.
+
+**No Change Needed:**
+- 🌩️ STORM-READINESS: gate FIRES on |at-run| >= 1.5 (window-min -0.29% / at-run +1.55%, pump) — blocked 129 (combo-stale 36, compaction_stale 10min 19, spike-filter-long 17, confluence-single 12, hotset-expired 8, rr-engine 7, long-rsi-ceiling 6, short-continuum 3, short-rsi-floor-knife 3, oversold-knife 2, other 16) | true-starvation 49 RSI>=35 (dedup of 128) | counterfactual $+1.02 (touch 41/49) | waiver SHADOW=True ENFORCE=False — storm-confl-waiver entry CLOSED 11-26, no streak progress without fresh CEO label; packet audit-only
+- size-reduce **0.25x** (file truth)
+- CHOP FLAG CLEARED 156th hr: unarmed 4/9=44.9% <70% (unarmed WR 0% net -0.34 vs armed 5T 100% net +0.15) — report-only, stall stack owns
+- atr_sl_hit 4/9=44.4% >40% → tpsl fix IS deployed; n=4, monitor
+- entry quality: sole winner HYPER +1.69% pnl_pct
+- inversion 0; freq 2 close/hr; guardian_orphan 0; 0%-WR n>=3 EMPTY (1h+24h)
+- boost: NO CANDIDATE — max n=3 (jup_yolo_mirrored 66.7% net -0.03) fails n>=5
+- revert: NO REVERT — atr-trend+ post (open>=12-20 08:55) 24T 41.7% net -0.71 both limbs fail BUT control other-LONG same window 75T 46.7% net -2.08 also fell → tape; rider post-revert (open>=12-27 13:50) 7T/7tok 57.1% net -0.10 — WR limb passes → keep
+- live weights file truth: rider 1.18, atr-trend+ 1.4, atr-trend- 1.17, bb-squeeze+ 0.6, pump-chain+ 1.2, continuation+ 1.23, continuum-trend+ 1.3, jup_yolo_mirrored 1.06, warrior-sr-confirm+ 0.6
+- [ARM-BOOST-SHADOW] btc-pump-rider+ 105/67.6%/+3.90; bb-squeeze+ 35/71.4%/+0.81; atr-trend+ 42/61.9%/+1.28; atr-trend- 19/68.4%/+0.79; continuation+ 17/70.6%/+0.43 (collect only)
+- PG-NETTED: 0 lines in pipeline.log → no new signatures, silent
+- regime 48h NOT NEUTRAL (NORMAL 13T -0.70 / HIGH 5T -0.06 / EXTREME 4T -0.19) → no size action (already 0.25x)
+- direction mix 7d (report-only): LONG 76 : SHORT 17 = 4.5:1 — LONG net -1.22, SHORT net -0.98
+- hour-nets 24h: 07 -0.08, 08 -0.07, 14 +0.06, 17 +0.02, 20 +0.02, 01 -0.09, 05 -0.05 — max streak 2, no 3-consecutive
+- pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14; bb-squeeze+ steer-004 kill eval 12-28 owns
+- No constants change → no signal_versions entry
+
+**Open Questions:**
+- 24h NET -$0.19, WR 55.6%, payoff 0.53 (n=9) — TIER-H net 24h FAIL x5 of NEW streak (prior halted at x27); n=9 tiny
+- unarmed WR still 0% (0/4) — share 44.4% cleared, watch
+- atr_sl_hit share 44.4% >40% — fix deployed, n=4, watch next hours
+- pnl_usdt numeric(15,2) precision zeroing closes — schema fix on kanban, report-only
+- equity < $10 floor — CRITICAL already on kanban (report-only)
+
+BY: auto_1hr
