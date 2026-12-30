@@ -7279,5 +7279,16 @@
     "after": "logged",
     "rationale": "Quantifies the known pnl_usdt precision kanban item: reported WR (pnl_usdt>0 basis) understates directional wins by ~12pp on 7d; dollars unchanged (they are fee-negative after fees anyway). Evidence p",
     "impact": "Accurate WR diagnostics; no dollar impact"
+  },
+  {
+    "timestamp": "2026-12-30T13:00:16Z",
+    "agent": "brain_auditor",
+    "change": "NEW scripts/opencode_ingest.py — incremental opencode→session_brain ingest adapter; wired as 2nd ExecStart on hermes-session-brain-ingest.service (config template + /etc unit)",
+    "type": "config",
+    "file": "scripts/opencode_ingest.py",
+    "before": "session brain ingested DSH sessions only; zero new main DSH sessions after 12-22 → 34-run DEGRADED, no <7d prior-art content",
+    "after": "hourly ingest also pulls opencode sessions (parent_id IS NULL, /root/.hermes dir, 30d lookback, 20 sessions/400 chunks per run caps); first run 18 sessions/313 chunks; fresh 12-30 citations verified",
+    "rationale": "root-cause fix for session-brain staleness — audits query prior art every run and were getting months-old content only",
+    "impact": "prior-art freshness restored; backfill ~2,017 sessions over ~100 hourly runs; 0 trading constants touched (hermes_constants diff EMPTY, CEO_PROTECTED untouched)"
   }
 ]

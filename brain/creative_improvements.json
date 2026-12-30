@@ -16141,5 +16141,32 @@
     "category": "reporting",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-30T13:00:16Z",
+    "idea": "opencode session ingest adapter (SHIPPED)",
+    "rationale": "session brain blind to opencode: zero new main DSH sessions after 12-22 while all main work (audits/watchdog/auto_1hr) runs in opencode.db — root cause of 34-run DEGRADED",
+    "expected_impact": "prior-art checks regain <7d freshness; ~2,017-session backfill over ~100 hourly runs",
+    "category": "infra",
+    "status": "shipped",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-30T13:00:16Z",
+    "idea": "wave_phase=accelerating = loss MARKER not gate (30d 149T -3.86; block would kill 27/83 winners=32.5%>20% bar; reach z=-0.99 ns)",
+    "rationale": "marker-vs-cause separation so nobody re-proposes it",
+    "expected_impact": "blocks a future bad proposal at the data",
+    "category": "analysis",
+    "status": "monitor",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-30T13:00:16Z",
+    "idea": "SHORT-fade-LONG_BIAS narrow wrong-side test fails OOS (14d WR 23.8% vs 38.9% but 30d 43.2% vs 41.7%) → no-ship",
+    "rationale": "HYPE #17632 template looked shippable at 14d; out-of-sample kills it; folds into #455/#456 NO-GATE",
+    "expected_impact": "blocks future fade-the-fade gate proposals",
+    "category": "analysis",
+    "status": "no-ship",
+    "risk": "none"
   }
 ]
