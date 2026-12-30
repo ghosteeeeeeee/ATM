@@ -16195,5 +16195,29 @@
     "category": "analysis",
     "status": "no-ship",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-30T20:49:24+00:00",
+    "idea": "win-capture shadow starvation diagnosis before 01-01 read (0 lines ever; check PM iterates jup mirror positions + pm_trail exits before 30% giveback touch; if structural, log at new-peak time instead)",
+    "rationale": "only collector for CEO's +$0.10/day win-side lever; empty 01-01 read wastes deadline",
+    "category": "instrumentation",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-30T20:49:24+00:00",
+    "idea": "add became_trade bool to gap_floor_shadow rows at write time",
+    "rationale": "44/134 rows never become trades; speeds n>=50 soak ~3x and stops diluting the counterfactual",
+    "category": "instrumentation",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-30T20:49:24+00:00",
+    "idea": "arm-rate target scoreboard: 57.8% -> 69% BE gap ≈ +$0.13/day; steer-003 reports distance-to-target instead of restating the gap",
+    "rationale": "steer-003 static for weeks; a target converts diagnosis to trackable KPI",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

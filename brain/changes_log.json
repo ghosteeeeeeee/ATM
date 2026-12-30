@@ -7323,5 +7323,27 @@
     "after": "no-ship",
     "rationale": "logged so no future run re-derives the same attractive-looking band; the oversold-LONG band is where our momentum winners live (dip-buyers win), which is the mirror of the BANANA short lesson.",
     "impact": "blocks a future bad proposal at the data"
+  },
+  {
+    "timestamp": "2026-12-30T20:49:24+00:00",
+    "agent": "brain_auditor",
+    "change": "gapfloor-soak-read EARLY READ + EXTEND (matched 44<50, saved $1.15 PASS, WR limb FAIL), due moved 12-31 -> 01-01",
+    "type": "tweak",
+    "file": "data/shadow_disposition.json",
+    "before": "open, due 2026-12-31",
+    "after": "open, due 2027-01-01, disposition text with read numbers",
+    "rationale": "pre-registered read due 12-31 performed early; both-limbs bar not met",
+    "impact": "soak continues to n>=50 with clean population"
+  },
+  {
+    "timestamp": "2026-12-30T20:49:24+00:00",
+    "agent": "brain_auditor",
+    "change": "win-side-capture-shadow starvation note (0 lines ever) added to entry notes",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "notes without starvation finding",
+    "after": "notes include 0-line starvation + diagnosis-before-01-01",
+    "rationale": "collector for CEO win-side lever has never fired; 01-01 read would be empty",
+    "impact": "diagnosis queued before deadline"
   }
 ]
