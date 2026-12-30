@@ -61520,3 +61520,23 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL already on kanban (report-only)
 
 BY: auto_1hr
+
+## Daily Orchestrator — 2026-12-30 20:15 UTC
+
+**Action:** 12h sweep + disk gate re-check. 0 constants, 0 trading changes.
+
+**Implemented:**
+1. /tmp stale .so cleanup — 31 files mtime>1d deleted, −165M (957M → 792M)
+2. Retention re-run #8 EVALUATED → DEFERRED (gate df≥85% met but only 12h since #7; expired rows ~7k ≈ 1-2MB vs 7-timer-stop + VACUUM opcost; root driver opencode.db 15G freelist=0 = standing RECOMMEND-to-T)
+
+**Sweep (all PASS):** auditor-verify OK ×6 (0 constants) · pipeline 0 Tracebacks / 0 db-locked, Portfolio 20:09 = 1 open | 12 closed 24h | −0.34 · quick_check ok both DBs · timers 79 active set identical to 08:13 · signal_report 0 inversions (WATCH: jup_yolo_mirrored SHORT) · blacklist COMPLETE 77/0 KEEP · 0 dispositions due 12-30 · plans: nothing new since 12-23.
+
+**Critical (report-only, nothing touched):**
+- equity $4.28 < $10 floor — AWAITING T day 10 (goal-metrics 18:46Z, R1 DD −249.9%)
+- Circuit-breaker FIRED 142 runs — SHADOW-ONLY rec to T (NS1 −0.0231)
+- Disk 85% (18G free), health WARN 18:23 — opencode.db-driven, standing rec
+- TIER-H net 24h FAIL x21 / 72h x141 / payoff x242
+
+**Due 12-31 00:00Z (~4h):** hotset-pin CEO BINARY (final) · exec-reconcile-orphan-closes 2nd escalation · gapfloor-soak-read (brain_auditor)
+
+BY: daily_orchestrator

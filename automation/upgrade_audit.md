@@ -1712,3 +1712,33 @@ health: disk WARNs 02:23–07:23 + logs WARN 07:23 — addressed by this run's p
 3. 12-26 ×5 + 12-27 ×3 queues — brain_auditor-owned
 4. Pong items 1–6 / dead systemd units — BLOCKED on CEO
 5. Disk watch ≥85% → retention re-run #8 (opencode.db-driven, ~1-4d cadence)
+
+---
+
+## Session 2026-12-30 20:15 UTC — daily_orchestrator
+
+**Scope:** standard 12h sweep + disk gate re-check (health disk WARN 18:23, df=85%).
+
+### Plan evaluations
+| Item | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| price_history retention re-run #8 | L1 (ops) | LOW now | ⏸️ DEFERRED | Gate ≥85% met BUT last run #7 only 12h ago (08:11) — expired rows ≈ 12h of 1m candles (~7k rows ≈ 1-2MB) vs 7-timer-stop + VACUUM opcost. Root driver unchanged: `opencode.db` 15G, freelist=0 (no vacuum to reclaim) = RECOMMEND-to-T (standing). Re-evaluate next run or when df≥85% AND ≥24h since #7. |
+| /tmp opencode .so stale cleanup | L1 (ops) | MED (disk) | ✅ DONE | 31 files mtime>1d deleted, /tmp 957M → 792M (−165M). Regrowth ~70/day = RECOMMEND-to-T (standing, opencode-side cache retention). |
+| opencode log/tool-output/snapshot hygiene | L1 | LOW | ✅ CHECKED, no action | log 642M + tool-output 390M = 0 files >7d (fresh, rotated); snapshot 74k files >14d but only 13M total. No cheap win. opencode.db internals = T territory (already escalated). |
+| new plan files since 12-23 | — | — | ⏳ none | Only price_history plan touched today (by me, #7 record). Nothing new to evaluate. |
+| 12-31 dispositions (hotset-pin BINARY · exec-reconcile 2nd esc · gapfloor-soak-read) | CEO/brain | HIGH | ⏳ DUE in ~4h | CEO BINARY / brain_auditor-owned — not orchestrator scope; flagged in report. |
+
+### Implemented this session
+1. **/tmp stale .so cleanup** — 31 files >1d, −165M. No process impact (regenerated on demand).
+2. **Retention re-run #8 evaluated → DEFERRED** with quantified rationale (above) — no export/delete/vacuum run.
+
+### Sweep (all PASS)
+health: disk WARN 18:23 (85%) + logs WARN same run (journal vacuum −172M) — .so cleanup done, opencode.db-driven residual = standing rec · auditor-verify OK ×6 hourly (0 constants) · pipeline 0 Tracebacks 12h, 0 db-locked, Portfolio 20:09 clean (1 open | 12 closed | −0.34) · quick_check ok signals + coin_tracker · timers 79 active, set IDENTICAL to 08:13 pre-state (stale `hermes-atr-sl-updater.timer` not-found pre-existing) · signal_report 0 inversions, 1 WATCH (jup_yolo_mirrored SHORT 3T) · blacklist COMPLETE 77/0 KEEP · 0 dispositions due 12-30 · equity $4.28 < $10 = AWAITING T (day 10, report-only) · breaker FIRED 142 runs = SHADOW-ONLY rec to T (standing).
+
+### Success rate: 1/1 (evaluated correctly, 0 failed) · Cumulative: 26/26 since Oct 22
+### Next candidates (priority order)
+1. **12-31 00:00Z dispositions** (hotset-pin BINARY · exec-reconcile 2nd esc) — CEO-owned, ~4h out
+2. Retention re-run #8 — re-evaluate at next run (≥24h since #7 or df worsens)
+3. opencode.db compaction — RECOMMEND to T (15G freelist=0, root cause of 1-4d prune cadence)
+4. 12-26 ×5 + 12-27 ×3 queues — brain_auditor-owned
+5. Pong items 1–6 / dead systemd units — BLOCKED on CEO
