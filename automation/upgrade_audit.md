@@ -1681,3 +1681,34 @@ experiment COMPLETE (77/0 KEEP) · equity $6.20 < $10 floor = AWAITING T
 3. 12-27 ×3 queue (eval-long-rsi-ceiling · btc-pump-rider-hold cite #418 ·
    volume-buildup-high-short-clonehunt)
 4. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+
+---
+
+## Session 2026-12-30 08:11 UTC — daily_orchestrator
+
+**Scope:** disk gate response (queue item "re-check if ≥85%" → met at 85% when health WARNs fired hourly since 02:23) + plans scan + disposition check.
+
+### Plan evaluations
+| Item | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| price_history_retention_30d re-run #7 | L1 (ops) | CRITICAL (disk) | ✅ EXECUTED | Gate ≥85% met at run start; plan pre-approved; see Execution Record #7 in plan file |
+| /tmp opencode .so cache cleanup | L1 (ops) | CRITICAL (disk) | ✅ DONE | stale >1d files, −551M (1.3G → 749M); regrowth ~70/day = RECOMMEND-to-T |
+| stale price_history export cleanup | L1 (ops) | LOW | ✅ DONE | 20261223.gz keep-until 12-30 reached → deleted (date checked first, #4 lesson); 12-25/12-26 kept |
+| 12-26 ×5 + 12-27 ×3 queues | L1–2 | MED | ⏳ brain_auditor-owned | not orchestrator scope |
+| opencode.db / mtf tuner retention | L1 | MED | ⏸️ RECOMMEND to T | needs T approval (opencode-side / research data) |
+| Pong items 1–6 / dead systemd units | L1–3 | MED-HIGH | ⏳ GATED | CEO word needed (unchanged) |
+| (no new plan files since 12-23) | — | — | — | nothing new to evaluate |
+
+### Implemented this session
+1. **price_history retention re-run #7** — export 650,880 rows (keep ≥2027-01-06) → batched delete 650,880 (5,553,037 → 4,902,385) → 7 timers stopped, 2 in-flight drained ~70s, VACUUM signals −51MB / coin_tracker −79MB → timers restored 7/7 (dormant 2 untouched, timer set diff IDENTICAL 80) → /tmp stale .so −551M → stale 12-23 export removed. **Disk 85% → 84%** (19G free). All verification PASS: quick_check ok both DBs, freelist 0, db-locked 0, smoke OK, pipeline resumed 08:19:58 clean through 08:24:33, 0 new Tracebacks. 0 constants, 0 trading changes.
+
+### Sweep
+health: disk WARNs 02:23–07:23 + logs WARN 07:23 — addressed by this run's prune, else anomaly-only · auditor-verify OK hourly (0 constants; pre-commit FAVORITES_LONG 'ADA' = favorites_updater auto-gen, committed) · pipeline 0 Tracebacks 24h, 0 db-locked · signal_report 0 inversions · timers 80 active, set identical · blacklist COMPLETE (77/0 KEEP) · equity $4.58 < $10 floor = AWAITING T (report-only, 9th day) · 0 dispositions due 12-30 (hotset-pin + exec-reconcile due 12-31 00:00Z = CEO BINARY).
+
+### Success rate: 1/1 (executed) · Cumulative: 25/25 since Oct 22
+### Next candidates (priority order)
+1. **12-31 dispositions** (hotset-pin BINARY · exec-reconcile-orphan-closes 2nd esc) — CEO-owned
+2. opencode.db / mtf tuner retention — RECOMMEND to T (report only)
+3. 12-26 ×5 + 12-27 ×3 queues — brain_auditor-owned
+4. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+5. Disk watch ≥85% → retention re-run #8 (opencode.db-driven, ~1-4d cadence)
