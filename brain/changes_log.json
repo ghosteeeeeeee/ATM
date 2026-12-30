@@ -7202,5 +7202,49 @@
     "after": "suggested",
     "rationale": "shorting when both TFs already say SHORT_BIAS = chasing the move; n=16 < 20 bar so monitor only, no filter proposed. DISAGREE SHORT n=8 WR 25% even smaller.",
     "impact": "if n>=20 and still <40% WR, evaluate entry-quality filter for aligned-short entries (not time blocks)"
+  },
+  {
+    "timestamp": "2026-12-30T05:05:20Z",
+    "agent": "brain_auditor",
+    "change": "Audit #456: position_manager.py — persisted dedup for the two LOG-ONLY shadow collectors (_arm_be_shadow_logged, _win_capture_shadow_logged) via existing _persisted_dedup/_persist_dedup; one _persist_dedup call after each .add()",
+    "type": "config",
+    "file": "scripts/position_manager.py",
+    "before": "plain module set() — reset every pipeline pass (~120s), same trade re-logged each pass (ARM-BE measured 1301 lines / 4 distinct trade_ids in the 12-28 archive window = ~325x)",
+    "after": "persisted to data/arm_be_shadow_logged.json + data/win_capture_shadow_logged.json, fail-open on missing/corrupt; ENFORCEMENT sets (_ugb_pt_logged etc.) deliberately left per-process so a failed close can still retry",
+    "rationale": "same defect class #417 fixed for the jup TAT/ATRSL pair; protects the win-side-capture-shadow registry read due 2027-01-01 from inflated line counts",
+    "impact": "zero trading behavior (log-only gates); hermes_constants git diff EMPTY, CEO_PROTECTED untouched; py_compile PASS + selfcheck PASS + bug_hunter subagent VERDICT PASS (0 CRITICAL/HIGH)"
+  },
+  {
+    "timestamp": "2026-12-30T05:05:20Z",
+    "agent": "brain_auditor",
+    "change": "Audit #456 creative: MFE-capture-ratio KPI on profit-monster-trail — 14d 50.6% ($3.94 of $7.78 peak-MFE value) vs 30d 60.1%, capture DECLINING; display-only second axis (reach x capture) for the arm-rate debate",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "",
+    "impact": ""
+  },
+  {
+    "timestamp": "2026-12-30T05:05:20Z",
+    "agent": "brain_auditor",
+    "change": "Audit #456 creative: trade-direction vs regime-bias alignment test = NO EDGE — aligned n=73 avg -0.0149/trade vs against n=17 avg -0.0165/trade (n<20 bar), folds into #455 chop-protocol NO-GATE verdict",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "",
+    "impact": ""
+  },
+  {
+    "timestamp": "2026-12-30T05:05:20Z",
+    "agent": "brain_auditor",
+    "change": "Audit #456 creative: ARM-BE/WIN-CAPTURE per-process dedup inflation quantified at ~325x (1301 lines / 4 trades) — the shadow-id persistence shipped as this run's config change",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "",
+    "impact": ""
   }
 ]

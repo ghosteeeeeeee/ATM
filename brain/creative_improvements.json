@@ -16086,5 +16086,32 @@
     "rationale": "shorting when both TFs already say SHORT_BIAS = chasing the move; n=16 < 20 bar so monitor only, no filter proposed. DISAGREE SHORT n=8 WR 25% even smaller.",
     "expected_impact": "if n>=20 and still <40% WR, evaluate entry-quality filter for aligned-short entries (not time blocks)",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-30T05:05:20Z",
+    "idea": "MFE-capture-ratio KPI on the profit-monster-trail family (display-only)",
+    "rationale": "14d pm_trail realizes +$3.94 against $7.78 of peak-MFE value = 50.6% capture; 30d 60.1% — capture is declining. Reframes the arm-rate debate: the winning family still keeps only half of what it catches, so reach AND capture feed the same -12.7pp gap. Prior art: WIN_CAPTURE_SHADOW covers only the mfe_exit sub-path (jup/ai-trader), never pm_trail.",
+    "expected_impact": "diagnostic only — control tower gets a second axis (reach x capture)",
+    "category": "diagnostic",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-30T05:05:20Z",
+    "idea": "Trade-direction vs regime-bias alignment test — measured NO EDGE",
+    "rationale": "regime_history joined to 90 trades at open_time 12-23..12-30: ALIGNED with 15m/4h bias n=73 net -1.09 WR 43.8% avg -0.0149 vs AGAINST n=17 net -0.28 WR 47.1% avg -0.0165; no separation, n<20 bar. Folds into #455's chop-protocol NO-GATE (neither TF-agreement nor direction-agreement separates outcomes).",
+    "expected_impact": "blocks future 'don't fight the trend with LONGs' gate proposals at the data",
+    "category": "refutation",
+    "status": "measured",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-30T05:05:20Z",
+    "idea": "Persist shadow-dedup id sets for LOG-ONLY collectors (SHIPPED this run, position_manager.py)",
+    "rationale": "ARM-BE 1301 lines / 4 distinct trade_ids in one archive window (~325x) because position_manager restarts every ~120s; same defect class #417 fixed for jup TAT/ATRSL. Enforcement sets left per-process on purpose (a persisted dedup would swallow a retry after a failed close).",
+    "expected_impact": "win-side-capture read due 2027-01-01 gets a clean distinct-id base",
+    "category": "observability",
+    "status": "shipped",
+    "risk": "low (log-only, bug_hunter PASS)"
   }
 ]
