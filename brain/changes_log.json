@@ -7290,5 +7290,38 @@
     "after": "hourly ingest also pulls opencode sessions (parent_id IS NULL, /root/.hermes dir, 30d lookback, 20 sessions/400 chunks per run caps); first run 18 sessions/313 chunks; fresh 12-30 citations verified",
     "rationale": "root-cause fix for session-brain staleness — audits query prior art every run and were getting months-old content only",
     "impact": "prior-art freshness restored; backfill ~2,017 sessions over ~100 hourly runs; 0 trading constants touched (hermes_constants diff EMPTY, CEO_PROTECTED untouched)"
+  },
+  {
+    "timestamp": "2026-12-30T16:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #459 creative: CONFIDENCE-IS-INVERSE-FOR-REACH (shadow measurement, NO gate): conf>=90 trades reach +0.40% at 52.1% (14d n=71 net -1.29) / 57.1% (30d n=170",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "n/a",
+    "after": "monitor",
+    "rationale": "confidence is currently a POSITIVE weight (SIGNAL_WEIGHT_ENABLED, live weights rider 1.07 atr-trend+ 1.4 etc) — if reach is genuinely inverse in confidence, the weighting is amplifying the stall cohor",
+    "impact": "if it holds at n>=200 with p<0.05, a confidence-cap or inverse-weight experiment on the 90+ band; today = monitor only"
+  },
+  {
+    "timestamp": "2026-12-30T16:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #459 creative: CHOP PROTOCOL IS ADVISORY-ONLY — data/chop_flag_state.json has firing_since=null and every chop steer is auto_executable=false; 'chop protoc",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "n/a",
+    "after": "suggested",
+    "rationale": "the kanban/current.md language implies enforcement that does not exist; either (i) give it teeth (measured NO-GATE #455 — rejected) or (ii) rename it to chop-ADVISORY so nobody counts it as a protecti",
+    "impact": "removes a false sense of protection from every report that cites 'chop protocol ACTIVE'"
+  },
+  {
+    "timestamp": "2026-12-30T16:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #459 creative: LONG entry_rsi_14<35 entry filter TESTED AND REJECTED this run — 14d 28T 46.4% net -0.81 / 46.4% reach looks shippable, BUT it would have bl",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "n/a",
+    "after": "no-ship",
+    "rationale": "logged so no future run re-derives the same attractive-looking band; the oversold-LONG band is where our momentum winners live (dip-buyers win), which is the mirror of the BANANA short lesson.",
+    "impact": "blocks a future bad proposal at the data"
   }
 ]

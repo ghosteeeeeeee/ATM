@@ -7,7 +7,7 @@
     "zero_events 14d or join_rate below floor -> auto-KILL ticket. status: open | done.",
     "Revert paths are per-entry; constants reverts ride data/vacation_mode.json rules.unclog_waiver scope."
   ],
-  "updated": "2026-12-28T20:47:55Z",
+  "updated": "2026-12-30T16:44:27Z brain_auditor #459",
   "entries": [
     {
       "id": "flip-contrarian-pc",
@@ -5505,8 +5505,23 @@
       "default_action": "NO-SHIP unless bars met — conservative default per suggestion-quality rules",
       "prior_art": "no prior art found for this specific cell clone-hunt (session_brain query 2026-12-29, degraded index); NOT a duplicate of amplify-atrtrend-long-blocked-clonehunt (different signal) or jup-long-reach-killwatch (different signal)",
       "measurement": "brain/analysis/ one-off walker script + PG join on walked outcomes"
+    },
+    {
+      "id": "amplify-jup-normal-long-blocked-clonehunt",
+      "kind": "amplify",
+      "status": "open",
+      "created_at": "2026-12-30T16:45:00Z",
+      "created_by": "brain_auditor #459",
+      "deadline": "2027-01-11T00:00:00Z",
+      "due_at": "2027-01-11T00:00:00Z",
+      "owner": "brain_auditor",
+      "stream": "jup_yolo_mirrored NORMAL LONG is the only 30d winner cell (n>=10, net>0) whose 7d AND 14d legs are BOTH non-negative: 30d 24T +0.28 66.7% / 7d +0.24 / 14d 0.00 (rider EXTREME LONG legs FAIL -0.07/-0.27; atr-trend- NORMAL SHORT FAIL -0.06/-0.27; continuation+ HIGH LONG covered by amplify-continuation-high-long-clonehunt 01-08; bb-squeeze HIGH killed). Materiality still FAIL (<+$0.50) so this is a CLONE-HUNT, not a size move. Mine gate_blocked jup_yolo_mirrored shadow rows against the armed-winner profile (trail-arm reach >=65%, HIGH/EXTREME LONG, entry meta_rsi 45-65) and counterfactual-walk 1m candles. Blocked-stream prior: 'jup_yolo_mirrored,warrior-sr-confirm+' n=6 WR 83.3% avg +0.44 (warrior killed 12-14, so the jup leg of that combo is untested alone).",
+      "threshold": "Live proposal ONLY if candle-walk counterfactual clears BOTH: net >= +$0.50/30d AND fk <= 15%, with n>=15 walked setups and 7d/14d same-sign non-negative. Otherwise NO-SHIP at deadline.",
+      "default_action": "NO-SHIP unless bars met — conservative default; materiality bar unmet today",
+      "prior_art": "no prior art found for this specific cell clone-hunt (session_brain query 2026-12-30, post-ingest-fresh index); NOT a duplicate of amplify-continuation-high-long-clonehunt (different signal) or jup-long-reach-killwatch (eval, kill-watch not clone-hunt). Note: winner-cell notional mult is a DEAD path today — WINNER_CELL_SIZE_MULT reverted 1.25->1.0 2026-11-13, root cause 69.5% of fills floored at HL_MIN (#293), so type-(b) cannot be used until the HL-min floor is lifted by T.",
+      "measurement": "brain/analysis/ one-off walker script + PG join on walked outcomes"
     }
   ],
-  "updated_at": "2026-12-28T20:47:55Z",
+  "updated_at": "2026-12-30T16:44:27Z brain_auditor #459",
   "updated_by": "brain_auditor #448"
 }

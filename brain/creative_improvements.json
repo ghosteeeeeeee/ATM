@@ -16168,5 +16168,32 @@
     "category": "analysis",
     "status": "no-ship",
     "risk": "none"
+  },
+  {
+    "date": "2026-12-30T16:45:00Z",
+    "idea": "CONFIDENCE-IS-INVERSE-FOR-REACH (shadow measurement, NO gate): conf>=90 trades reach +0.40% at 52.1% (14d n=71 net -1.29) / 57.1% (30d n=170 net -1.88) / 49.8% (60-30d OOS n=223 net -1.84) vs conf 60-75 at 66.7% / 66.7% / 57.0% (net +0.57 / +1.10 / +0.17). Sign consistent across all 3 windows incl. OOS, but fisher p=0.24/0.23/0.31 — all >0.05 = NOT shippable as a gate.",
+    "rationale": "confidence is currently a POSITIVE weight (SIGNAL_WEIGHT_ENABLED, live weights rider 1.07 atr-trend+ 1.4 etc) — if reach is genuinely inverse in confidence, the weighting is amplifying the stall cohort. Consistent 3-window sign warrants a shadow cohort tag before any weight change.",
+    "expected_impact": "if it holds at n>=200 with p<0.05, a confidence-cap or inverse-weight experiment on the 90+ band; today = monitor only",
+    "category": "entry sniper",
+    "status": "monitor",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-30T16:45:00Z",
+    "idea": "CHOP PROTOCOL IS ADVISORY-ONLY — data/chop_flag_state.json has firing_since=null and every chop steer is auto_executable=false; 'chop protocol ACTIVE ~166th hr' is a watchdog MESSAGE, not a gate. 12 trades closed in 24h while the protocol was 'active'.",
+    "rationale": "the kanban/current.md language implies enforcement that does not exist; either (i) give it teeth (measured NO-GATE #455 — rejected) or (ii) rename it to chop-ADVISORY so nobody counts it as a protection. (ii) is a wording fix, zero risk.",
+    "expected_impact": "removes a false sense of protection from every report that cites 'chop protocol ACTIVE'",
+    "category": "reporting",
+    "status": "suggested",
+    "risk": "none"
+  },
+  {
+    "date": "2026-12-30T16:45:00Z",
+    "idea": "LONG entry_rsi_14<35 entry filter TESTED AND REJECTED this run — 14d 28T 46.4% net -0.81 / 46.4% reach looks shippable, BUT it would have blocked 9 of 15 (60%) 7d LONG winners incl. XAI +0.03, NEO +0.07, GOAT +0.15, AVAX-class momentum longs. Far over the 20% winners-killed bar.",
+    "rationale": "logged so no future run re-derives the same attractive-looking band; the oversold-LONG band is where our momentum winners live (dip-buyers win), which is the mirror of the BANANA short lesson.",
+    "expected_impact": "blocks a future bad proposal at the data",
+    "category": "analysis",
+    "status": "no-ship",
+    "risk": "none"
   }
 ]
