@@ -174,17 +174,26 @@ def _persist_dedup(path, state):
 
 _JUP_TAT_SHADOW_FILE = '/root/.hermes/data/jup_tat_shadow_logged.json'
 _JUP_ATRSL_SHADOW_FILE = '/root/.hermes/data/jup_atrsl_shadow_logged.json'
+# LOG-ONLY collectors, same persistence basis as the jup pair above (brain_auditor
+# #456): position_manager is a fresh subprocess every pipeline pass, so a plain
+# module set reset ~every 120s and re-logged the same trade on every pass —
+# ARM-BE measured 1301 lines / 4 distinct trade_ids in one 8-day archive window
+# (~325x). Only the two log-only sets are persisted here; the ENFORCEMENT sets
+# (_ugb_pt_logged etc.) stay per-process on purpose — persisting those would
+# swallow a retry if the first close attempt raised. Fail-open as above.
+_ARM_BE_SHADOW_FILE = '/root/.hermes/data/arm_be_shadow_logged.json'
+_WIN_CAPTURE_SHADOW_FILE = '/root/.hermes/data/win_capture_shadow_logged.json'
 _bb_bounce_shadow_logged = set()
 _bb_bounce_tat_enforced = set()
 _jup_tat_shadow_logged = _persisted_dedup(_JUP_TAT_SHADOW_FILE)   # jup/vb- TAT would-fire trade_ids
 _jup_atrsl_shadow_logged = _persisted_dedup(_JUP_ATRSL_SHADOW_FILE) # ATR-SL corrected-value shadow trade_ids
 _mfe_cut_shadow_logged = set()
 _hml_shadow_logged = set()     # trade_ids that have logged an HML-SHADOW line
-_arm_be_shadow_logged = set()  # trade_ids that have logged an ARM-BE would-fire (dedup per process; analysis joins by trade_id)
+_arm_be_shadow_logged = _persisted_dedup(_ARM_BE_SHADOW_FILE)  # ARM-BE would-fire trade_ids (LOG-ONLY)
 _ugb_be_logged = set()         # trade_ids that have logged a UGB-BE would-fire (unarmed giveback)
 _ugb_pt_logged = set()         # trade_ids that have logged a UGB-PT would-fire (unarmed giveback)
 _prearm_lock_logged = set()    # trade_ids that have logged a PREARM-LOCK would-fire (dedup per process)
-_win_capture_shadow_logged = set()  # trade_ids that have logged a WIN-CAPTURE-SHADOW line (dedup per process)
+_win_capture_shadow_logged = _persisted_dedup(_WIN_CAPTURE_SHADOW_FILE)  # WIN-CAPTURE-SHADOW trade_ids (LOG-ONLY)
 
 # EXT #44 peak-trail distance (off the running peak). Lives here, not in
 # hermes_constants, so vacation rule no_constants_change keeps a zero git diff.
@@ -5036,6 +5045,7 @@ def check_and_manage_positions() -> Tuple[int, int, int]:
                             _abe_fav = (1.0 - _abe_lo / _abe_en) * 100
                         if _abe_fav >= _abe_arm_pct and live_pnl <= 0:
                             _arm_be_shadow_logged.add(trade_id)
+                            _persist_dedup(_ARM_BE_SHADOW_FILE, _arm_be_shadow_logged)
                             log(f"  [SHADOW] ARM-BE would-fire {token} {direction} live={live_pnl:+.2f}% fav={_abe_fav:+.2f}% [armed@{_abe_arm_pct:.2f}% then crossed entry] trade={trade_id} sig={_pos_signal}")
             except Exception as e:
                 log(f"  [SHADOW] ARM-BE error for {token}: {e}")
@@ -5237,6 +5247,7 @@ def check_and_manage_positions() -> Tuple[int, int, int]:
                                 if ((live_pnl <= _mfe_thr or live_pnl <= _wc_thr)
                                         and trade_id not in _win_capture_shadow_logged):
                                     _win_capture_shadow_logged.add(trade_id)
+                                    _persist_dedup(_WIN_CAPTURE_SHADOW_FILE, _win_capture_shadow_logged)
                                     _wc_cap = "YES" if live_pnl <= _wc_thr else "NO"
                                     log(f"[WIN-CAPTURE-SHADOW] {token} {direction} "
                                         f"{trade_id}: peak_mfe={_mfe_fav:.2f}% "

@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2026-12-29 18:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-30 00:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,499 | **WR:** 51.9% | **PnL:** -162.04%
+- **Total trades (all time):** 4,500 | **WR:** 51.9% | **PnL:** -161.73%
 - **Date range:** 2026-07-29 → 2026-12-29
 
 ---
