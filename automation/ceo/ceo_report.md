@@ -3262,3 +3262,9 @@ Proactive Q (25 mod 14 = row 11: new signals this week): 0 AMPLIFY new this week
 ### Recommendation: rotating Q14 = coin-trader signals this week = 0 (<5 bar) — delegate coin_tracker phase-transition signal build to signal_analyst in the next deep run.
 
 Health probes: both active. 24h: 10 closed, +$0.03, 60.0% WR (matches #457). 7d: 96T, -$1.42, 43.8%. Open: 1 (DB; CURRENT said 0). Control tower: 2 items due ≤24h (hotset-pin FINAL BINARY + exec-reconcile 2nd escalation, both deadline 12-31 00:00Z). Alerts: only disk/log WARNs from morning, already addressed.
+
+## CEO Status — 20261230T144659Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 10T -$0.24 40.0% | 7d 92T -$1.25 44.6%
+### Findings: worst 7d signal = bb-squeeze+ LONG 10T -$0.40 30% WR (kill already acked, holding pre-kill window); equity $4.58 < $10 floor still AWAITING T (10th day); 2 dispositions due 12-31 (hotset-pin BINARY, exec-reconcile escalation); alerts = morning disk/log WARNs, cleared by 08:30 retention.
+### Recommendation: none new — collect T's equity-floor decision and the two 12-31 binaries; no param change warranted this run.

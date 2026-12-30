@@ -1,5 +1,5 @@
-# Shadow disposition report — 2026-12-30T08:15:00.138565+00:00
-registry: 242 entries (open=15)
+# Shadow disposition report — 2026-12-30T16:44:28.017970+00:00
+registry: 243 entries (open=16)
 
 - DONE flip-contrarian-pc: FLIP (2026-10-27)
 - DONE trial-coupled-cutsloser-sl: REVERT-UPHELD — trial cost -$0.92 vs old params; closed 8 days early (2026-10-31)
@@ -123,7 +123,6 @@ registry: 242 entries (open=15)
 - DONE long-rsi-floor30-shadow: ADJUDICATED 2026-11-30 (audit #321): NO ENFORCE — keep LONG_RSI_FLOOR=20. Registered token-day dedup join (method per evidence_note_320): 1,779 raw [LONG-FLOOR30-SHADOW] lines across pipeline.log current+2 archives + signal-compactor current+2 archives + trade-watchdog (11-16..11-29) -> 89 distinct token-days. Join to PG LONG trades on those token-days: n=53, WR 54.7%, gross -0.26, fees 0.79, NET-OF-FEE -1.05. Bar = enforce iff net-of-fee negative AND WR<45% AND n>=20 AND <=5 winners/day blocked: net NEGATIVE pass, n=53 pass, winners/day 2.07 pass, **WR 54.7% >= 45% FAIL** -> iff not satisfied -> default keep floor 20. Cross-check (different field, labeled): entry_rsi_14 in [20,30) LONG 11-16..29 = 9T 55.6% -0.33 -> also fails WR<45% bar (n=9<20 anyway). 62/89 token-days had 0 joined trades (detections mostly never executed — other filters already catch them). Revert rule not reached (no enforce). Session cit: [risk-budget decision 2026-10-21] LONG_RSI_FLOOR was 30 pre-Sep-29; CEO lowered 30->20 2026-09-29 on 'RSI<25 LONG 5T 80%WR BEST' oversold-bounce evidence. Owner CEO; flag LONG_RSI_FLOOR_SHADOW30 can stay True for continued logging or be turned off — default keep logging. (?)
 - DONE hl-copy-plus-shadow: ADJUDICATED 2026-11-30 (audit #321): NO DISABLE — HL_COPY_SIGNAL_PLUS_ENABLED stays True. Governing window = post-shadow-start would-skip cohort (the counterfactual the shadow exists to measure): 6 LONG trades since 11-16, net 0.00 (n=6 < n>=10 bar; net not negative) -> threshold NOT met -> default keep enabled. Stated alternative window per evidence_note_320: 30d 18T LONG -0.33 WR 22.2% (net-of-fee ~-0.55) = bar met on 30d, but that cohort is pre-shadow history that motivated the shadow, not the fresh counterfactual — using it would render the shadow pointless. KEY FACT: 0 LONG trades since the 11-20 bypass removal (last close 11-17 WLD; 7d = 0 trades) -> 'if still bleeding 7d -> flip' trigger NOT met. Revert cell check: no regime >=55% WR n>=8 (since-11-16: EXTREME 4T 50% +0.03 / HIGH 2T 0% -0.30) — no revert protection needed either way. Rate axis (orthogonal, monitor): hl_copy over-fire 3.73x baseline per #271 freq_deviation — rate, not direction. Log path corrected #320: evidence in logs/hl-copy.log (429 lines), NOT pipeline.log. Owner CEO; re-open only if LONG bleeding resumes. (?)
 - OPEN hotset-pin-approved-shadow: deadline=2026-12-31T00:00:00Z | (no parseable source)
-  -> DECISION DUE within 24h for hotset-pin-approved-shadow
 - DONE amplify-pumpchain-normal-short-early: NO CHANGE / CLOSED why-not 2026-12-01T13:05:00Z (brain_auditor #327): cell pump-chain- NORMAL SHORT = 0 trades in 7d/14d/30d (was 5T/30d at 11-18 creation — aged out or never refired). Bar (i) n>=10 FAIL (n=0). Cell is dormant, not bleeding. Default NO CHANGE; weekly 30d screen re-emits if it fires again. Not in WINNER_CELLS_VALIDATED. (?)
 - DONE kill-line-shadow-enforce: ? (?)
 - DONE amplify-rider-fade-threshold-walk: ? (?)
@@ -212,7 +211,6 @@ registry: 242 entries (open=15)
   -> deadline passed (packet already issued) for amplify-rider-extreme-clonehunt-preread-378
 - DONE rider-high-vol-shadow: CLOSED NO-SHIP at the pre-registered 7d review (early read, run #401). Bars FAIL on fresh data: (i) n=43 PASS; (ii) same-sign FAIL — 7d rider|HIGH 19T +$0.23 WR 73.7% vs other-regimes 10T -$0.29 WR 40.0% (sign flipped); (iii) materiality FAIL — 30d -0.35 vs the $1.00/30d bar (was -1.21 at registration); (iv) winner-kill FAIL — 26/74 = 35.1% of rider 30d winners are HIGH (was 21.1%, bar 20%); (v) multiple-comparison FAIL-unadjusted unchanged. Weekly: -0.15/-0.16/-0.13/-0.43/+0.37 (12-14 week POSITIVE). Default NO CHANGE stands; NO CEO enforce ask. RIDER_HIGH_VOL_SHADOW stays True (log-only, keeps the counterfactual series alive). Count limb: 1,659 [RIDER-HIGH-SHADOW] lines / 63 unique tokens over 12-13..12-19. (2026-12-19T00:59:00Z)
 - OPEN exec-reconcile-orphan-closes: deadline=2026-12-31T00:00:00Z | (no parseable source)
-  -> DECISION DUE within 24h for exec-reconcile-orphan-closes
 - DONE amplify-why-not-2026-12-14: ? (?)
 - DONE postkill-kill-batch-2026-12-14: SHIPPED (2026-12-14)
 - DONE kill-vacuum-kpi: 3RD READ 12-28 #444 (kill-3 = pump-chain family kills 2026-12-21T01:43:44Z, window closed 12-28T01:43:44Z): ex-pump-chain 7d book 99T -$1.25. Refill with value <= -0.50 CONFIRMED: bb-squeeze+ 12T -$0.5000 (atr-trend+ 22T -$0.45 just under). COUNT = 3 of 3 consecutive (kill-1 pump-chain+ 12-08, kill-2 warrior+r2v2 12-14, kill-3 pc-family 12-21). -> ESCALATED TO CEO per pre-registration: signal-level kills are the WRONG LEVER - bleed re-routes; root cause is upstream (arm-rate/chop stall stack: 14d arm KPI 60.0% vs 70.4% BE, unarmed 74T -$7.10 of -$7.29 total). KPI closes as ESCALATED; no further kill-KPI reads unless CEO reopens. (?)
@@ -255,3 +253,4 @@ registry: 242 entries (open=15)
 - OPEN amplify-atrtrend-long-blocked-clonehunt: deadline=2027-01-04T00:00:00Z | (no parseable source)
 - OPEN atrtrend-plus-tat-candle-walk: deadline=2027-01-04T00:00:00Z | (no parseable source)
 - OPEN amplify-continuation-high-long-clonehunt: deadline=2027-01-08T00:00:00Z | (no parseable source)
+- OPEN amplify-jup-normal-long-blocked-clonehunt: deadline=2027-01-11T00:00:00Z | (no parseable source)

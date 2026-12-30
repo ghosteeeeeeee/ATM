@@ -1,9 +1,9 @@
 {
-  "timestamp": "2026-12-30 06:56:33",
+  "timestamp": "2026-12-30 14:56:35",
   "total_checks": 20,
-  "passed": 13,
+  "passed": 12,
   "critical_count": 7,
-  "warning_count": 0,
+  "warning_count": 1,
   "criticals": [
     {
       "name": "sqlite_leaks",
@@ -31,13 +31,13 @@
     },
     {
       "name": "connection_leaks",
-      "msg": "59 files with sqlite3.connect but no finally block: ceo_dashboard_api.py, study_winning_combos.py, session_brain.py, apply_fixes.py, pump_flow_engine.py",
+      "msg": "60 files with sqlite3.connect but no finally block: ceo_dashboard_api.py, study_winning_combos.py, session_brain.py, apply_fixes.py, pump_flow_engine.py",
       "file": "",
       "fix": "Use 'with _db_cursor(path) as (conn, cur):' from signal_schema or add try/finally"
     },
     {
       "name": "non_atomic_json",
-      "msg": "111 files write JSON without atomic pattern: continuum_api.py, cascade_flip.py, ladder_api.py, hl_wallet_discovery.py, ceo_dashboard_api.py",
+      "msg": "112 files write JSON without atomic pattern: continuum_api.py, cascade_flip.py, ladder_api.py, hl_wallet_discovery.py, ceo_dashboard_api.py",
       "file": "",
       "fix": "Use 'from hermes_file_lock import atomic_write_json' instead of open/json.dump"
     },
@@ -48,5 +48,12 @@
       "fix": "Use 'from _secrets import BRAIN_DB_DICT' instead of inline passwords"
     }
   ],
-  "warnings": []
+  "warnings": [
+    {
+      "name": "trade_frequency",
+      "msg": "2 trades in 6h (0.3/hr)",
+      "file": "",
+      "fix": "Enable more signals or reduce filters if rate < 0.5/hr"
+    }
+  ]
 }

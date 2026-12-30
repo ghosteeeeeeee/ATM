@@ -4296,3 +4296,5 @@ BY: auto_1hr
 - [2026-12-30T14:46:59+00:00] goal-metrics: ⚠️ [TIER-H] net 72h (fees in): -1.28 over 32T (target >=0 = sustained) — FAIL x140 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
 - [2026-12-30T14:46:59+00:00] goal-metrics: ⚠️ [TIER-H] fleet payoff 14d: 0.46 (aw +0.047 / al -0.103) over 186T (target >=1.2; baseline ~1.05) — FAIL x241 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
 - [2026-12-30T14:46:59+00:00] goal-metrics: 🔴 [CRITICAL] equity $4.30 < $10 floor — RECOMMEND kill-switch review to T (report-only: no switch, no flag, no trade path touched)
+## TEAM UPDATES
+- [2026-12-30 16:52] auto_1hr: NO CONFIG CHANGE — 0T last hour, 1 open (BTC continuum-osc- SHORT +0.39%) | 24h 12T 33.3% NET -$0.46 (payoff 0.46) TIER-H FAIL x8 | no storm (-0.68%/-0.52%) | chop cleared 167th hr (unarmed 50%<70%) | atr_sl_hit 33.3%<40% | boost/revert none | ARM-BOOST-SHADOW collect only | PG-NETTED silent | size-reduce 0.25x
