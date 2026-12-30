@@ -1,9 +1,9 @@
 # Signal Performance Report
-**Generated:** 2026-12-30 00:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-30 06:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,500 | **WR:** 51.9% | **PnL:** -161.73%
-- **Date range:** 2026-07-29 → 2026-12-29
+- **Total trades (all time):** 4,505 | **WR:** 51.9% | **PnL:** -161.97%
+- **Date range:** 2026-07-29 → 2026-12-30
 
 ---
 
@@ -23,7 +23,8 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| continuation+ | LONG | 2 | 50.0% | -0.49 | ENABLED | Needs more data |
+| jup_yolo_mirrored | SHORT | 2 | 50.0% | -0.48 | ❓ | Needs more data |
+| atr-trend- | SHORT | 2 | 50.0% | -0.38 | ❓ | Needs more data |
 
 ---
 
@@ -41,7 +42,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] continuation+ LONG** — WR=50.0%, PnL=-0.49% over 2 trades. Monitor next cycle.
+1. **[WATCH] jup_yolo_mirrored SHORT** — WR=50.0%, PnL=-0.48% over 2 trades. Monitor next cycle.
+2. **[WATCH] atr-trend- SHORT** — WR=50.0%, PnL=-0.38% over 2 trades. Monitor next cycle.
 
 ---
 

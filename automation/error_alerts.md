@@ -10189,3 +10189,10 @@
 
 ## Error Alerts — 2026-12-30 05:50 UTC
 - **[WARN]** (gate_shadow_health): 24h capture ratio=0.90 (db=1151, log-dedup=1281); capture ratio 0.90 < 0.9 (db=1151 vs log-dedup=1281 over 24h)
+
+## Error Alerts — 2026-12-30 06:23 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-30 06:49 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says TOK+LEAN_BULL+TOK, allowing despite TOK filter`
+- **REPEATED** (6x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+LEAN_BULL+TOK, allowing despite TOK filter`
