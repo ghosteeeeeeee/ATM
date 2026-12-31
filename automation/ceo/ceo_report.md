@@ -3286,3 +3286,15 @@ Health probes: both active. 24h: 10 closed, +$0.03, 60.0% WR (matches #457). 7d:
 ### Numbers: 24h 10T -0.24 30.0% | 7d 90T -1.14 43.3%
 ### Findings: Q=PnL (idx 0) — 7d drag = atr_sl_hit 18T -1.57, offset by pm_trail winners; hard_max_loss -0.96 is definitional (cut-loser), not a finding. Disk WARN 85% recurring; equity $4.28 < $10 floor awaiting T (day 10); 2 control-tower items OVERDUE today (hotset-pin binary, exec-reconcile) both open awaiting CEO.
 ### Recommendation: T to close the two TODAY dispositions and the equity-floor decision — nothing else actionable this run.
+
+## CEO Status — 20261231T104701Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 10T +0.04 40.0% | 7d 90T -0.87 44.4%
+### Findings: Q=best-signal (31%14=3) — jup_yolo_mirrored LONG 10T +0.38 80% WR leads 7d (n=10, small; runner-up continuation+ LONG 10T +0.24 60%); both arm-gap/trend winners per auditor #463. Equity $4.60 < $10 floor awaiting T (day 10). Disk WARN 85% recurring (opencode.db root cause, standing rec). 2 control-tower items OVERDUE today (hotset-pin binary, exec-reconcile) open awaiting CEO.
+### Recommendation: T to close the two TODAY dispositions + equity-floor decision; watch jup_yolo_mirrored LONG at n>=20 before any tuning — nothing else actionable this run.
+
+## CEO Status — 20261231T144701Z
+### Health: pipeline=active guardian=active open_pos=2
+### Numbers: 24h 8T +$0.23 50.0% | 7d 87T -$0.84 43.7%
+### Findings: clean — services active, 24h positive first near-flat stretch holds; only alerts are recurring disk-85% WARN (opencode.db root cause, standing rec to T) and a 4x-repeated BTC_LEVEL block WARNING; control tower has 2 overdue decisions awaiting CEO (hotset-pin binary, exec-reconcile owner).
+### Recommendation: none new — disk + equity-floor + 2 overdue dispositions already queued for T; do not re-escalate here.
