@@ -10280,3 +10280,22 @@
 
 ## Error Alerts — 2026-12-31 14:24 UTC
 - **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-31 15:00 UTC
+- **[WARN]** (freq_deviation_shadow): `btc-pump-rider+`: FREQ DEVIATION UNDER source=btc-pump-rider+ baseline=0.122/h current=0.042/h ratio=0.34 n_base=41 n_cur=1
+
+## Error Alerts — 2026-12-31 15:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-31 15:49 UTC
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ⚠️ TOK TOK: TOK TOK — signal TOK rolled back (prevents retry loop)`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   🏷️ signal N marked TOK (executed=N, no trade opened) — analytics-safe terminal state`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): TOK TOK — TOK hard floor: N.N < N`
+- **REPEATED** (4x): `Dec N N:N:N python3[TOK]: TS   TS   → TOK: TOK hard floor: N.N < N`
+
+## Error Alerts — 2026-12-31 16:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 0 old logs, freed 0.0MB; journal vacuum -> 300M (freed 84.2M) (disk 85%)
+
+## Error Alerts — 2026-12-31 17:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
