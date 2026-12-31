@@ -1,15 +1,17 @@
 # Signal Performance Report
-**Generated:** 2026-12-30 18:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2026-12-31 00:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,511 | **WR:** 51.9% | **PnL:** -166.73%
+- **Total trades (all time):** 4,514 | **WR:** 51.9% | **PnL:** -165.96%
 - **Date range:** 2026-07-29 → 2026-12-30
 
 ---
 
 ## WINNERS (WR > 55%, PnL > 0)
 
-None found.
+| Signal | Dir | 6h T | 6h WR | 6h PnL | 24h T | 24h WR | 24h PnL | Status |
+|--------|-----|------|-------|--------|-------|--------|---------|--------|
+| btc-pump-rider+ | LONG | — | —% | — | 5 | 80.0% | +0.63 | ❓ |
 
 ---
 
@@ -23,7 +25,7 @@ None found.
 
 | Signal | Dir | 24h T | 24h WR | 24h PnL | Status | Note |
 |--------|-----|-------|--------|---------|--------|------|
-| jup_yolo_mirrored | SHORT | 3 | 33.3% | -1.75 | ❓ | Needs more data |
+| continuation+ | LONG | 2 | 50.0% | +0.16 | ENABLED | Needs more data |
 
 ---
 
@@ -41,7 +43,8 @@ None found. Top performers are already enabled.
 
 ## RECOMMENDATIONS
 
-1. **[WATCH] jup_yolo_mirrored SHORT** — WR=33.3%, PnL=-1.75% over 3 trades. Monitor next cycle.
+1. **[WATCH] continuation+ LONG** — WR=50.0%, PnL=+0.16% over 2 trades. Monitor next cycle.
+2. **[KEEP] 1 winning combos** — btc-pump-rider+. LONG side dominant.
 
 ---
 

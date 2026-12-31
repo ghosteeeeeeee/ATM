@@ -16219,5 +16219,32 @@
     "category": "measurement",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-31T00:44:18Z",
+    "idea": "WIN-CAPTURE STARVATION REFUTED — #460's '0 lines ever' was a bare-grep false alarm; join re-run 00:41Z = 1554 lines / 30 distinct trades, bars still FAIL (n30<40, capture 0.57<0.70), EXTEND to 01-01 stands; also flag archive attrition (oldest gz rotated out, distinct 32->30) so the 01-01 read MUST use win_capture_join.py, never bare grep",
+    "rationale": "win_capture_join.py docstring literally warns 'a bare current-file grep reads ZERO lines right after rotation and has produced the collector is dead false alarm before' — #460 repeated it; archives exist at logs/archive/ (4 pipeline gz intact)",
+    "expected_impact": "Prevents a false kill/ redesign of a healthy CEO shadow collector; preserves 01-01 read validity",
+    "category": "observability",
+    "status": "shipped-diagnosis",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-31T00:44:18Z",
+    "idea": "TP-BELOW-ARM STRUCTURAL-CAP CENSUS — measured and KILLED at the data: 14d LONGs with TP<0.40% arm threshold = 1/150 (and that one won +0.15, mfe 3.65); SHORT 0/37. BTC #17640 (open, TP +0.15% < arm, flagged by watchdog) is a one-off ai-trader-auto structure quirk, NOT a bug class — no systemic TP>=arm guard needed",
+    "rationale": "Watchdog deep-analysis flagged BTC #17640 TP-below-arm as capped-win structure; captain verified whether it's systematic before recommending a guard",
+    "expected_impact": "Kills a would-be config change (TP>=arm validation at open) — zero code shipped, one T-flag remains for the live BTC trade",
+    "category": "entry sniper",
+    "status": "rejected-at-data",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-31T00:44:18Z",
+    "idea": "EXEC-RECONCILE ESCALATION EVIDENCE PACK — orphan rate declining (30d=6, 7d=1, last 12-25 = 5-6d clean) but root fix still unshipped; 2nd escalation served with honest trend so CEO can weigh urgency vs ship-risk on the money path",
+    "rationale": "Deadline hit 00:00Z; escalating with declining-frequency evidence avoids both blind extension and panicked un-audited money-path ship",
+    "expected_impact": "CEO gets a binary with real rate data; fix still gated on owner+bug_hunter per disposition terms",
+    "category": "systems",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

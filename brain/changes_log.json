@@ -7345,5 +7345,38 @@
     "after": "notes include 0-line starvation + diagnosis-before-01-01",
     "rationale": "collector for CEO win-side lever has never fired; 01-01 read would be empty",
     "impact": "diagnosis queued before deadline"
+  },
+  {
+    "timestamp": "2026-12-31T00:44:18Z",
+    "agent": "brain_auditor",
+    "change": "Audit #461 creative: WIN-CAPTURE STARVATION REFUTED — #460's '0 lines ever' was a bare-grep false alarm; join re-run 00:41Z = 1554 lines / 30 distinct trades, ba",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "win_capture_join.py docstring literally warns 'a bare current-file grep reads ZERO lines right after rotation and has produced the collector is dead false alarm before' — #460 repeated it; archives ex",
+    "impact": "Prevents a false kill/ redesign of a healthy CEO shadow collector; preserves 01-01 read validity"
+  },
+  {
+    "timestamp": "2026-12-31T00:44:18Z",
+    "agent": "brain_auditor",
+    "change": "Audit #461 creative: TP-BELOW-ARM STRUCTURAL-CAP CENSUS — measured and KILLED at the data: 14d LONGs with TP<0.40% arm threshold = 1/150 (and that one won +0.15,",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "Watchdog deep-analysis flagged BTC #17640 TP-below-arm as capped-win structure; captain verified whether it's systematic before recommending a guard",
+    "impact": "Kills a would-be config change (TP>=arm validation at open) — zero code shipped, one T-flag remains for the live BTC trade"
+  },
+  {
+    "timestamp": "2026-12-31T00:44:18Z",
+    "agent": "brain_auditor",
+    "change": "Audit #461 creative: EXEC-RECONCILE ESCALATION EVIDENCE PACK — orphan rate declining (30d=6, 7d=1, last 12-25 = 5-6d clean) but root fix still unshipped; 2nd esc",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "Deadline hit 00:00Z; escalating with declining-frequency evidence avoids both blind extension and panicked un-audited money-path ship",
+    "impact": "CEO gets a binary with real rate data; fix still gated on owner+bug_hunter per disposition terms"
   }
 ]

@@ -1,6 +1,6 @@
-# Signal Rotation — 2026-12-30 19:02 UTC
+# Signal Rotation — 2026-12-30 23:02 UTC
 
-## Market Regime: SHORT_BIAS
+## Market Regime: LONG_BIAS
 
 ## Signals Ranked by Regime-Adjusted Score
 
