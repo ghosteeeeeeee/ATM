@@ -16273,5 +16273,32 @@
     "category": "diagnostic",
     "status": "monitor",
     "risk": "n/a"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "Audit #463 creative: btc_score>=99 LONG stall hypothesis tested NO-SHIP — 14d 24T -0.68 37.5% reach 45.8% vs 30d 52T +0.67 57.7% SIGN FLIP = unstable; would block 9/24 band winners",
+    "rationale": "2/5 24h losers entered during BTC pump (btc_score>99): ICP rider mfe -0.03, DOGE grind mfe 0.04",
+    "expected_impact": "n/a — killed at data",
+    "category": "entry filter test",
+    "status": "no-ship-logged",
+    "risk": "n/a"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "Audit #463 creative: LONG RSI>70 band fresh corroboration for pending #434 package — 14d 5T -0.27 20% WR sole winner +0.02 (SOL jup RSI 75.0), 7d 3T -0.25 0%; DOGE grind fresh loser at 73.5",
+    "rationale": "Supports already-queued LONG_RSI_CEILING 75->70 — no re-propose, evidence append only",
+    "expected_impact": "arms CEO #434 decision with fresh band data",
+    "category": "evidence pack",
+    "status": "evidence-logged",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "Audit #463 creative: is_stale entry filter hypothesis tested and CLOSED — 14d stale true 71T 49.3% -1.68 vs false 97T 44.3% -1.53 = stale NOT worse",
+    "rationale": "2/5 24h losers had is_stale=true but population shows higher WR for stale",
+    "expected_impact": "n/a — negative result logged so no run re-derives",
+    "category": "entry filter test",
+    "status": "no-ship-logged",
+    "risk": "n/a"
   }
 ]
