@@ -1742,3 +1742,33 @@ health: disk WARN 18:23 (85%) + logs WARN same run (journal vacuum −172M) — 
 3. opencode.db compaction — RECOMMEND to T (15G freelist=0, root cause of 1-4d prune cadence)
 4. 12-26 ×5 + 12-27 ×3 queues — brain_auditor-owned
 5. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+
+---
+
+## Session 2026-12-31 08:12 UTC — daily_orchestrator
+
+**Scope:** standard 12h sweep + retention re-run #8 (deferral criteria from 12-30 now met).
+
+### Plan evaluations
+| Item | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| price_history retention re-run #8 | L1 (ops) | MED (disk) | ✅ EXECUTED | Gate ≥85% met (df=85% 08:12) AND ≥24h since #7 (24h2m) — both deferral criteria satisfied. 162,720 rows deleted, VACUUM signals −13.9MB / coin_tracker −60MB. Disk stays 85% (rounding) = opencode.db confirmed sole material driver. Record #8 in plan file. |
+| /tmp stale .so cleanup | L1 (ops) | LOW now | ✅ CHECKED, no-op | 0 files >1d (all regen <1d since 12-30 20:15 run). /tmp 1021M fresh. |
+| new plan files since 12-23 | — | — | ⏳ none | Only price_history plan touched (by #7 record + this #8). Nothing new to evaluate. |
+| 12-31 dispositions (hotset-pin BINARY · exec-reconcile 2nd esc · gapfloor-soak) | CEO/brain | HIGH | ✅ SERVED | brain_auditor #461 served hotset-pin FINAL BINARY + exec-reconcile 2nd esc at 00:47Z (both `status=open` awaiting CEO); gapfloor EXTEND to 01-01 verified in file by #461. Not orchestrator scope — no action needed. |
+| favorites_updater DOT demote (constants) | L1 (auto) | LOW | ✅ VERIFIED, committed deliberately | `hermes-favorites-updater.service` 06:00 UTC: FAVORITES_LONG 2→1 (DEMOTE DOT, inactive 7d, no trades). Designed automation behavior, not a manual value change. Committed with changes_log entry per daily-commit guard. |
+
+### Implemented this session
+1. **price_history retention re-run #8** — export 162,720 rows (keep ≥2027-01-07) → batched delete 162,720 (5,066,431 → 4,903,825) → 7 timers stopped, drained 75s, 0 fuser handles, VACUUM signals −13.9MB / coin_tracker −60MB → timers restored, set diff IDENTICAL (80). All verification PASS (see Record #8).
+2. **Constants change logged + committed:** favorites_updater DOT demote → brain/changes_log.json entry, deliberate commit (daily-commit guard honored).
+
+### Sweep (all PASS)
+health: disk WARN hourly (85%) — retention #8 executed this run, residual = opencode.db standing rec · auditor-verify OK ×8 hourly (0 constants violations; pre-commit INFO expected) · pipeline 0 Tracebacks 24h, 0 db-locked, Portfolio 08:19 clean (0 open | 10 closed | +0.04) · quick_check ok both DBs, freelist 0 · timers 80 active, pre/post set IDENTICAL · signal_report 0 inversions · blacklist COMPLETE 77/0 KEEP · dispositions 12-31 served by #461 (awaiting CEO) · equity $4.60 < $10 = AWAITING T (day 10, report-only) · breaker FIRED = SHADOW-ONLY rec to T (standing).
+
+### Success rate: 1/1 (retention #8 executed correctly, 0 failed) · Cumulative: 27/27 since Oct 22
+### Next candidates (priority order)
+1. **CEO dispositions awaiting response** (hotset-pin BINARY · exec-reconcile owner · equity-floor day 10 · breaker SHADOW-ONLY) — blocked on T
+2. Retention re-run #9 — gate df≥85% (reclaim now marginal; root = opencode.db RECOMMEND to T)
+3. 01-01 reads: win-side-capture-shadow · capture-leaderboard-giveback · gapfloor-soak re-read
+4. 12-26 ×5 + 12-27 ×3 queues — brain_auditor-owned
+5. Pong items 1–6 / dead systemd units — BLOCKED on CEO

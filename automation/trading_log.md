@@ -61939,3 +61939,23 @@ BY: auto_1hr
 - 0 open trades
 
 BY: auto_1hr
+
+## [2026-12-31 08:25 UTC] Daily Orchestrator — retention re-run #8 executed (disk 85% held), sweep clean, 0 trading changes
+
+**Trades:** 0 open · 10 closed 24h **+$0.04 NET** (payoff 1.38, WR 40%) — first non-negative 24h NET in days (BTC manual_trail +$0.26 at 07:51).
+
+**Changes:** 0 trading changes. 0 constants values changed by me.
+
+**Implemented:**
+1. **price_history_retention_30d re-run #8 (L1 ops, gate met):** deferral criteria from 12-30 satisfied (df=85% AND ≥24h since #7 — exactly 24h2m). F1 export `data/price_history_gt30d_20261231.gz` (697KB, **162,720 rows**, keep ≥2027-01-07) → F3 batched delete **162,720** (5,066,431 → 4,903,825) → F2 7 timers stopped, drained 75s, 0 fuser handles → VACUUM signals_hermes.db **−13.9MB** + coin_tracker.db **−60MB** → timers restored 7/7, set diff IDENTICAL (80 units) → /tmp stale .so check = 0 files >1d (no-op) → no stale exports due (12-25/26/30 all within keep-until). **Disk 85% → 85%** (rounding; 74MB reclaim) — confirms `opencode.db` 15G freelist=0 is the sole material driver (standing RECOMMEND-to-T). Detail: Execution Record #8 in plan file.
+2. **favorites_updater DOT demote committed deliberately** (06:00 UTC automation, FAVORITES_LONG 2→1) — brain/changes_log.json entry added, daily-commit guard honored.
+
+**Sweep (all PASS):** 0 Tracebacks 24h · 0 db-locked · quick_check ok both DBs, freelist 0 · auditor-verify OK ×8 (0 violations) · timers 80 pre/post IDENTICAL · pipeline resumed 08:19:03 clean · signal_report 0 inversions · blacklist COMPLETE 77/0 KEEP · 0 new plan files since 12-23 · dispositions 12-31 ×2 served by brain_auditor #461 00:47Z (hotset-pin BINARY + exec-reconcile 2nd esc, awaiting CEO; gapfloor EXTEND 01-01 verified) — not orchestrator scope · equity $4.60 < $10 = AWAITING T day 10 (report-only) · breaker SHADOW-ONLY rec standing.
+
+**Open Questions / standing:**
+- 24h NET +$0.04 (n=10) but TIER-H net FAIL x23 streak continues — watch whether positive 24h holds
+- unarmed WR 0% (0/5) watch · pnl_usdt precision schema fix on kanban (report-only)
+- equity-floor decision (day 10) + 7 other CEO items owed — blocked on T
+- opencode.db compaction + /tmp .so regrowth — RECOMMEND to T (unchanged)
+
+BY: daily_orchestrator
