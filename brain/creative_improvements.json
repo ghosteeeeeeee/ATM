@@ -16300,5 +16300,41 @@
     "category": "entry filter test",
     "status": "no-ship-logged",
     "risk": "n/a"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "Audit #464 creative: atr-trend+ LONG trail-arm-timeout measured NO-SHIP — 30d candle walk @90m net +$0.01, fk 38% (5/13 fired were actual late-armers). Top-2 unarmed-bleed families (atr-trend+, rider) NOT fixable by timeouts.",
+    "rationale": "14d unarmed atr-trend+ 13T -$1.21 hold 124m looked timeout-eligible; walk disproves",
+    "expected_impact": "n/a negative result",
+    "category": "exit test",
+    "status": "no-ship-logged",
+    "risk": "n/a"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "Audit #464 creative: jup TAT@90m ENFORCE candle OOS NO-SHIP — n=21 fires net +$0.30 fk 52% (variant-C n=14 +$0.20 fk 43%). Shadow STAYS shadow; steer-001 jup payoff trap not solvable by timeout.",
+    "rationale": "late-armers win small after 90m; fk bar 20% unreachable at this timeout",
+    "expected_impact": "n/a negative result",
+    "category": "exit test",
+    "status": "no-ship-logged",
+    "risk": "n/a"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "Audit #464 creative: bb_position>0.80 LONG ceiling — real historical bleed (30d n=103 -$2.47 WR 39.8% p~0.001) but 70/103 from already-killed signals; live subset ~zero. NOT shipped; attach bb_position<0.80 as RE-ADD precondition for bb-squeeze+/pump-chain+ in WINNER_CELLS_VALIDATED.",
+    "rationale": "kills already removed the bleed; ceiling guards future re-adds",
+    "expected_impact": "prevents re-import of -$2.47/30d class on re-add",
+    "category": "re-add guard",
+    "status": "suggested",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "Audit #464 creative: rider EXTREME LONG validated cell DECAY WATCH — weekly +0.83/+0.05/+0.01/-0.11/-0.07, n/wk 23->3, 2 consecutive negative weeks. Re-read next formal AMPLIFY; drop from WINNER_CELLS_VALIDATED per #312 bar if 30d <=0.",
+    "rationale": "validated cells rot; #312 drop precedent",
+    "expected_impact": "keeps validated list honest",
+    "category": "cell hygiene",
+    "status": "monitor",
+    "risk": "low"
   }
 ]
