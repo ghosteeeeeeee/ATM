@@ -7378,5 +7378,38 @@
     "after": "",
     "rationale": "Deadline hit 00:00Z; escalating with declining-frequency evidence avoids both blind extension and panicked un-audited money-path ship",
     "impact": "CEO gets a binary with real rate data; fix still gated on owner+bug_hunter per disposition terms"
+  },
+  {
+    "timestamp": "2026-12-31T04:37:49Z",
+    "agent": "brain_auditor",
+    "change": "Audit #462 creative: signal-scoped RSI<35 test for atr-trend+ LONG (CAKE knife pattern) NO-SHIP — 14d band 13T 46.2% -0.30 vs >=35 20T 50% +0.07, would kill 6/16 (37.5%) of 14d winners, n=13<20 bar; logged at data so no re-derivation",
+    "type": "creative",
+    "file": "brain/audit_recommendations.json",
+    "before": "n/a",
+    "after": "no-ship logged",
+    "rationale": "confirm #459 global kill holds at signal scope for exact CAKE pattern",
+    "impact": "none live; prevents future re-derivation"
+  },
+  {
+    "timestamp": "2026-12-31T04:37:49Z",
+    "agent": "brain_auditor",
+    "change": "Audit #462 creative: armed-giveback census 16/105 (15.2%) armed 14d trades exit ~0, max MFE given back 1.40 — evidence pack for 01-01 win-capture reads",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "n/a",
+    "after": "evidence logged",
+    "rationale": "quantify giveback cohort feeding scheduled reads; no new mechanism (MFE-CUT killed #259)",
+    "impact": "none live; sharpens 01-01 reads"
+  },
+  {
+    "timestamp": "2026-12-31T04:37:49Z",
+    "agent": "brain_auditor",
+    "change": "Audit #462 creative: payoff-trap steers confirmed 100% arm-gap fresh — jup armed 17T +0.96 100% vs stalled 17T -1.65 17.6%; rider armed 27T +0.92 81.5% vs stalled 14T -1.31 0%",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "n/a",
+    "after": "monitor HOLD",
+    "rationale": "steer-001/002 disposition evidence",
+    "impact": "none live; HOLD no kill confirmed"
   }
 ]

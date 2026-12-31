@@ -16246,5 +16246,32 @@
     "category": "systems",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-31T04:37:49Z",
+    "idea": "Signal-scoped RSI<35 test for atr-trend+ LONG — NO-SHIP logged at data",
+    "rationale": "CAKE lost 2x at RSI 30/33; scoped the #459-killed filter to the exact signal",
+    "expected_impact": "n/a — kills 37.5% of winners, n=13<20",
+    "category": "entry sniper",
+    "status": "no-ship-logged",
+    "risk": "n/a"
+  },
+  {
+    "date": "2026-12-31T04:37:49Z",
+    "idea": "Armed-giveback census: 16/105 (15.2%) armed 14d trades exit ~0, max MFE 1.40 given back",
+    "rationale": "evidence for 01-01 win-side-capture + capture-leaderboard-giveback reads",
+    "expected_impact": "sharpens scheduled reads",
+    "category": "exit",
+    "status": "evidence-logged",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-31T04:37:49Z",
+    "idea": "Payoff-trap steers = 100% arm-gap (fresh splits), HOLD confirmed",
+    "rationale": "jup/rider armed-vs-stalled splits verify steer-001/002 are arm-gap not exit ownership",
+    "expected_impact": "none — diagnostic",
+    "category": "diagnostic",
+    "status": "monitor",
+    "risk": "n/a"
   }
 ]
