@@ -61867,3 +61867,42 @@ BY: auto_1hr
 - 1 open: BTC ai-trader-auto LONG +2.67%
 
 BY: auto_1hr
+
+## FAVORITES Update — 2026-12-31 06:00 UTC
+- Regime: SHORT_BIAS
+- DEMOTE DOT (inactive 7d, no trades)
+
+Final set: ['ADA']
+
+## [2026-12-31 06:55] Hourly Analysis
+
+**Trades:** 0 closed last hour
+**PnL NET:** hour $0.00 · 24h NET -$0.32 (gross -$0.24, fees $0.08, payoff 0.77, WR 30.0%, n=10) · 7d NET -$1.89 (n=90, WR 43.3%) · 14d NET -$4.52 (n=183, WR 45.4%) — size-reduce **0.25x** (file truth)
+
+**Changes:** none — no trigger met
+
+**No Change Needed:**
+- no storm (window-min -0.16% / at-run -0.16%) — gate needs <=-1.5 or |at-run|>=1.5
+- atr_sl_hit 3/10 = 30.0% < 40% — tpsl_utils.py fix deployed; profit-monster-trail 4T net +0.11 sole winner class
+- chop flag CLEARED 181st hr: unarmed 5/10 = 50.0% < 70% (unarmed WR 0% net -0.42 vs armed 5T 60.0% net +0.10) report-only no new gate
+- entry quality 2/3 winners MAE<0.5% (PURR-rider 0.25, PURR-cont 0.26; PURR-cont 0.89 outlier)
+- inversion 0; freq 0 close/hr; guardian_orphan 0; 0%-WR n>=3 EMPTY (1h+24h)
+- boost NO CANDIDATE — max n=3 (continuation+ 66.7% net +0.09) fails n>=5
+- NO REVERT — atr-trend+ post (open>=12-20 08:55) 26T 38.5% net -0.88 both limbs fail BUT control other-LONG same window 84T 47.6% net -2.02 also fell = tape; rider post-revert (open>=12-27 13:50) 11T/11tok 54.5% net -0.12 fails re-boost bar n>=20
+- live weights verified (combo via _get_source_weight): rider 1.07, atr-trend+ 1.4, continuation+ 1.3 (auto-tuner moved 1.23→1.3, report-only)
+- [ARM-BOOST-SHADOW] continuation+ 19/78.9%/+0.55, atr-trend- 18/66.7%/+0.70, btc-pump-rider+ 105/67.6%/+3.75, bb-squeeze+ 34/70.6%/+0.85 (collect only)
+- PG-NETTED 0 lines → no new signatures, silent
+- regime 48h NOT NEUTRAL (NORMAL -0.33 / HIGH -0.13 / EXTREME -0.05) — no size action (already 0.25x)
+- 7d direction mix (report-only): LONG 74 : SHORT 16 = 4.6:1 — LONG net -0.97, SHORT net -0.91
+- hour-nets 12h: 21 -0.01, 22 +0.02, 23 +0.03, 00 +0.08 — no 3-consecutive
+- pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14; bb-squeeze+ steer-004 kill eval owns
+- No constants change → no signal_versions entry
+
+**Open Questions:**
+- 24h NET -$0.32, WR 30.0%, payoff 0.77 (n=10) — TIER-H net 24h FAIL x22 of NEW streak (verifier x27; prior halted at x27)
+- unarmed WR still 0% (0/5) — share 50.0% under 70%, watch
+- pnl_usdt numeric(15,2) precision zeroing closes — schema fix on kanban, report-only
+- equity < $10 floor — CRITICAL already on kanban (report-only)
+- 1 open: BTC ai-trader-auto LONG +2.32%
+
+BY: auto_1hr
