@@ -16363,5 +16363,32 @@
     "category": "entry sniper",
     "status": "no-ship-logged",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "Extend trail-arm-timeout (variant-C) to atr-trend+/rider/continuation/jup LONG",
+    "rationale": "Steer-001 flagged atr-trend+; stalled cohort 14T -1.22 0% WR never arms; family already exists (bb-squeeze/pump-chain/bb-bounce live, jup/vb shadow)",
+    "expected_impact": "NO-SHIP — candle counterfactual 14d LONG n=109: 45/55/60m net -$0.54/-$0.46/-$0.44 (armed-winner kills > stall savings); 90m +$0.11 noise",
+    "category": "exit engine",
+    "status": "no-ship-logged",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "Armed-giveback census (mfe>=0.40 but pnl<0)",
+    "rationale": "48h had 2 armed givebacks (SOL turtle manual_sl, FARTCOIN cont pm_trail) — is trail ownership leaking?",
+    "expected_impact": "MONITOR — 14d 11T -$0.51 (10.8% of armed), 30d 33T -$2.16 (13.3%); dominated by atr_sl_hit 12 (-1.07) + manual_sl_hit 10 (-0.76) = ratchet cost of trailing, not a bug; turtle n=1 independently reviewed",
+    "category": "exit engine",
+    "status": "monitor",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "atr-trend+ pre-registered kill-watch vs LONG control",
+    "rationale": "steer-001 losing streak; 7d underperforms control (-0.51 vs +0.21) but 14d outperforms (-0.28 vs -0.96) — sign unstable",
+    "expected_impact": "NO CHANGE NOW — escalate to CEO for disable decision only if 14d net <=0 AND control gap <= -1.0 at next weekly audit; armed half profitable today",
+    "category": "kill watch",
+    "status": "suggested",
+    "risk": "low"
   }
 ]

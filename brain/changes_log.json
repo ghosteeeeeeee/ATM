@@ -7488,5 +7488,38 @@
     "after": "n/a",
     "rationale": "CAKE/COMP/ICP losers all stamped btc_regime TRANSITIONING",
     "impact": "negative result logged, no code change"
+  },
+  {
+    "timestamp": "2026-12-31T20:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #466 creative: atr-trend+ TAT extension NO-SHIP (candle CF 45-60m net negative)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "run #466 mandate creative",
+    "impact": "logged, no live code touched"
+  },
+  {
+    "timestamp": "2026-12-31T20:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #466 creative: armed-giveback census MONITOR (30d 33T -2.16 = ratchet cost)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "run #466 mandate creative",
+    "impact": "logged, no live code touched"
+  },
+  {
+    "timestamp": "2026-12-31T20:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #466 creative: atr-trend+ pre-registered kill-watch vs LONG control (weekly re-measure)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "run #466 mandate creative",
+    "impact": "logged, no live code touched"
   }
 ]
