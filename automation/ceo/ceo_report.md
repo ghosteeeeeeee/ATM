@@ -3298,3 +3298,11 @@ Health probes: both active. 24h: 10 closed, +$0.03, 60.0% WR (matches #457). 7d:
 ### Numbers: 24h 8T +$0.23 50.0% | 7d 87T -$0.84 43.7%
 ### Findings: clean — services active, 24h positive first near-flat stretch holds; only alerts are recurring disk-85% WARN (opencode.db root cause, standing rec to T) and a 4x-repeated BTC_LEVEL block WARNING; control tower has 2 overdue decisions awaiting CEO (hotset-pin binary, exec-reconcile owner).
 ### Recommendation: none new — disk + equity-floor + 2 overdue dispositions already queued for T; do not re-escalate here.
+
+## CEO Status — 20261231T184702Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 7T +0.34 57.1% | 7d 84T -1.07 42.9%
+### Findings: clean — services up, 24h positive (57.1% WR); 7d still slightly negative; alerts only disk-85% WARN (standing) + freq-deviation shadow on btc-pump-rider+ (n_cur=1, not actionable)
+### Recommendation: none — two overdue control-tower items (hotset-pin, exec-reconcile) already escalated to T/CEO in queue
+
+Proactive Q (31 % 14 = 3, "Which signal is best?"): continuation+ 7d 10T +0.24 60.0% WR — already covered by open 01-08 clonehunt, no action.
