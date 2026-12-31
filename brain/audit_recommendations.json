@@ -1,249 +1,131 @@
 {
-  "timestamp": "2026-12-31T12:59:43Z",
-  "audit_run": 464,
+  "timestamp": "2026-12-31T16:40:00Z",
+  "audit_run": 465,
   "session_lock": "absent",
   "session_brain_stats": {
-    "queries_run": 7,
-    "total_hits": 33
+    "queries": 8,
+    "hits": 37,
+    "cited": 3,
+    "index": "fresh (12-31 sessions present)"
   },
   "questions_asked": [
     {
-      "question": "jup_yolo_mirrored payoff trap arm rate unarmed bleed",
+      "question": "what did we say about jup_yolo_mirrored payoff trap arm gap",
       "results_found": 5,
       "cited": true
     },
     {
-      "question": "what did we say about atr_sl_hit chop entries arm rate stalled",
+      "question": "have we tried widening atr_sl to stop atr_sl_hit bleed",
       "results_found": 5,
       "cited": true
     },
     {
-      "question": "have we tried btc_score filter for long entries what happened",
+      "question": "armed giveback win capture FARTCOIN trail",
       "results_found": 5,
-      "cited": true,
-      "note": "weak/no direct prior art; #463 tested btc_score>=99 separately = NO-SHIP"
+      "cited": false
     },
     {
-      "question": "arm rate break-even trail activation lever stalled trades",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "atr-trend+ repeated losing same token CAKE",
+      "question": "turtle-sol signal performance losses",
       "results_found": 5,
       "cited": true
     },
     {
-      "question": "have we tried trail arm timeout for atr-trend what happened",
-      "results_found": 5,
-      "cited": true,
-      "note": "no prior atr-trend TAT — fresh test this run"
-    },
-    {
-      "question": "jup trail arm timeout shadow 90 minutes enforce evaluation",
-      "results_found": 5,
-      "cited": true
-    },
-    {
-      "question": "have we walked spike filter blocked long entries clone hunt",
-      "results_found": 5,
-      "cited": true,
-      "note": "prior art = rider_long_clonehunt_walk_2026-12-24 (NO SHIP)"
-    },
-    {
-      "question": "bb_position upper band long entries chasing overbought filter",
+      "question": "RSI ceiling overbought long entries filter",
       "results_found": 3,
-      "cited": true
+      "cited": false
+    },
+    {
+      "question": "atr-trend+ long losses chop entry",
+      "results_found": 5,
+      "cited": false
+    },
+    {
+      "question": "win side capture shadow eligibility bars",
+      "results_found": 4,
+      "cited": false
+    },
+    {
+      "question": "equity floor breach decision pause kill switch",
+      "results_found": 5,
+      "cited": false
     }
   ],
   "citations": [
-    [
-      "Trade Watchdog setup for Hermes Trading System",
-      "2026-12-31",
-      "7 of 8 losers never armed: CAKE longs caught knives at meta_rsi 30/33; winners only from center-band aligned entries reaching momentum"
-    ],
-    [
-      "Trade Watchdog steering engine setup",
-      "2026-12-30",
-      "chop-bleed KPI 7d 92.7% / 14d 93.8% / 30d 90.5% — entry quality, brain-auditor territory (entry filters measured-rejected)"
-    ],
-    [
-      "Hermes Brain Auditor Ship Captain audit run",
-      "2026-12-30",
-      "#457 pattern: all recent audits NO CONFIG CHANGE with measured NO-SHIP tests"
-    ]
+    {
+      "title": "ai-trader (chop) btc live trades",
+      "date": "2026-12-08",
+      "excerpt": "jup_yolo_mirrored mirror book / stay-in revert intact — prior art for jup exit ownership, arm-gap HOLD not exit fix"
+    },
+    {
+      "title": "copy_trader yolo liquidations",
+      "date": "2026-11-05",
+      "excerpt": "OOS counterfactual n=97: tighter SL cuts losses smaller at -3pp WR cost — prior art that SL-width changes are measured, one-variable, and previously shipped tight"
+    },
+    {
+      "title": "Turtle (dash) Breakout Strategy Spec (1)",
+      "date": "2026-12-22",
+      "excerpt": "Turtle LIVE on SOL — backtested, independently reviewed, bug_hunter-verified — turtle-sol first loss is n=1, monitor only"
+    }
   ],
   "trade_summary_24h": {
     "n": 8,
-    "net": 0.23,
+    "gross": 0.27,
     "wr": 50.0,
-    "winners": "BTC ai-trader-auto +0.27 manual_trail; PURR continuation+ x2 +0.13; PURR rider +0.02 — ALL armed trail exits",
-    "losers": "CAKE atr-trend+ LONG x2 (-0.07/-0.09 atr_sl_hit, chop entries RSI 33/30, btc_score 47/0.1); ICP rider LONG -0.03 hard_max_loss (btc_score 99.3, MFE -0.03 never armed)",
-    "root_cause": "ALL 3 losers never armed (mfe<0.40) = chop/stall entries, not exit failures. CAKE = re-entry 92min after prior CAKE loss, flat-then-drift price. ICP = extreme btc_score entry that stalled.",
-    "7d": "90T -$0.87 WR 44.4%",
-    "14d": "182T -$2.64 WR 45.6%",
-    "30d": "436T -$6.14 WR 48.2%",
-    "arm_kpi_14d": "57.1% reach vs ~68.5% BE; armed 104T +$4.40 / unarmed 77T -$7.08",
-    "wrong_side_refutation": "48h 8L = 0 with opposite-direction winner within 2h (refuted 30th consecutive)"
+    "winners": "8/8 winners armed trail exits (BTC ai-trader-auto manual_trail +0.27 mfe 3.46; PURR continuation+ x2 +0.13; PURR rider +0.02; +3 earlier)",
+    "losers": "10 losers in 48h: 8/10 never-armed stalls (CAKE atr-trend+ RSI 30/33 x2, COMP RSI 40->30 exec drift, DOGE grind RSI 73.5, HYPE jup x2, ICP rider, ADA atr-trend-) + 1 armed giveback (FARTCOIN cont mfe 0.503 -> -0.01) + SOL turtle manual_sl n=1",
+    "root_cause": "Trend/chop split holds: winners armed (8/8 in 48h), losers never armed (8/10). Chop entries, not wrong-side — wrong-side refuted 30th consecutive."
   },
   "shadow_analysis": {
-    "contrarian": "join REFRESHED 12:30Z (mandate): overall flip-WR 48.3% (n decided ~7072) — blanket flip still unprofitable; per-signal only (pump-chain- 64-76% bands, rider ~48%).",
-    "floor_admit": "join fresh 08:30Z: floor_only 49.3% vs always_admit 50.3%, fisher p=0.56 = NO-EDGE (consistent with prior).",
-    "win_capture": "join fresh 08:36Z: current pair n=31<40, pace $0.0137/day, fk 16.1% -> 01-01 bar FAIL -> both capture entries EXTENDED to 01-08.",
-    "gap_floor": "EARLY RE-READ #464: matched 50 (bar PASS), saved +$1.00 (bar PASS exactly), blocked WR 44.0 vs book 44.4 (PASS by 0.4pp = noise) -> all 3 limbs pass AT MARGIN; canonical read due 01-01, then CEO enforce consult if confirmed.",
-    "oscillator": "ARCHIVED (fossil) — not cited.",
-    "jup_tat_shadow": "dedup file 6 unique trade_ids; shadow working but data-thin.",
-    "overall": "Joins are the productive shadow stream this run (contrarian/floor/win-capture/gap-floor all refreshed). TAT shadow collectors for jup/vb remain starved. oscillator dead, wyckoff pending join, rr_shadow orphaned."
+    "contrarian": "join refreshed 16:30:42Z — flip 48.3% (n=7072) blanket DO-NOT, per-signal only (pump-chain- het p=2.48e-05)",
+    "floor_admit": "join refreshed 16:30:48Z — 30d same-sign FAIL = NO-EDGE stands, CEO verdict owed",
+    "win_capture": "join refreshed 16:31Z — lines 1556 / distinct 31 / net30 +0.41 / fk 16.1%; bars n>=40 FAIL + capture>=0.70 FAIL (0.577) -> NOT eligible, extend",
+    "wyckoff": "RETIRED (no join, static label)",
+    "rr_shadow": "ORPHANED (no producer, 24d stale) — not cited",
+    "oscillator": "ARCHIVED 2026-10-27 fossil — not cited",
+    "shadow_trader": "exit A/B 16:32Z: hold +7694 / atr +1109 / pump_exit +629 vs hard_max -64247 / rr_engine -20074 = TRAIL-OR-NOTHING; blocked grind-breakout- n=34 WR 97.1% prior NO-SHIP x2",
+    "overall": "contrarian/floor/wincapture joins + shadow_trader useful; oscillator/wyckoff/rr dead"
   },
   "drift_findings": [
-    "NO code/session drift found: arm-timeout stack (bb-squeeze/pump-chain enforced; bb-bounce variant-C; jup/vb shadow) matches the arm-gap doctrine from sessions.",
-    "rider EXTREME LONG (WINNER_CELLS_VALIDATED) DECAYING: weekly +0.83/+0.05/+0.01/-0.11/-0.07, n/wk 23->7->5->1->3. Inert at mult=1.0, but flag for cell re-read if it turns net-negative at 30d."
+    "NO code/session drift: arm-gap doctrine matches live exits (48h 8/8 winners armed, 8/10 losers unarmed)",
+    "rider EXTREME LONG validated cell DECAYING (flagged #464): weekly +0.83/+0.05/+0.01/-0.11/-0.07, n/wk 23->3 — inert at mult 1.0, re-read if 30d turns net-negative"
   ],
   "recurring_problems": [
-    "Arm-rate gap (57.1% vs 68.5% BE) is the standing structural loss driver — 30th run of the same steer.",
-    "Entry-side filters measured-rejected repeatedly (#412-414, #462 RSI<35, #463 btc_score/is_stale); timeout-exits now also measured-rejected for the 2 biggest bleed families this run."
+    "Arm rate structural: 14d 58.0% vs 68.6% BE (-10.6pp) — entry-side CLOSED #309/#412-414, arm-lower #439, kill-vacuum escalated; trail-or-nothing, report-only",
+    "Equity $4.65 < $10 floor — AWAITING T day 10 (size-reduce 0.25x INERT #293), brake is T's",
+    "jup_yolo payoff trap = arm-gap 100% (armed 17T +0.96 100% WR vs stalled 16T -1.55 18.8%) — HOLD no kill"
   ],
-  "missing_implementations": [],
+  "missing_implementations": [
+    "hotset-pin CEO BINARY (deadline hit 12-31 00:00Z, escalated #461/#464, still open)",
+    "exec-reconcile root fix (2nd escalation, money path needs owner + bug_hunter)",
+    "LONG_RSI_CEILING #434 (fresh RSI>70 band evidence from #463)"
+  ],
   "tests_this_run": [
     {
-      "test": "atr-trend+ LONG TAT candle counterfactual @60/90/120m (30d, n=37 walkable)",
-      "result": "NO-SHIP — net delta +$0.01(90m)/+$0.06(120m)/-$0.35(60m); fk 38-52% >> 20% bar. Late-armers dominate.",
+      "test": "coin_regime counter-trend block (LONG in coin_SHORT_BIAS / SHORT in coin_LONG_BIAS)",
+      "result": "NO-SHIP — LONG side kills 19/68 (28%) of 14d winners > 20% bar; SHORT side 30d block net +$0.19 = noise; prior art ATR_TREND_WRONG_SIDE_BLOCK #316 already covers atr-trend- scope (14d blocked 19T -0.94 p=0.005)",
       "confidence": "HIGH"
     },
     {
-      "test": "jup TAT@90m ENFORCE candle OOS (30d, n=21 fires; variant-C n=14)",
-      "result": "NO-SHIP — net +$0.30 (arm-guard) / +$0.20 (variant-C); fk 52%/43%. Shadow STAYS shadow.",
+      "test": "rsi_drift>=8 (detect vs exec RSI gap) LONG entry filter",
+      "result": "NO-SHIP — hypothesis INVERTED: drift>=8 is BETTER (30d 56.5% WR vs 47.1%, 14d 56.5% vs 44.0%); blocking would kill 87 winners +$6.18/30d. CLOSED",
       "confidence": "HIGH"
     },
     {
-      "test": "bb_position LONG band split (30d, 388/436 with metadata)",
-      "result": "center-band 0.35-0.65 only positive LONG band (n=107 +$0.09, arm 62.6%); >0.80 = n=103 -$2.47, WR 39.8% vs 55.8%, z=-3.3 p~0.001. BUT 70/103 trades from already-killed signals (bb-squeeze 33, pump-chain 25, warrior 5, r2v2 7); live-signal subset n~26 net ~-$0.04 = no incremental edge today.",
-      "result_decision": "NO-SHIP as new filter; attach bb_position<0.80 as RE-ADD precondition for bb-squeeze+/pump-chain+ in WINNER_CELLS_VALIDATED comments",
-      "confidence": "MEDIUM-HIGH"
-    },
-    {
-      "test": "same-token+direction 4h re-entry-after-loss cooldown (30d)",
-      "result": "n=12 blocked, -$0.71 net, forgone +$0.16 — direction positive but n<20 bar AND ~half are ai-trader CEO-path. MONITOR only.",
-      "confidence": "LOW (sample)"
-    },
-    {
-      "test": "atr-trend- NORMAL SHORT amplify cell (30d weekly)",
-      "result": "DECAYED — w11-30 +0.53 then 4 consecutive negative weeks (-0.10/-0.07/-0.10/-0.06). NO-SHIP.",
+      "test": "btc_regime=TRANSITIONING LONG block",
+      "result": "NO-SHIP — 30d worst bucket (-2.22 n=86) but sign unstable: 14d TRANSITIONING 51.4% vs other 49.0%, 7d 46.7% vs 45.3% = not worse recently",
       "confidence": "HIGH"
-    }
-  ],
-  "losing_trade_autopsy": [
-    {
-      "losing_trade": "CAKE atr-trend+ LONG -$0.09 (open 12-30 17:07)",
-      "root_cause": "2nd CAKE LONG entry 92min after first CAKE loss; price flat 1.488-1.490 for 34m then drifted to 1.478; RSI 30.0 at entry, btc_score 0.1, wave_phase decelerating",
-      "winning_side": "no momentum ever — MFE 0.14 never armed; the winning side was flat/no-trade",
-      "recommended_change": "none (n too small; prior RSI-floor test #462 already NO-SHIP kills 37.5% atr-trend+ winners)",
-      "confidence": "MEDIUM"
-    },
-    {
-      "losing_trade": "CAKE atr-trend+ LONG -$0.07 (open 12-30 12:44)",
-      "root_cause": "chop entry in flat 1.507-1.510 range, RSI 33.3, btc_score 47 neutral, slow bleed to ATR SL",
-      "winning_side": "wait-for-momentum (armed trail cohort)",
-      "recommended_change": "none",
-      "confidence": "MEDIUM"
-    },
-    {
-      "losing_trade": "ICP btc-pump-rider+ LONG -$0.03 (open 12-30 14:27)",
-      "root_cause": "entered at btc_score 99.3 (extreme) but ICP itself never moved — MFE -0.03, pure stall to hard_max_loss in 46m",
-      "winning_side": "not taking the stalled alt at all; BTC itself was the mover (BTC ai-trader-auto +0.27 won same window)",
-      "recommended_change": "none — #463 already tested btc_score>=99 sign flip = NO-SHIP",
-      "confidence": "MEDIUM"
-    }
-  ],
-  "chop_vs_trend": {
-    "trail_family_14d": "profit-monster-trail 90T +$3.66 83.3% WR — HOW WE WIN",
-    "stall_family_14d": "never-armed 77T -$7.08 (94.8% losers) — HOW WE LOSE; atr_sl_hit 37T -$3.62 + hard_max_loss 25T -$2.10",
-    "signal_watch": "bb-squeeze+ LONG reach 35% (killed 12-28, pre-kill window); jup LONG reach 50% n=24; jup SHORT reach 50% n=10 — killwatch n>=40 due 01-11"
-  },
-  "creative_improvements": [
-    {
-      "date": "2026-12-31",
-      "idea": "Audit #464 creative: atr-trend+ LONG trail-arm-timeout measured NO-SHIP — 30d candle walk @90m net +$0.01, fk 38% (late-armers: 5/13 fired were actual winners). The top-2 unarmed-bleed families (atr-trend+, rider) cannot be fixed by timeouts.",
-      "rationale": "14d unarmed atr-trend+ 13T -$1.21 hold 124m looked timeout-eligible; walk disproves it",
-      "expected_impact": "n/a — negative result logged so no run re-derives",
-      "category": "exit test",
-      "status": "no-ship-logged",
-      "risk": "n/a"
-    },
-    {
-      "date": "2026-12-31",
-      "idea": "Audit #464 creative: jup TAT@90m ENFORCE candle OOS NO-SHIP — n=21 fires net +$0.30 fk 52% (variant-C n=14 +$0.20 fk 43%). jup shadow STAYS shadow; do not enforce.",
-      "rationale": "steer-001 jup payoff trap is arm-gap; the timeout lever fails the fk bar because jup late-armers win small after 90m",
-      "expected_impact": "n/a — negative result logged",
-      "category": "exit test",
-      "status": "no-ship-logged",
-      "risk": "n/a"
-    },
-    {
-      "date": "2026-12-31",
-      "idea": "Audit #464 creative: bb_position>0.80 LONG ceiling — real historical bleed (30d n=103 -$2.47, WR 39.8%, p~0.001) but 70/103 from already-killed signals; live-signal subset ~zero. NOT shipped as filter; instead attach bb_position<0.80 as RE-ADD precondition when bb-squeeze+/pump-chain+ return to WINNER_CELLS_VALIDATED.",
-      "rationale": "the kills already removed the bleed; a standing ceiling guards future re-adds",
-      "expected_impact": "prevents re-import of -$2.47/30d class bleed on re-add",
-      "category": "re-add guard",
-      "status": "suggested",
-      "risk": "low"
-    },
-    {
-      "date": "2026-12-31",
-      "idea": "Audit #464 creative: rider EXTREME LONG validated cell DECAY WATCH — weekly +0.83/+0.05/+0.01/-0.11/-0.07 with n/wk 23->3. First2 weeks negative. Re-read at next formal AMPLIFY; if 30d turns <=0, drop from WINNER_CELLS_VALIDATED per #312 bar.",
-      "rationale": "validated cells can rot; #312 precedent shows drops are routine",
-      "expected_impact": "keeps validated list honest",
-      "category": "cell hygiene",
-      "status": "monitor",
-      "risk": "low"
     }
   ],
   "config_changes_applied": [],
   "changes_from_last_run": [
-    {
-      "run": "#463",
-      "change": "btc_score>=99 sign flip test + is_stale filter test",
-      "status": "both NO-SHIP (already logged)",
-      "impact": "no change to make — verified still NO-SHIP by this run's ICP autopsy (btc_score 99.3 stall) and 30d stale split"
-    },
-    {
-      "run": "#462",
-      "change": "signal-scoped RSI<35 for atr-trend+ LONG",
-      "status": "NO-SHIP",
-      "impact": "confirmed — CAKE losers had RSI 30/33 but prior test showed filter kills 37.5% of winners; not re-proposed"
-    },
-    {
-      "run": "#461",
-      "change": "2 dispositions served (hotset-pin BINARY, exec-reconcile escalation)",
-      "status": "awaiting CEO",
-      "impact": "still open on CEO queue"
-    }
+    "#464 VERIFY PASS: constants diff EMPTY (git), amplify-jup-short-breadth-rerun present open due 01-14, creative x4 landed, dispositions (gapfloor early re-read) in file, 0 Tracebacks",
+    "#463 VERIFY PASS: btc_score/is_stale negative results still logged at data (not re-derived this run)"
   ],
-  "dispositions_served": [
-    "win-side-capture-shadow: EXTEND 2027-01-08 (bar FAIL n=31<40, pace $0.014)",
-    "amplify-capture-leaderboard-giveback: EXTEND 2027-01-08 (blocked on win-side)",
-    "gapfloor-soak-read: early re-read recorded, all 3 limbs PASS at margin, canonical read due 01-01",
-    "NEW amplify-jup-short-breadth-rerun registered (deadline 2027-01-14)"
-  ],
-  "amplify_weekly": {
-    "ranked_cells_30d_n10_net_pos": [
-      "btc-pump-rider+|EXTREME|LONG n=39 +0.71 — VALIDATED, mult re-raise below bar (#321), DECAY WATCH",
-      "continuation+|HIGH|LONG n=18 +0.27 — CLAIMED by open clonehunt due 01-08",
-      "atr-trend-|NORMAL|SHORT n=16 +0.20 — DECAYED 4 neg weeks, NO-SHIP",
-      "jup_yolo_mirrored|NORMAL|LONG n=22 +0.15 — CLAIMED by open clonehunt due 01-11",
-      "bb-squeeze+|HIGH|LONG n=24 +0.04 — signal KILLED 12-28, moot"
-    ],
-    "new_proposal": "amplify-jup-short-breadth-rerun (type c, pre-registered token-breadth floor n_tokens>=10 as fk surrogate — path named by #444 disposition; prior walk net30 +$18.21 vs live -$0.39)",
-    "flip_kpi": "prior conversion: jup-short walk all bars pass except structural fk (closed NO-SHIP 12-28); this re-walk is the named path to a possible conversion. No new conversion this run."
-  },
   "next_actions": [
-    "01-01: gapfloor-soak-read canonical re-read (if confirms -> CEO enforce consult)",
-    "01-01: win-side-capture + capture-leaderboard formal read (extended 01-08 if still short)",
-    "01-04: atrtrend-long-blocked-clonehunt deadline + kill4-refill-composition + pnl-usdt T-decisions",
-    "01-08: continuation-high-long-clonehunt deadline",
-    "01-11: jup-normal-long-clonehunt + jup-long-reach killwatch (n>=40)",
-    "01-14: amplify-jup-short-breadth-rerun deadline",
-    "CEO queue unchanged: equity-floor decision (day 10), hotset-pin BINARY, exec-reconcile owner, breaker SHADOW-ONLY, kill-vacuum 3/3, bb-squeeze kill ack, pump-chain+ ack, RSI-ceiling #434",
-    "rider EXTREME LONG decay watch at next formal AMPLIFY"
+    "01-01: gapfloor-soak-read canonical re-read (JOIN, not bare grep) -> CEO enforce consult if confirms",
+    "01-04: kill-4 refill + pnl-usdt T-decisions + atrtrend clonehunt",
+    "01-08: continuation-high-long-clonehunt + capture formal reads (extended)",
+    "01-11/14: jup clonehunts + amplify-jup-short-breadth-rerun",
+    "CEO queue: equity-floor day 10 · hotset-pin BINARY (overdue) · exec-reconcile owner (overdue) · floor_admit verdict · LONG_RSI_CEILING #434 · kill-vacuum 3/3 · bb-squeeze ack"
   ]
 }

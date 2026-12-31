@@ -16336,5 +16336,32 @@
     "category": "cell hygiene",
     "status": "monitor",
     "risk": "low"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "coin_regime counter-trend entry block (LONG when coin_SHORT_BIAS / SHORT when coin_LONG_BIAS)",
+    "rationale": "48h losers stamped counter-regime (CAKE/COMP LONG in coin_SHORT_BIAS); tested fresh",
+    "expected_impact": "NO-SHIP — LONG side kills 28% of winners; SHORT side 30d net +0.19 noise; prior art #316 covers atr-trend- already",
+    "category": "entry sniper",
+    "status": "no-ship-logged",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "rsi_drift>=8 detect-vs-exec RSI gap LONG filter",
+    "rationale": "COMP/CAKE losers had large detect->exec RSI drift — hypothesized fading entries",
+    "expected_impact": "NO-SHIP, hypothesis inverted — drift>=8 WR 56.5% vs 47.1% (30d); would kill 87 winners +$6.18. CLOSED",
+    "category": "entry sniper",
+    "status": "no-ship-logged",
+    "risk": "low"
+  },
+  {
+    "date": "2026-12-31",
+    "idea": "btc_regime=TRANSITIONING LONG block",
+    "rationale": "CAKE/COMP/ICP losers all stamped btc_regime TRANSITIONING",
+    "expected_impact": "NO-SHIP — 30d worst bucket but 14d/7d sign unstable (TRANSITIONING actually better WR recently)",
+    "category": "entry sniper",
+    "status": "no-ship-logged",
+    "risk": "low"
   }
 ]

@@ -7455,5 +7455,38 @@
     "after": "negative result logged",
     "rationale": "run #463 audit",
     "impact": "no live code touched"
+  },
+  {
+    "timestamp": "2026-12-31T16:40:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #465 creative: coin_regime counter-trend entry block (LONG when coin_SHORT_BIAS / SHORT when coin_LONG_BIAS) — NO-SHIP — LONG side kills 28% of winners; SHORT side 30d net +0.19 noise; prior art #316 covers atr-trend- already",
+    "type": "creative",
+    "file": "(analysis only)",
+    "before": "n/a",
+    "after": "n/a",
+    "rationale": "48h losers stamped counter-regime (CAKE/COMP LONG in coin_SHORT_BIAS); tested fresh",
+    "impact": "negative result logged, no code change"
+  },
+  {
+    "timestamp": "2026-12-31T16:40:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #465 creative: rsi_drift>=8 detect-vs-exec RSI gap LONG filter — NO-SHIP, hypothesis inverted — drift>=8 WR 56.5% vs 47.1% (30d); would kill 87 winners +$6.18. CLOSED",
+    "type": "creative",
+    "file": "(analysis only)",
+    "before": "n/a",
+    "after": "n/a",
+    "rationale": "COMP/CAKE losers had large detect->exec RSI drift — hypothesized fading entries",
+    "impact": "negative result logged, no code change"
+  },
+  {
+    "timestamp": "2026-12-31T16:40:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #465 creative: btc_regime=TRANSITIONING LONG block — NO-SHIP — 30d worst bucket but 14d/7d sign unstable (TRANSITIONING actually better WR recently)",
+    "type": "creative",
+    "file": "(analysis only)",
+    "before": "n/a",
+    "after": "n/a",
+    "rationale": "CAKE/COMP/ICP losers all stamped btc_regime TRANSITIONING",
+    "impact": "negative result logged, no code change"
   }
 ]
