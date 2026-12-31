@@ -10230,3 +10230,22 @@
 
 ## Error Alerts — 2026-12-31 01:24 UTC
 - **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-31 02:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-31 03:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-31 04:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+
+## Error Alerts — 2026-12-31 05:00 UTC
+- **[WARN]** (freq_deviation_shadow): `jup_yolo_mirrored`: FREQ DEVIATION UNDER source=jup_yolo_mirrored baseline=0.101/h current=0.042/h ratio=0.41 n_base=34 n_cur=1
+
+## Error Alerts — 2026-12-31 05:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 0 old logs, freed 0.0MB; journal vacuum -> 300M (freed 86.0M) (disk 85%)
+
+## Error Alerts — 2026-12-31 06:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 85% used (>= 85%)

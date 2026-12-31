@@ -3280,3 +3280,9 @@ Health probes: both active. 24h: 10 closed, +$0.03, 60.0% WR (matches #457). 7d:
 ### Numbers: 24h 13T -0.47 23.1% | 7d 91T -1.18 42.9%
 ### Findings: equity floor $4.28 <$10 awaiting T (day 10); disk 85% WARN; 2 dispositions due 12-31 (hotset-pin, exec-reconcile); alerts = repeated momentum/BTC_LEVEL BLOCKs + atr-trend- freq-deviation UNDER. Rotating Q: coin_tracker signals this week = 0 (<5 bar).
 ### Recommendation: delegate coin_tracker phase-transition signal build to signal_analyst (0 trades this week); equity-floor and 12-31 dispositions stay T/CEO-owned.
+
+## CEO Status — 20261231T064700Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 10T -0.24 30.0% | 7d 90T -1.14 43.3%
+### Findings: Q=PnL (idx 0) — 7d drag = atr_sl_hit 18T -1.57, offset by pm_trail winners; hard_max_loss -0.96 is definitional (cut-loser), not a finding. Disk WARN 85% recurring; equity $4.28 < $10 floor awaiting T (day 10); 2 control-tower items OVERDUE today (hotset-pin binary, exec-reconcile) both open awaiting CEO.
+### Recommendation: T to close the two TODAY dispositions and the equity-floor decision — nothing else actionable this run.
