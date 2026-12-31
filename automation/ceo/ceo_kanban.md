@@ -4428,3 +4428,7 @@ BY: auto_1hr
 - [2026-12-31T06:47:01+00:00] goal-metrics: ⚠️ [TIER-H] fill ratio 48h LONG:SHORT = 15:6 = 2.5:1 (target <2:1) — FAIL x2 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
 - [2026-12-31T06:47:01+00:00] goal-metrics: ⚠️ [TIER-H] fleet payoff 14d: 0.47 (aw +0.048 / al -0.101) over 183T (target >=1.2; baseline ~1.05) — FAIL x245 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
 - [2026-12-31T06:47:01+00:00] goal-metrics: 🔴 [CRITICAL] equity $4.60 < $10 floor — RECOMMEND kill-switch review to T (report-only: no switch, no flag, no trade path touched)
+
+## TEAM UPDATES
+- [2026-12-31 07:51] auto_1hr: NO CONFIG CHANGE — 1T last hour (BTC ai-trader-auto LONG manual_trail_hit net +$0.26 +23.13%), 0 open | 24h 10T 40.0% NET -$0.04 (payoff 1.38) | no storm | chop flag cleared 182nd hr (unarmed 50%<70%) | atr_sl_hit 30%<40% | boost no candidate (max n=2) | no revert (atr-trend+ control also fell = tape) | PG-NETTED 0 | size-reduce 0.25x
+BY: auto_1hr
