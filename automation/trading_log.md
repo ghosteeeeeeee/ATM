@@ -62416,3 +62416,35 @@ no storm (window-min +0.24% / at-run +0.53%)
 - equity < $10 floor — CRITICAL already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2026-12-31 22:52 UTC] Hourly Analysis
+
+**Trades:** 0 closed (0 wins, 0 losses) — 2 open (ANIME spike_exhaustion_short- SHORT -0.29%, POL atr-trend- SHORT -0.36%)
+**PnL NET:** hour $0.00 · 24h NET +$0.31 (gross +$0.35, fees $0.04, payoff 2.69, WR 66.7%, n=6) · 7d NET -$1.79 (n=81, WR 42.0%) · 14d NET -$3.96 (n=178, WR 46.1%) — size-reduce **0.25x** (file truth)
+
+no storm (window-min +0.26% / at-run +0.45%)
+
+**Changes:** none — no trigger met
+
+**No Change Needed:**
+- atr_sl_hit 0/6 = 0% < 40% — tpsl_utils.py fix deployed
+- chop flag CLEARED 197th hr: unarmed 2/6 = 33.3% < 70% (unarmed WR 0% net -0.08 vs armed 4T 100% net +0.39) report-only no new gate
+- entry quality 2/4 winners MAE<0.5% (1.14%, 1.39% outliers)
+- inversion 0; freq 0 close/hr; guardian_orphan 0; 0%-WR n>=3 EMPTY (1h+24h)
+- boost NO CANDIDATE — max n=2 per signal in 24h (needs n>=5)
+- NO REVERT — atr-trend+ post (open>=12-20 08:55) 27T 37.0% net -0.89 both limbs fail BUT control other-LONG same window 85T 47.1% net -1.86 also fell = tape; rider post-revert (open>=12-27 13:50) 11T/11tok 54.5% net -0.12 fails re-boost bar n>=20
+- [ARM-BOOST-SHADOW] continuation+ 19/78.9%/+0.55, atr-trend- 18/66.7%/+0.70, btc-pump-rider+ 103/68.0%/+3.48, bb-squeeze+ 33/69.7%/+0.85 (collect only)
+- PG-NETTED 0 lines → no new signatures, silent
+- regime 48h NOT NEUTRAL (NORMAL 25.0% -0.06 / HIGH 44.4% -0.15 / EXTREME 50.0% -0.05) — no size action (already 0.25x)
+- 7d direction mix (report-only): LONG 66 : SHORT 15 = 4.4:1 — LONG net -0.93, SHORT net -0.86
+- hour-nets 12h: 14 -0.08, 21 +0.02 — no 3-consecutive negative
+- pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14; bb-squeeze+ steer-004 kill eval owns
+- No constants change → no signal_versions entry
+
+**Open Questions:**
+- 24h NET +$0.31, WR 66.7%, payoff 2.69 (n=6) — TIER-H net 24h PASS x11 (FAIL streak halted at x26, prior at x27)
+- unarmed WR still 0% (0/2) — share 33.3% under 70%, watch
+- pnl_usdt numeric(15,2) precision zeroing closes — schema fix on kanban, report-only
+- equity < $10 floor — CRITICAL already on kanban (report-only)
+
+BY: auto_1hr
