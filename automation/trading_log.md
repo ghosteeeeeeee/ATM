@@ -63141,3 +63141,35 @@ BY: auto_1hr
 **RECOMMENDATIONS TO T (not acted):** equity-floor keep/pause/kill-switch (day 11) · breaker SHADOW-ONLY ack · hotset-pin BINARY (6th) · exec-reconcile owner (6th) · kill-vacuum 3/3 · bb-squeeze+ kill ack · pump-chain+ kill ack · LONG_RSI_CEILING 75→70 (#434) · opencode.db 15G retention · mtf_macd_tuner.db 826M prune · rr/pump-exit profit-lock GO.
 
 **NEXT:** retention #10 eligible ≥01-02 08:25 (df≥85%) · 01-04 queue (kill-4 refill, pnl-usdt T-decisions, prearmed answer, atrtrend clonehunt — brain/CEO) · 01-05 structure-flip interim · 01-08 win-capture re-read + continuation clonehunt · standing T items.
+
+## [2027-01-01 20:51 UTC] Hourly Analysis
+
+**Trades:** 0 closed (0 wins, 0 losses), 1 open (BTC continuum-osc+ LONG net -0.04, -0.40%, opened 16:32)
+**PnL NET:** hour $0.00 · 24h NET -$0.21 (gross -$0.18, fees $0.03, payoff 0.22, WR 50.0%, n=4) · 7d NET -$1.80 (n=65, WR 43.1%) · 14d NET -$4.11 (n=168, WR 44.6%) — size-reduce **0.25x** (file truth)
+
+No storm (window-min -0.49% / at-run -0.37% — both inside gate).
+
+**Changes:** none — no trigger met
+
+**No Change Needed:**
+- atr_sl_hit 2/4 = 50% > 40% but tpsl_utils.py fix deployed (ATR-tier SL/TP authority + clamp live) — n=4, no action
+- chop flag CLEARED 219th hr: unarmed 2/4 = 50.0% < 70% (unarmed WR 0% net -0.25 vs armed 2T 100% net +0.04) report-only no new gate
+- entry quality: 0 new closes
+- inversion 0; freq 0 close/hr; guardian_orphan 0; 0%-WR n>=3 EMPTY (1h+24h)
+- boost NO CANDIDATE — max n=1 per signal in 24h (needs n>=5)
+- NO REVERT — atr-trend+ post (open>=12-20 08:55) 27T 37.0% net -0.89 both limbs fail BUT control other-LONG same window 87T 47.1% net -1.98 also fell = tape; rider post-revert (open>=12-27 13:50) 11T 54.5% net -0.12 fails n>=20
+- [ARM-BOOST-SHADOW] continuation+ 19/78.9%/+0.55, atr-trend- 17/64.7%/+0.31, btc-pump-rider+ 103/68.0%/+3.48, bb-squeeze+ 33/69.7%/+0.85 (collect only)
+- PG-NETTED 0 lines → no new signatures, silent
+- regime 48h NOT NEUTRAL (HIGH 75.0% +0.05 / NORMAL 42.9% +0.02) — no size action (already 0.25x)
+- 7d direction mix (report-only): LONG 48 : SHORT 17 = 2.8:1 — LONG net -0.85, SHORT net -0.95
+- hour-nets 12h: only 14:00 -0.15 — no 3-consecutive negative
+- pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14; bb-squeeze+ steer-004 kill eval owns
+- No constants change → no signal_versions entry
+
+**Open Questions:**
+- 24h NET -$0.21, WR 50.0%, payoff 0.22 (n=4) — TIER-H net 24h FAIL; quiet hour
+- unarmed WR still 0% (0/2) — share 50.0% under 70%, watch
+- pnl_usdt numeric(15,2) precision zeroing closes — schema fix on kanban, report-only
+- equity < $10 floor — CRITICAL already on kanban (report-only)
+
+BY: auto_1hr
