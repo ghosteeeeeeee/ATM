@@ -1,12 +1,11 @@
 {
-  "timestamp": "2027-01-01T22:35:37.665814+00:00",
+  "timestamp": "2027-01-01T23:35:38.153258+00:00",
   "steers": [
     {
-      "severity": "warning",
-      "category": "regime",
-      "title": "ETH LONG in bear regime",
-      "detail": "BTC is BELOW (15m/4h SHORT_BIAS/LONG_BIAS) but we're long ETH. Monitor closely.",
-      "trade_id": 17650,
+      "severity": "urgent",
+      "category": "health",
+      "title": "Losing streak: 12/20 recent trades lost",
+      "detail": "Win rate 35% over last 20 trades. Total PnL: -0.42 USDT. 8/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x6, hard_max_loss x3, manual_sl_hit x1.",
       "auto_executable": false,
       "id": "steer-001"
     },
@@ -29,8 +28,8 @@
     {
       "severity": "warning",
       "category": "health",
-      "title": "Arm rate 57.8% below break-even 71.1% (14d)",
-      "detail": "96 trades reached +0.4% momentum (+3.48 USDT) vs 70 stalled (-6.24). At current per-trade economics the book needs 71.1% of trades to reach momentum; actual 57.8% (gap -13.3pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 36% (n=14, -0.75). jup_yolo_mirrored SHORT reach 50% (n=10, -0.43). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
+      "title": "Arm rate 57.6% below break-even 71.1% (14d)",
+      "detail": "95 trades reached +0.4% momentum (+3.45 USDT) vs 70 stalled (-6.25). At current per-trade economics the book needs 71.1% of trades to reach momentum; actual 57.6% (gap -13.5pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 36% (n=14, -0.75). jup_yolo_mirrored SHORT reach 50% (n=10, -0.43). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
       "id": "steer-004"
     },
@@ -51,24 +50,24 @@
       "id": "steer-006"
     }
   ],
-  "portfolio_health": "warning",
+  "portfolio_health": "critical",
   "regime": {
     "btc_15m": "SHORT_BIAS",
     "btc_4h": "LONG_BIAS",
     "continuum": "BELOW",
     "volatility": "LOW",
-    "zscore_tier": "NEUTRAL",
+    "zscore_tier": "NEG",
     "velocity_state": "SLOW",
     "acceleration_state": "NEGATIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.5,
-    "wyckoff_phase": "UNKNOWN",
-    "market_phase": "CALM",
-    "trend_quality": "UP"
+    "linreg_alignment": 1.0,
+    "wyckoff_phase": "MARKDOWN",
+    "market_phase": "RECOVERY",
+    "trend_quality": "STRONG_DOWN"
   },
-  "open_count": 2,
+  "open_count": 1,
   "deep_analysis": "PORTFOLIO: 2 open (1L/1S), net -0.08 USDT. Equity $4.41 below $10 floor (steer-005 standing, T's call). No trade is up 2%+, none open 8h+ (0.3h / 0.9h) \u2014 no breakeven/trail/stale obligations triggered this cycle.\n\nOPEN TRADES:\n1) ETH LONG #17650 (jup-liq+, -0.35%, 0.3h) \u2014 WRONG SIDE. Entry stamps say btc_regime=BEAR_TREND, btc_ema300_position=BELOW, coin_regime=SHORT_BIAS: triple counter-trend at open. Condition re-tested at 22:35Z and still holds (BTC 15m SHORT_BIAS, below ema300 48550 for 562 consecutive 1m bars, continuum BELOW, regime_5m aggregate 41 short / 2 long / 74 neutral). Fresh today I would not open this long \u2014 the winning side is short or flat; someone is short what we are long. STEER (condition-keyed): exit the ETH LONG unless BTC 15m flips LONG_BIAS AND BTC 1m reclaims ema300 (48550) \u2014 both false at 22:35Z. If neither condition is met by the next cycle, exit rather than ride a thesis-dead counter-trend long toward the -1.5% stop (SL 1551.97).\n2) BTC SHORT #17649 (ai-trader-auto, -0.39%, 0.9h) \u2014 RIGHT SIDE, late entry. Direction aligned with STRONG_DOWN trend quality / LEAN_BEAR / below-ema300 tape; SL 48642 sits structurally above ema300 48550. Caveat: meta_rsi 29.5 at signal = oversold short \u2014 bounce risk (BANANA lesson), which is exactly the +0.39% drawdown we are sitting in now. R:R at fixed levels is TP 47464 (-0.26%) vs SL 48642 (+2.22%) \u2014 the plan only works via trail (prior ai-trader-auto exits were manual_trail_hit). STEER (condition-keyed): keep the short; exit only if 1m closes hold above ema300 48550 for 15-30m (currently below, 562 bars).\n\nREGIME vs POSITIONS: sources disagree by timeframe \u2014 watchdog btc_15m=SHORT_BIAS, btc_4h=LONG_BIAS, continuum=BELOW, regime_5m aggregate=SHORT_BIAS, regimes.BTC 15m=SHORT_BIAS (all read 22:35Z). Flip rate 24h: aggregate 20 (p50 baseline), BTC 15m 25 (just under p95 26) \u2014 churn is the standing state, not an anomaly. Volume LOW + timeframes disagree = chop protocol active: no fresh directional entries until one side sustains 15-30m WITH volume. Our 1L/1S book is balanced, but the long is the misaligned leg.\n\n24H LOSERS (what the winning side looked like): 4 closes, LONG 0% WR -$0.23, SHORT 50% -$0.07. Both BTC LONG losses (#17647 -$0.14, #17648 -$0.09, atr_sl_hit) carry entry stamps of coin SHORT_BIAS / BTC-below-EMA300 \u2014 the winning side was short (BTC SHORT #17644 closed +0.03 via trail earlier in the same window). We keep picking LONG while the tape says short.\n\nAI TRADER PICK: none this cycle \u2014 chop protocol condition holds (15m vs 4h disagree, volume LOW at 22:35Z), equity below floor, AI_TRADER_ENABLED=False anyway (watchlist-only). Not forcing a pick into a chop tape.",
+  "agent_timestamp": "2027-01-01T22:43:34.773042+00:00",
   "regime_context": "2027-01-01 22:35Z read. BTC 15m=SHORT_BIAS (watchdog + regimes.BTC + regime_5m aggregate 41S/2L/74N of 117 tokens), BTC 4h=LONG_BIAS \u2014 timeframes disagree = chop protocol (steer-006, condition re-confirmed this cycle). Continuum 1m: price 47772 vs ema300 48550, BELOW for 562 bars (~9.4h), linreg LEAN_BEAR, trend_quality STRONG_DOWN, zscore NEUTRAL, velocity SLOW, acceleration NEGATIVE, volume LOW, market_phase CALM, volatility LOW. Auto-trader scores long -30 / short +20, decision MANAGE_ONLY, regime CHOP; its lifetime by-direction book: shorts 59T 49.2% +3.03 vs longs 45T 33.3% -0.19 \u2014 the money is on the short side. Flip rate 24h: aggregate 20, BTC 15m 25 (baseline p50 ~19-20, p95 26) \u2014 direction states churn ~1h; snapshot directional prose must always name its source (done above). Meaning for positions: our ETH LONG is fighting every one of these reads; our BTC SHORT agrees with all of them except the 4h.",
-  "pattern_alerts": "All stats queried live from PostgreSQL this cycle (exact-signal matches, meta_rsi = _signal_metadata->>'rsi_14').\n\nP1 \u2014 COUNTER-TREND LONGS ARE THE WHOLE 7d LONG BLEED (verified). 7d LONGs opened with coin_regime=SHORT_BIAS OR btc_ema300_position=BELOW (entry stamps, not current regime): 16T, -$0.61, 31.3% WR. All 7d LONGs: 49T, -$0.54, 46.9% WR. The counter-trend subset is 33% of long count but >100% of long losses (aligned longs net +0.07). Losers: ZEN -0.17, BTC -0.14/-0.12/-0.09, CAKE -0.09/-0.07, YGG -0.08, ENA -0.07, SOL -0.07, COMP -0.01. WINNING SIDE: short or flat \u2014 every one of these entries carries stamps saying the coin or BTC was already biased down. WHY WE WEREN'T ON IT: LONG signals (atr-trend+ x4, continuum-osc+ x2, btc-pump-rider+, bb-squeeze+, jup_yolo_mirrored, turtle-sol) fired anyway; the BTC-level trend filter did not block them (e.g. #17648 opened 16:32Z today with ema BELOW). Route to brain-auditor to MEASURE the gap \u2014 do not ship a filter off this read alone (entry-side filters were measured-rejected #412-414; this specific cell has not been).\n\nP2 \u2014 atr-trend+ (steer-002 verified, passes the 7d/14d guard): 7d 11T 36.4% -$0.38 \u00b7 14d 32T 43.8% -$0.40 \u2014 both windows net <= 0, live traffic (11T/7d, not a dead-signal window). Exact match confirmed. Brain-auditor candidate for kill/tune discussion; watchdog does not disable.\n\nP3 \u2014 jup_yolo_mirrored payoff trap (steer-003 verified): 7d 12T 58.3% -$0.19 \u00b7 14d 29T 65.5% -$0.29, both <= 0. Arm split 14d: armed 16T +0.89 vs unarmed 13T -1.18 \u2014 arm-gap, not exit ownership.\n\nP4 \u2014 SHORT at meta_rsi 55-70 is the worst RSI cell 7d: 10T, 20% WR, -$0.52. Entry-stamp split: 4/10 opened with BTC AT/ABOVE ema300 (TRANSITIONING/ABOVE -$0.24 0% WR, RANGING/AT, RANGING_BULL/AT, RANGING_BEAR/AT), only 1 opened below. WINNING SIDE: the pump \u2014 shorts fired into strength while BTC was at/above EMA300, and the 2 winners were +0.02 each (tiny). Sample is thin (n=10) \u2014 report, do not gate.\n\nP5 \u2014 continuum-osc+ 7d 3T 0% WR -$0.18 (both BTC LONGs today, atr_sl_hit) \u2014 n=3, monitor only, not a kill candidate.\n\nP6 \u2014 chop-bleed KPI (dollar share, NULL-free window): 7d 81.8% (34 losers, 0 NULL mfe) \u00b7 14d 89.9% (78 losers, 0 NULL mfe). Same-day arm rate 66.7% (3 closes, 2 armed). 14d below the 92% entry-quality tripwire but above the 80.6% 30d baseline \u2014 entry quality is drifting, arm/stall stack remains the lever (steer-004).\n\nDEAD-SIGNAL CHECK (before any family flag): atr-trend+ 11T/7d, jup_yolo_mirrored 12T/7d, bb-squeeze+ 5T/7d, continuum-osc+ 3T/7d, btc-pump-rider+ 12T/7d \u2014 all live traffic, none re-reporting shipped kills. btc-pump-rider+ windows now 7d 12T -$0.12 / 14d 35T -$0.66 (was +0.13/+0.52 on 12-12) \u2014 turned negative, noted for auditor, no watchdog action.",
-  "agent_timestamp": "2027-01-01T22:43:34.773042+00:00"
+  "pattern_alerts": "All stats queried live from PostgreSQL this cycle (exact-signal matches, meta_rsi = _signal_metadata->>'rsi_14').\n\nP1 \u2014 COUNTER-TREND LONGS ARE THE WHOLE 7d LONG BLEED (verified). 7d LONGs opened with coin_regime=SHORT_BIAS OR btc_ema300_position=BELOW (entry stamps, not current regime): 16T, -$0.61, 31.3% WR. All 7d LONGs: 49T, -$0.54, 46.9% WR. The counter-trend subset is 33% of long count but >100% of long losses (aligned longs net +0.07). Losers: ZEN -0.17, BTC -0.14/-0.12/-0.09, CAKE -0.09/-0.07, YGG -0.08, ENA -0.07, SOL -0.07, COMP -0.01. WINNING SIDE: short or flat \u2014 every one of these entries carries stamps saying the coin or BTC was already biased down. WHY WE WEREN'T ON IT: LONG signals (atr-trend+ x4, continuum-osc+ x2, btc-pump-rider+, bb-squeeze+, jup_yolo_mirrored, turtle-sol) fired anyway; the BTC-level trend filter did not block them (e.g. #17648 opened 16:32Z today with ema BELOW). Route to brain-auditor to MEASURE the gap \u2014 do not ship a filter off this read alone (entry-side filters were measured-rejected #412-414; this specific cell has not been).\n\nP2 \u2014 atr-trend+ (steer-002 verified, passes the 7d/14d guard): 7d 11T 36.4% -$0.38 \u00b7 14d 32T 43.8% -$0.40 \u2014 both windows net <= 0, live traffic (11T/7d, not a dead-signal window). Exact match confirmed. Brain-auditor candidate for kill/tune discussion; watchdog does not disable.\n\nP3 \u2014 jup_yolo_mirrored payoff trap (steer-003 verified): 7d 12T 58.3% -$0.19 \u00b7 14d 29T 65.5% -$0.29, both <= 0. Arm split 14d: armed 16T +0.89 vs unarmed 13T -1.18 \u2014 arm-gap, not exit ownership.\n\nP4 \u2014 SHORT at meta_rsi 55-70 is the worst RSI cell 7d: 10T, 20% WR, -$0.52. Entry-stamp split: 4/10 opened with BTC AT/ABOVE ema300 (TRANSITIONING/ABOVE -$0.24 0% WR, RANGING/AT, RANGING_BULL/AT, RANGING_BEAR/AT), only 1 opened below. WINNING SIDE: the pump \u2014 shorts fired into strength while BTC was at/above EMA300, and the 2 winners were +0.02 each (tiny). Sample is thin (n=10) \u2014 report, do not gate.\n\nP5 \u2014 continuum-osc+ 7d 3T 0% WR -$0.18 (both BTC LONGs today, atr_sl_hit) \u2014 n=3, monitor only, not a kill candidate.\n\nP6 \u2014 chop-bleed KPI (dollar share, NULL-free window): 7d 81.8% (34 losers, 0 NULL mfe) \u00b7 14d 89.9% (78 losers, 0 NULL mfe). Same-day arm rate 66.7% (3 closes, 2 armed). 14d below the 92% entry-quality tripwire but above the 80.6% 30d baseline \u2014 entry quality is drifting, arm/stall stack remains the lever (steer-004).\n\nDEAD-SIGNAL CHECK (before any family flag): atr-trend+ 11T/7d, jup_yolo_mirrored 12T/7d, bb-squeeze+ 5T/7d, continuum-osc+ 3T/7d, btc-pump-rider+ 12T/7d \u2014 all live traffic, none re-reporting shipped kills. btc-pump-rider+ windows now 7d 12T -$0.12 / 14d 35T -$0.66 (was +0.13/+0.52 on 12-12) \u2014 turned negative, noted for auditor, no watchdog action."
 }

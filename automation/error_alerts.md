@@ -10465,3 +10465,10 @@
 
 ## Error Alerts — 2027-01-01 22:49 UTC
 - **NEW** (1x): `Jan N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BEAR+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2027-01-01 23:00 UTC
+- **[WARN]** (freq_deviation_shadow): `atr-trend-`: FREQ DEVIATION UNDER source=atr-trend- baseline=0.033/h current=0.000/h ratio=0.00 n_base=11 n_cur=0
+
+## Error Alerts — 2027-01-01 23:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+- **[WARN]** (health_monitor): `prices`: prices stale 441s (>300s), 114 tokens

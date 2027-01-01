@@ -63239,3 +63239,35 @@ BY: auto_1hr
 - equity < $10 floor — CRITICAL already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2027-01-01 23:51 UTC] Hourly Analysis
+
+**Trades:** 0 closed last hour; 1 open (BTC ai-trader-auto SHORT net +0.04 +0.39%, opened 21:43 — right side of dump)
+**PnL NET:** hour $0.00 · 24h NET -$0.45 (gross -$0.41, fees $0.04, payoff 0.19, WR 20.0%, n=5) · 7d NET -$2.02 (n=67, WR 41.8%) · 14d NET -$4.24 (n=166, WR 44.0%) — size-reduce **0.25x** (file truth)
+
+Storm: **no storm** (window-min -1.41% / at-run -0.54% — both inside gate: needs <=-1.5 or |at-run|>=1.5)
+
+**Changes:** none — no trigger met
+
+**No Change Needed:**
+- atr_sl_hit 3/5 = 60% > 40% but tpsl_utils.py fix deployed — n=5, no action
+- **CHOP FLAG FIRES 222nd hr:** unarmed 4/5 = 80.0% > 70% (unarmed WR 0% net -0.47 vs armed 1T 100% net +0.02) — report-only, no new gate; stall stack owns the fix
+- entry quality: 0 new closes; 24h only winner atr-trend- +0.02 (profit-monster-trail)
+- inversion 0; freq 0 close/hr; guardian_orphan 0; 0%-WR n>=3 EMPTY (1h+24h)
+- boost NO CANDIDATE — max n=1 per signal in 24h (needs n>=5)
+- NO REVERT — atr-trend+ post (open>=12-20 08:55, PINNED 1.0→1.4) 27T 37.0% net -0.89 both limbs fail BUT control other-LONG same window 89T 46.1% net -2.20 also fell = tape; rider post-revert (open>=12-27 13:50) 11T/11tok 54.5% net -0.12 fails n>=20
+- [ARM-BOOST-SHADOW] continuation+ 19/78.9%/+0.55, atr-trend- 16/62.5%/+0.24, btc-pump-rider+ 103/68.0%/+3.48, bb-squeeze+ 31/71.0%/+0.83 (collect only)
+- PG-NETTED 0 lines → no new signatures, silent
+- regime 48h NOT NEUTRAL (HIGH 50.0% +0.01 / NORMAL 37.5% -0.19) — no size action (already 0.25x)
+- 7d direction mix (report-only): LONG 50 : SHORT 17 = 2.9:1 — LONG net -1.07, SHORT net -0.95
+- hour-nets 12h: 14:00 -0.15, 20:00 -0.10, 22:00 -0.12 — not consecutive, no 3-hour negative streak
+- pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14; bb-squeeze+ steer-004 kill eval owns
+- No constants change → no signal_versions entry
+
+**Open Questions:**
+- 24h NET -$0.45, WR 20.0%, payoff 0.19 (n=5) — TIER-H net 24h FAIL; open BTC SHORT on right side of dump
+- CHOP FLAG at 80% unarmed — 222nd consecutive watch; unarmed WR 0% (0/4)
+- pnl_usdt numeric(15,2) precision zeroing closes — schema fix on kanban, report-only
+- equity < $10 floor — CRITICAL already on kanban (report-only)
+
+BY: auto_1hr
