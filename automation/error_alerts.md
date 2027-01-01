@@ -10419,3 +10419,21 @@
 
 ## Error Alerts — 2027-01-01 14:49 UTC
 - **NEW** (1x): `Jan N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+NEUTRAL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2027-01-01 15:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB; journal vacuum -> 300M (freed 84.7M) (disk 86%)
+
+## Error Alerts — 2027-01-01 15:49 UTC
+- **REPEATED** (21x): `Jan N N:N:N python3[TOK]: TS   [TS] [TOK] pending order btc-auto-ladder-N: momentum confirm data missing — fill deferred (TOK-safe)`
+
+## Error Alerts — 2027-01-01 16:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+- **[WARN]** (health_monitor): `prices`: prices stale 438s (>300s), 114 tokens
+
+## Error Alerts — 2027-01-01 17:00 UTC
+- **[WARN]** (freq_deviation_shadow): `ai-trader-auto`: FREQ DEVIATION UNDER source=ai-trader-auto baseline=0.036/h current=0.000/h ratio=0.00 n_base=12 n_cur=0
+
+## Error Alerts — 2027-01-01 17:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+- **[WARN]** (health_monitor): `prices`: prices stale 378s (>300s), 114 tokens

@@ -1,6 +1,6 @@
-# Signal Rotation — 2027-01-01 11:02 UTC
+# Signal Rotation — 2027-01-01 15:02 UTC
 
-## Market Regime: LONG_BIAS
+## Market Regime: SHORT_BIAS
 
 ## Signals Ranked by Regime-Adjusted Score
 
