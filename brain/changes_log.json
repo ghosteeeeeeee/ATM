@@ -7532,5 +7532,60 @@
     "after": "status=closed, no-edge, no CEO enforce consult",
     "rationale": "Pre-registered: both limbs required; WR limb fails at n>=50 -> no-edge EXTEND-close",
     "impact": "Flip-KPI path removed; atrws-long-mirror 01-10 now sole remaining flip path"
+  },
+  {
+    "timestamp": "2027-01-01T04:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #468 creative: volume_spike entry band NO-SHIP (no separation, 73% of book in >=0.15)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "tested at data",
+    "impact": "none — rejected"
+  },
+  {
+    "timestamp": "2027-01-01T04:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #468 creative: speed_percentile 20-80 block NO-SHIP (kills 62.2% of winners)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "tested at data",
+    "impact": "none — rejected"
+  },
+  {
+    "timestamp": "2027-01-01T04:45:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #468 creative: momentum_state=rising block NO-SHIP (kills 37.3% winners, signal-mix confounder, prior #385)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "tested at data",
+    "impact": "none — rejected"
+  },
+  {
+    "timestamp": "2027-01-01T04:45:00Z",
+    "agent": "brain_auditor",
+    "change": "win-side-capture-shadow due-field read: bars still FAIL (n 32<40, capture 0.576<0.70) -> EXTEND to deadline 01-08",
+    "type": "disposition",
+    "file": "data/shadow_disposition.json",
+    "before": "due 01-01",
+    "after": "due 01-08 (deadline file truth)",
+    "rationale": "pre-registered bars not met",
+    "impact": "shadow continues collecting"
+  },
+  {
+    "timestamp": "2027-01-01T04:45:00Z",
+    "agent": "brain_auditor",
+    "change": "amplify-capture-leaderboard-giveback due-field read: still BLOCKED upstream (win-side-capture bar FAIL) -> stays open",
+    "type": "disposition",
+    "file": "data/shadow_disposition.json",
+    "before": "due 01-01",
+    "after": "blocked, deadline 01-08",
+    "rationale": "upstream gate unmet",
+    "impact": "none"
   }
 ]

@@ -16420,5 +16420,35 @@
     "status": "done",
     "risk": "low",
     "result": "CLOSED NO-EDGE: n=55 PASS, saved +$1.02 PASS-at-margin, blocked WR 45.5% > book 40.0% = WR LIMB FAIL. Flip path dead; Flip-KPI rests on atrws-long-mirror 01-10."
+  },
+  {
+    "date": "2027-01-01T04:45:00Z",
+    "idea": "volume_spike entry band filter",
+    "rationale": "chop doctrine says volume confirms — test whether low-spike entries are the stall population",
+    "expected_impact": "N/A — tested",
+    "category": "entry sniper",
+    "status": "rejected",
+    "risk": "low",
+    "result": "NO-SHIP: 30d >=0.15 n=283 -4.47 (73% of book) vs <0.15 n=104 -1.48; no monotonic separation, low-spike subset not positive; no prior art"
+  },
+  {
+    "date": "2027-01-01T04:45:00Z",
+    "idea": "speed_percentile mid-band (20-80) block",
+    "rationale": "mid-band consistently worst reach/net (14d -2.87 vs edge +0.06; 7d -1.31 vs -0.21)",
+    "expected_impact": "N/A — tested",
+    "category": "entry sniper",
+    "status": "rejected",
+    "risk": "low",
+    "result": "NO-SHIP: would kill 62.2% of 30d winners (73/193 survive) >> 20% bar"
+  },
+  {
+    "date": "2027-01-01T04:45:00Z",
+    "idea": "momentum_state=rising block",
+    "rationale": "rising worst 30d bucket 163T -4.04 reach 52.8% vs falling -0.50 reach 63.3%",
+    "expected_impact": "N/A — tested",
+    "category": "entry sniper",
+    "status": "rejected",
+    "risk": "low",
+    "result": "NO-SHIP: kills 37.3% of 30d winners + signal-mix confounder (pump-chain+/bb-squeeze+/rider) + prior art #385 entry-gate family rejected"
   }
 ]
