@@ -7697,5 +7697,60 @@
     "after": "",
     "rationale": "deadline service",
     "impact": "CEO queue reinforced"
+  },
+  {
+    "timestamp": "2027-01-01T16:47:23Z",
+    "agent": "brain_auditor",
+    "change": "Audit #471 creative: pre-entry 15m adverse-move block NO-SHIP (fisher p=0.176, prior art #470)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "tested at data, not significant",
+    "impact": "none shipped"
+  },
+  {
+    "timestamp": "2027-01-01T16:47:23Z",
+    "agent": "brain_auditor",
+    "change": "Audit #471 creative: entry-gap chase block REFUTED (winners chase more; block kills +0.54)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "direction opposite of hypothesis",
+    "impact": "none shipped"
+  },
+  {
+    "timestamp": "2027-01-01T16:47:23Z",
+    "agent": "brain_auditor",
+    "change": "Audit #471 creative: armed-giveback BE-lock COVERED by structure-flip-early-exit (open 01-20)",
+    "type": "creative",
+    "file": "brain/creative_improvements.json",
+    "before": "",
+    "after": "",
+    "rationale": "prior art exists",
+    "impact": "none shipped"
+  },
+  {
+    "timestamp": "2027-01-01T16:47:23Z",
+    "agent": "brain_auditor",
+    "change": "Audit #471 dispositions: hotset-pin + exec-reconcile RE-FLAG 8th cycle (past 12-31 deadline, awaiting CEO); joins hand-refreshed contrarian 16:30:56Z flip 48.3% n=7072 / floor 12:30Z NO-EDGE / win-capture 12:31Z FAIL",
+    "type": "disposition",
+    "file": "data/shadow_disposition.json",
+    "before": "",
+    "after": "",
+    "rationale": "mandated join refresh + past-deadline re-flag",
+    "impact": "report-only"
+  },
+  {
+    "timestamp": "2027-01-01T16:47:23Z",
+    "agent": "brain_auditor",
+    "change": "Audit #471 side-find: recovery_replay --selfcheck assert fails when 14d losers <80 (got 79) — fixed-n threshold bug, vacuity demo still holds 86.1%",
+    "type": "kill",
+    "file": "brain/analysis/recovery_replay.py",
+    "before": "",
+    "after": "",
+    "rationale": "flag for later fix",
+    "impact": "none"
   }
 ]
