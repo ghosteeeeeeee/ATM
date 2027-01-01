@@ -63173,3 +63173,69 @@ No storm (window-min -0.49% / at-run -0.37% — both inside gate).
 - equity < $10 floor — CRITICAL already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2027-01-01 21:55 UTC] Hourly Analysis
+
+**Trades:** 1 closed (0 wins, 1 loss — BTC continuum-osc+ LONG atr_sl_hit net -$0.10 -4.16%), 1 open (BTC ai-trader-auto SHORT net -0.03, opened 21:43 — correct side of the dump)
+**PnL NET:** hour -$0.10 · 24h NET -$0.33 (gross -$0.30, fees $0.03, payoff 0.19, WR 25.0%, n=4) · 7d NET -$1.90 (n=66, WR 42.4%) · 14d NET -$4.21 (n=169, WR 44.4%) — size-reduce **0.25x** (file truth)
+
+🌩️ **[STORM-READINESS] window-min -2.76% / at-run -2.76%** (dump, gate FIRES on window-min<=-1.5) | blocked 91 (confluence single-type 31, short-rsi-floor-knife 28, long-rsi-block 12, delisted 6, compaction_stale 3, oversold-knife 3, vol-gate-override 2, other 6; sides LONG 52 / SHORT 39) | true-starvation 29 RSI>=35 (first-fire dedup of 91 raw) | counterfactual **$-4.58** (touch 11/29): LONG -$5.18 (n=24, touch 9) / SHORT +$0.60 (n=2, touch 2) | waiver: SHADOW=True ENFORCE=False — storm-confl-waiver CLOSED 11-26 (KEEP-SHADOW default), NEGATIVE cf = no streak progress, packet audit-only.
+
+**Changes:** none — no trigger met
+
+**No Change Needed:**
+- atr_sl_hit 3/4 = 75% > 40% but tpsl_utils.py fix deployed (`_atr_tier` ATR-tier SL/TP authority + clamp live) — n=4, no action
+- **CHOP FLAG FIRES 220th hr:** unarmed 3/4 = 75.0% > 70% (unarmed WR 0% net -0.35 vs armed 1T 100% net +0.02) — report-only, no new gate; stall stack owns the fix
+- entry quality: 1 new close (loss); 24h winner POL atr-trend- +0.02 (MAE metadata NULL)
+- inversion 0; freq 1 close/hr; guardian_orphan 0; 0%-WR n>=3 EMPTY (1h+24h)
+- boost NO CANDIDATE — max n=1 per signal in 24h (needs n>=5)
+- NO REVERT — atr-trend+ post (open>=12-20 08:55) 27T 37.0% net -0.89 both limbs fail BUT control other-LONG same window 88T 46.6% net -2.08 also fell = tape; rider post-revert (open>=12-27 13:50) 11T/11tok 54.5% net -0.12 fails n>=20
+- [ARM-BOOST-SHADOW] continuation+ 19/78.9%/+0.55, atr-trend- 16/62.5%/+0.24, btc-pump-rider+ 103/68.0%/+3.48, bb-squeeze+ 31/71.0%/+0.83 (collect only)
+- PG-NETTED 0 lines → no new signatures, silent
+- regime 48h NOT NEUTRAL (HIGH 75.0% +0.05 / NORMAL 37.5% -0.08) — no size action (already 0.25x)
+- 7d direction mix (report-only): LONG 49 : SHORT 17 = 2.9:1 — LONG net -0.95, SHORT net -0.95
+- hour-nets 12h: 14:00 -0.15, 20:00 -0.10 — not consecutive, no 3-hour negative streak
+- pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14; bb-squeeze+ steer-004 kill eval owns
+- No constants change → no signal_versions entry
+
+**Open Questions:**
+- 24h NET -$0.33, WR 25.0%, payoff 0.19 (n=4) — TIER-H net 24h FAIL; BTC dumping hard (-2.76%/hr), open ai-trader-auto SHORT is on the right side
+- CHOP FLAG at 75% unarmed — first fire since 206th hr watch; unarmed WR still 0% (0/3)
+- storm-confl-waiver CLOSED 11-26 — negative counterfactual anyway; reopen needs fresh CEO label
+- pnl_usdt numeric(15,2) precision zeroing closes — schema fix on kanban, report-only
+- equity < $10 floor — CRITICAL already on kanban (report-only)
+
+BY: auto_1hr
+
+## [2027-01-01 22:52 UTC] Hourly Analysis
+
+**Trades:** 1 closed (0 wins, 1 loss — ETH jup-liq+ LONG hard_max_loss net -$0.12 -4.79%), 1 open (BTC ai-trader-auto SHORT net 0.00 +0.44%, opened 21:43 — correct side of dump)
+**PnL NET:** hour -$0.12 · 24h NET -$0.45 (gross -$0.41, fees $0.04, payoff 0.19, WR 20.0%, n=5) · 7d NET -$2.02 (n=67, WR 41.8%) · 14d NET -$4.33 (n=168, WR 44.0%) — size-reduce **0.25x** (file truth)
+
+🌩️ **[STORM-READINESS] window-min -2.70% / at-run -0.57%** (dump, gate FIRES on window-min<=-1.5) | blocked 73 (short-rsi-floor-knife 29, confluence single-type 23, short-regime-gate 5, long-rsi-block 4, delisted 4, slope-filter 3, vol-gate-override-0.0 2, compaction_stale 1, short-bb-dead-zone 1, open-position 1, long-midband 1, other 1; sides LONG 30 / SHORT 43) | true-starvation 21 RSI>=35 (first-fire dedup of 73 raw) | counterfactual **$+0.65** (touch 16/20, 1 no-candles): LONG -$0.32 (n=13, touch 11) / SHORT +$0.97 (n=7, touch 5) | waiver: SHADOW=True ENFORCE=False — storm-confl-waiver CLOSED 11-26 (status done, KEEP-SHADOW default); **positive cf noted but CLOSED disposition = audit-only, no streak progress without fresh CEO reopen**
+
+**Changes:** none — no trigger met
+
+**No Change Needed:**
+- atr_sl_hit 3/5 = 60% > 40% but tpsl_utils.py fix deployed (`_atr_tier` ATR-tier SL/TP authority + clamp live) — n=5, no action
+- **CHOP FLAG FIRES 221st hr:** unarmed 4/5 = 80.0% > 70% (unarmed WR 0% net -0.47 vs armed 1T 100% net +0.02) — report-only, no new gate; stall stack owns the fix
+- entry quality: 1 new close (loss -4.79% hard_max_loss); 24h winner POL atr-trend- +0.02 +2.50% (MAE metadata NULL)
+- inversion 0; freq 1 close/hr; guardian_orphan 0; 0%-WR n>=3 EMPTY (1h+24h)
+- boost NO CANDIDATE — max n=1 per signal in 24h (needs n>=5)
+- NO REVERT — atr-trend+ post (open>=12-20 08:55, PINNED 1.0→1.4) 27T 37.0% net -0.89 both limbs fail BUT control other-LONG same window 88T 45.5% net -2.23 also fell = tape; rider post-revert (open>=12-27 13:50) 11T/11tok 54.5% net -0.12 fails n>=20
+- [ARM-BOOST-SHADOW] continuation+ 19/78.9%/+0.55, atr-trend- 16/62.5%/+0.24, btc-pump-rider+ 103/68.0%/+3.48, bb-squeeze+ 31/71.0%/+0.83 (collect only)
+- PG-NETTED 0 lines → no new signatures, silent
+- regime 48h NOT NEUTRAL (HIGH 66.7% +0.04 / NORMAL 37.5% -0.19) — no size action (already 0.25x)
+- 7d direction mix (report-only): LONG 50 : SHORT 17 = 2.9:1 — LONG net -1.07, SHORT net -0.95
+- hour-nets 12h: 14:00 -0.15, 20:00 -0.10, 22:00 -0.12 — not consecutive, no 3-hour negative streak
+- pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14; bb-squeeze+ steer-004 kill eval owns
+- No constants change → no signal_versions entry
+
+**Open Questions:**
+- 24h NET -$0.45, WR 20.0%, payoff 0.19 (n=5) — TIER-H net 24h FAIL; BTC dumping (window-min -2.70%), open ai-trader-auto SHORT on right side
+- CHOP FLAG at 80% unarmed — back above 70% after clearing at 219th hr; unarmed WR 0% (0/4)
+- storm counterfactual POSITIVE (+$0.65) first time this storm cycle — but waiver CLOSED 11-26, reopen needs fresh CEO label
+- pnl_usdt numeric(15,2) precision zeroing closes — schema fix on kanban, report-only
+- equity < $10 floor — CRITICAL already on kanban (report-only)
+
+BY: auto_1hr

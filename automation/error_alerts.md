@@ -10450,3 +10450,18 @@
 
 ## Error Alerts — 2027-01-01 20:49 UTC
 - **NEW** (2x): `Jan N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK level: -N.N% from high, +N.N% from low — blocking TOK entries`
+
+## Error Alerts — 2027-01-01 21:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2027-01-01 21:49 UTC
+- **NEW** (1x): `Jan N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — CRITICAL — TOK+TOK+MOMENTUM+BTC_LEVEL`
+- **REPEATED** (5x): `Jan N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — CRITICAL — TOK+TOK+TOK+MOMENTUM+BTC_LEVEL`
+- **NEW** (1x): `Jan N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — CRITICAL: TOK CRITICAL: -N.N% in 5m (threshold -N.N%) | layers: TOK,TOK,TOK,MOMENTUM,BTC_LEVEL | MOMENTUM: -N.N% (TOK blocked)`
+
+## Error Alerts — 2027-01-01 22:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+- **[WARN]** (health_monitor): `prices`: prices stale 440s (>300s), 114 tokens
+
+## Error Alerts — 2027-01-01 22:49 UTC
+- **NEW** (1x): `Jan N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BEAR+TOK, allowing despite TOK filter`
