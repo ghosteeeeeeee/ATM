@@ -16450,5 +16450,32 @@
     "status": "rejected",
     "risk": "low",
     "result": "NO-SHIP: kills 37.3% of 30d winners + signal-mix confounder (pump-chain+/bb-squeeze+/rider) + prior art #385 entry-gate family rejected"
+  },
+  {
+    "date": "2027-01-01T08:50:00Z",
+    "idea": "Pre-entry 20m range >=3% chop filter",
+    "rationale": "ANIME loser in 8.72% 20m range",
+    "expected_impact": "NO-SHIP: n=2/177 blocked, p=0.50, insufficient sample",
+    "category": "entry sniper",
+    "status": "rejected",
+    "risk": "low"
+  },
+  {
+    "date": "2027-01-01T08:50:00Z",
+    "idea": "Stall-cut at open+20m when MFE<0.10%",
+    "rationale": "hard_max losers never move (mfe 0.03)",
+    "expected_impact": "NO-SHIP: cf -$3.10 vs actual -$2.44 (loses $0.66 more), kills 20.7% of winners",
+    "category": "exit",
+    "status": "rejected",
+    "risk": "medium"
+  },
+  {
+    "date": "2027-01-01T08:50:00Z",
+    "idea": "BTC 15m/4h disagreement entry gate (steer-005 as gate)",
+    "rationale": "watchdog chop protocol #347 info-steer tested as gate",
+    "expected_impact": "REFUTED: disagree cohort n=38 WR 50% net -0.55 vs agree n=37 WR 27% net -0.82",
+    "category": "regime gate",
+    "status": "rejected",
+    "risk": "medium"
   }
 ]

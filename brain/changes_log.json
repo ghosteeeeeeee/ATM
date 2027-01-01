@@ -7587,5 +7587,60 @@
     "after": "blocked, deadline 01-08",
     "rationale": "upstream gate unmet",
     "impact": "none"
+  },
+  {
+    "timestamp": "2027-01-01T08:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #469 creative: pre-entry 20m range>=3% block NO-SHIP (n=2/177, fisher p=0.50, sample <<20)",
+    "type": "creative",
+    "file": "brain/audit_recommendations.json",
+    "before": "",
+    "after": "",
+    "rationale": "chop-range hypothesis untestable at current fire rate",
+    "impact": "report-only"
+  },
+  {
+    "timestamp": "2027-01-01T08:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #469 creative: stall-cut at +20m if MFE<0.10% NO-SHIP (cf -$3.10 vs actual -$2.44, kills 17/82=20.7% winners)",
+    "type": "creative",
+    "file": "brain/audit_recommendations.json",
+    "before": "",
+    "after": "",
+    "rationale": "time-in-chop is not the loss mechanism — stalls are deeper under water at 20m than at final exit",
+    "impact": "report-only"
+  },
+  {
+    "timestamp": "2027-01-01T08:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #469 creative: BTC 15m/4h disagreement gate REFUTED (disagree n=38 WR50% vs agree n=37 WR27%)",
+    "type": "creative",
+    "file": "brain/audit_recommendations.json",
+    "before": "",
+    "after": "",
+    "rationale": "steer-005 stays info-only; btc_regime entry gates remain rejected #465/#467",
+    "impact": "report-only"
+  },
+  {
+    "timestamp": "2027-01-01T08:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #469 dispositions: hotset-pin + exec-reconcile RE-FLAG 6th cycle (past 12-31 deadline, awaiting CEO); win-capture/capture-leaderboard not due 01-08 (join refreshed, bars FAIL)",
+    "type": "disposition",
+    "file": "brain/audit_recommendations.json",
+    "before": "",
+    "after": "",
+    "rationale": "shadow_disposition.json is truth",
+    "impact": "report-only"
+  },
+  {
+    "timestamp": "2027-01-01T08:50:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #469 joins refreshed by hand: contrarian 08:30:55Z flip 48.3% n=7072 / floor 08:39:07Z n=4644 NO-EDGE / win-capture 08:39Z bars FAIL",
+    "type": "disposition",
+    "file": "brain/audit_recommendations.json",
+    "before": "",
+    "after": "",
+    "rationale": "no systemd producer for these joins — hand-run mandate",
+    "impact": "report-only"
   }
 ]
