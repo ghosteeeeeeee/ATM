@@ -4613,3 +4613,4 @@ BY: daily_orchestrator
 - [2027-01-01T02:47:03+00:00] goal-metrics: ⚠️ [TIER-H] fill ratio 48h LONG:SHORT = 14:6 = 2.3:1 (target <2:1) — FAIL x7 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
 - [2027-01-01T02:47:03+00:00] goal-metrics: ⚠️ [TIER-H] fleet payoff 14d: 0.50 (aw +0.049 / al -0.099) over 178T (target >=1.2; baseline ~1.05) — FAIL x250 consecutive verifier runs (alert at >=2, verdict 20261122T221140Z)
 - [2027-01-01T02:47:03+00:00] goal-metrics: 🔴 [CRITICAL] equity $4.41 < $10 floor — RECOMMEND kill-switch review to T (report-only: no switch, no flag, no trade path touched)
+- [2027-01-01 04:55 UTC] auto_1hr: NO CONFIG CHANGE — 0T last hour, 0 open, hour $0.00; 24h 6T 50.0% NET +$0.11 (payoff 1.88); no storm (window-min -0.36% / at-run -0.29%); chop flag CLEARED 203rd hr (unarmed 50%<70%); boost/revert NO ACTION; ARM-BOOST-SHADOW 4 collected; PG-NETTED silent
