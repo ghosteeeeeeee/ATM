@@ -7642,5 +7642,60 @@
     "after": "",
     "rationale": "no systemd producer for these joins — hand-run mandate",
     "impact": "report-only"
+  },
+  {
+    "timestamp": "2027-01-01T12:41:35Z",
+    "agent": "brain_auditor",
+    "change": "Audit #470 creative: pre-entry 15m momentum filter REFUTED (atr-trend+ winners 65% pre-neg vs losers 61% fisher p=0.511; LONG book 44% vs 40% p=0.447)",
+    "type": "creative",
+    "file": "data/audit_470_tests",
+    "before": "",
+    "after": "",
+    "rationale": "48h autopsy hypothesis — falling-price entries lose",
+    "impact": "NO-SHIP, logged so no run re-derives"
+  },
+  {
+    "timestamp": "2027-01-01T12:41:35Z",
+    "agent": "brain_auditor",
+    "change": "Audit #470 creative: shadow SL sweep best 2.0% +0.013% single marginal peak -> NO-SHIP",
+    "type": "creative",
+    "file": "data/audit_470_tests",
+    "before": "",
+    "after": "",
+    "rationale": "7d atr_sl_hit 17T -1.51 0% WR",
+    "impact": "NO-SHIP"
+  },
+  {
+    "timestamp": "2027-01-01T12:41:35Z",
+    "agent": "brain_auditor",
+    "change": "Audit #470 creative: rider HIGH LONG amplify candidate REJECTED (30d -0.07 sign flip vs 14d +0.13)",
+    "type": "creative",
+    "file": "data/shadow_disposition.json",
+    "before": "",
+    "after": "",
+    "rationale": "stability bar 30d net>0",
+    "impact": "AMPLIFY 0 NEW stated"
+  },
+  {
+    "timestamp": "2027-01-01T12:41:35Z",
+    "agent": "brain_auditor",
+    "change": "Audit #470 joins refreshed: contrarian 12:30:41Z flip 48.3% n=7072 / floor 12:30Z NO-EDGE FAIL / win-capture 12:31Z bars FAIL",
+    "type": "disposition",
+    "file": "data/*_join.json",
+    "before": "",
+    "after": "",
+    "rationale": "MANDATE refresh — no systemd producer",
+    "impact": "clean reads for #471"
+  },
+  {
+    "timestamp": "2027-01-01T12:41:35Z",
+    "agent": "brain_auditor",
+    "change": "Audit #470 dispositions: hotset-pin + exec-reconcile RE-FLAG 7th cycle (past 12-31 deadline, awaiting CEO); win-capture EXTEND 01-08 stands; capture-leaderboard stays BLOCKED",
+    "type": "disposition",
+    "file": "data/shadow_disposition.json",
+    "before": "",
+    "after": "",
+    "rationale": "deadline service",
+    "impact": "CEO queue reinforced"
   }
 ]

@@ -16477,5 +16477,32 @@
     "category": "regime gate",
     "status": "rejected",
     "risk": "medium"
+  },
+  {
+    "date": "2027-01-01T12:41:35Z",
+    "idea": "Pre-entry 15m momentum filter for LONG entries",
+    "rationale": "48h autopsy: COMP/CAKE LONGs entered while price falling pre-entry — test if pre15m direction separates winners from losers",
+    "expected_impact": "n/a",
+    "category": "entry sniper",
+    "status": "REFUTED-NO-SHIP (fisher p=0.511 atr-trend+ / p=0.447 LONG book)",
+    "risk": "low"
+  },
+  {
+    "date": "2027-01-01T12:41:35Z",
+    "idea": "SL level sweep via shadow_trader",
+    "rationale": "7d atr_sl_hit 17T -1.51 0% WR — is current SL miscalibrated?",
+    "expected_impact": "best 2.0% +0.013% marginal",
+    "category": "exit",
+    "status": "NO-SHIP (single marginal peak, #119 prior)",
+    "risk": "low"
+  },
+  {
+    "date": "2027-01-01T12:41:35Z",
+    "idea": "rider HIGH LONG as fresh amplify cell",
+    "rationale": "14d 24T +0.13 net>0 n>=10",
+    "expected_impact": "n/a",
+    "category": "amplify",
+    "status": "REJECTED (30d -0.07 sign flip, stability bar)",
+    "risk": "low"
   }
 ]

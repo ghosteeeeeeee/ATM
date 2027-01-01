@@ -10389,3 +10389,20 @@
 - **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
 - **[WARN]** (health_monitor): `prices`: prices stale 376s (>300s), 114 tokens
 - **[WARN]** (health_monitor): `logs`: compressed 0 old logs, freed 0.0MB; journal vacuum -> 300M (freed 84.3M) (disk 86%)
+
+## Error Alerts — 2027-01-01 10:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+- **[WARN]** (health_monitor): `prices`: prices stale 377s (>300s), 114 tokens
+
+## Error Alerts — 2027-01-01 10:49 UTC
+- **NEW** (1x): `Jan N N:N:N python3[TOK]: TS   TS   ℹ️ hotset failure TOK recorded (exec-policy refusal, no cooldown): TOK TOK — TOK bypass blocked in SHORT_BIAS (LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK_ENABLED)`
+- **NEW** (1x): `Jan N N:N:N python3[TOK]: TS   TS   → TOK: TOK bypass blocked in SHORT_BIAS (LONG_BIAS_BYPASS_SHORT_BIAS_BLOCK_ENABLED)`
+
+## Error Alerts — 2027-01-01 11:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2027-01-01 11:49 UTC
+- **NEW** (1x): `Jan N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BULL+TOK, allowing despite TOK filter`
+
+## Error Alerts — 2027-01-01 12:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)

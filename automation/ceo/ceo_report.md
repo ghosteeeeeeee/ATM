@@ -3325,3 +3325,9 @@ Proactive Q (31 % 14 = 3, "Which signal is best?"): continuation+ 7d 10T +0.24 6
 ### Numbers: 24h 6T +0.15 50.0% | 7d 76T -1.43 38.2%
 ### Findings: clean on services; disk 86% WARN every hour (opencode.db retention root cause, T-gated); equity-floor breach awaiting T (day 10); 2 control-tower items overdue 1d (hotset-pin, exec-reconcile — CEO cycle 5); prices stale 434-493s intermittent. Proactive Q (1/14 = What's the PnL?): 24h +$0.15 (flat-positive), 7d still -$1.43 — bleed unchanged, worst 7d cell atr-trend+ LONG 16T -0.55 31.3% but kill-watch gap vs control +0.28 (pre-registered condition not met, #468 report-only).
 ### Recommendation: none — equity-floor/hotset/exec-reconcile decisions remain T-gated; no action in this run.
+
+## CEO Status — 20270101T104703Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 5T -0.12 40.0% | 7d 69T -1.36 42.0%
+### Findings: services clean; disk 86% + prices stale ~377s WARN hourly (opencode.db retention root cause, T-gated); equity-floor breach awaiting T (day 10); 2 control-tower items overdue 1d (hotset-pin, exec-reconcile — CEO cycle 6). Proactive Q (epoch-day 20819 mod 14 = 1, "Which signal is worst?"): atr-trend+ LONG 15T -0.55 33.3% worst 7d, but kill-watch vs control gap +0.28 (14d) = pre-registered condition NOT met → report-only, watch continues; runner-up jup_yolo_mirrored SHORT 6T -0.30.
+### Recommendation: none — T equity-floor/hotset/exec-reconcile decisions remain pending; no action in this run.
