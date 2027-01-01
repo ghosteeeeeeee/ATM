@@ -16390,5 +16390,35 @@
     "category": "kill watch",
     "status": "suggested",
     "risk": "low"
+  },
+  {
+    "date": "2027-01-01T00:45:00Z",
+    "idea": "Block LONG when BTC regime = BEAR_TREND at entry (wrong-side macro gate)",
+    "rationale": "Both BTC TFs SHORT_BIAS while book runs 4.3:1 LONG; test whether LONGs against bearish BTC are the wrong-side population",
+    "expected_impact": "N/A — tested, REFUTED",
+    "category": "entry sniper",
+    "status": "rejected",
+    "risk": "low",
+    "result": "NO-SHIP: BEAR_TREND LONG is the BEST 30d btc_regime bucket (+0.46, 53.8%, n=39); weekly sign unstable; counter-trend LONGs mean-revert profitably in BEAR. Would kill winners. Prior: BTC_REGIME_ALIGN disabled."
+  },
+  {
+    "date": "2027-01-01T00:45:00Z",
+    "idea": "Block trades with confidence >= 90 (overconfidence/payoff trap)",
+    "rationale": "conf>=90 30d 158T -2.27 despite 54.4% WR — high conf losing net",
+    "expected_impact": "N/A — tested, REJECTED",
+    "category": "entry sniper",
+    "status": "rejected",
+    "risk": "low",
+    "result": "NO-SHIP: would kill 33 winners +$1.78/14d; conf>=90 bleed is jup_yolo_mirrored (73T -1.04) re-expressed = steer-002 arm-gap already HOLD; not independent."
+  },
+  {
+    "date": "2027-01-01T00:45:00Z",
+    "idea": "gapfloor-soak canonical 01-01 read",
+    "rationale": "pre-registered dual-limb bar (saved >= +$1.00 AND blocked WR < book WR)",
+    "expected_impact": "N/A — verdict executed",
+    "category": "kill",
+    "status": "done",
+    "risk": "low",
+    "result": "CLOSED NO-EDGE: n=55 PASS, saved +$1.02 PASS-at-margin, blocked WR 45.5% > book 40.0% = WR LIMB FAIL. Flip path dead; Flip-KPI rests on atrws-long-mirror 01-10."
   }
 ]

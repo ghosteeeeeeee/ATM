@@ -7521,5 +7521,16 @@
     "after": "",
     "rationale": "run #466 mandate creative",
     "impact": "logged, no live code touched"
+  },
+  {
+    "timestamp": "2027-01-01T00:45:00Z",
+    "agent": "brain_auditor",
+    "change": "gapfloor-soak-read disposition CLOSED NO-EDGE (canonical 01-01 read: n=55, saved +$1.02 PASS, blocked WR 45.5% > book 40.0% FAIL)",
+    "type": "kill",
+    "file": "data/shadow_disposition.json",
+    "before": "status=open, due 2027-01-01",
+    "after": "status=closed, no-edge, no CEO enforce consult",
+    "rationale": "Pre-registered: both limbs required; WR limb fails at n>=50 -> no-edge EXTEND-close",
+    "impact": "Flip-KPI path removed; atrws-long-mirror 01-10 now sole remaining flip path"
   }
 ]

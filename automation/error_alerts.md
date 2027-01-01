@@ -10316,3 +10316,18 @@
 ## Error Alerts — 2026-12-31 21:49 UTC
 - **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING — MOMENTUM`
 - **NEW** (1x): `Dec N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] ME TOK — continuum says DECLINING+LEAN_BULL+AT, allowing despite TOK filter`
+
+## Error Alerts — 2026-12-31 22:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2026-12-31 23:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2026-12-31 23:49 UTC
+- **REPEATED** (3x): `Dec N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] ME TOK BLOCKED — WARNING — MOMENTUM`
+
+## Error Alerts — 2027-01-01 00:00 UTC
+- **[WARN]** (freq_deviation_shadow): `continuation+`: FREQ DEVIATION UNDER source=continuation+ baseline=0.039/h current=0.000/h ratio=0.00 n_base=13 n_cur=0
+
+## Error Alerts — 2027-01-01 00:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
