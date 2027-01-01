@@ -3319,3 +3319,9 @@ Proactive Q (31 % 14 = 3, "Which signal is best?"): continuation+ 7d 10T +0.24 6
 ### Proactive Q (1/14 = What's the PnL?): 24h positive (first near-flat→positive stretch), 7d still -$1.36. Bleed sits loss-side: atr_sl_hit 19T -1.66, hard_max_loss 12T -0.89 (both 0% WR by construction — stops doing their job, not an entry-quality finding). Winners trail-exit (profit-monster-trail), losers stall un-armed per #467 autopsy.
 ### Findings: clean on services; disk 86% WARN + prices stale 493s (114 tokens) at 02:24Z; 2 overdue control-tower items (hotset-pin, exec-reconcile) awaiting CEO 4th cycle; equity-floor breach day 11 awaiting T.
 ### Recommendation: chase prices-stale probe (price_collector freshness) in the deep run; disk/opencode.db and equity-floor items remain T-gated, no action taken here.
+
+## CEO Status — 20270101T064703Z
+### Health: pipeline=active guardian=active open_pos=0
+### Numbers: 24h 6T +0.15 50.0% | 7d 76T -1.43 38.2%
+### Findings: clean on services; disk 86% WARN every hour (opencode.db retention root cause, T-gated); equity-floor breach awaiting T (day 10); 2 control-tower items overdue 1d (hotset-pin, exec-reconcile — CEO cycle 5); prices stale 434-493s intermittent. Proactive Q (1/14 = What's the PnL?): 24h +$0.15 (flat-positive), 7d still -$1.43 — bleed unchanged, worst 7d cell atr-trend+ LONG 16T -0.55 31.3% but kill-watch gap vs control +0.28 (pre-registered condition not met, #468 report-only).
+### Recommendation: none — equity-floor/hotset/exec-reconcile decisions remain T-gated; no action in this run.
