@@ -10406,3 +10406,16 @@
 
 ## Error Alerts — 2027-01-01 12:24 UTC
 - **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2027-01-01 13:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2027-01-01 13:49 UTC
+- **NEW** (1x): `Jan N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says DECLINING+LEAN_BEAR+AT, allowing despite TOK filter`
+
+## Error Alerts — 2027-01-01 14:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+- **[WARN]** (health_monitor): `prices`: prices stale 438s (>300s), 114 tokens
+
+## Error Alerts — 2027-01-01 14:49 UTC
+- **NEW** (1x): `Jan N N:N:N python3[TOK]: TS   TS   ✅ [TOK-TOK-OVERRIDE] TOK TOK — continuum says RECOVERY+NEUTRAL+TOK, allowing despite TOK filter`

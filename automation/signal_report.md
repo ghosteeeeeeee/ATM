@@ -1,5 +1,5 @@
 # Signal Performance Report
-**Generated:** 2027-01-01 06:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2027-01-01 12:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
 - **Total trades (all time):** 4,521 | **WR:** 51.9% | **PnL:** -165.10%
@@ -50,6 +50,7 @@ None found. Top performers are already enabled.
 
 | Date | Commit | Change |
 |------|--------|--------|
+| 2027-01-01 | eb85bb2 | brain_auditor: audit run #469 — 0 config changes, 3 creative... |
 | 2026-12-31 | 5070e38 | ops: retention re-run #8 (162,720 rows, VACUUM -74MB) + favo... |
 | 2026-12-30 | 421abaf | signals: add stoch-extreme — %K(300) extreme fade, shipped O... |
 | 2026-12-28 | 5707501 | auto_1hr: hourly analysis 2026-12-28 13:50 UTC — no config c... |
