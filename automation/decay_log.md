@@ -2903,3 +2903,5 @@
 [2026-12-31 12:51 UTC] No signals with sufficient trades in 24h window
 [2026-12-31 18:51 UTC] === Signal Decay Detector (rapid-response) ===
 [2026-12-31 18:51 UTC] No signals with sufficient trades in 24h window
+[2027-01-01 00:51 UTC] === Signal Decay Detector (rapid-response) ===
+[2027-01-01 00:51 UTC] No signals with sufficient trades in 24h window
