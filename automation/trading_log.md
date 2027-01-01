@@ -63126,3 +63126,18 @@ No storm (window-min -0.44% / at-run +0.07% — both inside gate).
 - equity < $10 floor — CRITICAL already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2027-01-01 20:19 UTC] Daily Orchestrator — retention #9 documented (executed 08:25 by dead run), sweep clean, 0 trading changes
+
+**TLDR:** The 08:11 orchestrator run executed retention re-run #9 in full (F1–F3 + verification all PASS) but died at 08:33 on an auto-rejected `/proc` inspection before writing any records. This run reconstructed the execution from journalctl, wrote Execution Record #9, and completed the sweep. 0 trading changes, 0 constants touched.
+
+1. **price_history retention re-run #9 — RETRO-DOCUMENTED (executed 08:25–08:32 by the 08:11 run):** F1 export `data/price_history_gt30d_20270101.gz` (692KB, **163,963 rows** exact census match, keep ≥2027-01-08) → F3 batched delete **164,076** (5,068,783 → 4,904,707, >30d residual 113 in-flight) → F2 7 timers stopped, drained 40s 0 handles, VACUUM signals rc=0 (→400,330,752 B) + coin_tracker rc=0 (→2.9G) → timers restored, **pre/post diff IDENTICAL** (7 active + 2 dormant) → stale `20261225.gz` deleted (keep-until reached, #4 lesson applied). Verification all PASS: quick_check ok both DBs, freelist 0, db-locked 0, smoke OK, pipeline resumed 08:27:31 Portfolio clean 08:28–08:32, 0 Tracebacks. Disk 86%→85%→86% (rounding; opencode.db 15G freelist=0 = sole material driver, standing RECOMMEND-to-T). Detail: Execution Record #9 in plan file.
+2. **INCIDENT — 08:11 run died undocumented:** completed #9 + verification, then chased a false-alarm price_collector "idle" PID via `/proc/2236748/*` → permission auto-reject (command guard) → service exit 08:33:53 with no records/commits. Price-collector was healthy (timer restarted 08:27:31 after vacuum, runs normally through 20:16). **Lesson: orchestrator uses journalctl/systemctl only, never /proc.** Recovery = this run.
+
+**Sweep (all PASS):** health: disk WARN hourly (86%, residual = opencode.db standing rec) + prices stale 438s ×2 (16:24/17:24, 114 tokens) **self-recovered by 18:24** · auditor-verify OK ×8/24h (0 violations) · pipeline 0 Tracebacks / 0 db-locked, Portfolio 20:19 clean (1 open | 4 closed | −0.20) · signals_hermes quick_check ok freelist 0 · timers 79 + orchestrator running = 80 · stale .so cleaned (33 by 08:11 run + 38 by this run, /tmp 1.2G) · signal_report 0 inversions · blacklist COMPLETE 77/0 KEEP · 01-01 reads already served by brain_auditor #464/#465/#468 (win-capture EXTEND 01-08, leaderboard BLOCKED, gapfloor CLOSED NO-EDGE) · 0 new plan files since 12-23 · constants: working tree clean, FAVORITES_LONG=set() in HEAD (favorites_updater ADA demote, automation-owned, committed) · **0 constants changed by me, 0 trading changes.**
+
+**Readiness:** 1 open (BTC continuum-osc+ LONG, opened 16:32, bracketed) · 24h 4T 50% NET −$0.21 payoff 0.22 (TIER-H net FAIL) · 7d 65T −$1.80 · 14d 169T −$4.21 · size **0.25x** file truth (inert) · chop protocol ACTIVE ~218th hr · equity **$4.24 < $10 floor = AWAITING T (day 11, report-only)** · circuit-breaker FIRED 154 runs = SHADOW-ONLY rec to T (standing).
+
+**RECOMMENDATIONS TO T (not acted):** equity-floor keep/pause/kill-switch (day 11) · breaker SHADOW-ONLY ack · hotset-pin BINARY (6th) · exec-reconcile owner (6th) · kill-vacuum 3/3 · bb-squeeze+ kill ack · pump-chain+ kill ack · LONG_RSI_CEILING 75→70 (#434) · opencode.db 15G retention · mtf_macd_tuner.db 826M prune · rr/pump-exit profit-lock GO.
+
+**NEXT:** retention #10 eligible ≥01-02 08:25 (df≥85%) · 01-04 queue (kill-4 refill, pnl-usdt T-decisions, prearmed answer, atrtrend clonehunt — brain/CEO) · 01-05 structure-flip interim · 01-08 win-capture re-read + continuation clonehunt · standing T items.

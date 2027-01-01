@@ -3337,3 +3337,9 @@ Proactive Q (31 % 14 = 3, "Which signal is best?"): continuation+ 7d 10T +0.24 6
 ### Numbers: 24h 6T -0.26 33.3% | 7d 66T -1.33 42.4%
 ### Findings: prices stale 438s (114 tokens, >300s gate) + disk 86% WARN hourly; 2 overdue CEO dispositions (hotset-pin, exec-reconcile) re-flagged 6th cycle. Proactive Q (20819 mod 14 = 1, "Which signal is worst?"): atr-trend+ LONG 11T -0.38 36.4% worst 7d, but 14d kill-watch gap +0.28 vs control = pre-registered condition NOT met → report-only; runner-up jup_yolo_mirrored SHORT 6T -0.30. bb-squeeze+ 5T -0.18 = pre-kill trades (killed 12-28, holding).
 ### Recommendation: T to clear equity-floor (day 12) + 2 overdue dispositions; investigate prices-stale 438s blip if it repeats next tick.
+
+## CEO Status — 20270101T184704Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 4T -0.18 50.0% | 7d 65T -1.24 43.1%
+### Findings: rotating Q = What's the PnL? — 7d negative: loss-side exits -2.65 vs profit-monster-trail +1.11; hard_max_loss -0.79 = definitional cut-bleed, not entry quality. Also: disk WARN 86%, prices stale 438s x2, equity $4.57 < $10 awaiting T day 12, 2 control-tower items OVERDUE 1d (8th cycle)
+### Recommendation: T to rule on equity-floor + 2 overdue dispositions; disk (opencode.db 15G) and stale prices need owner outside this run

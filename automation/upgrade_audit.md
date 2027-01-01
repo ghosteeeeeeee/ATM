@@ -1801,3 +1801,39 @@ health: disk WARN hourly (85%, residual = opencode.db standing rec) · auditor-v
 3. 01-01 reads: win-side-capture-shadow · capture-leaderboard-giveback · gapfloor-soak re-read
 4. 12-26 ×5 + 12-27 ×3 queues — brain_auditor-owned
 5. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+
+---
+
+## Session 2027-01-01 20:19 UTC — daily_orchestrator
+
+**Scope:** 12h sweep + recovery/documentation of the dead 08:11 run (retention #9 executed but undocumented).
+
+### Plan evaluations
+| Item | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| price_history retention re-run #9 | L1 (ops) | MED (disk) | ✅ EXECUTED 08:25 (by 08:11 run) + ✅ DOCUMENTED 20:19 (this run) | Gate met (df 86%, ≥24h4m since #8). F1–F3 + verification all PASS per journalctl reconstruction; Execution Record #9 written retroactively. Next eligible ≥01-02 08:25. |
+| 01-01 reads (win-side-capture-shadow · capture-leaderboard-giveback · gapfloor-soak re-read) | — | MED | ✅ already served | brain_auditor #464/#465/#468: win-capture EXTEND 01-08 (bars FAIL), leaderboard BLOCKED upstream, gapfloor CLOSED NO-EDGE. Not orchestrator scope. |
+| /tmp stale .so cleanup | L1 (ops) | LOW | ✅ DONE | 33 files (08:11 run) + 38 files (this run) deleted; /tmp 1.2G. |
+| Stale exports | L1 (ops) | LOW | ✅ DONE | 20261225 deleted by 08:11 run (keep ≥01-01 reached, date-checked). 20261226/30/31 within keep windows. |
+| new plan files since 12-23 | — | — | ⏳ none | 0 files newer than price_history_retention_30d.md (12-31, record #9 appended today). |
+| candidate .py diffs in git status | — | — | ✅ benign | bollinger_squeeze long/short candidates = hourly backtest-stats regen (expected churn). |
+| CEO dispositions (equity-floor day 11 · hotset-pin BINARY 6th · exec-reconcile 6th · breaker SHADOW-ONLY · 8 other owed) | CEO | HIGH | ⏳ blocked on T | No new CEO instructions since 08:25. Report-only, nothing touched. |
+
+### Implemented this session
+1. **Retention #9 documentation recovery** — Execution Record #9 + trading_log + this entry + CURRENT.md; incident lesson recorded (never /proc).
+2. **Stale .so cleanup** — 38 files.
+3. **Nothing else** — 0 trading changes, 0 constants touched.
+
+### Sweep (all PASS)
+health: disk WARN hourly 86% (opencode.db standing rec) · prices stale ×2 self-recovered · auditor-verify OK ×8 · pipeline 0 Tracebacks / 0 db-locked, Portfolio 20:19 clean (1 open | 4 closed | −0.20) · quick_check ok signals freelist 0 · timers 79+running=80 · 0 inversions · blacklist COMPLETE · constants working tree clean · equity $4.24 < $10 = AWAITING T (day 11, report-only) · breaker FIRED 154 = SHADOW-ONLY rec standing.
+
+### Incident (08:11 run)
+Service completed retention #9 F1–F3 + verification, then auto-rejected on `/proc/2236748` inspection (false-alarm price_collector chase) and exited 08:33:53 without records/commits. Recovered this run. price_collector verified healthy (timer active since 08:27:31, runs normal through 20:16).
+
+### Success rate: 1/1 (sweep + recovery complete) · Cumulative: 29/29 since Oct 22
+### Next candidates (priority order)
+1. **CEO dispositions awaiting response** (equity-floor day 11 · hotset-pin BINARY · exec-reconcile owner · breaker SHADOW-ONLY + 8 owed) — blocked on T
+2. Retention re-run #10 — eligible 01-02 08:25 UTC; gate df≥85%
+3. 01-04 queue: kill-4 refill · pnl-usdt T-decisions · prearmed answer · atrtrend clonehunt (brain/CEO-owned)
+4. 01-05 structure-flip interim · 01-08 win-capture re-read + continuation clonehunt
+5. Pong items 1–6 / dead systemd units — BLOCKED on CEO

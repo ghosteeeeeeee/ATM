@@ -1,8 +1,8 @@
 # Signal Performance Report
-**Generated:** 2027-01-01 12:51 UTC | **Period:** Last 6h + 24h
+**Generated:** 2027-01-01 18:51 UTC | **Period:** Last 6h + 24h
 
 ## Overall Stats
-- **Total trades (all time):** 4,521 | **WR:** 51.9% | **PnL:** -165.10%
+- **Total trades (all time):** 4,522 | **WR:** 51.9% | **PnL:** -166.34%
 - **Date range:** 2026-07-29 → 2027-01-01
 
 ---
@@ -56,6 +56,5 @@ None found. Top performers are already enabled.
 | 2026-12-28 | 5707501 | auto_1hr: hourly analysis 2026-12-28 13:50 UTC — no config c... |
 | 2026-12-28 | 072cecb | signals: bb-squeeze+ KILL EXECUTED (brain_auditor #444 pre-r... |
 | 2026-12-26 | 1f52f16 | Daily trading system update (2026-12-26) |
-| 2026-12-25 | 705ae7a | signals: exec-time gap-floor gate shadow mode (MoE panel #3)... |
 
 *Changes to `scripts/hermes_constants.py`. Use `git show <commit>` for details.*

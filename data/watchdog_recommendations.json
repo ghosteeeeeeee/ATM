@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-01T17:35:35.505863+00:00",
+  "timestamp": "2027-01-01T20:05:36.380282+00:00",
   "steers": [
     {
       "severity": "warning",
@@ -20,8 +20,8 @@
     {
       "severity": "warning",
       "category": "health",
-      "title": "Arm rate 57.4% below break-even 70.0% (14d)",
-      "detail": "97 trades reached +0.4% momentum (+3.72 USDT) vs 72 stalled (-6.43). At current per-trade economics the book needs 70.0% of trades to reach momentum; actual 57.4% (gap -12.6pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 36% (n=14, -0.75). jup_yolo_mirrored SHORT reach 50% (n=10, -0.43). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
+      "title": "Arm rate 57.1% below break-even 69.9% (14d)",
+      "detail": "96 trades reached +0.4% momentum (+3.69 USDT) vs 72 stalled (-6.43). At current per-trade economics the book needs 69.9% of trades to reach momentum; actual 57.1% (gap -12.8pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 36% (n=14, -0.75). jup_yolo_mirrored SHORT reach 50% (n=10, -0.43). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
       "id": "steer-003"
     },
@@ -36,15 +36,15 @@
   ],
   "portfolio_health": "warning",
   "regime": {
-    "btc_15m": "LONG_BIAS",
+    "btc_15m": "NEUTRAL",
     "btc_4h": "LONG_BIAS",
     "continuum": "AT",
     "volatility": "LOW",
-    "zscore_tier": "STRONG_POS",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
     "acceleration_state": "POSITIVE",
     "volume_regime": "LOW",
-    "linreg_alignment": 0.75,
+    "linreg_alignment": 0.0,
     "wyckoff_phase": "UNKNOWN",
     "market_phase": "CALM",
     "trend_quality": "STRONG_UP"
