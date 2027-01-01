@@ -16534,5 +16534,15 @@
     "status": "COVERED-NO-NEW",
     "risk": "low",
     "test": "prior art prearm-BE-lock done 11-21 + structure-flip-early-exit open 01-20"
+  },
+  {
+    "date": "2027-01-01T20:55:00Z",
+    "idea": "ARM-BE-STOP refresh — re-measure the post-arm breakeven stop on the live book",
+    "rationale": "Verdict 2026-10-17 PASS (+5.94/30d) has sat 75d shadow-only with no registry entry while the exit stack moved under it (PREARM_LOCK_ENFORCE off 11-22, BE_ARM_PEAK_PCT 0.025). Armed-giveback class still bleeds (14d 11T -0.62, incl BTC #17647 -0.14 this run).",
+    "expected_impact": "14d cf +0.81 (fires 30, save +1.45 / fk cost +0.64, fk 15.6% of armed winners) · 30d cf +0.15 (fires 89, save +4.36 / cost +4.21, fk 16.7%) — all 3 bars PASS but 30d edge decayed 97% from Oct",
+    "category": "exit",
+    "status": "PASS-BUT-DECAYED — HOLD (do not flip live on +$0.15/30d); pre-registered re-read 2027-01-15, bar 30d net >= +$1.00 else close as NO-GO",
+    "risk": "low",
+    "test": "new script brain/analysis/arm_be_refresh_2027_01_01.py (selfcheck PASS), cross-validated against reference analysis/arm_breakeven_stop_2026-10-17.py on the same 30d window (armed 267 vs 268, fired 89 vs 89, NET +0.15 vs +0.15) — prior art: verdict brain/verdicts/2026-10-17_arm-breakeven-stop.md + session-brain hits 2026-12-08/2026-11-14"
   }
 ]

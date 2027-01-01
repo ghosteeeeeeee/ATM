@@ -5548,8 +5548,19 @@
       },
       "measurement": "re-run analysis/jup_short_blocked_clonehunt_2026-12-28.py with a token-breadth report and profile-filter variants (widen meta_rsi/vol filters ONLY if needed to reach 10 tokens — record which variant); units guard pnl_usdt only; write evidence_note_646 into this entry",
       "evidence_646": "Prior walk brain/jup_short_blocked_clonehunt_result.json: profile-filtered cohort collapsed to 4 tokens (BTC/ETH/HYPE/SOL) -> token|day fk 86.7% guaranteed overlap. Blocked cohort +$18.21/30d vs live -$0.39 = the wrong-side signal is LIVE and the right-side is GATED. Session-brain prior-art query (#464): 'have we walked spike filter blocked long entries clone hunt' + parent entry #408 = this re-walk path named explicitly, no other prior art."
+    },
+    {
+      "id": "arm-be-go-refresh-2027-01",
+      "stream": "ARM-BE-STOP (post-arm breakeven) CEO GO refresh — prior verdict 2026-10-17 PASS re-measured on the live book",
+      "kind": "eval",
+      "status": "open",
+      "created_at": "2027-01-01T20:55:00Z",
+      "owner": "brain_auditor #472",
+      "deadline": "2027-01-15T00:00:00Z",
+      "evidence": "brain/analysis/arm_be_refresh_2027_01_01.py (selfcheck PASS, cross-validated vs analysis/arm_breakeven_stop_2026-10-17.py: armed 267/268, fired 89/89, NET +0.15/+0.15). 14d universe: armed 96, fires 30, save +1.45, fk cost +0.64, fk 15.6% of armed winners, DELTA +0.81 = ALL BARS PASS. 30d universe: fires 89, save +4.36, cost +4.21, fk 16.7%, DELTA +0.15 = bars PASS but 97% decayed from the Oct verdict's +5.94. non-EXTREME scope: 14d +0.72 / 30d +0.07 (PASS). Units=pnl_usdt throughout, close-path walk (reference convention), fees ignored (fee delta ~0 between arms). Recommendation: HOLD — do not flip live on +$0.15/30d; pre-registered re-read 2027-01-15 with bar 30d net >= +$1.00, else close as NO-GO. Ship only if T wants the giveback risk-cap as insurance regardless of net return. ARM_BE_SHADOW_ENABLED stays True (zero behavior).",
+      "prior_art": "brain/verdicts/2026-10-17_arm-breakeven-stop.md (PASS, pre-registered for v6 exit-stack, CEO GO required); session-brain 2026-12-08 MFE-giveback prior (+78pp) and 2026-11-14 BE-lock implementation"
     }
   ],
-  "updated_at": "2027-01-01T04:45:00Z",
-  "updated_by": "brain_auditor #468"
+  "updated_at": "2027-01-01T20:55:00Z",
+  "updated_by": "brain_auditor #472"
 }

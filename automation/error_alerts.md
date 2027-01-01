@@ -10443,3 +10443,10 @@
 
 ## Error Alerts — 2027-01-01 19:24 UTC
 - **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2027-01-01 20:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 1 old logs, freed 0.0MB; journal vacuum -> 300M (freed 85.9M) (disk 86%)
+
+## Error Alerts — 2027-01-01 20:49 UTC
+- **NEW** (2x): `Jan N N:N:N python3[TOK]: TS   TS   🚨 [TOK-TOK] TOK TOK BLOCKED — WARNING: TOK level: -N.N% from high, +N.N% from low — blocking TOK entries`

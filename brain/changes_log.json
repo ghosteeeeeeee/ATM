@@ -7752,5 +7752,49 @@
     "after": "",
     "rationale": "flag for later fix",
     "impact": "none"
+  },
+  {
+    "timestamp": "2027-01-01T20:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #472 creative: ARM-BE-STOP re-measured on live book — 14d PASS +0.81 / 30d PASS-but-knife-edge +0.15 (Oct verdict was +5.94) = HOLD, no live flip",
+    "type": "creative",
+    "file": "brain/analysis/arm_be_refresh_2027_01_01.py",
+    "before": "verdict 2026-10-17 only, 75d stale, no registry entry",
+    "after": "fresh 14d/30d numbers + disposition entry with pre-registered 01-15 re-read bar",
+    "rationale": "pending CEO GO had no deadline and the exit stack changed under the verdict",
+    "impact": "analysis-only, zero behavior; arms the CEO decision with current data"
+  },
+  {
+    "timestamp": "2027-01-01T20:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #472 bugfix: recovery_replay --selfcheck fixed-n assert (>=80) rots on quiet books (side-find from #471, got 79)",
+    "type": "tweak",
+    "file": "brain/analysis/recovery_replay.py",
+    "before": "assert checked >= 80 and hit/checked > 0.80",
+    "after": "assert checked > 0 and checked >= 0.8*len(rows) and hit/checked > 0.80",
+    "rationale": "coverage-relative bar keeps intent (most losers checkable + vacuity holds) without rotting as trade counts drift",
+    "impact": "mandated selfcheck runs green again (exit 0); analysis-only, zero behavior"
+  },
+  {
+    "timestamp": "2027-01-01T20:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #472 joins refreshed: contrarian 20:30:54Z flip 48.3% n=7072 / floor 20:31Z n=4654 NO-EDGE FAIL / win-capture 20:31:26Z bars FAIL",
+    "type": "disposition",
+    "file": "data/contrarian_outcome_join.json",
+    "before": "stale from 16:30Z",
+    "after": "20:30-20:31Z",
+    "rationale": "join has no systemd producer — hand-run every audit",
+    "impact": "flip numbers and bars not poisoned by staleness"
+  },
+  {
+    "timestamp": "2027-01-01T20:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #472 disposition: ARM-BE-STOP GO refresh registered (kind=eval, due 2027-01-15) + hotset-pin/exec-reconcile re-flag 9th cycle",
+    "type": "disposition",
+    "file": "data/shadow_disposition.json",
+    "before": "ARM-BE pending GO with no entry; 2 CEO items overdue since 12-31",
+    "after": "1 new eval entry with pre-registered bar; 2 re-flagged",
+    "rationale": "deadlines recorded only inside prose get dropped (#288 lesson)",
+    "impact": "CEO sees a dated decision point instead of a 75-day-old verdict"
   }
 ]
