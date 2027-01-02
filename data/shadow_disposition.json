@@ -2236,7 +2236,8 @@
       "updated": "2026-12-28T04:54:34Z",
       "disposition_at": "2026-12-28T04:54:34Z",
       "disposition_by": "brain_auditor #444",
-      "last_read": "2026-12-31T00:44:00Z"
+      "last_read": "2026-12-31T00:44:00Z",
+      "re-flagged": "brain_auditor #475 12th cycle (deadline 2026-12-31 past, still awaiting CEO)"
     },
     {
       "id": "amplify-pumpchain-normal-short-early",
@@ -4742,7 +4743,8 @@
       "dispositioned_at": "2026-12-24T00:59:08Z",
       "dispositioned_by": "brain_auditor #424",
       "disposition": "2ND ESCALATION 2026-12-31 (deadline hit 00:00Z). Fresh evidence: guardian_orphan PG 30d=6, 7d=1, LAST occurrence 2026-12-25 00:05Z = 5-6 days clean (rate declining, but root fix still unshipped: after brain.py trade add timeout, RECONCILE HL before declaring no-trade — adopt existing open HL position into PG instead of leaving it for guardian market-close). Money path = needs owner (decider_run/brain.py + hl-sync-guardian) + bug_hunter before any ship; brain_auditor does not ship money-path fixes unaudited. Served by brain_auditor #461.",
-      "last_read": "2026-12-31T00:44:00Z"
+      "last_read": "2026-12-31T00:44:00Z",
+      "re-flagged": "brain_auditor #475 12th cycle (deadline 2026-12-31 past, still awaiting CEO)"
     },
     {
       "id": "amplify-why-not-2026-12-14",

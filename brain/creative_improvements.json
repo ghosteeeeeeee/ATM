@@ -16572,5 +16572,31 @@
     "status": "NO-SEPARATOR — 0/15 hits at p<0.00333 (best btc_score p=0.288); entry-side conclusively CLOSED at census level, do not re-mine entry metadata for arm prediction; route the gap to exit-side levers already in flight (ARM-BE 01-15, structure-flip 01-20)",
     "risk": "none",
     "artifact": "brain/analysis/arm_stall_metadata_census_2027_01_02.py + data/arm_stall_census_2027_01_02.json"
+  },
+  {
+    "date": "2027-01-02T04:53:39Z",
+    "idea": "Lower PM_TRAIL_ACTIVATE_PCT 0.40 -> 0.30 (arm earlier) — bounded CF candle-walk first",
+    "rationale": "Near-arm band (mfe 0.30-0.40) 14d 15T -0.97 (11 losers, 9/11 atr_sl_hit) never trails; arm-earlier CF would test whether locking those before ATR SL beats the fk cost on armed winners.",
+    "expected_impact": "Ceiling ~-$0.97/14d full save if all near-arm losers converted; fk cost on 93 armed winners unmeasured",
+    "category": "exit-side",
+    "status": "CLOSED-NO-SHIP #475 — TRIPLE PRIOR-ART (this entry was #474's suggestion, found wrong by #475): (1) arm-lower #439 LOGGED-REJECTED via census (changes_log 2026-12-29 audit #452: \"LOGGED-REJECTED arm-lower via census\"), (2) CEO_PROTECTED_FLAGS PM_TRAIL_ACTIVATE_PCT (hermes_constants.py:3690, 2026-09-06: \"MUST BE 0.40% — CEO kept raising... DO NOT CHANGE\"), (3) jup-trail-atr-arm-shadow default_action = \"NO CHANGE — PM_TRAIL_ACTIVATE_PCT stays 0.40% (CEO_PROTECTED_FLAGS)\". Also PREARM_LOCK_ENFORCE=False since CEO 11-22 = [0.25,0.40) micro-peak class is structure-stops-only by CEO ruling. No CF work order will ever open here; only T can override the protected flag.",
+    "risk": "n/a — closed",
+    "closed_by": "brain_auditor #475",
+    "closed_at": "2027-01-02T12:55:00Z",
+    "prior_art": [
+      "#439/#452 arm-lower census REJECTED",
+      "CEO_PROTECTED_FLAGS line 3690",
+      "jup-trail-atr-arm-shadow default NO CHANGE"
+    ]
+  },
+  {
+    "date": "2027-01-02T12:55:00Z",
+    "idea": "Candle-path arm-reach census — recompute 14d arm KPI (reach vs BE gap) from 1m closes instead of stored mfe_pct",
+    "rationale": "Arm KPI (reach 55.9% vs BE ~73%) is computed from stored mfe_pct, which #472 proved understates arming (~11/96 trades; DOT #17500 stored 0.284 vs candle path 0.442). #474 near-arm band (15T) and watchdog steer-006 gap (-16.4pp) inherit the same understatement. Full candle-walk census gives the TRUE BE gap; if understatement is ~5pp the gap narrows to ~-11pp, changing escalation urgency (kill-vacuum / arm-stack prioritization). Analysis-only, zero behavior.",
+    "expected_impact": "Corrected arm KPI; may narrow BE gap -16pp -> ~-11pp; informs 01-15 ARM-BE and kill-vacuum reads",
+    "category": "measurement",
+    "status": "suggested",
+    "risk": "low",
+    "prior_art": "#472 peak-source divergence (cited standing rule: always walk candles); no prior full census found in creative/changes/session-brain"
   }
 ]

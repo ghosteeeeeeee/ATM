@@ -7829,5 +7829,38 @@
     "after": "selfcheck PASS; data/arm_stall_census_2027_01_02.json written",
     "rationale": "arm-gap lever (steer-004) needed a multiplicity-disciplined full-field test; one-field-at-a-time prior tests left the composite question open",
     "impact": "diagnostic only — closes entry-metadata mining route, redirects to exit-side in-flight levers"
+  },
+  {
+    "timestamp": "2027-01-02T12:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #475 disposition: CLOSED #474 arm-threshold CF (PM_TRAIL_ACTIVATE 0.40->0.30) — triple prior-art: arm-lower #439/#452 LOGGED-REJECTED + CEO_PROTECTED_FLAGS hermes_constants.py:3690 (2026-09-06 DO NOT CHANGE) + jup-trail-atr-arm-shadow default NO CHANGE; also PREARM_LOCK_ENFORCE=False CEO 11-22 structure-stops-only ruling covers [0.25,0.40) class",
+    "type": "disposition",
+    "file": "brain/creative_improvements.json",
+    "before": "status: suggested (CF work order not opened)",
+    "after": "status: CLOSED-NO-SHIP (only T can override protected flag)",
+    "rationale": "#474 claimed no prior art; run-derived session-brain query surfaced the 2026-09-06 DO-NOT-CHANGE + #439 rejection",
+    "impact": "Prevents a work order against a CEO-protected flag; no trading behavior change"
+  },
+  {
+    "timestamp": "2027-01-02T12:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #475 dispositions: hotset-pin-approved-shadow + exec-reconcile-orphan-closes RE-FLAGGED 12th cycle (deadline 2026-12-31 past, still open awaiting CEO)",
+    "type": "disposition",
+    "file": "data/shadow_disposition.json",
+    "before": "status=open (11th flag)",
+    "after": "status=open + re-flag note 12th cycle",
+    "rationale": "Overdue CEO-owned items must stay visible until dispositioned",
+    "impact": "Report-only"
+  },
+  {
+    "timestamp": "2027-01-02T12:55:00Z",
+    "agent": "brain_auditor",
+    "change": "Audit #475 joins refreshed unconditionally: contrarian 12:31:07Z flip 48.3% n=7072 / floor 12:31:34Z NO-EDGE FAIL / win-capture bars FAIL due 01-08 + new creative: candle-path arm-reach census (suggested, analysis-only)",
+    "type": "disposition",
+    "file": "data/contrarian_outcome_join.json, data/floor_admit_outcome_join.json, data/win_capture_join.json",
+    "before": "12:31Z pre-run (stale from 08:30Z)",
+    "after": "12:31Z this run",
+    "rationale": "Mandate: refresh joins every run (no systemd producer)",
+    "impact": "KPI inputs fresh"
   }
 ]
