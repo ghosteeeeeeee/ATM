@@ -63611,3 +63611,35 @@ Storm: **no storm** — window-min +0.04% / at-run +0.39% (gate does not fire)
 - equity < $10 floor — CRITICAL already on kanban (report-only)
 
 BY: auto_1hr
+
+## [2027-01-02 10:50 UTC] Hourly Analysis
+
+**Trades:** 0 closed last hour; 1 open (BTC ai-trader-auto SHORT net +0.02, +0.22%, open 02:12Z)
+**PnL NET:** hour $0.00 · 24h NET -$0.30 (gross -$0.26, fees $0.04, payoff 0.71, WR 25.0%, n=4) · 7d NET -$1.76 (n=65, WR 43.1%, payoff 0.65) · 14d NET -$4.62 (n=161, WR 43.5%, payoff 0.59) — size-reduce **0.25x** (file truth)
+
+Storm: **no storm** — window-min -0.18% / at-run +0.29% (gate does not fire)
+
+**Changes:** none — no trigger met
+
+**No Change Needed:**
+- atr_sl_hit 2/4 = 50% > 40% but tpsl_utils.py fix deployed (chop floor 0.60% at line 514) — no action
+- **CHOP FLAG FIRES 233rd hr:** unarmed 3/4 = 75% > 70% (unarmed WR 0% net -0.37, armed 1T 100% net +0.07) — report-only, no new gate; stall stack owns the fix
+- entry quality: 0 new closes; 24h 1 winner (manual_trail_hit +0.07)
+- inversion 0; freq 0 close/hr; guardian_orphan 0; 0%-WR n>=3 EMPTY (1h+24h)
+- boost NO CANDIDATE — max n=1 per signal in 24h (needs n>=5)
+- NO REVERT — atr-trend+ post (open>=12-20 08:55, PINNED 1.0→1.4) 27T/20tok 37.0% net -0.89 both limbs fail BUT control other-LONG same window 88T/38tok 45.5% net -2.23 also fell = tape; rider post-revert (open>=12-27 13:50) 11T/11tok 54.5% net -0.12, control other-SHORT same window 16T/8tok 37.5% net -0.77 also fell = tape, n<20 EARLY for re-boost
+- [ARM-BOOST-SHADOW] continuation+ 19/78.9%/+0.55, atr-trend- 15/60.0%/+0.19, btc-pump-rider+ 102/67.6%/+3.43, bb-squeeze+ 31/71.0%/+0.83 (collect only)
+- PG-NETTED 0 lines → no new signatures, silent
+- regime 48h NOT NEUTRAL (HIGH 1T -0.07 / NORMAL 8T 37.5% net -0.38) — no size action (already 0.25x)
+- 7d direction mix (report-only): LONG 48 : SHORT 17 = 2.8:1 — LONG net -0.96, SHORT net -0.80
+- hour-nets 12h: only 02:00 +0.07 — no 3-hour negative streak
+- pump-chain+ KILL RATIFIED pending T ack; warrior-sr-confirm+ KILL EXECUTED 12-14; bb-squeeze+ steer-004 kill eval owns
+- No constants change → no signal_versions entry
+
+**Open Questions:**
+- 24h NET -$0.30, WR 25.0%, payoff 0.71 (n=4) — TIER-H net 24h FAIL
+- CHOP FLAG at 75% unarmed — 233rd consecutive watch
+- pnl_usdt numeric(15,2) precision zeroing closes — schema fix on kanban, report-only
+- equity < $10 floor — CRITICAL already on kanban (report-only)
+
+BY: auto_1hr
