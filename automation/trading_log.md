@@ -63528,3 +63528,20 @@ Storm: **no storm** — window-min -0.30% / at-run -0.21% (gate does not fire)
 - equity < $10 floor — CRITICAL already on kanban (report-only)
 
 BY: auto_1hr
+
+## Daily Orchestrator run — 2027-01-02 08:11–08:35 UTC
+
+**Retention re-run #10 EXECUTED (sole time-gated candidate):**
+- Gate: df 86% ≥85% ✓, ≥24h since #9 ✓ (eligible 08:25, executed 08:25–08:32)
+- F1 export: `price_history_gt30d_20270102.gz` 694,891B, 162,607 rows (census 161,477 + 1,130 in-flight) — keep ≥01-09
+- F3 delete: 162,607 rows (1 batch + terminal 0), price_history 5,068,183 → 4,906,716
+- F2 VACUUM: signals_hermes.db → 399,446,016B, coin_tracker.db → 3,052,867,584B, both rc=0; 7 timers stopped→drained (0 handles)→restarted, pre/post TIMER SET IDENTICAL
+- Stale export cleanup: 20261226.gz deleted (keep ≥01-02 reached); 20261230/31/20270101 untouched
+- Verification: count 4,906,716 / >30d residual 226 · quick_check ok both, freelist 0 · 0 "database is locked" · schema smoke OK · pipeline resumed 08:28:36, Portfolio clean through 08:32:32, 0 Tracebacks · timers 79
+- Disk unchanged 86% (opencode.db 15G freelist=0 sole driver — standing RECOMMEND-to-T)
+- Incident lesson applied: no /proc inspection this run (journalctl/systemctl only)
+
+**Sweep:** auditor-verify OK ×10 · 0 inversions · constants clean · blacklist COMPLETE · 0 new plans · git diffs benign (bollinger candidate regen)
+**0 trading changes, 0 constants touched, 0 CEO decisions made.** Equity $4.17 < $10 floor = AWAITING T (day 12, report-only).
+
+BY: daily_orchestrator

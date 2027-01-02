@@ -1837,3 +1837,35 @@ Service completed retention #9 F1–F3 + verification, then auto-rejected on `/p
 3. 01-04 queue: kill-4 refill · pnl-usdt T-decisions · prearmed answer · atrtrend clonehunt (brain/CEO-owned)
 4. 01-05 structure-flip interim · 01-08 win-capture re-read + continuation clonehunt
 5. Pong items 1–6 / dead systemd units — BLOCKED on CEO
+
+---
+
+## Session: 2027-01-02 08:11–08:35 UTC — daily_orchestrator
+
+**Scope:** routine 12h run. Retention #10 was the sole time-gated candidate (eligible 08:25, df≥85%) — executed + verified. 0 trading changes, 0 constants touched.
+
+### Plan evaluations
+| Item | Difficulty | Value | Status | Reason |
+|---|---|---|---|---|
+| price_history retention re-run #10 | L1 (ops) | MED (disk) | ✅ EXECUTED 08:25–08:32 (this run) | Gate met (df 86%, ≥24h4m since #9). F1 export 162,607 rows (694,891B) → F3 delete 162,607 (5,068,183→4,906,716) → F2 VACUUM signals 399,446,016B + coin_tracker 3,052,867,584B rc=0 → 7 timers IDENTICAL → all verification PASS. Execution Record #10 written in-plan. Next eligible ≥01-03 08:25. |
+| Stale export cleanup | L1 (ops) | LOW | ✅ DONE | 20261226 deleted (keep ≥01-02 reached, date-checked per #4 lesson). 20261230/31 + 20270101 within keep windows. |
+| /tmp stale .so cleanup | L1 (ops) | LOW | ✅ nothing to do | 0 `.*.so` present at scan. |
+| new plan files since 01-01 | — | — | ⏳ none | 0 files newer than price_history_retention_30d.md (01-01 20:20, record #10 appended today). |
+| candidate .py diffs in git status | — | — | ✅ benign | bollinger_squeeze long/short candidates = hourly backtest-stats regen (expected churn). |
+| CEO dispositions (equity-floor day 12 · hotset-pin · exec-reconcile · breaker SHADOW-ONLY + 9 other owed) | CEO | HIGH | ⏳ blocked on T | No new CEO instructions since #474. Report-only, nothing touched. |
+
+### Implemented this session
+1. **Retention #10 executed + documented** — full F1–F3 + verification, Execution Record #10 in plan, this entry, trading_log, CURRENT.
+2. **Stale export cleanup** — 1 file (20261226).
+3. **Nothing else** — 0 trading changes, 0 constants touched.
+
+### Sweep (all PASS)
+health: disk WARN hourly 86% (opencode.db standing rec) · auditor-verify OK ×10 (07:24 latest) · pipeline 0 Tracebacks / 0 db-locked, Portfolio 08:32 clean (1 open | 4 closed | −0.17) · signals+coin_tracker quick_check ok freelist 0 · timers 79 · 0 inversions (signal_report) · blacklist COMPLETE (77 tokens, 0 KEEP) · constants working tree clean · equity $4.17–4.24 < $10 = AWAITING T (day 12, report-only) · breaker FIRED 157 = SHADOW-ONLY rec standing · price_collector healthy 08:32 (no /proc — lesson applied).
+
+### Success rate: 1/1 · Cumulative: 30/30 since Oct 22
+### Next candidates (priority order)
+1. **CEO dispositions awaiting response** (equity-floor day 12 · hotset-pin · exec-reconcile · breaker SHADOW-ONLY + 9 owed) — blocked on T
+2. Retention re-run #11 — eligible 01-03 08:25 UTC; gate df≥85% (opencode.db-driven, likely daily now)
+3. 01-04 queue: kill-4 refill · pnl-usdt T-decisions · prearmed answer · atrtrend clonehunt · tat-candle-walk (brain/CEO-owned)
+4. 01-05 structure-flip interim · 01-08 win-capture re-read + continuation clonehunt + capture-leaderboard
+5. Pong items 1–6 / dead systemd units — BLOCKED on CEO
