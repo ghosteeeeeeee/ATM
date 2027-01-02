@@ -1,11 +1,11 @@
 {
-  "timestamp": "2027-01-02T06:35:41.122823+00:00",
+  "timestamp": "2027-01-02T07:05:41.477316+00:00",
   "steers": [
     {
       "severity": "urgent",
       "category": "health",
       "title": "Losing streak: 12/20 recent trades lost",
-      "detail": "Win rate 35% over last 20 trades. Total PnL: -0.35 USDT. 8/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x6, hard_max_loss x3, manual_sl_hit x1.",
+      "detail": "Win rate 35% over last 20 trades. Total PnL: -0.35 USDT. 8/12 losses never armed (MFE<0.40%) = chop cohort, not wrong-side; arm-rate/stall stack owns the fix. Exits: atr_sl_hit x6, hard_max_loss x3, profit-monster-trail x1.",
       "auto_executable": false,
       "id": "steer-001"
     },
@@ -55,14 +55,14 @@
     "btc_15m": "LONG_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "BELOW",
-    "volatility": "NORMAL",
+    "volatility": "LOW",
     "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "FLAT",
-    "volume_regime": "NORMAL",
+    "acceleration_state": "POSITIVE",
+    "volume_regime": "LOW",
     "linreg_alignment": 0.0,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "CALM",
+    "market_phase": "DECLINING",
     "trend_quality": "STRONG_UP"
   },
   "open_count": 1
