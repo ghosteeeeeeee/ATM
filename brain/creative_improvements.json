@@ -16544,5 +16544,23 @@
     "status": "PASS-BUT-DECAYED — HOLD (do not flip live on +$0.15/30d); pre-registered re-read 2027-01-15, bar 30d net >= +$1.00 else close as NO-GO",
     "risk": "low",
     "test": "new script brain/analysis/arm_be_refresh_2027_01_01.py (selfcheck PASS), cross-validated against reference analysis/arm_breakeven_stop_2026-10-17.py on the same 30d window (armed 267 vs 268, fired 89 vs 89, NET +0.15 vs +0.15) — prior art: verdict brain/verdicts/2026-10-17_arm-breakeven-stop.md + session-brain hits 2026-12-08/2026-11-14"
+  },
+  {
+    "date": "2027-01-02T00:47:06Z",
+    "idea": "jup-liq+/global trend-stamp veto (block LONG when btc_regime=BEAR_TREND / coin SHORT_BIAS)",
+    "rationale": "Watchdog rec #2: ETH #17650 jup-liq+ LONG fired into 3/3 bearish stamps (BEAR_TREND/BELOW/SHORT_BIAS), never armed, -0.11. jup_liq_cascade.py has zero regime consult (direction = cascade died_side only).",
+    "expected_impact": "n/a — tested, no edge",
+    "category": "entry sniper",
+    "status": "NO-SHIP — opposed-btc-stamp LONG cohort 30d 39T -0.36 WR 51.3% vs aligned 288T -4.03 WR 50.7% (stamps do not separate); jup-liq+ all-time n=5, opposed n=2 = 1W(#16958)+0.06 / 1L(#17650)-0.11 (veto kills a winner); prior: copy-trader trend filter kept zero-blocks 2026-11-05, btc_regime gates #465/#467 rejected, entry-side CLOSED #412-414",
+    "risk": "low"
+  },
+  {
+    "date": "2027-01-02T00:47:06Z",
+    "idea": "Block entries with staleness_minutes < 5 (fresh signals: 305T -7.70 47.9% vs 5-15m: 76T +0.19 55.3%)",
+    "rationale": "Fresh-signal cohort net-negative 30d — apparent freshness penalty",
+    "expected_impact": "n/a — tested, confounded",
+    "category": "entry sniper",
+    "status": "REFUTED — would block 80% of the book (305/381), mix-confounded (signal composition drives the buckets), and the real failure mode is already covered by the 'stale candles' exec-policy refusal; freshness-loses is not causal",
+    "risk": "n/a"
   }
 ]

@@ -7796,5 +7796,27 @@
     "after": "1 new eval entry with pre-registered bar; 2 re-flagged",
     "rationale": "deadlines recorded only inside prose get dropped (#288 lesson)",
     "impact": "CEO sees a dated decision point instead of a 75-day-old verdict"
+  },
+  {
+    "timestamp": "2027-01-02T00:47:06Z",
+    "agent": "brain_auditor",
+    "change": "Audit #473 joins refreshed: contrarian 00:30:50Z flip 48.3% n=7072 / floor 00:41:44Z n=4661 NO-EDGE FAIL / win-capture 00:42:17Z distinct 33 capture 0.576 bars FAIL + shadow_trader --report 00:42Z (hold +7993 vs hard_max -64897 = TRAIL-OR-NOTHING)",
+    "type": "disposition",
+    "file": "data/contrarian_outcome_join.json, data/floor_admit_outcome_join.json, data/win_capture_join.json",
+    "before": "prior-run 20:30/20:31Z",
+    "after": "2027-01-02 00:30/00:41/00:42Z",
+    "rationale": "mandated unconditional refresh — contrarian join has no systemd producer; stale join poisons flip numbers",
+    "impact": "flip/bars numbers current for this audit; 0 behavior change"
+  },
+  {
+    "timestamp": "2027-01-02T00:47:06Z",
+    "agent": "brain_auditor",
+    "change": "Audit #473 dispositions: hotset-pin-approved-shadow + exec-reconcile-orphan-closes RE-FLAGGED 10th cycle (deadline 12-31 passed, still status=open)",
+    "type": "disposition",
+    "file": "data/shadow_disposition.json",
+    "before": "open, overdue 12-31",
+    "after": "open, re-flagged 10th cycle in kanban",
+    "rationale": "CEO decisions still owed; kanban re-flag keeps them visible",
+    "impact": "report-only"
   }
 ]
