@@ -3356,3 +3356,9 @@ Proactive Q (31 % 14 = 3, "Which signal is best?"): continuation+ 7d 10T +0.24 6
 ### Findings: 2 overdue decision items (hotset-pin-approved-shadow, exec-reconcile-orphan-closes, 10th re-flag, both owner=T); worst 7d signal = jup_yolo_mirrored SHORT 6T -0.30 WR 33.3% (n small, monitor only); disk 86% WARN x4 (opencode.db standing cause, known); equity $4.24 < $10 floor still AWAITING T (day 11-12).
 ### Recommendation: none new — escalate the two overdue dispositions + equity-floor decision to T; disk root-cause (opencode.db compaction) remains T-side.
 
+
+## CEO Status — 20270102T064706Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 4T -0.26 25.0% | 7d 66T -1.27 42.4%
+### Findings: Worst signal (7d, rotating Q): jup_yolo_mirrored SHORT 6T -0.30 WR 33.3%; runner-up atr-trend+ LONG 10T -0.26 is already on kill-watch (gap +0.61, pre-registered condition not met — do not re-derive). Alerts: recurring disk 86% WARN + one ai-trader-auto freq-deviation WARN 03:00Z. 2 control-tower items overdue 1d (hotset-pin, exec-reconcile) — both default-packeted.
+### Recommendation: none — disk 86% and equity-floor breach already escalated to T; status run changes nothing.

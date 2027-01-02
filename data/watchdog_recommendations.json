@@ -1,5 +1,5 @@
 {
-  "timestamp": "2027-01-02T04:35:40.417590+00:00",
+  "timestamp": "2027-01-02T06:35:41.122823+00:00",
   "steers": [
     {
       "severity": "urgent",
@@ -20,88 +20,50 @@
     {
       "severity": "warning",
       "category": "health",
-      "title": "Signal 'jup_yolo_mirrored' payoff trap: 65.5% WR but -0.29 USDT",
-      "detail": "29 trades at 65.5% WR still net -0.29 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen. Arm split: armed 16T +0.89 vs unarmed 13T -1.18 \u2014 arm-gap (unarmed bleed), not exit ownership (mfe>=0.4% basis).",
+      "title": "Signal 'jup_yolo_mirrored' payoff trap: 64.3% WR but -0.31 USDT",
+      "detail": "28 trades at 64.3% WR still net -0.31 USDT in last 14 days \u2014 avg win < avg loss (payoff < 1). High WR hides it from the kill screen. Arm split: armed 15T +0.87 vs unarmed 13T -1.18 \u2014 arm-gap (unarmed bleed), not exit ownership (mfe>=0.4% basis).",
       "auto_executable": false,
       "id": "steer-003"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Arm rate 57.6% below break-even 73.7% (14d)",
-      "detail": "95 trades reached +0.4% momentum (+3.03 USDT) vs 70 stalled (-6.25). At current per-trade economics the book needs 73.7% of trades to reach momentum; actual 57.6% (gap -16.1pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 36% (n=14, -0.75). jup_yolo_mirrored SHORT reach 50% (n=10, -0.43). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
+      "title": "Arm rate 57.3% below break-even 73.6% (14d)",
+      "detail": "94 trades reached +0.4% momentum (+3.01 USDT) vs 70 stalled (-6.25). At current per-trade economics the book needs 73.6% of trades to reach momentum; actual 57.3% (gap -16.3pp). Low-reach cohorts (n>=8, reach<55%): bb-squeeze+ LONG reach 36% (n=14, -0.75). jup_yolo_mirrored SHORT reach 50% (n=10, -0.43). Trail-or-nothing: the lever is the arm/stall stack \u2014 entry-side filters measured-rejected (#412-414), signal kills re-route bleed (kill-vacuum 2/3).",
       "auto_executable": false,
       "id": "steer-004"
     },
     {
       "severity": "warning",
       "category": "health",
-      "title": "Equity $4.41 below $10 floor (health 5/10)",
-      "detail": "R1 30d DD -241.7% of equity \u00b7 NS1 7d -0.0288 \u00b7 snapshot 2027-01-01T06:00:03.849670+00:00. Brake state: size-reduce 0.25x is INERT (floors to HL min $11, #293) \u2014 keep / pause entries / kill-switch is T's decision (escalated 2026-12-21 08:20Z); no trade path touched by this steer.",
+      "title": "Equity $4.19 below $10 floor (health 5/10)",
+      "detail": "R1 30d DD -260.3% of equity \u00b7 NS1 7d -0.0292 \u00b7 snapshot 2027-01-02T06:00:05.799331+00:00. Brake state: size-reduce 0.25x is INERT (floors to HL min $11, #293) \u2014 keep / pause entries / kill-switch is T's decision (escalated 2026-12-21 08:20Z); no trade path touched by this steer.",
       "auto_executable": false,
       "id": "steer-005"
+    },
+    {
+      "severity": "info",
+      "category": "regime",
+      "title": "BTC timeframes disagree \u2014 chop protocol",
+      "detail": "15m=LONG_BIAS vs 4h=SHORT_BIAS: no fresh directional entries until a side sustains 15-30m WITH volume; trail-family first.",
+      "auto_executable": false,
+      "id": "steer-006"
     }
   ],
   "portfolio_health": "critical",
   "regime": {
-    "btc_15m": "SHORT_BIAS",
+    "btc_15m": "LONG_BIAS",
     "btc_4h": "SHORT_BIAS",
     "continuum": "BELOW",
-    "volatility": "LOW",
-    "zscore_tier": "STRONG_NEG",
+    "volatility": "NORMAL",
+    "zscore_tier": "NEUTRAL",
     "velocity_state": "SLOW",
-    "acceleration_state": "NEGATIVE",
-    "volume_regime": "LOW",
-    "linreg_alignment": 0.5,
+    "acceleration_state": "FLAT",
+    "volume_regime": "NORMAL",
+    "linreg_alignment": 0.0,
     "wyckoff_phase": "UNKNOWN",
-    "market_phase": "RECOVERY",
-    "trend_quality": "STRONG_DOWN"
+    "market_phase": "CALM",
+    "trend_quality": "STRONG_UP"
   },
-  "open_count": 1,
-  "deep_analysis": "All data gathered. Writing the merged analysis now.\n```\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\nTRADE WATCHDOG \u2014 WARNING\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n\nOpen Trades: 1 (0 long, 1 short)\nUnrealized PnL: +0.03 USDT\nRegime: STRONG_DOWN / SHORT_BIAS | Volatility: LOW\nBTC: 47113 vs EMA300 47253 (-0.30%), 1282 bars below (~21h)\n\n\u2500\u2500 Steers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ud83d\udd34 (automated) Losing streak 12/20, WR 35% \u2014 arm-gap owned, chop-bleed 7d 81.8% at baseline (not breached)\n\ud83d\udfe1 HYPE SHORT jup_yolo_mirrored 3x loss cluster (7d 11T -$0.22 \u00b7 14d 29T -$0.29, both \u22640) \u2014 stop re-entering HYPE until a HYPE entry arms\n\ud83d\udfe1 ETH LONG #17650 fired while its own entry stamps said BEAR_TREND/BELOW/SHORT_BIAS \u2014 regime-gate gap, brain-auditor candidate (n=1)\n\ud83d\udfe2 BTC SHORT #17651 \u2014 right side of the tape. Entry meta_rsi 83.6, +0.24%, SL 47422.85 (R1), TP 46570. Hold while 1m stays below EMA300; trail owns it once MFE \u22650.40%\n\ud83d\udfe2 Equity $4.41 < $10 floor \u2014 standing, T's decision (no trade path touched)\n\n\u2500\u2500 Deep Analysis \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nBTC is trending down for real (-8% from 51210, below EMA300 21h, zscore -1.72) \u2014 and our one open trade is SHORT, aligned with every directional source (aggregate 58S/7L, 4h SHORT_BIAS; BTC 15m NEUTRAL is the lone holdout). Flip rate: aggregate 17/24h (normal), BTC 15m 25 (near p95 unstable).\n\nThe bleed is not direction \u2014 it's arming. 7d: short winners 6/6 armed, short losers 10/11 unarmed. 24h's 3 losers: one wrong-side LONG (ETH, against its own bear entry stamps) and two armed BTC LONGs that atr_sl gave back (exit ownership). Winners = armed momentum + shorts in the bear tape. Family windows re-verified exact-match at write time: atr-trend+ 7d -$0.26/14d -$0.40 (steer-002 valid), jup_yolo both \u22640, all live-flagged (dead-signal checks passed). Measured-refuted midband steer NOT re-issued.\n\n\u2500\u2500 Recommendations \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n1. Hold BTC SHORT #17651 \u2014 condition: exit review if 1m closes above EMA300 for 30m+ or aggregate flips LONG_BIAS sustained 30m with volume\n2. Block HYPE on jup_yolo_mirrored until a HYPE entry arms or family 7d turns net positive\n3. Route the \"LONG fired with BEAR_TREND/BELOW entry stamps\" gap to brain-auditor (jup-liq+ first)\n4. No fresh entries without T's call \u2014 equity floor breach stands\n\n\u2500\u2500 AI Trader \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nPICK (watchlist only \u2014 AI_TRADER_ENABLED=False, will NOT execute): BANANA SHORT, conf 78, RSI 60.0, precheck PASS all gates, SHORT_BIAS conf 92.4 slope -0.302%.\n\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\n```\nTLDR: Watchdog cycle complete \u2014 1 open BTC SHORT is on the right side of the STRONG_DOWN tape; the bleed remains arm-rate (chop-bleed 7d 81.8%, at baseline, not breached). Verified 2 new patterns (HYPE jup_yolo 3x cluster, ETH LONG fired against its own BEAR entry stamps), merged analysis into `watchdog_recommendations.json`, wrote BANANA SHORT watchlist-only pick (AI_TRADER_ENABLED=False), stored memory.\n",
-  "agent_timestamp": "2027-01-02T04:43:03.347591+00:00",
-  "regime_context": "REGIME SOURCES: aggregate 5m = SHORT_BIAS (58 short / 7 long / 56 neutral of 121 tokens, 04:35Z). 15m scanner BTC = NEUTRAL (last dump). 4h scanner BTC = SHORT_BIAS. Continuum 1m: BTC BELOW EMA300 (47113 vs 47253, -0.30%), 1282 consecutive bars below (~21h, last cross 2027-01-01 07:14Z), linreg_direction LEAN_BEAR, trend_quality STRONG_DOWN, zscore STRONG_NEG (-1.72), velocity SLOW, acceleration NEGATIVE, volume LOW, wyckoff UNKNOWN, market_phase RECOVERY, state_score 0.04.\n\nFlip rate 24h (96 dumps): aggregate 17 flips (between p25 16 and p50 19 - normal standing churn), BTC 15m 25 flips (just under p95 26 - unstable tail, average direction state survives ~1h). Neither is the informative <6 real-trend regime.\n\nMeaning for positions: the open BTC SHORT is aligned with 4h, aggregate, and the below-EMA300 structure; the only source that says NEUTRAL is the BTC 15m scanner itself. Low volume means grind-down rather than acceleration - fine for a trailed short, bad for chasing fresh entries at extended moves. Chop protocol does NOT apply to direction here (every directional source agrees down); the standing constraint is the equity floor ($4.41 < $10, health 5/10) which makes any NEW real entry T's call regardless of setup quality.",
-  "pattern_alerts": "VERIFIED PATTERNS (PostgreSQL, meta_rsi from _signal_metadata::json->>'rsi_14', queried at write time):\n\n1. CHOP-BLEED DOLLAR SHARE (KPI): 7d = 81.8% of gross loss from never-armed entries (27 of 34 losers mfe<0.40; NULL-mfe losers 0; dollar-share measure, not count-share). 14d = 89.9% (66 of 78). Baseline 84.1% - NOT breached (tripwire >=92%). Same-day arm 3/4. 7d LONG arm rate 60.4% (29/48) > 50% tripwire. Standing state: entry quality is at baseline, the bleed is the arm/stall gap (57.6% actual vs 73.7% breakeven, -16.1pp), which is already-shipped steer-004 territory.\n\n2. HYPE SHORT CLUSTER (jup_yolo_mirrored): 3 losses in 7d - #17632 -0.15 (hard_sl, mfe 0.20), #17627 -0.09 (atr_sl, mfe 0.03), #17614 -0.11 (hard_sl, mfe 0.07); combined -$0.35, all unarmed, entry meta_rsi 60.7/43.8/71.7. Family windows exact-match: 7d 11T 54.5% -$0.22, 14d 29T 65.5% -$0.29 - both net <=0 (guard #374 satisfied). 14d arm split armed 16T +0.89 vs unarmed 13T -1.18. Dead-signal check: JUP_YOLO_CLUSTER_ENABLED=True, live traffic - NOT dead. WHAT WAS THE WINNING SIDE? jup_yolo trades that armed (the +0.89 armed cohort) - follow-through within minutes then trail. WHY WEREN'T WE ON IT? The HYPE trio never reached +0.20% MFE - three entries into the same coin's chop with zero momentum. Ownership: arm-gap/entry timing, not direction (shorts were right-side in a bear tape).\n\n3. WRONG-SIDE LONG IN BEAR TAPE (entry-stamp verified per #412): ETH LONG #17650 jup-liq+ -0.11 hard_max_loss, meta_rsi 56.8, opened with its OWN _signal_metadata stamps btc_regime=BEAR_TREND, btc_ema300_position=BELOW, coin_regime=SHORT_BIAS. Longed against every layer of its own entry context. WHAT WAS THE WINNING SIDE? Shorting ETH in the same window - the bear tape continued. WHY WEREN'T WE ON IT? jup-liq+ fired a LONG while its own stored regime said bear below EMA300 - regime gate did not block it. Companion #17647/#17648 BTC LONGs: entry stamps TRANSITIONING (one ABOVE, one BELOW), both ARMED (mfe 0.60/0.43) then atr_sl_hit - right-ish side, exit ownership.\n\n4. ATR-TREND+ WINDOWS (steer-002 re-verified, exact-match): 7d 10T 40.0% -$0.26, 14d 32T 43.8% -$0.40 - both windows net <=0, so the 'consider tuning' steer is permitted by guard #374. ATR_TREND_ACCEL_ENABLED=True (master, PLUS, MINUS all True), live traffic - not dead. Arm split 14d: armed 18T +0.82 vs unarmed 14T -1.22 - again arm-gap, not a broken signal. Absolute dollars are small (-$0.26/7d): tune/watch, do not kill.\n\n5. 7d DIRECTION SPLIT: LONG 48T 45.8% WR -$0.56; SHORT 18T 33.3% WR -$0.71; but 6/6 short winners armed vs 10/11 short losers unarmed. Auto-trader lifetime: short +$3.11 (60T) vs long -$0.19 (45T). Direction is not the bleed axis - arming is.",
-  "additional_steers": [
-    {
-      "severity": "info",
-      "category": "regime",
-      "title": "BTC SHORT #17651 - right side of STRONG_DOWN tape, hold with trail",
-      "detail": "Open 2.4h, entry 47221 at meta_rsi 83.6, +0.24%, SL R1-tightened 47632->47422.85 (watchdog tweak log, no breach claims), cushion 0.66% below 47113, TP 46570 R:R~3.2. Aligned: BTC below EMA300 1282 bars, trend STRONG_DOWN, aggregate 5m SHORT_BIAS, 4h SHORT_BIAS. Fresh-setup test: would open today. CONDITION: hold while 1m stays below EMA300 (47253) and MFE has not armed; once MFE >= 0.40% trail owns it. Re-test if BTC 1m closes above EMA300 for 30m+ or 15m aggregate flips LONG_BIAS sustained 30m with volume.",
-      "actionable": true
-    },
-    {
-      "severity": "warning",
-      "category": "cluster",
-      "title": "HYPE SHORT jup_yolo_mirrored 3x loss cluster in 7d - stop re-entering HYPE on this signal",
-      "detail": "#17632/#17627/#17614 all lost (combined -$0.35, all unarmed, mfe<=0.20). Family 7d 11T -$0.22 / 14d 29T -$0.29 both net <=0 (exact-match, JUP_YOLO_CLUSTER_ENABLED=True live). CONDITION: block HYPE on jup_yolo_mirrored until a HYPE entry arms (mfe>=0.40) OR family 7d window turns net positive. Ownership: arm-gap - the armed cohort is +0.89.",
-      "actionable": true
-    },
-    {
-      "severity": "warning",
-      "category": "health",
-      "title": "ETH/alt LONGs firing while stored entry regime says BEAR_TREND/BELOW - regime gate gap",
-      "detail": "ETH #17650 jup-liq+ LONG lost -0.11 hard_max_loss with its own _signal_metadata btc_regime=BEAR_TREND, btc_ema300_position=BELOW, coin_regime=SHORT_BIAS. The signal's stored regime contradicted its direction and nothing blocked it. CONDITION: flag any LONG whose entry stamps say BEAR_TREND+BELOW to brain-auditor as a regime-gate audit item (jup-liq+ first). n=1 in 24h - pattern candidate, not yet a trend.",
-      "actionable": true
-    },
-    {
-      "severity": "info",
-      "category": "health",
-      "title": "Chop-bleed 7d 81.8% / 14d 89.9% - at baseline, NOT breached (tripwire 92%)",
-      "detail": "Dollar-share measure; NULL-mfe losers 0 both windows; same-day arm 3/4; 7d LONG arm 60.4% > 50 tripwire. No entry-quality action - the lever remains the arm/stall stack (steer-004).",
-      "actionable": false
-    },
-    {
-      "severity": "info",
-      "category": "health",
-      "title": "Equity $4.41 < $10 floor - standing, T's decision (escalated 2026-12-21)",
-      "detail": "Health 5/10, R1 30d DD -241.7% of equity, size-reduce 0.25x inert (floors to HL min $11, #293). No trade path touched by watchdog. Any NEW real entry - including today's BANANA SHORT watchlist pick - needs T's explicit call.",
-      "actionable": false
-    }
-  ],
-  "ai_trader_pick": {
-    "fired": false,
-    "watchlist_only": true,
-    "reason": "PICK (watchlist only - AI_TRADER_ENABLED=False, will NOT execute): BANANA SHORT conf=78 rsi_at_pick=60.0. Precheck PASS all gates (R:R 2.55 mult 1.00, RSI 60.0 mid-band, penalty clean, price 9min fresh). Regime: SHORT_BIAS conf 92.4 slope -0.302%/candle, ATR 0.81%, aligns with aggregate SHORT_BIAS + 4h SHORT_BIAS + BTC below EMA300 STRONG_DOWN. Last pick GMX LONG 02:42Z is stale (regime flipped back SHORT_BIAS since) and different coin - no rejected_at. Slots: 1 open / 6 (per old note) - slot open. Equity floor breach means even a passing pick is watchlist + manual reference only."
-  }
+  "open_count": 1
 }
