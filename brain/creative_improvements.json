@@ -16562,5 +16562,15 @@
     "category": "entry sniper",
     "status": "REFUTED — would block 80% of the book (305/381), mix-confounded (signal composition drives the buckets), and the real failure mode is already covered by the 'stale candles' exec-policy refusal; freshness-loses is not causal",
     "risk": "n/a"
+  },
+  {
+    "date": "2027-01-02T04:53:39Z",
+    "idea": "armed-vs-stalled full metadata census (15 entry fields, Bonferroni-corrected, OOS halves)",
+    "rationale": "steer-004 arm gap -16.6pp vs BE is the systemic lever; per-field entry tests were mined but no multiplicity-disciplined census of ALL logged entry metadata existed",
+    "expected_impact": "n/a — diagnostic",
+    "category": "diagnostic",
+    "status": "NO-SEPARATOR — 0/15 hits at p<0.00333 (best btc_score p=0.288); entry-side conclusively CLOSED at census level, do not re-mine entry metadata for arm prediction; route the gap to exit-side levers already in flight (ARM-BE 01-15, structure-flip 01-20)",
+    "risk": "none",
+    "artifact": "brain/analysis/arm_stall_metadata_census_2027_01_02.py + data/arm_stall_census_2027_01_02.json"
   }
 ]

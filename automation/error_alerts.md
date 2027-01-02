@@ -10475,3 +10475,19 @@
 
 ## Error Alerts — 2027-01-02 00:24 UTC
 - **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2027-01-02 01:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2027-01-02 02:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+- **[WARN]** (health_monitor): `logs`: compressed 0 old logs, freed 0.0MB; journal vacuum -> 300M (freed 82.6M) (disk 86%)
+
+## Error Alerts — 2027-01-02 03:00 UTC
+- **[WARN]** (freq_deviation_shadow): `ai-trader-auto`: FREQ DEVIATION OVER source=ai-trader-auto baseline=0.039/h current=0.083/h ratio=2.15 n_base=13 n_cur=2
+
+## Error Alerts — 2027-01-02 03:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)
+
+## Error Alerts — 2027-01-02 04:24 UTC
+- **[WARN]** (health_monitor): `disk`: disk 86% used (>= 85%)

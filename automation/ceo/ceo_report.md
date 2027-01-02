@@ -3349,3 +3349,10 @@ Proactive Q (31 % 14 = 3, "Which signal is best?"): continuation+ 7d 10T +0.24 6
 ### Numbers: 24h 5T -0.41 20.0% | 7d 67T -1.44 41.8%
 ### Findings: rotating Q = Which signal is worst? — 7d worst is atr-trend+ LONG 11T -0.38 36.4%, but kill-watch bar already refuted this run (14d gap vs other_LONG = +0.79, condition NOT met) = keep watching, no action. Next: jup_yolo_mirrored SHORT 6T -0.30 33.3%. Side: disk WARN 86% (13h+), prices stale 440s x114 tokens, equity-floor breach day 11 still AWAITING T, 2 control-tower items OVERDUE 1d (9th re-flag).
 ### Recommendation: T to rule on equity-floor (day 11) + 2 overdue dispositions; disk/price-staleness owners outside this run.
+
+## CEO Status — 20270102T024705Z
+### Health: pipeline=active guardian=active open_pos=1
+### Numbers: 24h 4T -0.26 25.0% | 7d 66T -1.27 42.4%
+### Findings: 2 overdue decision items (hotset-pin-approved-shadow, exec-reconcile-orphan-closes, 10th re-flag, both owner=T); worst 7d signal = jup_yolo_mirrored SHORT 6T -0.30 WR 33.3% (n small, monitor only); disk 86% WARN x4 (opencode.db standing cause, known); equity $4.24 < $10 floor still AWAITING T (day 11-12).
+### Recommendation: none new — escalate the two overdue dispositions + equity-floor decision to T; disk root-cause (opencode.db compaction) remains T-side.
+
